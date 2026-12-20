@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Mastery concept map</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--sl:light-dark(#56616d,#9ea9b4);--band:light-dark(#f6f7f9,#151b21);--nd:light-dark(#f1f3f5,#1d242c);--ns:light-dark(#a3acb6,#4b5662);--ed:light-dark(#c8ced5,#38424d);--th:light-dark(#d9a200,#ffd84a);--y:#ffd84a;--line:light-dark(#e3e7eb,#262e37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 18px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+header p{margin:0;color:var(--sl);max-width:62ch}
+.kf{background:var(--y);color:#101418;padding:16px 20px;border-radius:6px;min-width:230px}
+.kf b{display:block;font-size:38px;line-height:1;font-weight:800}
+.kf span{font-size:14px}
+.kf a{font-weight:700}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 8px;font-size:14px;color:var(--sl)}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:14px;border-radius:3px;border:1.5px solid var(--ns);background:var(--nd);display:inline-block}
+.sw.t{background:var(--y);border-color:var(--th)}.sw.d{border:2.5px solid var(--ink)}.sw.n{border-style:dashed;border-color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+.tg{min-height:44px;padding:0 14px;border:1.5px solid var(--ns);background:transparent;border-radius:6px;font-size:14px;font-weight:600}
+.tg[aria-pressed=true]{background:var(--y);color:#101418;border-color:var(--th)}
+.tg:focus-visible,.chip:focus-visible,.step button:focus-visible{outline:3px solid var(--th);outline-offset:2px}
+#map{display:block;width:100%;min-width:760px;height:auto}
+.mapbox{border:1px solid var(--line);border-radius:8px}
+.band{fill:var(--band)}
+.sn{fill:var(--sl);font-size:12px}.sl{fill:var(--ink);font-size:14px;font-weight:700}
+.e{fill:none;stroke:var(--ed);stroke-width:1.4}
+.e.th{stroke:var(--th);stroke-width:3.2}
+.n rect{fill:var(--nd);stroke:var(--ns);stroke-width:1.5}
+.n text{fill:var(--ink);font-size:13px;font-weight:600;pointer-events:none}
+.n{cursor:pointer;outline:none}
+.n.th rect{fill:var(--y);stroke:var(--th)}.n.th text{fill:#101418}
+.n.done rect{stroke:var(--ink);stroke-width:2.6}
+.n.next rect{stroke:var(--ink);stroke-dasharray:5 4;stroke-width:2}
+.badge circle{fill:var(--ink)}.badge text{fill:var(--bg)!important;font-size:11px;font-weight:800}
+.n:hover rect,.n:focus-visible rect{stroke:var(--ink);stroke-width:3}
+.nothread .e.th{stroke:var(--ed);stroke-width:1.4}.nothread .n.th rect{fill:var(--nd);stroke:var(--ns)}.nothread .n.th text{fill:var(--ink)}
+.focus .n{opacity:.28}.focus .n.rel{opacity:1}.focus .e{opacity:.12}.focus .e.rel{opacity:1;stroke:var(--ink);stroke-width:2.4}
+.focus .e.rel.th{stroke:var(--th);stroke-width:3.4}
+.n.sel rect{stroke:var(--ink);stroke-width:3.4}
+.mk-b{fill:var(--ed)}.mk-t{fill:var(--th)}.mk-h{fill:var(--ink)}
+aside{position:sticky;top:16px;border:1px solid var(--line);border-radius:8px;padding:18px 18px 20px}
+aside h2{font-size:24px;line-height:1.15;margin:4px 0 8px}
+.stg{font-size:13px;color:var(--sl)}
+.st{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;border:1.5px solid var(--ns);margin-bottom:10px}
+.st.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}.st.next{border-style:dashed;border-color:var(--ink)}
+aside p{margin:0 0 12px}
+aside h3{font-size:13px;color:var(--sl);margin:14px 0 6px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:4px 10px;border:1.5px solid var(--ns);background:var(--nd);border-radius:18px;font-size:14px;text-align:start}
+.chip.th{background:var(--y);color:#101418;border-color:var(--th)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);border-radius:6px;font-weight:700;text-decoration:none;margin-top:4px}
+.why{font-size:14px;border-left:3px solid var(--th);padding-left:10px;color:var(--ink)}
+section{padding:40px 0 10px}
+section h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 6px}
+section>.wrap>p{color:var(--sl);margin:0 0 18px;max-width:70ch}
+ol.thread{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 22px}
+.step{position:relative;padding:12px 0 12px 22px;border-left:3px solid var(--th)}
+.step button{border:0;background:var(--y);color:#101418;font-weight:800;padding:4px 10px;border-radius:4px;min-height:36px}
+.step p{margin:6px 0 0;font-size:15px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
+.row button{border:0;background:none;padding:6px 0;text-align:start;font-weight:700;min-height:36px}
+.bar{height:14px;background:var(--band);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.row small{color:var(--sl);text-align:end}
+footer{padding:30px 0 40px;color:var(--sl);font-size:14px}
+@media(max-width:980px){main .wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:640px){header .wrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 4em}.row .bar{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:no-preference){.n,.e{transition:opacity .15s}}
+</style>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../">AI Mastery</a><div class="am-links"><a href="../">Home</a><a href="../concept-map/" aria-current=page>Concept map</a><a href="../lessons/01-vectors/">Lesson 1 · Vectors</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></div></nav>
+<header><div class="wrap">
+<div>
+<h1>From the dot product to agentRAG</h1>
+<p>53 topics across 10 stages, joined by what each one needs first. Click any node to see what it is and what it unlocks. The yellow path is the thread that runs from Lesson 1 to your own offline agentic RAG system.</p>
+</div>
+<div class="kf"><b>2 of 53</b><span>topics done in <a href="../lessons/01-vectors/">Lesson 1</a>. Next: matrices.</span></div>
+</div></header>
+
+<main><div class="wrap">
+<div>
+<div class="tools">
+<button class="tg" id="tt" aria-pressed="true">Yellow thread on</button>
+<span class="lg"><i class="sw t"></i>thread</span>
+<span class="lg"><i class="sw d"></i>done</span>
+<span class="lg"><i class="sw n"></i>next</span>
+<span class="lg"><i class="sw"></i>to come</span>
+</div>
+<div class="scroll mapbox"><svg id="map" viewBox="0 0 1100 1180" role="img" aria-label="Concept map of 53 AI topics in 10 stages, with arrows from each topic to the topics that build on it. A highlighted path runs from the dot product through the neuron, attention, the transformer, embeddings, retrieval and the agent loop to agentRAG."></svg></div>
+</div>
+<aside id="panel" aria-live="polite"></aside>
+</div></main>
+
+<section><div class="wrap">
+<h2>One idea carries you all the way</h2>
+<p>The dot product from Lesson 1 never goes away. Each step below reuses it inside a bigger machine. Click a step to find it on the map.</p>
+<ol class="thread" id="thread"></ol>
+</div></section>
+
+<section><div class="wrap">
+<h2>Progress by stage</h2>
+<p>Each bar fills as lessons are finished.</p>
+<div class="rows" id="rows"></div>
+</div></section>
+
+<footer><div class="wrap">Part of the AI Mastery course. Nodes with a link open their lesson; the map fills in as lessons are finished.</div></footer>
+
+<script>
+{
+const STAGES=[["Math","foundations","Math foundations"],["Classical","ML","Classical ML"],["Neural nets","& PyTorch","Neural networks and PyTorch"],["CNNs, RNNs,","attention, speech","CNNs, RNNs, attention, speech"],["Transformers","& LLMs","Transformers, LLMs and LLM engineering"],["Reinforcement","learning","Reinforcement learning"],["Knowledge","& retrieval","Knowledge graphs, ingestion and retrieval"],["Agents &","orchestration","Agents and orchestration"],["Edge &","secure deploy","Edge and secure deployment"],["Build","agentRAG","Build agentRAG end to end"]];
+const L1="../lessons/01-vectors/";
+const N=[
+["prob",1,"Probability","Random variables, distributions, Bayes' rule and expectation. Needed for loss functions, sampling from LLMs and reinforcement learning."],
+["calculus",1,"Calculus &\ngradients","Derivatives, partial derivatives, the chain rule and the gradient vector. The chain rule is what backpropagation runs on."],
+["optim",1,"Optimization","Gradient descent, learning rate, momentum and Adam. How every model in this course learns its weights."],
+["vec",1,"Vectors","A list of numbers that describes something: a pixel colour, a word, a sensor reading. Covered in Lesson 1.","done",L1],
+["dot",1,"Dot product\n& cosine","a·b = Σ aᵢbᵢ = |a||b|cos θ. Measures how much two vectors point the same way; cosine similarity scales it to −1…1. Covered in Lesson 1.","done",L1],
+["mat",1,"Matrices","A matrix is a stack of vectors, and W·x is many dot products at once. That is exactly one neural-network layer. Lesson 2.","next"],
+["trees",2,"Trees &\nensembles","Decision trees, random forests and gradient boosting. Strong baselines on tabular data and cheap to run on edge devices."],
+["eval",2,"Train, validate,\nmetrics","Train, validation and test splits, overfitting, cross-validation, precision, recall and F1. These habits return in stage 10 evaluation."],
+["linreg",2,"Linear &\nlogistic reg.","Fit a line (regression) or a decision boundary (logistic) by minimising a loss. A logistic unit is already one neuron."],
+["clustering",2,"Clustering,\nPCA, k-NN","k-means, PCA and nearest neighbours. The same ideas power approximate vector search indexes such as IVF and product quantisation."],
+["backprop",3,"Backprop","The chain rule applied backwards through the network to get the gradient of the loss for every weight."],
+["mlp",3,"Training\nloop (MLP)","Stacked layers, a loss, an optimiser and a loop: forward, loss, backward, step. The pattern behind every model you will train."],
+["neuron",3,"Neuron &\nactivations","output = activation(w·x + b): a dot product of inputs and weights, plus a bias, through a non-linearity such as ReLU or GELU."],
+["pytorch",3,"PyTorch","Tensors, autograd, nn.Module and DataLoader. The open framework used for every build from here on."],
+["speech",4,"Speech\n(ASR)","Waveforms to log-mel spectrograms, then CNN, RNN or transformer acoustic models (CTC, Whisper-style) that transcribe fully offline."],
+["cnn",4,"CNNs","Convolutions share weights across an image: edges, then textures, then objects. The core of vision on edge cameras."],
+["attention",4,"Attention","Scores each token against every other with scaled dot products of query and key vectors, applies softmax, then takes a weighted sum of value vectors."],
+["rnn",4,"RNNs & LSTMs","Recurrent networks carry a hidden state through a sequence. Their trouble with long range memory is what attention solved."],
+["vit",5,"ViT","Vision Transformer: cut an image into patches, embed each patch, run a transformer. The base of open vision-language models."],
+["transformer",5,"Transformer","Blocks of self-attention plus an MLP, with residual connections and layer norm, stacked many times. Behind LLMs, ViT and embedding models."],
+["llm",5,"LLMs","Tokenisation, next-token pretraining and sampling (temperature, top-p). Open-weight families such as Llama, Qwen, Mistral and Gemma."],
+["llmeng",5,"LLM\nengineering","Prompting, context windows, structured output (JSON schema, grammars) and tool calling. The interface every agent is built on."],
+["lora",5,"LoRA\nfine-tuning","Low-rank adaptation: train two small matrices beside frozen weights to fine-tune an open model on one GPU, or QLoRA with 4-bit weights."],
+["localinf",5,"Local\ninference","Run models on your own hardware with llama.cpp, GGUF, vLLM or Ollama. KV cache, batching and context length against memory."],
+["mdp",6,"MDPs","States, actions, rewards, transitions and discount: the formal frame for any agent that acts over time."],
+["qlearn",6,"Q-learning","Learn the value of each action, Q(s,a), from experience with the Bellman update. DQN adds a neural network."],
+["pg",6,"Policy\ngradients","Improve the policy directly by gradient ascent on expected reward: REINFORCE, actor-critic, PPO."],
+["rlhf",6,"RLHF & DPO","Align an LLM with human preferences through a reward model and PPO, or directly with DPO."],
+["ingestion",7,"Ingestion\n& chunking","Parse PDFs and manuals, OCR scanned pages, split text into chunks and attach metadata. Poor ingestion caps every later stage."],
+["embeddings",7,"Embeddings","A transformer encoder maps text or images to a vector so that similar meaning gives a high cosine similarity."],
+["indexing",7,"Vector DB\n& indexing","Store vectors in an approximate nearest-neighbour index (HNSW, IVF) inside an open vector database such as Qdrant, Milvus, FAISS or pgvector."],
+["retrieval",7,"Retrieval\n(hybrid)","Semantic search, BM25 keyword search, hybrid fusion and metadata filtering to find the right chunks for a query."],
+["rerank",7,"Rewrite &\nrerank","Query rewriting, cross-encoder reranking and contextual retrieval push the best evidence to the top."],
+["kg",7,"Knowledge\ngraphs","Entities and relations stored as a graph (triples, RDF, property graphs). GraphRAG retrieves along these links."],
+["memory",8,"Memory","Short-term memory (context, scratchpad) and long-term memory (vector store, knowledge graph) that lasts across sessions."],
+["tools",8,"Tool use","Functions the agent can call: retrieval, code execution, local APIs, sensors. Schemas, validation and sandboxing."],
+["agentloop",8,"Agent loop","Observe, think, act, repeat: an LLM in a loop that picks a tool, reads the result and continues until the goal is met."],
+["planning",8,"Planning","Break a goal into steps (ReAct, plan-and-execute, task decomposition) and re-plan when a step fails."],
+["reflection",8,"Reflection","The agent critiques and corrects its own work (self-refine, Reflexion) before it answers."],
+["state",8,"State graphs\n& HITL","Agent workflows as state graphs with checkpoints, routing and human-in-the-loop approval points."],
+["multiagent",8,"Multi-agent","Specialised agents under a supervisor or router, passing state and messages; factory-style pipelines."],
+["quant",9,"Quantization","Store weights in 8, 4 or fewer bits (GGUF, GPTQ, AWQ) so models fit small devices with little loss in quality."],
+["edgehw",9,"Edge\nhardware","Jetson boards, Raspberry Pi with an NPU, x86 with a consumer GPU: memory, power and throughput budgets."],
+["airgap",9,"Air-gapped\ndeploy","Install, update and run with no network: offline package and model mirrors, transfer on approved media."],
+["supply",9,"Supply-chain\nintegrity","Verify weights and packages with hashes and signatures, pin every version and keep a software bill of materials."],
+["hardening",9,"Hardening\n& access","Least privilege, role-based access control, sandboxed tools, encrypted storage and locked-down services."],
+["audit",9,"Auditing","Tamper-evident logs of prompts, tool calls, retrievals and decisions, kept for review and accountability."],
+["synthesis",10,"Synthesis &\ncitations","Generate answers grounded in retrieved evidence, with citations back to the exact source chunks."],
+["validation",10,"Validation","Check answers against sources, detect hallucinations, enforce output schemas and refuse when evidence is missing."],
+["evaluation",10,"Evaluation","Measure faithfulness, relevance and recall with open tools such as RAGAS and DeepEval on your own test sets."],
+["agentrag",10,"agentRAG","Your own offline agentic RAG system: ingestion, retrieval, cooperating agents, grounded answers and evaluation, secured for air-gapped use."],
+["backend",10,"Backend,\nAPI, UI, auth","The API service, user interface and authentication that wrap the agent system."],
+["observ",10,"Observability","Traces, metrics and logs for every step, so failures can be found and fixed without a cloud service."]
+];
+const THREAD=[["dot","Measures how much two vectors agree."],["neuron","A neuron is a dot product of inputs and weights, plus a bias, through an activation."],["attention","Dot products between query and key vectors decide which tokens each token reads from."],["transformer","Stacks attention and neuron layers. Trained on text it becomes an LLM or an embedding model."],["embeddings","The transformer's output vector for a chunk of text: meaning as a direction."],["retrieval","Ranks chunks by the cosine similarity between the query embedding and each chunk embedding."],["agentloop","An LLM that calls retrieval as a tool, reads the results and decides its next step."],["agentrag","Agents, retrieval, validation and evaluation working together, deployed offline."]];
+const E=`vec>dot vec>mat dot>neuron calculus>optim calculus>backprop prob>linreg prob>eval prob>mdp optim>linreg mat>linreg mat>clustering mat>pytorch linreg>eval eval>trees linreg>neuron
+neuron>backprop backprop>mlp pytorch>mlp neuron>attention mlp>cnn mlp>rnn rnn>attention cnn>speech rnn>speech
+attention>transformer cnn>vit transformer>vit transformer>llm llm>llmeng llm>lora llm>localinf
+mdp>qlearn qlearn>pg pg>rlhf mlp>qlearn llm>rlhf
+transformer>embeddings embeddings>indexing ingestion>indexing clustering>indexing indexing>retrieval embeddings>retrieval retrieval>rerank llmeng>rerank kg>retrieval
+retrieval>agentloop llmeng>agentloop agentloop>tools agentloop>planning agentloop>memory embeddings>memory kg>memory planning>reflection agentloop>state state>multiagent planning>multiagent pg>planning
+localinf>quant quant>edgehw edgehw>airgap airgap>supply airgap>hardening hardening>audit
+rerank>synthesis synthesis>validation validation>evaluation eval>evaluation evaluation>agentrag synthesis>agentrag multiagent>agentrag agentloop>agentrag reflection>validation backend>agentrag observ>agentrag audit>observ hardening>backend airgap>agentrag`.trim().split(/\s+/).map(s=>s.split('>'));
+const TH=new Set(THREAD.map(t=>t[0]));
+const TE=new Set(THREAD.slice(1).map((t,i)=>THREAD[i][0]+'>'+t[0]));
+const W=1100,AX=180,AW=900,RH=118,Y0=62,NW=114,NH=48;
+const by={};N.forEach(n=>by[n[0]]={id:n[0],s:n[1],label:n[2],d:n[3],st:n[4]||'',href:n[5]||'',ins:[],outs:[]});
+E.forEach(([a,b])=>{by[a].outs.push(b);by[b].ins.push(a)});
+for(let s=1;s<=10;s++){const r=N.filter(n=>n[1]===s),sp=Math.min(130,AW/r.length);r.forEach((n,i)=>{const o=by[n[0]];o.x=AX+AW/2+(i-(r.length-1)/2)*sp;o.y=Y0+(s-1)*RH})}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const name=id=>by[id].label.replace('\n',' ');
+const svg=document.getElementById('map');
+let h=`<defs>${[['b','mk-b'],['t','mk-t'],['h','mk-h']].map(([k,c])=>`<marker id="m${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="${c}" d="M0 0L10 5L0 10z"/></marker>`).join('')}</defs>`;
+for(let s=1;s<=10;s++){const y=Y0+(s-1)*RH,st=STAGES[s-1];h+=(s%2?`<rect class="band" x="0" y="${y-RH/2}" width="${W}" height="${RH}"/>`:'')+`<text class="sn" x="18" y="${y-18}">Stage ${s}</text><text class="sl" x="18" y="${y+1}">${esc(st[0])}</text><text class="sl" x="18" y="${y+19}">${esc(st[1])}</text>`}
+h+='<g id="edges">';
+E.forEach(([a,b])=>{const A=by[a],B=by[b],k=a+'>'+b,th=TE.has(k);let d;
+ if(A.s===B.s){const span=Math.abs(B.x-A.x)/130,top=A.y-NH/2,c=16+9*Math.min(span,4),dx=Math.sign(B.x-A.x)*14;d=`M${A.x+dx} ${top}C${A.x+dx} ${top-c} ${B.x-dx} ${top-c} ${B.x-dx} ${top-1}`}
+ else{const y1=A.y+NH/2,y2=B.y-NH/2-1,m=Math.min(70,(y2-y1)*.5);d=`M${A.x} ${y1}C${A.x} ${y1+m} ${B.x} ${y2-m} ${B.x} ${y2}`}
+ h+=`<path class="e${th?' th':''}" data-k="${k}" d="${d}" marker-end="url(#m${th?'t':'b'})"/>`});
+h+='</g><g id="nodes">';
+Object.values(by).forEach(o=>{const lines=o.label.split('\n'),cls=['n',TH.has(o.id)?'th':'',o.st].join(' ');
+ h+=`<g class="${cls}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(name(o.id))}, stage ${o.s}${o.st?', '+o.st:''}"><rect x="${o.x-NW/2}" y="${o.y-NH/2}" width="${NW}" height="${NH}" rx="8"/>`+
+ lines.map((l,i)=>`<text x="${o.x}" y="${o.y+5+(i-(lines.length-1)/2)*15}" text-anchor="middle">${esc(l)}</text>`).join('')+
+ (o.st==='done'?`<g class="badge"><circle cx="${o.x+NW/2-4}" cy="${o.y-NH/2+4}" r="9"/><text x="${o.x+NW/2-4}" y="${o.y-NH/2+8}" text-anchor="middle">✓</text></g>`:'')+'</g>'});
+svg.innerHTML=h+'</g>';
+const ST={done:'Done',next:'Next lesson','':'To come'};
+const chips=ids=>ids.length?`<div class="chips">${ids.map(i=>`<button class="chip${TH.has(i)?' th':''}" data-go="${i}">${esc(name(i))}</button>`).join('')}</div>`:'<p class="stg">Nothing. This is a starting point.</p>';
+const panel=document.getElementById('panel');
+function intro(){panel.innerHTML=`<div class="stg">How to read the map</div><h2>Pick any topic</h2><p>Each row is a stage. An arrow points from a topic to the topics that need it first, so reading downward follows the order of the course.</p><p>The yellow nodes are the thread: the dot product turns into a neuron, then attention, then the transformer, embeddings, retrieval, the agent loop and finally agentRAG.</p><h3>Start here</h3>${chips(['dot','mat','agentrag'])}`}
+function show(id){const o=by[id];if(!o){intro();return}
+ const ti=THREAD.findIndex(t=>t[0]===id);
+ panel.innerHTML=`<div class="stg">Stage ${o.s} · ${esc(STAGES[o.s-1][2])}</div><h2>${esc(name(id))}</h2><span class="st ${o.st}">${ST[o.st]}</span><p>${esc(o.d)}</p>`+
+ (ti>=0?`<p class="why">On the thread, step ${ti+1} of ${THREAD.length}: ${esc(THREAD[ti][1])}</p>`:'')+
+ (o.href?`<a class="go" href="${esc(o.href)}">Open the Lesson 1 page</a>`:'')+
+ `<h3>Builds on</h3>${chips(o.ins)}<h3>Leads to</h3>${chips(o.outs.length?o.outs:[])}`;}
+function select(id){const rel=new Set(id&&by[id]?[id,...by[id].ins,...by[id].outs]:[]);
+ svg.classList.toggle('focus',rel.size>0);
+ svg.querySelectorAll('.n').forEach(g=>{g.classList.toggle('rel',rel.has(g.dataset.id));g.classList.toggle('sel',g.dataset.id===id)});
+ svg.querySelectorAll('.e').forEach(p=>{const[a,b]=p.dataset.k.split('>');const r=a===id||b===id;p.classList.toggle('rel',r);p.setAttribute('marker-end',`url(#m${r&&!p.classList.contains('th')?'h':p.classList.contains('th')?'t':'b'})`)});
+ show(id);}
+function go(id){if(location.hash.slice(1)===id)select(id);else location.hash=id;if(matchMedia('(max-width:980px)').matches)panel.scrollIntoView({behavior:'smooth',block:'start'})}
+function fromHash(){const id=decodeURIComponent(location.hash.slice(1));select(by[id]?id:'')}
+svg.addEventListener('click',e=>{const g=e.target.closest('.n');if(g)go(g.dataset.id);else{history.replaceState(null,'',location.pathname+location.search);select('')}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.n');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.id)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+addEventListener('hashchange',fromHash);
+const tt=document.getElementById('tt');
+tt.addEventListener('click',()=>{const on=tt.getAttribute('aria-pressed')!=='true';tt.setAttribute('aria-pressed',on);tt.textContent=on?'Yellow thread on':'Yellow thread off';svg.classList.toggle('nothread',!on)});
+document.getElementById('thread').innerHTML=THREAD.map(([id,t])=>`<li class="step"><button data-go="${id}">${esc(name(id))}</button><p>${esc(t)}</p></li>`).join('');
+document.getElementById('rows').innerHTML=STAGES.map((s,i)=>{const ns=N.filter(n=>n[1]===i+1),dn=ns.filter(n=>n[4]==='done').length,first=ns.find(n=>TH.has(n[0]))||ns[0];return`<div class="row"><button data-go="${first[0]}">${i+1}. ${esc(s[2])}</button><div class="bar"><i style="width:${dn/ns.length*100}%"></i></div><small>${dn} of ${ns.length}</small></div>`}).join('');
+addEventListener('claude:export',e=>e.detail.setRows('#map',Object.values(by).map(o=>({Stage:`${o.s}. ${STAGES[o.s-1][2]}`,Topic:name(o.id),Status:ST[o.st],'On the thread':TH.has(o.id)?'yes':'',Description:o.d,'Builds on':o.ins.map(name).join(', '),'Leads to':o.outs.map(name).join(', '),Link:o.href}))));
+fromHash();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Mastery: from the dot product to agentRAG</title>
+<meta name="description" content="A ten-stage AI course from math fundamentals to an offline agentic RAG system, with interactive lessons and runnable notebooks. Open tools only.">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--sl:light-dark(#56616d,#9ea9b4);--card:light-dark(#f6f7f9,#161c22);--line:light-dark(#e3e7eb,#262e37);--y:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.hero{padding:44px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font-size:clamp(34px,5.5vw,56px);line-height:1.04;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--sl);max-width:64ch;font-size:17px}
+.kf{background:var(--y);color:#101418;padding:16px 20px;border-radius:6px;min-width:220px}
+.kf b{display:block;font-size:38px;line-height:1;font-weight:800}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--ink);font-weight:700;text-decoration:none}
+.cta a.p{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding:8px 0 40px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.stage.active{border-color:var(--ink)}
+.stage header{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:38px;height:38px;border-radius:6px;display:grid;place-items:center;font-weight:800;background:var(--ink);color:var(--bg)}
+.stage.active .num{background:var(--y);color:#101418}
+.stage h2{font-size:19px;margin:0;line-height:1.25}
+.meta{margin:2px 0 0;color:var(--sl);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:14px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--y)}
+.lessons{list-style:none;margin:0 0 12px;padding:0}
+.lessons li{padding:10px 12px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.lessons a{font-weight:600}
+.lessons span{display:block;color:var(--sl);font-size:14px;margin-top:2px}
+.soon{color:var(--sl);font-size:14px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--sl)}
+.chip.done{border-color:var(--ink);color:var(--ink);font-weight:700}
+.chip.next{border:1.5px dashed var(--ink);color:var(--ink)}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+h3{font-size:20px;margin:0 0 8px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:0 0 48px}
+.how div{border-top:3px solid var(--y);padding-top:12px}
+.how p{margin:0;color:var(--sl)}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--sl);font-size:14px}
+@media (max-width:720px){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="">AI Mastery</a><div class="am-links"><a href="" aria-current=page>Home</a><a href="concept-map/">Concept map</a><a href="lessons/01-vectors/">Lesson 1 · Vectors</a><a href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></div></nav>
+<main class="wrap">
+<section class="hero">
+<div>
+<h1>From the dot product to agentRAG</h1>
+<p>Ten stages, from vectors and gradients through neural networks, transformers, reinforcement learning, retrieval and multi-agent systems, to an agentic RAG system you build and run fully offline. Open-weight models and open-source tools only.</p>
+<div class="cta"><a class="p" href="lessons/01-vectors/">Start Lesson 1</a><a href="concept-map/">Open the concept map</a><a href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a></div>
+</div>
+<div class="kf"><b>2 of 53</b>topics done. Next: matrices.</div>
+</section>
+
+<section class="how">
+<div><h3>Lesson pages</h3><p>Each lesson is an interactive page: drag, slide and watch the maths change live.</p></div>
+<div><h3>Notebooks</h3><p>Every lesson has a notebook with slider labs. Open it in Colab, in the in-browser lab, or locally on an air-gapped machine.</p></div>
+<div><h3>Concept map</h3><p>All 53 topics and how they depend on each other, with the thread that runs from the dot product to agentRAG.</p></div>
+</section>
+
+<section class="grid" aria-label="The ten stages">
+<article class="stage active" id="stage-1">
+ <header><span class="num">1</span><div><h2>Math foundations</h2><p class="meta">2 of 6 topics done</p></div></header>
+ <div class="bar" aria-hidden="true"><i style="width:33%"></i></div>
+ <ul class="lessons"><li><a href="lessons/01-vectors/"><b>Lesson 01:</b> Vectors and the dot product</a><span>Drag two vectors and watch dot product, angle and cosine move together; the maths behind every embedding search.</span></li></ul>
+ <div class="chips"><a class="chip " href="concept-map/#prob">Probability</a><a class="chip " href="concept-map/#calculus">Calculus &amp; gradients</a><a class="chip " href="concept-map/#optim">Optimization</a><a class="chip done" href="concept-map/#vec">Vectors</a><a class="chip done" href="concept-map/#dot">Dot product &amp; cosine</a><a class="chip next" href="concept-map/#mat">Matrices</a></div>
+</article>
+<article class="stage" id="stage-2">
+ <header><span class="num">2</span><div><h2>Classical ML</h2><p class="meta">0 of 4 topics done</p></div></header>
+ <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
+ <p class="soon">Lessons to come.</p>
+ <div class="chips"><a class="chip " href="concept-map/#trees">Trees &amp; ensembles</a><a class="chip " href="concept-map/#eval">Train, validate, metrics</a><a class="chip " href="concept-map/#linreg">Linear &amp; logistic reg.</a><a class="chip " href="concept-map/#clustering">Clustering, PCA, k-NN</a></div>
+</article>
+<article class="stage" id="stage-3">
+ <header><span class="num">3</span><div><h2>Neural networks and PyTorch</h2><p class="meta">0 of 4 topics done</p></div></header>
+ <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
+ <p class="soon">Lessons to come.</p>
+ <div class="chips"><a class="chip " href="concept-map/#backprop">Backprop</a><a class="chip " href="concept-map/#mlp">Training loop (MLP)</a><a class="chip " href="concept-map/#neuron">Neuron &amp; activations</a><a class="chip " href="concept-map/#pytorch">PyTorch</a></div>
+</article>
+<article class="stage" id="stage-4">
+ <header><span class="num">4</span><div><h2>CNNs, RNNs, attention, speech</h2><p class="meta">0 of 4 topics done</p></div></header>
+ <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
+ <p class="soon">Lessons to come.</p>
+ <div class="chips"><a class="chip " href="concept-map/#speech">Speech (ASR)</a><a class="chip " href="concept-map/#cnn">CNNs</a><a class="chip " href="concept-map/#attention">Attention</a><a class="chip " href="concept-map/#rnn">RNNs &amp; LSTMs</a></div>
+</article>
+<article class="stage" id="stage-5">
+ <header><span class="num">5</span><div><h2>Transformers, LLMs and LLM engineering</h2><p class="meta">0 of 6 topics done</p></div></header>
+ <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
+ <p class="soon">Lessons to come.</p>
+ <div class="chips"><a class="chip " href="concept-map/#vit">ViT</a><a class="chip " href="concept-map/#transformer">Transformer</a><a class="chip " href="concept-map/#llm">LLMs</a><a class="chip " href="concept-map/#llmeng">LLM engineering</a><a class="chip " href="concept-map/#lora">LoRA fine-tuning</a><a class="chip " href="concept-map/#localinf">Local inference</a></div>
+</article>
+<article class="stage" id="stage-6">
+ <header><span class="num">6</span><div><h2>Reinforcement learning</h2><p class="meta">0 of 4 topics done</p></div></header>
+ <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
+ <p class="soon">Lessons to come.</p>
+ <div class="chips"><a class="chip " href="concept-map/#mdp">MDPs</a><a class="chip " href="concept-map/#qlearn">Q-learning</a><a class="chip " href="concept-map/#pg">Policy gradients</a><a class="chip " href="concept-map/#rlhf">RLHF &amp; DPO</a></div>
+</article>
+<article class="stage" id="stage-7">
+ <header><span class="num">7</span><div><h2>Knowledge graphs, ingestion and retrieval</h2><p class="meta">0 of 6 topics done</p></div></header>
+ <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
+ <p class="soon">Lessons to come.</p>
+ <div class="chips"><a class="chip " href="concept-map/#ingestion">Ingestion &amp; chunking</a><a class="chip " href="concept-map/#embeddings">Embeddings</a><a class="chip " href="concept-map/#indexing">Vector DB &amp; indexing</a><a class="chip " href="concept-map/#retrieval">Retrieval (hybrid)</a><a class="chip " href="concept-map/#rerank">Rewrite &amp; rerank</a><a class="chip " href="concept-map/#kg">Knowledge graphs</a></div>
+</article>
+<article class="stage" id="stage-8">
+ <header><span class="num">8</span><div><h2>Agents and orchestration</h2><p class="meta">0 of 7 topics done</p></div></header>
+ <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
+ <p class="soon">Lessons to come.</p>
+ <div class="chips"><a class="chip " href="concept-map/#memory">Memory</a><a class="chip " href="concept-map/#tools">Tool use</a><a class="chip " href="concept-map/#agentloop">Agent loop</a><a class="chip " href="concept-map/#planning">Planning</a><a class="chip " href="concept-map/#reflection">Reflection</a><a class="chip " href="concept-map/#state">State graphs &amp; HITL</a><a class="chip " href="concept-map/#multiagent">Multi-agent</a></div>
+</article>
+<article class="stage" id="stage-9">
+ <header><span class="num">9</span><div><h2>Edge and secure deployment</h2><p class="meta">0 of 6 topics done</p></div></header>
+ <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
+ <p class="soon">Lessons to come.</p>
+ <div class="chips"><a class="chip " href="concept-map/#quant">Quantization</a><a class="chip " href="concept-map/#edgehw">Edge hardware</a><a class="chip " href="concept-map/#airgap">Air-gapped deploy</a><a class="chip " href="concept-map/#supply">Supply-chain integrity</a><a class="chip " href="concept-map/#hardening">Hardening &amp; access</a><a class="chip " href="concept-map/#audit">Auditing</a></div>
+</article>
+<article class="stage" id="stage-10">
+ <header><span class="num">10</span><div><h2>Build agentRAG end to end</h2><p class="meta">0 of 6 topics done</p></div></header>
+ <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
+ <p class="soon">Lessons to come.</p>
+ <div class="chips"><a class="chip " href="concept-map/#synthesis">Synthesis &amp; citations</a><a class="chip " href="concept-map/#validation">Validation</a><a class="chip " href="concept-map/#evaluation">Evaluation</a><a class="chip " href="concept-map/#agentrag">agentRAG</a><a class="chip " href="concept-map/#backend">Backend, API, UI, auth</a><a class="chip " href="concept-map/#observ">Observability</a></div>
+</article>
+</section>
+</main>
+<footer><div class="wrap">AI Mastery course · <a href="https://github.com/jamshaidtahiri/ai-mastery">Source on GitHub</a> · plain HTML, CSS and JavaScript, no build step.</div></footer>
+</body>
+</html>

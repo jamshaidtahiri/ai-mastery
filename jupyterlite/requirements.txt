@@ -1,0 +1,8 @@
+# Build-time packages for the in-browser notebook lab (JupyterLite).
+jupyterlite-core==0.9.0
+jupyterlite-pyodide-kernel==0.9.0
+jupyter_server==2.21.3
+jupyterlab_server==2.29.0
+# Their lab extensions get bundled so widgets and Plotly charts render in the lab.
+ipywidgets==8.1.9
+plotly==7.2.0

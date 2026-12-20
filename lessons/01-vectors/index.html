@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vectors and the dot product</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededea);--mute:light-dark(#5d5d58,#a8a8a2);--plane:light-dark(#d8d8d4,#2b2b29);--line:light-dark(#c4c4bf,#3c3c39);--grid:light-dark(#ececea,#242422);--b:light-dark(#0b5d63,#5cc6cc);--hi:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.plane{background:var(--plane)}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:500;margin:0 0 10px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:500;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--mute);font-size:17px}
+.kicker{color:var(--mute);font-size:14px;margin-bottom:8px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:.92em}
+pre{background:var(--plane);padding:14px 16px;border-radius:6px;margin:0 0 12px;font-size:14px;line-height:1.5}
+pre code{overflow-wrap:normal}
+.nav{display:flex;gap:18px;flex-wrap:nowrap;font-size:15px;padding-top:6px}
+.nav a{flex:none;color:var(--ink)}
+a{color:var(--ink);text-underline-offset:3px}
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:22px}
+@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
+#plot{width:100%;aspect-ratio:1;display:block;touch-action:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;user-select:none}
+#plot text{font:0.36px "Hanken Grotesk",system-ui,sans-serif;fill:var(--mute)}
+#plot .vl{font-weight:700;font-size:.5px}
+.read{font-size:16px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline;flex-wrap:wrap}
+.row b{font-weight:600}
+.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:15px}
+.big{font-size:clamp(30px,4vw,44px);font-weight:500;font-variant-numeric:tabular-nums;line-height:1}
+.ca{color:var(--ink)}.cb{color:var(--b)}
+.meter{position:relative;height:14px;background:linear-gradient(90deg,var(--line),var(--plane) 50%,var(--line));border-radius:7px;margin:14px 0 4px}
+.meter i{position:absolute;top:-6px;width:4px;height:26px;background:var(--ink);border-radius:2px;transform:translateX(-2px);transition:left .12s}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+label{font-size:13px;color:var(--mute);display:block}
+input[type=number],input[type=text]{width:100%;font:16px ui-monospace,"SF Mono",Consolas,monospace;padding:9px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:6px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--plane)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,3vw,40px)}
+.eq{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:clamp(17px,2vw,20px);background:var(--bg);padding:12px 14px;border-radius:6px;margin:10px 0 12px;overflow-x:auto;white-space:nowrap}
+.plane .eq{background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:14px}
+th{font-family:inherit;color:var(--mute);font-weight:500}
+td.bar{width:40%;text-align:left}
+.pbar{height:10px;background:var(--ink);border-radius:2px}
+.pbar.neg{background:var(--mute)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:14px}
+.res div{background:var(--bg);padding:12px 14px;border-radius:6px}
+.res span{display:block;font-size:13px;color:var(--mute)}
+.search{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:820px){.search{grid-template-columns:minmax(0,1fr)}}
+.sl{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center}
+.sl output{font-family:ui-monospace,Consolas,monospace;text-align:right;font-size:15px}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:1.6em minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rank .t{font-size:16px}
+.rank .v{display:block;font-size:13px;color:var(--mute);font-family:ui-monospace,Consolas,monospace}
+.rank .track{position:relative;height:8px;background:var(--plane);border-radius:4px;margin-top:6px}
+.rank .track::after{content:"";position:absolute;left:50%;top:-3px;width:1px;height:14px;background:var(--mute)}
+.rank .fill{position:absolute;top:0;height:8px;border-radius:4px;background:var(--ink)}
+.rank li.top .t{font-weight:600}
+.rank li.top .fill{background:var(--ink);box-shadow:0 0 0 3px var(--hi)}
+.rank .sc{text-align:right;font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.steps div{background:var(--bg);padding:18px}
+.steps .st{font-size:13px;color:var(--mute)}
+.copyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.copyrow button{min-height:36px;padding:4px 12px;font-size:14px}
+footer{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+.nbbtn{display:inline-block;font-weight:600}
+</style>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../">AI Mastery</a><div class="am-links"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../lessons/01-vectors/" aria-current=page>Lesson 1 · Vectors</a><a href="../../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></div></nav>
+
+<header class="band">
+ <div class="wrap">
+  <div class="kicker">AI Mastery · Stage 1, Lesson 1</div>
+  <h1>Vectors and the dot product</h1>
+  <p class="lede">Drag the two arrows. Every number on the right is the same idea seen a different way: how much two vectors point the same direction.</p>
+  <nav class="nav scroll"><a href="#lab">Drag lab</a><a href="#formulas">The formulas</a><a href="#nd">More dimensions</a><a href="#search">Mini search</a><a href="#returns">Where it returns</a><a href="#code">Code it</a></nav>
+
+  <section class="lab" id="lab" aria-label="Vector drag lab">
+   <svg id="plot" viewBox="-5.5 -5.5 11 11" role="img" aria-label="Grid with two draggable vectors a and b"></svg>
+   <div class="read">
+    <div class="row"><span><b class="ca">a</b> = <span class="num" id="ra"></span></span><span class="num">|a| = <span id="na"></span></span></div>
+    <div class="row"><span><b class="cb">b</b> = <span class="num cb" id="rb"></span></span><span class="num">|b| = <span id="nb"></span></span></div>
+    <div class="row"><span>Dot product <b>a·b</b></span><span class="num" id="dotw"></span></div>
+    <div class="row"><span>Angle θ</span><span class="num" id="ang"></span></div>
+    <div class="row"><span>Shadow of b on a <span class="small">(highlighted)</span></span><span class="num" id="prj"></span></div>
+    <div style="padding-top:16px">
+     <div class="small">Cosine similarity = a·b / (|a| |b|)</div>
+     <div class="big" id="cos"></div>
+     <div class="meter" aria-hidden="true"><i id="mk"></i></div>
+     <div class="ticks"><span>−1 opposite</span><span>0 unrelated</span><span>+1 same direction</span></div>
+    </div>
+    <div class="inputs">
+     <div><label for="ax">a x</label><input type="number" id="ax" step="0.5"></div>
+     <div><label for="ay">a y</label><input type="number" id="ay" step="0.5"></div>
+     <div><label for="bx">b x</label><input type="number" id="bx" step="0.5"></div>
+     <div><label for="by">b y</label><input type="number" id="by" step="0.5"></div>
+    </div>
+    <div class="btns" id="presets">
+     <button data-p="same">Same direction</button>
+     <button data-p="perp">Perpendicular</button>
+     <button data-p="opp">Opposite</button>
+     <button data-p="dbl">Double b</button>
+    </div>
+    <p class="small">Try “Double b”: the dot product doubles, but the cosine stays put. Cosine only cares about direction, which is why search uses it.</p>
+   </div>
+  </section>
+ </div>
+</header>
+
+<section class="band plane" id="formulas">
+ <div class="wrap">
+  <h2>One number, two ways to get it</h2>
+  <div class="cols">
+   <div>
+    <h3>Multiply and add</h3>
+    <p>Line the two lists up, multiply each pair, add the results. This is what a computer does.</p>
+    <div class="eq">a·b = a₁b₁ + a₂b₂ + … + aₙbₙ</div>
+   </div>
+   <div>
+    <h3>Lengths and angle</h3>
+    <p>The same number equals the two lengths times the cosine of the angle between them. This is what the picture shows.</p>
+    <div class="eq">a·b = |a| |b| cos θ</div>
+   </div>
+   <div>
+    <h3>Divide out the lengths</h3>
+    <p>Put the two together and the lengths cancel, leaving pure direction, from +1 to −1.</p>
+    <div class="eq">cos θ = a·b / (|a| |b|)</div>
+   </div>
+  </div>
+  <p>A vector is just a list of numbers that describes something. A pixel is three numbers (red, green, blue). A word or a paragraph, run through an embedding model, becomes a few hundred numbers. The length is <code>|a| = √(a·a)</code>, and the highlighted segment in the lab is the projection, the shadow b casts on a’s line: <code>(a·b)/|a|</code> long.</p>
+ </div>
+</section>
+
+<section class="band" id="nd">
+ <div class="wrap">
+  <h2>The same maths in any number of dimensions</h2>
+  <p>You can’t draw 6 or 384 axes, but the recipe never changes: multiply pairs, add, divide by lengths. Edit either list (comma-separated, same count).</p>
+  <div class="cols">
+   <div><label for="va">Vector a</label><input type="text" id="va" value="0.2, 0.8, -0.1, 0.5, 0.0, 0.3"></div>
+   <div><label for="vb">Vector b</label><input type="text" id="vb" value="0.1, 0.7, 0.2, 0.4, -0.3, 0.2"></div>
+  </div>
+  <div class="scroll" style="margin-top:14px"><table id="ndt"><thead><tr><th>i</th><th>aᵢ</th><th>bᵢ</th><th>aᵢ × bᵢ</th><th style="text-align:left">contribution</th></tr></thead><tbody></tbody></table></div>
+  <div class="res plane" style="padding:12px;border-radius:6px" id="ndr"></div>
+ </div>
+</section>
+
+<section class="band plane" id="search">
+ <div class="wrap">
+  <h2>Mini semantic search: rank chunks by cosine</h2>
+  <p>Each chunk of text has a vector. The query gets one too. Retrieval simply sorts chunks by cosine similarity to the query and keeps the top few. Move the sliders, or pick a query.</p>
+  <div class="search">
+   <div>
+    <div class="btns" id="qp">
+     <button data-q="0.9,0.1,0.3">Fixing a circuit board</button>
+     <button data-q="0,0.9,0.6">Food on a road trip</button>
+     <button data-q="0.6,0,0.8">Flying with drone gear</button>
+    </div>
+    <div class="sl"><label for="q0">electronics</label><input type="range" id="q0" min="-1" max="1" step="0.05"><output id="o0"></output></div>
+    <div class="sl"><label for="q1">food</label><input type="range" id="q1" min="-1" max="1" step="0.05"><output id="o1"></output></div>
+    <div class="sl"><label for="q2">travel</label><input type="range" id="q2" min="-1" max="1" step="0.05"><output id="o2"></output></div>
+    <p class="small" style="margin-top:12px">Query vector: <span class="num" id="qv"></span>. The three highlighted chunks are what a RAG system would hand to the language model (top k = 3).</p>
+    <p class="small">Sample data: hand-made 3-number vectors with readable dimensions. A real open embedding model such as all-MiniLM-L6-v2 gives 384 numbers per chunk, and no single dimension has a readable meaning.</p>
+   </div>
+   <ol class="rank" id="rank"></ol>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="returns">
+ <div class="wrap">
+  <h2>The dot product comes back in every stage</h2>
+  <div class="steps">
+   <div><div class="st">Stage 3 · neural networks</div><h3>A neuron</h3><div class="eq">out = w·x + b</div><p>Inputs dotted with learned weights, plus a bias. Lesson 2 stacks many of these into a matrix.</p></div>
+   <div><div class="st">Stage 5 · transformers</div><h3>Attention scores</h3><div class="eq">score = q·k / √d</div><p>Each token’s query is dotted with every other token’s key to decide what to pay attention to.</p></div>
+   <div><div class="st">Stage 7 · RAG</div><h3>Retrieval</h3><div class="eq">rank by cos(q, chunk)</div><p>Exactly the mini search above, over thousands of chunks stored in a local vector index.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <div class="cols">
+   <div>
+    <p>The coding half of this lesson is the notebook <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-01-vectors.ipynb"><code>lesson-01-vectors.ipynb</code></a>. It builds the dot product by hand, checks it against NumPy, reruns the mini search above, and has two slider labs: one for two vectors, one for steering a search query, plus a 3D view you can rotate.</p>
+    <p><a class="nbbtn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-01-vectors.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" width="117" height="20"></a></p>
+    <p><a class="nbbtn" href="../../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Run it in your browser (JupyterLite, nothing to install)</a></p>
+    <p class="small">JupyterLite runs Python inside the browser tab. The first start downloads the Python runtime, so give it a minute.</p>
+   </div>
+   <div>
+    <p>On your own machine, connected:</p>
+    <div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div>
+    <pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets plotly
+jupyter lab lesson-01-vectors.ipynb</code></pre>
+    <p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p>
+    <div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div>
+    <pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets plotly -d wheels</code></pre>
+    <div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div>
+    <pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets plotly
+jupyter lab lesson-01-vectors.ipynb</code></pre>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Next, lesson 2: matrices, and why a whole neural network layer is one matrix multiply. See where this lesson leads on the <a href="../../concept-map/#dot">concept map</a>.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const f = (x, d = 2) => { const s = x.toFixed(d); return /^-0\.?0*$/.test(s) ? s.slice(1) : s; };
+const dot = (u, v) => u.reduce((s, x, i) => s + x * v[i], 0);
+const norm = u => Math.sqrt(dot(u, u));
+
+let state = { a: [3, 1], b: [1, 2.5], q: [0.9, 0.1, 0.3] };
+
+/* ---------- drag lab ---------- */
+const svg = $('plot');
+const grid = [];
+for (let i = -5; i <= 5; i++) {
+  const c = i === 0 ? 'var(--mute)' : 'var(--grid)';
+  grid.push(`<line x1="${i}" y1="-5.5" x2="${i}" y2="5.5" stroke="${c}" stroke-width="${i === 0 ? 1.2 : 1}" vector-effect="non-scaling-stroke"/>`);
+  grid.push(`<line x1="-5.5" y1="${i}" x2="5.5" y2="${i}" stroke="${c}" stroke-width="${i === 0 ? 1.2 : 1}" vector-effect="non-scaling-stroke"/>`);
+  if (i && i % 2 === 0) grid.push(`<text x="${i - 0.12}" y="0.45">${i}</text><text x="0.12" y="${-i + 0.13}">${i}</text>`);
+}
+svg.innerHTML = grid.join('') + '<g id="dyn"></g>';
+const dyn = $('dyn');
+
+function arrow(v, col, name) {
+  const [x, y] = v, L = Math.hypot(x, y);
+  if (L < 1e-6) return '';
+  const ux = x / L, uy = y / L, h = Math.min(0.42, L * 0.5), w = h * 0.55;
+  const bx = x - ux * h, by = y - uy * h;
+  const p1 = [bx - uy * w, -(by + ux * w)], p2 = [bx + uy * w, -(by - ux * w)];
+  const lx = x + ux * 0.38 - uy * 0.25, ly = -(y + uy * 0.38 + ux * 0.25);
+  return `<line x1="0" y1="0" x2="${bx}" y2="${-by}" stroke="${col}" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  <polygon points="${x},${-y} ${p1} ${p2}" fill="${col}"/>
+  <text class="vl" x="${lx - 0.15}" y="${ly + 0.17}" style="fill:${col}">${name}</text>`;
+}
+
+function draw() {
+  const { a, b } = state, d = dot(a, b), na = norm(a), nb = norm(b);
+  let out = '';
+  if (na > 1e-6) {
+    const ux = a[0] / na, uy = a[1] / na, k = d / (na * na), p = [a[0] * k, a[1] * k];
+    out += `<line x1="${-ux * 8}" y1="${uy * 8}" x2="${ux * 8}" y2="${-uy * 8}" stroke="var(--line)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`;
+    out += `<line x1="0" y1="0" x2="${p[0]}" y2="${-p[1]}" stroke="var(--hi)" stroke-width="12" stroke-linecap="butt" opacity=".9" vector-effect="non-scaling-stroke"/>`;
+    out += `<line x1="${b[0]}" y1="${-b[1]}" x2="${p[0]}" y2="${-p[1]}" stroke="var(--b)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>`;
+    if (nb > 1e-6) {
+      const ta = Math.atan2(a[1], a[0]), tb = Math.atan2(b[1], b[0]);
+      let dl = tb - ta; while (dl > Math.PI) dl -= 2 * Math.PI; while (dl <= -Math.PI) dl += 2 * Math.PI;
+      const r = 0.75, s = [r * Math.cos(ta), -r * Math.sin(ta)], e = [r * Math.cos(ta + dl), -r * Math.sin(ta + dl)];
+      out += `<path d="M${s} A${r} ${r} 0 0 ${dl > 0 ? 0 : 1} ${e}" fill="none" stroke="var(--mute)" vector-effect="non-scaling-stroke"/>`;
+      const tm = ta + dl / 2;
+      out += `<text x="${1.05 * Math.cos(tm) - 0.1}" y="${-1.05 * Math.sin(tm) + 0.12}">θ</text>`;
+    }
+  }
+  out += arrow(b, 'var(--b)', 'b') + arrow(a, 'var(--ink)', 'a');
+  for (const k of ['a', 'b']) {
+    const v = state[k];
+    out += `<circle cx="${v[0]}" cy="${-v[1]}" r="0.13" fill="var(--bg)" stroke="${k === 'a' ? 'var(--ink)' : 'var(--b)'}" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+    out += `<circle class="hd" data-k="${k}" cx="${v[0]}" cy="${-v[1]}" r="0.55" fill="transparent" style="cursor:grab"/>`;
+  }
+  dyn.innerHTML = out;
+
+  $('ra').textContent = `(${f(a[0], 1)}, ${f(a[1], 1)})`;
+  $('rb').textContent = `(${f(b[0], 1)}, ${f(b[1], 1)})`;
+  $('na').textContent = f(na);
+  $('nb').textContent = f(nb);
+  $('dotw').textContent = `${f(a[0], 1)}×${f(b[0], 1)} + ${f(a[1], 1)}×${f(b[1], 1)} = ${f(d)}`;
+  const ok = na > 1e-6 && nb > 1e-6;
+  const c = ok ? Math.max(-1, Math.min(1, d / (na * nb))) : NaN;
+  $('ang').textContent = ok ? `${f(Math.acos(c) * 180 / Math.PI, 1)}°` : 'undefined (zero vector)';
+  $('prj').textContent = na > 1e-6 ? f(d / na) : '—';
+  $('cos').textContent = ok ? f(c, 3) : '—';
+  $('mk').style.left = ok ? `${(c + 1) * 50}%` : '50%';
+  for (const [id, v] of [['ax', a[0]], ['ay', a[1]], ['bx', b[0]], ['by', b[1]]])
+    if (document.activeElement !== $(id)) $(id).value = f(v, 1);
+}
+
+let drag = null;
+const toWorld = e => {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  const w = p.matrixTransform(svg.getScreenCTM().inverse());
+  const cl = v => Math.max(-5, Math.min(5, Math.round(v * 10) / 10));
+  return [cl(w.x), cl(-w.y)];
+};
+svg.addEventListener('pointerdown', e => {
+  const t = e.target.closest('.hd');
+  let k = t ? t.dataset.k : null;
+  if (!k) {
+    const w = toWorld(e), da = Math.hypot(w[0] - state.a[0], w[1] - state.a[1]), db = Math.hypot(w[0] - state.b[0], w[1] - state.b[1]);
+    k = da < db ? 'a' : 'b';
+    state[k] = w; draw(); save();
+  }
+  drag = k; svg.setPointerCapture(e.pointerId); e.preventDefault();
+});
+svg.addEventListener('pointermove', e => { if (!drag) return; state[drag] = toWorld(e); draw(); });
+const end = () => { if (drag) { drag = null; save(); } };
+svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+
+for (const [id, k, i] of [['ax', 'a', 0], ['ay', 'a', 1], ['bx', 'b', 0], ['by', 'b', 1]])
+  $(id).addEventListener('input', e => { const v = parseFloat(e.target.value); if (isFinite(v)) { state[k][i] = Math.max(-5, Math.min(5, v)); draw(); save(); } });
+
+$('presets').addEventListener('click', e => {
+  const p = e.target.dataset.p; if (!p) return;
+  const { a, b } = state;
+  if (p === 'same') state = { ...state, a: [3, 1], b: [1.5, 0.5] };
+  if (p === 'perp') state = { ...state, a: [3, 1], b: [-1, 3] };
+  if (p === 'opp') state = { ...state, a: [3, 1], b: [-1.5, -0.5] };
+  if (p === 'dbl') {
+    const s = Math.min(2, 5 / Math.max(Math.abs(b[0]), Math.abs(b[1]), 1e-9));
+    state = { ...state, b: [Math.round(b[0] * s * 10) / 10, Math.round(b[1] * s * 10) / 10] };
+    if (s < 2) state.b = [b[0] / 2, b[1] / 2].map(v => Math.round(v * 10) / 10);
+  }
+  draw(); save();
+});
+
+/* ---------- n dimensions ---------- */
+function nd() {
+  const pa = $('va').value.split(',').map(s => parseFloat(s)), pb = $('vb').value.split(',').map(s => parseFloat(s));
+  const tb = document.querySelector('#ndt tbody'), r = $('ndr');
+  if (pa.some(isNaN) || pb.some(isNaN) || pa.length !== pb.length) {
+    tb.innerHTML = ''; r.innerHTML = `<div><span>Check the lists</span>Both need the same count of numbers. Now: ${pa.length} and ${pb.length}.</div>`; return;
+  }
+  const pr = pa.map((x, i) => x * pb[i]), mx = Math.max(...pr.map(Math.abs), 1e-9);
+  tb.innerHTML = pr.map((p, i) => `<tr><td>${i + 1}</td><td>${f(pa[i])}</td><td>${f(pb[i])}</td><td>${f(p, 3)}</td><td class="bar"><div class="pbar${p < 0 ? ' neg' : ''}" style="width:${Math.abs(p) / mx * 100}%"></div></td></tr>`).join('');
+  const d = dot(pa, pb), na = norm(pa), nb = norm(pb), c = na && nb ? d / (na * nb) : NaN;
+  r.innerHTML = [['Dimensions', pa.length], ['a·b (sum of column)', f(d, 3)], ['|a|', f(na, 3)], ['|b|', f(nb, 3)], ['Cosine similarity', isNaN(c) ? '—' : f(c, 3)]]
+    .map(([k, v]) => `<div><span>${k}</span><b class="num">${v}</b></div>`).join('');
+}
+$('va').addEventListener('input', nd); $('vb').addEventListener('input', nd);
+
+/* ---------- mini search ---------- */
+const chunks = [
+  ['Reflowing solder on a cracked PCB joint', [0.8, 0.2, 0.4]],
+  ['Slow-cooked chicken karahi recipe', [-0.1, 0.9, -0.5]],
+  ['Carrying LiPo batteries on a plane', [0.6, -0.1, 0.8]],
+  ['Best chai stops on the motorway', [-0.2, 0.7, 0.7]],
+  ['Choosing a multimeter for beginners', [0.9, -0.2, -0.1]],
+  ['Train routes through the northern areas', [-0.3, 0.1, 0.9]]
+];
+function search() {
+  const q = state.q, nq = norm(q);
+  state.q.forEach((v, i) => { $('q' + i).value = v; $('o' + i).textContent = f(v); });
+  $('qv').textContent = `[${q.map(v => f(v)).join(', ')}]`;
+  const rows = chunks.map(([t, v]) => [t, v, nq ? dot(q, v) / (nq * norm(v)) : 0]).sort((x, y) => y[2] - x[2]);
+  $('rank').innerHTML = rows.map(([t, v, c], i) => {
+    const l = c >= 0 ? 50 : 50 + c * 50, w = Math.abs(c) * 50;
+    return `<li class="${i < 3 ? 'top' : ''}"><span class="small">${i + 1}</span><div><span class="t">${t}</span><span class="v">[${v.map(x => f(x, 1)).join(', ')}]</span><div class="track"><div class="fill" style="left:${l}%;width:${w}%"></div></div></div><span class="sc">${f(c, 3)}</span></li>`;
+  }).join('');
+}
+for (let i = 0; i < 3; i++) $('q' + i).addEventListener('input', e => { state.q[i] = parseFloat(e.target.value); search(); save(); });
+$('qp').addEventListener('click', e => { const q = e.target.dataset.q; if (!q) return; state.q = q.split(',').map(Number); search(); save(); });
+
+/* ---------- copy buttons ---------- */
+document.querySelectorAll('[data-c]').forEach(btn => btn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($(btn.dataset.c).textContent); btn.textContent = 'Copied'; }
+  catch { btn.textContent = 'Select and copy'; }
+  setTimeout(() => btn.textContent = 'Copy', 1800);
+}));
+
+/* ---------- keep state across reloads ---------- */
+function save() {}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => state);
+function start(d) {
+  if (d && Array.isArray(d.a) && Array.isArray(d.b) && Array.isArray(d.q)) state = { a: d.a, b: d.b, q: d.q };
+  draw(); nd(); search();
+}
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>

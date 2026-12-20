@@ -1,0 +1,52 @@
+# AI Mastery
+
+A ten-stage AI course, from math fundamentals to an offline agentic RAG system (agentRAG). Open-weight models and open-source tools only.
+
+**Site:** https://jamshaidtahiri.github.io/ai-mastery/
+
+| Stage | Topic |
+|---|---|
+| 1 | Math foundations |
+| 2 | Classical ML |
+| 3 | Neural networks and PyTorch |
+| 4 | CNNs, RNNs, attention, speech |
+| 5 | Transformers, LLMs and LLM engineering |
+| 6 | Reinforcement learning |
+| 7 | Knowledge graphs, ingestion and retrieval |
+| 8 | Agents and orchestration |
+| 9 | Edge and secure deployment |
+| 10 | Build agentRAG end to end |
+
+## What's here
+
+```
+index.html                    home page: the 10 stages, lessons and topics
+concept-map/index.html        interactive map of all 53 topics and their dependencies
+lessons/01-vectors/index.html lesson page (interactive, plain HTML/CSS/JS)
+notebooks/                    one Jupyter notebook per lesson, with ipywidgets slider labs
+assets/site.css               the shared top bar used by every page
+jupyterlite/requirements.txt  packages for the in-browser notebook lab
+.github/workflows/pages.yml   builds the lab and deploys the site to GitHub Pages
+```
+
+There is no build step for the pages themselves: every page is a static file you can open directly. The workflow only adds the JupyterLite lab under `/lab` when it deploys.
+
+## Ways to run a notebook
+
+- **Colab:** the "Open in Colab" badge on each lesson page, or `https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/<notebook>.ipynb`.
+- **In the browser, nothing installed:** the site's Notebook lab (JupyterLite, Python compiled to WebAssembly). The first start downloads the runtime.
+- **Locally:** `pip install jupyterlab numpy matplotlib ipywidgets plotly`, then `jupyter lab notebooks/`.
+- **Air-gapped:** on a connected machine `pip download jupyterlab numpy matplotlib ipywidgets plotly -d wheels`; carry `wheels/` and this repo across; then `pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets plotly`. The lesson pages and concept map also open straight from disk.
+
+## Adding a lesson
+
+1. Add the page as `lessons/NN-slug/index.html`. Link `../../assets/site.css` in the head and copy the `<nav class="am-top">` top bar from an existing lesson, adding the new lesson to the bar on every page.
+2. Add the notebook as `notebooks/lesson-NN-slug.ipynb`. Keep widget cells free of saved widget state so GitHub renders the file, and put the Colab badge in the first cell.
+3. On the lesson page, link the notebook three ways: the GitHub file, the Colab badge, and `../../lab/notebooks/index.html?path=lesson-NN-slug.ipynb`.
+4. In `concept-map/index.html`, mark the lesson's topics done in the `N` array (`"done"` plus the relative lesson link) and move `"next"` along.
+5. On `index.html`, add the lesson under its stage card and update the topic counts.
+6. Push to `main`. The workflow redeploys the site and rebuilds the lab.
+
+## GitHub Pages setup (once)
+
+Settings > Pages > Build and deployment > Source: **GitHub Actions**.
