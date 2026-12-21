@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glossary · AI Mastery</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--sl:light-dark(#56616d,#9ea9b4);--card:light-dark(#f6f7f9,#161c22);--line:light-dark(#e3e7eb,#262e37);--y:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:36px 0 10px;font-weight:800;letter-spacing:-.01em}
+.lede{color:var(--sl);max-width:66ch;font-size:17px;margin:0 0 18px}
+code,.eq{font-family:ui-monospace,"SF Mono",Consolas,monospace}
+
+.find{position:sticky;top:44px;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.find input{flex:1 1 260px;font:16px system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
+.find input:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+.az{display:flex;flex-wrap:wrap;gap:4px}.az a{padding:4px 8px;border-radius:4px;text-decoration:none;font-weight:700;font-size:14px;color:var(--sl)}.az a:hover{color:var(--ink);background:var(--card)}
+.count{color:var(--sl);font-size:14px}
+.list{display:grid;gap:14px;padding:18px 0 48px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;scroll-margin-top:120px}
+.term:target{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--y)}
+.term h2{font-size:20px;margin:0 0 2px}.term h2 a{text-decoration:none}
+.term p{margin:6px 0}.also{color:var(--sl);font-size:14px}
+.phys{border-left:3px solid var(--y);padding-left:10px}
+.meta{font-size:14px;color:var(--sl)}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--sl)}.chip:hover{border-color:var(--ink);color:var(--ink)}
+.empty{color:var(--sl)}
+</style>
+</head>
+<body>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../">AI Mastery</a><div class="am-links"><a href="../">Home</a><a href="../concept-map/">Concept map</a><a href="../lessons/01-vectors/">Lesson 1 · Vectors</a><a href="../glossary/" aria-current=page>Glossary</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></div></nav>
+<main class="wrap">
+<h1>Glossary</h1>
+<p class="lede">Every term the course introduces, with a plain definition, what it means in the real world, and the lesson where it first appears. It grows with each lesson. Link to a term with <code>glossary/#term-id</code>.</p>
+<div class="find">
+ <input id="q" type="search" placeholder="Filter terms, e.g. cosine, length, search" aria-label="Filter glossary terms">
+ <nav class="az" aria-label="Jump to letter"><a href="#L-A">A</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-N">N</a><a href="#L-P">P</a><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a></nav>
+ <span class="count" id="count" aria-live="polite"></span>
+</div>
+<div class="list" id="list">
+<article class="term" id="angle" data-text="angle between vectors θ the angle θ between two arrows drawn from the same point; cos θ = a·b / (|a| |b|). how far apart two directions are: 0° same way, 90° unrelated, 180° opposite. the rope angle when pulling a trolley; the sun&#x27;s angle on a panel.">
+ <h2><a href="#angle">Angle between vectors</a></h2>
+ <p class="also">Also called: θ</p>
+ <p>The angle θ between two arrows drawn from the same point; cos θ = a·b / (|a| |b|).</p>
+ <p class="phys"><b>What it means in the real world:</b> How far apart two directions are: 0° same way, 90° unrelated, 180° opposite. The rope angle when pulling a trolley; the sun&#x27;s angle on a panel.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#lab">Lesson 1 · Drag lab</a></p>
+ <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
+</article>
+<article class="term" id="cosine-distance" data-text="cosine distance 1 − cosine 1 − cos θ. zero for the same direction, 1 for unrelated, 2 for opposite. many vector databases report this instead of the similarity. the same alignment idea turned into a &#x27;how far apart&#x27; number, so smaller means more alike.">
+ <h2><a href="#cosine-distance">Cosine distance</a></h2>
+ <p class="also">Also called: 1 − cosine</p>
+ <p>1 − cos θ. Zero for the same direction, 1 for unrelated, 2 for opposite. Many vector databases report this instead of the similarity.</p>
+ <p class="phys"><b>What it means in the real world:</b> The same alignment idea turned into a &#x27;how far apart&#x27; number, so smaller means more alike.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/cheatsheet/">Lesson 1 · cheat sheet</a></p>
+ <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
+</article>
+<article class="term" id="cosine-similarity" data-text="cosine similarity cos θ, cosine score cos θ = a·b / (|a| |b|). ranges from −1 (opposite) through 0 (unrelated) to +1 (same direction). alignment only: do these point the same way, however big they are? use it when only the kind of thing matters (taste, topic, meaning), as recommenders and semantic search do.">
+ <h2><a href="#cosine-similarity">Cosine similarity</a></h2>
+ <p class="also">Also called: cos θ, cosine score</p>
+ <p>cos θ = a·b / (|a| |b|). Ranges from −1 (opposite) through 0 (unrelated) to +1 (same direction).</p>
+ <p class="phys"><b>What it means in the real world:</b> Alignment only: do these point the same way, however big they are? Use it when only the kind of thing matters (taste, topic, meaning), as recommenders and semantic search do.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#meaning">Lesson 1 · Real-world meaning</a></p>
+ <div class="rel"><a class="chip" href="#dot-product">Dot product</a> <a class="chip" href="#cosine-distance">Cosine distance</a> <a class="chip" href="#semantic-search">Semantic search</a></div>
+</article>
+<article class="term" id="dimension" data-text="dimension length of a vector, number of features how many numbers a vector holds. a pixel has 3; a small open embedding model gives 384. each dimension is one property you measure. beyond 3 you can no longer draw it, but the maths does not change.">
+ <h2><a href="#dimension">Dimension</a></h2>
+ <p class="also">Also called: length of a vector, number of features</p>
+ <p>How many numbers a vector holds. A pixel has 3; a small open embedding model gives 384.</p>
+ <p class="phys"><b>What it means in the real world:</b> Each dimension is one property you measure. Beyond 3 you can no longer draw it, but the maths does not change.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#nd">Lesson 1 · More dimensions</a></p>
+ <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#embedding">Embedding</a></div>
+</article>
+<article class="term" id="dot-product" data-text="dot product inner product, scalar product, a·b multiply matching entries and add them up: a·b = a₁b₁ + … + aₙbₙ = |a| |b| cos θ. how much of one thing acts along the other, scaled by both sizes. positive: they help each other; zero: no effect along each other; negative: they work against each other. work = force · displacement; a shop bill = quantities · prices.">
+ <h2><a href="#dot-product">Dot product</a></h2>
+ <p class="also">Also called: inner product, scalar product, a·b</p>
+ <p>Multiply matching entries and add them up: a·b = a₁b₁ + … + aₙbₙ = |a| |b| cos θ.</p>
+ <p class="phys"><b>What it means in the real world:</b> How much of one thing acts along the other, scaled by both sizes. Positive: they help each other; zero: no effect along each other; negative: they work against each other. Work = force · displacement; a shop bill = quantities · prices.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · The formulas</a></p>
+ <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a> <a class="chip" href="#projection">Projection</a> <a class="chip" href="#work">Work (physics)</a></div>
+</article>
+<article class="term" id="embedding" data-text="embedding embedding vector, vector representation a vector a model produces for a piece of text, an image or audio, so that similar meaning gives a high cosine similarity. a map position for meaning: &#x27;board resets when the motor starts&#x27; lands near manual sections about power and brown-outs. no single number has a readable meaning on its own.">
+ <h2><a href="#embedding">Embedding</a></h2>
+ <p class="also">Also called: embedding vector, vector representation</p>
+ <p>A vector a model produces for a piece of text, an image or audio, so that similar meaning gives a high cosine similarity.</p>
+ <p class="phys"><b>What it means in the real world:</b> A map position for meaning: &#x27;board resets when the motor starts&#x27; lands near manual sections about power and brown-outs. No single number has a readable meaning on its own.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · Mini search</a></p>
+ <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#dimension">Dimension</a></div>
+</article>
+<article class="term" id="norm" data-text="norm (length) magnitude, euclidean norm, l2 norm, |a| the length of a vector: |a| = √(a·a), the square root of the sum of squares. how big the thing is regardless of direction: the strength of a force, the speed in a velocity, how many films someone watched in total.">
+ <h2><a href="#norm">Norm (length)</a></h2>
+ <p class="also">Also called: magnitude, Euclidean norm, L2 norm, |a|</p>
+ <p>The length of a vector: |a| = √(a·a), the square root of the sum of squares.</p>
+ <p class="phys"><b>What it means in the real world:</b> How big the thing is regardless of direction: the strength of a force, the speed in a velocity, how many films someone watched in total.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · The formulas</a></p>
+ <div class="rel"><a class="chip" href="#unit-vector">Unit vector</a> <a class="chip" href="#dot-product">Dot product</a></div>
+</article>
+<article class="term" id="projection" data-text="projection shadow, component along the part of b that lies along a&#x27;s line. its signed length is (a·b)/|a|; the projection vector is (a·b)/(a·a) · a. the shadow b casts on a&#x27;s line. when you pull a trolley with a rope at an angle, the projection of your pull on the ground is the part that moves it.">
+ <h2><a href="#projection">Projection</a></h2>
+ <p class="also">Also called: shadow, component along</p>
+ <p>The part of b that lies along a&#x27;s line. Its signed length is (a·b)/|a|; the projection vector is (a·b)/(a·a) · a.</p>
+ <p class="phys"><b>What it means in the real world:</b> The shadow b casts on a&#x27;s line. When you pull a trolley with a rope at an angle, the projection of your pull on the ground is the part that moves it.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#lab">Lesson 1 · Drag lab</a></p>
+ <div class="rel"><a class="chip" href="#dot-product">Dot product</a> <a class="chip" href="#work">Work (physics)</a></div>
+</article>
+<article class="term" id="rag" data-text="rag (retrieval-augmented generation) retrieval + generation a system that first retrieves relevant chunks (by cosine similarity of embeddings) and then has a language model answer using them. like an engineer who looks up the right manual pages before answering. stage 7 builds the retrieval side; stage 10 builds the full offline agentrag.">
+ <h2><a href="#rag">RAG (retrieval-augmented generation)</a></h2>
+ <p class="also">Also called: retrieval + generation</p>
+ <p>A system that first retrieves relevant chunks (by cosine similarity of embeddings) and then has a language model answer using them.</p>
+ <p class="phys"><b>What it means in the real world:</b> Like an engineer who looks up the right manual pages before answering. Stage 7 builds the retrieval side; stage 10 builds the full offline agentRAG.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#returns">Lesson 1 · Where it returns</a></p>
+ <div class="rel"><a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#top-k">Top-k</a> <a class="chip" href="#embedding">Embedding</a></div>
+</article>
+<article class="term" id="semantic-search" data-text="semantic search vector search, similarity search, retrieval find the items whose embeddings have the highest cosine similarity to the query&#x27;s embedding, then keep the top k. searching by meaning rather than exact words: a question finds the right manual page even when it uses different words.">
+ <h2><a href="#semantic-search">Semantic search</a></h2>
+ <p class="also">Also called: vector search, similarity search, retrieval</p>
+ <p>Find the items whose embeddings have the highest cosine similarity to the query&#x27;s embedding, then keep the top k.</p>
+ <p class="phys"><b>What it means in the real world:</b> Searching by meaning rather than exact words: a question finds the right manual page even when it uses different words.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · Mini search</a></p>
+ <div class="rel"><a class="chip" href="#embedding">Embedding</a> <a class="chip" href="#top-k">Top-k</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
+</article>
+<article class="term" id="top-k" data-text="top-k k nearest neighbours (in search) keep only the k highest-scoring results after ranking. how much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model&#x27;s context.">
+ <h2><a href="#top-k">Top-k</a></h2>
+ <p class="also">Also called: k nearest neighbours (in search)</p>
+ <p>Keep only the k highest-scoring results after ranking.</p>
+ <p class="phys"><b>What it means in the real world:</b> How much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model&#x27;s context.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · Mini search</a></p>
+ <div class="rel"><a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
+</article>
+<article class="term" id="unit-vector" data-text="unit vector normalised vector, direction vector a vector of length 1, made by dividing by its norm: â = a / |a|. pure direction with the size removed, such as a compass heading or the direction a solar panel faces. two unit vectors&#x27; dot product is their cosine.">
+ <h2><a href="#unit-vector">Unit vector</a></h2>
+ <p class="also">Also called: normalised vector, direction vector</p>
+ <p>A vector of length 1, made by dividing by its norm: â = a / |a|.</p>
+ <p class="phys"><b>What it means in the real world:</b> Pure direction with the size removed, such as a compass heading or the direction a solar panel faces. Two unit vectors&#x27; dot product is their cosine.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · Mini search</a></p>
+ <div class="rel"><a class="chip" href="#norm">Norm (length)</a> <a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
+</article>
+<article class="term" id="vector" data-text="vector array, feature vector an ordered list of numbers. drawn as an arrow, it has a direction and a length. anything that needs several numbers to describe: a force, a velocity, a pixel colour (r, g, b), a sensor reading, or the meaning of a sentence as an embedding.">
+ <h2><a href="#vector">Vector</a></h2>
+ <p class="also">Also called: array, feature vector</p>
+ <p>An ordered list of numbers. Drawn as an arrow, it has a direction and a length.</p>
+ <p class="phys"><b>What it means in the real world:</b> Anything that needs several numbers to describe: a force, a velocity, a pixel colour (R, G, B), a sensor reading, or the meaning of a sentence as an embedding.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#lab">Lesson 1 · Drag lab</a></p>
+ <div class="rel"><a class="chip" href="#dimension">Dimension</a> <a class="chip" href="#norm">Norm (length)</a> <a class="chip" href="#embedding">Embedding</a></div>
+</article>
+<article class="term" id="work" data-text="work (physics) w = f·d the dot product of force and displacement: w = f·d = |f| |d| cos θ, measured in joules. only the part of a force along the motion does work: a 50 n pull at 60° over 10 m does 250 j, at 90° it does none.">
+ <h2><a href="#work">Work (physics)</a></h2>
+ <p class="also">Also called: W = F·d</p>
+ <p>The dot product of force and displacement: W = F·d = |F| |d| cos θ, measured in joules.</p>
+ <p class="phys"><b>What it means in the real world:</b> Only the part of a force along the motion does work: a 50 N pull at 60° over 10 m does 250 J, at 90° it does none.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#meaning">Lesson 1 · Real-world meaning</a></p>
+ <div class="rel"><a class="chip" href="#dot-product">Dot product</a> <a class="chip" href="#projection">Projection</a></div>
+</article>
+</div>
+<p class="empty" id="empty" hidden>No term matches. Try a shorter word.</p>
+</main>
+<script>
+{
+const terms=[...document.querySelectorAll('.term')], q=document.getElementById('q'), count=document.getElementById('count'), empty=document.getElementById('empty');
+// letter anchors: first term of each letter
+const seen=new Set();terms.forEach(t=>{const l=t.querySelector('h2').textContent.trim()[0].toUpperCase();if(!seen.has(l)){seen.add(l);const a=document.createElement('span');a.id='L-'+l;t.before(a)}});
+function filter(){const v=q.value.trim().toLowerCase();let n=0;terms.forEach(t=>{const show=!v||t.dataset.text.includes(v);t.hidden=!show;if(show)n++});count.textContent=n+' of '+terms.length+' terms';empty.hidden=n>0}
+q.addEventListener('input',filter);filter();
+}
+</script>
+</body>
+</html>

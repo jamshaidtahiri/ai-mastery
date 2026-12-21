@@ -23,6 +23,8 @@ A ten-stage AI course, from math fundamentals to an offline agentic RAG system (
 index.html                    home page: the 10 stages, lessons and topics
 concept-map/index.html        interactive map of all 53 topics and their dependencies
 lessons/01-vectors/index.html lesson page (interactive, plain HTML/CSS/JS)
+lessons/01-vectors/cheatsheet/ one-page printable summary of the lesson
+glossary/index.html           every term in the course, linkable by #term-id
 notebooks/                    one Jupyter notebook per lesson, with ipywidgets slider labs
 assets/site.css               the shared top bar used by every page
 jupyterlite/requirements.txt  packages for the in-browser notebook lab
@@ -40,13 +42,19 @@ There is no build step for the pages themselves: every page is a static file you
 
 ## Adding a lesson
 
-Every lesson explains the physical meaning of each concept (what the numbers stand for in the real world) and gives practical everyday examples, on the lesson page and in the notebook, not only the maths. Lesson 1's "Real-world meaning" section and notebook section 4b show the pattern.
+Every lesson carries these standing parts:
+
+- **Physical meaning and everyday examples** for each concept, on the lesson page and in the notebook, not only the maths (Lesson 1: "Real-world meaning" section, notebook section 4b).
+- **Glossary update:** every new term gets an entry in `glossary/index.html` (definition, what it means in the real world, the lesson section where it first appears, related terms), and the lesson page links its key terms to `../../glossary/#term-id`.
+- **Cheat sheet:** a one-page, printable summary at `lessons/NN-slug/cheatsheet/index.html` (formulas, physical meaning, values to remember, code, common mistakes, where it comes back), linked from the lesson's menu and the home page.
+- **Step-through animations** for the harder ideas (backpropagation, attention and similar): a play-pause view with Back and Next that moves one step at a time and works with the keyboard (Lesson 1: "Watch it compute").
+- **Edge corner, from stage 3 on:** run the lesson's model on a CPU or a small board, measure speed and memory, and show what quantisation changes.
 
 1. Add the page as `lessons/NN-slug/index.html`, including a real-world meaning section with everyday examples (and an interactive example where it fits). Link `../../assets/site.css` in the head and copy the `<nav class="am-top">` top bar from an existing lesson, adding the new lesson to the bar on every page.
 2. Add the notebook as `notebooks/lesson-NN-slug.ipynb`, with a runnable real-world examples section. Keep widget cells free of saved widget state so GitHub renders the file, and put the Colab badge in the first cell.
 3. On the lesson page, link the notebook three ways: the GitHub file, the Colab badge, and `../../lab/notebooks/index.html?path=lesson-NN-slug.ipynb`.
 4. In `concept-map/index.html`, mark the lesson's topics done in the `N` array (`"done"` plus the relative lesson link) and move `"next"` along.
-5. On `index.html`, add the lesson under its stage card and update the topic counts.
+5. On `index.html`, add the lesson and its cheat sheet under its stage card and update the topic counts. Add the new terms to `glossary/index.html`.
 6. Push to `main`. The workflow redeploys the site and rebuilds the lab.
 
 ## GitHub Pages setup (once)

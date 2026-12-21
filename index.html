@@ -33,6 +33,7 @@ h1{font-size:clamp(34px,5.5vw,56px);line-height:1.04;margin:0 0 12px;font-weight
 .lessons{list-style:none;margin:0 0 12px;padding:0}
 .lessons li{padding:10px 12px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
 .lessons a{font-weight:600}
+.lessons a.cs{font-weight:500;font-size:13px;margin-left:6px;color:var(--sl)}
 .lessons span{display:block;color:var(--sl);font-size:14px;margin-top:2px}
 .soon{color:var(--sl);font-size:14px;margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -49,7 +50,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--sl);font
 </style>
 </head>
 <body>
-<nav class="am-top" aria-label="Course"><a class="am-brand" href="">AI Mastery</a><div class="am-links"><a href="" aria-current=page>Home</a><a href="concept-map/">Concept map</a><a href="lessons/01-vectors/">Lesson 1 · Vectors</a><a href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></div></nav>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="">AI Mastery</a><div class="am-links"><a href="" aria-current=page>Home</a><a href="concept-map/">Concept map</a><a href="lessons/01-vectors/">Lesson 1 · Vectors</a><a href="glossary/">Glossary</a><a href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></div></nav>
 <main class="wrap">
 <section class="hero">
 <div>
@@ -63,6 +64,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--sl);font
 <section class="how">
 <div><h3>Lesson pages</h3><p>Each lesson is an interactive page: drag, slide and watch the maths change live.</p></div>
 <div><h3>Notebooks</h3><p>Every lesson has a notebook with slider labs. Open it in Colab, in the in-browser lab, or locally on an air-gapped machine.</p></div>
+<div><h3>Glossary and cheat sheets</h3><p>Every term in one <a href="glossary/">linked glossary</a>, and a one-page cheat sheet per lesson for quick revision.</p></div>
 <div><h3>Concept map</h3><p>All 53 topics and how they depend on each other, with the thread that runs from the dot product to agentRAG.</p></div>
 </section>
 
@@ -70,7 +72,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--sl);font
 <article class="stage active" id="stage-1">
  <header><span class="num">1</span><div><h2>Math foundations</h2><p class="meta">2 of 6 topics done</p></div></header>
  <div class="bar" aria-hidden="true"><i style="width:33%"></i></div>
- <ul class="lessons"><li><a href="lessons/01-vectors/"><b>Lesson 01:</b> Vectors and the dot product</a><span>Drag two vectors and watch dot product, angle and cosine move together; the maths behind every embedding search.</span></li></ul>
+ <ul class="lessons"><li><a href="lessons/01-vectors/"><b>Lesson 01:</b> Vectors and the dot product</a> <a class="cs" href="lessons/01-vectors/cheatsheet/">cheat sheet</a><span>Drag two vectors and watch dot product, angle and cosine move together; the maths behind every embedding search.</span></li></ul>
  <div class="chips"><a class="chip " href="concept-map/#prob">Probability</a><a class="chip " href="concept-map/#calculus">Calculus &amp; gradients</a><a class="chip " href="concept-map/#optim">Optimization</a><a class="chip done" href="concept-map/#vec">Vectors</a><a class="chip done" href="concept-map/#dot">Dot product &amp; cosine</a><a class="chip next" href="concept-map/#mat">Matrices</a></div>
 </article>
 <article class="stage" id="stage-2">

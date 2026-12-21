@@ -92,18 +92,36 @@ footer{color:var(--mute);font-size:14px}
 .cart .res div{background:var(--plane)}.cart .res b{font-size:20px;font-variant-numeric:tabular-nums}
 .ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .ex>div{background:var(--plane);padding:16px 18px;border-radius:6px}.ex p{margin:0}
+h3 a{text-decoration-thickness:1px}
+.stp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:12px}
+@media(max-width:820px){.stp{grid-template-columns:minmax(0,1fr)}}
+#stsvg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.stgrid{stroke:var(--grid);stroke-width:1}.staxis{stroke:var(--mute);stroke-width:1.5}
+.sa{stroke:var(--ink);stroke-width:3}.saf{fill:var(--ink)}.sb{stroke:var(--b);stroke-width:3}.sbf{fill:var(--b)}
+.stlab{font:600 14px system-ui,sans-serif}.sat{fill:var(--ink)}.sbt{fill:var(--b)}
+.stxa{stroke:var(--ink);stroke-width:6;opacity:.45}.stxb{stroke:var(--b);stroke-width:6;opacity:.6}
+.stshadow{stroke:var(--hi);stroke-width:10}.stdrop{stroke:var(--b);stroke-width:1.5;stroke-dasharray:5 4}
+.starc{fill:none;stroke:var(--mute);stroke-width:1.5}.stsmall{font:12px system-ui,sans-serif;fill:var(--mute)}
+.stctl{display:flex;flex-wrap:wrap;gap:8px}
+.stctl button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer}
+.stctl button.pri{background:var(--ink);color:var(--bg)}.stctl button:disabled{opacity:.4;cursor:default}
+.stcount{margin:12px 0 6px;font-size:15px;min-height:3em}
+.stlist{margin:0 0 8px;padding-left:22px;font-size:14px;color:var(--mute)}.stlist li{cursor:pointer;padding:2px 0}
+.stlist li.done{color:var(--ink)}.stlist li.on{color:var(--ink);font-weight:700}.stlist li:focus-visible{outline:2px solid var(--b)}
+#steq{white-space:normal}#steq mark{background:var(--hi);color:#111;padding:0 3px;border-radius:2px}
 </style>
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../">AI Mastery</a><div class="am-links"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../lessons/01-vectors/" aria-current=page>Lesson 1 · Vectors</a><a href="../../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></div></nav>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../">AI Mastery</a><div class="am-links"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../lessons/01-vectors/" aria-current=page>Lesson 1 · Vectors</a><a href="../../glossary/">Glossary</a><a href="../../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></div></nav>
 
 <header class="band">
  <div class="wrap">
   <div class="kicker">AI Mastery · Stage 1, Lesson 1</div>
   <h1>Vectors and the dot product</h1>
   <p class="lede">Drag the two arrows. Every number on the right is the same idea seen a different way: how much two vectors point the same direction.</p>
-  <nav class="nav scroll"><a href="#lab">Drag lab</a><a href="#formulas">The formulas</a><a href="#meaning">Real-world meaning</a><a href="#nd">More dimensions</a><a href="#search">Mini search</a><a href="#returns">Where it returns</a><a href="#code">Code it</a></nav>
+  <p class="small" id="keyterms" style="margin:4px 0 8px"><b>Key terms:</b> <a href="../../glossary/#vector">Vector</a> · <a href="../../glossary/#dot-product">Dot product</a> · <a href="../../glossary/#norm">Norm (length)</a> · <a href="../../glossary/#cosine-similarity">Cosine similarity</a> · <a href="../../glossary/#projection">Projection</a> · <a href="../../glossary/#embedding">Embedding</a> · <a href="../../glossary/#semantic-search">Semantic search</a> · <a href="../../glossary/#rag">RAG (retrieval-augmented generation)</a> &nbsp;|&nbsp; <a href="cheatsheet/"><b>One-page cheat sheet</b></a></p>
+  <nav class="nav scroll"><a href="#lab">Drag lab</a><a href="#formulas">The formulas</a><a href="#steps">Step-through</a><a href="#meaning">Real-world meaning</a><a href="#nd">More dimensions</a><a href="#search">Mini search</a><a href="#returns">Where it returns</a><a href="#code">Code it</a><a href="cheatsheet/">Cheat sheet</a></nav>
 
   <section class="lab" id="lab" aria-label="Vector drag lab">
    <svg id="plot" viewBox="-5.5 -5.5 11 11" role="img" aria-label="Grid with two draggable vectors a and b"></svg>
@@ -157,7 +175,26 @@ footer{color:var(--mute);font-size:14px}
     <div class="eq">cos θ = a·b / (|a| |b|)</div>
    </div>
   </div>
-  <p>A vector is just a list of numbers that describes something. A pixel is three numbers (red, green, blue). A word or a paragraph, run through an embedding model, becomes a few hundred numbers. The length is <code>|a| = √(a·a)</code>, and the highlighted segment in the lab is the projection, the shadow b casts on a’s line: <code>(a·b)/|a|</code> long.</p>
+  <p>A vector is just a list of numbers that describes something. A pixel is three numbers (red, green, blue). A word or a paragraph, run through an <a href="../../glossary/#embedding">embedding model</a>, becomes a few hundred numbers. The length is <code>|a| = √(a·a)</code>, and the highlighted segment in the lab is the <a href="../../glossary/#projection">projection</a>, the shadow b casts on a’s line: <code>(a·b)/|a|</code> long.</p>
+  <div class="stepper" id="steps">
+   <h3 style="margin-top:26px">Watch it compute, one step at a time</h3>
+   <p>The same a = (3, 1) and b = (1, 2.5) as the drag lab. Press Play, or step with Back and Next, to see the dot product built item by item and the projection form.</p>
+   <div class="stp">
+    <svg id="stsvg" viewBox="0 0 420 320" role="img" aria-label="Step-through of the dot product of a = (3, 1) and b = (1, 2.5)"></svg>
+    <div>
+     <div class="stctl" role="group" aria-label="Step controls">
+      <button id="stback" aria-label="Previous step">Back</button>
+      <button id="stplay" class="pri" aria-label="Play">Play</button>
+      <button id="stnext" aria-label="Next step">Next</button>
+      <button id="streset" aria-label="Start again">Start again</button>
+     </div>
+     <div class="stcount" id="stcount" aria-live="polite"></div>
+     <ol class="stlist" id="stlist"></ol>
+     <div class="eq" id="steq"></div>
+    </div>
+   </div>
+  </div>
+
  </div>
 </section>
 
@@ -166,12 +203,12 @@ footer{color:var(--mute);font-size:14px}
   <h2>What the numbers mean in the real world</h2>
   <div class="cols">
    <div>
-    <h3>Dot product: how much goes the same way</h3>
+    <h3><a href="../../glossary/#dot-product">Dot product</a>: how much goes the same way</h3>
     <p>Take the shadow of <b>b</b> on <b>a</b>’s line, then multiply by the length of <b>a</b>. So a·b measures <em>how much of one thing acts along the other</em>, scaled by how big both are.</p>
     <p>Its sign tells you whether they help or fight: positive means they push the same way, zero means one has no effect along the other, negative means they push against each other.</p>
    </div>
    <div>
-    <h3>Cosine similarity: alignment only</h3>
+    <h3><a href="../../glossary/#cosine-similarity">Cosine similarity</a>: alignment only</h3>
     <p>Cosine throws the sizes away and keeps only the direction. It answers “do these point the same way?”, no matter how long they are. +1 is the same direction, 0 is unrelated (at right angles), −1 is the opposite direction.</p>
     <p>Use the dot product when size matters (energy, money, power). Use cosine when only the kind of thing matters (taste, topic, meaning).</p>
    </div>
@@ -233,7 +270,7 @@ footer{color:var(--mute);font-size:14px}
     <div class="sl"><label for="q0">electronics</label><input type="range" id="q0" min="-1" max="1" step="0.05"><output id="o0"></output></div>
     <div class="sl"><label for="q1">food</label><input type="range" id="q1" min="-1" max="1" step="0.05"><output id="o1"></output></div>
     <div class="sl"><label for="q2">travel</label><input type="range" id="q2" min="-1" max="1" step="0.05"><output id="o2"></output></div>
-    <p class="small" style="margin-top:12px">Query vector: <span class="num" id="qv"></span>. The three highlighted chunks are what a RAG system would hand to the language model (top k = 3).</p>
+    <p class="small" style="margin-top:12px">Query vector: <span class="num" id="qv"></span>. The three highlighted chunks are what a <a href="../../glossary/#rag">RAG system</a> would hand to the language model (top k = 3).</p>
     <p class="small">Sample data: hand-made 3-number vectors with readable dimensions. A real open embedding model such as all-MiniLM-L6-v2 gives 384 numbers per chunk, and no single dimension has a readable meaning.</p>
    </div>
    <ol class="rank" id="rank"></ol>
@@ -483,6 +520,91 @@ function draw() {
 }
 ang.addEventListener('input', draw); frc.addEventListener('input', draw);
 draw();
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const svg = $('stsvg'), list = $('stlist'), eq = $('steq'), count = $('stcount');
+const S = 70, OX = 40, OY = 290;                       // px per unit, origin
+const X = x => OX + x * S, Y = y => OY - y * S;
+const a = [3, 1], b = [1, 2.5];
+const dot = a[0] * b[0] + a[1] * b[1];                   // 5.5
+const na = Math.hypot(...a), nb = Math.hypot(...b);
+const k = dot / (a[0] * a[0] + a[1] * a[1]);             // projection scale
+const p = [k * a[0], k * a[1]];
+const cos = dot / (na * nb), th = Math.acos(cos) * 180 / Math.PI;
+const f = (v, d = 2) => v.toFixed(d);
+const STEPS = [
+ ['Two vectors', 'Start with a = (3, 1) and b = (1, 2.5), both drawn from the same point.', 'a·b = ?'],
+ ['Multiply the x parts', 'Line the lists up. The first entries are 3 and 1: 3 × 1 = 3.', 'a·b = <mark>3×1</mark> + 1×2.5 = 3 + …'],
+ ['Multiply the y parts', 'The second entries are 1 and 2.5: 1 × 2.5 = 2.5.', 'a·b = 3×1 + <mark>1×2.5</mark> = 3 + 2.5'],
+ ['Add them up', 'The dot product is the sum of those products.', `a·b = 3 + 2.5 = <mark>${dot}</mark>`],
+ ['Measure the lengths', `Each length is the square root of a vector dotted with itself: |a| = √10 ≈ ${f(na)}, |b| = √7.25 ≈ ${f(nb)}.`, `|a| = ${f(na)}   |b| = ${f(nb)}`],
+ ['Drop the shadow', 'Shine a light straight down onto a’s line. The shadow b casts there is its projection.', `shadow of b on a = a·b / |a| = ${dot} / ${f(na)} = <mark>${f(dot / na)}</mark>`],
+ ['Shadow × length = dot product', 'Multiply the shadow’s length by a’s length and you get the dot product back: the second way to see the same number.', `${f(dot / na)} × ${f(na)} = <mark>${f(dot / na * na, 1)}</mark> = a·b`],
+ ['Divide out the lengths', 'Divide by both lengths and only the direction is left: the cosine of the angle between them.', `cos θ = ${dot} / (${f(na)} × ${f(nb)}) = <mark>${f(cos, 3)}</mark>, θ = ${f(th, 1)}°`],
+];
+list.innerHTML = STEPS.map(s => `<li>${s[0]}</li>`).join('');
+const items = [...list.children];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let step = 0, playing = false, timer = null, anim = null;
+
+function arrow(v, cls, label, lx = 8, ly = -8) {
+  return `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(v[0])}" y2="${Y(v[1])}" class="${cls}" marker-end="url(#sm-${cls})"/>` +
+         `<text x="${X(v[0]) + lx}" y="${Y(v[1]) + ly}" class="stlab ${cls}t">${label}</text>`;
+}
+function draw(t = 1) {
+  let h = `<defs>${['sa', 'sb'].map(c => `<marker id="sm-${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="${c}f"/></marker>`).join('')}</defs>`;
+  for (let i = 0; i <= 5; i++) h += `<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(3.8)}" class="stgrid"/>`;
+  for (let i = 0; i <= 3; i++) h += `<line x1="${X(0)}" y1="${Y(i)}" x2="${X(5.2)}" y2="${Y(i)}" class="stgrid"/>`;
+  h += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(5.3)}" y2="${Y(0)}" class="staxis"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(3.9)}" class="staxis"/>`;
+  if (step === 1) h += `<line x1="${X(0)}" y1="${Y(0) + 10}" x2="${X(a[0])}" y2="${Y(0) + 10}" class="stxa"/><line x1="${X(0)}" y1="${Y(0) + 18}" x2="${X(b[0])}" y2="${Y(0) + 18}" class="stxb"/><text x="${X(a[0]) + 6}" y="${Y(0) + 14}" class="stsmall">3 and 1</text>`;
+  if (step === 2) h += `<line x1="${X(0) - 10}" y1="${Y(0)}" x2="${X(0) - 10}" y2="${Y(a[1])}" class="stxa"/><line x1="${X(0) - 18}" y1="${Y(0)}" x2="${X(0) - 18}" y2="${Y(b[1])}" class="stxb"/>`;
+  if (step >= 5) {
+    const q = [b[0] + (p[0] - b[0]) * t, b[1] + (p[1] - b[1]) * t];      // falling point
+    const s = [p[0] * t, p[1] * t];                                       // growing shadow
+    h += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(step >= 6 ? p[0] : s[0])}" y2="${Y(step >= 6 ? p[1] : s[1])}" class="stshadow"/>`;
+    h += `<line x1="${X(b[0])}" y1="${Y(b[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" class="stdrop"/>`;
+    if (t === 1) h += `<text x="${X(p[0]) + 6}" y="${Y(p[1]) + 22}" class="stsmall">shadow ${f(dot / na)}</text>`;
+  }
+  if (step === 7) {
+    const r = 0.7, a0 = Math.atan2(a[1], a[0]), a1 = Math.atan2(b[1], b[0]);
+    h += `<path d="M${X(r * Math.cos(a0))} ${Y(r * Math.sin(a0))} A${r * S} ${r * S} 0 0 0 ${X(r * Math.cos(a1))} ${Y(r * Math.sin(a1))}" class="starc"/><text x="${X(0.55)}" y="${Y(0.62)}" class="stsmall">θ</text>`;
+  }
+  h += arrow(a, 'sa', step >= 4 ? `a  |a|=${f(na)}` : 'a = (3, 1)');
+  h += arrow(b, 'sb', step >= 4 ? `b  |b|=${f(nb)}` : 'b = (1, 2.5)', 6, -6);
+  svg.innerHTML = h;
+}
+function show(n, animate = true) {
+  step = Math.max(0, Math.min(STEPS.length - 1, n));
+  items.forEach((li, i) => { li.classList.toggle('on', i === step); li.classList.toggle('done', i < step); });
+  eq.innerHTML = STEPS[step][2];
+  count.textContent = `Step ${step + 1} of ${STEPS.length}: ${STEPS[step][1]}`;
+  cancelAnimationFrame(anim);
+  if (step === 5 && animate && !reduce) {
+    const t0 = performance.now();
+    const tick = now => { const t = Math.min(1, (now - t0) / 900); draw(1 - Math.pow(1 - t, 3)); if (t < 1) anim = requestAnimationFrame(tick); };
+    anim = requestAnimationFrame(tick);
+  } else draw(1);
+  $('stback').disabled = step === 0;
+  $('stnext').disabled = step === STEPS.length - 1;
+}
+function setPlay(on) {
+  playing = on; clearInterval(timer);
+  $('stplay').textContent = on ? 'Pause' : 'Play';
+  $('stplay').setAttribute('aria-label', on ? 'Pause' : 'Play');
+  if (on) {
+    if (step === STEPS.length - 1) show(0);
+    timer = setInterval(() => { if (step >= STEPS.length - 1) setPlay(false); else show(step + 1); }, 2600);
+  }
+}
+$('stplay').onclick = () => setPlay(!playing);
+$('stnext').onclick = () => { setPlay(false); show(step + 1); };
+$('stback').onclick = () => { setPlay(false); show(step - 1); };
+$('streset').onclick = () => { setPlay(false); show(0); };
+items.forEach((li, i) => { li.tabIndex = 0; li.onclick = () => { setPlay(false); show(i); }; li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPlay(false); show(i); } }; });
+show(0, false);
 }
 </script>
 </body>
