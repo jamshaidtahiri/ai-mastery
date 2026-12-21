@@ -36,7 +36,7 @@ pre{margin:0;font-size:13px;line-height:1.5;background:var(--bg);padding:10px;bo
 <p class="lede">Vectors, the dot product and cosine similarity on one page, for a quick look before the next lesson or a paper. Prints on one sheet.</p>
 <div class="top"><button class="btn p" onclick="window.print()">Print or save as PDF</button><a class="btn" href="../">Open the full lesson</a><a class="btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-01-vectors.ipynb">Notebook in Colab</a><a class="btn" href="../../../glossary/">Glossary</a></div>
 <div class="grid">
- <section class="box wide"><h2>The big idea</h2><p>A <a href="../../../glossary/#vector">Vector</a> is a list of numbers, an arrow with a direction and a length. The <a href="../../../glossary/#dot-product">Dot product</a> measures how much two vectors act along each other; <a href="../../../glossary/#cosine-similarity">Cosine similarity</a> keeps only whether they point the same way. Search, neurons and attention are all built on it.</p></section>
+ <section class="box wide"><h2>The big idea</h2><p>A <a href="../../../glossary/#vector">vector</a> is a list of numbers, an arrow with a direction and a length. The <a href="../../../glossary/#dot-product">dot product</a> measures how much two vectors act along each other; <a href="../../../glossary/#cosine-similarity">cosine similarity</a> keeps only whether they point the same way. Search, neurons and attention are all built on it.</p></section>
  <section class="box"><h2>Formulas</h2><table>
   <tr><td>Dot product</td><td class="eq">a·b = Σ aᵢbᵢ = |a||b| cos θ</td></tr>
   <tr><td><a href="../../../glossary/#norm">Length</a></td><td class="eq">|a| = √(a·a)</td></tr>
@@ -64,7 +64,7 @@ pre{margin:0;font-size:13px;line-height:1.5;background:var(--bg);padding:10px;bo
   <li>20 km/h wind 60° off your nose: 10 km/h headwind.</li>
   <li>Same film taste, different amount: cosine 0.999 even when the dot product looks small.</li>
   <li>Shop bill = quantities · prices.</li>
-  <li><a href="../../../glossary/#semantic-search">Semantic search</a>: rank manual sections by cosine to the fault description, keep the <a href="../../../glossary/#top-k">Top-k</a>.</li>
+  <li><a href="../../../glossary/#semantic-search">Semantic search</a>: rank manual sections by cosine to the fault description, keep the <a href="../../../glossary/#top-k">top k</a>.</li>
  </ul></section>
  <section class="box"><h2>NumPy</h2><pre>a @ b                         # dot product
 np.linalg.norm(a)             # length
