@@ -40,8 +40,10 @@ There is no build step for the pages themselves: every page is a static file you
 
 ## Adding a lesson
 
-1. Add the page as `lessons/NN-slug/index.html`. Link `../../assets/site.css` in the head and copy the `<nav class="am-top">` top bar from an existing lesson, adding the new lesson to the bar on every page.
-2. Add the notebook as `notebooks/lesson-NN-slug.ipynb`. Keep widget cells free of saved widget state so GitHub renders the file, and put the Colab badge in the first cell.
+Every lesson explains the physical meaning of each concept (what the numbers stand for in the real world) and gives practical everyday examples, on the lesson page and in the notebook, not only the maths. Lesson 1's "Real-world meaning" section and notebook section 4b show the pattern.
+
+1. Add the page as `lessons/NN-slug/index.html`, including a real-world meaning section with everyday examples (and an interactive example where it fits). Link `../../assets/site.css` in the head and copy the `<nav class="am-top">` top bar from an existing lesson, adding the new lesson to the bar on every page.
+2. Add the notebook as `notebooks/lesson-NN-slug.ipynb`, with a runnable real-world examples section. Keep widget cells free of saved widget state so GitHub renders the file, and put the Colab badge in the first cell.
 3. On the lesson page, link the notebook three ways: the GitHub file, the Colab badge, and `../../lab/notebooks/index.html?path=lesson-NN-slug.ipynb`.
 4. In `concept-map/index.html`, mark the lesson's topics done in the `N` array (`"done"` plus the relative lesson link) and move `"next"` along.
 5. On `index.html`, add the lesson under its stage card and update the topic counts.

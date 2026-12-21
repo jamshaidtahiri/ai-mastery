@@ -82,6 +82,16 @@ td.bar{width:40%;text-align:left}
 footer{color:var(--mute);font-size:14px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 .nbbtn{display:inline-block;font-weight:600}
+.cart{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:12px}
+@media(max-width:820px){.cart{grid-template-columns:minmax(0,1fr)}}
+#cartsvg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.cg{stroke:var(--mute);stroke-width:2}.cbox{fill:var(--plane);stroke:var(--ink);stroke-width:2}.cwh{fill:var(--ink)}
+.cuse{stroke:var(--hi);stroke-width:12}.cdash{stroke:var(--b);stroke-width:1.5;stroke-dasharray:5 4}
+.crope{stroke:var(--b);stroke-width:3;color:var(--b)}.carc{fill:none;stroke:var(--mute)}
+.clab{font-size:13px;fill:var(--ink);font-family:system-ui,sans-serif}
+.cart .res div{background:var(--plane)}.cart .res b{font-size:20px;font-variant-numeric:tabular-nums}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.ex>div{background:var(--plane);padding:16px 18px;border-radius:6px}.ex p{margin:0}
 </style>
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
@@ -93,7 +103,7 @@ footer{color:var(--mute);font-size:14px}
   <div class="kicker">AI Mastery · Stage 1, Lesson 1</div>
   <h1>Vectors and the dot product</h1>
   <p class="lede">Drag the two arrows. Every number on the right is the same idea seen a different way: how much two vectors point the same direction.</p>
-  <nav class="nav scroll"><a href="#lab">Drag lab</a><a href="#formulas">The formulas</a><a href="#nd">More dimensions</a><a href="#search">Mini search</a><a href="#returns">Where it returns</a><a href="#code">Code it</a></nav>
+  <nav class="nav scroll"><a href="#lab">Drag lab</a><a href="#formulas">The formulas</a><a href="#meaning">Real-world meaning</a><a href="#nd">More dimensions</a><a href="#search">Mini search</a><a href="#returns">Where it returns</a><a href="#code">Code it</a></nav>
 
   <section class="lab" id="lab" aria-label="Vector drag lab">
    <svg id="plot" viewBox="-5.5 -5.5 11 11" role="img" aria-label="Grid with two draggable vectors a and b"></svg>
@@ -151,7 +161,52 @@ footer{color:var(--mute);font-size:14px}
  </div>
 </section>
 
-<section class="band" id="nd">
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>What the numbers mean in the real world</h2>
+  <div class="cols">
+   <div>
+    <h3>Dot product: how much goes the same way</h3>
+    <p>Take the shadow of <b>b</b> on <b>a</b>’s line, then multiply by the length of <b>a</b>. So a·b measures <em>how much of one thing acts along the other</em>, scaled by how big both are.</p>
+    <p>Its sign tells you whether they help or fight: positive means they push the same way, zero means one has no effect along the other, negative means they push against each other.</p>
+   </div>
+   <div>
+    <h3>Cosine similarity: alignment only</h3>
+    <p>Cosine throws the sizes away and keeps only the direction. It answers “do these point the same way?”, no matter how long they are. +1 is the same direction, 0 is unrelated (at right angles), −1 is the opposite direction.</p>
+    <p>Use the dot product when size matters (energy, money, power). Use cosine when only the kind of thing matters (taste, topic, meaning).</p>
+   </div>
+  </div>
+
+  <h3 style="margin-top:28px">Try it: pull a trolley with a rope</h3>
+  <p>You pull a loaded trolley 10 m along flat ground. Only the part of your pull that lies along the ground moves it; the rest just lifts the rope. That useful part is the dot product of your force with the direction of travel.</p>
+  <div class="cart">
+   <svg id="cartsvg" viewBox="0 0 420 220" role="img" aria-label="A trolley pulled by a rope at an angle; the pull is split into a part along the ground and a part going up"></svg>
+   <div>
+    <div class="sl"><label for="cang">Rope angle</label><input type="range" id="cang" min="0" max="90" step="1" value="60"><output id="cango"></output></div>
+    <div class="sl"><label for="cf">Pull force</label><input type="range" id="cf" min="10" max="100" step="5" value="50"><output id="cfo"></output></div>
+    <div class="res">
+     <div><span>Useful pull along the ground, F cos θ</span><b id="cuse"></b></div>
+     <div><span>Wasted pull upward, F sin θ</span><b id="cwaste"></b></div>
+     <div><span>Work done over 10 m, F·d</span><b id="cwork"></b></div>
+     <div><span>cos θ, the share that counts</span><b id="ccos"></b></div>
+    </div>
+    <p class="small">Set the angle to 60°: exactly half your effort moves the trolley, because cos 60° = 0.5. At 90° you only lift, and the trolley does not move at all.</p>
+   </div>
+  </div>
+
+  <h3 style="margin-top:28px">Where you meet it every day</h3>
+  <div class="ex">
+   <div><h3>Solar panel angle</h3><p>A panel collects power in proportion to the cosine of the angle between the sun’s rays and the panel’s face direction. A 320 W panel facing the sun gives about 160 W when the sun is 60° off, and almost nothing near sunset. That is why trackers turn panels toward the sun.</p></div>
+   <div><h3>Wind on a run or a drone</h3><p>Only the part of the wind along your direction slows you down: headwind = wind · your unit direction. A 20 km/h wind from 60° off your nose costs you 10 km/h, the same sum as the trolley.</p></div>
+   <div><h3>Camera or antenna pointing</h3><p>How well a camera, antenna or flashlight points at a target is the cosine between its axis and the direction to the target. 1 means dead on; a gimbal or tracker keeps that number near 1.</p></div>
+   <div><h3>Same taste, different amount</h3><p>Ali watched 40 action, 2 romance and 10 sci-fi films; Sara watched 4, 0 and 1. Their dot product is just 170, but their cosine is 0.999: same taste, Ali simply watches more. A romance fan (2, 30, 1) gets a dot product of 150 with Ali, almost as high, but a cosine of only 0.12. That is why recommenders use cosine.</p></div>
+   <div><h3>Finding the right manual page</h3><p>Turn a fault description (“board resets when the motor starts”) and every section of a repair manual into embedding vectors. The sections with the highest cosine to the question are the ones to read first. This is exactly the retrieval step of a RAG system.</p></div>
+   <div><h3>A shop’s bill</h3><p>Quantities (3, 2, 1) of bread, milk and eggs dotted with prices (60, 120, 300) gives 3·60 + 2·120 + 1·300 = 720: the dot product is the total bill. Here size matters, so you use the dot product, not cosine.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band plane" id="nd">
  <div class="wrap">
   <h2>The same maths in any number of dimensions</h2>
   <p>You can’t draw 6 or 384 axes, but the recipe never changes: multiply pairs, add, divide by lengths. Edit either list (comma-separated, same count).</p>
@@ -164,7 +219,7 @@ footer{color:var(--mute);font-size:14px}
  </div>
 </section>
 
-<section class="band plane" id="search">
+<section class="band" id="search">
  <div class="wrap">
   <h2>Mini semantic search: rank chunks by cosine</h2>
   <p>Each chunk of text has a vector. The query gets one too. Retrieval simply sorts chunks by cosine similarity to the query and keeps the top few. Move the sliders, or pick a query.</p>
@@ -186,7 +241,7 @@ footer{color:var(--mute);font-size:14px}
  </div>
 </section>
 
-<section class="band" id="returns">
+<section class="band plane" id="returns">
  <div class="wrap">
   <h2>The dot product comes back in every stage</h2>
   <div class="steps">
@@ -197,7 +252,7 @@ footer{color:var(--mute);font-size:14px}
  </div>
 </section>
 
-<section class="band plane" id="code">
+<section class="band" id="code">
  <div class="wrap">
   <h2>Code it in the notebook</h2>
   <div class="cols">
@@ -223,7 +278,7 @@ jupyter lab lesson-01-vectors.ipynb</code></pre>
  </div>
 </section>
 
-<footer class="band">
+<footer class="band plane">
  <div class="wrap">
   <p>Next, lesson 2: matrices, and why a whole neural network layer is one matrix multiply. See where this lesson leads on the <a href="../../concept-map/#dot">concept map</a>.</p>
  </div>
@@ -394,6 +449,40 @@ function start(d) {
   draw(); nd(); search();
 }
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const svg = $('cartsvg'), ang = $('cang'), frc = $('cf');
+const D = 10;  // metres travelled
+function draw() {
+  const t = +ang.value, F = +frc.value, r = t * Math.PI / 180;
+  const c = Math.cos(r), s = Math.sin(r);
+  const use = F * c, waste = F * s;
+  const x0 = 200, y0 = 150, L = 1.7 * F;            // rope start, arrow length in px
+  const x1 = x0 + L * c, y1 = y0 - L * s;
+  svg.innerHTML = `
+   <defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+   <line x1="10" y1="190" x2="410" y2="190" class="cg"/>
+   <rect x="80" y="125" width="120" height="50" rx="4" class="cbox"/>
+   <circle cx="105" cy="182" r="8" class="cwh"/><circle cx="175" cy="182" r="8" class="cwh"/>
+   <line x1="${x0}" y1="${y0}" x2="${x0 + L * c}" y2="${y0}" class="cuse"/>
+   <line x1="${x0 + L * c}" y1="${y0}" x2="${x1}" y2="${y1}" class="cdash"/>
+   <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" class="crope" marker-end="url(#ca)"/>
+   <text x="${Math.min(x1 + 6, 330)}" y="${Math.max(y1 - 6, 14)}" class="clab">F = ${F} N</text>
+   <text x="${x0 + 4}" y="${y0 + 22}" class="clab">along ground ${use.toFixed(1)} N</text>
+   <path d="M${x0 + 34} ${y0} A34 34 0 0 0 ${x0 + 34 * c} ${y0 - 34 * s}" class="carc"/>
+   <text x="${x0 + 40}" y="${y0 - 8}" class="clab">θ</text>`;
+  $('cango').textContent = t + '°';
+  $('cfo').textContent = F + ' N';
+  $('cuse').textContent = use.toFixed(1) + ' N';
+  $('cwaste').textContent = waste.toFixed(1) + ' N';
+  $('cwork').textContent = Math.round(use * D) + ' J';
+  $('ccos').textContent = c.toFixed(3);
+}
+ang.addEventListener('input', draw); frc.addEventListener('input', draw);
+draw();
 }
 </script>
 </body>
