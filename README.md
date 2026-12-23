@@ -4,6 +4,8 @@ A ten-stage AI course, from math fundamentals to an offline agentic RAG system (
 
 **Site:** https://jamshaidtahiri.github.io/ai-mastery/
 
+See [sources/](https://jamshaidtahiri.github.io/ai-mastery/sources/) for the reading list per stage.
+
 | Stage | Topic |
 |---|---|
 | 1 | Math foundations |
@@ -25,6 +27,7 @@ concept-map/index.html        interactive map of all 53 topics and their depende
 lessons/01-vectors/index.html lesson page (interactive, plain HTML/CSS/JS)
 lessons/01-vectors/cheatsheet/ one-page printable summary of the lesson
 glossary/index.html           every term in the course, linkable by #term-id
+sources/index.html            the 12 core books and papers, mapped chapter by chapter to each stage
 notebooks/                    one Jupyter notebook per lesson, with ipywidgets slider labs
 assets/site.css               the shared top bar used by every page
 jupyterlite/requirements.txt  packages for the in-browser notebook lab
@@ -49,6 +52,8 @@ Every lesson carries these standing parts:
 - **Cheat sheet:** a one-page, printable summary at `lessons/NN-slug/cheatsheet/index.html` (formulas, physical meaning, values to remember, code, common mistakes, where it comes back), linked from the lesson's menu and the home page.
 - **Step-through animations** for the harder ideas (backpropagation, attention and similar): a play-pause view with Back and Next that moves one step at a time and works with the keyboard (Lesson 1: "Watch it compute").
 - **Edge corner, from stage 3 on:** run the lesson's model on a CPU or a small board, measure speed and memory, and show what quantisation changes.
+- **Paper walk-through, from stage 5 on:** each key paper gets a walk-through page and a re-implementation notebook (stage 5: Attention Is All You Need; stage 7: ColBERTv2, PLAID, GraphRAG; stage 8: Self-RAG, CRAG). See `sources/`.
+- **Readings:** the lesson names the chapter or paper section to read beside it, from the stage's list on `sources/`. Where a book uses a paid API or cloud service, the lesson uses an open-weight model or open-source tool instead.
 
 1. Add the page as `lessons/NN-slug/index.html`, including a real-world meaning section with everyday examples (and an interactive example where it fits). Link `../../assets/site.css` in the head and copy the `<nav class="am-top">` top bar from an existing lesson, adding the new lesson to the bar on every page.
 2. Add the notebook as `notebooks/lesson-NN-slug.ipynb`, with a runnable real-world examples section. Keep widget cells free of saved widget state so GitHub renders the file, and put the Colab badge in the first cell.
@@ -56,6 +61,7 @@ Every lesson carries these standing parts:
 4. In `concept-map/index.html`, mark the lesson's topics done in the `N` array (`"done"` plus the relative lesson link) and move `"next"` along.
 5. On `index.html`, add the lesson and its cheat sheet under its stage card and update the topic counts. Add the new terms to `glossary/index.html`.
 6. Push to `main`. The workflow redeploys the site and rebuilds the lab.
+7. Keep the permanent copies in step: put the notebook in the lesson's Google Drive folder (AI Learning > Lesson NN) so it opens in Colab, and add a lesson sub-page under the AI Mastery page in Notion linking the lesson page, cheat sheet, notebook (repo, Colab, Drive) and readings.
 
 ## GitHub Pages setup (once)
 
