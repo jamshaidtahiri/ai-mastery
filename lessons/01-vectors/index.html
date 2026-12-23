@@ -282,9 +282,9 @@ h3 a{text-decoration-thickness:1px}
  <div class="wrap">
   <h2>The dot product comes back in every stage</h2>
   <div class="steps">
-   <div><div class="st">Stage 3 · neural networks</div><h3>A neuron</h3><div class="eq">out = w·x + b</div><p>Inputs dotted with learned weights, plus a bias. Lesson 2 stacks many of these into a matrix.</p></div>
-   <div><div class="st">Stage 5 · transformers</div><h3>Attention scores</h3><div class="eq">score = q·k / √d</div><p>Each token’s query is dotted with every other token’s key to decide what to pay attention to.</p></div>
-   <div><div class="st">Stage 7 · RAG</div><h3>Retrieval</h3><div class="eq">rank by cos(q, chunk)</div><p>Exactly the mini search above, over thousands of chunks stored in a local vector index.</p></div>
+   <div><div class="st">Stage 4 · neural networks</div><h3>A neuron</h3><div class="eq">out = w·x + b</div><p>Inputs dotted with learned weights, plus a bias. Lesson 2 stacks many of these into a matrix.</p></div>
+   <div><div class="st">Stage 5 · attention</div><h3>Attention scores</h3><div class="eq">score = q·k / √d</div><p>Each token’s query is dotted with every other token’s key to decide what to pay attention to.</p></div>
+   <div><div class="st">Stage 9 · RAG</div><h3>Retrieval</h3><div class="eq">rank by cos(q, chunk)</div><p>Exactly the mini search above, over thousands of chunks stored in a local vector index.</p></div>
   </div>
  </div>
 </section>

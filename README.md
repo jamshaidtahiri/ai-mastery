@@ -1,6 +1,6 @@
 # AI Mastery
 
-An eleven-stage AI course, from math fundamentals to an offline agentic RAG system (agentRAG). Open-weight models and open-source tools only.
+A thirteen-stage AI course, from math fundamentals to an offline agentic RAG system (agentRAG). Open-weight models and open-source tools only.
 
 **Site:** https://jamshaidtahiri.github.io/ai-mastery/
 
@@ -9,22 +9,24 @@ See [sources/](https://jamshaidtahiri.github.io/ai-mastery/sources/) for the rea
 | Stage | Topic |
 |---|---|
 | 1 | Math foundations |
-| 2 | Classical machine learning |
-| 3 | Neural networks and PyTorch |
-| 4 | Vision, sequences and speech |
-| 5 | Transformers, LLMs and LLM engineering |
-| 6 | Reinforcement learning |
-| 7 | Knowledge representation, ingestion and retrieval |
-| 8 | Single agents: loops, tools and memory |
-| 9 | Multi-agent systems and framework design |
-| 10 | Edge and secure deployment |
-| 11 | Build agentRAG end to end |
+| 2 | Classical machine learning and probabilistic models |
+| 3 | Search and classical planning |
+| 4 | Neural networks and PyTorch |
+| 5 | Vision, sequences and speech |
+| 6 | Transformers, LLMs and LLM engineering |
+| 7 | Reinforcement learning |
+| 8 | Robotics and control |
+| 9 | Knowledge representation, ingestion and retrieval |
+| 10 | Single agents: loops, tools and memory |
+| 11 | Multi-agent systems and framework design |
+| 12 | Edge and secure deployment |
+| 13 | Build agentRAG end to end |
 
 ## What's here
 
 ```
-index.html                    home page: the 11 stages, lessons and topics
-concept-map/index.html        interactive map of all 71 topics and their dependencies
+index.html                    home page: the 13 stages, lessons and topics
+concept-map/index.html        interactive map of all 85 topics and their dependencies
 lessons/01-vectors/index.html lesson page (interactive, plain HTML/CSS/JS)
 lessons/01-vectors/cheatsheet/ one-page printable summary of the lesson
 glossary/index.html           every term in the course, linkable by #term-id
@@ -52,9 +54,9 @@ Every lesson carries these standing parts:
 - **Glossary update:** every new term gets an entry in `glossary/index.html` (definition, what it means in the real world, the lesson section where it first appears, related terms), and the lesson page links its key terms to `../../glossary/#term-id`.
 - **Cheat sheet:** a one-page, printable summary at `lessons/NN-slug/cheatsheet/index.html` (formulas, physical meaning, values to remember, code, common mistakes, where it comes back), linked from the lesson's menu and the home page.
 - **Step-through animations** for the harder ideas (backpropagation, attention and similar): a play-pause view with Back and Next that moves one step at a time and works with the keyboard (Lesson 1: "Watch it compute").
-- **Edge corner, from stage 3 on:** run the lesson's model on a CPU or a small board, measure speed and memory, and show what quantisation changes.
-- **Security corner, from stage 7 on:** how the lesson's part of the system can be attacked (prompt injection, poisoned documents, data leakage, tool abuse) and the defence, tried on your own offline setup.
-- **Paper walk-through, from stage 5 on:** each key paper gets a walk-through page and a re-implementation notebook (stage 5: Attention Is All You Need; stage 7: ColBERTv2, PLAID, GraphRAG; stage 8: Self-RAG, CRAG). See `sources/`.
+- **Edge corner, from stage 4 on:** run the lesson's model on a CPU or a small board, measure speed and memory, and show what quantisation changes.
+- **Security corner, from stage 9 on:** how the lesson's part of the system can be attacked (prompt injection, poisoned documents, data leakage, tool abuse) and the defence, tried on your own offline setup.
+- **Paper walk-through, from stage 6 on:** each key paper gets a walk-through page and a re-implementation notebook (stage 6: Attention Is All You Need, DDPM; stage 9: ColBERTv2, PLAID, GraphRAG; stage 10: Self-RAG, CRAG). See `sources/`.
 - **Readings:** the lesson names the chapter or paper section to read beside it, from the stage's list on `sources/`. Where a book uses a paid API or cloud service, the lesson uses an open-weight model or open-source tool instead.
 
 1. Add the page as `lessons/NN-slug/index.html`, including a real-world meaning section with everyday examples (and an interactive example where it fits). Link `../../assets/site.css` in the head and copy the `<nav class="am-top">` top bar from an existing lesson, adding the new lesson to the bar on every page.

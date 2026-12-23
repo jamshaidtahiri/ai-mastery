@@ -85,9 +85,9 @@ footer{padding:30px 0 40px;color:var(--sl);font-size:14px}
 <header><div class="wrap">
 <div>
 <h1>From the dot product to agentRAG</h1>
-<p>71 topics across 11 stages, joined by what each one needs first. Click any node to see what it is and what it unlocks. The yellow path is the thread that runs from Lesson 1 to your own offline agentic RAG system.</p>
+<p>85 topics across 13 stages, joined by what each one needs first. Click any node to see what it is and what it unlocks. The yellow path is the thread that runs from Lesson 1 to your own offline agentic RAG system.</p>
 </div>
-<div class="kf"><b>2 of 71</b><span>topics done in <a href="../lessons/01-vectors/">Lesson 1</a>. Next: matrices.</span></div>
+<div class="kf"><b>2 of 85</b><span>topics done in <a href="../lessons/01-vectors/">Lesson 1</a>. Next: matrices.</span></div>
 </div></header>
 
 <main><div class="wrap">
@@ -99,7 +99,7 @@ footer{padding:30px 0 40px;color:var(--sl);font-size:14px}
 <span class="lg"><i class="sw n"></i>next</span>
 <span class="lg"><i class="sw"></i>to come</span>
 </div>
-<div class="scroll mapbox"><svg id="map" viewBox="0 0 1300 1300" role="img" aria-label="Concept map of 71 AI topics in 11 stages, with arrows from each topic to the topics that build on it. A highlighted path runs from the dot product through the neuron, attention, the transformer, embeddings, retrieval and the agent loop to agentRAG."></svg></div>
+<div class="scroll mapbox"><svg id="map" viewBox="0 0 1300 1540" role="img" aria-label="Concept map of 85 AI topics in 13 stages, with arrows from each topic to the topics that build on it. A highlighted path runs from the dot product through the neuron, attention, the transformer, embeddings, retrieval and the agent loop to agentRAG."></svg></div>
 </div>
 <aside id="panel" aria-live="polite"></aside>
 </div></main>
@@ -120,7 +120,7 @@ footer{padding:30px 0 40px;color:var(--sl);font-size:14px}
 
 <script>
 {
-const STAGES=[["Math", "foundations", "Math foundations"],["Classical", "ML", "Classical machine learning"],["Neural nets", "& PyTorch", "Neural networks and PyTorch"],["Vision, sequences", "& speech", "Vision, sequences and speech"],["Transformers", "& LLMs", "Transformers, LLMs and LLM engineering"],["Reinforcement", "learning", "Reinforcement learning"],["Knowledge", "& retrieval", "Knowledge representation, ingestion and retrieval"],["Single", "agents", "Single agents: loops, tools and memory"],["Multi-agent", "& frameworks", "Multi-agent systems and framework design"],["Edge &", "secure deploy", "Edge and secure deployment"],["Build", "agentRAG", "Build agentRAG end to end"]];
+const STAGES=[["Math", "foundations", "Math foundations"],["Classical ML", "& probability", "Classical machine learning and probabilistic models"],["Search &", "planning", "Search and classical planning"],["Neural nets", "& PyTorch", "Neural networks and PyTorch"],["Vision, sequences", "& speech", "Vision, sequences and speech"],["Transformers", "& LLMs", "Transformers, LLMs and LLM engineering"],["Reinforcement", "learning", "Reinforcement learning"],["Robotics", "& control", "Robotics and control"],["Knowledge", "& retrieval", "Knowledge representation, ingestion and retrieval"],["Single", "agents", "Single agents: loops, tools and memory"],["Multi-agent", "& frameworks", "Multi-agent systems and framework design"],["Edge &", "secure deploy", "Edge and secure deployment"],["Build", "agentRAG", "Build agentRAG end to end"]];
 const L1="../lessons/01-vectors/";
 const N=[
 ["prob",1,"Probability","Random variables, distributions, Bayes' rule and expectation. Needed for loss functions, sampling from LLMs and reinforcement learning."],
@@ -130,70 +130,84 @@ const N=[
 ["vec",1,"Vectors","A list of numbers that describes something: a pixel colour, a word, a sensor reading. Covered in Lesson 1.","done",L1],
 ["dot",1,"Dot product\n& cosine","a·b = Σ aᵢbᵢ = |a||b|cos θ. Measures how much two vectors point the same way; cosine similarity scales it to −1…1. Covered in Lesson 1.","done",L1],
 ["mat",1,"Matrices","A matrix is a stack of vectors, and W·x is many dot products at once. That is exactly one neural-network layer. Lesson 2.","next"],
+["bayesnet",2,"Bayesian\nnetworks","Directed graphs of causes and effects with a probability on each link. Inference answers: given what I observed, how likely is each cause?"],
+["hmm",2,"HMMs &\ninference","Hidden Markov models: a hidden state that changes over time, seen only through noisy observations. Filtering, smoothing and the most likely path (Viterbi)."],
 ["trees",2,"Trees &\nensembles","Decision trees, random forests and gradient boosting. Strong baselines on tabular data and cheap to run on edge devices."],
-["eval",2,"Train, validate,\nmetrics","Train, validation and test splits, overfitting, cross-validation, precision, recall and F1. These habits return in stage 11 evaluation."],
+["eval",2,"Train, validate,\nmetrics","Train, validation and test splits, overfitting, cross-validation, precision, recall and F1. These habits return in stage 13 evaluation."],
 ["linreg",2,"Linear &\nlogistic reg.","Fit a line (regression) or a decision boundary (logistic) by minimising a loss. A logistic unit is already one neuron."],
 ["clustering",2,"Clustering,\nPCA, k-NN","k-means, PCA and nearest neighbours. The same ideas power approximate vector search indexes such as IVF and product quantisation."],
-["backprop",3,"Backprop","The chain rule applied backwards through the network to get the gradient of the loss for every weight."],
-["mlp",3,"Training\nloop (MLP)","Stacked layers, a loss, an optimiser and a loop: forward, loss, backward, step. The pattern behind every model you will train."],
-["neuron",3,"Neuron &\nactivations","output = activation(w·x + b): a dot product of inputs and weights, plus a bias, through a non-linearity such as ReLU or GELU."],
-["pytorch",3,"PyTorch","Tensors, autograd, nn.Module and DataLoader. The open framework used for every build from here on."],
-["numfmt",3,"Number formats\n& quant primer","How weights are stored: float32, float16, bfloat16, int8. A first look at quantisation, so every edge corner from here on can measure what fewer bits save and cost."],
-["speech",4,"Speech\n(ASR)","Waveforms to log-mel spectrograms, then CNN, RNN or transformer acoustic models (CTC, Whisper-style) that transcribe fully offline."],
-["tts",4,"Text-to-speech\n& voice","Turn text back into speech with open models, and chain speech recognition, an agent and speech synthesis into an offline voice assistant."],
-["cnn",4,"CNNs","Convolutions share weights across an image: edges, then textures, then objects. The core of vision on edge cameras."],
-["detect",4,"Object\ndetection","Find and box every object in an image with one-stage and two-stage detectors. Small open detectors run in real time on edge boards."],
-["segment",4,"Segmentation","Label every pixel: semantic, instance and promptable segmentation. Used for inspection, mapping and measuring."],
-["attention",4,"Attention","Scores each token against every other with scaled dot products of query and key vectors, applies softmax, then takes a weighted sum of value vectors."],
-["rnn",4,"RNNs & LSTMs","Recurrent networks carry a hidden state through a sequence. Their trouble with long range memory is what attention solved."],
-["vit",5,"ViT","Vision Transformer: cut an image into patches, embed each patch, run a transformer. The base of open vision-language models."],
-["vlm",5,"Vision-language\n& doc OCR","Models that read images and text together, and document understanding (OCR, layout, tables) that feeds ingestion in stage 7."],
-["transformer",5,"Transformer","Blocks of self-attention plus an MLP, with residual connections and layer norm, stacked many times. Behind LLMs, ViT and embedding models."],
-["llm",5,"LLMs","Tokenisation, next-token pretraining and sampling (temperature, top-p). Open-weight families such as Llama, Qwen, Mistral and Gemma."],
-["llmeng",5,"LLM\nengineering","Prompting, context windows, structured output (JSON schema, grammars) and tool calling. The interface every agent is built on."],
-["lora",5,"LoRA\nfine-tuning","Low-rank adaptation: train two small matrices beside frozen weights to fine-tune an open model on one GPU, or QLoRA with 4-bit weights."],
-["localinf",5,"Local\ninference","Run models on your own hardware with llama.cpp, GGUF, vLLM or Ollama. KV cache, batching and context length against memory."],
-["mdp",6,"MDPs","States, actions, rewards, transitions and discount: the formal frame for any agent that acts over time."],
-["qlearn",6,"Q-learning","Learn the value of each action, Q(s,a), from experience with the Bellman update. DQN adds a neural network."],
-["pg",6,"Policy\ngradients","Improve the policy directly by gradient ascent on expected reward: REINFORCE, actor-critic, PPO."],
-["rlhf",6,"RLHF & DPO","Align an LLM with human preferences through a reward model and PPO, or directly with DPO."],
-["marl",6,"Multi-agent\nRL","Several learners in one environment: cooperation, competition, and centralised training with decentralised execution."],
-["ontology",7,"Ontologies &\ngraph queries","Schemas that define entity types and relations (RDF, OWL, property graphs), queried with SPARQL or Cypher, plus simple rule-based reasoning."],
-["ie",7,"Extraction &\nentity linking","Named entities, relations and events pulled from text and linked to graph nodes: how documents become a knowledge graph."],
-["kg",7,"Knowledge\ngraphs","Entities and relations stored as a graph (triples, RDF, property graphs). GraphRAG retrieves along these links."],
-["ingestion",7,"Ingestion\n& chunking","Parse PDFs and manuals, OCR scanned pages, split text into chunks and attach metadata. Poor ingestion caps every later stage."],
-["embeddings",7,"Embeddings","A transformer encoder maps text or images to a vector so that similar meaning gives a high cosine similarity."],
-["indexing",7,"Vector DB\n& indexing","Store vectors in an approximate nearest-neighbour index (HNSW, IVF) inside an open vector database such as Qdrant, Milvus, FAISS or pgvector."],
-["retrieval",7,"Retrieval\n(hybrid)","Semantic search, BM25 keyword search, hybrid fusion and metadata filtering to find the right chunks for a query."],
-["rerank",7,"Rewrite &\nrerank","Query rewriting, cross-encoder reranking and contextual retrieval push the best evidence to the top."],
-["ireval",7,"Retrieval\nevaluation","Recall@k, MRR and nDCG on your own question set, so every retrieval change is measured before it ships."],
-["memory",8,"Memory","Short-term memory (context, scratchpad) and long-term memory (vector store, knowledge graph) that lasts across sessions."],
-["tools",8,"Tool use","Functions the agent can call: retrieval, code execution, local APIs, sensors. Schemas, validation and sandboxing."],
-["agentloop",8,"Agent loop","Observe, think, act, repeat: an LLM in a loop that picks a tool, reads the result and continues until the goal is met."],
-["planning",8,"Planning","Break a goal into steps (ReAct, plan-and-execute, task decomposition) and re-plan when a step fails."],
-["reflection",8,"Reflection","The agent critiques and corrects its own work (self-refine, Reflexion) before it answers."],
-["agenteval",8,"Agent\nevaluation","Task success, tool-call accuracy, number of steps and cost on a fixed set of tasks, with traces to find where runs fail."],
-["state",9,"State graphs\n& HITL","Agent workflows as state graphs with checkpoints, routing and human-in-the-loop approval points."],
-["multiagent",9,"Multi-agent\npatterns","Specialised agents under a supervisor or router, hierarchies and teams, passing state and messages between them."],
-["coord",9,"Coordination\n& negotiation","Task allocation by contract or auction, blackboards, voting and consensus, and basic game theory: how independent agents agree on who does what."],
-["protocols",9,"Agent\nprotocols","Messages between agents and tools: MCP for tools, A2A for agent to agent, and your own typed messages for an air-gapped network."],
-["factory",9,"Agent\nfactories","Create agents from a specification at run time (role, tools, memory, limits), spawned and retired by a supervisor."],
-["runtime",9,"Your own\nagent runtime","Build a minimal framework from scratch: event loop, scheduler, message bus, state store and checkpoints. Then compare it with LangGraph."],
-["threats",10,"LLM threat\nmodel","Prompt injection (direct and through retrieved documents), poisoned corpora, backdoored weights, tool abuse and data leakage."],
-["quant",10,"Quantization","Store weights in 8, 4 or fewer bits (GGUF, GPTQ, AWQ) so models fit small devices with little loss in quality."],
-["edgehw",10,"Edge\nhardware","Jetson boards, Raspberry Pi with an NPU, x86 with a consumer GPU: memory, power and throughput budgets."],
-["airgap",10,"Air-gapped\ndeploy","Install, update and run with no network: offline package and model mirrors, transfer on approved media."],
-["supply",10,"Supply-chain\nintegrity","Verify weights and packages with hashes and signatures, pin every version and keep a software bill of materials."],
-["hardening",10,"Hardening\n& access","Least privilege, role-based access control, sandboxed tools, encrypted storage and locked-down services."],
-["clearance",10,"Clearance-aware\nretrieval","Access control at retrieval time: every chunk carries a classification and every query sees only what its user is cleared for."],
-["audit",10,"Auditing","Tamper-evident logs of prompts, tool calls, retrievals and decisions, kept for review and accountability."],
-["redteam",10,"Red-teaming","Attack your own system with open tools and test sets, fix what breaks, and keep the attacks as regression tests."],
-["synthesis",11,"Synthesis &\ncitations","Generate answers grounded in retrieved evidence, with citations back to the exact source chunks."],
-["validation",11,"Validation","Check answers against sources, detect hallucinations, enforce output schemas and refuse when evidence is missing."],
-["evaluation",11,"Evaluation","Measure faithfulness, relevance and recall with open tools such as RAGAS and DeepEval on your own test sets."],
-["agentrag",11,"agentRAG","Your own offline agentic RAG system: ingestion, retrieval, cooperating agents, grounded answers and evaluation, secured for air-gapped use."],
-["backend",11,"Backend,\nAPI, UI, auth","The API service, user interface and authentication that wrap the agent system."],
-["observ",11,"Observability","Traces, metrics and logs for every step, so failures can be found and fixed without a cloud service."]
+["search",3,"State-space\nsearch","Problems as states and actions: breadth-first, depth-first and uniform-cost search over a graph of possibilities."],
+["astar",3,"A* &\nheuristics","Best-first search guided by an estimate of the remaining cost. With an admissible heuristic it finds the cheapest path: routes, grids and task plans."],
+["csp",3,"Constraint\nsatisfaction","Variables, domains and constraints solved by propagation and backtracking: schedules, allocations and configurations."],
+["pddl",3,"Classical\nplanning","Actions described by preconditions and effects (STRIPS, PDDL) and solved by an open planner; hierarchical task networks split big goals into methods."],
+["mcts",3,"Game search\n& MCTS","Minimax, alpha-beta and Monte Carlo tree search: planning against an opponent or under chance, the search inside AlphaZero-style agents."],
+["backprop",4,"Backprop","The chain rule applied backwards through the network to get the gradient of the loss for every weight."],
+["mlp",4,"Training\nloop (MLP)","Stacked layers, a loss, an optimiser and a loop: forward, loss, backward, step. The pattern behind every model you will train."],
+["neuron",4,"Neuron &\nactivations","output = activation(w·x + b): a dot product of inputs and weights, plus a bias, through a non-linearity such as ReLU or GELU."],
+["pytorch",4,"PyTorch","Tensors, autograd, nn.Module and DataLoader. The open framework used for every build from here on."],
+["numfmt",4,"Number formats\n& quant primer","How weights are stored: float32, float16, bfloat16, int8. A first look at quantisation, so every edge corner from here on can measure what fewer bits save and cost."],
+["speech",5,"Speech\n(ASR)","Waveforms to log-mel spectrograms, then CNN, RNN or transformer acoustic models (CTC, Whisper-style) that transcribe fully offline."],
+["tts",5,"Text-to-speech\n& voice","Turn text back into speech with open models, and chain speech recognition, an agent and speech synthesis into an offline voice assistant."],
+["cnn",5,"CNNs","Convolutions share weights across an image: edges, then textures, then objects. The core of vision on edge cameras."],
+["detect",5,"Object\ndetection","Find and box every object in an image with one-stage and two-stage detectors. Small open detectors run in real time on edge boards."],
+["segment",5,"Segmentation","Label every pixel: semantic, instance and promptable segmentation. Used for inspection, mapping and measuring."],
+["attention",5,"Attention","Scores each token against every other with scaled dot products of query and key vectors, applies softmax, then takes a weighted sum of value vectors."],
+["rnn",5,"RNNs & LSTMs","Recurrent networks carry a hidden state through a sequence. Their trouble with long range memory is what attention solved."],
+["vit",6,"ViT","Vision Transformer: cut an image into patches, embed each patch, run a transformer. The base of open vision-language models."],
+["vlm",6,"Vision-language\n& doc OCR","Models that read images and text together, and document understanding (OCR, layout, tables) that feeds ingestion in stage 9."],
+["diffusion",6,"Diffusion &\nimage gen","Learn to remove noise step by step, then generate images from pure noise. Latent diffusion with open weights, run and quantised on local hardware."],
+["transformer",6,"Transformer","Blocks of self-attention plus an MLP, with residual connections and layer norm, stacked many times. Behind LLMs, ViT and embedding models."],
+["llm",6,"LLMs","Tokenisation, next-token pretraining and sampling (temperature, top-p). Open-weight families such as Llama, Qwen, Mistral and Gemma."],
+["llmeng",6,"LLM\nengineering","Prompting, context windows, structured output (JSON schema, grammars) and tool calling. The interface every agent is built on."],
+["lora",6,"LoRA\nfine-tuning","Low-rank adaptation: train two small matrices beside frozen weights to fine-tune an open model on one GPU, or QLoRA with 4-bit weights."],
+["localinf",6,"Local\ninference","Run models on your own hardware with llama.cpp, GGUF, vLLM or Ollama. KV cache, batching and context length against memory."],
+["mdp",7,"MDPs","States, actions, rewards, transitions and discount: the formal frame for any agent that acts over time."],
+["qlearn",7,"Q-learning","Learn the value of each action, Q(s,a), from experience with the Bellman update. DQN adds a neural network."],
+["pg",7,"Policy\ngradients","Improve the policy directly by gradient ascent on expected reward: REINFORCE, actor-critic, PPO."],
+["rlhf",7,"RLHF & DPO","Align an LLM with human preferences through a reward model and PPO, or directly with DPO."],
+["marl",7,"Multi-agent\nRL","Several learners in one environment: cooperation, competition, and centralised training with decentralised execution."],
+["frames",8,"Frames &\nkinematics","Positions, rotations and rigid-body motion in 3D, forward and inverse kinematics: where every part of a robot or drone is."],
+["pid",8,"Feedback\ncontrol (PID)","Measure the error and correct it: PID loops, state feedback and the cascaded attitude and position loops that keep a drone stable."],
+["estimation",8,"State estimation\n& sensor fusion","Kalman, extended Kalman and particle filters that fuse IMU, GPS, camera and barometer readings into one best estimate."],
+["motionplan",8,"Motion\nplanning","Paths through space around obstacles: A* on grids, sampling-based planners (RRT, PRM) and smooth trajectory generation."],
+["ros",8,"ROS 2, PX4\n& simulation","The open robotics stack: ROS 2 nodes and topics, the PX4 autopilot, and Gazebo simulation before any real flight."],
+["learnedctrl",8,"Learned control\n& sim-to-real","Control policies learned with reinforcement learning or imitation in simulation, moved to real hardware and run on an edge computer."],
+["ontology",9,"Ontologies &\ngraph queries","Schemas that define entity types and relations (RDF, OWL, property graphs), queried with SPARQL or Cypher, plus simple rule-based reasoning."],
+["ie",9,"Extraction &\nentity linking","Named entities, relations and events pulled from text and linked to graph nodes: how documents become a knowledge graph."],
+["kg",9,"Knowledge\ngraphs","Entities and relations stored as a graph (triples, RDF, property graphs). GraphRAG retrieves along these links."],
+["ingestion",9,"Ingestion\n& chunking","Parse PDFs and manuals, OCR scanned pages, split text into chunks and attach metadata. Poor ingestion caps every later stage."],
+["embeddings",9,"Embeddings","A transformer encoder maps text or images to a vector so that similar meaning gives a high cosine similarity."],
+["indexing",9,"Vector DB\n& indexing","Store vectors in an approximate nearest-neighbour index (HNSW, IVF) inside an open vector database such as Qdrant, Milvus, FAISS or pgvector."],
+["retrieval",9,"Retrieval\n(hybrid)","Semantic search, BM25 keyword search, hybrid fusion and metadata filtering to find the right chunks for a query."],
+["rerank",9,"Rewrite &\nrerank","Query rewriting, cross-encoder reranking and contextual retrieval push the best evidence to the top."],
+["ireval",9,"Retrieval\nevaluation","Recall@k, MRR and nDCG on your own question set, so every retrieval change is measured before it ships."],
+["memory",10,"Memory","Short-term memory (context, scratchpad) and long-term memory (vector store, knowledge graph) that lasts across sessions."],
+["tools",10,"Tool use","Functions the agent can call: retrieval, code execution, local APIs, sensors. Schemas, validation and sandboxing."],
+["agentloop",10,"Agent loop","Observe, think, act, repeat: an LLM in a loop that picks a tool, reads the result and continues until the goal is met."],
+["planning",10,"Planning","Break a goal into steps (ReAct, plan-and-execute, task decomposition) and re-plan when a step fails."],
+["reflection",10,"Reflection","The agent critiques and corrects its own work (self-refine, Reflexion) before it answers."],
+["agenteval",10,"Agent\nevaluation","Task success, tool-call accuracy, number of steps and cost on a fixed set of tasks, with traces to find where runs fail."],
+["state",11,"State graphs\n& HITL","Agent workflows as state graphs with checkpoints, routing and human-in-the-loop approval points."],
+["multiagent",11,"Multi-agent\npatterns","Specialised agents under a supervisor or router, hierarchies and teams, passing state and messages between them."],
+["coord",11,"Coordination\n& negotiation","Task allocation by contract or auction, blackboards, voting and consensus, and basic game theory: how independent agents agree on who does what."],
+["protocols",11,"Agent\nprotocols","Messages between agents and tools: MCP for tools, A2A for agent to agent, and your own typed messages for an air-gapped network."],
+["factory",11,"Agent\nfactories","Create agents from a specification at run time (role, tools, memory, limits), spawned and retired by a supervisor."],
+["runtime",11,"Your own\nagent runtime","Build a minimal framework from scratch: event loop, scheduler, message bus, state store and checkpoints. Then compare it with LangGraph."],
+["threats",12,"LLM threat\nmodel","Prompt injection (direct and through retrieved documents), poisoned corpora, backdoored weights, tool abuse and data leakage."],
+["quant",12,"Quantization","Store weights in 8, 4 or fewer bits (GGUF, GPTQ, AWQ) so models fit small devices with little loss in quality."],
+["edgehw",12,"Edge\nhardware","Jetson boards, Raspberry Pi with an NPU, x86 with a consumer GPU: memory, power and throughput budgets."],
+["airgap",12,"Air-gapped\ndeploy","Install, update and run with no network: offline package and model mirrors, transfer on approved media."],
+["supply",12,"Supply-chain\nintegrity","Verify weights and packages with hashes and signatures, pin every version and keep a software bill of materials."],
+["hardening",12,"Hardening\n& access","Least privilege, role-based access control, sandboxed tools, encrypted storage and locked-down services."],
+["clearance",12,"Clearance-aware\nretrieval","Access control at retrieval time: every chunk carries a classification and every query sees only what its user is cleared for."],
+["audit",12,"Auditing","Tamper-evident logs of prompts, tool calls, retrievals and decisions, kept for review and accountability."],
+["redteam",12,"Red-teaming","Attack your own system with open tools and test sets, fix what breaks, and keep the attacks as regression tests."],
+["synthesis",13,"Synthesis &\ncitations","Generate answers grounded in retrieved evidence, with citations back to the exact source chunks."],
+["validation",13,"Validation","Check answers against sources, detect hallucinations, enforce output schemas and refuse when evidence is missing."],
+["evaluation",13,"Evaluation","Measure faithfulness, relevance and recall with open tools such as RAGAS and DeepEval on your own test sets."],
+["agentrag",13,"agentRAG","Your own offline agentic RAG system: ingestion, retrieval, cooperating agents, grounded answers and evaluation, secured for air-gapped use."],
+["backend",13,"Backend,\nAPI, UI, auth","The API service, user interface and authentication that wrap the agent system."],
+["observ",13,"Observability","Traces, metrics and logs for every step, so failures can be found and fixed without a cloud service."]
 ];
 const THREAD=[["dot","Measures how much two vectors agree."],["neuron","A neuron is a dot product of inputs and weights, plus a bias, through an activation."],["attention","Dot products between query and key vectors decide which tokens each token reads from."],["transformer","Stacks attention and neuron layers. Trained on text it becomes an LLM or an embedding model."],["embeddings","The transformer's output vector for a chunk of text: meaning as a direction."],["retrieval","Ranks chunks by the cosine similarity between the query embedding and each chunk embedding."],["agentloop","An LLM that calls retrieval as a tool, reads the results and decides its next step."],["agentrag","Agents, retrieval, validation and evaluation working together, deployed offline."]];
 const E=`vec>dot vec>mat dot>neuron calculus>optim calculus>backprop prob>info info>linreg prob>linreg prob>eval prob>mdp optim>linreg mat>linreg mat>clustering mat>pytorch linreg>eval eval>trees linreg>neuron
@@ -204,7 +218,11 @@ transformer>embeddings embeddings>indexing ingestion>indexing clustering>indexin
 retrieval>agentloop llmeng>agentloop agentloop>tools agentloop>planning agentloop>memory embeddings>memory kg>memory planning>reflection agentloop>agenteval pg>planning
 agentloop>state state>multiagent planning>multiagent multiagent>coord marl>coord tools>protocols multiagent>protocols multiagent>factory state>runtime protocols>runtime
 localinf>quant quant>edgehw edgehw>airgap airgap>supply airgap>hardening hardening>audit llmeng>threats threats>redteam hardening>clearance retrieval>clearance
-rerank>synthesis synthesis>validation validation>evaluation eval>evaluation ireval>evaluation agenteval>evaluation redteam>evaluation evaluation>agentrag synthesis>agentrag multiagent>agentrag runtime>agentrag clearance>agentrag agentloop>agentrag reflection>validation backend>agentrag observ>agentrag audit>observ hardening>backend airgap>agentrag`.trim().split(/\s+/).map(s=>s.split('>'));
+rerank>synthesis synthesis>validation validation>evaluation eval>evaluation ireval>evaluation agenteval>evaluation redteam>evaluation evaluation>agentrag synthesis>agentrag multiagent>agentrag runtime>agentrag clearance>agentrag agentloop>agentrag reflection>validation backend>agentrag observ>agentrag audit>observ hardening>backend airgap>agentrag
+prob>bayesnet bayesnet>hmm hmm>speech hmm>estimation
+search>astar search>csp astar>pddl csp>pddl search>mcts pddl>planning mcts>qlearn
+cnn>diffusion transformer>diffusion info>diffusion
+mat>frames calculus>frames frames>pid frames>estimation pid>learnedctrl astar>motionplan frames>motionplan estimation>ros motionplan>ros pid>ros ros>learnedctrl pg>learnedctrl learnedctrl>edgehw`.trim().split(/\s+/).map(s=>s.split('>'));
 const TH=new Set(THREAD.map(t=>t[0]));
 const TE=new Set(THREAD.slice(1).map((t,i)=>THREAD[i][0]+'>'+t[0]));
 const W=1300,AX=180,AW=1100,RH=118,Y0=62,NW=114,NH=48;
