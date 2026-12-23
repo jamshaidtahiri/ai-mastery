@@ -1,4 +1,6 @@
-# AI Mastery
+# From the dot product to Agentic AI
+
+The repository and site address keep the short name `ai-mastery`, so existing links keep working.
 
 A thirteen-stage AI course, from math fundamentals to an offline agentic RAG system (agentRAG). Open-weight models and open-source tools only.
 
@@ -65,7 +67,7 @@ Every lesson carries these standing parts:
 4. In `concept-map/index.html`, mark the lesson's topics done in the `N` array (`"done"` plus the relative lesson link) and move `"next"` along.
 5. On `index.html`, add the lesson and its cheat sheet under its stage card and update the topic counts. Add the new terms to `glossary/index.html`.
 6. Push to `main`. The workflow redeploys the site and rebuilds the lab.
-7. Keep the permanent copies in step: put the notebook in the lesson's Google Drive folder (AI Learning > Lesson NN) so it opens in Colab, and add a lesson sub-page under the AI Mastery page in Notion linking the lesson page, cheat sheet, notebook (repo, Colab, Drive) and readings.
+7. Keep the permanent copies in step: put the notebook in the lesson's Google Drive folder (AI Learning > Lesson NN) so it opens in Colab, and add a lesson sub-page under the course's hub page in Notion (From the dot product to Agentic AI) linking the lesson page, cheat sheet, notebook (repo, Colab, Drive) and readings.
 
 ## GitHub Pages setup (once)
 
