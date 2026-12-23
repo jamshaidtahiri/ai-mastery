@@ -1,6 +1,6 @@
 # AI Mastery
 
-A ten-stage AI course, from math fundamentals to an offline agentic RAG system (agentRAG). Open-weight models and open-source tools only.
+An eleven-stage AI course, from math fundamentals to an offline agentic RAG system (agentRAG). Open-weight models and open-source tools only.
 
 **Site:** https://jamshaidtahiri.github.io/ai-mastery/
 
@@ -9,25 +9,26 @@ See [sources/](https://jamshaidtahiri.github.io/ai-mastery/sources/) for the rea
 | Stage | Topic |
 |---|---|
 | 1 | Math foundations |
-| 2 | Classical ML |
+| 2 | Classical machine learning |
 | 3 | Neural networks and PyTorch |
-| 4 | CNNs, RNNs, attention, speech |
+| 4 | Vision, sequences and speech |
 | 5 | Transformers, LLMs and LLM engineering |
 | 6 | Reinforcement learning |
-| 7 | Knowledge graphs, ingestion and retrieval |
-| 8 | Agents and orchestration |
-| 9 | Edge and secure deployment |
-| 10 | Build agentRAG end to end |
+| 7 | Knowledge representation, ingestion and retrieval |
+| 8 | Single agents: loops, tools and memory |
+| 9 | Multi-agent systems and framework design |
+| 10 | Edge and secure deployment |
+| 11 | Build agentRAG end to end |
 
 ## What's here
 
 ```
-index.html                    home page: the 10 stages, lessons and topics
-concept-map/index.html        interactive map of all 53 topics and their dependencies
+index.html                    home page: the 11 stages, lessons and topics
+concept-map/index.html        interactive map of all 71 topics and their dependencies
 lessons/01-vectors/index.html lesson page (interactive, plain HTML/CSS/JS)
 lessons/01-vectors/cheatsheet/ one-page printable summary of the lesson
 glossary/index.html           every term in the course, linkable by #term-id
-sources/index.html            the 12 core books and papers, mapped chapter by chapter to each stage
+sources/index.html            the 12 core books and papers plus free open extras, mapped chapter by chapter to each stage
 notebooks/                    one Jupyter notebook per lesson, with ipywidgets slider labs
 assets/site.css               the shared top bar used by every page
 jupyterlite/requirements.txt  packages for the in-browser notebook lab
@@ -52,6 +53,7 @@ Every lesson carries these standing parts:
 - **Cheat sheet:** a one-page, printable summary at `lessons/NN-slug/cheatsheet/index.html` (formulas, physical meaning, values to remember, code, common mistakes, where it comes back), linked from the lesson's menu and the home page.
 - **Step-through animations** for the harder ideas (backpropagation, attention and similar): a play-pause view with Back and Next that moves one step at a time and works with the keyboard (Lesson 1: "Watch it compute").
 - **Edge corner, from stage 3 on:** run the lesson's model on a CPU or a small board, measure speed and memory, and show what quantisation changes.
+- **Security corner, from stage 7 on:** how the lesson's part of the system can be attacked (prompt injection, poisoned documents, data leakage, tool abuse) and the defence, tried on your own offline setup.
 - **Paper walk-through, from stage 5 on:** each key paper gets a walk-through page and a re-implementation notebook (stage 5: Attention Is All You Need; stage 7: ColBERTv2, PLAID, GraphRAG; stage 8: Self-RAG, CRAG). See `sources/`.
 - **Readings:** the lesson names the chapter or paper section to read beside it, from the stage's list on `sources/`. Where a book uses a paid API or cloud service, the lesson uses an open-weight model or open-source tool instead.
 
