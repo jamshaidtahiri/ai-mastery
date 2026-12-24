@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 4 project · A digit reader on a tight budget · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="stage-4-digit-reader-budget" data-title="Stage 4 project · A digit reader on a tight budget">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-4">Stage 4 · Neural networks and PyTorch</a></li><li aria-current="page">Stage 4 project</li></ol>
+  <h1>A digit reader on a tight budget</h1>
+  <p class="lede">Train a small network with early stopping, store it in int8 with one scale per row, run it from integers in NumPy, and measure its size, speed and accuracy against the float version.</p>
+  <p class="lmeta">Stage 4 · Stage 4 project · about 60 minutes · after Stage 4 · optional, no marks</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#brief">Start the project</a><a class="am-btn" id="am-restart" hidden href="#brief">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-4-digit-reader-budget.ipynb">notebook</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="brief"><span class="rt-n">1</span><div><a href="#brief">The brief</a><small>What you build and what it reuses</small><span class="rt-c"></span></div></li><li data-secs="steps code"><span class="rt-n">2</span><div><a href="#steps">Build it</a><small>Six steps, in the notebook</small><span class="rt-c"></span></div></li><li data-secs="done further"><span class="rt-n">3</span><div><a href="#done">Check it</a><small>Done when, and the reference result</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#brief">1 The brief</a></li><li><a href="#steps">2 The steps</a></li><li><a href="#done">3 Done when</a></li><li><a href="#further">4 Take it further</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="brief">
+ <div class="wrap">
+  <h2>1 · What you will build</h2>
+
+  <p>A handwritten-digit reader that fits a tight budget. You train a small network in PyTorch with early stopping, then store its weights as 8-bit integers with one scale per row, run it from those integers in plain NumPy, and measure what you gained and what you paid: file size, speed and accuracy, against the float version.</p>
+  <p>Every model that runs on a small board goes through these steps, from a digit reader to the language model of Stage 6. The habit that matters is the last step, a short model card with the measured numbers and the machine they came from, so that nobody has to guess.</p>
+  <ul>
+   <li><b>Time:</b> about an hour. Optional, with no marks.</li>
+   <li><b>Uses:</b> the training loop and early stopping (<a href="../../lessons/22-training-loop/">Lesson 22</a>), number formats and per-row scales (<a href="../../lessons/23-number-formats/">Lesson 23</a>).</li>
+   <li><b>Runs:</b> in Colab or on your own computer, because training needs PyTorch. The digits ship with scikit-learn, a copy of part of the UCI handwritten-digits dataset, which is released under <a href="https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits">CC BY 4.0</a>, so nothing is downloaded. The finished int8 reader needs only NumPy.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>2 · The steps</h2>
+
+  <ol>
+   <li><b>Train, and stop in time:</b> keep the weights from the epoch with the best validation accuracy, and stop after five epochs without a new best.</li>
+   <li><b>Count the budget:</b> parameters and bytes in float32.</li>
+   <li><b>Round to int8:</b> one scale per row, so a row of small weights keeps its detail.</li>
+   <li><b>Run from integers:</b> a NumPy forward pass that reads the int8 weights and their scales.</li>
+   <li><b>Measure the files:</b> save both versions and compare their sizes.</li>
+   <li><b>Time it and write the card:</b> median time per digit for both, and a model card saved as JSON.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="done">
+ <div class="wrap">
+  <h2>3 · You are done when</h2>
+
+  <ul>
+   <li>The int8 reader gives the same answer as the float one on at least 99% of the test digits.</li>
+   <li>You have a <code>model_card.json</code> with sizes, accuracies, times and the machine.</li>
+   <li>You can say, from your own numbers, what int8 bought you and what it did not.</li>
+  </ul>
+  <h3>What the reference solution got</h3>
+  <p>On the course machine (an Intel Xeon at 2.10 GHz, PyTorch on the processor), training took half a second and early stopping kept epoch 13 of 18: 98.1% on validation, 96.4% on the test digits. Per-row int8 changed no answer at all: 96.4% again, the same digit as float every time. The file shrank from 20,206 to 6,766 bytes, 2.99 times smaller.</p>
+  <p>Speed is the surprise. One digit took 0.0045 ms in float32 NumPy and 0.0073 ms from the int8 weights, slower, because NumPy turns the integers back into floats before multiplying. Int8 pays off in speed only with kernels that multiply integers directly, which is what llama.cpp does in Lesson 35. On your machine and on a small board the times will differ; the sizes will not.</p>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap">
+  <h2>4 · Take it further</h2>
+
+  <ul>
+   <li>Try 4 bits (levels −7 to 7) and 2 bits. Where does accuracy fall off, and does one scale per row still save it?</li>
+   <li>Make the hidden layer 256 wide. Does the file still shrink by the same factor, and does the int8 answer still match?</li>
+   <li>Copy <code>model_card.json</code> and the int8 file to a Raspberry Pi or an old laptop, run the NumPy reader there, and add that machine’s times to the card.</li>
+  </ul>
+
+ </div>
+</section>
+
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Six steps from training to a model card with measured numbers. Each has a check that says what went wrong, and a folded answer.</p>
+  <p class="nbacts"><a class="am-btn pri" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-4-digit-reader-budget.ipynb">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/jamshaidtahiri/ai-mastery/main/notebooks/project-stage-4-digit-reader-budget.ipynb" download>Download the notebook</a></p>
+  <p class="small">This notebook needs PyTorch, so it runs in Colab or on your own computer, not in the in-browser lab. The digits ship with scikit-learn, so nothing is downloaded. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-4-digit-reader-budget.ipynb"><code>project-stage-4-digit-reader-budget.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install torch numpy scikit-learn jupyterlab
+jupyter lab project-stage-4-digit-reader-budget.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download torch numpy scikit-learn jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels torch numpy scikit-learn jupyterlab
+jupyter lab project-stage-4-digit-reader-budget.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>On to Stage 5, where networks learn to see, listen and follow sequences. See where this project leads on the <a href="../../concept-map/#numfmt">concept map</a>.</p>
+  <p class="small"><b>Uses:</b> <a href="../../lessons/22-training-loop/">Lesson 22</a> and <a href="../../lessons/23-number-formats/">Lesson 23</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this project:</b> <a href="../../glossary/#early-stopping">early stopping</a> · <a href="../../glossary/#quantisation">quantisation</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/23-number-formats/"><small>Before this</small><b>Lesson 23 · Number formats</b><span>The last lesson of Stage 4.</span></a>
+   <a href="../../lessons/24-cnn/"><small>Next</small><b>Lesson 24 · Convolutional networks</b><span>Stage 5 starts here.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 4, project</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"final": []});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>
