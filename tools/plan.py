@@ -11,7 +11,7 @@ LESSONS = [
  (2, "02-matrices", "Matrices: many dot products at once", 1, ["mat"], "Lesson 1", "MML ch 2, sections 2.1 to 2.2 (systems of equations, matrices) and 2.7 (linear mappings)", ""),
  (3, "03-derivatives", "Derivatives, the chain rule and the gradient", 1, ["calculus"], "Lessons 1 and 2", "MML ch 5, sections 5.1 to 5.3 (differentiation, partial derivatives, gradients)", ""),
  (4, "04-gradient-descent", "Gradient descent: how a model learns", 1, ["optim"], "Lesson 3", "MML ch 7, section 7.1 (optimisation using gradient descent)", ""),
- (5, "05-probability", "Probability, distributions and Bayes' rule", 1, ["prob"], "school maths", "MML ch 6, sections 6.1 to 6.5", ""),
+ (5, "05-probability", "Probability, distributions and Bayes’ rule", 1, ["prob"], "school maths", "MML ch 6, sections 6.1 to 6.5", ""),
  (6, "06-information", "Information: entropy, cross-entropy and KL divergence", 1, ["info"], "Lesson 5", "MacKay, Information Theory, ch 2 (and ch 8 optional)", ""),
  # ---- Stage 2 · Classical ML and probabilistic models
  (7, "07-linear-regression", "Linear regression: fitting a line by minimising error", 2, ["linreg"], "Lessons 2 and 4", "MML ch 9 (linear regression)", ""),
@@ -106,7 +106,7 @@ LESSONS = [
  (85, "85-agentrag", "agentRAG: the whole system", 13, ["agentrag"], "all of stage 13", "LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10", "edge sec"),
 ]
 
-STATUS = {1: "live", 2: "live", 3: "planned", 4: "planned", 5: "planned", 6: "planned"}
+STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live"}
 
 STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic models", "Search and classical planning",
                "Neural networks and PyTorch", "Vision, sequences and speech", "Transformers, LLMs and LLM engineering",

@@ -203,7 +203,7 @@ jupyter lab lesson-02-matrices.ipynb</code></pre></details>
   <div class="am-pager">
    <a href="cheatsheet/"><small>Revise</small><b>Lesson 2 cheat sheet</b><span>Everything on one printable page.</span></a>
    <a href="../01-vectors/"><small>Before this</small><b>Lesson 1 · Vectors</b><span>The dot product this lesson repeats row by row.</span></a>
-   <div aria-disabled="true"><small>Coming next</small><b>Lesson 3 · Derivatives</b><span>How a small change in a weight changes the answer.</span></div>
+   <a href="../03-derivatives/"><small>Next lesson</small><b>Lesson 3 · Derivatives</b><span>How a small change in a weight changes the answer.</span></a>
   </div>
  </div>
 </section>
@@ -238,7 +238,7 @@ function draw(st){
  h+=`<text x="${270}" y="118" style="font:600 20px var(--f-mono)">=</text>`;
  const out=[st>=2?720:null,st>=4?705:null];
  out.forEach((v,i)=>{h+=`<text x="${rx+28}" y="${ry[i]}" text-anchor="end" style="font:600 16px var(--f-mono)" class="${v?'':'mut'}">${v??'?'}</text>`});
- if(hr>=0){x.forEach((v,j)=>{h+=`<path d="M${cx[j]+4} ${ry[hr]+10} Q ${(cx[j]+vx)/2} ${ry[hr]+60+j*10} ${vx-14} ${vy[j]}" fill="none" class="hot" stroke-width="1.4" stroke-dasharray="4 3"/>`});}
+ if(hr>=0){x.forEach((v,j)=>{h+=`<text x="${cx[j]+18}" y="${ry[hr]+(hr?27:21)}" text-anchor="end" class="facc" style="font:700 13px var(--f-mono)">×${v}</text>`});}
  h+=`<text x="10" y="215" class="mut">row ${hr>=0?hr+1:'1 and 2'} · list → ${hr===0?'Shop A':hr===1?'Shop B':'one bill per shop'}</text>`;
  return h;
 }
@@ -265,17 +265,17 @@ AM.sliders(['x1','x2','x3'],upd);
 {
 
 const $=id=>document.getElementById(id),svg=$('tf'),f=AM.fmt;
-const S=48,O=180,X=x=>O+x*S,Y=y=>O-y*S;
+const S=34,O=180,X=x=>O+x*S,Y=y=>O-y*S;
 function get(){return ['ma','mb','mc','md'].map(i=>+$(i).value||0)}
 function set(m){['ma','mb','mc','md'].forEach((i,k)=>$(i).value=Math.round(m[k]*1000)/1000);draw()}
 function arrow(v,cls,lab,dx=6,dy=-6){return `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(v[0])}" y2="${Y(v[1])}" class="${cls}" stroke-width="3" marker-end="url(#tm-${cls})"/><text x="${X(v[0])+dx}" y="${Y(v[1])+dy}" class="f${cls}" style="font-weight:700">${lab}</text>`}
 function draw(){
  const [a,b,c,d]=get(),M=v=>[a*v[0]+b*v[1],c*v[0]+d*v[1]];
  let h=`<defs>${['ink','acc','hot'].map(k=>`<marker id="tm-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="f${k}"/></marker>`).join('')}</defs>`;
- for(let i=-3;i<=3;i++){h+=`<line x1="${X(i)}" y1="${Y(-3.5)}" x2="${X(i)}" y2="${Y(3.5)}" class="gr"/><line x1="${X(-3.5)}" y1="${Y(i)}" x2="${X(3.5)}" y2="${Y(i)}" class="gr"/>`}
- h+=`<line x1="${X(-3.5)}" y1="${Y(0)}" x2="${X(3.5)}" y2="${Y(0)}" class="ax"/><line x1="${X(0)}" y1="${Y(-3.5)}" x2="${X(0)}" y2="${Y(3.5)}" class="ax"/>`;
+ for(let i=-5;i<=5;i++){h+=`<line x1="${X(i)}" y1="${Y(-5.2)}" x2="${X(i)}" y2="${Y(5.2)}" class="gr"/><line x1="${X(-5.2)}" y1="${Y(i)}" x2="${X(5.2)}" y2="${Y(i)}" class="gr"/>`}
+ h+=`<line x1="${X(-5.2)}" y1="${Y(0)}" x2="${X(5.2)}" y2="${Y(0)}" class="ax"/><line x1="${X(0)}" y1="${Y(-5.2)}" x2="${X(0)}" y2="${Y(5.2)}" class="ax"/>`;
  // transformed grid lines
- for(let i=-3;i<=3;i++){const p=M([i,-3]),q=M([i,3]),r=M([-3,i]),s=M([3,i]);h+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" class="acc" stroke-width="1" opacity=".25"/><line x1="${X(r[0])}" y1="${Y(r[1])}" x2="${X(s[0])}" y2="${Y(s[1])}" class="acc" stroke-width="1" opacity=".25"/>`}
+ for(let i=-5;i<=5;i++){const p=M([i,-5]),q=M([i,5]),r=M([-5,i]),s=M([5,i]);h+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" class="acc" stroke-width="1" opacity=".25"/><line x1="${X(r[0])}" y1="${Y(r[1])}" x2="${X(s[0])}" y2="${Y(s[1])}" class="acc" stroke-width="1" opacity=".25"/>`}
  h+=`<path d="M${X(0)} ${Y(0)}H${X(1)}V${Y(1)}H${X(0)}Z" fill="none" class="ink" stroke-dasharray="4 3"/>`;
  const sq=[[0,0],[1,0],[1,1],[0,1]].map(M);h+=`<path d="M${sq.map(p=>X(p[0])+' '+Y(p[1])).join('L')}Z" style="fill:var(--acc-soft);opacity:.8"/>`;
  const v=[2,1],mv=M(v);

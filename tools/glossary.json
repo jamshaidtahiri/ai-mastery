@@ -1,5 +1,20 @@
 [
  {
+  "id": "adam",
+  "name": "Adam",
+  "also": "adaptive moment estimation",
+  "defn": "An optimiser that combines momentum with a separate step size for each weight, scaled by how big that weight’s gradients usually are.",
+  "phys": "The default way modern networks are trained. It keeps two extra numbers per weight, which costs memory.",
+  "first": [
+   "../lessons/04-gradient-descent/#meaning",
+   "Lesson 4 · 7 Real world"
+  ],
+  "rel": [
+   "momentum",
+   "gradient-descent"
+  ]
+ },
+ {
   "id": "angle",
   "name": "Angle between vectors",
   "also": "θ",
@@ -11,6 +26,20 @@
   ],
   "rel": [
    "cosine-similarity"
+  ]
+ },
+ {
+  "id": "bayes-rule",
+  "name": "Bayes’ rule",
+  "also": "Bayes’ theorem",
+  "defn": "P(A | B) = P(B | A) × P(A) ÷ P(B): turns the rate a test or model gives into the chance you actually want.",
+  "phys": "Why a beep from a 95%-accurate tester means only a 28% chance of a fault when faults are rare: false alarms on the many good boards outnumber true ones.",
+  "first": [
+   "../lessons/05-probability/#bayes",
+   "Lesson 5 · 4 Bayes’ rule"
+  ],
+  "rel": [
+   "conditional-probability"
   ]
  },
  {
@@ -29,6 +58,36 @@
   ]
  },
  {
+  "id": "bit",
+  "name": "Bit",
+  "also": "binary digit, shannon",
+  "defn": "The unit of information with log₂: the surprise of one fair yes/no outcome.",
+  "phys": "One well-chosen yes/no question; one 0 or 1 in a message.",
+  "first": [
+   "../lessons/06-information/#surprise",
+   "Lesson 6 · 1 Surprise"
+  ],
+  "rel": [
+   "surprise",
+   "nat"
+  ]
+ },
+ {
+  "id": "chain-rule",
+  "name": "Chain rule",
+  "also": "dy/dx = dy/du · du/dx",
+  "defn": "When one change feeds the next, the rates multiply: the rate of y with respect to x is the outside rate times the inside rate.",
+  "phys": "Gears in a row; litres per km times rupees per litre. Run backwards through a network, it is backpropagation.",
+  "first": [
+   "../lessons/03-derivatives/#chain",
+   "Lesson 3 · 4 Chain rule"
+  ],
+  "rel": [
+   "derivative",
+   "gradient"
+  ]
+ },
+ {
   "id": "component",
   "name": "Component",
   "also": "coordinate, entry, element",
@@ -41,6 +100,21 @@
   "rel": [
    "vector",
    "dimension"
+  ]
+ },
+ {
+  "id": "conditional-probability",
+  "name": "Conditional probability",
+  "also": "P(A | B), A given B",
+  "defn": "The chance of A looking only at the cases where B happened: P(A | B) = P(A and B) ÷ P(B).",
+  "phys": "Among boards that raised an alarm, how many are faulty. Not the same as how many faulty boards raise an alarm.",
+  "first": [
+   "../lessons/05-probability/#conditional",
+   "Lesson 5 · 3 Given that"
+  ],
+  "rel": [
+   "bayes-rule",
+   "probability"
   ]
  },
  {
@@ -74,6 +148,37 @@
   ]
  },
  {
+  "id": "cross-entropy",
+  "name": "Cross-entropy",
+  "also": "H(p, q), log loss",
+  "defn": "The average surprise when outcomes follow p but you believe q: Σ p × (−log q). With a one-hot truth it is −log q(correct answer).",
+  "phys": "The loss that trains classifiers and language models: it punishes putting little probability on the right answer, and being sure and wrong hardest.",
+  "first": [
+   "../lessons/06-information/#cross",
+   "Lesson 6 · 5 Cross-entropy"
+  ],
+  "rel": [
+   "entropy",
+   "kl-divergence"
+  ]
+ },
+ {
+  "id": "derivative",
+  "name": "Derivative",
+  "also": "f′(x), df/dx, rate of change at a point",
+  "defn": "The slope of a curve at one point: the limit of (f(x + h) − f(x)) ÷ h as the step h shrinks to zero. For x², it is 2x.",
+  "phys": "The rate right now: the speedometer reading as the derivative of distance, a thermometer’s trend.",
+  "first": [
+   "../lessons/03-derivatives/#zoom",
+   "Lesson 3 · 2 Zoom in"
+  ],
+  "rel": [
+   "slope",
+   "tangent",
+   "chain-rule"
+  ]
+ },
+ {
   "id": "dimension",
   "name": "Dimension",
   "also": "length of a vector, number of features",
@@ -86,6 +191,21 @@
   "rel": [
    "vector",
    "embedding"
+  ]
+ },
+ {
+  "id": "distribution",
+  "name": "Probability distribution",
+  "also": "distribution",
+  "defn": "The list of every value a random variable can take with the probability of each; the probabilities add up to 1.",
+  "phys": "Two-dice totals peak at 7; an LLM’s next-word probabilities are a distribution over its vocabulary.",
+  "first": [
+   "../lessons/05-probability/#distribution",
+   "Lesson 5 · 5 Distributions"
+  ],
+  "rel": [
+   "random-variable",
+   "normal-distribution"
   ]
  },
  {
@@ -121,6 +241,82 @@
   ]
  },
  {
+  "id": "entropy",
+  "name": "Entropy",
+  "also": "H(p), Shannon entropy",
+  "defn": "The average surprise of a source: Σ p × (−log₂ p). It is also the shortest average length any decodable code can reach.",
+  "phys": "How unpredictable a source is: a fair coin 1 bit, a 90/10 coin 0.47 bits, a fair die 2.585 bits. The limit of compression.",
+  "first": [
+   "../lessons/06-information/#entropy",
+   "Lesson 6 · 3 Entropy"
+  ],
+  "rel": [
+   "surprise",
+   "cross-entropy"
+  ]
+ },
+ {
+  "id": "epoch",
+  "name": "Epoch",
+  "also": "pass",
+  "defn": "One full pass through all the training examples, usually made of many mini-batch steps.",
+  "phys": "Reading every page of the textbook once.",
+  "first": [
+   "../lessons/04-gradient-descent/#batch",
+   "Lesson 4 · 6 Mini-batches"
+  ],
+  "rel": [
+   "mini-batch"
+  ]
+ },
+ {
+  "id": "expected-value",
+  "name": "Expected value",
+  "also": "mean, E[X], average",
+  "defn": "The long-run average of a random variable: each value times its probability, added up. One die: 3.5.",
+  "phys": "Where repeated readings cluster.",
+  "first": [
+   "../lessons/05-probability/#mean",
+   "Lesson 5 · 6 Mean and spread"
+  ],
+  "rel": [
+   "variance",
+   "random-variable"
+  ]
+ },
+ {
+  "id": "gradient",
+  "name": "Gradient",
+  "also": "∇f, grad f",
+  "defn": "The vector of all partial derivatives. It points in the steepest uphill direction, and its length is how steep.",
+  "phys": "On a hill map, the steepest climb, crossing contour lines at right angles. Water flows along −∇f; a model learns by stepping along −∇ of its error.",
+  "first": [
+   "../lessons/03-derivatives/#gradient",
+   "Lesson 3 · 6 The gradient"
+  ],
+  "rel": [
+   "partial-derivative",
+   "vector",
+   "chain-rule"
+  ]
+ },
+ {
+  "id": "gradient-descent",
+  "name": "Gradient descent",
+  "also": "GD, steepest descent",
+  "defn": "Repeatedly move the weights a small step against the gradient of the loss: w ← w − η ∇L.",
+  "phys": "Walking downhill in fog by feeling the slope; how almost every model in this course learns its weights.",
+  "first": [
+   "../lessons/04-gradient-descent/#fog",
+   "Lesson 4 · 1 Downhill in fog"
+  ],
+  "rel": [
+   "gradient",
+   "learning-rate",
+   "loss"
+  ]
+ },
+ {
   "id": "identity-matrix",
   "name": "Identity matrix",
   "also": "I, unit matrix",
@@ -133,6 +329,20 @@
   "rel": [
    "matrix",
    "inverse"
+  ]
+ },
+ {
+  "id": "independent",
+  "name": "Independent events",
+  "also": "independence",
+  "defn": "Two events are independent when one happening does not change the chance of the other. Then P(A and B) = P(A) × P(B).",
+  "phys": "Two coin flips, or two boards picked at random from a large batch.",
+  "first": [
+   "../lessons/05-probability/#combine",
+   "Lesson 5 · 2 And, or"
+  ],
+  "rel": [
+   "probability"
   ]
  },
  {
@@ -151,6 +361,21 @@
   ]
  },
  {
+  "id": "kl-divergence",
+  "name": "KL divergence",
+  "also": "Kullback–Leibler divergence, relative entropy, D(p ‖ q)",
+  "defn": "The extra cost of using q instead of the true p: H(p, q) − H(p) = Σ p log(p/q). Never negative, zero only if q = p, and not symmetric.",
+  "phys": "How badly one set of chances stands in for another: used to keep a fine-tuned model close to its original and to distil a big model into a small one.",
+  "first": [
+   "../lessons/06-information/#kl",
+   "Lesson 6 · 7 KL divergence"
+  ],
+  "rel": [
+   "cross-entropy",
+   "entropy"
+  ]
+ },
+ {
   "id": "layer",
   "name": "Layer",
   "also": "linear layer, dense layer, fully connected layer",
@@ -164,6 +389,35 @@
    "weight",
    "bias",
    "matrix-vector-product"
+  ]
+ },
+ {
+  "id": "learning-rate",
+  "name": "Learning rate",
+  "also": "η, eta, step size",
+  "defn": "The number that scales each gradient-descent step. Too small is slow; too big bounces or blows up.",
+  "phys": "The length of your stride on the foggy hill: tiny steps take forever, huge leaps jump over the valley.",
+  "first": [
+   "../lessons/04-gradient-descent/#step",
+   "Lesson 4 · 3 One step"
+  ],
+  "rel": [
+   "gradient-descent"
+  ]
+ },
+ {
+  "id": "loss",
+  "name": "Loss",
+  "also": "loss function, cost, error",
+  "defn": "One number that says how wrong a model is on a set of examples. Training tries to make it small.",
+  "phys": "The height of the hill in the fog: lower is better. For rice prices, the average squared error in rupees².",
+  "first": [
+   "../lessons/04-gradient-descent/#fog",
+   "Lesson 4 · 1 Downhill in fog"
+  ],
+  "rel": [
+   "mean-squared-error",
+   "gradient-descent"
   ]
  },
  {
@@ -214,6 +468,64 @@
   ]
  },
  {
+  "id": "mean-squared-error",
+  "name": "Mean squared error",
+  "also": "MSE",
+  "defn": "The average of the squared differences between predictions and true values. Squaring makes every error positive and punishes big misses more.",
+  "phys": "Predicting 100 and 200 for prices of 150 and 310 gives errors −50 and −110, squares 2,500 and 12,100, MSE 7,300.",
+  "first": [
+   "../lessons/04-gradient-descent/#loss",
+   "Lesson 4 · 2 The loss"
+  ],
+  "rel": [
+   "loss"
+  ]
+ },
+ {
+  "id": "mini-batch",
+  "name": "Mini-batch",
+  "also": "batch, stochastic gradient descent (SGD)",
+  "defn": "A small random subset of the training examples used to estimate the gradient for one step.",
+  "phys": "Tasting a spoonful instead of the whole pot: cheaper and close enough.",
+  "first": [
+   "../lessons/04-gradient-descent/#batch",
+   "Lesson 4 · 6 Mini-batches"
+  ],
+  "rel": [
+   "epoch",
+   "gradient-descent"
+  ]
+ },
+ {
+  "id": "momentum",
+  "name": "Momentum",
+  "also": "heavy ball",
+  "defn": "Keep a running total of recent gradients (v ← β v + ∇L) and step along it, so consistent directions build up speed.",
+  "phys": "A ball rolling down a long valley picks up speed instead of creeping.",
+  "first": [
+   "../lessons/04-gradient-descent/#two",
+   "Lesson 4 · 5 Two weights"
+  ],
+  "rel": [
+   "gradient-descent",
+   "adam"
+  ]
+ },
+ {
+  "id": "nat",
+  "name": "Nat",
+  "also": "natural unit of information",
+  "defn": "The unit of information with the natural log ln. 1 nat ≈ 1.443 bits.",
+  "phys": "The unit PyTorch losses are reported in.",
+  "first": [
+   "../lessons/06-information/#loss",
+   "Lesson 6 · 6 As a loss"
+  ],
+  "rel": [
+   "bit"
+  ]
+ },
+ {
   "id": "norm",
   "name": "Norm (length)",
   "also": "magnitude, Euclidean norm, L2 norm, |a|",
@@ -227,6 +539,65 @@
    "pythagoras",
    "unit-vector",
    "dot-product"
+  ]
+ },
+ {
+  "id": "normal-distribution",
+  "name": "Normal distribution",
+  "also": "Gaussian, bell curve",
+  "defn": "The bell-shaped distribution set by a mean μ and a standard deviation σ. About 68% of values fall within 1σ and 95% within 2σ.",
+  "phys": "What many small independent nudges add up to: thermal noise, measurement error, heights in a crowd.",
+  "first": [
+   "../lessons/05-probability/#gaussian",
+   "Lesson 5 · 7 The bell curve"
+  ],
+  "rel": [
+   "variance",
+   "distribution"
+  ]
+ },
+ {
+  "id": "partial-derivative",
+  "name": "Partial derivative",
+  "also": "∂f/∂x",
+  "defn": "The rate of change of a many-input function when one input moves and the others are held still.",
+  "phys": "How a heating bill changes with the thermostat setting while the hours stay the same; how a score changes when one weight moves.",
+  "first": [
+   "../lessons/03-derivatives/#partial",
+   "Lesson 3 · 5 Many inputs"
+  ],
+  "rel": [
+   "derivative",
+   "gradient"
+  ]
+ },
+ {
+  "id": "perplexity",
+  "name": "Perplexity",
+  "also": "PPL",
+  "defn": "e to the cross-entropy loss in nats (or 2 to the loss in bits): the number of equally likely choices the model is as unsure as.",
+  "phys": "An LLM with a loss of 2 nats per token is about as unsure as choosing among 7 tokens.",
+  "first": [
+   "../lessons/06-information/#meaning",
+   "Lesson 6 · 8 Real world"
+  ],
+  "rel": [
+   "cross-entropy"
+  ]
+ },
+ {
+  "id": "probability",
+  "name": "Probability",
+  "also": "chance, P(A)",
+  "defn": "A number from 0 (never) to 1 (always) for how likely an event is. With equally likely outcomes: ways it can happen ÷ possible outcomes.",
+  "phys": "How often something happens over many tries: a 70% rain forecast means it rained on about 7 in 10 days like this one.",
+  "first": [
+   "../lessons/05-probability/#chance",
+   "Lesson 5 · 1 Chance"
+  ],
+  "rel": [
+   "conditional-probability",
+   "distribution"
   ]
  },
  {
@@ -273,6 +644,21 @@
    "semantic-search",
    "top-k",
    "embedding"
+  ]
+ },
+ {
+  "id": "random-variable",
+  "name": "Random variable",
+  "also": "RV",
+  "defn": "A number produced by a chance process, such as the total of two dice or a sensor reading.",
+  "phys": "Any measurement with noise in it.",
+  "first": [
+   "../lessons/05-probability/#distribution",
+   "Lesson 5 · 5 Distributions"
+  ],
+  "rel": [
+   "distribution",
+   "expected-value"
   ]
  },
  {
@@ -352,6 +738,49 @@
   ]
  },
  {
+  "id": "slope",
+  "name": "Slope",
+  "also": "rate of change, gradient of a line",
+  "defn": "Rise ÷ run: how much the output changes for each unit the input changes. Positive goes up, zero is flat, negative goes down.",
+  "phys": "A speed in km/h, a road’s steepness, litres per minute filling a tank.",
+  "first": [
+   "../lessons/03-derivatives/#rate",
+   "Lesson 3 · 1 Rate of change"
+  ],
+  "rel": [
+   "derivative"
+  ]
+ },
+ {
+  "id": "surprise",
+  "name": "Surprise",
+  "also": "information content, self-information",
+  "defn": "How much you learn when an event of chance p happens: −log₂ p bits. Halving the chance adds one bit; a certain event carries 0 bits.",
+  "phys": "“It snowed in Karachi” carries far more information than “the sun rose”.",
+  "first": [
+   "../lessons/06-information/#surprise",
+   "Lesson 6 · 1 Surprise"
+  ],
+  "rel": [
+   "bit",
+   "entropy"
+  ]
+ },
+ {
+  "id": "tangent",
+  "name": "Tangent",
+  "also": "tangent line",
+  "defn": "The straight line that touches a curve at one point with the same slope as the curve there.",
+  "phys": "The direction a car would go if the road stopped curving at that point.",
+  "first": [
+   "../lessons/03-derivatives/#zoom",
+   "Lesson 3 · 2 Zoom in"
+  ],
+  "rel": [
+   "derivative"
+  ]
+ },
+ {
   "id": "top-k",
   "name": "Top-k",
   "also": "k nearest neighbours (in search)",
@@ -394,6 +823,21 @@
   "rel": [
    "norm",
    "cosine-similarity"
+  ]
+ },
+ {
+  "id": "variance",
+  "name": "Variance and standard deviation",
+  "also": "Var, σ², sigma, spread",
+  "defn": "Variance is the expected squared distance from the mean; the standard deviation σ is its square root, in the original units.",
+  "phys": "A sensor’s noise level: σ = 0.01 V is a quiet sensor, σ = 0.2 V a noisy one.",
+  "first": [
+   "../lessons/05-probability/#mean",
+   "Lesson 5 · 6 Mean and spread"
+  ],
+  "rel": [
+   "expected-value",
+   "normal-distribution"
   ]
  },
  {

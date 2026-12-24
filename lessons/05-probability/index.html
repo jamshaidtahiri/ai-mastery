@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 5 · Probability · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="05-probability" data-title="Lesson 5 · Probability">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-05-probability.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-1">Stage 1 · Math foundations</a></li><li aria-current="page">Lesson 5</li></ol>
+  <h1>Probability, distributions and Bayes’ rule</h1>
+  <p class="lede">How sure should you be that a board is faulty when the tester beeps? You will count chances with dice and circuit boards, turn a question around with Bayes’ rule, and see why noisy readings form a bell curve.</p>
+  <p class="lmeta">Stage 1 · Lesson 5 · about 50 minutes · school maths is enough</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#chance">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#chance">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-05-probability.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="chance combine"><span class="rt-n">1</span><div><a href="#chance">Count chances</a><small>Sections 1–2 · fractions, and, or</small><span class="rt-c"></span></div></li><li data-secs="conditional bayes"><span class="rt-n">2</span><div><a href="#conditional">Given that</a><small>Sections 3–4 · conditional probability and Bayes’ rule</small><span class="rt-c"></span></div></li><li data-secs="distribution mean gaussian"><span class="rt-n">3</span><div><a href="#distribution">Distributions</a><small>Sections 5–7 · dice totals, mean, spread, the bell curve</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#chance">1 Chance</a></li><li><a href="#combine">2 And, or</a></li><li><a href="#conditional">3 Given that</a></li><li><a href="#bayes">4 Bayes’ rule</a></li><li><a href="#distribution">5 Distributions</a></li><li><a href="#mean">6 Mean and spread</a></li><li><a href="#gaussian">7 The bell curve</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="chance">
+ <div class="wrap">
+  <h2>1 · Chance is a fraction</h2>
+
+  <p>Roll a fair die. Six faces can land up, all equally likely, and one of them is a 6. So the chance of a 6 is <b>1 out of 6</b>: 1/6 ≈ 0.167, or about 17%.</p>
+  <p>A <a href="../../glossary/#probability">probability</a> is always a number from 0 to 1: 0 means it never happens, 1 means it always does. When all outcomes are equally likely:</p>
+  <div class="eq">P(event) = (number of ways it can happen) ÷ (number of possible outcomes)</div>
+  <p>The chance that something does <b>not</b> happen is 1 minus the chance that it does. P(not a 6) = 1 − 1/6 = 5/6. This “complement” trick saves a lot of counting.</p>
+  <div class="note"><p><b>What a probability means in the real world:</b> how often something happens over many tries. A forecast of 70% rain means: on many days that look like today, it rained on about 7 out of 10. It is a statement about your knowledge, not a promise about one day.</p></div>
+ </div>
+</section>
+<section class="band" id="combine">
+ <div class="wrap">
+  <h2>2 · Combining events: and, or</h2>
+
+  <div class="cols">
+   <div><h3>Or: add, then remove the overlap</h3><p>On one die, what is the chance of “even” or “more than 4”? Even is {2, 4, 6}, more than 4 is {5, 6}. The 6 is in both, so count it once: {2, 4, 5, 6} is 4 faces out of 6.</p><div class="eq">P(A or B) = P(A) + P(B) − P(A and B)</div><p>3/6 + 2/6 − 1/6 = 4/6.</p></div>
+   <div><h3>And: multiply, if they do not affect each other</h3><p>Two coin flips. Heads on the first does not change the second, so they are <a href="../../glossary/#independent">independent</a>. P(heads and heads) = 1/2 × 1/2 = 1/4.</p><div class="eq">P(A and B) = P(A) × P(B), if independent</div><p>If 2% of boards are faulty, two faulty boards picked at random in a row: 0.02 × 0.02 = 0.0004.</p></div>
+  </div>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band plane" id="conditional">
+ <div class="wrap">
+  <h2>3 · “Given that”: conditional probability</h2>
+
+  <p>A factory tests 1,000 circuit boards. 2% are faulty: 20 boards. The tester catches 95% of faulty boards, but it also raises a false alarm on 5% of good ones. Count each group:</p>
+  <div class="scroll-x"><table class="wtab" style="max-width:600px"><thead><tr><th></th><th>alarm</th><th>no alarm</th><th>total</th></tr></thead><tbody>
+   <tr><th>faulty</th><td>19</td><td>1</td><td>20</td></tr><tr><th>good</th><td>49</td><td>931</td><td>980</td></tr><tr><th>total</th><td>68</td><td>932</td><td>1,000</td></tr></tbody></table></div>
+  <p>The <a href="../../glossary/#conditional-probability">conditional probability</a> P(A | B), read “A given B”, means: <b>look only at the cases where B happened</b>, and ask how many of them have A.</p>
+  <ul class="work"><li>P(alarm | faulty) = 19 ÷ 20 = 0.95: among faulty boards, the tester catches 95%.</li><li>P(faulty | alarm) = 19 ÷ 68 ≈ 0.28: among boards that raised an alarm, only 28% are really faulty.</li></ul>
+  <p>Those are very different numbers. Mixing them up is one of the most common mistakes people make with probability, in factories, courtrooms and hospitals alike.</p>
+ </div>
+</section>
+<section class="band" id="bayes">
+ <div class="wrap">
+  <h2>4 · Bayes’ rule: turning the question around</h2>
+
+  <p>The tester’s maker tells you P(alarm | faulty). What you want on the factory floor is P(faulty | alarm). <a href="../../glossary/#bayes-rule">Bayes’ rule</a> turns one into the other, and the 1,000 boards show why it works.</p>
+  <div class="stepper" id="bysteps"><h3>Worked example: why an alarm means only 28%</h3><p>Each dot is one of 1,000 boards. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 250" role="img" aria-label="Step-through of Bayes’ rule with 1,000 boards"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <h3 class="fh">Now the same thing as a formula</h3>
+  <div class="eq">P(faulty | alarm) = P(alarm | faulty) × P(faulty) ÷ P(alarm)</div>
+  <p>= 0.95 × 0.02 ÷ 0.068 = 0.019 ÷ 0.068 ≈ 0.279. P(alarm) = 0.068 is all the alarms: true ones (0.95 × 0.02 = 0.019) plus false ones (0.05 × 0.98 = 0.049).</p>
+  <h3 class="fh">Try it: change the factory</h3>
+  <div class="lab2">
+   <svg id="bgrid" class="fig2" viewBox="0 0 400 260" role="img" aria-label="1,000 boards as dots, coloured by faulty and alarm"></svg>
+   <div>
+    <div class="ctl"><label for="bb">Faulty boards</label><input id="bb" type="range" min="0.5" max="20" step="0.5" value="2"><output id="bbo">2%</output></div>
+    <div class="ctl"><label for="bs">Catches faulty</label><input id="bs" type="range" min="50" max="100" step="1" value="95"><output id="bso">95%</output></div>
+    <div class="ctl"><label for="bf">False alarms</label><input id="bf" type="range" min="0" max="20" step="0.5" value="5"><output id="bfo">5%</output></div>
+    <div class="res" id="bres" aria-live="polite"></div>
+   </div>
+  </div>
+  <p>Drag “False alarms” down to 1% and an alarm becomes far more trustworthy. When the thing you look for is rare, even a good test is wrong most of the time it fires. That is why a spam filter or a fault detector is judged on more than one number (Lesson 9).</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band plane" id="distribution">
+ <div class="wrap">
+  <h2>5 · Random variables and distributions</h2>
+
+  <p>Roll two dice and add them. The total is a <a href="../../glossary/#random-variable">random variable</a>: a number that comes out of a chance process. Its <a href="../../glossary/#distribution">distribution</a> lists every value it can take and how likely each is.</p>
+  <p>There are 6 × 6 = 36 equally likely pairs. A total of 2 needs (1, 1): 1 way, 1/36. A total of 7 can be made 6 ways, (1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6/36 = 1/6, the most likely total. The probabilities of all values add up to 1.</p>
+  <div class="lab2">
+   <svg id="dice" class="fig2" viewBox="0 0 400 240" role="img" aria-label="Bars for the exact chance of each total, and dots for the share in your rolls"></svg>
+   <div>
+    <div class="btns"><button id="r10" class="am-btn pri">Roll 10 times</button><button id="r1000">Roll 1,000 times</button><button id="r0">Clear</button></div>
+    <div class="res" id="dres" aria-live="polite"></div>
+    <p class="small">Bars: the exact chance. Dots: the share of each total in your rolls. With more rolls the dots settle on the bars.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="band" id="mean">
+ <div class="wrap">
+  <h2>6 · The average you expect, and how far results spread</h2>
+
+  <div class="cols">
+   <div><h3>Expected value</h3><p>The <a href="../../glossary/#expected-value">expected value</a> is the long-run average: each value times its probability, added up. One die: (1 + 2 + 3 + 4 + 5 + 6) × 1/6 = 3.5. You never roll 3.5, but over many rolls the average heads there. Two dice: 7.</p><div class="eq">E[X] = Σ value × probability</div></div>
+   <div><h3>Variance and standard deviation</h3><p>How far results usually land from the average. <a href="../../glossary/#variance">Variance</a> is the expected squared distance from the mean; the standard deviation σ (sigma) is its square root, back in the original units. One die: variance 35/12 ≈ 2.92, σ ≈ 1.71.</p><div class="eq">Var(X) = E[(X − E[X])²], σ = √Var</div></div>
+  </div>
+  <div class="note"><p><b>Physically:</b> the expected value is where the readings cluster; σ is the noise. Two voltage sensors can both average 5.0 V, but one with σ = 0.01 V is a far better sensor than one with σ = 0.2 V.</p></div>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band plane" id="gaussian">
+ <div class="wrap">
+  <h2>7 · The bell curve</h2>
+
+  <p>Add up many small, independent nudges, such as thermal noise in a sensor or tiny errors in a measurement, and the result almost always follows the same bell shape: the <a href="../../glossary/#normal-distribution">normal (Gaussian) distribution</a>. It is described by just two numbers, the mean μ (where the peak is) and the standard deviation σ (how wide it is).</p>
+  <div class="lab2">
+   <svg id="bell" class="fig2" viewBox="0 0 400 220" role="img" aria-label="A bell curve with the areas within one and two standard deviations shaded"></svg>
+   <div>
+    <div class="ctl"><label for="gm">Mean μ (V)</label><input id="gm" type="range" min="4.6" max="5.4" step="0.05" value="5"><output id="gmo">5.00</output></div>
+    <div class="ctl"><label for="gs">Spread σ (V)</label><input id="gs" type="range" min="0.05" max="0.3" step="0.05" value="0.1"><output id="gso">0.10</output></div>
+    <p class="small" id="gtxt"></p>
+   </div>
+  </div>
+  <p>A rule worth remembering: about <b>68%</b> of readings fall within 1σ of the mean, and about <b>95%</b> within 2σ. A 5.0 V supply with σ = 0.1 V reads between 4.8 and 5.2 V about 95% of the time; a reading of 5.5 V, five σ away, almost never happens by chance and points to a fault.</p>
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where probability works every day</h2>
+
+  <div class="ex">
+   <div><h3>Language models</h3><p>At each step an LLM gives a probability to every possible next word piece, then picks one. Temperature (Stage 6) sharpens or flattens that distribution.</p></div>
+   <div><h3>Spam filters and fault detectors</h3><p>They report P(spam | these words) or P(fault | these readings). Bayes’ rule is why a rare problem needs a very low false-alarm rate.</p></div>
+   <div><h3>Sensor fusion</h3><p>A drone combines a noisy GPS and a noisy accelerometer by weighting each by how much it can be trusted, which is a calculation with distributions (Kalman filter, Stage 8).</p></div>
+   <div><h3>Quality control</h3><p>Measure 50 resistors, find the mean and σ, and you can predict how many in a batch of 10,000 will be out of tolerance.</p></div>
+   <div><h3>Loss functions</h3><p>Lesson 6 turns probabilities into a loss, cross-entropy, which is how classifiers and language models are trained.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band plane" id="why">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Why Bayes’ rule is true</h2></summary>
+  <p>The product rule for “and” works for any two events, independent or not: P(A and B) = P(A | B) × P(B) = P(B | A) × P(A). Both sides count the same group, the boards that are faulty and raised an alarm (19 of 1,000). Set the two equal and divide by P(B):</p>
+  <div class="eq">P(A | B) = P(B | A) × P(A) ÷ P(B)</div>
+  <p>That is the whole rule. In the factory: P(faulty and alarm) = 0.95 × 0.02 = 0.019 = P(faulty | alarm) × 0.068, so P(faulty | alarm) = 0.019 ÷ 0.068. Chapter 6.3 of the free MML book has the general version.</p></details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook counts dice outcomes exactly, simulates the 1,000-board factory to check Bayes’ rule, rolls two dice thousands of times, computes means and spreads, and samples a noisy sensor to test the 68–95 rule.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-05-probability.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-05-probability.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-05-probability.ipynb"><code>lesson-05-probability.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-05-probability.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-05-probability.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 6: information, where probabilities become surprise, entropy and the cross-entropy loss that trains classifiers and language models. See where this lesson leads on the <a href="../../concept-map/#prob">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-mml">Mathematics for Machine Learning</a>, chapter 6, sections 6.1 to 6.5 (probability spaces, sum and product rules, Bayes’ theorem, summary statistics, the Gaussian). Free; read it after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#probability">probability</a> · <a href="../../glossary/#independent">independent</a> · <a href="../../glossary/#conditional-probability">conditional probability</a> · <a href="../../glossary/#bayes-rule">Bayes’ rule</a> · <a href="../../glossary/#random-variable">random variable</a> · <a href="../../glossary/#distribution">distribution</a> · <a href="../../glossary/#expected-value">expected value</a> · <a href="../../glossary/#variance">variance</a> · <a href="../../glossary/#normal-distribution">normal distribution</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 5 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../04-gradient-descent/"><small>Before this</small><b>Lesson 4 · Gradient descent</b><span>How a model learns from its loss.</span></a>
+   <a href="../06-information/"><small>Next lesson</small><b>Lesson 6 · Information</b><span>Surprise, entropy and the loss behind classifiers.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 1, Lesson 5</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-05-probability.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["A bag has 3 red and 7 blue marbles. P(red) is…", ["3/7", "0.3", "0.7", "3"], 1, "3 red out of 10 marbles: 3/10 = 0.3.", ["That divides by the blue ones. Divide by all 10 marbles.", null, "That is P(blue).", "A probability is never more than 1."]], ["P(a 6) on one die is 1/6. P(at least one 6) on two dice is…", ["2/6", "11/36", "1/36", "1/6"], 1, "Complement: P(no 6 on both) = 5/6 × 5/6 = 25/36, so 1 − 25/36 = 11/36.", ["Adding counts the (6, 6) twice. Use the complement.", null, "That is P(both are 6).", "Two dice give more chances than one."]]], "q2": [["Of 1,000 boards, 68 raise an alarm and 19 of those are faulty. P(faulty | alarm) is…", ["19/20", "19/68", "68/1,000", "19/1,000"], 1, "Look only at the 68 alarms: 19 of them are faulty.", ["That is P(alarm | faulty): among faulty boards.", null, "That is P(alarm).", "That is P(faulty and alarm) among all boards."]], ["A test catches 99% of a rare fault (1 in 1,000) and false-alarms on 1% of good units. An alarm means the fault is…", ["about 99% likely", "about 9% likely", "about 50% likely", "certain"], 1, "Per 100,000 units: 99 true alarms, 999 false ones; 99 ÷ 1,098 ≈ 9%.", ["99% is P(alarm | fault). The fault is rare, so false alarms outnumber true ones.", null, "Count both kinds of alarm: 99 true against 999 false.", "Tests that false-alarm are never certain."]]], "q3": [["The expected value of one fair die is…", ["3", "3.5", "6", "21"], 1, "(1 + 2 + 3 + 4 + 5 + 6) ÷ 6 = 21 ÷ 6 = 3.5.", ["Close, but the faces average 3.5.", null, "That is the largest face.", "21 is the sum of the faces; divide by 6."]], ["Two sensors both average 5.0 V; A has σ = 0.01 V and B has σ = 0.2 V. Which is less noisy?", ["A", "B", "The same", "Cannot tell"], 0, "Smaller σ means readings stay closer to the average.", [null, "Larger σ is more spread, more noise.", "The averages match, the spreads do not.", "σ tells you exactly this."]]], "final": [["P(not raining) is 0.3. P(raining) is…", ["0.3", "0.7", "1.3", "0"], 1, "Complement: 1 − 0.3 = 0.7.", ["That is the chance of no rain.", null, "Probabilities cannot be above 1.", "Something has a chance unless its complement is 1."]], ["Two independent events each have probability 0.5. P(both) is…", ["1", "0.25", "0.5", "0.75"], 1, "Independent: multiply. 0.5 × 0.5 = 0.25.", ["That adds them.", null, "Both together is less likely than either alone.", "0.75 is P(at least one), not both."]], ["P(alarm | faulty) = 0.95 tells you…", ["Among faulty boards, 95% raise an alarm", "Among alarms, 95% are faulty", "95% of boards are faulty", "The test is 95% accurate overall"], 0, "The part after the bar is the group you look inside: faulty boards.", [null, "That is P(faulty | alarm), which was only 28% here.", "Only 2% were faulty.", "Overall accuracy also depends on the good boards."]], ["Why is P(faulty | alarm) only 28% when the test catches 95%?", ["Faulty boards are rare, so false alarms on the many good boards outnumber true ones", "The test is broken", "Bayes’ rule is approximate", "Because 95% is rounded"], 0, "49 false alarms against 19 true ones.", [null, "The test works as described; the base rate is the cause.", "Bayes’ rule is exact.", "Rounding changes nothing here."]], ["The most likely total of two dice is…", ["12", "7", "6", "2"], 1, "6 of the 36 pairs make 7.", ["Only (6, 6) makes 12: 1/36.", null, "6 can be made 5 ways; 7 has 6.", "Only (1, 1) makes 2."]], ["About what share of normal readings fall within 2σ of the mean?", ["50%", "68%", "95%", "100%"], 2, "About 95% within 2σ; about 68% within 1σ.", ["Half fall above the mean, but within 2σ is far more.", "68% is within 1σ.", null, "A few always land further out."]], ["A supply is 5.0 V with σ = 0.1 V. A reading of 5.5 V is…", ["normal", "5σ away: almost certainly not chance", "2σ away", "impossible"], 1, "(5.5 − 5.0) ÷ 0.1 = 5σ, far outside the 95% band.", ["Normal readings stay near 4.8 to 5.2 V.", null, "2σ would be 5.2 V.", "Not impossible, just very unlikely by chance: look for a fault."]], ["An LLM gives the next word “rain” 0.6, “sun” 0.3, “snow” 0.1. These form…", ["a distribution, since they add to 1", "three separate guesses", "a loss", "a gradient"], 0, "Every possible next word gets a probability, and they add to 1.", [null, "They are one distribution over all options.", "Lesson 6 turns these into a loss.", "No slopes here, just chances."]]]});
+</script>
+<script>
+{
+
+const S=[
+ ['1,000 boards','Each dot is one board.','1,000 boards'],
+ ['2% are faulty','20 boards are faulty (red), 980 are good.','faulty: 1,000 × 0.02 = <mark>20</mark>'],
+ ['True alarms','The tester catches 95% of the faulty ones: 19 alarms.','19 = 20 × 0.95'],
+ ['False alarms','It also alarms on 5% of the good ones: 49.','49 = 980 × 0.05'],
+ ['Only the alarms','Keep only the boards that raised an alarm: 19 + 49 = 68.','alarms: 19 + 49 = <mark>68</mark>'],
+ ['The answer','Of the 68 alarms, 19 are really faulty.','P(faulty | alarm) = 19 ÷ 68 ≈ <mark>0.28</mark>'],
+];
+function draw(st){
+ let h='';const cols=50,sz=7.4;
+ for(let i=0;i<1000;i++){const r=Math.floor(i/cols),c=i%cols,x=20+c*sz,y=14+r*sz*1.2;
+  const faulty=i<20,alarm=(i<19)||(i>=20&&i<69);
+  let cls='mut',op=.35;
+  if(st>=1&&faulty){cls='fhot';op=1}
+  if(st>=2&&i<19){cls='fhot';op=1}
+  if(st>=3&&i>=20&&i<69){cls='facc';op=1}
+  if(st>=4&&!alarm)op=.08;
+  h+=`<circle cx="${x+3}" cy="${y+3}" r="2.6" class="${cls}" style="opacity:${op}${cls==='mut'?';fill:var(--mute)':''}"/>`;
+  if(st>=2&&st<4&&i<19)h+=`<circle cx="${x+3}" cy="${y+3}" r="3.6" fill="none" class="ink" stroke-width="1"/>`;}
+ if(st>=4)h+=`<text x="20" y="240" style="font:600 13px var(--f-body)"><tspan class="fhot">● 19 faulty with alarm</tspan>  <tspan class="facc">● 49 good with alarm</tspan></text>`;
+ return h;
+}
+AM.stepper('bysteps',{steps:S,draw});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),svg=$('bgrid'),f=AM.fmt;
+function upd(){
+ const b=+$('bb').value/100,s=+$('bs').value/100,fa=+$('bf').value/100;
+ $('bbo').textContent=$('bb').value+'%';$('bso').textContent=$('bs').value+'%';$('bfo').textContent=$('bf').value+'%';
+ const nf=Math.round(1000*b),tp=Math.round(nf*s),fp=Math.round((1000-nf)*fa);
+ let h='';const cols=50,sz=7.6;
+ for(let i=0;i<1000;i++){const r=Math.floor(i/cols),c=i%cols,x=10+c*sz,y=10+r*sz*1.18;
+  let cls='',st='fill:var(--mute);opacity:.18';
+  if(i<tp){cls='fhot';st=''}else if(i<nf){cls='fhot';st='opacity:.35'}else if(i<nf+fp){cls='facc';st=''}
+  h+=`<circle cx="${x+3}" cy="${y+3}" r="2.6" class="${cls}" style="${st}"/>`;}
+ svg.innerHTML=h;
+ const p=(tp+fp)?tp/(tp+fp):0;
+ $('bres').innerHTML=`<div><span style="color:var(--hot)">Faulty with alarm</span><b class="big">${tp}</b></div><div><span style="color:var(--acc)">Good with false alarm</span><b class="big">${fp}</b></div><div><span>P(faulty | alarm)</span><b class="big">${f(p,2)}</b><span class="num">${tp} ÷ (${tp} + ${fp})</span></div>`;
+}
+AM.sliders(['bb','bs','bf'],upd);
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),svg=$('dice'),f=AM.fmt;
+const exact=[1,2,3,4,5,6,5,4,3,2,1].map(n=>n/36);let counts=Array(11).fill(0),n=0;
+const X=t=>30+(t-2)*33,Y=p=>210-p*1000;
+function draw(){
+ let h='';[0,0.05,0.1,0.15].forEach(p=>h+=`<line x1="20" y1="${Y(p)}" x2="395" y2="${Y(p)}" class="gr"/><text x="18" y="${Y(p)+4}" text-anchor="end" class="mut" style="font-size:10px">${p}</text>`);
+ exact.forEach((p,i)=>{h+=`<rect x="${X(i+2)-11}" y="${Y(p)}" width="22" height="${210-Y(p)}" rx="3" style="fill:var(--acc-soft);stroke:var(--acc)"/><text x="${X(i+2)}" y="228" text-anchor="middle" class="mut" style="font-size:12px">${i+2}</text>`;
+  if(n)h+=`<circle cx="${X(i+2)}" cy="${Y(Math.min(0.2,counts[i]/n))}" r="5" class="fhot"/>`});
+ svg.innerHTML=h;
+ const mean=n?counts.reduce((s,c,i)=>s+c*(i+2),0)/n:0;
+ $('dres').innerHTML=`<div><span>Rolls so far</span><b class="big">${n.toLocaleString()}</b></div><div><span>Share of 7s (exact 0.167)</span><b class="big">${n?f(counts[5]/n,3):'–'}</b></div><div><span>Average total (expected 7)</span><b class="big">${n?f(mean,2):'–'}</b></div>`;
+}
+function roll(k){for(let i=0;i<k;i++){const t=1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6);counts[t-2]++;n++}draw()}
+$('r10').onclick=()=>roll(10);$('r1000').onclick=()=>roll(1000);$('r0').onclick=()=>{counts.fill(0);n=0;draw()};draw();
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),svg=$('bell'),f=AM.fmt;
+const X=v=>20+(v-4)*180,pdf=(x,m,s)=>Math.exp(-0.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));
+function upd(){
+ const m=+$('gm').value,s=+$('gs').value;$('gmo').textContent=m.toFixed(2);$('gso').textContent=s.toFixed(2);
+ const top=pdf(m,m,0.05),Y=p=>190-p/top*160;
+ const area=(a,b)=>{let d=`M${X(a)} 190`;for(let x=a;x<=b+1e-9;x+=0.005)d+=`L${X(x).toFixed(1)} ${Y(pdf(x,m,s)).toFixed(1)}`;return d+`L${X(b)} 190Z`};
+ let h='';for(let v=4;v<=6.01;v+=0.5)h+=`<line x1="${X(v)}" y1="20" x2="${X(v)}" y2="190" class="gr"/><text x="${X(v)}" y="208" text-anchor="middle" class="mut" style="font-size:12px">${v.toFixed(1)} V</text>`;
+ h+=`<path d="${area(Math.max(4,m-2*s),Math.min(6,m+2*s))}" style="fill:var(--acc-soft)"/><path d="${area(Math.max(4,m-s),Math.min(6,m+s))}" style="fill:var(--acc);opacity:.35"/>`;
+ let c='';for(let x=4;x<=6;x+=0.005)c+=(c?'L':'M')+X(x).toFixed(1)+' '+Y(pdf(x,m,s)).toFixed(1);
+ h+=`<path d="${c}" fill="none" class="acc" stroke-width="2.5"/><line x1="${X(m)}" y1="20" x2="${X(m)}" y2="190" class="ink" stroke-dasharray="4 3"/>`;
+ svg.innerHTML=h;
+ $('gtxt').textContent=`Dark band: ${f(m-s,2)} to ${f(m+s,2)} V, about 68% of readings. Light band: ${f(m-2*s,2)} to ${f(m+2*s,2)} V, about 95%.`;
+}
+AM.sliders(['gm','gs'],upd);
+
+}
+</script>
+</body>
+</html>

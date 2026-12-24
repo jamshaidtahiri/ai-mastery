@@ -1,4 +1,8 @@
 {
  "1": "Starts from zero: numbers vs arrows, adding arrows, length by Pythagoras and the dot product by hand, then cosine, magnitude and search. Quick checks and a quiz.",
- "2": "A table of numbers as many dot products at once: two shops priced by hand, a tiny network layer, matrices that turn and stretch arrows, and why order matters."
+ "2": "A table of numbers as many dot products at once: two shops priced by hand, a tiny network layer, matrices that turn and stretch arrows, and why order matters.",
+ "3": "Slopes by zooming in, three shortcut rules, the chain rule forward and backward, partial derivatives and the gradient arrow on a hill map.",
+ "4": "One downhill step by hand on rice prices, a learning-rate lab from too slow to blowing up, momentum, mini-batches and Adam.",
+ "5": "Chances as fractions, and/or, the 1,000-board factory and Bayes’ rule, dice distributions, mean, spread and the bell curve.",
+ "6": "Surprise in bits, entropy and the shortest code, cross-entropy as the classifier loss, KL divergence and perplexity."
 }

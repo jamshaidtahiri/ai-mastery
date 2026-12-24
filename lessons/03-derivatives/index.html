@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3 · Derivatives · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="03-derivatives" data-title="Lesson 3 · Derivatives">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-03-derivatives.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-1">Stage 1 · Math foundations</a></li><li aria-current="page">Lesson 3</li></ol>
+  <h1>Derivatives, the chain rule and the gradient</h1>
+  <p class="lede">If you nudge one weight in a network a tiny bit, how much does the answer change? You will measure slopes by zooming in, multiply rates along a chain, and meet the gradient: the arrow that tells a model which way to change.</p>
+  <p class="lmeta">Stage 1 · Lesson 3 · about 50 minutes · needs Lessons 1 and 2</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#rate">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#rate">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-03-derivatives.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">7 sections</span></div><ol>
+<li data-secs="rate zoom rules"><span class="rt-n">1</span><div><a href="#rate">Slopes</a><small>Sections 1–3 · rate of change, the derivative, three rules</small><span class="rt-c"></span></div></li><li data-secs="chain"><span class="rt-n">2</span><div><a href="#chain">Chains</a><small>Section 4 · one worked example of the chain rule</small><span class="rt-c"></span></div></li><li data-secs="partial gradient"><span class="rt-n">3</span><div><a href="#partial">Many inputs</a><small>Sections 5–6 · partial derivatives and the gradient</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 7, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#rate">1 Rate of change</a></li><li><a href="#zoom">2 Zoom in</a></li><li><a href="#rules">3 Shortcut rules</a></li><li><a href="#chain">4 Chain rule</a></li><li><a href="#partial">5 Many inputs</a></li><li><a href="#gradient">6 The gradient</a></li><li><a href="#meaning">7 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="rate">
+ <div class="wrap">
+  <h2>1 · How fast is it changing?</h2>
+
+  <p>You ride your YBR at a steady 40 km/h. After 1 hour you have gone 40 km, after 2 hours 80 km. Distance grows by 40 for every hour: that 40 is a <b>rate of change</b>, how much the output moves when the input moves by 1.</p>
+  <p>On a graph of distance against time, a steady rate is a straight line, and the rate is its <a href="../../glossary/#slope">slope</a>: rise ÷ run. From (1 h, 40 km) to (3 h, 120 km) the rise is 80 km and the run is 2 h, so the slope is 80 ÷ 2 = 40 km/h.</p>
+  <div class="keybox"><div><h3>Slope in one line</h3><p>slope = (change in output) ÷ (change in input). Positive: going up. Zero: flat. Negative: going down.</p></div>
+   <table class="ktab"><thead><tr><th></th><th>rise</th><th>run</th><th>slope</th></tr></thead><tbody><tr><th>bike</th><td>80 km</td><td>2 h</td><td>40</td></tr><tr><th>flat road</th><td>0 m</td><td>100 m</td><td>0</td></tr><tr><th>downhill</th><td>−5 m</td><td>100 m</td><td>−0.05</td></tr></tbody></table></div>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band" id="zoom">
+ <div class="wrap">
+  <h2>2 · Zoom in on a curve: the derivative</h2>
+
+  <p>Most things do not change at a steady rate. Take f(x) = x², the area of a square with side x. Going from side 3 to side 4 adds 7 to the area, but going from 1 to 2 adds only 3: the curve gets steeper as x grows.</p>
+  <p>So we ask for the slope <b>at one point</b>. The trick: take a tiny step h, measure the slope across it, and make the step smaller and smaller. Try it.</p>
+  <div class="lab2">
+   <svg id="zm" class="fig2" viewBox="0 0 380 300" role="img" aria-label="The curve y = x squared with a short line across a small step and the tangent line"></svg>
+   <div>
+    <div class="ctl"><label for="zx">Point x</label><input id="zx" type="range" min="0.5" max="4" step="0.5" value="3"><output id="zxo">3</output></div>
+    <div class="ctl"><label for="zh">Step size h</label><input id="zh" type="range" min="0" max="3" step="1" value="0"><output id="zho">1</output></div>
+    <div class="res" id="zres" aria-live="polite"></div>
+   </div>
+  </div>
+  <div class="scroll-x"><table class="wtab" style="max-width:560px"><thead><tr><th>step h</th><th>f(3 + h) − f(3)</th><th>÷ h = slope</th></tr></thead><tbody>
+   <tr><td>1</td><td>16 − 9 = 7</td><td>7</td></tr><tr><td>0.1</td><td>9.61 − 9 = 0.61</td><td>6.1</td></tr><tr><td>0.01</td><td>9.0601 − 9 = 0.0601</td><td>6.01</td></tr><tr><td>0.001</td><td>9.006001 − 9 = 0.006001</td><td>6.001</td></tr></tbody></table></div>
+  <p>The slopes settle on <b>6</b>. That limit is the <a href="../../glossary/#derivative">derivative</a> of f at 3, written f′(3) = 6 or df/dx = 6. In words: near side 3, growing the side by a tiny amount grows the area about 6 times as much. The line that touches the curve with that slope is the <a href="../../glossary/#tangent">tangent</a>.</p>
+  <div class="note"><p><b>What a derivative means physically:</b> the rate at this instant. Your speedometer shows the derivative of distance with respect to time; a thermometer’s trend arrow shows the derivative of temperature.</p></div>
+ </div>
+</section>
+<section class="band plane" id="rules">
+ <div class="wrap">
+  <h2>3 · Three shortcut rules</h2>
+
+  <p>Shrinking h by hand works but is slow. For the curves in this course three rules do almost all the work:</p>
+  <div class="cols">
+   <div><h3>Power rule</h3><div class="eq">xⁿ → n·xⁿ⁻¹</div><p>x² → 2x, so at x = 3 the slope is 6, matching the table. x³ → 3x². A constant number on its own has slope 0, and x has slope 1.</p></div>
+   <div><h3>Constant times</h3><div class="eq">c·f(x) → c·f′(x)</div><p>3x² → 3 × 2x = 6x. Making something 3 times bigger makes its change 3 times bigger.</p></div>
+   <div><h3>Sum</h3><div class="eq">f + g → f′ + g′</div><p>3x² + 2x → 6x + 2. At x = 1 that is 8: check it with a tiny step, (f(1.0001) − f(1)) ÷ 0.0001 ≈ 8.0003.</p></div>
+  </div>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band" id="chain">
+ <div class="wrap">
+  <h2>4 · The chain rule: changes passing along a chain</h2>
+
+  <p>Three gears in a row: gear A turns gear B twice as fast, and gear B turns gear C three times as fast. How fast does C turn compared with A? 2 × 3 = 6 times. When one change feeds the next, <b>the rates multiply</b>. That is the <a href="../../glossary/#chain-rule">chain rule</a>.</p>
+  <div class="stepper" id="chsteps"><h3>Worked example: a chain of two steps</h3><p>y = (2x + 1)². Inside, u = 2x + 1; outside, y = u². At x = 1, how fast does y change? Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 230" role="img" aria-label="Step-through of the chain rule for y = (2x + 1) squared"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <h3 class="fh">Now the same thing as a formula</h3>
+  <div class="eq">dy/dx = dy/du × du/dx</div>
+  <p>For y = (2x + 1)²: dy/du = 2u and du/dx = 2, so dy/dx = 2u × 2 = 4(2x + 1). At x = 1 that is 12, and a tiny step agrees: ((2×1.001 + 1)² − 9) ÷ 0.001 ≈ 12.004.</p>
+  <div class="note"><p><b>Why this matters for AI:</b> a neural network is a long chain of small steps. The chain rule, run backwards from the answer to every weight, is <b>backpropagation</b> (Lesson 20). The forward pass and backward pass in this example are the same pattern at tiny size.</p></div>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band plane" id="partial">
+ <div class="wrap">
+  <h2>5 · Many inputs: partial derivatives</h2>
+
+  <p>Most outputs depend on several inputs. A room heater’s bill depends on the temperature you set and the hours it runs. A <a href="../../glossary/#partial-derivative">partial derivative</a> asks how the output changes when <b>one</b> input moves and the others are held still.</p>
+  <p>Take f(x, y) = x² + 3y. Hold y still and only the x² part changes: ∂f/∂x = 2x. Hold x still and only 3y changes: ∂f/∂y = 3. At (x, y) = (2, 1): ∂f/∂x = 4 and ∂f/∂y = 3. The curly ∂ just means “partial”: the other inputs are frozen.</p>
+  <div class="note"><p><b>A layer from Lesson 2:</b> the overheating score is s = 0.5·t + 0·v + 0.3·a − 1. How does s change if the first weight w₁ = 0.5 moves? ∂s/∂w₁ = t, the temperature reading, which was 2. So nudging w₁ from 0.5 to 0.51 raises the score by 0.01 × 2 = 0.02, from 0.30 to 0.32. <b>The partial derivative of a dot product with respect to a weight is the matching input.</b> Lesson 4 uses exactly this to learn weights.</p></div>
+ </div>
+</section>
+<section class="band" id="gradient">
+ <div class="wrap">
+  <h2>6 · The gradient: an arrow pointing uphill</h2>
+
+  <p>Put all the partial derivatives in a list and you have a vector, the <a href="../../glossary/#gradient">gradient</a>, written ∇f (say “grad f”):</p>
+  <div class="eq">∇f = (∂f/∂x, ∂f/∂y)</div>
+  <p>Picture f as the height of a hill. Standing at a point, ∇f is an arrow that points in the <b>steepest uphill direction</b>, and its length (Lesson 1) says how steep it is. Water runs the opposite way, along −∇f. Click or drag on the map: the bowl here is f(x, y) = x² + 2y², lowest at the centre.</p>
+  <div class="lab2">
+   <svg id="gm" class="fig2" viewBox="0 0 320 320" role="img" aria-label="A contour map of a bowl with the gradient arrow at the chosen point"></svg>
+   <div class="res" id="gres" aria-live="polite"></div>
+  </div>
+  <p>At (2, 1): ∂f/∂x = 2x = 4 and ∂f/∂y = 4y = 4, so ∇f = (4, 4), length √32 ≈ 5.66. The arrow is always at right angles to the contour line through the point, because along a contour the height does not change at all.</p>
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>7 · Where derivatives work every day</h2>
+
+  <div class="ex">
+   <div><h3>Speed and acceleration</h3><p>Speed is the derivative of distance; acceleration is the derivative of speed. A drone’s controller (Stage 8) reacts to both.</p></div>
+   <div><h3>Fuel through a chain</h3><p>Litres per km × rupees per litre = rupees per km: the chain rule in your pocket. At 0.025 L/km and, say, 270 rupees per litre, each km costs 6.75 rupees.</p></div>
+   <div><h3>Sensitivity</h3><p>How much does a circuit’s output voltage shift when one resistor drifts? That partial derivative tells an engineer which part to buy in a tighter tolerance.</p></div>
+   <div><h3>Hill maps</h3><p>Contour lines on a hiking map are lines of equal height. The steepest climb crosses them at right angles: the gradient.</p></div>
+   <div><h3>Learning</h3><p>A model’s error depends on thousands or billions of weights. The gradient of the error says how each weight should move to lower it. Lesson 4 walks downhill with it.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band" id="why">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Why the power rule is true</h2></summary>
+  <p>For f(x) = x², expand (x + h)² = x² + 2xh + h². So the slope across a step h is ((x + h)² − x²) ÷ h = (2xh + h²) ÷ h = 2x + h. As h shrinks to 0, that becomes 2x. At x = 3 the steps 1, 0.1, 0.01 gave 7, 6.1, 6.01: exactly 6 + h. The same expansion for x³ gives 3x² + 3xh + h², which shrinks to 3x². Chapter 5 of the free MML book proves the general rule.</p></details></div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook measures slopes with shrinking steps, checks the shortcut rules, walks the chain-rule example forward and backward, computes partial derivatives of the Lesson 2 layer, and draws gradient arrows on a contour map.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-03-derivatives.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-03-derivatives.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-03-derivatives.ipynb"><code>lesson-03-derivatives.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-03-derivatives.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-03-derivatives.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 4: gradient descent, where the gradient from this lesson tells a model which way to change its weights, one small step at a time. See where this lesson leads on the <a href="../../concept-map/#calculus">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-mml">Mathematics for Machine Learning</a>, chapter 5, sections 5.1 to 5.3 (differentiation, partial derivatives, gradients). Free; read it after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#slope">slope</a> · <a href="../../glossary/#derivative">derivative</a> · <a href="../../glossary/#tangent">tangent</a> · <a href="../../glossary/#chain-rule">chain rule</a> · <a href="../../glossary/#partial-derivative">partial derivative</a> · <a href="../../glossary/#gradient">gradient</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 3 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../02-matrices/"><small>Before this</small><b>Lesson 2 · Matrices</b><span>The layer whose weights we now learn to adjust.</span></a>
+   <a href="../04-gradient-descent/"><small>Next lesson</small><b>Lesson 4 · Gradient descent</b><span>Walk downhill on the error, one step at a time.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 1, Lesson 3</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-03-derivatives.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["A tank fills from 20 L to 50 L in 6 minutes at a steady rate. What is the slope?", ["5 L per minute", "30 L", "6 minutes", "8.3 L per minute"], 0, "Rise ÷ run = (50 − 20) ÷ 6 = 30 ÷ 6 = 5 L per minute.", [null, "30 L is the rise. Divide it by the run, 6 minutes.", "6 minutes is the run. Slope is rise ÷ run.", "That divides 50 by 6. Use the change, 50 − 20 = 30."]], ["A road drops 3 m over 60 m. Its slope is…", ["+0.05", "−0.05", "−20", "0"], 1, "−3 ÷ 60 = −0.05: negative because it goes down.", ["It goes down, so the sign is negative.", null, "That is 60 ÷ 3, upside down. Slope is rise ÷ run.", "Zero would be a flat road."]]], "q2": [["What is the derivative of x³?", ["3x", "3x²", "x²", "3"], 1, "Power rule: bring the 3 down, lower the power by 1: 3x².", ["Lower the power by 1, from 3 to 2: 3x².", null, "Bring the 3 down in front as well: 3x².", "That forgets the x. The power drops by one, it does not vanish."]], ["f(x) = 3x² + 2x. What is f′(2)?", ["14", "16", "12", "8"], 0, "f′(x) = 6x + 2, so f′(2) = 12 + 2 = 14.", [null, "That is f(2) = 12 + 4. The question asks for the slope, f′(2) = 6×2 + 2.", "That forgets the + 2 from the 2x term.", "8 is the slope at x = 1, not x = 2."]]], "q3": [["Gear A turns B 3 times as fast, and B turns C 4 times as fast. C turns how many times as fast as A?", ["7", "12", "4/3", "1"], 1, "Rates along a chain multiply: 3 × 4 = 12.", ["Rates in a chain multiply, they do not add.", null, "That divides. Each gear speeds the next up, so multiply.", "The gears change the speed at each step."]], ["y = u² and u = 2x + 1. At x = 1 (so u = 3), what is dy/dx?", ["6", "2", "12", "9"], 2, "dy/du = 2u = 6 and du/dx = 2; multiply: 12.", ["6 is only dy/du. Multiply by du/dx = 2.", "2 is only du/dx. Multiply by dy/du = 6.", null, "9 is the value of y, not how fast it changes."]]], "final": [["What does the derivative f′(x) tell you?", ["The value of f at x", "How fast f changes at x", "The area under f", "Where f is zero"], 1, "It is the slope at that point: the rate of change right there.", ["That is f(x) itself.", null, "Areas are a different tool (integrals). The derivative is a slope.", "Zeros are where f(x) = 0, not where it changes."]], ["For f(x) = x², the slope across a step from 3 to 3.1 is 6.1. What is the exact slope at 3?", ["6.1", "6", "9", "3"], 1, "As the step shrinks the slopes go 7, 6.1, 6.01, … → 6 = 2 × 3.", ["That is across a step of 0.1. Shrink the step: it approaches 6.", null, "9 is f(3), the height, not the slope.", "Power rule: 2x, so 2 × 3 = 6."]], ["The derivative of 5x² is…", ["10x", "5x", "2x", "10"], 0, "Constant times power rule: 5 × 2x = 10x.", [null, "Bring the power 2 down too: 5 × 2x.", "The 5 stays in front: 5 × 2x = 10x.", "That forgets the x."]], ["y = (3x + 2)². Using the chain rule, dy/dx is…", ["2(3x + 2)", "6(3x + 2)", "3(3x + 2)²", "9x"], 1, "Outside 2u times inside 3: 2(3x + 2) × 3 = 6(3x + 2).", ["That forgets to multiply by the inside rate, 3.", null, "That keeps the square. The outside rate of u² is 2u.", "That only differentiates part of it. Use outside rate × inside rate."]], ["f(x, y) = x² + 3y. What is ∂f/∂y?", ["2x", "3", "2x + 3", "x²"], 1, "Hold x still: only 3y changes, at rate 3.", ["That is ∂f/∂x.", null, "That adds both partials. ∂f/∂y holds x still.", "x² does not change when only y moves."]], ["The gradient ∇f at a point is…", ["a single number", "an arrow pointing steepest uphill", "an arrow pointing downhill", "the lowest point"], 1, "A vector of partial derivatives that points steepest uphill; its length is the steepness.", ["It has one number per input, so it is a vector.", null, "Downhill is −∇f, the opposite way.", "The lowest point is where the gradient is zero."]], ["For a score s = w₁t + w₂v + b, what is ∂s/∂w₁?", ["w₁", "t", "b", "1"], 1, "Only w₁t changes when w₁ moves, at rate t: the matching input.", ["The weight’s own value does not matter for its rate; the input it multiplies does.", null, "The bias does not change with w₁.", "That would be ∂s/∂b."]], ["Why do neural networks need the chain rule?", ["To multiply matrices", "Because they are long chains of steps, and the error must be traced back to every weight", "To make numbers smaller", "To pick the learning rate"], 1, "Backpropagation is the chain rule applied backwards through the network.", ["Matrix multiply is Lesson 2. The chain rule traces changes through the steps.", null, "It is about rates through a chain, not sizes.", "The learning rate is chosen separately (Lesson 4)."]]]});
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),svg=$('zm'),f=AM.fmt,H=[1,0.5,0.1,0.01];
+const X=x=>40+x*72,Y=y=>270-y*12.4;
+function upd(){
+ const x=+$('zx').value,h=H[+$('zh').value],fx=x*x,fh=(x+h)*(x+h),sl=(fh-fx)/h,t=2*x;
+ $('zxo').textContent=x;$('zho').textContent=h;
+ let p='';for(let u=0;u<=4.5;u+=0.05)p+=(p?'L':'M')+X(u).toFixed(1)+' '+Y(u*u).toFixed(1);
+ let g='';for(let i=0;i<=4;i++)g+=`<line x1="${X(i)}" y1="20" x2="${X(i)}" y2="270" class="gr"/><text x="${X(i)}" y="288" text-anchor="middle" class="mut">${i}</text>`;
+ for(let v=0;v<=20;v+=5)g+=`<line x1="40" y1="${Y(v)}" x2="365" y2="${Y(v)}" class="gr"/><text x="32" y="${Y(v)+4}" text-anchor="end" class="mut">${v}</text>`;
+ const tl=(u)=>fx+t*(u-x), sec=(u)=>fx+sl*(u-x);
+ g+=`<line x1="${X(Math.max(0,x-1.2))}" y1="${Y(tl(Math.max(0,x-1.2)))}" x2="${X(Math.min(4.5,x+1.2))}" y2="${Y(tl(Math.min(4.5,x+1.2)))}" class="ink" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ g+=`<path d="${p}" fill="none" class="acc" stroke-width="3"/>`;
+ g+=`<line x1="${X(x-0.4)}" y1="${Y(sec(x-0.4))}" x2="${X(x+h+0.4)}" y2="${Y(sec(x+h+0.4))}" class="hot" stroke-width="2.5"/>`;
+ g+=`<circle cx="${X(x)}" cy="${Y(fx)}" r="5" class="fink"/><circle cx="${X(x+h)}" cy="${Y(fh)}" r="5" class="fhot"/>`;
+ svg.innerHTML=g;
+ $('zres').innerHTML=`<div><span>Slope across the step (red)</span><b class="big">${f(sl,h<0.05?3:2)}</b><span class="num">(${f(fh,4)} − ${f(fx,2)}) ÷ ${h}</span></div><div><span>Exact slope 2x (dashed tangent)</span><b class="big">${f(t,0)}</b><span class="num">the gap is h = ${h}</span></div>`;
+}
+AM.sliders(['zx','zh'],upd);
+
+}
+</script>
+<script>
+{
+
+const S=[
+ ['Start with x','x = 1 goes in at the left.','x = 1'],
+ ['Inside step','u = 2x + 1 = 3. This step’s rate: du/dx = 2 (u grows twice as fast as x).','u = 2×1 + 1 = <mark>3</mark>, du/dx = 2'],
+ ['Outside step','y = u² = 9. This step’s rate: dy/du = 2u = 6.','y = 3² = <mark>9</mark>, dy/du = 2×3 = 6'],
+ ['Walk back from y','Start at the answer with rate 1 (y changes as fast as itself).','dy/dy = 1'],
+ ['Back through the square','Multiply by the outside rate, 6.','1 × 6 = <mark>6</mark>'],
+ ['Back through 2x + 1','Multiply by the inside rate, 2. That is dy/dx.','6 × 2 = <mark>12</mark> = dy/dx'],
+ ['Check with a tiny step','Move x from 1 to 1.001 and see how much y moves.','(3.002² − 9) ÷ 0.001 = 0.012004 ÷ 0.001 ≈ <mark>12.004</mark>'],
+];
+const bx=[30,165,300],lab=['x','u','y'],val=[1,3,9],op=['×2 +1','square'];
+function draw(st){
+ let h=`<defs><marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fink"/></marker><marker id="cmh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fhot"/></marker></defs>`;
+ const shown=[st>=0,st>=1,st>=2];
+ bx.forEach((x,i)=>{h+=`<rect x="${x}" y="70" width="110" height="64" rx="12" style="fill:var(--bg2);stroke:var(--line2)"/><text x="${x+55}" y="96" text-anchor="middle" class="mut">${lab[i]}</text><text x="${x+55}" y="122" text-anchor="middle" style="font:700 20px var(--f-mono)">${shown[i]?val[i]:'?'}</text>`});
+ op.forEach((o,i)=>{const a=bx[i]+110,b=bx[i+1];h+=`<line x1="${a+2}" y1="90" x2="${b-4}" y2="90" class="ink" stroke-width="2" marker-end="url(#cm)"/><text x="${(a+b)/2}" y="60" text-anchor="middle" style="font:600 13px var(--f-mono)">${o}</text>`;
+  if(st>=1+i)h+=`<text x="${(a+b)/2}" y="78" text-anchor="middle" class="mut" style="font-size:12px">rate ${i?'6':'2'}</text>`;});
+ if(st>=3){const back=[[bx[2]+55,'1'],[bx[1]+55,st>=4?'6':''],[bx[0]+55,st>=5?'12':'']];
+  if(st>=4)h+=`<path d="M${bx[2]+20} 150 Q ${(bx[1]+bx[2])/2+55} 190 ${bx[1]+90} 150" fill="none" class="hot" stroke-width="2" marker-end="url(#cmh)"/>`;
+  if(st>=5)h+=`<path d="M${bx[1]+20} 150 Q ${(bx[0]+bx[1])/2+55} 190 ${bx[0]+90} 150" fill="none" class="hot" stroke-width="2" marker-end="url(#cmh)"/>`;
+  back.forEach(([x,t])=>{if(t)h+=`<text x="${x}" y="168" text-anchor="middle" class="fhot" style="font:700 15px var(--f-mono)">${t}</text>`});
+  h+=`<text x="10" y="220" class="mut">backward: multiply the rates, from the answer to the input</text>`;}
+ else h+=`<text x="10" y="220" class="mut">forward: compute the value at each step</text>`;
+ return h;
+}
+AM.stepper('chsteps',{steps:S,draw});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),svg=$('gm'),f=AM.fmt;
+const S=48,O=160,X=x=>O+x*S,Y=y=>O-y*S,iX=px=>(px-O)/S,iY=py=>(O-py)/S;
+let p=[2,1];
+function draw(){
+ let h=`<defs><marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fhot"/></marker><marker id="gd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="facc"/></marker></defs>`;
+ [1,2,4,6,9,12,16].forEach(c=>{h+=`<ellipse cx="${O}" cy="${O}" rx="${Math.sqrt(c)*S}" ry="${Math.sqrt(c/2)*S}" fill="none" class="gr" style="stroke:var(--line2)"/>`;if(c<=9)h+=`<text x="${O+Math.sqrt(c)*S+3}" y="${O-3}" class="mut" style="font-size:11px">${c}</text>`});
+ h+=`<line x1="0" y1="${O}" x2="320" y2="${O}" class="ax" opacity=".5"/><line x1="${O}" y1="0" x2="${O}" y2="320" class="ax" opacity=".5"/>`;
+ const g=[2*p[0],4*p[1]],k=0.18;
+ h+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(p[0]+g[0]*k)}" y2="${Y(p[1]+g[1]*k)}" class="hot" stroke-width="3" marker-end="url(#ga)"/>`;
+ h+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(p[0]-g[0]*k)}" y2="${Y(p[1]-g[1]*k)}" class="acc" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#gd)"/>`;
+ h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" class="fink"/><text x="8" y="16" class="mut" style="font-size:12px">click or drag · red ∇f uphill · blue dashed downhill</text>`;
+ svg.innerHTML=h;
+ $('gres').innerHTML=`<div><span>Point (x, y)</span><b class="num">(${f(p[0],1)}, ${f(p[1],1)})</b></div><div><span>Height f = x² + 2y²</span><b class="num">${f(p[0]*p[0]+2*p[1]*p[1],2)}</b></div><div><span>Gradient ∇f = (2x, 4y)</span><b class="num" style="color:var(--hot)">(${f(g[0],1)}, ${f(g[1],1)})</b></div><div><span>Steepness, the length of ∇f</span><b class="num">${f(Math.hypot(...g),2)}</b></div>`;
+}
+function at(e){const r=svg.getBoundingClientRect(),q=e.touches?e.touches[0]:e;p=[Math.round(iX((q.clientX-r.left)*320/r.width)*10)/10,Math.round(iY((q.clientY-r.top)*320/r.height)*10)/10];p=p.map(v=>Math.max(-3,Math.min(3,v)));draw()}
+let down=false;svg.addEventListener('pointerdown',e=>{down=true;at(e)});svg.addEventListener('pointermove',e=>{if(down)at(e)});addEventListener('pointerup',()=>down=false);
+draw();
+
+}
+</script>
+</body>
+</html>

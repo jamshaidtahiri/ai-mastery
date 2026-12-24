@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 2 of 85 lessons live.
+Progress: 6 of 85 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -13,10 +13,10 @@ Progress: 2 of 85 lessons live.
 |---|---|---|---|---|---|---|
 | 1 | [Vectors and the dot product](https://jamshaidtahiri.github.io/ai-mastery/lessons/01-vectors/) | Vectors, Dot product & cosine | school maths | MML ch 3, sections 3.1 to 3.4 |  | live |
 | 2 | [Matrices: many dot products at once](https://jamshaidtahiri.github.io/ai-mastery/lessons/02-matrices/) | Matrices | Lesson 1 | MML ch 2, sections 2.1 to 2.2 (systems of equations, matrices) and 2.7 (linear mappings) |  | live |
-| 3 | Derivatives, the chain rule and the gradient | Calculus & gradients | Lessons 1 and 2 | MML ch 5, sections 5.1 to 5.3 (differentiation, partial derivatives, gradients) |  | planned |
-| 4 | Gradient descent: how a model learns | Optimization | Lesson 3 | MML ch 7, section 7.1 (optimisation using gradient descent) |  | planned |
-| 5 | Probability, distributions and Bayes' rule | Probability | school maths | MML ch 6, sections 6.1 to 6.5 |  | planned |
-| 6 | Information: entropy, cross-entropy and KL divergence | Information theory | Lesson 5 | MacKay, Information Theory, ch 2 (and ch 8 optional) |  | planned |
+| 3 | [Derivatives, the chain rule and the gradient](https://jamshaidtahiri.github.io/ai-mastery/lessons/03-derivatives/) | Calculus & gradients | Lessons 1 and 2 | MML ch 5, sections 5.1 to 5.3 (differentiation, partial derivatives, gradients) |  | live |
+| 4 | [Gradient descent: how a model learns](https://jamshaidtahiri.github.io/ai-mastery/lessons/04-gradient-descent/) | Optimization | Lesson 3 | MML ch 7, section 7.1 (optimisation using gradient descent) |  | live |
+| 5 | [Probability, distributions and Bayes’ rule](https://jamshaidtahiri.github.io/ai-mastery/lessons/05-probability/) | Probability | school maths | MML ch 6, sections 6.1 to 6.5 |  | live |
+| 6 | [Information: entropy, cross-entropy and KL divergence](https://jamshaidtahiri.github.io/ai-mastery/lessons/06-information/) | Information theory | Lesson 5 | MacKay, Information Theory, ch 2 (and ch 8 optional) |  | live |
 
 ## Stage 2 · Classical machine learning and probabilistic models
 
