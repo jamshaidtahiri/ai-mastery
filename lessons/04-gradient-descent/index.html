@@ -244,7 +244,7 @@ let shown=false;
 function draw(){
  let h=`<defs><clipPath id="g2c"><rect x="20" y="20" width="350" height="260"/></clipPath></defs><g clip-path="url(#g2c)">`;
  [5,20,60,150,400,1000,2500].forEach(c=>h+=`<path d="${ell(c)}" fill="none" style="stroke:var(--line2)"/>`);
- if(shown){[[run(0.05,0,60),'hot','plain'],[run(0.02,0.9,60),'acc','momentum']].forEach(([P,c])=>{h+=`<path d="${P.map((t,i)=>(i?'L':'M')+X(t[0]).toFixed(1)+' '+Y(t[1]).toFixed(1)).join('')}" fill="none" class="${c}" stroke-width="2"/>`;P.forEach(t=>h+=`<circle cx="${X(t[0])}" cy="${Y(t[1])}" r="2" class="f${c}"/>`)});}
+ if(shown){[[run(0.02,0.9,60),'acc','momentum',1.5],[run(0.05,0,60),'hot','plain',3]].forEach(([P,c,n,sw])=>{h+=`<path d="${P.map((t,i)=>(i?'L':'M')+X(t[0]).toFixed(1)+' '+Y(t[1]).toFixed(1)).join('')}" fill="none" class="${c}" stroke-width="${sw}" opacity="${c==='acc'?0.7:1}"/>`;P.forEach(t=>h+=`<circle cx="${X(t[0])}" cy="${Y(t[1])}" r="2" class="f${c}"/>`)});}
  h+=`</g><circle cx="${X(148)}" cy="${Y(5)}" r="5" class="fink"/><circle cx="${X(100)}" cy="${Y(0)}" r="5" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
  [100,120,140,160,180].forEach(w=>h+=`<text x="${X(w)}" y="296" text-anchor="middle" class="mut" style="font-size:11px">${w}</text>`);
  [0,10,20,30].forEach(b=>h+=`<text x="16" y="${Y(b)+4}" text-anchor="end" class="mut" style="font-size:11px">${b}</text>`);
