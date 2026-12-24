@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 2 project · Sort your own messages · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="stage-2-sort-messages" data-title="Stage 2 project · Sort your own messages">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-2-sort-messages.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-2">Stage 2 · Classical ML and probabilistic models</a></li><li aria-current="page">Stage 2 project</li></ol>
+  <h1>Sort your own messages</h1>
+  <p class="lede">Label short messages as “needs action today” or “can wait”, train a logistic-regression classifier in NumPy, and report precision and recall on messages it never saw.</p>
+  <p class="lmeta">Stage 2 · Stage 2 project · about 120 minutes · after Stage 2 · optional, no marks</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#brief">Start the project</a><a class="am-btn" id="am-restart" hidden href="#brief">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-2-sort-messages.ipynb">notebook</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="brief"><span class="rt-n">1</span><div><a href="#brief">The brief</a><small>What you build, and keeping your messages private</small><span class="rt-c"></span></div></li><li data-secs="steps code"><span class="rt-n">2</span><div><a href="#steps">Build it</a><small>Six steps, in the notebook</small><span class="rt-c"></span></div></li><li data-secs="done further"><span class="rt-n">3</span><div><a href="#done">Check it</a><small>Done when, and the reference result</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#brief">1 The brief</a></li><li><a href="#steps">2 The steps</a></li><li><a href="#done">3 Done when</a></li><li><a href="#further">4 Take it further</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="brief">
+ <div class="wrap">
+  <h2>1 · What you will build</h2>
+
+  <p>A sorter for short messages: “needs action today” or “can wait”. You label the messages, train a <a href="../../lessons/08-logistic-regression/">logistic-regression</a> classifier on most of them in NumPy, and measure its <a href="../../lessons/09-evaluation/">precision and recall</a> on the ones it never saw.</p>
+  <p>The notebook starts with 60 made-up messages so every step works at once. The real project is to add 40 or more of your own, from your phone or inbox, and see how the numbers move. Sorting what comes in is the first job of any assistant, and in agentRAG the same kind of small, checkable classifier decides which questions need a search at all.</p>
+  <ul>
+   <li><b>Time:</b> an hour or two, plus the time to label your own messages. Optional, with no marks.</li>
+   <li><b>Uses:</b> word vectors (the Stage 1 project), logistic regression (Lesson 8), precision, recall and choosing a threshold (Lesson 9).</li>
+   <li><b>Runs:</b> in your browser, in Colab or offline. NumPy, and scikit-learn for one comparison.</li>
+   <li><b>Privacy:</b> your messages stay in your notebook. In the browser version nothing leaves your computer; in Colab they are on Google’s machines, so use the browser or your own Jupyter for anything private.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>2 · The steps</h2>
+
+  <ol>
+   <li><b>Split:</b> keep 30% of each label aside as the test set, chosen at random with a fixed seed.</li>
+   <li><b>Features:</b> a 0/1 vector of which words a message has, with the vocabulary taken from the training messages only.</li>
+   <li><b>Train:</b> logistic regression by gradient descent, the update of Lesson 8, with a small penalty on large weights.</li>
+   <li><b>Measure:</b> precision and recall on the test set at threshold 0.5.</li>
+   <li><b>Choose a threshold honestly:</b> leave-one-out on the training messages picks it; the test set is used once, at the end.</li>
+   <li><b>Read the model:</b> the words that push towards “urgent”, and the test messages it got wrong.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="done">
+ <div class="wrap">
+  <h2>3 · You are done when</h2>
+
+  <ul>
+   <li>Your classifier reports precision and recall on messages it never trained on.</li>
+   <li>The threshold was chosen without looking at the test set.</li>
+   <li>You can name the words it relies on, and say why it missed the messages it missed.</li>
+   <li>You added messages of your own and ran it again.</li>
+  </ul>
+  <h3>What the reference solution got, on the 60 starter messages</h3>
+  <p>At threshold 0.5 it caught 4 of the 9 urgent test messages (recall 0.44), and 4 of the 5 it flagged were urgent (precision 0.80). scikit-learn’s logistic regression gave the same counts. Leave-one-out picked a threshold of 0.40, which looked fine on the training messages (recall 0.81) and did not help on the test set (recall still 0.44, precision 0.67).</p>
+  <p>The reason is in step 2: 69 of the 101 words in the test messages never appear in the 42 training messages, so the model has nothing to go on. It leans on <i>before</i>, <i>today</i> and <i>now</i>, and it missed “Gas smell in the workshop, everyone out”, which has none of them. That is the honest lesson of the project: a word-count classifier needs many more examples than this, and a message about safety should never depend on one. More labelled messages, yours, are the first fix; Stage 9’s embeddings are the second.</p>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap">
+  <h2>4 · Take it further</h2>
+
+  <ul>
+   <li>Label 100 of your own and plot recall against the number of training messages: 20, 40, 60, 80.</li>
+   <li>Count words instead of 0/1, or add word pairs. Measure; don’t guess.</li>
+   <li>Add a third label, “spam”, with softmax (Lesson 8’s last section) in place of the sigmoid.</li>
+  </ul>
+
+ </div>
+</section>
+
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Six steps from labelled messages to an honest test result. Each has a check that says what went wrong, and a folded answer.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=project-stage-2-sort-messages.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-2-sort-messages.ipynb">Open in Colab</a></p>
+  <p class="small">Runs in your browser with nothing installed, and your messages stay on your computer; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-2-sort-messages.ipynb"><code>project-stage-2-sort-messages.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy scikit-learn
+jupyter lab project-stage-2-sort-messages.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy scikit-learn -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy scikit-learn
+jupyter lab project-stage-2-sort-messages.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>On to Stage 3, where the machine plans a sequence of actions instead of labelling one message. See where this project leads on the <a href="../../concept-map/#linreg">concept map</a>.</p>
+  <p class="small"><b>Uses:</b> <a href="../../lessons/08-logistic-regression/">Lesson 8</a> and <a href="../../lessons/09-evaluation/">Lesson 9</a>, and the <a href="../stage-1-search/">Stage 1 project</a> for word vectors.</p>
+  <p class="small" id="keyterms"><b>Words from this project:</b> <a href="../../glossary/#logistic-regression">logistic regression</a> · <a href="../../glossary/#precision">precision</a> · <a href="../../glossary/#recall">recall</a> · <a href="../../glossary/#cross-validation">cross-validation</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/13-hmm/"><small>Before this</small><b>Lesson 13 · Hidden Markov models</b><span>The last lesson of Stage 2.</span></a>
+   <a href="../../lessons/14-state-space-search/"><small>Next</small><b>Lesson 14 · State-space search</b><span>Stage 3 starts here.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 2, project</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-2-sort-messages.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"final": []});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 3 project · Plan a delivery round · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="stage-3-delivery-round" data-title="Stage 3 project · Plan a delivery round">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-3-delivery-round.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-3">Stage 3 · Search and classical planning</a></li><li aria-current="page">Stage 3 project</li></ol>
+  <h1>Plan a delivery round</h1>
+  <p class="lede">An A* route over a small map, then a planner that orders three pickups for one drone that can carry two parcels and has a limited battery, and a checker that catches any plan that breaks a rule.</p>
+  <p class="lmeta">Stage 3 · Stage 3 project · about 120 minutes · after Stage 3 · optional, no marks</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#brief">Start the project</a><a class="am-btn" id="am-restart" hidden href="#brief">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-3-delivery-round.ipynb">notebook</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="brief"><span class="rt-n">1</span><div><a href="#brief">The brief</a><small>What you build and what it reuses</small><span class="rt-c"></span></div></li><li data-secs="steps code"><span class="rt-n">2</span><div><a href="#steps">Build it</a><small>Six steps, in the notebook</small><span class="rt-c"></span></div></li><li data-secs="done further"><span class="rt-n">3</span><div><a href="#done">Check it</a><small>Done when, and the reference result</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#brief">1 The brief</a></li><li><a href="#steps">2 The steps</a></li><li><a href="#done">3 Done when</a></li><li><a href="#further">4 Take it further</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="brief">
+ <div class="wrap">
+  <h2>1 · What you will build</h2>
+
+  <p>A planner for one delivery drone. It finds the shortest legal route between any two places on a small map with <a href="../../lessons/15-a-star/">A*</a>, then plans the whole round: collect three parcels and bring them home, carrying at most two at a time and never flying further than the battery allows.</p>
+  <p>The second part is the interesting one. The round is a search over plans, not over map cells: each state says where the drone is, what it has collected, what it is carrying and how much battery is left. That is the same move as <a href="../../lessons/17-classical-planning/">classical planning</a>, and it is the core of every agent that has to choose an order of actions under limits. A checker at the end makes sure no plan breaks a rule, the habit Stage 10 builds on.</p>
+  <ul>
+   <li><b>Time:</b> an hour or two. Optional, with no marks.</li>
+   <li><b>Uses:</b> breadth-first and uniform-cost search (Lesson 14), A* and heuristics (Lesson 15), states and actions (Lesson 17).</li>
+   <li><b>Runs:</b> in your browser, in Colab or offline. Plain Python; no packages.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>2 · The steps</h2>
+
+  <ol>
+   <li><b>Moves:</b> the cells the drone can reach in one step, avoiding the no-fly cells marked <code>#</code>.</li>
+   <li><b>A*:</b> the shortest route between two cells, with the Manhattan distance as the estimate; checked against breadth-first search.</li>
+   <li><b>Distances:</b> a table of route lengths between the depot and the three pickups.</li>
+   <li><b>The round:</b> uniform-cost search over states (place, collected, carrying, battery left), with a rule that the drone only flies somewhere it can still get home from.</li>
+   <li><b>Check it:</b> a function that replays any plan and rejects one that overloads the drone, runs the battery flat or leaves a parcel behind.</li>
+   <li><b>Price the rules:</b> the best round with no limits, with a carrying limit, and with both.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="done">
+ <div class="wrap">
+  <h2>3 · You are done when</h2>
+
+  <ul>
+   <li>Your A* distances match breadth-first search for every pair of places.</li>
+   <li>Your planner returns a plan for each setting, and your checker accepts it.</li>
+   <li>The checker rejects a plan that breaks each rule, one rule at a time.</li>
+  </ul>
+  <h3>What the reference solution got</h3>
+  <p>With no limits the best round is 58 steps: B, A, C, then home. Carrying two at a time it becomes 76 (B, home, A, C, home), and with a battery that lasts 50 steps it becomes 94 (B and A, home to recharge, then C alone), because A and C together are a 58-step trip. Each search looked at fewer than 31 states, since there are only three parcels; with ten it would be thousands, which is why Lesson 15’s heuristics and Lesson 17’s relaxed estimates matter.</p>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap">
+  <h2>4 · Take it further</h2>
+
+  <ul>
+   <li>Add a fourth and fifth parcel. How many states does the round planner expand now?</li>
+   <li>Give the round planner an A* estimate: the distance to the farthest parcel still out and back. Is it ever too high?</li>
+   <li>Make the battery a real number of minutes, with wind making some cells cost 2.</li>
+  </ul>
+
+ </div>
+</section>
+
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Six steps from a single move to a checked plan for the whole round. Each has a check that says what went wrong, and a folded answer.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=project-stage-3-delivery-round.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-3-delivery-round.ipynb">Open in Colab</a></p>
+  <p class="small">Runs in your browser with nothing installed; the first start downloads Python, so give it a minute. Plain Python, no packages. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-3-delivery-round.ipynb"><code>project-stage-3-delivery-round.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab
+jupyter lab project-stage-3-delivery-round.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab
+jupyter lab project-stage-3-delivery-round.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>On to Stage 4, where the rules are no longer written by you but learned from data by a network. See where this project leads on the <a href="../../concept-map/#search">concept map</a>.</p>
+  <p class="small"><b>Uses:</b> <a href="../../lessons/14-state-space-search/">Lesson 14</a>, <a href="../../lessons/15-a-star/">Lesson 15</a> and <a href="../../lessons/17-classical-planning/">Lesson 17</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this project:</b> <a href="../../glossary/#a-star">A*</a> · <a href="../../glossary/#heuristic">heuristic</a> · <a href="../../glossary/#uniform-cost-search">uniform-cost search</a> · <a href="../../glossary/#state-space">state space</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/18-game-search-mcts/"><small>Before this</small><b>Lesson 18 · Game search</b><span>The last lesson of Stage 3.</span></a>
+   <a href="../../lessons/19-neuron/"><small>Next</small><b>Lesson 19 · The neuron</b><span>Stage 4 starts here.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 3, project</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-3-delivery-round.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"final": []});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>

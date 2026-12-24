@@ -243,7 +243,7 @@ except NameError as e:
 ]
 
 LESSON = dict(
-    num=1, slug="stage-1-search", stage=1, stage_name="Math foundations", concept="vectors",
+    num=1, slug="stage-1-search", stage=1, stage_name="Math foundations", concept="vec",
     title="A tiny search by hand", short="A tiny search by hand",
     lede="Rank ten short notes against a question by the cosine of their word counts, in NumPy, and see which words decide the order. The first piece of agentRAG, built from Lesson 1.",
     minutes=90, needs="after Stage 1 · optional, no marks",

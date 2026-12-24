@@ -316,7 +316,8 @@ def project_steps(steps, first=1):
     cells = []
     for n, (title, task, stub, check, answer) in enumerate(steps, first):
         check = re.sub(r"except \([^)]*\):", "except (TypeError, ValueError, AttributeError, IndexError, KeyError, ZeroDivisionError, RuntimeError, NameError):", check)
-        check = check.replace('print("Not yet: run the cell above first', 'print("Not yet: finish the steps before this one and run the cell above')
+        if n > first:
+            check = check.replace('print("Not yet: run the cell above first', 'print("Not yet: finish the steps before this one and run the cell above')
         stub = _guard(stub).replace("except (TypeError, ValueError, IndexError, AttributeError):\n    print(\"Fill in the ... above, then run this cell again.\")",
                                     "except (TypeError, ValueError, IndexError, AttributeError, KeyError, ZeroDivisionError, RuntimeError, NameError):\n    print(\"Fill in the ... above (and finish the steps before this one), then run this cell again.\")")
         c = your_turn(n, title, task, stub, check, answer)
