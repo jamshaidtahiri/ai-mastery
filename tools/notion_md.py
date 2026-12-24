@@ -1,10 +1,8 @@
 import importlib,sys,re,html,json
 sys.path.insert(0,'/home/claude/am2/tools')
-DRIVE={2:("1TvRG9yrBtUQT6yCXfhYXyq-kAa8FG6zV","1Smh6AzmswPiXMJzsweGhzNw5TR58-S-p"),
-3:("1XdjHc_cQdhDO4M8_k-yAXx-UVqru8dIp","1NGcUqg0QjRhvyp7tCT9BcXYVRfdwJwEu"),
-4:("1Dk_lFqv6CZPTcFaYN4DzciYJwNMZkdZc","1xHjUWYJzHNvPL6J9rBSARgzSoSGZM13Z"),
-5:("1jhQgnp0xYlCC7kJMmZxKhAoPeOh1xBKy","13aKNoF748-gbADvBW2ccUJiGMHDgdH78"),
-6:("1XuFxyk4IvWRnz5G-WB5oEmm9VOCGyLHw","1CUBRi6XWFkGYcppp4Ow9DVUIdqbrxy_R")}
+import os
+COPIES=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'copies.json')))
+DRIVE={int(k):(v['drive_folder'],v['drive_notebook']) for k,v in COPIES.items() if k.isdigit()}
 SITE="https://jamshaidtahiri.github.io/ai-mastery/"
 def inline(s):
     s=re.sub(r'<a [^>]*>(.*?)</a>',r'\1',s,flags=re.S)
@@ -21,20 +19,22 @@ def block(h):
         return "```python\n"+html.unescape(m.group(1))+"\n```"
     for row in re.findall(r'<tr>(.*?)</tr>',h,re.S):
         cells=[inline(c) for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>',row,re.S)]
-        out.append("- **"+cells[0]+":** "+" · ".join(cells[1:]))
+        rest=" · ".join(c for c in cells[1:] if c)
+        out.append(("- **"+cells[0]+":** " if cells[0] else "- ")+rest)
     for li in re.findall(r'<li>(.*?)</li>',h,re.S):
         out.append("- "+inline(li))
     if not out:
         for p in re.findall(r'<p>(.*?)</p>',h,re.S): out.append(inline(p))
     return "\n".join(out)
 res={}
-for n in range(2,7):
-    m=importlib.import_module(f'lessons.l0{n}'); L=m.LESSON; C=m.CHEAT
+lo,hi=(int(a) for a in sys.argv[1:3]) if len(sys.argv)>2 else (2,6)
+for n in range(lo,hi+1):
+    m=importlib.import_module(f'lessons.l{n:02d}'); L=m.LESSON; C=m.CHEAT
     slug=L['slug']; nb=f"lesson-{slug}.ipynb"
     url=SITE+f"lessons/{slug}/"
     folder,fid=DRIVE[n]
     secs=" · ".join(inline(s['toc']) if s.get('toc') else s['id'] for s in L['sections'])
-    md=[f"✅ **Status: live Dec 24 2026.** Stage 1 · Lesson {n} · about {L['minutes']} minutes · {inline(L["needs"])}.",
+    md=[f"✅ **Status: live Dec 24 2026.** Stage {L["stage"]} · Lesson {n} · about {L['minutes']} minutes · {inline(L["needs"])}.",
         "", inline(L['lede']), "",
         "## Permanent copies (outside Claude)", "",
         f"- **Lesson page:** [{L['short']}]({url}) on the course website",
@@ -53,6 +53,6 @@ for n in range(2,7):
     md += ["## Words from this lesson", "", " · ".join(k[1] for k in L['keyterms']), ""]
     nt=inline(L.get('next_text','')) if L.get('next_text') else ''
     md += ["## Next", "", nt or "See the course home.", ""]
-    res[n]={"title":f"Lesson {n}: {L['title']} (Stage 1)","md":"\n".join(md)}
+    res[n]={"title":f"Lesson {n}: {L['title']} (Stage {L["stage"]})","md":"\n".join(md)}
 json.dump(res,open('/home/user/build/notion.json','w'),ensure_ascii=False,indent=1)
-print(res[4]['md'])
+print(res[lo]['md'])
