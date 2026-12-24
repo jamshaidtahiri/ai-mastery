@@ -51,6 +51,14 @@ code,.eq{font-family:ui-monospace,"SF Mono",Consolas,monospace}
  <p class="meta">First seen in <a href="../lessons/01-vectors/#lab">Lesson 1 · Drag lab</a></p>
  <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
 </article>
+<article class="term" id="component" data-text="component coordinate, entry, element one of the numbers inside a vector. the arrow (3, 4) has an x component of 3 and a y component of 4. how far an arrow goes along each direction: across and up for a walk, flour, sugar and rice for a shopping list, one test point each for a pcb&#x27;s voltage readings.">
+ <h2><a href="#component">Component</a></h2>
+ <p class="also">Also called: coordinate, entry, element</p>
+ <p>One of the numbers inside a vector. The arrow (3, 4) has an x component of 3 and a y component of 4.</p>
+ <p class="phys"><b>What it means in the real world:</b> How far an arrow goes along each direction: across and up for a walk, flour, sugar and rice for a shopping list, one test point each for a PCB&#x27;s voltage readings.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#lists">Lesson 1 · A list of numbers is also a vector</a></p>
+ <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#dimension">Dimension</a></div>
+</article>
 <article class="term" id="cosine-distance" data-text="cosine distance 1 − cosine 1 − cos θ. zero for the same direction, 1 for unrelated, 2 for opposite. many vector databases report this instead of the similarity. the same alignment idea turned into a &#x27;how far apart&#x27; number, so smaller means more alike.">
  <h2><a href="#cosine-distance">Cosine distance</a></h2>
  <p class="also">Also called: 1 − cosine</p>
@@ -72,7 +80,7 @@ code,.eq{font-family:ui-monospace,"SF Mono",Consolas,monospace}
  <p class="also">Also called: length of a vector, number of features</p>
  <p>How many numbers a vector holds. A pixel has 3; a small open embedding model gives 384.</p>
  <p class="phys"><b>What it means in the real world:</b> Each dimension is one property you measure. Beyond 3 you can no longer draw it, but the maths does not change.</p>
- <p class="meta">First seen in <a href="../lessons/01-vectors/#nd">Lesson 1 · More dimensions</a></p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#lists">Lesson 1 · A list of numbers is also a vector</a></p>
  <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#embedding">Embedding</a></div>
 </article>
 <article class="term" id="dot-product" data-text="dot product inner product, scalar product, a·b multiply matching entries and add them up: a·b = a₁b₁ + … + aₙbₙ = |a| |b| cos θ. how much of one thing acts along the other, scaled by both sizes. positive: they help each other; zero: no effect along each other; negative: they work against each other. work = force · displacement; a shop bill = quantities · prices.">
@@ -80,7 +88,7 @@ code,.eq{font-family:ui-monospace,"SF Mono",Consolas,monospace}
  <p class="also">Also called: inner product, scalar product, a·b</p>
  <p>Multiply matching entries and add them up: a·b = a₁b₁ + … + aₙbₙ = |a| |b| cos θ.</p>
  <p class="phys"><b>What it means in the real world:</b> How much of one thing acts along the other, scaled by both sizes. Positive: they help each other; zero: no effect along each other; negative: they work against each other. Work = force · displacement; a shop bill = quantities · prices.</p>
- <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · The formulas</a></p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#dotintro">Lesson 1 · The dot product, by hand</a></p>
  <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a> <a class="chip" href="#projection">Projection</a> <a class="chip" href="#work">Work (physics)</a></div>
 </article>
 <article class="term" id="embedding" data-text="embedding embedding vector, vector representation a vector a model produces for a piece of text, an image or audio, so that similar meaning gives a high cosine similarity. a map position for meaning: &#x27;board resets when the motor starts&#x27; lands near manual sections about power and brown-outs. no single number has a readable meaning on its own.">
@@ -96,8 +104,8 @@ code,.eq{font-family:ui-monospace,"SF Mono",Consolas,monospace}
  <p class="also">Also called: magnitude, Euclidean norm, L2 norm, |a|</p>
  <p>The length of a vector: |a| = √(a·a), the square root of the sum of squares.</p>
  <p class="phys"><b>What it means in the real world:</b> How big the thing is regardless of direction: the strength of a force, the speed in a velocity, how many films someone watched in total.</p>
- <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · The formulas</a></p>
- <div class="rel"><a class="chip" href="#unit-vector">Unit vector</a> <a class="chip" href="#dot-product">Dot product</a></div>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#length">Lesson 1 · Length is just Pythagoras</a></p>
+ <div class="rel"><a class="chip" href="#pythagoras">Pythagoras' theorem</a> <a class="chip" href="#unit-vector">Unit vector</a> <a class="chip" href="#dot-product">Dot product</a></div>
 </article>
 <article class="term" id="projection" data-text="projection shadow, component along the part of b that lies along a&#x27;s line. its signed length is (a·b)/|a|; the projection vector is (a·b)/(a·a) · a. the shadow b casts on a&#x27;s line. when you pull a trolley with a rope at an angle, the projection of your pull on the ground is the part that moves it.">
  <h2><a href="#projection">Projection</a></h2>
@@ -107,6 +115,14 @@ code,.eq{font-family:ui-monospace,"SF Mono",Consolas,monospace}
  <p class="meta">First seen in <a href="../lessons/01-vectors/#lab">Lesson 1 · Drag lab</a></p>
  <div class="rel"><a class="chip" href="#dot-product">Dot product</a> <a class="chip" href="#work">Work (physics)</a></div>
 </article>
+<article class="term" id="pythagoras" data-text="pythagoras&#x27; theorem right-triangle rule in a right-angled triangle, across² + up² = long side². it gives the length of an arrow: |(3, 4)| = √(9 + 16) = 5. why 40 km/h forward plus 30 km/h sideways is 50 km/h, not 70. the same rule, with more squares, gives the length of any list of numbers.">
+ <h2><a href="#pythagoras">Pythagoras&#x27; theorem</a></h2>
+ <p class="also">Also called: right-triangle rule</p>
+ <p>In a right-angled triangle, across² + up² = long side². It gives the length of an arrow: |(3, 4)| = √(9 + 16) = 5.</p>
+ <p class="phys"><b>What it means in the real world:</b> Why 40 km/h forward plus 30 km/h sideways is 50 km/h, not 70. The same rule, with more squares, gives the length of any list of numbers.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#length">Lesson 1 · Length is just Pythagoras</a></p>
+ <div class="rel"><a class="chip" href="#norm">Norm (length)</a> <a class="chip" href="#resultant">Resultant</a></div>
+</article>
 <article class="term" id="rag" data-text="rag (retrieval-augmented generation) retrieval + generation a system that first retrieves relevant chunks (by cosine similarity of embeddings) and then has a language model answer using them. like an engineer who looks up the right manual pages before answering. stage 9 builds the retrieval side; stage 13 builds the full offline agentrag.">
  <h2><a href="#rag">RAG (retrieval-augmented generation)</a></h2>
  <p class="also">Also called: retrieval + generation</p>
@@ -114,6 +130,30 @@ code,.eq{font-family:ui-monospace,"SF Mono",Consolas,monospace}
  <p class="phys"><b>What it means in the real world:</b> Like an engineer who looks up the right manual pages before answering. Stage 9 builds the retrieval side; stage 13 builds the full offline agentRAG.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#returns">Lesson 1 · Where it returns</a></p>
  <div class="rel"><a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#top-k">Top-k</a> <a class="chip" href="#embedding">Embedding</a></div>
+</article>
+<article class="term" id="resultant" data-text="resultant sum of vectors, net vector the single arrow you get by adding arrows tip to tail; it goes from the very start to the final tip. where your motorbike really goes when the engine pushes forward and a crosswind pushes sideways: 40 km/h forward and 30 km/h sideways give 50 km/h.">
+ <h2><a href="#resultant">Resultant</a></h2>
+ <p class="also">Also called: sum of vectors, net vector</p>
+ <p>The single arrow you get by adding arrows tip to tail; it goes from the very start to the final tip.</p>
+ <p class="phys"><b>What it means in the real world:</b> Where your motorbike really goes when the engine pushes forward and a crosswind pushes sideways: 40 km/h forward and 30 km/h sideways give 50 km/h.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#arrows">Lesson 1 · Arrows all around you</a></p>
+ <div class="rel"><a class="chip" href="#vector-addition">Vector addition</a> <a class="chip" href="#vector">Vector</a></div>
+</article>
+<article class="term" id="scalar" data-text="scalar plain number, quantity a single number that says only how much, with no direction. 5 kg of flour, 30 °c, 12 volts. one number tells the whole story; compare a vector, which also needs a direction.">
+ <h2><a href="#scalar">Scalar</a></h2>
+ <p class="also">Also called: plain number, quantity</p>
+ <p>A single number that says only how much, with no direction.</p>
+ <p class="phys"><b>What it means in the real world:</b> 5 kg of flour, 30 °C, 12 volts. One number tells the whole story; compare a vector, which also needs a direction.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#zero">Lesson 1 · A number, or an arrow?</a></p>
+ <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#norm">Norm (length)</a></div>
+</article>
+<article class="term" id="scaling" data-text="scaling scalar multiplication multiply every component by the same number: 2 × (1, 3) = (2, 6). same direction, a different length; a minus sign flips it. ordering the same recipe twice over, or riding at double the speed in the same direction.">
+ <h2><a href="#scaling">Scaling</a></h2>
+ <p class="also">Also called: scalar multiplication</p>
+ <p>Multiply every component by the same number: 2 × (1, 3) = (2, 6). Same direction, a different length; a minus sign flips it.</p>
+ <p class="phys"><b>What it means in the real world:</b> Ordering the same recipe twice over, or riding at double the speed in the same direction.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#add">Lesson 1 · Adding arrows</a></p>
+ <div class="rel"><a class="chip" href="#vector-addition">Vector addition</a> <a class="chip" href="#unit-vector">Unit vector</a></div>
 </article>
 <article class="term" id="semantic-search" data-text="semantic search vector search, similarity search, retrieval find the items whose embeddings have the highest cosine similarity to the query&#x27;s embedding, then keep the top k. searching by meaning rather than exact words: a question finds the right manual page even when it uses different words.">
  <h2><a href="#semantic-search">Semantic search</a></h2>
@@ -144,8 +184,16 @@ code,.eq{font-family:ui-monospace,"SF Mono",Consolas,monospace}
  <p class="also">Also called: array, feature vector</p>
  <p>An ordered list of numbers. Drawn as an arrow, it has a direction and a length.</p>
  <p class="phys"><b>What it means in the real world:</b> Anything that needs several numbers to describe: a force, a velocity, a pixel colour (R, G, B), a sensor reading, or the meaning of a sentence as an embedding.</p>
- <p class="meta">First seen in <a href="../lessons/01-vectors/#lab">Lesson 1 · Drag lab</a></p>
- <div class="rel"><a class="chip" href="#dimension">Dimension</a> <a class="chip" href="#norm">Norm (length)</a> <a class="chip" href="#embedding">Embedding</a></div>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#zero">Lesson 1 · A number, or an arrow?</a></p>
+ <div class="rel"><a class="chip" href="#scalar">Scalar</a> <a class="chip" href="#component">Component</a> <a class="chip" href="#dimension">Dimension</a> <a class="chip" href="#norm">Norm (length)</a> <a class="chip" href="#embedding">Embedding</a></div>
+</article>
+<article class="term" id="vector-addition" data-text="vector addition tip to tail, adding vectors add matching components: (2, 1) + (1, 3) = (3, 4). on paper, start the second arrow at the tip of the first. two pushes acting together, like an engine and the wind, or two walks one after the other.">
+ <h2><a href="#vector-addition">Vector addition</a></h2>
+ <p class="also">Also called: tip to tail, adding vectors</p>
+ <p>Add matching components: (2, 1) + (1, 3) = (3, 4). On paper, start the second arrow at the tip of the first.</p>
+ <p class="phys"><b>What it means in the real world:</b> Two pushes acting together, like an engine and the wind, or two walks one after the other.</p>
+ <p class="meta">First seen in <a href="../lessons/01-vectors/#add">Lesson 1 · Adding arrows</a></p>
+ <div class="rel"><a class="chip" href="#resultant">Resultant</a> <a class="chip" href="#scaling">Scaling</a></div>
 </article>
 <article class="term" id="work" data-text="work (physics) w = f·d the dot product of force and displacement: w = f·d = |f| |d| cos θ, measured in joules. only the part of a force along the motion does work: a 50 n pull at 60° over 10 m does 250 j, at 90° it does none.">
  <h2><a href="#work">Work (physics)</a></h2>
