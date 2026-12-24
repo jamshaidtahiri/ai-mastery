@@ -34,10 +34,10 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
 .sp.paper .st{max-width:32px;font-size:9.5px;white-space:normal;text-align:center;line-height:1.15;padding:2px 3px}
 :root{--sp0:#0a4fd6;--sp1:#c4155c;--sp2:#6d3fe0;--sp3:#0f766e}
 .c0{background:var(--sp0)}.c1{background:var(--sp1)}.c2{background:var(--sp2)}.c3{background:var(--sp3)}
-.sp.paper{background:var(--bg3);color:var(--ink);box-shadow:inset -4px 0 0 rgb(0 0 0/.08)}
-.sp.paper .st{background:var(--bg)}
+.sp.paper{background:light-dark(#e9edf2,#cfd8e6);color:#0b1220;box-shadow:inset -4px 0 0 rgb(0 0 0/.08)}
+.sp.paper .st{background:#ffffffb3}
 .shelfnote{font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}
-.shelfnote .li{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}.shelfnote .k{display:inline-block;width:10px;height:16px;border-radius:2px;background:var(--sp0);margin-left:6px}.shelfnote .k.paper{background:var(--bg3);border:1px solid var(--line2)}
+.shelfnote .li{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}.shelfnote .k{display:inline-block;width:10px;height:16px;border-radius:2px;background:var(--sp0);margin-left:6px}.shelfnote .k.paper{background:light-dark(#e9edf2,#cfd8e6);border:1px solid var(--line2)}
 .sc:target{background:var(--hot-soft);border-radius:var(--r);padding-inline:14px}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
 .jump a{display:grid;place-items:center;min-width:42px;min-height:42px;border:1px solid var(--line);border-radius:999px;font-weight:600;text-decoration:none;color:var(--ink)}
@@ -71,7 +71,9 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
 @media (min-width:1200px){
  main.wrap{max-width:1360px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}
  main.wrap>*{grid-column:1/-1}
- main.wrap>.st,main.wrap>.sc{grid-column:auto}
+ main.wrap>.sc{grid-column:auto}
+ .st .reads{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .st .note{max-width:90ch}
  main.wrap>.sc{padding-inline:4px}
 }
 @media print{h1{color:#000;background:none}}
