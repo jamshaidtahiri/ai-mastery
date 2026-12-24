@@ -106,9 +106,9 @@ ROUTE = [("The idea", "Sections 1–2 · why grids need a new layer, and convolu
 
 QUIZ = {
  "q1": [
-  ["A 3 × 3 filter of all −1, 0, 1 rows sits on a patch whose rows are all 1, 1, 0. What does it output?", ["3", "0", "−3", "9"], 2, "Each row gives −1 + 0 + 0 = −1; three rows give −3.",
-   ["That is brightness rising; here it falls.", "The left and right columns differ.", None, "That would need all nine products to be 1."]],
-  ["What does weight sharing mean in a convolution layer?", ["Two layers use the same weights", "The same small filter is used at every position of the picture", "Weights are copied between networks", "All weights are equal"], 1, "That is why an edge filter finds edges everywhere.",
+  ["A 3 × 3 filter of all −1, 0, 1 rows sits on a patch whose rows are all 1, 1, 0. What does it output?", ["3", "0", "−3", "−9"], 2, "Each row gives −1 + 0 + 0 = −1; three rows give −3.",
+   ["That is brightness rising; here it falls.", "The left and right columns differ.", None, "That would need all nine products to be −1."]],
+  ["What does weight sharing mean in a convolution layer?", ["Two layers use the same weights", "One filter used at every position", "Weights are copied between networks", "Every weight in the filter is equal"], 1, "The same small filter is used at every position of the picture: that is why an edge filter finds edges everywhere.",
    ["Each layer has its own filters.", None, "That is transfer learning, later.", "The nine weights differ."]],
  ],
  "q2": [
@@ -118,27 +118,27 @@ QUIZ = {
    ["That leaves out the input channels.", "That leaves out the biases.", None, "That is one filter for one channel."]],
  ],
  "q3": [
-  ["The CNN dropped from 98.3% to 65% on digits shifted one pixel. What helped most?", ["More epochs", "Training on randomly shifted copies (data augmentation)", "A bigger learning rate", "Removing pooling"], 1, "The network must see the variation it is meant to tolerate.",
+  ["The CNN dropped from 98.3% to 65% on digits shifted one pixel. What helped most?", ["Training for more epochs", "Training on shifted copies", "A much bigger learning rate", "Removing the pooling layers"], 1, "Training on randomly shifted copies (data augmentation): the network must see the variation it is meant to tolerate.",
    ["The best epoch was already kept.", None, "That changes how fast it learns, not what.", "Pooling helps a little with shifts."]],
-  ["Why did the CNN beat the MLP with fewer parameters?", ["It trained longer", "It builds in that patterns are local and can appear anywhere", "It used a different optimiser", "It saw more pictures"], 1, "Those built-in facts are true of pictures, so fewer weights are wasted.",
+  ["Why did the CNN beat the MLP with fewer parameters?", ["It trained for more epochs", "It assumes local, anywhere patterns", "It used a different optimiser", "It saw more training pictures"], 1, "It builds in that patterns are local and can appear anywhere; those facts are true of pictures, so fewer weights are wasted.",
    ["Both trained 30 epochs.", None, "Both used Adam 0.01.", "Both used the same 1,078."]],
  ],
  "final": [
-  ["What is a feature map?", ["The list of features in a dataset", "The grid of a filter’s answers at every position", "A map of the network’s layers", "The filter itself"], 1, "One feature map per filter.",
+  ["What is a feature map?", ["The list of features in a dataset", "A filter’s answers at each position", "A map of the network’s layers", "The filter’s nine weights"], 1, "The grid of a filter’s answers at every position: one feature map per filter.",
    ["That is a table of inputs.", None, "That is an architecture diagram.", "The filter makes the map."]],
-  ["The Lesson 22 MLP fell from 97.2% to about 46% on digits moved one pixel. Why?", ["It overfits", "Each hidden neuron has a separate weight for each pixel position, so a moved digit is a new pattern", "One pixel is noise", "Its learning rate was wrong"], 1, "Nothing in it says neighbouring pixels belong together.",
+  ["The Lesson 22 MLP fell from 97.2% to about 46% on digits moved one pixel. Why?", ["It overfits the training digits", "Its weights are tied to positions", "One pixel of shift is just noise", "Its learning rate was set wrongly"], 1, "Each hidden neuron has a separate weight for each pixel position, so a moved digit is a new pattern; nothing in it says neighbouring pixels belong together.",
    ["It does well on unmoved test digits.", None, "It is a whole-picture shift.", "It trained well."]],
-  ["What does 2 × 2 max pooling do to an 8 × 8 map?", ["Makes it 16 × 16", "Keeps the largest of each 2 × 2 block: 4 × 4", "Averages all 64 values", "Adds two channels"], 1, "It halves each side and keeps the strongest answer.",
+  ["What does 2 × 2 max pooling do to an 8 × 8 map?", ["Makes it 16 × 16", "Keeps each block’s largest: 4 × 4", "Averages all 64 values into one", "Adds two more channels to it"], 1, "It keeps the largest of each 2 × 2 block: it halves each side and keeps the strongest answer.",
    ["Pooling shrinks.", None, "That is global average pooling.", "Channels are unchanged."]],
   ["After conv 3 × 3, pool 2 × 2, conv 3 × 3, how many input pixels does one output of the second layer see?", ["3 × 3", "4 × 4", "8 × 8", "64 × 64"], 2, "The receptive field grows with depth: 3, then 4, then 8.",
    ["That is the first layer.", "That is after the pooling.", None, "The digit is only 8 × 8."]],
   ["How many weights would a first layer of 1,000 neurons need on a 224 × 224 colour photo, fully connected?", ["About 150 thousand", "About 1.5 million", "About 150 million", "About 1,000"], 2, "224 × 224 × 3 × 1,000 = 150,528,000.",
    ["That is one neuron.", "That is ten neurons.", None, "That is one weight per neuron."]],
-  ["On the course machine, the CNN had fewer parameters but answered more slowly. Why?", ["It is bigger in memory", "Each filter is reused at every position, so it does about five times the multiply-adds", "PyTorch was not installed", "It used 4 threads"], 1, "Memory and arithmetic are separate budgets.",
+  ["On the course machine, the CNN had fewer parameters but answered more slowly. Why?", ["Its file is bigger in memory", "It does about 5 times the maths", "PyTorch was not installed for it", "It ran on 4 threads, not 1"], 1, "Each filter is reused at every position, so it does about five times the multiply-adds: memory and arithmetic are separate budgets.",
    ["Its file is half the size.", None, "Both ran in PyTorch.", "The one-picture time was with 1 thread."]],
-  ["What does a depthwise separable convolution save?", ["Nothing", "About 8 times the weights and multiply-adds for 64 to 64 channels", "Only memory", "It adds accuracy"], 1, "576 + 4,096 instead of 36,864.",
+  ["What does a depthwise separable convolution save?", ["Nothing: it is the same cost", "About 8× the weights and maths", "Only memory, not arithmetic", "Nothing, but it adds accuracy"], 1, "For 64 to 64 channels, 576 + 4,096 instead of 36,864: about 8 times fewer weights and multiply-adds.",
    ["It is the trick behind MobileNet.", None, "It saves arithmetic too.", "It usually costs a little accuracy."]],
-  ["What do first-layer filters learned on images usually look like?", ["Random noise", "Whole digits", "Edge and stroke detectors at different angles", "Copies of each other"], 2, "Several learned filters in the lab are edge finders.",
+  ["What do first-layer filters learned on images usually look like?", ["Random noise, unchanged", "Whole digits, one per filter", "Edge and stroke detectors", "Copies of one another"], 2, "Edge and stroke detectors at different angles: several learned filters in the lab are edge finders.",
    ["Training shapes them.", "That is closer to what the last layers capture.", None, "They differ, so they find different things."]],
  ],
 }

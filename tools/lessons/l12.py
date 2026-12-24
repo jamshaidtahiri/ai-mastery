@@ -90,8 +90,8 @@ QUIZ = {
  "q1": [
   ["With 4 yes-or-no variables, the full table of every combination has how many rows?", ["4", "8", "16", "24"], 2, "2 × 2 × 2 × 2 = 16.",
    ["Each variable doubles the rows, it does not add one.", "That is the number of free values in the network’s tables.", None, "That is 4 × 6."]],
-  ["P(B) = 0.1, P(no I) = 0.8, P(F | B, no I) = 0.7, P(M | B) = 0.9. The chance of “low battery, no interference, drop, alarm” is…", ["0.0504", "2.5", "0.63", "0.07"], 0, "0.1 × 0.8 × 0.7 × 0.9 = 0.0504.",
-   [None, "That adds the numbers; the chain rule multiplies.", "That leaves out P(B) and P(no I).", "That leaves out P(no I) and P(M | B)."]],
+  ["P(B) = 0.1, P(no I) = 0.8, P(F | B, no I) = 0.7, P(M | B) = 0.9. The chance of “low battery, no interference, drop, alarm” is…", ["0.0504", "2.5", "0.0630", "0.0720"], 0, "0.1 × 0.8 × 0.7 × 0.9 = 0.0504.",
+   [None, "That adds the numbers; the chain rule multiplies.", "That is 0.1 × 0.7 × 0.9: it leaves out P(no I).", "That is 0.1 × 0.8 × 0.9: it leaves out P(F | B, no I)."]],
  ],
  "q2": [
   ["P(B and F) = 0.075 and P(F) = 0.219. P(B | F) is…", ["0.0164", "0.075", "0.342", "0.219"], 2, "0.075 ÷ 0.219 ≈ 0.342.",
@@ -100,13 +100,13 @@ QUIZ = {
    ["Evidence about an effect changes our belief about its causes.", None, "That needs the motor alarm too.", "Interference could also explain the drop."]],
  ],
  "final": [
-  ["What does an arrow in a Bayesian network usually mean?", ["The two variables are equal", "A direct influence, often a cause, from parent to child", "Time order only", "The variables are independent"], 1, "Each node’s table gives its chance given its parents.",
+  ["What does an arrow in a Bayesian network usually mean?", ["The two variables are equal", "A direct influence, parent to child", "Time order only, earlier to later", "The two variables are independent"], 1, "A direct influence, often a cause: each node’s table gives its chance given its parents.",
    ["They can take different values.", None, "Time comes in Lesson 13; arrows here are influence.", "A missing arrow is what suggests independence."]],
-  ["Why does a network need far fewer numbers than the full table?", ["It rounds them", "Each node only needs a table given its parents, not every other variable", "It ignores rare events", "It stores only yes answers"], 1, "8 numbers instead of 15 here; hundreds instead of billions for big networks.",
+  ["Why does a network need far fewer numbers than the full table?", ["It rounds every number it stores", "Each node needs only its parents", "It ignores rare events to save space", "It stores only the yes answers"], 1, "Each node only needs a table given its parents, not every other variable: 8 numbers instead of 15 here, hundreds instead of billions for big networks.",
    ["No rounding happens.", None, "Rare events are kept.", "Each table covers yes and no."]],
-  ["The chance of one complete story is…", ["the sum of the table entries", "the product of one entry from each node’s table", "the largest table entry", "always 1/16"], 1, "P(B) P(I) P(F | B, I) P(M | B).",
+  ["The chance of one complete story is…", ["the sum of the table entries", "one entry per table, multiplied", "the largest entry in any table", "always 1/16, one of 16 stories"], 1, "P(B) P(I) P(F | B, I) P(M | B): one entry from each node’s table, multiplied.",
    ["Chances of joint events multiply.", None, "Every node takes part.", "Stories are not equally likely."]],
-  ["After seeing the feed drop and the motor alarm, interference falls from 0.58 to 0.30. This is called…", ["overfitting", "explaining away", "a chain", "smoothing"], 1, "The battery explains the drop, so the other cause becomes less needed.",
+  ["After seeing the feed drop and the motor alarm, interference falls from 0.58 to 0.30. This is called…", ["overfitting", "explaining away", "a chain effect", "count smoothing"], 1, "The battery explains the drop, so the other cause becomes less needed.",
    ["That is Lesson 9.", None, "This is a collider pattern, not a chain.", "Smoothing is about counts."]],
   ["In B → F ← I, before anything is observed, B and I are…", ["independent", "always equal", "certain", "opposites"], 0, "Two causes with no link between them are independent until their shared effect is seen.",
    [None, "They can differ freely.", "Both are uncertain.", "Nothing forces them to be opposite."]],
@@ -114,7 +114,7 @@ QUIZ = {
    ["The link ran only through B.", None, "They are different variables.", "Both can still happen."]],
   ["100 low-battery flights, 90 with the alarm. A counted estimate of P(M | B) is…", ["0.09", "0.9", "90", "0.1"], 1, "90 ÷ 100.",
    ["That divides by 1,000 flights.", None, "A probability cannot be 90.", "That is P(B)."]],
-  ["Why use sampling for large networks?", ["Adding up every story takes 2ⁿ steps, too many for big n", "It is exact", "It needs no network", "It avoids probabilities"], 0, "Simulated flights give a close answer quickly; 100,000 give P(B | F) ≈ 0.34.",
+  ["Why use sampling for large networks?", ["Every story would take 2ⁿ steps", "It is exact, unlike adding up", "It needs no network, only data", "It avoids probabilities entirely"], 0, "Adding up every story takes 2ⁿ steps, too many for big n; simulated flights give a close answer quickly, and 100,000 give P(B | F) ≈ 0.34.",
    [None, "It is approximate, though it gets close.", "It follows the network’s arrows.", "It counts simulated outcomes, which are probabilities."]],
  ],
 }

@@ -92,21 +92,21 @@ ROUTE = [("The idea", "Sections 1–2 · game trees and minimax", ["games", "min
 
 QUIZ = {
  "q1": [
-  ["What makes a game different from the searches of Lessons 14 to 17?", ["It has no goal", "Another player chooses some of the moves, against you", "It has no states", "It uses probabilities only"], 1, "You must plan for the opponent’s best reply.",
+  ["What makes a game different from the searches of Lessons 14 to 17?", ["It has no goal to reach", "An opponent picks some moves", "It has no states to search", "It runs on probabilities only"], 1, "Another player chooses some of the moves, against you, so you must plan for their best reply.",
    ["It has goals: winning positions.", None, "Boards are states.", "Chance is optional (dice games)."]],
-  ["Tic-tac-toe has 549,946 positions in its tree but only 5,478 different boards. Why?", ["Most boards are illegal", "Different orders of the same moves reach the same board", "The tree counts each board twice exactly", "The board is 3 by 3"], 1, "X at 0 then 4 and X at 4 then 0 give the same board by different paths.",
+  ["Tic-tac-toe has 549,946 positions in its tree but only 5,478 different boards. Why?", ["Most boards in the tree are illegal", "Move orders reach the same board", "The tree counts each board exactly twice", "The board is only 3 by 3"], 1, "Different orders of the same moves reach the same board: X at 0 then 4 and X at 4 then 0 give one board by two paths.",
    ["They are all legal.", None, "Some boards are reached by many more paths than two.", "That says nothing about repeats."]],
  ],
  "q2": [
-  ["In the small tree, why can alpha-beta skip the 10 and the 4 under C?", ["They are too large", "C is already worth at most 1, and MAX can get 6 from B", "They were looked at before", "MIN never moves there"], 1, "Once a MIN node drops to α or below, its other children cannot help MAX.",
+  ["In the small tree, why can alpha-beta skip the 10 and the 4 under C?", ["They are too large to matter", "C ≤ 1, and B already gives 6", "They were looked at before", "MIN never moves down there"], 1, "C is already worth at most 1 and MAX can get 6 from B: once a MIN node drops to α or below, its other children cannot help MAX.",
    ["Size alone does not matter.", None, "They were never looked at.", "MIN might, but it cannot raise C above 1."]],
-  ["Compared with minimax, alpha-beta returns…", ["a worse move, faster", "the same value and move, with less work", "a random move", "a value for MIN only"], 1, "Pruning only skips branches that cannot change the choice.",
+  ["Compared with minimax, alpha-beta returns…", ["a worse move, found faster", "the same move, less work", "a random move from the best few", "a value for MIN only"], 1, "Pruning only skips branches that cannot change the choice, so value and move are the same.",
    ["It loses nothing.", None, "It is exact.", "It values the whole tree."]],
  ],
  "q3": [
-  ["MCTS judges a position mainly by…", ["counting material", "playing many quick random games from it and counting wins", "asking an expert", "its distance to the goal"], 1, "No evaluation function is needed, only the rules.",
+  ["MCTS judges a position mainly by…", ["counting material on the board", "many quick random games", "asking an expert player", "its distance to the goal"], 1, "It plays many quick random games from the position and counts wins: no evaluation function is needed, only the rules.",
    ["That is a chess evaluation function.", None, "It uses no outside knowledge.", "Games have no single goal distance."]],
-  ["In UCB, the second term c × √(ln N ÷ n)…", ["rewards moves that are rarely tried", "penalises winning moves", "is the win rate", "is always zero"], 0, "Exploration: uncertainty shrinks as n grows.",
+  ["In UCB, the second term c × √(ln N ÷ n)…", ["rewards rarely tried moves", "penalises moves that keep winning", "is the move’s win rate so far", "is always zero after one visit"], 0, "Exploration: the uncertainty shrinks as n grows.",
    [None, "It does not look at wins.", "The win rate is the first term.", "It is zero only with infinite visits."]],
  ],
  "final": [
@@ -114,17 +114,17 @@ QUIZ = {
    ["That is MCTS’s playouts, not minimax’s assumption.", None, "There is no such rule.", "Then there would be nothing to plan."]],
   ["A MIN node with children 7, 8 and 6 is worth…", ["21", "6", "7", "8"], 1, "MIN picks the lowest.",
    ["Scores are not added.", None, "That is its first child.", "That is the highest, MAX’s choice."]],
-  ["Alpha-beta pruning…", ["can change the move chosen", "never changes the result, and skips more when good moves are tried first", "only works on tic-tac-toe", "needs random playouts"], 1, "Order the moves well and it can search about twice as deep.",
+  ["Alpha-beta pruning…", ["can change the move chosen", "never changes the result", "only works on tic-tac-toe", "needs random playouts"], 1, "It is exactly minimax’s answer, and it skips more when good moves are tried first: ordered well, it can search about twice as deep.",
    ["It is exactly minimax’s answer.", None, "It works on any two-player game tree.", "That is MCTS."]],
   ["With perfect play from both sides, tic-tac-toe is…", ["a win for X", "a win for O", "a draw", "impossible to work out"], 2, "Minimax from the empty board gives 0.",
    ["O can always hold a draw.", "X moves first and can always hold a draw.", None, "The tree is small enough to search fully."]],
-  ["An evaluation function in chess is like which earlier idea?", ["the frontier", "a heuristic estimate, used where search must stop", "a transition matrix", "backtracking"], 1, "A quick estimate stands in for search you cannot afford.",
+  ["An evaluation function in chess is like which earlier idea?", ["the frontier of unexplored states", "a heuristic estimate", "a transition matrix between states", "backtracking from a dead end"], 1, "A quick estimate stands in, where search must stop, for search you cannot afford.",
    ["The frontier holds unexplored states.", None, "That is an HMM.", "That is a CSP method."]],
   ["UCB for a move that won 3 of 4 playouts, with 14 at the parent, is about…", ["0.75", "1.15", "1.90", "3.00"], 2, "0.75 + 1.41 × √(ln 14 ÷ 4) ≈ 0.75 + 1.15.",
    ["That is only the win rate.", "That is only the exploration term.", None, "That is not a UCB value here."]],
   ["X has opposite corners and O the centre; O to move. Which reply loses for O?", ["an edge square", "a corner square", "any square draws", "O cannot move"], 1, "A corner lets X make a double threat; an edge forces X to block.",
    ["Edges hold the draw.", None, "Corners lose.", "Six squares are free."]],
-  ["Why did AlphaGo use MCTS rather than plain alpha-beta?", ["Go has no rules", "Go’s tree is huge and simple position counts say little, so playouts and learned networks judge positions better", "MCTS is always exact", "Alpha-beta cannot handle two players"], 1, "Without a good evaluation function, sampling plus learning works better.",
+  ["Why did AlphaGo use MCTS rather than plain alpha-beta?", ["Go has no fixed rules to search", "Go’s tree is huge, positions hard to judge", "MCTS is always exact, unlike alpha-beta", "Alpha-beta cannot handle two players"], 1, "Go’s tree is huge and simple position counts say little, so playouts and learned networks judge positions better than an evaluation function.",
    ["Go has clear rules.", None, "MCTS is approximate.", "It was made for two players."]],
  ],
 }
