@@ -116,7 +116,5 @@ STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic
 
 # Lessons whose notebook in Drive is older than the one in the repo. The user is asked once,
 # for the whole list, before new copies go up and the old ones go to Drive's bin.
-DRIVE_REFRESH = [
-    (list(range(1, 7)), "Dec 24", "quiz answers re-ordered so the right ones spread over A to D; content unchanged",
-     "asked Dec 24, waiting for the answer"),
-]
+DRIVE_REFRESH = []
+# Done: Lessons 1 to 6 (quiz answers re-ordered) were replaced in Drive on Dec 24 at the user's word; old copies trashed.

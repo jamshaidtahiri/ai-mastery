@@ -161,6 +161,4 @@ Progress: 23 of 85 lessons live.
 
 Notebooks already in Drive that were corrected later in the repo. The list is put to you once, as a batch, before new copies go up and the old ones go to Drive's bin.
 
-| Lessons | Changed | What changed | Your answer |
-|---|---|---|---|
-| 1, 2, 3, 4, 5, 6 | Dec 24 | quiz answers re-ordered so the right ones spread over A to D; content unchanged | asked Dec 24, waiting for the answer |
+None.
