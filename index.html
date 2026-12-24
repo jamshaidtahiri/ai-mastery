@@ -10,9 +10,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=17">
-<script>document.documentElement.classList.add("js")</script>
-<script defer src="assets/site.js?v=17"></script>
+<link rel="stylesheet" href="assets/site.css?v=18">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="assets/site.js?v=18"></script>
 <meta name="description" content="A thirteen-stage AI course from math fundamentals to an offline agentic RAG system, with interactive lessons and runnable notebooks. Open tools only.">
 <style>
 .hero{padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,48px);border-bottom:1px solid var(--line);background:
@@ -89,6 +89,30 @@
 .how3 b{display:block;color:var(--ink);margin-bottom:4px}
 .sd{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.sd summary{cursor:pointer;font-weight:650;font-size:14px;color:var(--acc);list-style:none;display:flex;align-items:center;gap:6px;min-height:32px}.sd summary::-webkit-details-marker{display:none}.sd summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc-soft);font-size:15px}.sd[open] summary::before{content:"−"}.sd .rd{margin-top:8px}
 @media (max-width:900px){.how3{grid-template-columns:minmax(0,1fr)}}
+
+/* night lab layer: PC-first home */
+:root{--max:1360px}
+.hero{background:transparent;border-bottom:1px solid var(--panel-line);padding-block:clamp(40px,6vw,96px) clamp(36px,5vw,80px)}
+.hero h1{font-size:clamp(44px,5.4vw,88px);letter-spacing:-.045em;margin:18px 0 20px}
+.hero .lede{font-size:clamp(17px,1.35vw,21px)}
+.am-pill.hot{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-family:var(--f-mono);letter-spacing:.03em;font-weight:500;border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
+.plate{filter:drop-shadow(0 20px 60px color-mix(in srgb,var(--vio) 22%,transparent))}
+.plate .fx rect{fill:var(--panel);stroke:var(--panel-line)}
+@media(prefers-reduced-motion:no-preference){.plate .route{animation:am-flow 2.4s linear infinite}@keyframes am-flow{to{stroke-dashoffset:-36}}
+ .plate .dt.big{animation:am-pulse 2.4s ease-in-out infinite;transform-origin:556px 52px;transform-box:view-box}@keyframes am-pulse{50%{transform:scale(1.25)}}}
+.stagesec{background:transparent;border-block-color:var(--panel-line)}
+.stage{background:var(--panel);border-color:var(--panel-line);border-radius:18px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .2s,transform .2s,box-shadow .2s}
+.stage:hover{border-color:color-mix(in srgb,var(--acc) 45%,transparent);transform:translateY(-2px)}
+.stage.active{border-color:color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:var(--glow),0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent)}
+.num{font-family:var(--f-mono);background:var(--bg3)}
+.stage.active .num{background:var(--grad);color:var(--on-acc)}
+.lessons li{background:color-mix(in srgb,var(--bg2) 70%,transparent);border-color:var(--panel-line)}
+.lessons li:hover{border-color:var(--acc)}
+.chip{background:transparent;border-color:var(--panel-line)}.chip.done{background:color-mix(in srgb,var(--acc) 16%,transparent);border-color:color-mix(in srgb,var(--acc) 35%,transparent);color:var(--ink)}
+.chip.done:hover{color:var(--ink)}.chip.next{border-color:var(--hot);color:var(--hot)}
+.how3 li{background:var(--panel);border-color:var(--panel-line);border-radius:18px}
+.how3 li::before{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);font-family:var(--f-mono)}
+@media(min-width:1200px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>

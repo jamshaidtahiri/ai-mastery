@@ -6,14 +6,14 @@
      a new version deletes the old store and fetches the saved pages again.
    - The notebook lab (lab/) and notebook files are left alone: they are much
      larger and keep their own storage. */
-const VER = '17';
+const VER = '18';
 const SHELL = 'am-shell-' + VER, PAGES = 'am-pages';
 const BASE = new URL(self.registration.scope).pathname;          // e.g. /ai-mastery/
 const SKIP = /^(lab\/|jupyterlite\/|notebooks\/|tools\/|sw\.js)/;
 const CORE = ['', 'offline.html', 'glossary/', 'concept-map/', 'sources/',
   'assets/site.css?v=' + VER, 'assets/lesson.css?v=' + VER, 'assets/site.js?v=' + VER, 'assets/lesson.js?v=' + VER,
-  'assets/review.json', 'assets/icon.svg', 'assets/icon-192.png',
-  'assets/fonts/inter-latin.woff2', 'assets/fonts/literata-latin.woff2',
+  'assets/review.json', 'assets/course.json', 'assets/search.json', 'assets/icon.svg', 'assets/icon-192.png',
+  'assets/fonts/geist.woff2', 'assets/fonts/geist-mono.woff2', 'assets/fonts/inter-latin.woff2',
   'assets/fonts/inter-greek.woff2', 'assets/fonts/literata-greek.woff2'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {

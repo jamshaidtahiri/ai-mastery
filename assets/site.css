@@ -52,6 +52,9 @@
   src: url(fonts/literata-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Geist and Geist Mono (SIL Open Font License, fonts/GEIST-OFL.txt). Greek letters fall back to Inter. */
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-mono.woff2) format('woff2')}
 /* ==========================================================================
    Course design system: "From the dot product to Agentic AI"
    One file for every page. Tokens first, then base, then shared components.
@@ -59,31 +62,39 @@
    ========================================================================== */
 
 :root{
- color-scheme:light dark;
+ /* Dark is the default look ("night lab"); a light theme follows the toggle in the top bar (site.js stores it). */
+ color-scheme:dark;
  /* ground and ink */
- --bg:light-dark(#ffffff,#0f1217);
- --bg2:light-dark(#f4f6f9,#161b22);
- --bg3:light-dark(#e9edf2,#1e252e);
- --ink:light-dark(#10131a,#e9ecf1);
- --mute:light-dark(#4f5866,#a1abb8);
- --line:light-dark(#dde2e8,#2b333e);
- --line2:light-dark(#c3cad3,#3c4652);
- /* two inks: prussian for "you can act" and vector b, carmine for "your path" and highlights */
- --acc:light-dark(#0b4f8a,#86bdf2);
- --acc-soft:light-dark(#e4eef8,#14273a);
- --hot:light-dark(#c1121f,#ff7d86);
- --hot-soft:light-dark(#fbe8ea,#3b1619);
- --on-acc:light-dark(#ffffff,#0f1217);
- --on-hot:light-dark(#ffffff,#0f1217);
- --ok:light-dark(#17703a,#86d49c);--ok-soft:light-dark(#e5f4ea,#14301e);
- --bad:light-dark(#a8191f,#f3a9a6);--bad-soft:light-dark(#fce9e8,#3a1715);
+ --bg:light-dark(#f7f9fc,#070a12);
+ --bg2:light-dark(#edf1f8,#0c111c);
+ --bg3:light-dark(#e1e7f1,#141b29);
+ --ink:light-dark(#0b1220,#e8edf6);
+ --mute:light-dark(#465166,#9aa6bb);
+ --line:light-dark(#d6dde9,#1d2536);
+ --line2:light-dark(#b9c4d6,#2c3850);
+ /* two inks: electric blue / cyan for "you can act" and vector b, magenta-red for "your path" and highlights */
+ --acc:light-dark(#0a4fd6,#6ad8ff);
+ --acc-soft:light-dark(#e3ebfd,#0e2236);
+ --hot:light-dark(#c4155c,#ff6b9a);
+ --hot-soft:light-dark(#fbe6ef,#33121f);
+ --vio:light-dark(#6d3fe0,#a78bff);
+ --on-acc:light-dark(#ffffff,#05080f);
+ --on-hot:light-dark(#ffffff,#05080f);
+ --ok:light-dark(#15703a,#7fe0a2);--ok-soft:light-dark(#e3f4e9,#0f2a1b);
+ --bad:light-dark(#b0161e,#ff9a95);--bad-soft:light-dark(#fce8e7,#3a1513);
+ /* surfaces with depth: glass panels and a soft glow for things you can act on */
+ --panel:light-dark(#ffffffd9,#0f1522cc);
+ --panel-line:light-dark(#d3dbe8,#ffffff17);
+ --glow:0 0 0 1px light-dark(#0a4fd61a,#6ad8ff14),0 18px 48px light-dark(#0b122014,#0009);
+ --grad:linear-gradient(100deg,light-dark(#0a4fd6,#38d6ff),light-dark(#6d3fe0,#8f6bff));
+ --grad-text:linear-gradient(100deg,light-dark(#0a4fd6,#7fe3ff) 0%,light-dark(#6d3fe0,#b79cff) 100%);
  /* type */
- --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
- --f-head:"Literata",Georgia,"Times New Roman",serif;
- --f-mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+ --f-body:"Geist","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --f-head:"Geist","Inter",ui-sans-serif,system-ui,sans-serif;
+ --f-mono:"Geist Mono",ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Inter",monospace;
  /* shape */
- --r:10px;--r-s:6px;--gut:max(5vw,16px);--max:1240px;--top-h:60px;
- --sh:0 1px 2px light-dark(#10131a14,#00000066),0 6px 20px light-dark(#10131a0d,#00000040);
+ --r:12px;--r-s:8px;--gut:max(3vw,16px);--max:1240px;--top-h:60px;--side-w:280px;--rail-w:230px;
+ --sh:0 1px 2px light-dark(#0b122012,#00000066),0 10px 30px light-dark(#0b12200f,#00000059);
  /* names older page styles still use */
  --sl:var(--mute);--card:var(--bg2);--plane:var(--bg2);--grid:var(--bg3);--band:var(--bg2);
  --b:var(--acc);--hi:var(--hot);--y:var(--hot);--th:var(--hot);
@@ -207,3 +218,107 @@ a.am-continue:hover{border-color:var(--line2)}
 .am-savep{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;color:var(--mute)}
 .am-save{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:600 14px var(--f-body);cursor:pointer}
 .am-save:hover{border-color:var(--ink)}.am-save:disabled{opacity:.6;cursor:progress}
+
+/* ==========================================================================
+   Night lab: the PC-first layer (Dec 2026 redesign)
+   Wide screens first: a course sidebar on the left, the page's contents on the
+   right, labs and drawings large in the middle. Phones keep the single column.
+   Effects guide the eye (glow on what you can act on, the path you are on);
+   none of them move when reduced motion is asked for.
+   ========================================================================== */
+body{font-size:16.5px;background:
+  radial-gradient(1100px 560px at 78% -220px,color-mix(in srgb,var(--vio) 20%,transparent),transparent 62%),
+  radial-gradient(900px 520px at 8% -200px,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--bg);
+ background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px);
+ background-size:48px 48px;-webkit-mask-image:radial-gradient(1200px 700px at 50% 0,#000,transparent 75%);mask-image:radial-gradient(1200px 700px at 50% 0,#000,transparent 75%)}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:650;letter-spacing:-.028em}
+h1{font-size:clamp(38px,4.4vw,68px);line-height:1.02;letter-spacing:-.04em}
+h3{letter-spacing:-.012em}
+.grad,.lhead h1,.hero h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+::selection{background:color-mix(in srgb,var(--acc) 30%,transparent)}
+
+/* top bar: glass, with search and the theme switch */
+.am-top{background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--panel-line);gap:8px 18px}
+.am-brand b{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.am-links a{font-size:14.5px}
+.am-links a[aria-current]{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink)}
+.am-tools{display:flex;align-items:center;gap:8px}
+.am-search{display:inline-flex;align-items:center;gap:28px;min-height:40px;padding:0 8px 0 14px;border:1px solid var(--panel-line);border-radius:10px;
+ background:color-mix(in srgb,var(--bg2) 80%,transparent);color:var(--mute);font:500 14px var(--f-body);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.am-search:hover{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink)}
+.am-search svg{width:16px;height:16px;margin-right:-18px}
+kbd{font:600 12px var(--f-mono);padding:2px 7px;border-radius:6px;border:1px solid var(--panel-line);background:var(--bg3);color:var(--ink)}
+.am-theme{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--panel-line);background:color-mix(in srgb,var(--bg2) 80%,transparent);color:var(--ink);cursor:pointer;padding:0}
+.am-theme:hover{border-color:var(--acc)}.am-theme svg{width:18px;height:18px}
+.am-read{height:2px;background:var(--grad);box-shadow:0 0 12px color-mix(in srgb,var(--acc) 70%,transparent)}
+@media(max-width:1020px){.am-search span{display:none}.am-search{gap:0;padding:0 11px}.am-search svg{margin:0}.am-search kbd{display:none}}
+
+/* buttons and panels */
+.am-btn{border-color:var(--panel-line);background:color-mix(in srgb,var(--bg2) 70%,transparent)}
+.am-btn:hover{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 12%,transparent)}
+.am-btn.pri{background:var(--grad);border:0;color:var(--on-acc);box-shadow:0 6px 24px color-mix(in srgb,var(--acc) 35%,transparent)}
+.am-btn.pri:hover{background:var(--grad);filter:brightness(1.08);box-shadow:0 8px 32px color-mix(in srgb,var(--acc) 45%,transparent)}
+.am-continue,.am-pager a,.am-pager div{background:var(--panel);border-color:var(--panel-line);box-shadow:var(--glow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.am-continue .ring .fg{stroke:var(--acc)}
+.am-continue .go{color:var(--acc)}
+.am-pager a:hover,a.am-continue:hover{border-color:var(--acc);transform:translateY(-2px)}
+.am-pager a,a.am-continue{transition:transform .2s,border-color .2s}
+.am-pill{background:var(--bg3)}
+.am-foot{background:color-mix(in srgb,var(--bg2) 70%,transparent);border-top-color:var(--panel-line)}
+
+/* search palette (site.js builds it; assets/search.json lists lessons, sections, words and pages) */
+.am-pal{position:fixed;inset:0;z-index:200;display:grid;place-items:start center;padding-top:12vh;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.am-pal[hidden]{display:none}
+.am-pal .box{width:min(720px,92vw);background:var(--bg2);border:1px solid var(--panel-line);border-radius:16px;box-shadow:0 30px 90px #0008,0 0 0 1px color-mix(in srgb,var(--acc) 18%,transparent);overflow:hidden}
+.am-pal input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:500 18px var(--f-body);padding:18px 20px;outline:none}
+.am-pal ul{list-style:none;margin:0;padding:8px;max-height:56vh;overflow:auto}
+.am-pal li a{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.am-pal li a small{grid-column:2;color:var(--mute);font-size:13px}
+.am-pal li a span{font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.am-pal li a[aria-selected=true],.am-pal li a:hover{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.am-pal .hint{display:flex;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.am-pal .empty{padding:18px 14px;color:var(--mute)}
+
+/* course sidebar and contents rail on wide screens (lesson and paper pages) */
+.am-side{display:none}
+@media(min-width:1200px){
+ .js body[data-lesson] .am-side{display:block;position:fixed;z-index:30;top:var(--top-h);bottom:0;left:0;width:var(--side-w);overflow:auto;
+  padding:22px 14px 40px 22px;border-right:1px solid var(--panel-line);background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:14px;scrollbar-width:thin}
+ .js body[data-lesson] main,.js body[data-lesson] .am-foot,.js body[data-lesson] .am-offbar{margin-left:var(--side-w)}
+}
+.am-side h2{font:600 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 8px 8px}
+.am-side h2:first-child{margin-top:0}
+.am-side ol{list-style:none;margin:0;padding:0}
+.am-side a{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;gap:4px;align-items:baseline;padding:6px 8px;border-radius:8px;color:var(--mute);text-decoration:none;line-height:1.35}
+.am-side a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.am-side a .n{font:500 12px var(--f-mono);color:var(--mute)}
+.am-side a .ok{width:8px;height:8px;border-radius:50%;background:var(--ok);align-self:center}
+.am-side a[aria-current]{color:var(--ink);font-weight:650;background:color-mix(in srgb,var(--acc) 12%,transparent);box-shadow:inset 2px 0 var(--acc)}
+.am-side .soon{display:grid;grid-template-columns:2.1em minmax(0,1fr);gap:4px;padding:6px 8px;color:color-mix(in srgb,var(--mute) 75%,transparent)}
+.am-side .soon .n{font:500 12px var(--f-mono)}
+.am-side details{margin:0 0 2px}.am-side summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:baseline;padding:7px 8px;border-radius:8px;color:var(--ink);font-weight:600}
+.am-side summary::-webkit-details-marker{display:none}.am-side summary::before{content:"›";color:var(--mute);transition:transform .15s;display:inline-block;width:.8em}
+.am-side details[open]>summary::before{transform:rotate(90deg)}
+.am-side summary small{margin-left:auto;font:500 12px var(--f-mono);color:var(--mute)}
+.am-side summary:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.am-side details>ol{margin:2px 0 8px 10px;padding-left:8px;border-left:1px solid var(--line)}
+@media(min-width:1440px){
+ .js body[data-lesson] main,.js body[data-lesson] .am-foot{margin-right:var(--rail-w)}
+ .js body[data-lesson] .am-toc{position:fixed;top:calc(var(--top-h) + 22px);right:0;width:var(--rail-w);z-index:30;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;max-height:calc(100vh - var(--top-h) - 44px);overflow:auto;scrollbar-width:none}
+ .js body[data-lesson] .am-toc::before{content:"On this page";display:block;font:600 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0 22px 8px 18px}
+ .js body[data-lesson] .am-toc ol{flex-direction:column;gap:0;padding:0 18px 0 16px;overflow:visible}
+ .js body[data-lesson] .am-toc a{border:0;border-left:2px solid var(--line);border-radius:0;background:none;min-height:32px;padding:0 10px;white-space:normal;line-height:1.3;font-size:13.5px}
+ .js body[data-lesson] .am-toc a:hover{border-left-color:var(--line2)}
+ .js body[data-lesson] .am-toc a[aria-current]{background:none;color:var(--ink);font-weight:650;border-left-color:var(--acc);box-shadow:-8px 0 16px -10px var(--acc)}
+ .js body[data-lesson] .am-toc a[aria-current]::before{background:var(--acc)}
+}
+
+/* gentle entrance: blocks rise into place as they scroll in (off with reduced motion, and without JS) */
+@media(prefers-reduced-motion:no-preference){
+ .js .am-rise{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+ .js .am-rise.in{opacity:1;transform:none}
+}
+
+@media print{.am-side,.am-tools,.am-pal{display:none!important}.am-rise{opacity:1!important;transform:none!important}body::before{display:none}main,.am-foot{margin:0!important}}

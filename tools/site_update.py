@@ -113,5 +113,5 @@ if len(sys.argv) > 1:
     open(sys.argv[1], "w").write(md)
 print(f"site: {nl} lessons live, {ndone} of {tot} topics done; next: {upcoming[0] if upcoming else 'none'}")
 import subprocess as _sp
-for _t in ("review_bank.py", "pwa_head.py"):
+for _t in ("review_bank.py", "pwa_head.py", "site_index.py"):
     _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), _t)], check=True)

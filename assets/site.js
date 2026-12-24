@@ -110,6 +110,79 @@ function offline(){
  });
 }
 
-const go=()=>{menu();folds();lesson();home();offline()};
+/* ---------- night lab layer: theme switch, keyboard search, course sidebar, entrance ---------- */
+const ICON={search:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ sun:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+ moon:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'};
+const getJSON=u=>fetch(root.href+u).then(r=>r.ok?r.json():null).catch(()=>null);
+function tools(){
+ const top=document.querySelector('.am-top');if(!top||top.querySelector('.am-tools'))return;
+ const box=document.createElement('div');box.className='am-tools';
+ box.innerHTML=`<button type="button" class="am-search" aria-haspopup="dialog">${ICON.search}<span>Search lessons and words</span><kbd>/</kbd></button><button type="button" class="am-theme"></button>`;
+ const brand=top.querySelector('.am-brand');brand.after(box);
+ const tb=box.querySelector('.am-theme');
+ const paint=()=>{const t=doc.dataset.theme||'dark';tb.innerHTML=t==='dark'?ICON.sun:ICON.moon;tb.setAttribute('aria-label',t==='dark'?'Switch to the light theme':'Switch to the dark theme');tb.title=tb.getAttribute('aria-label')};
+ tb.addEventListener('click',()=>{const t=(doc.dataset.theme||'dark')==='dark'?'light':'dark';doc.dataset.theme=t;try{localStorage.setItem('am.theme',t)}catch(e){}paint()});
+ paint();
+ box.querySelector('.am-search').addEventListener('click',palette);
+ document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase(),typing=tag==='input'||tag==='textarea'||e.target.isContentEditable;
+  if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();palette()}});
+}
+let PAL=null,IDX=null;
+async function palette(){
+ if(!PAL){PAL=document.createElement('div');PAL.className='am-pal';PAL.hidden=true;PAL.setAttribute('role','dialog');PAL.setAttribute('aria-modal','true');PAL.setAttribute('aria-label','Search the course');
+  PAL.innerHTML='<div class="box"><input type="search" placeholder="Search lessons, sections and words…" aria-label="Search the course" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="am-pal-list"><ul id="am-pal-list" role="listbox"></ul><div class="hint"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></div>';
+  document.body.appendChild(PAL);
+  const inp=PAL.querySelector('input'),ul=PAL.querySelector('ul');let sel=0,res=[];
+  const close=()=>{PAL.hidden=true;document.removeEventListener('keydown',trap,true);if(PAL._back)PAL._back.focus()};
+  const draw=()=>{const q=inp.value.trim().toLowerCase();
+   if(!IDX){ul.innerHTML='<li class="empty">Loading…</li>';return}
+   if(!q){const d=load(),last=d.last;res=IDX.filter(x=>x.k==='lesson'||x.k==='page').slice(0,14);if(last&&last.page)res.unshift({k:'resume',t:last.title,s:'Continue where you left off',u:last.page+(last.sec?'#'+last.sec:'')})}
+   else{const ws=q.split(/\s+/);res=IDX.map(x=>{const t=x.t.toLowerCase(),s=(x.s||'').toLowerCase();let sc=0;
+     for(const w of ws){if(t.startsWith(w))sc+=6;else if(t.includes(' '+w))sc+=4;else if(t.includes(w))sc+=3;else if(s.includes(w))sc+=1;else return null}
+     return [sc+(x.k==='lesson'?2:x.k==='word'?1:0),x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,30).map(a=>a[1])}
+   sel=Math.min(sel,Math.max(0,res.length-1));
+   const kind={lesson:'Lesson',section:'Section',word:'Word',page:'Page',cheat:'Cheat sheet',paper:'Paper',resume:'Continue'};
+   ul.innerHTML=res.length?res.map((x,i)=>`<li role="presentation"><a role="option" id="am-o${i}" href="${root.href+x.u}" aria-selected="${i===sel}"><span>${kind[x.k]||x.k}</span><b>${x.t.replace(/</g,'&lt;')}</b><small>${(x.s||'').replace(/</g,'&lt;')}</small></a></li>`).join(''):'<li class="empty">Nothing matches. Try fewer or shorter words.</li>';
+   inp.setAttribute('aria-activedescendant',res.length?'am-o'+sel:'');
+   const a=ul.querySelector('[aria-selected=true]');if(a)a.scrollIntoView({block:'nearest'})};
+  const trap=e=>{if(PAL.hidden)return;
+   if(e.key==='Escape'){e.preventDefault();close()}
+   else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,res.length-1);draw()}
+   else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);draw()}
+   else if(e.key==='Enter'&&res[sel]){e.preventDefault();location.href=root.href+res[sel].u;close()}
+   else if(e.key==='Tab'){e.preventDefault();inp.focus()}};
+  PAL._open=()=>{PAL.hidden=false;inp.value='';sel=0;draw();inp.focus();document.addEventListener('keydown',trap,true)};
+  inp.addEventListener('input',()=>{sel=0;draw()});
+  PAL.addEventListener('click',e=>{if(e.target===PAL)close();if(e.target.closest('a'))close()});
+  PAL._draw=draw}
+ PAL._back=document.activeElement;PAL._open();
+ if(!IDX){IDX=await getJSON('assets/search.json')||[];PAL._draw()}
+}
+async function sidebar(){
+ const b=document.body,id=b.dataset.lesson;if(!id||document.querySelector('.am-side'))return;
+ const c=await getJSON('assets/course.json');if(!c)return;
+ const d=load(),here=rel(location.href.split(/[?#]/)[0]);
+ const nav=document.createElement('nav');nav.className='am-side';nav.setAttribute('aria-label','All lessons');
+ let h='<h2>Course</h2>';
+ for(const st of c.stages){const live=st.lessons.filter(l=>l.url).length,mine=st.lessons.some(l=>l.url===here||l.papers.some(p=>p.url===here));
+  h+=`<details${mine?' open':''}><summary>${st.n}. ${st.name}<small>${live}/${st.lessons.length}</small></summary><ol>`;
+  for(const l of st.lessons){
+   if(!l.url){h+=`<li class="soon"><span class="n">${l.n}</span><span>${l.title}</span></li>`;continue}
+   const done=d.quiz&&d.quiz[l.slug];
+   h+=`<li><a href="${root.href+l.url}"${l.url===here?' aria-current="page"':''}><span class="n">${l.n}</span><span>${l.title}</span>${done?'<i class="ok" title="Quiz done"></i>':''}</a></li>`;
+   for(const p of l.papers)h+=`<li><a href="${root.href+p.url}"${p.url===here?' aria-current="page"':''}><span class="n">·</span><span>Paper: ${p.title}</span></a></li>`}
+  h+='</ol></details>'}
+ nav.innerHTML=h;document.querySelector('.am-top').after(nav);
+ const cur=nav.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'center'});
+}
+function rise(){
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const els=document.querySelectorAll('.fig2,.fig,.quiz,.stepper,.am-route,.keybox,.cards>div,.stage,.how3 li,.am-pager a,.res');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('am-rise');io.observe(el)});
+}
+
+const go=()=>{tools();menu();folds();lesson();home();offline();sidebar();rise()};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();
 }

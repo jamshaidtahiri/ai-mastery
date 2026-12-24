@@ -7,7 +7,7 @@ import html, json, re
 
 SITE = "https://jamshaidtahiri.github.io/ai-mastery/"
 REPO = "jamshaidtahiri/ai-mastery"
-VER = "17"   # asset cache version; bump with sed across *.html when site.css/site.js/lesson.* change
+VER = "18"   # asset cache version; bump with sed across *.html when site.css/site.js/lesson.* change
 
 LOGO = '''<svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg>'''
 MENU = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
@@ -49,7 +49,7 @@ def head(P, title, extra_css="", lesson_css=True):
             f'<link rel="preload" href="{P}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>\n'
             f'<link rel="stylesheet" href="{P}assets/site.css?v={VER}">\n'
             + (f'<link rel="stylesheet" href="{P}assets/lesson.css?v={VER}">\n' if lesson_css else '')
-            + f'<script>document.documentElement.classList.add("js")</script>\n<script defer src="{P}assets/site.js?v={VER}"></script>\n'
+            + f'<script>document.documentElement.classList.add("js");try{{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>\n<script defer src="{P}assets/site.js?v={VER}"></script>\n'
             + (f'<style>\n{extra_css}\n</style>\n' if extra_css else '') + '</head>\n')
 
 
