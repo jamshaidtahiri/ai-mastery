@@ -89,7 +89,7 @@ To add lesson NN:
 3. `python3 tools/build.py NN`, then run the notebook top to bottom (for example with `nbclient`); it must finish with no errors.
 4. Set `STATUS[NN] = "live"` in `tools/plan.py`, add a line for the lesson to `tools/home_blurbs.json`, then run `python3 tools/glossary.py` and `python3 tools/site_update.py`. Rebuild the lesson before it (`python3 tools/build.py <NN-1>`) so its "Next lesson" card becomes a link; a neighbour links only once its page exists.
 5. Check links and scripts (every `href` and `#anchor` resolves, every inline script parses), push to `main`, wait for the deploy, and look at the live page at phone and desktop width.
-6. Keep the permanent copies in step: upload the notebook to its own sub-folder of the Google Drive folder AI Learning, so it opens in Colab, and add a lesson page under the course hub in Notion linking the lesson, cheat sheet, notebook (repo, Colab, Drive) and reading.
+6. Keep the permanent copies in step: upload the notebook to its own sub-folder of the Google Drive folder AI Learning, so it opens in Colab, and add a lesson page under the course hub in Notion linking the lesson, cheat sheet, notebook (repo, Colab, Drive) and reading. `tools/notion_md.py` turns a lesson spec into that Notion page's text (set the Drive ids in it first), and `tools/copies.json` records each lesson's Drive folder, Drive notebook and Notion page. Drive uploads by file reference work only from `/home/user`, so copy the notebook there first. Notebooks are re-uploaded as new files; an old copy is trashed only with the owner's yes.
 
 ### Working on two stages at once
 
