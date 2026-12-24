@@ -304,7 +304,8 @@ kbd{font:600 12px var(--f-mono);padding:2px 7px;border-radius:6px;border:1px sol
 .am-side summary small{margin-left:auto;font:500 12px var(--f-mono);color:var(--mute)}
 .am-side summary:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .am-side details>ol{margin:2px 0 8px 10px;padding-left:8px;border-left:1px solid var(--line)}
-@media(min-width:1440px){
+@media(min-width:1360px) and (max-width:1439px){:root{--rail-w:206px}}
+@media(min-width:1360px){
  .js body[data-lesson] main,.js body[data-lesson] .am-foot{margin-right:var(--rail-w)}
  .js body[data-lesson] .am-toc{position:fixed;top:calc(var(--top-h) + 22px);right:0;width:var(--rail-w);z-index:30;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;max-height:calc(100vh - var(--top-h) - 44px);overflow:auto;scrollbar-width:none}
  .js body[data-lesson] .am-toc::before{content:"On this page";display:block;font:600 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0 22px 8px 18px}

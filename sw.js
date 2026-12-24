@@ -6,7 +6,7 @@
      a new version deletes the old store and fetches the saved pages again.
    - The notebook lab (lab/) and notebook files are left alone: they are much
      larger and keep their own storage. */
-const VER='19';
+const VER='20';
 const SHELL = 'am-shell-' + VER, PAGES = 'am-pages';
 const BASE = new URL(self.registration.scope).pathname;          // e.g. /ai-mastery/
 const SKIP = /^(lab\/|jupyterlite\/|notebooks\/|tools\/|sw\.js)/;
