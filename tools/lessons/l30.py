@@ -5,7 +5,7 @@ Griffin-Lim on 0.5 s of "a" (16 kHz, 25 ms windows, 10 ms hop, FFT 512), spectra
 Voice activity: 0.5 s noise, 0.5 s "i", 0.3 s pause, 0.4 s "u", 0.6 s noise; noise about -50 dB, speech about -16 dB, threshold -35 dB.
 Hold 10 ms: segments 500-1,000 and 1,300-1,700 ms. Hold 200 ms: 500-1,190 and 1,300-1,890 ms. Hold 500 ms: one segment 500-2,190 ms.
 Edge corner, course machine (cloud VM, Intel Xeon 2.10 GHz, 4 cores, NumPy 2.5), four runs, per second of audio:
-formant synthesis 11-12 ms; voice activity 0.028-0.029 ms; Griffin-Lim 10 rounds 17-18 ms, 100 rounds 158-275 ms. Spoken-digit model 0.6-0.9 ms per clip (Lesson 29)."""
+formant synthesis 11-12 ms; voice activity 0.028-0.029 ms; Griffin-Lim 10 rounds 17-18 ms, 100 rounds 158-275 ms. Spoken-digit model 0.6-0.9 ms per 0.8 s clip (Lesson 29); every other row is per second of audio."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from lessonkit import stepper_html, quizbox
@@ -79,9 +79,9 @@ S.append(dict(id="loop", toc="The voice loop", h2="The voice loop: listen, decid
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the loop’s time budget", body='''
   <div class="note edge">
   <p><b>Measured</b> with NumPy on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores), four separate runs, for each second of audio; the machine is shared, so times spread:</p>
-  <div class="scroll-x"><table class="wtab"><thead><tr><th>piece</th><th>time per second of audio</th></tr></thead><tbody>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>piece</th><th>time</th></tr></thead><tbody>
    <tr><td>energy voice detection</td><td>0.028 to 0.029 ms</td></tr>
-   <tr><td>spoken-digit model (Lesson 29, per clip)</td><td>0.6 to 0.9 ms</td></tr>
+   <tr><td>spoken-digit model (Lesson 29), one 0.8 s clip</td><td>0.6 to 0.9 ms</td></tr>
    <tr><td>formant synthesis</td><td>11 to 12 ms</td></tr>
    <tr><td>Griffin-Lim, 10 rounds</td><td>17 to 18 ms</td></tr>
    <tr><td>Griffin-Lim, 100 rounds</td><td>158 to 275 ms</td></tr>

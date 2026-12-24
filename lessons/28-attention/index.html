@@ -98,7 +98,7 @@
   <p class="eqn">Attention(Q, K, V) = softmax(Q Kᵀ ÷ √d) V</p>
   <p>For text generation a step must not peek at words that come after it, so a <a href="../../glossary/#causal-mask">causal mask</a> sets the scores for future steps to minus infinity before the softmax, which makes their weights exactly 0.</p>
   <div class="stepper" id="selfsteps"><h3>Worked example: causal self-attention on three steps</h3><p>Three steps x₁ = (1, 0), x₂ = (0, 1), x₃ = (1, 1), used as their own queries, keys and values. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 230" role="img" aria-label="Step-through of causal self-attention: scores, mask, softmax and weighted values"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
-  <p>Step 3 has the most to compare against, and its own vector (1, 1) matches itself best, so it keeps 0.576 of its own value. In a trained network W<sub>Q</sub>, W<sub>K</sub> and W<sub>V</sub> learn what each step should ask for and offer; here they are left as the identity to keep the numbers small.</p>
+  <p>Step 3 has the most to compare against, and its own vector (1, 1) matches itself best, so it keeps 0.503 of its own value; the scores here are divided by √2, as in the formula. In a trained network W<sub>Q</sub>, W<sub>K</sub> and W<sub>V</sub> learn what each step should ask for and offer; here they are left as the identity to keep the numbers small.</p>
  </div>
 </section>
 <section class="band" id="heads">
@@ -140,7 +140,7 @@
    <tr><td>1,024</td><td>16 to 21 ms</td><td>4 MB</td><td>37 to 52 µs</td></tr>
    <tr><td>4,096</td><td>357 to 545 ms</td><td>64 MB</td><td>306 to 378 µs</td></tr>
   </tbody></table></div>
-  <p>Every step compares with every step, so four times the length is sixteen times the arithmetic and the memory. Measured, going from 1,024 to 4,096 steps took 17 to 34 times as long, because a 64 MB score matrix no longer fits in the processor’s fast cache. An RNN’s memory stayed at 64 numbers however long the stream; attention must keep every step it may look back at. When text is generated one step at a time, only the new step’s query is needed against the stored keys and values: the last column, which grows only in proportion to n. Storing those keys and values is the KV cache of Lesson 35, and its size is what limits long contexts on small devices. Run the notebook’s timing cell on your own machine.</p>
+  <p>Every step compares with every step, so four times the length is sixteen times the arithmetic and the memory. Measured, going from 1,024 to 4,096 steps took 17 to 34 times as long: at least the sixteen-fold arithmetic, and more when the shared machine was busy moving the 64 MB score matrix through memory. An RNN’s memory stayed at 64 numbers however long the stream; attention must keep every step it may look back at. When text is generated one step at a time, only the new step’s query is needed against the stored keys and values: one row of scores, so the arithmetic grows only in proportion to n. Measured, one query took 11 to 16 µs at 64 steps and 37 to 52 µs at 1,024, where fixed overhead outweighs the arithmetic, then 306 to 378 µs at 4,096, about 8 times as long for 4 times the length. The likely reason is memory, not arithmetic: at 4,096 steps the stored keys and values take 2 MB, the size of this machine’s cache for each core, so they start coming from slower memory. Storing those keys and values is the KV cache of Lesson 35, and its size is what limits long contexts on small devices. Run the notebook’s timing cell on your own machine.</p>
   </div>
  </div>
 </section>
@@ -200,19 +200,19 @@ AM.quiz({"q1": [["Query (1, 0); keys (1, 0) and (0, 1). Before softmax, what are
 <script>
 {
 
-const X=[[1,0],[0,1],[1,1]],S=[[1,0,1],[0,1,1],[1,1,2]],W=[[1,0,0],[0.269,0.731,0],[0.212,0.212,0.576]],O=[[1,0],[0.269,0.731],[0.788,0.788]];
+const X=[[1,0],[0,1],[1,1]],S=[[0.707,0,0.707],[0,0.707,0.707],[0.707,0.707,1.414]],W=[[1,0,0],[0.330,0.670,0],[0.248,0.248,0.503]],O=[[1,0],[0.330,0.670],[0.752,0.752]];
 function mat(ox,oy,M,t,fmt,hl){let h=`<text x="${ox}" y="${oy-8}" style="font:700 11.5px var(--f-body);fill:var(--ink)">${t}</text>`;
  M.forEach((r,i)=>r.forEach((v,j)=>{const c=(hl&&hl(i,j));h+=`<rect x="${ox+j*46}" y="${oy+i*30}" width="44" height="28" rx="4" style="fill:${c==='mask'?'var(--bg3)':c?'var(--hot-soft)':'var(--bg2)'};stroke:${c&&c!=='mask'?'var(--hot)':'var(--line)'}"/><text x="${ox+j*46+22}" y="${oy+i*30+18}" text-anchor="middle" style="font:600 11px var(--f-mono);fill:${c==='mask'?'var(--mute)':'var(--ink)'}">${fmt(v,i,j)}</text>`}));return h}
 function draw(st){let h='';h+=mat(10,40,X,'X (= Q = K = V)',v=>v);
- if(st>=1)h+=mat(120,40,S,st>=2?'scores, masked':'scores Q Kᵀ',(v,i,j)=>st>=2&&j>i?'−∞':v,(i,j)=>st>=2&&j>i?'mask':false);
+ if(st>=1)h+=mat(120,40,S,st>=2?'scores, masked':'scores Q Kᵀ ÷ √2',(v,i,j)=>st>=2&&j>i?'−∞':v,(i,j)=>st>=2&&j>i?'mask':false);
  if(st>=3)h+=mat(280,40,W,'weights (softmax per row)',v=>v.toFixed(3),(i,j)=>st===3&&j<=i);
  if(st>=4)h+=mat(120,160,O,'output = weights × V',v=>v.toFixed(3),(i,j)=>st===4);
  return h}
 const SS=[['The input','Three steps of two numbers. W_Q, W_K, W_V are the identity here, so Q = K = V = X.','X: 3 × 2'],
- ['Scores','Each row is one step’s query dotted with every key.','Q Kᵀ: 3 × 3; step 3 scores 1, 1, 2'],
+ ['Scores','Each row is one step’s query dotted with every key, divided by √d = √2.','Q Kᵀ ÷ √2: 3 × 3; step 3 scores 0.707, 0.707, 1.414'],
  ['Causal mask','Step 1 may see only step 1; step 2 steps 1 and 2.','future scores set to −∞'],
- ['Softmax, row by row','e^−∞ = 0, so masked weights vanish; each row adds to 1.','step 2: 0.269, 0.731 · step 3: 0.212, 0.212, <mark>0.576</mark>'],
- ['Weighted values','Each output row is its weights times the value rows.','step 3: 0.212 (1,0) + 0.212 (0,1) + 0.576 (1,1) = <mark>(0.788, 0.788)</mark>']];
+ ['Softmax, row by row','e^−∞ = 0, so masked weights vanish; each row adds to 1.','step 2: 0.330, 0.670 · step 3: 0.248, 0.248, <mark>0.503</mark>'],
+ ['Weighted values','Each output row is its weights times the value rows.','step 3: 0.248 (1,0) + 0.248 (0,1) + 0.503 (1,1) = <mark>(0.752, 0.752)</mark>']];
 AM.stepper('selfsteps',{steps:SS,draw});
 
 }

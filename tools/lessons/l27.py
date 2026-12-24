@@ -71,7 +71,7 @@ S.append(dict(id="lstm", toc="The LSTM", h2="The LSTM: a memory with gates", bod
    <li>c<sub>t</sub> = f × c<sub>t−1</sub> + i × g, and h<sub>t</sub> = o × tanh(c<sub>t</sub>).</li>
   </ul>
   {STEP}
-  <p>The key is the first term, f × c<sub>t−1</sub>: the memory passes from step to step by a multiplication and an addition, with no squashing in between. When the network learns f ≈ 1 for something worth keeping, the slope flows back almost unchanged, which is exactly what the lab showed. The price is four layers instead of one: with 64 memory units, the recurrent layer has 18,944 parameters against the plain RNN’s 4,736.</p>
+  <p>The key is the first term, f × c<sub>t−1</sub>: the memory passes from step to step by a multiplication and an addition, with no squashing in between. When the network learns f ≈ 1 for something worth keeping, the slope flows back almost unchanged, which is exactly what the lab showed. The price is four layers instead of one: here each symbol enters as 8 numbers from the embedding and there are 64 memory units, so the plain RNN layer has 64 × 8 input weights, 64 × 64 memory weights and two sets of 64 biases, 4,736 in all, and the LSTM layer four times as many, 18,944.</p>
   {quizbox("q3")}'''))
 
 S.append(dict(id="memory", toc="Measured", h2="The memory test, measured", body='''

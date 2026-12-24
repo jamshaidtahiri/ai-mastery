@@ -94,7 +94,7 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: cost grows with pix
    <tr><td>320 × 320 (100 × the pixels)</td><td>23 to 30 ms</td><td>7.7 to 9.4 ms</td></tr>
    <tr><td>600 scenes of 32 × 32 at once</td><td>146 to 217 ms</td><td>44 to 70 ms</td></tr>
   </tbody></table></div>
-  <p>The file is 248 KB for 61,199 parameters. Time grows roughly with the number of pixels, so input size is the first dial on a small device. A camera at 30 frames a second leaves 33 ms per frame: at 320 × 320 this small network fits on one core of this machine with little room to spare, and real detectors are far larger. On boards, people shrink the input, run detection on every second or third frame and track boxes in between, and use int8 on a neural accelerator. Measure your own board with the notebook’s timing cell before choosing.</p>
+  <p>The file is 248 KB for 61,199 parameters. Time grows with the number of pixels, though a little less than in proportion here: 100 times the pixels, from 32 × 32 to 320 × 320, took about 60 times as long, because a small input also pays a fixed cost for every layer it passes through. Either way, input size is the first dial on a small device. A camera at 30 frames a second leaves 33 ms per frame: at 320 × 320 this small network fits on one core of this machine with little room to spare, and real detectors are far larger. On boards, people shrink the input, run detection on every second or third frame and track boxes in between, and use int8 on a neural accelerator. Measure your own board with the notebook’s timing cell before choosing.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where detectors run, and their licences", body=f'''

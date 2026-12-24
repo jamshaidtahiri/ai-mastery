@@ -4,7 +4,7 @@ Scaled by sqrt(2): scores 1.414, 0, 1.414; weights 0.446, 0.108, 0.446.
 Random vectors, 8 keys, 2,000 queries (seed 0): score spread (standard deviation) 2.0 / 8.0 / 22.7 for d = 4 / 64 / 512;
 average largest weight unscaled 0.52 / 0.88 / 0.96, scaled 0.34 / 0.36 / 0.37.
 Self-attention on X = (1,0), (0,1), (1,1), V = X: scores X Xt = [[1,0,1],[0,1,1],[1,1,2]];
-causal weights rows [1,0,0], [0.269,0.731,0], [0.212,0.212,0.576]; outputs (1,0), (0.269,0.731), (0.788,0.788).
+scaled by sqrt(2) and masked, causal weights rows [1,0,0], [0.330,0.670,0], [0.248,0.248,0.503]; outputs (1,0), (0.330,0.670), (0.752,0.752). Without the scaling: [0.269,0.731,0], [0.212,0.212,0.576].
 Hand-built retrieval for the Lesson 27 memory test (query = beta x position 1): weight on step 1 = e^beta / (e^beta + gap - 1):
 gap 40: beta 5 0.792, 10 0.998; gap 400: beta 5 0.271, 10 0.982, 20 1.000. 100% right on 2,000 test sequences at beta 10.
 Trained (PyTorch, course machine): one attention layer, width 32, learned positions, Adam 1e-3, batch 64, clipping 1.0, same data as Lesson 27:
@@ -66,7 +66,7 @@ S.append(dict(id="self", toc="Self-attention", h2="Self-attention: every step as
   <p class="eqn">Attention(Q, K, V) = softmax(Q Kᵀ ÷ √d) V</p>
   <p>For text generation a step must not peek at words that come after it, so a <a href="{G}causal-mask">causal mask</a> sets the scores for future steps to minus infinity before the softmax, which makes their weights exactly 0.</p>
   {STEP}
-  <p>Step 3 has the most to compare against, and its own vector (1, 1) matches itself best, so it keeps 0.576 of its own value. In a trained network W<sub>Q</sub>, W<sub>K</sub> and W<sub>V</sub> learn what each step should ask for and offer; here they are left as the identity to keep the numbers small.</p>'''))
+  <p>Step 3 has the most to compare against, and its own vector (1, 1) matches itself best, so it keeps 0.503 of its own value; the scores here are divided by √2, as in the formula. In a trained network W<sub>Q</sub>, W<sub>K</sub> and W<sub>V</sub> learn what each step should ask for and offer; here they are left as the identity to keep the numbers small.</p>'''))
 
 S.append(dict(id="heads", toc="Many heads", h2="Many heads look for different things", body=f'''
   <p>One attention layer gives each step one blend. But a word may need several: its subject, the verb it belongs to, the last number mentioned. <a href="{G}multi-head-attention">Multi-head attention</a> runs several attention layers side by side, each with its own smaller W<sub>Q</sub>, W<sub>K</sub> and W<sub>V</sub>, joins their outputs and mixes them with one more matrix W<sub>O</sub>.</p>
@@ -96,7 +96,7 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the price is n²", 
    <tr><td>1,024</td><td>16 to 21 ms</td><td>4 MB</td><td>37 to 52 µs</td></tr>
    <tr><td>4,096</td><td>357 to 545 ms</td><td>64 MB</td><td>306 to 378 µs</td></tr>
   </tbody></table></div>
-  <p>Every step compares with every step, so four times the length is sixteen times the arithmetic and the memory. Measured, going from 1,024 to 4,096 steps took 17 to 34 times as long, because a 64 MB score matrix no longer fits in the processor’s fast cache. An RNN’s memory stayed at 64 numbers however long the stream; attention must keep every step it may look back at. When text is generated one step at a time, only the new step’s query is needed against the stored keys and values: the last column, which grows only in proportion to n. Storing those keys and values is the KV cache of Lesson 35, and its size is what limits long contexts on small devices. Run the notebook’s timing cell on your own machine.</p>
+  <p>Every step compares with every step, so four times the length is sixteen times the arithmetic and the memory. Measured, going from 1,024 to 4,096 steps took 17 to 34 times as long: at least the sixteen-fold arithmetic, and more when the shared machine was busy moving the 64 MB score matrix through memory. An RNN’s memory stayed at 64 numbers however long the stream; attention must keep every step it may look back at. When text is generated one step at a time, only the new step’s query is needed against the stored keys and values: one row of scores, so the arithmetic grows only in proportion to n. Measured, one query took 11 to 16 µs at 64 steps and 37 to 52 µs at 1,024, where fixed overhead outweighs the arithmetic, then 306 to 378 µs at 4,096, about 8 times as long for 4 times the length. The likely reason is memory, not arithmetic: at 4,096 steps the stored keys and values take 2 MB, the size of this machine’s cache for each core, so they start coming from slower memory. Storing those keys and values is the KV cache of Lesson 35, and its size is what limits long contexts on small devices. Run the notebook’s timing cell on your own machine.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where attention works", body='''
@@ -155,19 +155,19 @@ QUIZ = {
 }
 
 SELF = r'''
-const X=[[1,0],[0,1],[1,1]],S=[[1,0,1],[0,1,1],[1,1,2]],W=[[1,0,0],[0.269,0.731,0],[0.212,0.212,0.576]],O=[[1,0],[0.269,0.731],[0.788,0.788]];
+const X=[[1,0],[0,1],[1,1]],S=[[0.707,0,0.707],[0,0.707,0.707],[0.707,0.707,1.414]],W=[[1,0,0],[0.330,0.670,0],[0.248,0.248,0.503]],O=[[1,0],[0.330,0.670],[0.752,0.752]];
 function mat(ox,oy,M,t,fmt,hl){let h=`<text x="${ox}" y="${oy-8}" style="font:700 11.5px var(--f-body);fill:var(--ink)">${t}</text>`;
  M.forEach((r,i)=>r.forEach((v,j)=>{const c=(hl&&hl(i,j));h+=`<rect x="${ox+j*46}" y="${oy+i*30}" width="44" height="28" rx="4" style="fill:${c==='mask'?'var(--bg3)':c?'var(--hot-soft)':'var(--bg2)'};stroke:${c&&c!=='mask'?'var(--hot)':'var(--line)'}"/><text x="${ox+j*46+22}" y="${oy+i*30+18}" text-anchor="middle" style="font:600 11px var(--f-mono);fill:${c==='mask'?'var(--mute)':'var(--ink)'}">${fmt(v,i,j)}</text>`}));return h}
 function draw(st){let h='';h+=mat(10,40,X,'X (= Q = K = V)',v=>v);
- if(st>=1)h+=mat(120,40,S,st>=2?'scores, masked':'scores Q Kᵀ',(v,i,j)=>st>=2&&j>i?'−∞':v,(i,j)=>st>=2&&j>i?'mask':false);
+ if(st>=1)h+=mat(120,40,S,st>=2?'scores, masked':'scores Q Kᵀ ÷ √2',(v,i,j)=>st>=2&&j>i?'−∞':v,(i,j)=>st>=2&&j>i?'mask':false);
  if(st>=3)h+=mat(280,40,W,'weights (softmax per row)',v=>v.toFixed(3),(i,j)=>st===3&&j<=i);
  if(st>=4)h+=mat(120,160,O,'output = weights × V',v=>v.toFixed(3),(i,j)=>st===4);
  return h}
 const SS=[['The input','Three steps of two numbers. W_Q, W_K, W_V are the identity here, so Q = K = V = X.','X: 3 × 2'],
- ['Scores','Each row is one step’s query dotted with every key.','Q Kᵀ: 3 × 3; step 3 scores 1, 1, 2'],
+ ['Scores','Each row is one step’s query dotted with every key, divided by √d = √2.','Q Kᵀ ÷ √2: 3 × 3; step 3 scores 0.707, 0.707, 1.414'],
  ['Causal mask','Step 1 may see only step 1; step 2 steps 1 and 2.','future scores set to −∞'],
- ['Softmax, row by row','e^−∞ = 0, so masked weights vanish; each row adds to 1.','step 2: 0.269, 0.731 · step 3: 0.212, 0.212, <mark>0.576</mark>'],
- ['Weighted values','Each output row is its weights times the value rows.','step 3: 0.212 (1,0) + 0.212 (0,1) + 0.576 (1,1) = <mark>(0.788, 0.788)</mark>']];
+ ['Softmax, row by row','e^−∞ = 0, so masked weights vanish; each row adds to 1.','step 2: 0.330, 0.670 · step 3: 0.248, 0.248, <mark>0.503</mark>'],
+ ['Weighted values','Each output row is its weights times the value rows.','step 3: 0.248 (1,0) + 0.248 (0,1) + 0.503 (1,1) = <mark>(0.752, 0.752)</mark>']];
 AM.stepper('selfsteps',{steps:SS,draw});
 '''
 
@@ -208,7 +208,7 @@ CHEAT = dict(
     key=[(None, "Attention(Q, K, V)", "Output", "one blend per query"), ("=", "softmax(Q Kᵀ ÷ √d) V", "Scores → weights → values", "mask future steps with −∞")],
     boxes=[
      dict(wide=True, h="The big idea", body='<p><a href="../../../glossary/#attention">Attention</a> is a soft look-up: score every key against the query by dot product, softmax the scores, and blend the values. In <a href="../../../glossary/#self-attention">self-attention</a> every step makes a query, a key and a value, so any two steps connect directly.</p>'),
-     dict(h="Worked numbers", body='<table><tr><td>Scores q · k</td><td class="eq">2, 0, 2</td></tr><tr><td>Weights</td><td class="eq">0.468, 0.063, 0.468</td></tr><tr><td>Output</td><td class="eq">(7.03, 2.97)</td></tr><tr><td>Causal, step 3</td><td class="eq">0.212, 0.212, 0.576</td></tr><tr><td>Width 64, any heads</td><td class="eq">16,640 parameters</td></tr></table>'),
+     dict(h="Worked numbers", body='<table><tr><td>Scores q · k</td><td class="eq">2, 0, 2</td></tr><tr><td>Weights</td><td class="eq">0.468, 0.063, 0.468</td></tr><tr><td>Output</td><td class="eq">(7.03, 2.97)</td></tr><tr><td>Causal, step 3</td><td class="eq">0.248, 0.248, 0.503</td></tr><tr><td>Width 64, any heads</td><td class="eq">16,640 parameters</td></tr></table>'),
      dict(h="Why √d", body='<table><tr><td>Score spread</td><td class="eq">≈ √d: 2, 8, 22.7</td></tr><tr><td>Top weight, raw</td><td class="eq">0.52 → 0.96</td></tr><tr><td>Top weight, scaled</td><td class="eq">≈ 0.35 at any d</td></tr></table>'),
      dict(h="Edge corner (measured)", body='<ul><li>Course machine, NumPy float32: n = 1,024 in 16 to 21 ms, n = 4,096 in 357 to 545 ms.</li><li>Score matrix n² × 4 bytes: 64 MB at 4,096.</li><li>One new query: 11 µs to 0.3 ms.</li></ul>'),
      dict(h="Watch out", body='<ul><li>Attention has no sense of order: add positions.</li><li>Mask the future when generating.</li><li>Memory grows with every step kept.</li></ul>'),
@@ -224,7 +224,7 @@ NOTEBOOK = [
  ("md", "## 2. Why divide by √d"),
  ("code", "rng = np.random.default_rng(0)\nfor d in (4, 64, 512):\n    Q = rng.standard_normal((2000, d)); Kr = rng.standard_normal((2000, 8, d))\n    s = np.einsum(\"nd,nkd->nk\", Q, Kr)\n    print(f\"d = {d:>3}: score spread {s.std():5.1f} | largest of 8 weights, raw {softmax(s).max(1).mean():.2f}, scaled {softmax(s / np.sqrt(d)).max(1).mean():.2f}\")"),
  ("md", "## 3. Self-attention with a causal mask"),
- ("code", "def attention(Q, K, V, causal=False):\n    S = Q @ K.T / np.sqrt(Q.shape[1])\n    if causal: S = S + np.triu(np.full(S.shape, -np.inf), 1)\n    return softmax(S) @ V, softmax(S)\n\nX = np.array([[1, 0], [0, 1], [1, 1]], float)\nprint(\"scores X X^T:\\n\", X @ X.T)\nW = softmax(X @ X.T + np.triu(np.full((3, 3), -np.inf), 1))   # the page leaves out the sqrt(d) to keep numbers small\nprint(\"causal weights:\\n\", W.round(3)); print(\"outputs:\\n\", (W @ X).round(3))\nout, Wd = attention(X, X, X, causal=True)\nprint(\"with the sqrt(2) scaling, step 3 weights:\", Wd[2].round(3))"),
+ ("code", "def attention(Q, K, V, causal=False):\n    S = Q @ K.T / np.sqrt(Q.shape[1])\n    if causal: S = S + np.triu(np.full(S.shape, -np.inf), 1)\n    return softmax(S) @ V, softmax(S)\n\nX = np.array([[1, 0], [0, 1], [1, 1]], float)\nprint(\"scores X X^T:\\n\", X @ X.T)\nout, W = attention(X, X, X, causal=True)                     # scores divided by sqrt(2), as on the page\nprint(\"causal weights:\\n\", W.round(3)); print(\"outputs:\\n\", out.round(3))\nW0 = softmax(X @ X.T + np.triu(np.full((3, 3), -np.inf), 1))\nprint(\"without the sqrt(2), step 3 would keep:\", W0[2].round(3))"),
  ("md", "## 4. Many heads"),
  ("code", "def multi_head(X, WQ, WK, WV, WO, heads, causal=True):\n    n, d = X.shape; dh = d // heads\n    Q, K, Vv = X @ WQ, X @ WK, X @ WV\n    outs = [attention(Q[:, h * dh:(h + 1) * dh], K[:, h * dh:(h + 1) * dh], Vv[:, h * dh:(h + 1) * dh], causal)[0] for h in range(heads)]\n    return np.concatenate(outs, 1) @ WO\n\nd = 64; WQ, WK, WV, WO = (rng.standard_normal((d, d)) * 0.1 for _ in range(4))\nXs = rng.standard_normal((10, d))\nfor heads in (1, 4, 8):\n    print(f\"{heads} head(s): each works in {d // heads} numbers | output {multi_head(Xs, WQ, WK, WV, WO, heads).shape} | parameters with biases {4 * d * d + 4 * d:,}\")\nperm = rng.permutation(10)\nsame = np.allclose(attention(Xs[perm], Xs[perm], Xs[perm])[0], attention(Xs, Xs, Xs)[0][perm])\nprint(\"shuffling the steps just shuffles the outputs (no causal mask):\", same)"),
  ("md", "## 5. The memory test, with a hand-built query\n\nThe Lesson 27 test: the first step holds a digit 0–9, then noise symbols 10–19. Each step’s key says only where it is; its value is its symbol. The last step asks for position 1 with a query of length β."),

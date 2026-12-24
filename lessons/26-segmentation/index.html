@@ -69,7 +69,7 @@
  <div class="wrap">
   <h2>3 · A pixel needs context</h2>
 
-  <p>Can a pixel be labelled by looking only at its neighbours? Try it: the first model here is three small convolutions with no pooling, so each output pixel sees just the 5 × 5 patch around it. Inside a large shape, that patch is a flat bright area, the same for a disc, a square or a triangle. Measured on the test set it gets the background right (IoU 0.99), but the shapes badly wrong: disc 0.14, square 0.50, triangle 0.34, mIoU <b>0.49</b>. Its pixel accuracy is still 86%, which shows again why pixel accuracy misleads.</p>
+  <p>Can a pixel be labelled by looking only at its neighbours? Try it: the first model here is two 3 × 3 convolutions and a final 1 × 1 convolution, with no pooling. Each 3 × 3 layer widens the view by one pixel on every side and the 1 × 1 layer only mixes channels, so each output pixel sees just the 5 × 5 patch around it. Inside a large shape, that patch is a flat bright area, the same for a disc, a square or a triangle. Measured on the test set it gets the background right (IoU 0.99), but the shapes badly wrong: disc 0.14, square 0.50, triangle 0.34, mIoU <b>0.49</b>. Its pixel accuracy is still 86%, which shows again why pixel accuracy misleads.</p>
   <p>To know which shape a pixel belongs to, the network must see the whole shape, or at least its corners and curves. That needs a large <a href="../../glossary/#receptive-field">receptive field</a>, which in Lesson 24 came from pooling. But pooling shrinks the picture, and segmentation needs an answer at every original pixel. The solution is to shrink and then grow back.</p>
  </div>
 </section>

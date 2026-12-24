@@ -38,7 +38,7 @@ S.append(dict(id="spectro", toc="Spectrograms", h2="A spectrogram: pitches over 
   {quizbox("q1")}'''))
 
 S.append(dict(id="mel", toc="Mel and log", h2="Mel bands and logs: hearing like a person", body=f'''
-  <p>Two more steps make the picture match human hearing. People hear pitch on a stretched scale: the step from 200 to 400 Hz sounds as big as the step from 2,000 to 4,000 Hz. The <a href="{G}mel-spectrogram">mel scale</a> captures this, and 40 overlapping mel bands replace the 129 even frequency bins: narrow bands at the bottom, wide ones at the top. Then take the log of each band’s energy, because loudness is heard in ratios too.</p>
+  <p>Two more steps make the picture match human hearing. People hear pitch on a stretched scale: a step of 100 Hz sounds much bigger low down than high up, so the first 500 Hz sound about as wide a range as the whole stretch from 2,000 to 4,000 Hz. The <a href="{G}mel-spectrogram">mel scale</a> captures this, and 40 overlapping mel bands replace the 129 even frequency bins: narrow bands at the bottom, wide ones at the top. Then take the log of each band’s energy, because loudness is heard in ratios too.</p>
   <ul class="work">
    <li>Mel of a frequency f: 2,595 × log₁₀(1 + f ÷ 700).</li>
    <li>0 to 500 Hz spans <b>607</b> mel; 2,000 to 4,000 Hz spans <b>625</b> mel. So the lowest 500 Hz get about as many bands as the top 2,000 Hz.</li>
