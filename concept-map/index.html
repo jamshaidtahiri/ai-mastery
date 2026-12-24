@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=11">
+<link rel="stylesheet" href="../assets/site.css?v=12">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../assets/site.js?v=11"></script>
+<script defer src="../assets/site.js?v=12"></script>
 <style>
 a{color:inherit}
 .scroll{overflow-x:auto}
@@ -90,6 +90,7 @@ ol.thread{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:
 @media(max-width:640px){header .wrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 4em}.row .bar{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:no-preference){.n,.e{transition:opacity .15s}}
 .tlist{display:none}
+#panel.inlist{margin:12px 0 4px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:650;color:var(--acc);text-decoration:underline;cursor:pointer}
 .tlist h3{font-size:15px;margin:16px 0 8px;display:flex;gap:8px;align-items:baseline}.tlist h3 span{color:var(--mute);font:600 12.5px var(--f-body)}
 .tlist .tb{display:flex;flex-wrap:wrap;gap:6px}
@@ -300,7 +301,9 @@ fromHash();
 /* phone list: the same topics, readable, grouped by stage */
 {const tl=document.getElementById('tlist'),mb=document.getElementById('mapbox'),sm=document.getElementById('showmap');
  if(tl){tl.innerHTML=STAGES.map((st,i)=>`<h3>${i+1}. ${esc(st[2])}</h3><div class="tb">${N.filter(n=>n[1]===i+1).map(n=>`<button type="button" data-id="${n[0]}" class="${n[4]||''}${TH.has(n[0])?' thr':''}">${esc(n[2].replace('\n',' '))}</button>`).join('')}</div>`).join('');
-  tl.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)go(b.dataset.id)});
+  const pn=document.getElementById('panel'),home=[pn.parentNode,pn.nextSibling],mq=matchMedia('(max-width:760px)');
+  tl.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;b.parentElement.after(pn);pn.classList.add('inlist');go(b.dataset.id)});
+  mq.addEventListener('change',()=>{if(!mq.matches&&pn.classList.contains('inlist')){home[0].insertBefore(pn,home[1]);pn.classList.remove('inlist')}});
   addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));tl.querySelectorAll('button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.id===id))});}
  if(sm)sm.addEventListener('click',()=>{const on=mb.classList.toggle('on');sm.textContent=on?'Hide the full drawing':'Show the full drawing'});}
 }
