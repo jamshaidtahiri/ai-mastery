@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="assets/site.js?v=10"></script>
+<script defer src="assets/site.js?v=11"></script>
 <meta name="description" content="A thirteen-stage AI course from math fundamentals to an offline agentic RAG system, with interactive lessons and runnable notebooks. Open tools only.">
 <style>
 .hero{padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,48px);border-bottom:1px solid var(--line);background:
@@ -76,7 +76,7 @@
 .chip.next{border:1.5px dashed var(--hot);color:var(--hot);font-weight:600}
 .chip:hover{border-color:var(--ink);color:var(--ink)}.chip.done:hover{color:var(--bg)}
 .am-continue{margin-top:4px;max-width:520px}
-@media (max-width:900px){.hero .am-wrap{grid-template-columns:minmax(0,1fr)}.plate{max-width:560px;margin:0 auto}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:900px){.hero .am-wrap:not(.figwrap){grid-template-columns:minmax(0,1fr)}.plate{max-width:560px;margin:0 auto}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
 .tl{align-self:center;font-weight:650;color:var(--acc);padding:8px 4px}
 .how3{margin:14px 0 10px;padding:0;list-style:none;counter-reset:h;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .how3 li{counter-increment:h;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 58px;position:relative;color:var(--mute)}
@@ -95,8 +95,8 @@
 <span class="am-pill hot">Free · open tools · runs offline</span>
 <h1>From the dot product to Agentic AI</h1>
 <p class="lede">Start with plain numbers and arrows. Thirteen stages later, you build your own AI assistant that reads your documents and runs on your own machine, with no internet. One small idea at a time; school maths is enough to begin.</p>
-<div class="cta"><a class="am-btn pri" id="am-start" href="lessons/01-vectors/">Start Lesson 1</a><a class="tl" href="#stages">See all 13 stages</a></div>
 <a class="am-continue" id="am-continue" hidden href="lessons/01-vectors/"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20"/></svg><span><small>Continue where you left off · <span data-k="pct">0</span></small><b data-k="title">Lesson 1</b><small data-k="sec"></small></span><span class="go">Resume</span></a>
+<div class="cta"><a class="am-btn pri" id="am-start" href="lessons/01-vectors/">Start Lesson 1</a><a class="tl" href="#stages">See all 13 stages</a></div>
 </div>
 <figure style="margin:0"><svg class="plate" viewBox="0 0 600 480" role="img" aria-labelledby="plt pld">
 <title id="plt">The dot product, and where it leads</title>
