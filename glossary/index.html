@@ -112,6 +112,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/19-neuron/#neuron">Lesson 19 · 1 One neuron</a></p>
  <div class="rel"><a class="chip" href="#neuron">Neuron</a> <a class="chip" href="#relu">ReLU</a> <a class="chip" href="#sigmoid">Sigmoid</a></div>
 </article>
+<article class="term" id="actor-critic" data-text="actor-critic a2c, advantage actor-critic a method that trains a policy (the actor) together with a value estimate (the critic), and uses the critic to score the actor’s actions. on the drone only the 4,418-weight actor flies; the critic stays behind after training.">
+ <h2><a href="#actor-critic">Actor-critic</a></h2>
+ <p class="also">Also called: A2C, advantage actor-critic</p>
+ <p>A method that trains a policy (the actor) together with a value estimate (the critic), and uses the critic to score the actor’s actions.</p>
+ <p class="phys"><b>What it means in the real world:</b> On the drone only the 4,418-weight actor flies; the critic stays behind after training.</p>
+ <p class="meta">First seen in <a href="../lessons/41-policy-gradients/#ac">Lesson 41 · 3 Actor and critic</a></p>
+ <div class="rel"><a class="chip" href="#advantage">Advantage</a> <a class="chip" href="#ppo">PPO</a></div>
+</article>
 <article class="term" id="adam" data-text="adam adaptive moment estimation an optimiser that combines momentum with a separate step size for each weight, scaled by how big that weight’s gradients usually are. the default way modern networks are trained. it keeps two extra numbers per weight, which costs memory.">
  <h2><a href="#adam">Adam</a></h2>
  <p class="also">Also called: adaptive moment estimation</p>
@@ -127,6 +135,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> No drone can beat a straight line at top speed, so that estimate is admissible; guessing the Farm at 10 minutes instead of 3 is not.</p>
  <p class="meta">First seen in <a href="../lessons/15-a-star/#admissible">Lesson 15 · 3 Never overestimate</a></p>
  <div class="rel"><a class="chip" href="#heuristic">Heuristic</a> <a class="chip" href="#a-star">A*</a> <a class="chip" href="#relaxed-problem">Relaxed problem</a></div>
+</article>
+<article class="term" id="advantage" data-text="advantage advantage estimate, gae how much better an action did than the state’s usual value: the reward plus the discounted value of the next state, minus the value of this one. a positive advantage makes the action more likely; a negative one, less.">
+ <h2><a href="#advantage">Advantage</a></h2>
+ <p class="also">Also called: advantage estimate, GAE</p>
+ <p>How much better an action did than the state’s usual value: the reward plus the discounted value of the next state, minus the value of this one.</p>
+ <p class="phys"><b>What it means in the real world:</b> A positive advantage makes the action more likely; a negative one, less.</p>
+ <p class="meta">First seen in <a href="../lessons/41-policy-gradients/#ac">Lesson 41 · 3 Actor and critic</a></p>
+ <div class="rel"><a class="chip" href="#actor-critic">Actor-critic</a> <a class="chip" href="#td-error">Temporal-difference error</a></div>
 </article>
 <article class="term" id="agent" data-text="agent learner, controller the part of a reinforcement-learning system that chooses actions, from what it observes, to collect as much reward as possible over time. in lesson 39 the agent is the drone’s planner, choosing up, right, down or left in each cell.">
  <h2><a href="#agent">Agent</a></h2>
@@ -207,6 +223,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Give drone after drone a channel, and step back when one has nothing left.</p>
  <p class="meta">First seen in <a href="../lessons/16-constraints/#backtrack">Lesson 16 · 2 Backtracking</a></p>
  <div class="rel"><a class="chip" href="#depth-first-search">Depth-first search</a> <a class="chip" href="#forward-checking">Forward checking</a> <a class="chip" href="#constraint-satisfaction">Constraint satisfaction problem</a></div>
+</article>
+<article class="term" id="baseline" data-text="baseline reward baseline a value subtracted from the return in a policy-gradient update, so that actions are pushed by how much better than usual they did; it reduces noise without changing the direction on average. without one, two of five landing runs never learned; with a learned baseline, all five did.">
+ <h2><a href="#baseline">Baseline</a></h2>
+ <p class="also">Also called: reward baseline</p>
+ <p>A value subtracted from the return in a policy-gradient update, so that actions are pushed by how much better than usual they did; it reduces noise without changing the direction on average.</p>
+ <p class="phys"><b>What it means in the real world:</b> Without one, two of five landing runs never learned; with a learned baseline, all five did.</p>
+ <p class="meta">First seen in <a href="../lessons/41-policy-gradients/#reinforce">Lesson 41 · 2 REINFORCE</a></p>
+ <div class="rel"><a class="chip" href="#policy-gradient">Policy gradient</a> <a class="chip" href="#advantage">Advantage</a></div>
 </article>
 <article class="term" id="bayesian-network" data-text="bayesian network belief network, bayes net, directed graphical model a graph with a node for each variable and arrows from direct causes to effects, where each node has a table of its chances given its parents. low battery and interference pointing to a dropped video feed; low battery also pointing to the motor alarm.">
  <h2><a href="#bayesian-network">Bayesian network</a></h2>
@@ -1432,6 +1456,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/39-mdp/#parts">Lesson 39 · 2 The five parts</a></p>
  <div class="rel"><a class="chip" href="#value-function">Value function</a> <a class="chip" href="#agent">Agent</a></div>
 </article>
+<article class="term" id="policy-gradient" data-text="policy gradient reinforce a family of methods that adjust a policy’s weights directly, making actions that led to higher returns more likely. with two routes at 0.5/0.5, a return of +1 for route a and a step of 0.4 move the chances to 0.60 and 0.40.">
+ <h2><a href="#policy-gradient">Policy gradient</a></h2>
+ <p class="also">Also called: REINFORCE</p>
+ <p>A family of methods that adjust a policy’s weights directly, making actions that led to higher returns more likely.</p>
+ <p class="phys"><b>What it means in the real world:</b> With two routes at 0.5/0.5, a return of +1 for route A and a step of 0.4 move the chances to 0.60 and 0.40.</p>
+ <p class="meta">First seen in <a href="../lessons/41-policy-gradients/#why">Lesson 41 · 1 Learn the policy itself</a></p>
+ <div class="rel"><a class="chip" href="#baseline">Baseline</a> <a class="chip" href="#ppo">PPO</a> <a class="chip" href="#policy">Policy</a></div>
+</article>
 <article class="term" id="pooling" data-text="pooling max pooling, average pooling, downsampling shrinking a feature map by summarising each small block, usually by its largest value (max pooling). it makes later layers cheaper and adds a little tolerance to small shifts. 2 × 2 max pooling turns 8 maps of 8 × 8 into 8 maps of 4 × 4.">
  <h2><a href="#pooling">Pooling</a></h2>
  <p class="also">Also called: max pooling, average pooling, downsampling</p>
@@ -1447,6 +1479,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Without any positions, small models reversing 12 digits got far fewer lists right than with them.</p>
  <p class="meta">First seen in <a href="../lessons/31-transformer/#positions">Lesson 31 · 4 Positions</a></p>
  <div class="rel"><a class="chip" href="#rope">RoPE</a> <a class="chip" href="#self-attention">Self-attention</a></div>
+</article>
+<article class="term" id="ppo" data-text="ppo proximal policy optimization a policy-gradient method that clips the ratio of new to old action chances, so that one update cannot move the policy far, and reuses each batch of experience for several passes. in the course’s landing task ppo learned in 50 to 75 updates and landed in about 30 steps, against 100 to 150 updates and 50 to 60 steps without the clip.">
+ <h2><a href="#ppo">PPO</a></h2>
+ <p class="also">Also called: Proximal Policy Optimization</p>
+ <p>A policy-gradient method that clips the ratio of new to old action chances, so that one update cannot move the policy far, and reuses each batch of experience for several passes.</p>
+ <p class="phys"><b>What it means in the real world:</b> In the course’s landing task PPO learned in 50 to 75 updates and landed in about 30 steps, against 100 to 150 updates and 50 to 60 steps without the clip.</p>
+ <p class="meta">First seen in <a href="../lessons/41-policy-gradients/#ppo">Lesson 41 · 4 PPO</a></p>
+ <div class="rel"><a class="chip" href="#policy-gradient">Policy gradient</a> <a class="chip" href="#actor-critic">Actor-critic</a></div>
 </article>
 <article class="term" id="precision" data-text="precision positive predictive value of everything the model flagged, the share that really was positive: tp ÷ (tp + fp). of 68 tester alarms, 19 were real faults: precision 0.28.">
  <h2><a href="#precision">Precision</a></h2>

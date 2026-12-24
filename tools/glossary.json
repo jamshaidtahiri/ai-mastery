@@ -48,6 +48,21 @@
   ]
  },
  {
+  "id": "actor-critic",
+  "name": "Actor-critic",
+  "also": "A2C, advantage actor-critic",
+  "defn": "A method that trains a policy (the actor) together with a value estimate (the critic), and uses the critic to score the actor’s actions.",
+  "phys": "On the drone only the 4,418-weight actor flies; the critic stays behind after training.",
+  "first": [
+   "../lessons/41-policy-gradients/#ac",
+   "Lesson 41 · 3 Actor and critic"
+  ],
+  "rel": [
+   "advantage",
+   "ppo"
+  ]
+ },
+ {
   "id": "adam",
   "name": "Adam",
   "also": "adaptive moment estimation",
@@ -76,6 +91,21 @@
    "heuristic",
    "a-star",
    "relaxed-problem"
+  ]
+ },
+ {
+  "id": "advantage",
+  "name": "Advantage",
+  "also": "advantage estimate, GAE",
+  "defn": "How much better an action did than the state’s usual value: the reward plus the discounted value of the next state, minus the value of this one.",
+  "phys": "A positive advantage makes the action more likely; a negative one, less.",
+  "first": [
+   "../lessons/41-policy-gradients/#ac",
+   "Lesson 41 · 3 Actor and critic"
+  ],
+  "rel": [
+   "actor-critic",
+   "td-error"
   ]
  },
  {
@@ -227,6 +257,21 @@
    "depth-first-search",
    "forward-checking",
    "constraint-satisfaction"
+  ]
+ },
+ {
+  "id": "baseline",
+  "name": "Baseline",
+  "also": "reward baseline",
+  "defn": "A value subtracted from the return in a policy-gradient update, so that actions are pushed by how much better than usual they did; it reduces noise without changing the direction on average.",
+  "phys": "Without one, two of five landing runs never learned; with a learned baseline, all five did.",
+  "first": [
+   "../lessons/41-policy-gradients/#reinforce",
+   "Lesson 41 · 2 REINFORCE"
+  ],
+  "rel": [
+   "policy-gradient",
+   "advantage"
   ]
  },
  {
@@ -2584,6 +2629,22 @@
   ]
  },
  {
+  "id": "policy-gradient",
+  "name": "Policy gradient",
+  "also": "REINFORCE",
+  "defn": "A family of methods that adjust a policy’s weights directly, making actions that led to higher returns more likely.",
+  "phys": "With two routes at 0.5/0.5, a return of +1 for route A and a step of 0.4 move the chances to 0.60 and 0.40.",
+  "first": [
+   "../lessons/41-policy-gradients/#why",
+   "Lesson 41 · 1 Learn the policy itself"
+  ],
+  "rel": [
+   "baseline",
+   "ppo",
+   "policy"
+  ]
+ },
+ {
   "id": "pooling",
   "name": "Pooling",
   "also": "max pooling, average pooling, downsampling",
@@ -2611,6 +2672,21 @@
   "rel": [
    "rope",
    "self-attention"
+  ]
+ },
+ {
+  "id": "ppo",
+  "name": "PPO",
+  "also": "Proximal Policy Optimization",
+  "defn": "A policy-gradient method that clips the ratio of new to old action chances, so that one update cannot move the policy far, and reuses each batch of experience for several passes.",
+  "phys": "In the course’s landing task PPO learned in 50 to 75 updates and landed in about 30 steps, against 100 to 150 updates and 50 to 60 steps without the clip.",
+  "first": [
+   "../lessons/41-policy-gradients/#ppo",
+   "Lesson 41 · 4 PPO"
+  ],
+  "rel": [
+   "policy-gradient",
+   "actor-critic"
   ]
  },
  {

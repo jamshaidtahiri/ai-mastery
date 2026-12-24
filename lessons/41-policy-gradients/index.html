@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 41 · Policy gradients and PPO · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="41-policy-gradients" data-title="Lesson 41 · Policy gradients and PPO">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-7">Stage 7 · Reinforcement learning</a></li><li aria-current="page">Lesson 41</li></ol>
+  <h1>Policy gradients, actor-critic and PPO</h1>
+  <p class="lede">Learn the policy directly: push up actions that did better than expected. You will work a REINFORCE update and PPO’s clip by hand, then train a drone to land with continuous thrust three ways and see why the critic and the clip matter.</p>
+  <p class="lmeta">Stage 7 · Lesson 41 · about 50 minutes · needs Lessons 8 and 40</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-41-policy-gradients.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why reinforce ac"><span class="rt-n">1</span><div><a href="#why">The idea</a><small>Sections 1–3 · learning the policy, REINFORCE, actor and critic</small><span class="rt-c"></span></div></li><li data-secs="ppo ours"><span class="rt-n">2</span><div><a href="#ppo">PPO</a><small>Sections 4–5 · the clip, and our landing experiment</small><span class="rt-c"></span></div></li><li data-secs="lab edge meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and size it</a><small>Sections 6–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="41" data-stage="7" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Learn the policy</a></li><li><a href="#reinforce">2 REINFORCE</a></li><li><a href="#ac">3 Actor-critic</a></li><li><a href="#ppo">4 PPO</a></li><li><a href="#ours">5 Our experiment</a></li><li><a href="#lab">6 Gradient lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Learn the policy itself</h2>
+
+  <p>Q-learning learns values and then picks the action with the highest one. That needs a short list of actions to compare. Real controls are often continuous: a thrust between −2 and +2 m/s², a steering angle, a joint torque. And a language model chooses among tens of thousands of tokens at every step. For these, it is easier to learn the <a href="../../glossary/#policy">policy</a> directly: a network that outputs how likely each action is, or, for a continuous action, a centre and a spread to sample from.</p>
+  <p>The training signal is simple to say. Try something; if it turned out better than usual, make it more likely; if worse, less likely. A good darts player does this without thinking: a throw that lands high makes the next one a little lower. This family of methods is called <a href="../../glossary/#policy-gradient">policy gradients</a>.</p>
+
+ </div>
+</section>
+<section class="band" id="reinforce">
+ <div class="wrap">
+  <h2>2 · REINFORCE: push up what worked</h2>
+
+  <p>The oldest policy-gradient method, REINFORCE, changes the policy’s weights θ in the direction</p>
+  <p class="eq">Δθ ∝ G · ∇<sub>θ</sub> log π<sub>θ</sub>(a | s)</p>
+  <p>∇ log π(a | s) is the direction that makes the chosen action a more likely in state s; G is the return that followed. Good returns push hard towards what was done, bad returns push away. Worked example with two routes home, chosen with chances 0.5 and 0.5 from a softmax (Lesson 8). You take route A and it pays G = +1. For a softmax, the gradient of log π(A) with respect to A’s score is 1 − π(A) = 0.5, and with respect to B’s score −π(B) = −0.5. With a step size of 0.4, A’s score rises by 0.2 and B’s falls by 0.2; the chances become 0.60 and 0.40.</p>
+  <p>The trouble is noise. Returns vary a lot from one try to the next, even with the same actions, because of the wind. A lucky flight pushes towards whatever it happened to do. The standard fix is a <a href="../../glossary/#baseline">baseline</a>: subtract what was expected, and push by the difference. Push up only what did <i>better than usual</i>. Usually the baseline is a learned estimate of the state’s value, the critic below.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="ac">
+ <div class="wrap">
+  <h2>3 · Actor and critic</h2>
+
+  <p>An <a href="../../glossary/#actor-critic">actor-critic</a> method trains two networks together. The actor is the policy. The critic estimates the value V(s) of each state, learned like Lesson 39’s values but from experience. The difference between what happened and what the critic expected is the <a href="../../glossary/#advantage">advantage</a>:</p>
+  <p class="eq">A = r + γ V(s′) − V(s)</p>
+  <p>It is Lesson 40’s TD error, now used as a score for the action: positive means the action did better than the state usually does. A coach who rates each play against what this team usually manages is doing the same thing. Practical versions add up a few steps of rewards before trusting the critic (generalised advantage estimation, a smooth mix controlled by a number λ), which balances noise from real returns against bias from the critic’s guesses.</p>
+
+ </div>
+</section>
+<section class="band" id="ppo">
+ <div class="wrap">
+  <h2>4 · PPO: small, safe steps</h2>
+
+  <p>Policy gradients have a dangerous habit: one large update can make the policy much worse, and a bad policy then collects bad data, so it may never recover. <a href="../../glossary/#ppo">Proximal Policy Optimization</a> (PPO), from Schulman and colleagues at OpenAI in 2017, limits how far one update can move the policy. For each action in the batch it compares the new chance with the old one, the ratio r = π<sub>new</sub>(a | s) ÷ π<sub>old</sub>(a | s), and maximises</p>
+  <p class="eq">min( r · A , clip(r, 1 − ε, 1 + ε) · A ),  ε = 0.2</p>
+  <p>Once an action’s chance has risen 20% above its old value, a good advantage earns nothing more, so there is no reason to push further. A bad action’s chance can still be cut as far as needed, because the min keeps the more cautious of the two. The paper’s point is that this lets the same batch of experience be reused for several passes of minibatch updates, instead of being thrown away after one step, without the policy running off.</p>
+  <div class="stepper" id="ppos"><h3>Worked example: PPO’s clip</h3><p>One action, its chance before and after an update, and what the clipped objective does. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of the PPO clipped objective: a ratio of 1.5 with a positive advantage is capped at 1.2, with a negative advantage it is not"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>PPO became the default for robot control in simulation and, later, the method used to fine-tune language models from human preferences, the subject of Lesson 42.</p>
+
+ </div>
+</section>
+<section class="band plane" id="ours">
+ <div class="wrap">
+  <h2>5 · Our experiment: landing with continuous thrust</h2>
+
+  <p>Lesson 40’s landing task again, but now the drone chooses any thrust from −2 to +2 m/s², not one of three. The actor outputs the centre of a bell curve of thrusts and a learned spread; the drone samples from it while learning and uses the centre when tested. We simulated 32 drones at once and updated the policy after every 64 steps of each, 150 times. Five training runs per method, each tested on the same 1,000 flights:</p>
+  <svg viewBox="0 0 460 280" width="460" role="img" aria-label="Soft landings against training updates for three methods, five runs each: PPO reaches 100% by update 50 to 75, REINFORCE with a critic by 100 to 150, plain REINFORCE fails in two runs of five"><line x1="60" x2="400" y1="220" y2="220" style="stroke:var(--line);stroke-width:1"/><text x="52" y="224" text-anchor="end" style="font:12px var(--f-mono);fill:var(--mute)">0%</text><line x1="60" x2="400" y1="125.0" y2="125.0" style="stroke:var(--line);stroke-width:1"/><text x="52" y="129.0" text-anchor="end" style="font:12px var(--f-mono);fill:var(--mute)">50%</text><line x1="60" x2="400" y1="30" y2="30" style="stroke:var(--line);stroke-width:1"/><text x="52" y="34" text-anchor="end" style="font:12px var(--f-mono);fill:var(--mute)">100%</text><text x="60.0" y="240" text-anchor="middle" style="font:12px var(--f-mono);fill:var(--mute)">0</text><text x="173.33333333333331" y="240" text-anchor="middle" style="font:12px var(--f-mono);fill:var(--mute)">50</text><text x="286.66666666666663" y="240" text-anchor="middle" style="font:12px var(--f-mono);fill:var(--mute)">100</text><text x="400.0" y="240" text-anchor="middle" style="font:12px var(--f-mono);fill:var(--mute)">150</text><text x="230" y="262" text-anchor="middle" style="font:12px var(--f-body);fill:var(--mute)">updates of the policy (2,048 steps each)</text><polyline points="60.0,220.0 116.7,188.3 173.3,220.0 230.0,220.0 286.7,220.0 343.3,220.0 400.0,31.9" style="fill:none;stroke:var(--bad);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,220.0 173.3,220.0 230.0,220.0 286.7,220.0 343.3,220.0 400.0,220.0" style="fill:none;stroke:var(--bad);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,220.0 173.3,220.0 230.0,220.0 286.7,220.0 343.3,220.0 400.0,30.6" style="fill:none;stroke:var(--bad);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,220.0 173.3,30.6 230.0,30.0 286.7,30.6 343.3,30.0 400.0,30.0" style="fill:none;stroke:var(--bad);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,220.0 173.3,220.0 230.0,220.0 286.7,220.0 343.3,220.0 400.0,220.0" style="fill:none;stroke:var(--bad);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,220.0 173.3,220.0 230.0,220.0 286.7,220.0 343.3,220.0 400.0,32.5" style="fill:none;stroke:var(--hot);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,220.0 173.3,220.0 230.0,147.2 286.7,32.5 343.3,30.0 400.0,30.0" style="fill:none;stroke:var(--hot);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,220.0 173.3,220.0 230.0,53.4 286.7,30.6 343.3,30.0 400.0,30.0" style="fill:none;stroke:var(--hot);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,220.0 173.3,220.0 230.0,169.3 286.7,32.5 343.3,30.0 400.0,30.0" style="fill:none;stroke:var(--hot);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,220.0 173.3,220.0 230.0,211.1 286.7,220.0 343.3,142.1 400.0,30.0" style="fill:none;stroke:var(--hot);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,195.3 173.3,30.0 230.0,30.0 286.7,30.0 343.3,30.0 400.0,30.0" style="fill:none;stroke:var(--ok);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,219.4 173.3,137.0 230.0,30.0 286.7,30.0 343.3,30.0 400.0,30.0" style="fill:none;stroke:var(--ok);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,59.8 173.3,30.0 230.0,30.0 286.7,30.0 343.3,30.0 400.0,30.0" style="fill:none;stroke:var(--ok);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,31.3 173.3,30.0 230.0,30.0 286.7,30.0 343.3,30.0 400.0,30.0" style="fill:none;stroke:var(--ok);stroke-width:1.5;opacity:.45"/><polyline points="60.0,220.0 116.7,40.1 173.3,30.0 230.0,30.0 286.7,30.0 343.3,30.0 400.0,30.0" style="fill:none;stroke:var(--ok);stroke-width:1.5;opacity:.45"/><rect x="70" y="8" width="14" height="4" style="fill:var(--bad)"/><text x="88" y="14" style="font:12px var(--f-body);fill:var(--ink)">REINFORCE, no baseline</text><rect x="190" y="8" width="14" height="4" style="fill:var(--hot)"/><text x="208" y="14" style="font:12px var(--f-body);fill:var(--ink)">REINFORCE + critic</text><rect x="310" y="8" width="14" height="4" style="fill:var(--ok)"/><text x="328" y="14" style="font:12px var(--f-body);fill:var(--ink)">PPO</text></svg>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>method</th><th>runs that learned to land</th><th>soft landings, each run</th><th>steps per landing</th></tr></thead><tbody>
+   <tr><td>REINFORCE, no baseline</td><td class="num">3 of 5</td><td class="num">99.2%, 0.0%, 99.2%, 100.0%, 0.0%</td><td class="num">87, 200, 68, 47, 200</td></tr>
+   <tr><td>REINFORCE with a critic as baseline</td><td class="num">5 of 5</td><td class="num">97.9%, 100.0%, 99.9%, 99.9%, 99.8%</td><td class="num">61, 51, 51, 51, 63</td></tr>
+   <tr><td>PPO</td><td class="num">5 of 5</td><td class="num">100.0%, 100.0%, 99.9%, 100.0%, 100.0%</td><td class="num">30, 32, 27, 26, 29</td></tr>
+  </tbody></table></div>
+  <p>The table tells the lesson’s story in order. Without a baseline, two runs of five never found landing at all: the noise drowned the signal. A critic as baseline made every run learn, but slowly, and the drones it trained crept down. PPO learned in a third of the updates and found a better way to land: fall fast, then brake hard near the ground, about 30 steps per landing against 50 to 60. A PPO run took about 14 seconds on the course machine; simulating 32 drones at once is what makes it quick.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: three routes home</h2>
+
+  <p>Three routes home with noisy travel times: A takes 30 minutes give or take 2, B 25 give or take 8, C 28 give or take 1. The reward is minus the time. The policy starts with equal chances and learns by REINFORCE after every trip. Run it a few times with and without the baseline: watch how jumpy the chance of B is.</p>
+  <div class="ctl"><label for="plr">Step size</label><input type="range" id="plr" min="0.01" max="0.3" step="0.01" value="0.1"><output id="plro" class="num">0.10</output></div>
+  <p class="btns"><label><input type="checkbox" id="pbase" checked> Subtract a baseline (the average reward so far)</label></p>
+  <p class="btns"><button type="button" class="am-btn" id="pride">Ride 50 trips</button><button type="button" class="am-btn" id="preset">Start again</button></p>
+  <svg id="pchart" viewBox="0 0 420 230" width="420" role="img" aria-label="The chance of each route over the trips so far"></svg>
+  <div class="res" id="pres" aria-live="polite"></div>
+  <ol class="try">
+   <li>With the baseline, how many trips until route B is chosen nine times in ten?</li>
+   <li>Untick the baseline and start again a few times. Does it still find B? How smooth is the curve?</li>
+   <li>Set the step size to 0.3. Faster, or just jumpier?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: train once, carry the actor</h2>
+
+  <ul>
+   <li><b>Measured, size:</b> the actor has 4,418 weights, 17.7 kB in 32-bit numbers. The critic, as large again, is only needed for training and stays behind.</li>
+   <li><b>Measured, deciding:</b> one decision took about 5 µs in plain NumPy on the course machine, in a plain Python script. A continuous action costs no more than a discrete one.</li>
+   <li><b>Measured, training:</b> 307,200 simulated steps per run, about 14 seconds for PPO and 9 for REINFORCE, with 32 drones stepped at once in NumPy. Simulating in batches like this is the main speed-up for policy-gradient training.</li>
+   <li><b>On a small board</b> the actor runs comfortably; training stays on a bigger machine. Times on a board will differ, so measure there before you trust a control loop rate.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where policy gradients are used</h2>
+
+  <ul>
+   <li><b>Robots in simulation:</b> walking, grasping and flying controllers are trained with PPO and its relatives, then moved to the real machine with care.</li>
+   <li><b>Language models:</b> each token is an action and a reward arrives at the end. PPO trained the first chat models from human preferences (Lesson 42), and a PPO variant, GRPO, trains today’s open reasoning models (Lesson 43).</li>
+   <li><b>Continuous settings:</b> power levels, valve openings, speeds.</li>
+  </ul>
+  <p>The same cautions as Lesson 40 apply, with one more: policy gradients learn from the actions the current policy takes, so the data must keep coming from the policy being trained. That makes them less sample-efficient than Q-learning, which can learn from any old moves in its replay memory.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: a softmax policy learning routes with REINFORCE, then the landing task with continuous thrust, trained with plain REINFORCE, with a critic, and with PPO.</p>
+  <p class="nbacts"><a class="am-btn pri" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-41-policy-gradients.ipynb">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/jamshaidtahiri/ai-mastery/main/notebooks/lesson-41-policy-gradients.ipynb" download>Download the notebook</a></p>
+  <p class="small">Section 1 is plain NumPy; sections 2 to 4 train with PyTorch, so run the notebook in Colab or on your own computer, not the in-browser lab. Each training run takes 10 to 20 seconds on a laptop processor. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-41-policy-gradients.ipynb"><code>lesson-41-policy-gradients.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install torch numpy matplotlib jupyterlab
+jupyter lab lesson-41-policy-gradients.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download torch numpy matplotlib jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels torch numpy matplotlib jupyterlab
+jupyter lab lesson-41-policy-gradients.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>A language model is a policy over tokens. Lesson 42 trains one from people’s preferences, with a reward model and PPO, and then with DPO, which needs no reward model at all. See where this lesson leads on the <a href="../../concept-map/#pg">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Sutton and Barto, <a href="https://incompleteideas.net/book/the-book-2nd.html"><i>Reinforcement Learning: An Introduction</i></a> (2nd edition), chapter 13, policy gradient methods. The paper: Schulman and others, <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a> (2017), sections 3 and 5.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#policy-gradient">policy gradient</a> · <a href="../../glossary/#baseline">baseline</a> · <a href="../../glossary/#actor-critic">actor-critic</a> · <a href="../../glossary/#advantage">advantage</a> · <a href="../../glossary/#ppo">PPO</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 41 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../40-q-learning/"><small>Before this</small><b>Lesson 40 · Q-learning and DQN</b><span>Values learned from experience.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 42 · RLHF and DPO</b><span>Aligning a language model with preferences.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 7, Lesson 41</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"q1": [["Two routes start at chances 0.5 and 0.5. Route A is taken and pays +1; the step size is 0.4. What are the new chances?", ["0.70 and 0.30", "0.55 and 0.45", "0.60 and 0.40", "Still 0.5 and 0.5"], 2, "A’s score rises by 0.4 × 1 × 0.5 = 0.2 and B’s falls by 0.2; softmax of 0.2 and −0.2 gives 0.60 and 0.40.", ["That would need a larger step.", "That is a quarter of the step.", null, "A good return changes the chances."]], ["What does a baseline do in REINFORCE?", ["It pushes by how much better than usual a try was, which cuts the noise", "It makes every return positive, so that all the actions tried are pushed up together", "It removes the discount", "It replaces the policy with a fixed rule"], 0, "Subtracting the expected return leaves the surprise, and the updates become far less jumpy.", [null, "It does the opposite: it centres them.", "The discount is unchanged.", "The policy still learns."]]], "q2": [["The old chance of an action was 0.2, the new one is 0.3, and its advantage is +2. What does PPO’s clipped term give?", ["3.0", "2.4", "0.6", "2.0"], 1, "The ratio is 1.5; clipped to 1.2, so min(1.5 × 2, 1.2 × 2) = 2.4.", ["That is the unclipped term.", null, "That is the ratio change times the advantage.", "That would be a ratio of 1."]], ["In our experiment, what did plain REINFORCE do in two runs of five?", ["Landed faster than PPO did", "Learned to land and then forgot", "Crashed on every single flight", "Never learned to land"], 3, "Without a baseline the noise drowned the signal: 0% soft landings after 150 updates.", ["PPO was faster.", "They never learned in the first place.", "They hovered to the time limit.", null]]], "final": [["Why learn a policy directly instead of Q values?", ["It always needs less data, because it never has to estimate any values at all", "Policies need no rewards", "Q-learning cannot use networks", "Continuous actions or huge action lists are hard to compare one by one"], 3, "Picking the best of infinitely many thrusts is awkward; sampling from a learned bell curve is easy.", ["It usually needs more data.", "They learn from rewards too.", "DQN uses a network.", null]], ["In REINFORCE, what does ∇ log π(a | s) point towards?", ["The action with the highest reward seen so far in this state", "Changes of the weights that make the chosen action more likely", "The next state", "The critic’s value"], 1, "The return then decides how hard, and in which direction, to push.", ["The return supplies that.", null, "It is about the action, not the next state.", "That is a separate network."]], ["What is the advantage in an actor-critic method?", ["The reward of the next step only, before any discount is applied to it", "The chance of the action", "What happened, minus what the critic expected", "The size of the actor"], 2, "r + γ V(s′) − V(s): positive means better than usual.", ["It also uses the critic’s values.", "That is the policy’s output.", null, "Size has nothing to do with it."]], ["What does PPO’s clip stop?", ["Single updates from moving an action’s chance too far", "The policy from learning at all once the first batch of experience has been used", "The critic from learning its values", "Bad actions from being made less likely"], 0, "Past 20% above the old chance, a good advantage earns nothing more.", [null, "It still learns.", "The critic is trained normally.", "The min still lets bad actions be cut."]], ["Why can PPO reuse a batch of experience for several passes?", ["Because experience never goes out of date, however much the policy changes in between", "Because the clip keeps the new policy close to the one that collected the data", "Because it uses a replay memory like DQN", "Because the rewards are fixed"], 1, "The paper’s objective was designed for multiple epochs of minibatch updates on one batch.", ["It does, which is why the clip matters.", null, "It collects fresh data each round.", "Fixed rewards are not the reason."]], ["How did PPO’s drones land compared with those from REINFORCE with a critic?", ["They fell fast and braked hard, in about 30 steps instead of 50 to 60", "They landed more slowly and more carefully, braking all the way down from the start", "They crashed more often", "There was no difference"], 0, "Both landed softly; PPO found the quicker way.", [null, "The opposite.", "All runs landed softly at the end.", "The steps differ clearly."]], ["Which part stays behind when the trained landing policy goes on the drone?", ["The actor", "The reward", "The thrust", "The critic"], 3, "The critic is only for training; the drone needs only the actor.", ["The actor is what flies.", "Rewards exist only in training.", "Thrust is the action.", null]], ["Which methods train today’s chat and reasoning models from feedback, as later lessons show?", ["Value iteration with a written-down model, and k-means clustering of the replies", "DQN with a replay memory", "PPO for preferences, and a PPO variant, GRPO, for reasoning", "Q-learning tables"], 2, "Lessons 42 and 43 use them.", ["Neither learns from rewards like that.", "Tokens are too many for DQN’s approach.", null, "Tables cannot hold language."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const PS=[['Before','The old policy chose this action with chance 0.20.'],['After an update','The new policy gives it 0.30. Ratio r = 0.30 ÷ 0.20 = 1.5.'],
+ ['Advantage +2','Unclipped: 1.5 × 2 = 3.0. Clipped ratio: 1.2, so 1.2 × 2 = 2.4. The min is 2.4: no reward for pushing past +20%.'],
+ ['Advantage −2','Unclipped: 1.5 × (−2) = −3.0. Clipped: 1.2 × (−2) = −2.4. The min is −3.0: the full penalty, so a bad move can always be undone.'],
+ ['The effect','Good moves are encouraged only up to a limit; bad ones are always corrected. Steps stay small, so the same data can be used several times.']];
+function drawPpo(st){let h='';const rows=[['old chance','0.20'],['new chance','0.30'],['ratio r','1.5'],['clip(r, 0.8, 1.2)','1.2'],['A = +2: min(3.0, 2.4)','2.4'],['A = −2: min(−3.0, −2.4)','−3.0']];
+ const show=[1,2,4,5,6][st];rows.forEach((r,i)=>{const on=i<show,y=20+i*44;h+=`<rect x="30" y="${y}" width="360" height="36" rx="8" style="fill:var(--acc);opacity:${on?(i===show-1?0.45:0.15):0.04}"/><text x="48" y="${y+24}" style="font:600 15px var(--f-body);fill:var(--ink);opacity:${on?1:0.3}">${r[0]}</text><text x="372" y="${y+24}" text-anchor="end" style="font:600 16px var(--f-mono);fill:var(--ink);opacity:${on?1:0.3}">${r[1]}</text>`});return h}
+AM.stepper('ppos',{steps:PS,draw:drawPpo});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);const MEAN=[30,25,28],SD=[2,8,1],NAMES=['A','B','C'],COL=['var(--bad)','var(--ok)','var(--acc)'];
+let pref,hist,trips,avg,seed=7;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+function randn(){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const probs=()=>{const m=Math.max(...pref),e=pref.map(x=>Math.exp(x-m)),s=e.reduce((a,b)=>a+b);return e.map(x=>x/s)};
+function reset(){pref=[0,0,0];hist=[probs()];trips=0;avg=0;seed=(seed*7+13)>>>0;draw()}
+function ride(n){const lr=+$('plr').value,base=$('pbase').checked;for(let k=0;k<n;k++){const p=probs();let u=rnd(),a=0;while(a<2&&u>p[a]){u-=p[a];a++}
+  const r=-(MEAN[a]+SD[a]*randn())/10;trips++;avg+=(r-avg)/trips;const g=base?r-avg:r;for(let i=0;i<3;i++)pref[i]+=lr*g*((i===a?1:0)-p[i]);hist.push(probs())}draw()}
+function draw(){$('plro').textContent=(+$('plr').value).toFixed(2);const W=360,H=170,x0=40,y0=20,n=Math.max(1,hist.length-1);let h='';
+ for(const q of [0,0.5,1])h+=`<line x1="${x0}" x2="${x0+W}" y1="${y0+H-q*H}" y2="${y0+H-q*H}" style="stroke:var(--line)"/><text x="${x0-6}" y="${y0+H-q*H+4}" text-anchor="end" style="font:11px var(--f-mono);fill:var(--mute)">${q}</text>`;
+ for(let i=0;i<3;i++)h+=`<polyline points="${hist.map((p,k)=>`${(x0+k/n*W).toFixed(1)},${(y0+H-p[i]*H).toFixed(1)}`).join(' ')}" style="fill:none;stroke:${COL[i]};stroke-width:2"/><text x="${x0+W+4}" y="${(y0+H-hist[hist.length-1][i]*H+4).toFixed(1)}" style="font:600 12px var(--f-body);fill:var(--ink)">${NAMES[i]}</text>`;
+ h+=`<text x="${x0+W/2}" y="${y0+H+28}" text-anchor="middle" style="font:12px var(--f-body);fill:var(--mute)">trips (${trips})</text>`;$('pchart').innerHTML=h;
+ const p=probs();$('pres').innerHTML=`<div><span>Trips so far</span><b class="num">${trips}</b></div>`+p.map((x,i)=>`<div><span>Chance of route ${NAMES[i]} (${MEAN[i]} ± ${SD[i]} min)</span><b class="num">${x.toFixed(2)}</b></div>`).join('')}
+$('pride').onclick=()=>ride(50);$('preset').onclick=reset;$('plr').oninput=draw;reset();
+
+}
+</script>
+</body>
+</html>
