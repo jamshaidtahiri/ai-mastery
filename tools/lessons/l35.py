@@ -77,7 +77,7 @@ S.append(dict(id="lab", toc="GGUF and cache lab", h2="Try it: open a GGUF file, 
   <p>Two of the course’s GGUF files sit beside this page. The reader below follows the specification byte by byte in JavaScript, like llama.cpp does when it loads a file.</p>
   <div class="btns" id="gfile" role="group" aria-label="File"><button data-f="charlm-q8_0.gguf" aria-pressed="true">Q8_0 file</button><button data-f="charlm-q4_0.gguf" aria-pressed="false">Q4_0 file</button></div>
   <div class="res" id="gres" aria-live="polite"></div>
-  <pre id="gout" style="white-space:pre;overflow-x:auto;min-height:12em;font:12px/1.5 var(--f-mono)">Loading…</pre>
+  <pre id="gout" style="white-space:pre;overflow:auto;min-height:12em;max-height:26em;font:12px/1.5 var(--f-mono)">Loading…</pre>
   <h3>The key-value cache, timed in your browser</h3>
   <p>Lesson 32’s model writes 40 characters twice: once keeping its keys and values, once throwing them away and reading the whole text again before every character. The text comes out the same; the time does not.</p>
   <p class="btns"><button type="button" class="am-btn pri" id="kgo" disabled>Loading the model…</button></p>
