@@ -232,3 +232,6 @@ TERMS = [
  dict(id="viterbi", name="Viterbi algorithm", also="most likely path, dynamic programming decoding", defn="Finding the single most likely sequence of hidden states by keeping, at each step, only the best path ending in each state.",
       phys="Calm, windy, windy, windy, windy, windy for the six readings, the same as trying all 64 paths.", first=(F + "#hmm", "Lesson 13 · 3 Adding clues"), rel=["forward-algorithm", "hidden-markov-model"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l13_yt.py"))

@@ -330,3 +330,6 @@ TERMS = [
  dict(id="eigenvector", name="Eigenvector", also="principal direction, eigenvalue", defn="A direction that a matrix only stretches, without turning: C v = λ v. For a covariance matrix, the eigenvectors are PCA’s directions and the eigenvalues λ their variances.",
       phys="(0.711, 0.703) for the thermometers, with variance 19.40.", first=(F + "#pca", "Lesson 11 · 5 PCA"), rel=["pca", "matrix"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l11_yt.py"))

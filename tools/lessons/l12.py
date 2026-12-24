@@ -221,3 +221,6 @@ TERMS = [
  dict(id="sampling", name="Sampling", also="Monte Carlo, stochastic simulation", defn="Estimating chances by simulating many random cases from a model and counting how often something happens.",
       phys="Simulating 100,000 flights and counting how many with a dropped feed had a low battery: about 34%.", first=(F + "#learn", "Lesson 12 · 7 Where numbers come from"), rel=["inference", "probability"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l12_yt.py"))
