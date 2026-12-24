@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=6">
+<link rel="stylesheet" href="../assets/site.css?v=7">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../assets/site.js?v=6"></script>
+<script defer src="../assets/site.js?v=7"></script>
 <meta name="description" content="The core books, papers and free open sources behind the course From the dot product to Agentic AI, mapped chapter by chapter to the thirteen stages, with the open-tools swap for each.">
 <style>
 .wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -20,16 +20,16 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
 .shelfwrap{margin:6px 0 26px}
 .shelfhead{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
 .shelfhead h2{font-size:clamp(24px,3vw,30px);margin:0}.shelfhead p{color:var(--mute);margin:0 0 12px;max-width:54ch;font-size:15px}
-.shelf{border-radius:16px;background:linear-gradient(var(--bg2),var(--bg2)) padding-box;padding:22px 18px 0;border:1px solid var(--line)}
+.shelf{border-radius:16px;background:linear-gradient(var(--bg2),var(--bg2)) padding-box;padding:22px 18px 0;border:1px solid var(--line);overflow-x:auto;overscroll-behavior-x:contain}
 .shelf .row{display:flex;align-items:flex-end;gap:6px;min-width:max-content;border-bottom:12px solid var(--line2);padding:0 6px}
 .sp{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:52px;padding:12px 0 10px;border-radius:5px 5px 2px 2px;text-decoration:none;color:#fff;box-shadow:inset -6px 0 0 rgb(0 0 0/.14),inset 2px 0 0 rgb(255 255 255/.12);transition:transform .2s}
-.sp.paper{width:34px}
+.sp.paper{width:38px}
 .sp:hover,.sp:focus-visible{transform:translateY(-10px)}
 .sp .t{writing-mode:vertical-rl;transform:rotate(180deg);font:600 14px/1.15 var(--f-head);max-height:calc(100% - 56px);overflow:hidden;text-align:start}
 .sp.paper .t{font-size:12.5px}
 .sp .a{display:none}
 .sp .st{font:700 10.5px var(--f-body);background:rgb(0 0 0/.22);border-radius:999px;padding:2px 5px;white-space:nowrap;max-width:46px;overflow:hidden}
-.sp.paper .st{max-width:30px;font-size:9.5px}
+.sp.paper .st{max-width:32px;font-size:9.5px;white-space:normal;text-align:center;line-height:1.15;padding:2px 3px}
 .c0{background:#0b4f8a}.c1{background:#c1121f}.c2{background:#10131a}.c3{background:#3d6b4f}
 .c2{background:light-dark(#10131a,#2c3440)}
 .sp.paper{background:light-dark(#e9edf2,#2b333e);color:var(--ink);box-shadow:inset -4px 0 0 rgb(0 0 0/.08)}
