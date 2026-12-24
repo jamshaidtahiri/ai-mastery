@@ -118,7 +118,7 @@ const getJSON=u=>fetch(root.href+u).then(r=>r.ok?r.json():null).catch(()=>null);
 function tools(){
  const top=document.querySelector('.am-top');if(!top||top.querySelector('.am-tools'))return;
  const box=document.createElement('div');box.className='am-tools';
- box.innerHTML=`<button type="button" class="am-search" aria-haspopup="dialog">${ICON.search}<span>Search lessons and words</span><kbd>/</kbd></button><button type="button" class="am-theme"></button>`;
+ box.innerHTML=`<button type="button" class="am-search" aria-haspopup="dialog" aria-label="Search lessons and words (press /)">${ICON.search}<span>Search lessons and words</span><kbd>/</kbd></button><button type="button" class="am-theme"></button>`;
  const brand=top.querySelector('.am-brand');brand.after(box);
  const tb=box.querySelector('.am-theme');
  try{const q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')doc.dataset.theme=q}catch(e){}
