@@ -53,7 +53,8 @@ S.append(dict(id="explain", toc="Explaining away", h2="Try it: explaining away",
     <p class="small" id="bnnote"></p>
    </div>
   </div>
-  <p>With the feed drop alone, interference was at 58%. Add the motor alarm and the battery jumps to 90%, and interference falls back to 30%: the battery already explains the drop, so there is less need for interference. This is <a href="{G}explaining-away">explaining away</a>. If instead there was no alarm, interference climbs to 72%. One clue about one cause changed our belief about a different cause, though the two causes have no arrow between them. Ordinary rules of thumb cannot do this; the network does it automatically.</p>'''))
+  <p>With the feed drop alone, interference was at 58%. Add the motor alarm and the battery jumps to 90%, and interference falls back to 30%: the battery already explains the drop, so there is less need for interference. This is <a href="{G}explaining-away">explaining away</a>.</p>
+  <p>If instead there was no alarm, interference climbs to 72%. One clue about one cause changed our belief about a different cause, though the two causes have no arrow between them. Ordinary rules of thumb cannot do this; the network does it automatically.</p>'''))
 
 S.append(dict(id="indep", toc="Who influences whom", h2="Reading the arrows: who can influence whom", body=f'''
   <p>Three small patterns tell you when one variable can change your belief about another:</p>

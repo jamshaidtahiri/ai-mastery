@@ -81,7 +81,8 @@ S.append(dict(id="lab", toc="The planning lab", h2="Try it: plan by hand, then a
   <p>Try picking the kit first, or flying to the school empty-handed. The planner from that state still finds the shortest way to finish, and you can compare its length with your own.</p>'''))
 
 S.append(dict(id="heuristic", toc="Planning heuristics", h2="Heuristics for free: pretend nothing is ever removed", body=f'''
-  <p>For bigger jobs, breadth-first is too slow. With five places and four parcels there are 5,625 states and the best plan has 15 actions. Lesson 15 said: estimate the cost to go by solving an easier problem. Planners use a famous one, the <a href="{G}delete-relaxation">delete relaxation</a>: pretend actions only add facts and never remove them. A drone that has been at the depot stays “at the depot” even after it flies away, and dropping a parcel does not stop you holding it.</p>
+  <p>For bigger jobs, breadth-first is too slow. With five places and four parcels there are 5,625 states and the best plan has 15 actions. Lesson 15 said: estimate the cost to go by solving an easier problem.</p>
+  <p>Planners use a famous one, the <a href="{G}delete-relaxation">delete relaxation</a>: pretend actions only add facts and never remove them. A drone that has been at the depot stays “at the depot” even after it flies away, and dropping a parcel does not stop you holding it.</p>
   <h3>Worked example: the estimate at the start</h3>
   <ol class="work">
    <li>holding med costs 1 (pick, whose needs are all true now). drone-at clinic costs 1 (fly).</li>
@@ -103,7 +104,8 @@ S.append(dict(id="htn", toc="Task networks", h2="Planning top-down: hierarchical
    <div><h3>deliver(parcel, place)</h3><p>go to where the parcel is → pick it → go to the place → drop it</p></div>
    <div><h3>go to(place)</h3><p>if already there: nothing · otherwise: fly from here to the place</p></div>
   </div>
-  <p>Ask for “deliver med to the clinic, then deliver kit to the school”. The methods unfold into exactly the seven actions of the stepper, with almost no search, because the recipes already contain the know-how. The price: someone must write good methods, and the planner can only find plans the recipes allow. Industrial and game planners often use HTNs for this reason: they are fast and predictable, and an engineer can read why each step is there. The same top-down idea returns in Stage 10, where an LLM agent breaks a goal into steps before acting.</p>'''))
+  <p>Ask for “deliver med to the clinic, then deliver kit to the school”. The methods unfold into exactly the seven actions of the stepper, with almost no search, because the recipes already contain the know-how. The price: someone must write good methods, and the planner can only find plans the recipes allow.</p>
+  <p>Industrial and game planners often use HTNs for this reason: they are fast and predictable, and an engineer can read why each step is there. The same top-down idea returns in Stage 10, where an LLM agent breaks a goal into steps before acting.</p>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where planners run", body=f'''
   <div class="ex">

@@ -57,12 +57,15 @@ S.append(dict(id="lab", toc="The training lab", h2="Try it: train XOR from a gue
     <div class="btns"><button id="bx1">1 step</button><button id="bx100" class="pri">100 steps</button><button id="bxreset">Start again</button></div>
    </div>
   </div>
-  <p>With learning rate 1, about 100 steps get all four corners right. With 0.1 the same progress takes about ten times as long; with 10 the steps are too big and the loss jumps around. Then choose the identical start, where both hidden neurons begin with the same weights. They receive the same blame, change in the same way, and stay twins for ever, so the network can never use its second neuron and is stuck at three of four. That is why real networks start from small <b>random</b> weights.</p>'''))
+  <p>With learning rate 1, about 100 steps get all four corners right. With 0.1 the same progress takes about ten times as long; with 10 the steps are too big and the loss jumps around. Then choose the identical start, where both hidden neurons begin with the same weights.</p>
+  <p>They receive the same blame, change in the same way, and stay twins for ever, so the network can never use its second neuron and is stuck at three of four. That is why real networks start from small <b>random</b> weights.</p>'''))
 
 S.append(dict(id="vanish", toc="Vanishing slopes", h2="When slopes vanish, and how to check them", body=f'''
-  <p>Each layer multiplies the passing slope by its activation’s slope. The sigmoid’s slope is at most 0.25, so through ten sigmoid layers the blame reaching the first layer is at most 0.25<sup>10</sup> ≈ <b>0.000001</b> of what left the output. The early layers barely learn. This <a href="{G}vanishing-gradient">vanishing gradient</a> held deep networks back until the 2010s. The cures you will meet: ReLU, whose slope is 1 when active; careful starting weights; normalisation layers; and the shortcut (residual) connections of Stage 5 and 6, which give the blame a path with no multiplications at all.</p>
+  <p>Each layer multiplies the passing slope by its activation’s slope. The sigmoid’s slope is at most 0.25, so through ten sigmoid layers the blame reaching the first layer is at most 0.25<sup>10</sup> ≈ <b>0.000001</b> of what left the output. The early layers barely learn.</p>
+  <p>This <a href="{G}vanishing-gradient">vanishing gradient</a> held deep networks back until the 2010s. The cures you will meet: ReLU, whose slope is 1 when active; careful starting weights; normalisation layers; and the shortcut (residual) connections of Stage 5 and 6, which give the blame a path with no multiplications at all.</p>
   <h3>Gradient checking</h3>
-  <p>A slip in hand-written backprop gives wrong slopes, and the network still trains, just badly. The check is the slow way from section 1: nudge each weight by a tiny h both ways and compute (L(w + h) − L(w − h)) ÷ 2h. For the neuron above that gives −0.1586312784 for w, against −0.1586312784 from backprop; the notebook checks every weight of the XOR network the same way. Frameworks compute slopes automatically (Lesson 21), but this check is how you test any new piece you write yourself.</p>
+  <p>A slip in hand-written backprop gives wrong slopes, and the network still trains, just badly. The check is the slow way from section 1: nudge each weight by a tiny h both ways and compute (L(w + h) − L(w − h)) ÷ 2h.</p>
+  <p>For the neuron above that gives −0.1586312784 for w, against −0.1586312784 from backprop; the notebook checks every weight of the XOR network the same way. Frameworks compute slopes automatically (Lesson 21), but this check is how you test any new piece you write yourself.</p>
   {quizbox("q2")}'''))
 
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: learning costs more than answering", body='''
@@ -72,7 +75,8 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: learning costs more
    <tr><td>forward pass only (answering)</td><td>125 to 147 µs</td></tr>
    <tr><td>forward and backward (one training step, before the update)</td><td>250 to 283 µs, about twice as long</td></tr>
   </tbody></table></div>
-  <p>Memory grows more. Answering can throw each layer’s output away once the next layer has it. Learning must keep every layer’s inputs and totals until the backward pass reaches them: here 1,050 numbers per example, 268,800 bytes for a batch of 64, plus a gradient for every one of the 101,770 parameters. For a large model the stored activations, not the weights, often decide whether training fits in memory at all. That is why models are almost always trained on big machines and only run on small boards; when a device must learn, it usually updates only the last layer. A small board will give other times, so time it there with the notebook.</p>
+  <p>Memory grows more. Answering can throw each layer’s output away once the next layer has it. Learning must keep every layer’s inputs and totals until the backward pass reaches them: here 1,050 numbers per example, 268,800 bytes for a batch of 64, plus a gradient for every one of the 101,770 parameters.</p>
+  <p>For a large model the stored activations, not the weights, often decide whether training fits in memory at all. That is why models are almost always trained on big machines and only run on small boards; when a device must learn, it usually updates only the last layer. A small board will give other times, so time it there with the notebook.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where backpropagation runs", body='''
@@ -84,7 +88,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where backpropagation runs", b
   </div>'''))
 
 S.append(dict(id="reverse", toc="Why backwards", num=False, fold=True, h2="Why backwards and not forwards?", body='''
-  <p>The chain rule can be applied in either order. Forwards, you carry “how does everything change if this one input changes” through the graph: one sweep per input. Backwards, you carry “how does this one output change if anything changes”: one sweep per output. A network has a hundred thousand weights and one loss, so backwards wins by a factor of a hundred thousand. When a function has few inputs and many outputs, forward mode is the cheaper one; frameworks offer both.</p>'''))
+  <p>The chain rule can be applied in either order. Forwards, you carry “how does everything change if this one input changes” through the graph: one sweep per input. Backwards, you carry “how does this one output change if anything changes”: one sweep per output.</p>
+  <p>A network has a hundred thousand weights and one loss, so backwards wins by a factor of a hundred thousand. When a function has few inputs and many outputs, forward mode is the cheaper one; frameworks offer both.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–3 · which way to move, a graph, whole layers", ["question", "graph", "layers"]),
          ("Train it", "Section 4 · the XOR training lab", ["lab"]),

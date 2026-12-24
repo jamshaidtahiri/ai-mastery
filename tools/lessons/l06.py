@@ -80,7 +80,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where information theory works
   </div>'''))
 
 S.append(dict(id="units", toc="Units", num=False, fold=True, h2="Bits and nats: the same idea in two units", body='''
-  <p>log₂ counts in bits; the natural log ln (base e ≈ 2.718) counts in nats. They differ by a fixed factor: ln x = log₂ x × ln 2, so 1 bit = 0.693 nats and 1 nat = 1.443 bits. For the cat photo, −ln 0.7 = 0.357 nats = 0.515 bits. Libraries such as PyTorch report losses in nats because ln has the simplest derivative (d/dx ln x = 1/x), which makes the gradients of Lesson 4 neat. Perplexity is e to the loss in nats, or 2 to the loss in bits: the same number either way.</p>'''))
+  <p>log₂ counts in bits; the natural log ln (base e ≈ 2.718) counts in nats. They differ by a fixed factor: ln x = log₂ x × ln 2, so 1 bit = 0.693 nats and 1 nat = 1.443 bits. For the cat photo, −ln 0.7 = 0.357 nats = 0.515 bits.</p>
+  <p>Libraries such as PyTorch report losses in nats because ln has the simplest derivative (d/dx ln x = 1/x), which makes the gradients of Lesson 4 neat. Perplexity is e to the loss in nats, or 2 to the loss in bits: the same number either way.</p>'''))
 
 ROUTE = [("Surprise", "Sections 1–2 · bits, and why a logarithm", ["surprise", "why-log"]),
          ("Entropy", "Sections 3–4 · average surprise, shortest codes", ["entropy", "codes"]),

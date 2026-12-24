@@ -124,7 +124,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where these searches run every
 
 S.append(dict(id="ids", toc="Iterative deepening", num=False, fold=True, h2="Iterative deepening: DFS memory, BFS answers", body='''
   <p>Run DFS with a depth limit of 0, then 1, then 2, and so on, until the goal turns up. Each round keeps only one route in memory, like DFS, yet the first goal found is at the smallest depth, like BFS. It is called <b>iterative deepening</b>.</p>
-  <p>Repeating the shallow levels sounds wasteful, but they are tiny. With b = 10 and the goal at depth 5, BFS generates 1 + 10 + 100 + 1,000 + 10,000 + 100,000 = 111,111 states. Iterative deepening generates the top level 6 times, the next 5 times, and so on: 6 + 50 + 400 + 3,000 + 20,000 + 100,000 = 123,456. That is about 11% more work for a huge saving in memory, which is why it is the usual choice when memory is tight, as on a small board.</p>'''))
+  <p>Repeating the shallow levels sounds wasteful, but they are tiny. With b = 10 and the goal at depth 5, BFS generates 1 + 10 + 100 + 1,000 + 10,000 + 100,000 = 111,111 states.</p>
+  <p>Iterative deepening generates the top level 6 times, the next 5 times, and so on: 6 + 50 + 400 + 3,000 + 20,000 + 100,000 = 123,456. That is about 11% more work for a huge saving in memory, which is why it is the usual choice when memory is tight, as on a small board.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–2 · states, actions and the frontier", ["problem", "frontier"]),
          ("Three ways to choose", "Sections 3–5 · breadth-first, depth-first, uniform cost", ["bfs", "dfs", "ucs"]),

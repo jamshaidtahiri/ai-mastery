@@ -25,7 +25,8 @@ S.append(dict(id="pipeline", toc="From text to sound", h2="From text to sound, i
   <p>This lesson builds the physical core of steps 3 and 4 by hand, in NumPy, so you can hear why they are hard, and then puts listening and speaking together into a voice loop that runs with no network.</p>'''))
 
 S.append(dict(id="source", toc="How voices work", h2="How a voice works: a buzz and a filter", body=f'''
-  <p>Speech is a source and a filter. The vocal folds in the throat open and close about 120 times a second for a typical adult male voice, more for women and children: a buzz rich in harmonics, at 120, 240, 360 Hz and so on. The throat, mouth and lips then act as a filter with a few resonances, the <a href="{G}formant">formants</a>, which make some harmonics loud and others quiet. Moving the tongue and lips moves the formants, and that is the difference between vowels. The pitch is the buzz; the vowel is the filter.</p>
+  <p>Speech is a source and a filter. The vocal folds in the throat open and close about 120 times a second for a typical adult male voice, more for women and children: a buzz rich in harmonics, at 120, 240, 360 Hz and so on.</p>
+  <p>The throat, mouth and lips then act as a filter with a few resonances, the <a href="{G}formant">formants</a>, which make some harmonics loud and others quiet. Moving the tongue and lips moves the formants, and that is the difference between vowels. The pitch is the buzz; the vowel is the filter.</p>
   <h3>Worked example: the vowel in “father”</h3>
   <ul class="work">
    <li>Measured formants for an adult male (Peterson and Barney, 1952): F1 = 730 Hz, F2 = 1,090 Hz, F3 = 2,440 Hz.</li>
@@ -52,7 +53,8 @@ S.append(dict(id="vocoder", toc="Picture to wave", h2="From picture back to wave
   <div class="scroll-x"><table class="wtab"><thead><tr><th>rounds</th><th>0 (random phase)</th><th>10</th><th>50</th><th>100</th></tr></thead><tbody>
    <tr><td>spectral error</td><td>0.60</td><td>0.21</td><td>0.12</td><td>0.10</td></tr>
   </tbody></table></div>
-  <p>The error is how far the rebuilt wave’s spectrogram is from the target, relative to the target. Random phase sounds like whispering through a fan; after 100 rounds it is close, but with a metallic buzz that ears notice easily. Neural vocoders such as HiFi-GAN learn to produce the wave directly from a mel spectrogram, sound far more natural, and need one pass instead of a hundred. In modern open systems the acoustic model and vocoder are trained together, as in VITS, the model family behind the open Piper voices.</p>
+  <p>The error is how far the rebuilt wave’s spectrogram is from the target, relative to the target. Random phase sounds like whispering through a fan; after 100 rounds it is close, but with a metallic buzz that ears notice easily.</p>
+  <p>Neural vocoders such as HiFi-GAN learn to produce the wave directly from a mel spectrogram, sound far more natural, and need one pass instead of a hundred. In modern open systems the acoustic model and vocoder are trained together, as in VITS, the model family behind the open Piper voices.</p>
   {quizbox("q2")}'''))
 
 STEP = stepper_html("loopsteps", "Worked example: one turn of an offline voice loop",
@@ -86,7 +88,8 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the loop’s time b
    <tr><td>Griffin-Lim, 10 rounds</td><td>17 to 18 ms</td></tr>
    <tr><td>Griffin-Lim, 100 rounds</td><td>158 to 275 ms</td></tr>
   </tbody></table></div>
-  <p>Everything here runs far faster than speech, so a small board can keep up, but notice where the time goes: the voice detector’s hold time, 200 to 500 ms, outweighs all the computing. A good loop starts speaking as soon as the first part of the reply is ready instead of waiting for the whole sentence, and some can be interrupted. Real neural recognisers and voices cost much more than these hand-built pieces; measure the ones you choose, on your board, with the same kind of table.</p>
+  <p>Everything here runs far faster than speech, so a small board can keep up, but notice where the time goes: the voice detector’s hold time, 200 to 500 ms, outweighs all the computing.</p>
+  <p>A good loop starts speaking as soon as the first part of the reply is ready instead of waiting for the whole sentence, and some can be interrupted. Real neural recognisers and voices cost much more than these hand-built pieces; measure the ones you choose, on your board, with the same kind of table.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where offline voices speak", body='''

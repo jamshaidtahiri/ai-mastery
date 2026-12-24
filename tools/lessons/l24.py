@@ -62,7 +62,8 @@ S.append(dict(id="sizes", toc="Sizes and pooling", h2="Channels, padding and poo
    <li>Layer 2: 16 filters of 3 × 3 × 8: 3 × 3 × 8 × 16 + 16 = <b>1,168</b> parameters, then pooling: 16 maps of 2 × 2 = 64 numbers.</li>
    <li>A linear layer turns those 64 numbers into 10 digit scores: 64 × 10 + 10 = 650. Total <b>1,898</b>, fewer than half the MLP’s 4,810.</li>
   </ul>
-  <p>Pooling does two jobs. It shrinks the maps, so later layers are cheaper, and it forgets exactly where in each block the strongest answer was, which buys a little tolerance to small shifts. Stacking also widens what each neuron sees, its <a href="{G}receptive-field">receptive field</a>: a layer-1 output sees 3 × 3 pixels, after pooling one value covers 4 × 4, and a layer-2 output sees 8 × 8, the whole digit. Early layers see edges; later layers see strokes and loops built from them.</p>
+  <p>Pooling does two jobs. It shrinks the maps, so later layers are cheaper, and it forgets exactly where in each block the strongest answer was, which buys a little tolerance to small shifts.</p>
+  <p>Stacking also widens what each neuron sees, its <a href="{G}receptive-field">receptive field</a>: a layer-1 output sees 3 × 3 pixels, after pooling one value covers 4 × 4, and a layer-2 output sees 8 × 8, the whole digit. Early layers see edges; later layers see strokes and loops built from them.</p>
   {quizbox("q2")}'''))
 
 S.append(dict(id="cnn", toc="A CNN on the digits", h2="The CNN against the MLP, measured", body=f'''
@@ -71,7 +72,8 @@ S.append(dict(id="cnn", toc="A CNN on the digits", h2="The CNN against the MLP, 
    <tr><td>MLP (Lesson 22)</td><td>4,810</td><td>97.2%</td><td>46%</td><td>92.2% · 92.4%</td></tr>
    <tr><td>CNN</td><td>1,898</td><td>98.3%</td><td>65%</td><td>96.7% · 93.4%</td></tr>
   </tbody></table></div>
-  <p>With fewer than half the parameters the CNN is a point more accurate (over three seeds, 97.5 to 98.3% against 96.4 to 97.2%). On shifted digits it holds up better, but it still drops a lot. That is honest and worth understanding: convolution itself moves its answer along with the picture, but these 8 × 8 digits fill their whole frame, so a shift pushes strokes off the edge, and the last linear layer still cares where things are. The cure is <a href="{G}data-augmentation">data augmentation</a>: train on randomly shifted copies, so the network sees the variation it must tolerate. Both models then cope with shifts, and the CNN keeps a clear lead, 96.7% against 92.2% on the normal test pictures.</p>
+  <p>With fewer than half the parameters the CNN is a point more accurate (over three seeds, 97.5 to 98.3% against 96.4 to 97.2%). On shifted digits it holds up better, but it still drops a lot. That is honest and worth understanding: convolution itself moves its answer along with the picture, but these 8 × 8 digits fill their whole frame, so a shift pushes strokes off the edge, and the last linear layer still cares where things are.</p>
+  <p>The cure is <a href="{G}data-augmentation">data augmentation</a>: train on randomly shifted copies, so the network sees the variation it must tolerate. Both models then cope with shifts, and the CNN keeps a clear lead, 96.7% against 92.2% on the normal test pictures.</p>
   <p>The lesson for your own data: build in what you know about it (local patterns, the same pattern anywhere) and show it the variations you expect (shifts, lighting, rotation, noise).</p>
   {quizbox("q3")}'''))
 
@@ -85,7 +87,9 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: fewer weights, more
    <tr><td>all 360 test pictures, 1 thread</td><td>57 to 94 µs</td><td>2.1 to 2.8 ms</td></tr>
    <tr><td>all 360, 4 threads</td><td>about the same</td><td>0.75 to 1.2 ms</td></tr>
   </tbody></table></div>
-  <p>The CNN is half the size but does five times the arithmetic, because each filter is reused at every position. Memory and compute are different budgets: a microcontroller may have room for the weights and still be too slow. Measured, one picture takes about three times as long through the CNN, and a batch of 360 takes 20 to 50 times as long, because convolutions on tiny 8 × 8 pictures spend much of their time on bookkeeping rather than arithmetic. Phone and board chips often have units built for convolutions in int8 (Lesson 23), and networks designed for them, such as MobileNet, cut the arithmetic with the trick in the last section. Run the notebook’s timing cell on your own board.</p>
+  <p>The CNN is half the size but does five times the arithmetic, because each filter is reused at every position. Memory and compute are different budgets: a microcontroller may have room for the weights and still be too slow.</p>
+  <p>Measured, one picture takes about three times as long through the CNN, and a batch of 360 takes 20 to 50 times as long, because convolutions on tiny 8 × 8 pictures spend much of their time on bookkeeping rather than arithmetic.</p>
+  <p>Phone and board chips often have units built for convolutions in int8 (Lesson 23), and networks designed for them, such as MobileNet, cut the arithmetic with the trick in the last section. Run the notebook’s timing cell on your own board.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where convolutions see", body='''
@@ -97,7 +101,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where convolutions see", body=
   </div>'''))
 
 S.append(dict(id="depthwise", toc="Cheaper convolutions", num=False, fold=True, h2="Depthwise separable convolutions", body='''
-  <p>A normal 3 × 3 layer from 64 channels to 64 channels has 3 × 3 × 64 × 64 = 36,864 weights, and does that many multiply-adds at every position. MobileNet splits it in two. First a depthwise step: one 3 × 3 filter per channel, each looking only at its own channel, 3 × 3 × 64 = 576 weights. Then a pointwise step: a 1 × 1 convolution that mixes the 64 channels into 64 new ones, 64 × 64 = 4,096 weights. Together 4,672, about eight times fewer weights and multiply-adds, usually for a small loss in accuracy. It is the main reason image networks run on phones and small boards.</p>'''))
+  <p>A normal 3 × 3 layer from 64 channels to 64 channels has 3 × 3 × 64 × 64 = 36,864 weights, and does that many multiply-adds at every position. MobileNet splits it in two. First a depthwise step: one 3 × 3 filter per channel, each looking only at its own channel, 3 × 3 × 64 = 576 weights.</p>
+  <p>Then a pointwise step: a 1 × 1 convolution that mixes the 64 channels into 64 new ones, 64 × 64 = 4,096 weights. Together 4,672, about eight times fewer weights and multiply-adds, usually for a small loss in accuracy. It is the main reason image networks run on phones and small boards.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–2 · why grids need a new layer, and convolution by hand", ["grid", "conv"]),
          ("See it", "Section 3 · real filters on real digits", ["lab"]),

@@ -21,7 +21,8 @@ S.append(dict(id="residual", toc="Residuals", h2="How far off is a line? Residua
   <p>Try the line w = 40, b = 60. It predicts 100, 140, 180, 220, 260. Compare with what you paid:</p>
   <div class="scroll-x"><table class="wtab" style="max-width:600px"><thead><tr><th>km</th><th>paid</th><th>line says</th><th>residual</th><th>residual²</th></tr></thead><tbody>
    <tr><td>1</td><td>110</td><td>100</td><td>10</td><td>100</td></tr><tr><td>2</td><td>140</td><td>140</td><td>0</td><td>0</td></tr><tr><td>3</td><td>200</td><td>180</td><td>20</td><td>400</td></tr><tr><td>4</td><td>220</td><td>220</td><td>0</td><td>0</td></tr><tr><td>5</td><td>260</td><td>260</td><td>0</td><td>0</td></tr></tbody></table></div>
-  <p>The gap between what happened and what the line says is the <a href="{G}residual">residual</a>: actual − predicted. Square each one and average them, and you have the <a href="{G}mean-squared-error">mean squared error</a> from Lesson 4: (100 + 0 + 400 + 0 + 0) ÷ 5 = <b>100</b>. On the picture, each squared residual is a real square drawn on the gap. The best line makes their total area as small as possible, which is why this is called <a href="{G}least-squares">least squares</a>.</p>
+  <p>The gap between what happened and what the line says is the <a href="{G}residual">residual</a>: actual − predicted. Square each one and average them, and you have the <a href="{G}mean-squared-error">mean squared error</a> from Lesson 4: (100 + 0 + 400 + 0 + 0) ÷ 5 = <b>100</b>.</p>
+  <p>On the picture, each squared residual is a real square drawn on the gap. The best line makes their total area as small as possible, which is why this is called <a href="{G}least-squares">least squares</a>.</p>
   <div class="lab2">
    <svg id="r1" class="fig2" viewBox="0 0 380 300" role="img" aria-label="The five deliveries, your line, and a square on each gap"></svg>
    <div>

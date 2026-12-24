@@ -105,7 +105,8 @@
  <div class="wrap">
   <h2>6 · Re-implement it: digits, and the paper’s choice tested</h2>
 
-  <p>The notebook trains the paper’s method on the 8 × 8 handwritten digits from scikit-learn: T = 1,000, the paper’s schedule, Algorithm 1 for training and Algorithm 2 for sampling. On such small pictures a U-Net is not needed, so the denoiser is a small fully connected network told the step (with the sinusoidal code) and which digit to make: 189,568 weights. Each training run takes about 65 seconds on two processor threads of the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, PyTorch on the processor).</p>
+  <p>The notebook trains the paper’s method on the 8 × 8 handwritten digits from scikit-learn: T = 1,000, the paper’s schedule, Algorithm 1 for training and Algorithm 2 for sampling.</p>
+  <p>On such small pictures a U-Net is not needed, so the denoiser is a small fully connected network told the step (with the sinusoidal code) and which digit to make: 189,568 weights. Each training run takes about 65 seconds on two processor threads of the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, PyTorch on the processor).</p>
   <p>Then it trains a second model, identical except that it predicts the clean digit x₀ instead of the noise, and samples with the posterior mean of the paper’s equation 7. Both make 500 digits, 50 of each kind, judged three ways:</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th></th><th>judge agrees</th><th>spread within a digit</th><th>nearest training digit (median)</th><th>near-copies</th></tr></thead><tbody>
    <tr><td>real test digits</td><td class="num">98.3%</td><td class="num">4.60</td><td class="num">2.10</td><td class="num">0 of 360</td></tr>
@@ -113,7 +114,8 @@
    <tr><td>predict the clean digit</td><td class="num">100.0%</td><td class="num">4.12</td><td class="num">1.48</td><td class="num">28 of 500</td></tr>
   </tbody></table></div>
   <p>The judge is a small CNN trained on the real training digits; “near-copies” are made digits closer than 1.0 to some training digit, where no real test digit comes that close. One run of each.</p>
-  <p>At this toy size the result is a trade-off, not a clear win. Predicting the clean digit gave digits the judge always agreed with, and more varied ones, but 28 of 500 were near-copies of training digits: it leans towards reproducing what it saw. Predicting the noise, the paper’s choice, made no near-copies, but its digits are a little less varied than real ones. The paper judged its choice on picture quality at a much larger scale, with a different network; our test asks a smaller question and gets a more mixed answer. That is normal, and it is why you test a paper’s choices on your own data instead of assuming they carry over.</p>
+  <p>At this toy size the result is a trade-off, not a clear win. Predicting the clean digit gave digits the judge always agreed with, and more varied ones, but 28 of 500 were near-copies of training digits: it leans towards reproducing what it saw. Predicting the noise, the paper’s choice, made no near-copies, but its digits are a little less varied than real ones.</p>
+  <p>The paper judged its choice on picture quality at a much larger scale, with a different network; our test asks a smaller question and gets a more mixed answer. That is normal, and it is why you test a paper’s choices on your own data instead of assuming they carry over.</p>
 
  </div>
 </section>

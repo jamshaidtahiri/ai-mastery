@@ -51,7 +51,8 @@ S.append(dict(id="tokens", toc="Tokens", h2="Tokens: cutting text into pieces", 
   </ul>
   <p>Now a word the text never had, “singing”, splits as sing + ing: two tokens, both meaningful. That is the physical meaning of subwords: common endings and stems such as “ing” become pieces of their own, the way a reader sees “sing-ing” at a glance.</p>
   <h3>Bytes, not letters</h3>
-  <p>Open models start from the 256 possible bytes rather than letters, so any text in any script has a spelling, emoji included. The catch is that scripts differ in cost. In UTF-8, “Pakistan” is 8 characters and 8 bytes; “پاکستان” is 7 characters but 14 bytes, because each Urdu letter takes two. A tokenizer that saw little Urdu in training learned few Urdu merges, so the same sentence costs more tokens, which means more of the context window and more time.</p>
+  <p>Open models start from the 256 possible bytes rather than letters, so any text in any script has a spelling, emoji included. The catch is that scripts differ in cost.</p>
+  <p>In UTF-8, “Pakistan” is 8 characters and 8 bytes; “پاکستان” is 7 characters but 14 bytes, because each Urdu letter takes two. A tokenizer that saw little Urdu in training learned few Urdu merges, so the same sentence costs more tokens, which means more of the context window and more time.</p>
   <p>Qwen3’s tokenizer is byte-level BPE with 151,669 tokens. Its embedding table, from Lesson 31, has 151,936 rows: a few hundred spare rows round it up to a size computers handle well.</p>
   {quizbox("q1")}
 '''))
@@ -76,7 +77,8 @@ S.append(dict(id="ours", toc="Our model", h2="The model on this page", body=f'''
    <tr><td>minutes so far</td>{M["min_cells"]}</tr>
   </tbody></table></div>
   <p class="small">Course machine: cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the processor. Batches of 32 windows of {M["ctx"]} characters; loss averaged over 40 batches from the last tenth of the text, which training never saw.</p>
-  <p>Look along the two loss rows. Up to about step 2,500 both fell. After that the loss on training text kept falling, to {M["train5000"]} by step 5,000, while the loss on unseen text crept back up to {M["val5000"]}. The model had started to memorise its million characters instead of learning what they have in common: overfitting, the trap of Lesson 9. So the course kept the model saved at step 2,500, which is Lesson 9’s early stopping; on unseen text it scores {M["val"]}. Real pretraining rarely meets this, because it sees most of its text only once.</p>
+  <p>Look along the two loss rows. Up to about step 2,500 both fell. After that the loss on training text kept falling, to {M["train5000"]} by step 5,000, while the loss on unseen text crept back up to {M["val5000"]}.</p>
+  <p>The model had started to memorise its million characters instead of learning what they have in common: overfitting, the trap of Lesson 9. So the course kept the model saved at step 2,500, which is Lesson 9’s early stopping; on unseen text it scores {M["val"]}. Real pretraining rarely meets this, because it sees most of its text only once.</p>
   <p>What it wrote, starting from “ROMEO:”, at three points in training (temperature 0.8, top-p 0.95, the same random seed each time):</p>
   {M["samples_html"]}
   <p>Watch the order in which it learned: first which characters are common, then words and spaces, then names in capitals followed by a colon and a new line, the shape of a play. It never learned meaning, because {M["params_txt"]} weights and a million characters are far too few. The same recipe with a billion times more of both is what makes a model like Qwen3, trained on 36 trillion tokens in up to 119 languages and dialects.</p>
@@ -98,7 +100,8 @@ S.append(dict(id="sampling", toc="Sampling", h2="Sampling: from probabilities to
   <p>The physical picture: temperature is how adventurous the writer feels; top-p is a rule never to say anything truly unlikely, however adventurous.</p>
   <p>Here is what each setting does to the model on this page, measured with the same random seed:</p>
   {M["dial_html"]}
-  <p>Greedy decoding found one likely line and repeated it. Temperature 2 gave the rare characters so much weight that the words fell apart. Cutting the tail with top-p 0.6, at the same temperature, brought the play back. Model makers publish the settings they tested. Qwen3-0.6B’s model page, read on 24 December 2026, suggests temperature 0.7 and top-p 0.8 for plain chat, temperature 0.6 and top-p 0.95 when it thinks step by step, and says plainly not to use greedy decoding, because it can repeat itself endlessly, just as ours did.</p>
+  <p>Greedy decoding found one likely line and repeated it. Temperature 2 gave the rare characters so much weight that the words fell apart. Cutting the tail with top-p 0.6, at the same temperature, brought the play back. Model makers publish the settings they tested.</p>
+  <p>Qwen3-0.6B’s model page, read on 24 December 2026, suggests temperature 0.7 and top-p 0.8 for plain chat, temperature 0.6 and top-p 0.95 when it thinks step by step, and says plainly not to use greedy decoding, because it can repeat itself endlessly, just as ours did.</p>
   {STEPS}
   {quizbox("q2")}
 '''))
@@ -134,7 +137,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where next-token prediction wo
 '''))
 
 S.append(dict(id="base", toc="Base and chat", num=False, fold=True, h2="Base model or chat model?", body='''
-  <p>A pretrained model, a <i>base</i> model, only continues text. Ask it a question and it may answer, or it may write three more questions, because that also looks like text from the internet. Chat models are base models trained further on examples of instructions and good replies, and then on human or automatic preferences. Lesson 34 fine-tunes a model with LoRA, and Lesson 43 covers reasoning models trained with reinforcement learning. Open model releases usually publish both: Qwen3-0.6B-Base and Qwen3-0.6B, for example.</p>
+  <p>A pretrained model, a <i>base</i> model, only continues text. Ask it a question and it may answer, or it may write three more questions, because that also looks like text from the internet.</p>
+  <p>Chat models are base models trained further on examples of instructions and good replies, and then on human or automatic preferences. Lesson 34 fine-tunes a model with LoRA, and Lesson 43 covers reasoning models trained with reinforcement learning. Open model releases usually publish both: Qwen3-0.6B-Base and Qwen3-0.6B, for example.</p>
 '''))
 
 ROUTE = [("The idea", "Section 1 · next-token prediction", ["why"]),

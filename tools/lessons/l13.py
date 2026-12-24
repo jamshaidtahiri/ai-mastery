@@ -70,7 +70,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where HMMs and their cousins w
   <p>When the tables are unknown, an algorithm called Baum–Welch learns them from the readings alone, by alternating between smoothing and re-counting, much as k-means alternates between assigning and moving in Lesson 11.</p>'''))
 
 S.append(dict(id="cost", toc="Why it is fast", num=False, fold=True, h2="Why the forward algorithm is fast", body='''
-  <p>The chance of a set of readings is a sum over every hidden path: kⁿ paths for k states and n minutes. Adding them one by one is hopeless for long sequences. The forward algorithm notices that every path through state s at minute t shares the same past, so it adds those up once and carries one number per state forward. The cost becomes about n × k² multiplications: for 2 states and 100 minutes, 400 instead of 2¹⁰⁰ ≈ 10³⁰.</p>
+  <p>The chance of a set of readings is a sum over every hidden path: kⁿ paths for k states and n minutes. Adding them one by one is hopeless for long sequences.</p>
+  <p>The forward algorithm notices that every path through state s at minute t shares the same past, so it adds those up once and carries one number per state forward. The cost becomes about n × k² multiplications: for 2 states and 100 minutes, 400 instead of 2¹⁰⁰ ≈ 10³⁰.</p>
   <p>In practice the beliefs are rescaled every step, as in the lesson, or kept as logarithms, because a product of 100 small chances would round to zero on a computer.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–3 · a hidden state, Markov chains, the full model", ["hidden", "markov", "hmm"]),

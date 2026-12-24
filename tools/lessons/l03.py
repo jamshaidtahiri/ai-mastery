@@ -52,7 +52,8 @@ S.append(dict(id="chain", toc="Chain rule", h2="The chain rule: changes passing 
 S.append(dict(id="partial", toc="Many inputs", h2="Many inputs: partial derivatives", body=f'''
   <p>Most outputs depend on several inputs. A room heater’s bill depends on the temperature you set and the hours it runs. A <a href="{G}partial-derivative">partial derivative</a> asks how the output changes when <b>one</b> input moves and the others are held still.</p>
   <p>Take f(x, y) = x² + 3y. Hold y still and only the x² part changes: ∂f/∂x = 2x. Hold x still and only 3y changes: ∂f/∂y = 3. At (x, y) = (2, 1): ∂f/∂x = 4 and ∂f/∂y = 3. The curly ∂ just means “partial”: the other inputs are frozen.</p>
-  <div class="note"><p><b>A layer from Lesson 2:</b> the overheating score is s = 0.5·t + 0·v + 0.3·a − 1. How does s change if the first weight w₁ = 0.5 moves? ∂s/∂w₁ = t, the temperature reading, which was 2. So nudging w₁ from 0.5 to 0.51 raises the score by 0.01 × 2 = 0.02, from 0.30 to 0.32. <b>The partial derivative of a dot product with respect to a weight is the matching input.</b> Lesson 4 uses exactly this to learn weights.</p></div>'''))
+  <div class="note"><p><b>A layer from Lesson 2:</b> the overheating score is s = 0.5·t + 0·v + 0.3·a − 1. How does s change if the first weight w₁ = 0.5 moves? ∂s/∂w₁ = t, the temperature reading, which was 2.</p>
+  <p>So nudging w₁ from 0.5 to 0.51 raises the score by 0.01 × 2 = 0.02, from 0.30 to 0.32. <b>The partial derivative of a dot product with respect to a weight is the matching input.</b> Lesson 4 uses exactly this to learn weights.</p></div>'''))
 
 S.append(dict(id="gradient", toc="The gradient", h2="The gradient: an arrow pointing uphill", body=f'''
   <p>Put all the partial derivatives in a list and you have a vector, the <a href="{G}gradient">gradient</a>, written ∇f (say “grad f”):</p>
@@ -74,7 +75,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where derivatives work every d
   </div>'''))
 
 S.append(dict(id="why", toc="Why", num=False, fold=True, h2="Why the power rule is true", body='''
-  <p>For f(x) = x², expand (x + h)² = x² + 2xh + h². So the slope across a step h is ((x + h)² − x²) ÷ h = (2xh + h²) ÷ h = 2x + h. As h shrinks to 0, that becomes 2x. At x = 3 the steps 1, 0.1, 0.01 gave 7, 6.1, 6.01: exactly 6 + h. The same expansion for x³ gives 3x² + 3xh + h², which shrinks to 3x². Chapter 5 of the free MML book proves the general rule.</p>'''))
+  <p>For f(x) = x², expand (x + h)² = x² + 2xh + h². So the slope across a step h is ((x + h)² − x²) ÷ h = (2xh + h²) ÷ h = 2x + h. As h shrinks to 0, that becomes 2x.</p>
+  <p>At x = 3 the steps 1, 0.1, 0.01 gave 7, 6.1, 6.01: exactly 6 + h. The same expansion for x³ gives 3x² + 3xh + h², which shrinks to 3x². Chapter 5 of the free MML book proves the general rule.</p>'''))
 
 ROUTE = [("Slopes", "Sections 1–3 · rate of change, the derivative, three rules", ["rate", "zoom", "rules"]),
          ("Chains", "Section 4 · one worked example of the chain rule", ["chain"]),

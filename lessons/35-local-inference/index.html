@@ -133,7 +133,8 @@
    <li><b>Reading against writing:</b> a 120-character prompt took 5.6 to 6.0 ms in one batch, about 0.05 ms a character; writing took about 0.28 ms a character. That is why a long prompt appears quickly and the answer arrives one token at a time.</li>
   </ul>
   <h3>What it costs</h3>
-  <p>The cache holds a key and a value per position, per layer, per key-value head. For our model llama.cpp reported 0.50 MiB for 256 positions in 16-bit, which is 2 × 4 layers × 128 numbers × 2 bytes per position. It can store the cache in Q8_0 too: 0.27 MiB, and the loss went from 1.4477 to 1.4478. For Qwen3-0.6B the cache is 112 KiB a token in 16-bit, 3.5 GiB at its full 32,768 tokens: on a small machine, the window you allow decides the memory as much as the weights do.</p>
+  <p>The cache holds a key and a value per position, per layer, per key-value head. For our model llama.cpp reported 0.50 MiB for 256 positions in 16-bit, which is 2 × 4 layers × 128 numbers × 2 bytes per position.</p>
+  <p>It can store the cache in Q8_0 too: 0.27 MiB, and the loss went from 1.4477 to 1.4478. For Qwen3-0.6B the cache is 112 KiB a token in 16-bit, 3.5 GiB at its full 32,768 tokens: on a small machine, the window you allow decides the memory as much as the weights do.</p>
   <div class="quiz" data-quiz="q2"></div>
 
  </div>
@@ -181,7 +182,8 @@
 </section>
 <section class="band" id="further">
  <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Why the bits add up the way they do</h2></summary>
-  <p>Our Q4_0 file holds 24 matrices in Q4_0 at 4.5 bits, the token table in Q8_0 at 8.5 bits, four down matrices in F16 at 16 bits and nine norm vectors in F32 at 32 bits, plus 4,288 bytes of header, metadata and padding, and a few bytes more that start each tensor on a 32-byte boundary: 715,616 bytes on disk in all. On a real model, almost all the bytes are the big matrices, so the file size is very close to weights × bits ÷ 8.</p>
+  <p>Our Q4_0 file holds 24 matrices in Q4_0 at 4.5 bits, the token table in Q8_0 at 8.5 bits, four down matrices in F16 at 16 bits and nine norm vectors in F32 at 32 bits, plus 4,288 bytes of header, metadata and padding, and a few bytes more that start each tensor on a 32-byte boundary: 715,616 bytes on disk in all.</p>
+  <p>On a real model, almost all the bytes are the big matrices, so the file size is very close to weights × bits ÷ 8.</p>
 </details></div>
 </section>
 <section class="band plane" id="quiz">

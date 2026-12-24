@@ -48,7 +48,8 @@ S.append(dict(id="lab", toc="The training lab", h2="Try it: seven real training 
   <div class="btns" id="trrun" role="group" aria-label="Training run"></div>
   <svg id="tr" class="fig2" viewBox="0 0 520 230" role="img" aria-label="Loss and validation accuracy for 30 epochs of the chosen run"></svg>
   <div class="res" id="trres" aria-live="polite"></div>
-  <p>With SGD, 0.001 barely moves in 30 epochs and 0.01 is still climbing. 0.1 and 1 both reach about 97 to 98%. At 5 the steps are so large that the network falls into a state where it guesses one digit for everything, and stays at 10%. Adam reaches a good score at both its usual settings, which is why it is the common first choice. Also look at SGD 1: the training loss keeps falling, but the validation loss is lowest at epoch 24 and then creeps up. The network has started to learn its training pictures by heart.</p>'''))
+  <p>With SGD, 0.001 barely moves in 30 epochs and 0.01 is still climbing. 0.1 and 1 both reach about 97 to 98%. At 5 the steps are so large that the network falls into a state where it guesses one digit for everything, and stays at 10%.</p>
+  <p>Adam reaches a good score at both its usual settings, which is why it is the common first choice. Also look at SGD 1: the training loss keeps falling, but the validation loss is lowest at epoch 24 and then creeps up. The network has started to learn its training pictures by heart.</p>'''))
 
 S.append(dict(id="valid", toc="Validation and checkpoints", h2="Keep the best, then test once", body=f'''
   <p>After each epoch the loop measures the validation set, without training: <code>model.eval()</code> and <code>torch.no_grad()</code>, so no slopes are recorded and layers that behave differently in training (dropout, later) switch to their answering mode. Whenever validation accuracy beats its best so far, save a <a href="{G}checkpoint">checkpoint</a>: a copy of the weights. When it has not improved for a while, stop. That is <a href="{G}early-stopping">early stopping</a>, the cheapest guard against overfitting.</p>
@@ -62,7 +63,8 @@ S.append(dict(id="valid", toc="Validation and checkpoints", h2="Keep the best, t
   {quizbox("q2")}'''))
 
 S.append(dict(id="optim", toc="SGD and Adam", h2="Optimisers: SGD and Adam", body=f'''
-  <p>Plain SGD moves every weight by learning rate × slope. <a href="{G}adam">Adam</a> (Lesson 4’s go-further) keeps two running averages per parameter, of its slope and of its squared slope, and gives each parameter its own step size: weights with small, steady slopes get relatively larger steps. That makes it far less sensitive to the learning rate, as the lab showed. Its price is memory: two extra numbers for every parameter, so during training Adam holds the weights, their slopes and two averages, four numbers per parameter instead of SGD’s two.</p>
+  <p>Plain SGD moves every weight by learning rate × slope. <a href="{G}adam">Adam</a> (Lesson 4’s go-further) keeps two running averages per parameter, of its slope and of its squared slope, and gives each parameter its own step size: weights with small, steady slopes get relatively larger steps.</p>
+  <p>That makes it far less sensitive to the learning rate, as the lab showed. Its price is memory: two extra numbers for every parameter, so during training Adam holds the weights, their slopes and two averages, four numbers per parameter instead of SGD’s two.</p>
   {quizbox("q3")}'''))
 
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: train big, run small", body='''
@@ -74,7 +76,8 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: train big, run smal
    <tr><td>reading all 360 test digits at once</td><td>51 to 56 µs</td></tr>
    <tr><td>saved weights (state_dict file)</td><td>21,459 bytes</td></tr>
   </tbody></table></div>
-  <p>This network is so small that extra threads do not help even in training: each batch is too little work to share out. A model this size trains in under a second on any laptop and its file fits easily in a microcontroller’s flash memory. For real models the pattern is the same but stretched: train on the biggest machine available, then copy only the weights to the small device, which only answers. During training Adam needs four numbers per parameter, here about 77 KB; at answering time only the 4,810 weights remain. Times on a Raspberry Pi or a microcontroller will differ, so run the notebook’s timing cell there.</p>
+  <p>This network is so small that extra threads do not help even in training: each batch is too little work to share out. A model this size trains in under a second on any laptop and its file fits easily in a microcontroller’s flash memory.</p>
+  <p>For real models the pattern is the same but stretched: train on the biggest machine available, then copy only the weights to the small device, which only answers. During training Adam needs four numbers per parameter, here about 77 KB; at answering time only the 4,810 weights remain. Times on a Raspberry Pi or a microcontroller will differ, so run the notebook’s timing cell there.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where this loop runs", body='''
@@ -86,7 +89,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where this loop runs", body=''
   </div>'''))
 
 S.append(dict(id="repro", toc="Getting the same result twice", num=False, fold=True, h2="Getting the same result twice", body='''
-  <p>Random numbers appear in three places: the starting weights, the shuffling of batches, and the data split. Fixing all three seeds (<code>torch.manual_seed(0)</code>, a seeded <code>torch.Generator</code> for the data loader, and <code>random_state=0</code> for the split) gave identical curves on the course machine run after run. On another processor or another PyTorch version, the order in which numbers are added can differ, and float rounding then shifts results in the last digits; Colab may show 96.7% where this page says 96.9%. For a decision, run several seeds and look at the spread, not one run.</p>'''))
+  <p>Random numbers appear in three places: the starting weights, the shuffling of batches, and the data split. Fixing all three seeds (<code>torch.manual_seed(0)</code>, a seeded <code>torch.Generator</code> for the data loader, and <code>random_state=0</code> for the split) gave identical curves on the course machine run after run.</p>
+  <p>On another processor or another PyTorch version, the order in which numbers are added can differ, and float rounding then shifts results in the last digits; Colab may show 96.7% where this page says 96.9%. For a decision, run several seeds and look at the spread, not one run.</p>'''))
 
 ROUTE = [("The setup", "Sections 1–2 · the data, the model and the first loss", ["data", "model"]),
          ("The loop", "Sections 3–4 · five lines, and seven real runs", ["loop", "lab"]),

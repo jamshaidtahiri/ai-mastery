@@ -36,7 +36,8 @@ S.append(dict(id="astar", toc="A*", h2="A*: cost so far plus the estimate still 
   <div class="eq">f(n) = g(n) + h(n)</div>
   <p>f is the best total a route through n could possibly have. A* is uniform-cost search with the frontier ordered by f instead of g.</p>
   {STEP}
-  <p>A* returns <b>D → B → F → H → C, 9 minutes</b>, the best route, and takes 5 places off the frontier where uniform cost took 6. The Market sits on the frontier with f = 5 + 6 = 11 the whole time. Since the goal was reached at 9, no route through the Market can win, and A* never looks beyond it. On a real road map with thousands of side streets, that is most of the work saved.</p>'''))
+  <p>A* returns <b>D → B → F → H → C, 9 minutes</b>, the best route, and takes 5 places off the frontier where uniform cost took 6. The Market sits on the frontier with f = 5 + 6 = 11 the whole time.</p>
+  <p>Since the goal was reached at 9, no route through the Market can win, and A* never looks beyond it. On a real road map with thousands of side streets, that is most of the work saved.</p>'''))
 
 S.append(dict(id="admissible", toc="Never overestimate", h2="The one rule: never overestimate", body=f'''
   <p>Why did A* find the best route here and greedy did not? Because each estimate was never more than the true minutes left. A heuristic with that property is <a href="{G}admissible-heuristic">admissible</a>, and then A* always returns a cheapest path.</p>
@@ -88,7 +89,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where A* works every day", bod
 
 S.append(dict(id="proof", toc="Why it works", num=False, fold=True, h2="Why A* with an admissible estimate finds the cheapest path", body='''
   <p>Let C* be the cost of the cheapest path to the goal. Suppose A* were about to take the goal off the frontier with a path that costs more than C*. Look at the cheapest path. Its first place that A* has not yet expanded, call it n, must be on the frontier, reached along the cheapest path, so g(n) is its true cost from the start.</p>
-  <p>Because h never overestimates, f(n) = g(n) + h(n) is at most the true cost of the cheapest path through n, which is C*. The goal’s entry has f = its path cost + 0, which is more than C*. A* always takes the lowest f, so it would take n first, then the next place on the cheapest path, and so on, until it reaches the goal along the cheapest path. So the first time the goal comes off the frontier, its cost is C*.</p>'''))
+  <p>Because h never overestimates, f(n) = g(n) + h(n) is at most the true cost of the cheapest path through n, which is C*. The goal’s entry has f = its path cost + 0, which is more than C*.</p>
+  <p>A* always takes the lowest f, so it would take n first, then the next place on the cheapest path, and so on, until it reaches the goal along the cheapest path. So the first time the goal comes off the frontier, its cost is C*.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–2 · a heuristic, greedy search, then A*", ["direction", "astar"]),
          ("Why it works", "Sections 3–4 · never overestimate, then the lab", ["admissible", "lab"]),

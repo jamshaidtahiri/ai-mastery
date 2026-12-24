@@ -108,7 +108,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where diffusion is used", body
 '''))
 
 S.append(dict(id="further", toc="Guess of the end", num=False, fold=True, h2="The model’s guess of the finished picture", body='''
-  <p>The forward formula x<sub>t</sub> = √ᾱ<sub>t</sub> x₀ + √(1 − ᾱ<sub>t</sub>) ε can be turned around: if you knew the noise, x₀ = (x<sub>t</sub> − √(1 − ᾱ<sub>t</sub>) ε) ÷ √ᾱ<sub>t</sub>. Put the model’s guess of the noise in, and you get its guess of the finished picture at any step. At step 600 the course’s model, given a test digit that is mostly static, guesses a digit within about 0.38 per pixel on a scale from −1 to 1. The notebook’s second exercise computes this. Some later methods use this guess directly to take bigger steps.</p>
+  <p>The forward formula x<sub>t</sub> = √ᾱ<sub>t</sub> x₀ + √(1 − ᾱ<sub>t</sub>) ε can be turned around: if you knew the noise, x₀ = (x<sub>t</sub> − √(1 − ᾱ<sub>t</sub>) ε) ÷ √ᾱ<sub>t</sub>. Put the model’s guess of the noise in, and you get its guess of the finished picture at any step.</p>
+  <p>At step 600 the course’s model, given a test digit that is mostly static, guesses a digit within about 0.38 per pixel on a scale from −1 to 1. The notebook’s second exercise computes this. Some later methods use this guess directly to take bigger steps.</p>
 '''))
 
 ROUTE = [("The idea", "Sections 1–3 · making from noise, adding noise, removing it", ["why", "forward", "reverse"]),

@@ -51,7 +51,8 @@ S.append(dict(id="lab", toc="The game lab", h2="Try it: play against a perfect o
   <p>Start in a corner and O answers in the centre, its only reply that does not lose. With hints on, see which of your next squares still hold the draw. The notebook shows the trap the other way round: with X in two opposite corners and O in the centre, an O corner loses and an O edge draws.</p>'''))
 
 S.append(dict(id="limits", toc="Too big to finish", h2="When the tree is too big: cut it off and estimate", body=f'''
-  <p>Chess programs cannot search to the end. They search to a fixed depth, say 20 half-moves with heavy pruning, and score the positions there with an <a href="{G}evaluation-function">evaluation function</a>: a quick guess of who is better. The classic guess counts material: queen 9, rook 5, bishop and knight 3, pawn 1, then adds points for safe kings and active pieces. Modern open engines such as Stockfish use alpha-beta with a small neural network as the evaluation, and run on an ordinary laptop.</p>
+  <p>Chess programs cannot search to the end. They search to a fixed depth, say 20 half-moves with heavy pruning, and score the positions there with an <a href="{G}evaluation-function">evaluation function</a>: a quick guess of who is better.</p>
+  <p>The classic guess counts material: queen 9, rook 5, bishop and knight 3, pawn 1, then adds points for safe kings and active pieces. Modern open engines such as Stockfish use alpha-beta with a small neural network as the evaluation, and run on an ordinary laptop.</p>
   <p>An evaluation function is the game version of Lesson 15’s heuristic: a fast estimate standing in for a search you cannot afford. And like a heuristic, its quality decides how strong the whole player is.</p>'''))
 
 S.append(dict(id="mcts", toc="Monte Carlo tree search", h2="Monte Carlo tree search: estimate by playing it out", body=f'''
@@ -83,7 +84,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where game search works", body
   </div>'''))
 
 S.append(dict(id="chance", toc="Games with dice", num=False, fold=True, h2="Games with dice: expectimax", body='''
-  <p>In backgammon, dice decide what moves are possible. Add a third kind of node, <b>chance</b>, between the players’ turns. Its value is the average of its children, weighted by their probabilities: the expected value from Lesson 5. If a roll gives a score of 8 with chance 1/6 and 2 with chance 5/6, the chance node is worth 8 × 1/6 + 2 × 5/6 = 3. Searching with max, min and average nodes is called <b>expectimax</b>. MCTS handles chance with no change at all: its random playouts simply roll the dice.</p>'''))
+  <p>In backgammon, dice decide what moves are possible. Add a third kind of node, <b>chance</b>, between the players’ turns. Its value is the average of its children, weighted by their probabilities: the expected value from Lesson 5.</p>
+  <p>If a roll gives a score of 8 with chance 1/6 and 2 with chance 5/6, the chance node is worth 8 × 1/6 + 2 × 5/6 = 3. Searching with max, min and average nodes is called <b>expectimax</b>. MCTS handles chance with no change at all: its random playouts simply roll the dice.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–2 · game trees and minimax", ["games", "minimax"]),
          ("Search less", "Sections 3–4 · alpha-beta, then the game lab", ["alphabeta", "lab"]),

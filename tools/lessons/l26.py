@@ -30,7 +30,8 @@ S.append(dict(id="pixels", toc="A label per pixel", h2="A label for every pixel"
   </div>'''))
 
 S.append(dict(id="score", toc="Scoring a mask", h2="Scoring a mask: why pixel accuracy misleads", body=f'''
-  <p>The obvious score is the share of pixels labelled right. It is misleading, because most pixels are background: 69.8% of the test pixels here. A network that answers “background” everywhere scores 69.8% and has found nothing. Segmentation is scored instead with IoU per class, as in Lesson 25 but over pixels: for each class, the pixels both masks give that class, divided by the pixels either mask gives it. The average over classes is the <a href="{G}mean-iou">mean IoU</a>, or mIoU. For “all background” it is (0.698 + 0 + 0 + 0) ÷ 4 = 0.17.</p>
+  <p>The obvious score is the share of pixels labelled right. It is misleading, because most pixels are background: 69.8% of the test pixels here. A network that answers “background” everywhere scores 69.8% and has found nothing.</p>
+  <p>Segmentation is scored instead with IoU per class, as in Lesson 25 but over pixels: for each class, the pixels both masks give that class, divided by the pixels either mask gives it. The average over classes is the <a href="{G}mean-iou">mean IoU</a>, or mIoU. For “all background” it is (0.698 + 0 + 0 + 0) ÷ 4 = 0.17.</p>
   <h3>Worked example: a 4 × 4 mask</h3>
   <ul class="work">
    <li>True mask: a 2 × 2 square in the middle (4 pixels), the other 12 background.</li>
@@ -43,14 +44,16 @@ S.append(dict(id="score", toc="Scoring a mask", h2="Scoring a mask: why pixel ac
   {quizbox("q1")}'''))
 
 S.append(dict(id="context", toc="Seeing enough", h2="A pixel needs context", body=f'''
-  <p>Can a pixel be labelled by looking only at its neighbours? Try it: the first model here is two 3 × 3 convolutions and a final 1 × 1 convolution, with no pooling. Each 3 × 3 layer widens the view by one pixel on every side and the 1 × 1 layer only mixes channels, so each output pixel sees just the 5 × 5 patch around it. Inside a large shape, that patch is a flat bright area, the same for a disc, a square or a triangle. Measured on the test set it gets the background right (IoU 0.99), but the shapes badly wrong: disc 0.14, square 0.50, triangle 0.34, mIoU <b>{R["local"]["miou"]:.2f}</b>. Its pixel accuracy is still 86%, which shows again why pixel accuracy misleads.</p>
+  <p>Can a pixel be labelled by looking only at its neighbours? Try it: the first model here is two 3 × 3 convolutions and a final 1 × 1 convolution, with no pooling. Each 3 × 3 layer widens the view by one pixel on every side and the 1 × 1 layer only mixes channels, so each output pixel sees just the 5 × 5 patch around it.</p>
+  <p>Inside a large shape, that patch is a flat bright area, the same for a disc, a square or a triangle. Measured on the test set it gets the background right (IoU 0.99), but the shapes badly wrong: disc 0.14, square 0.50, triangle 0.34, mIoU <b>{R["local"]["miou"]:.2f}</b>. Its pixel accuracy is still 86%, which shows again why pixel accuracy misleads.</p>
   <p>To know which shape a pixel belongs to, the network must see the whole shape, or at least its corners and curves. That needs a large <a href="{G}receptive-field">receptive field</a>, which in Lesson 24 came from pooling. But pooling shrinks the picture, and segmentation needs an answer at every original pixel. The solution is to shrink and then grow back.</p>'''))
 
 STEP = stepper_html("unetsteps", "Worked example: shapes through a U-Net",
     "One 32 × 32 scene going down to 8 × 8 and back up. Press Play, or use Back and Next.",
     "Step-through of tensor sizes in a U-Net, down by pooling, up by transposed convolution, with skip connections", "0 0 440 230")
 S.append(dict(id="unet", toc="Encoder and decoder", h2="Shrink to understand, grow back to point", body=f'''
-  <p>An <a href="{G}encoder-decoder">encoder-decoder</a> network has two halves. The encoder is a normal CNN: convolutions and pooling take 32 × 32 down to 8 × 8 with 64 channels, where each value has seen most of the scene. The decoder grows it back to 32 × 32 with <a href="{G}transposed-convolution">transposed convolutions</a>: each 2 × 2 transposed convolution with stride 2 turns every value into a 2 × 2 block of learned weights, doubling the size. A final 1 × 1 convolution gives 4 scores per pixel, and the highest one is the pixel’s class.</p>
+  <p>An <a href="{G}encoder-decoder">encoder-decoder</a> network has two halves. The encoder is a normal CNN: convolutions and pooling take 32 × 32 down to 8 × 8 with 64 channels, where each value has seen most of the scene.</p>
+  <p>The decoder grows it back to 32 × 32 with <a href="{G}transposed-convolution">transposed convolutions</a>: each 2 × 2 transposed convolution with stride 2 turns every value into a 2 × 2 block of learned weights, doubling the size. A final 1 × 1 convolution gives 4 scores per pixel, and the highest one is the pixel’s class.</p>
   <p>Growing back loses detail. At 8 × 8, each value stands for a 4 × 4 block of pixels, so the decoder knows “there is a triangle around here” but not exactly where its edge runs. The U-Net fixes this with <a href="{G}skip-connection">skip connections</a>: the encoder’s full-size and half-size feature maps are copied across and joined to the decoder’s maps of the same size. The deep path brings the meaning, the skips bring the exact position.</p>
   {STEP}
   {quizbox("q2")}'''))
@@ -81,7 +84,8 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: a full-size answer 
    <tr><td>encoder-decoder</td><td>1.2 to 1.4 ms</td><td>12 to 15 ms</td><td>226 to 304 ms</td></tr>
    <tr><td>U-Net</td><td>1.4 to 2.2 ms</td><td>13 to 21 ms</td><td>280 to 416 ms</td></tr>
   </tbody></table></div>
-  <p>With 4 threads the U-Net did the 300 scenes in 91 to 126 ms; its file is 474 KB. Even the 9,700-parameter local model is not cheap, because it keeps 32 channels at full size everywhere: segmentation pays for working at full resolution, and the decoder adds its work on top of the encoder’s. On a device, the usual moves are a smaller input, a light encoder borrowed from a phone classifier (MobileNet, Lesson 24), and a decoder that outputs at half or quarter size and is stretched back up. Measure your board with the notebook’s timing cell.</p>
+  <p>With 4 threads the U-Net did the 300 scenes in 91 to 126 ms; its file is 474 KB. Even the 9,700-parameter local model is not cheap, because it keeps 32 channels at full size everywhere: segmentation pays for working at full resolution, and the decoder adds its work on top of the encoder’s.</p>
+  <p>On a device, the usual moves are a smaller input, a light encoder borrowed from a phone classifier (MobileNet, Lesson 24), and a decoder that outputs at half or quarter size and is stretched back up. Measure your board with the notebook’s timing cell.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where every pixel counts", body='''
@@ -93,7 +97,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where every pixel counts", bod
   </div>'''))
 
 S.append(dict(id="instance", toc="Instances", num=False, fold=True, h2="Semantic, instance and panoptic segmentation", body='''
-  <p>Semantic segmentation gives two overlapping squares the same label, so it cannot count them. Instance segmentation gives each object its own mask; Mask R-CNN does it by running a small segmentation head inside each box a detector finds (Lesson 25 plus this lesson). Panoptic segmentation combines both: countable things, like people and cars, get instance masks, while uncountable stuff, like road, sky and grass, gets one semantic label. Which one you need depends on the question: “how much area is weed?” is semantic; “how many weeds?” is instance.</p>'''))
+  <p>Semantic segmentation gives two overlapping squares the same label, so it cannot count them. Instance segmentation gives each object its own mask; Mask R-CNN does it by running a small segmentation head inside each box a detector finds (Lesson 25 plus this lesson).</p>
+  <p>Panoptic segmentation combines both: countable things, like people and cars, get instance masks, while uncountable stuff, like road, sky and grass, gets one semantic label. Which one you need depends on the question: “how much area is weed?” is semantic; “how many weeds?” is instance.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–3 · a label per pixel, scoring masks, why context matters", ["pixels", "score", "context"]),
          ("The U-Net", "Section 4 · shrink, grow back, and skip connections", ["unet"]),

@@ -46,7 +46,8 @@ S.append(dict(id="fight", toc="Fighting overfitting", h2="Three ways to fight ov
    <div><h3>Stop early</h3><p>During gradient descent, watch the validation error after each epoch and keep the weights from the epoch where it was lowest. That is early stopping, the answer to Lesson 4’s “when should training stop?”.</p></div>
   </div>
   <h3>When data is scarce: cross-validation</h3>
-  <p>Seven validation readings give a noisy score. <a href="{G}cross-validation">Cross-validation</a> uses every reading for validation once: split the 20 into 5 folds of 4, train on 4 folds and validate on the fifth, five times, and average. On this data it also picks degree 4 (average error 4.98; degree 3 gives 9.44 and degree 6 gives 428). One fold has to predict the very start of the day from later readings, and the flexible curves fly off there, which is exactly the kind of weakness a single split can hide.</p>'''))
+  <p>Seven validation readings give a noisy score. <a href="{G}cross-validation">Cross-validation</a> uses every reading for validation once: split the 20 into 5 folds of 4, train on 4 folds and validate on the fifth, five times, and average.</p>
+  <p>On this data it also picks degree 4 (average error 4.98; degree 3 gives 9.44 and degree 6 gives 428). One fold has to predict the very start of the day from later readings, and the flexible curves fly off there, which is exactly the kind of weakness a single split can hide.</p>'''))
 
 S.append(dict(id="accuracy", toc="Accuracy can lie", h2="Accuracy can lie", body=f'''
   <p>Back to the factory of <a href="../05-probability/#bayes">Lesson 5</a>: 1,000 boards, 20 of them faulty. A lazy “model” that always says <i>fine</i> is right about 980 boards: <a href="{G}accuracy">accuracy</a> 98%. It never catches a single fault.</p>

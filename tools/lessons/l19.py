@@ -88,7 +88,8 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: what one layer cost
    <tr><td>sigmoid on a million numbers</td><td>1.6 ms</td></tr>
    <tr><td>tanh on a million numbers</td><td>0.4 to 0.6 ms</td></tr>
   </tbody></table></div>
-  <p>Two lessons for small hardware. Batching inputs together is six to eight times cheaper per input here, because the processor reuses each weight many times while it is in fast memory. And ReLU is about four times cheaper than the sigmoid, which needs an exponential for every number. A Raspberry Pi or a microcontroller will be slower, and the gaps between the rows can differ; the notebook times the same things on whatever machine runs it, so measure on your own board before trusting any number here.</p>
+  <p>Two lessons for small hardware. Batching inputs together is six to eight times cheaper per input here, because the processor reuses each weight many times while it is in fast memory. And ReLU is about four times cheaper than the sigmoid, which needs an exponential for every number.</p>
+  <p>A Raspberry Pi or a microcontroller will be slower, and the gaps between the rows can differ; the notebook times the same things on whatever machine runs it, so measure on your own board before trusting any number here.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where single neurons and small layers work", body='''
@@ -100,7 +101,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where single neurons and small
   </div>'''))
 
 S.append(dict(id="approx", toc="Any curve from bends", num=False, fold=True, h2="Any curve from enough bends", body='''
-  <p>One ReLU neuron draws a hinge: flat, then a straight line. Add a few hinges with different bias values and weights, and the sum is a bent line that can follow any curve as closely as you like, given enough hinges. The same works for sigmoids, which add up to staircases. This is the <b>universal approximation</b> idea: one hidden layer that is wide enough can imitate any reasonable function. It says nothing about how many neurons that takes or how to find their weights; in practice deeper, narrower networks need far fewer neurons, and Lesson 20 shows how the weights are found.</p>'''))
+  <p>One ReLU neuron draws a hinge: flat, then a straight line. Add a few hinges with different bias values and weights, and the sum is a bent line that can follow any curve as closely as you like, given enough hinges. The same works for sigmoids, which add up to staircases.</p>
+  <p>This is the <b>universal approximation</b> idea: one hidden layer that is wide enough can imitate any reasonable function. It says nothing about how many neurons that takes or how to find their weights; in practice deeper, narrower networks need far fewer neurons, and Lesson 20 shows how the weights are found.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–2 · one neuron, and its activations", ["neuron", "activations"]),
          ("Play with it", "Section 3 · the activation lab", ["lab"]),

@@ -83,7 +83,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where logistic regression work
   </div>'''))
 
 S.append(dict(id="whynotmse", toc="Why not squared error", num=False, fold=True, h2="Why not train with squared error?", body='''
-  <p>You could put the sigmoid’s output into Lesson 7’s squared error. It works badly, for a clear reason. Say a motor failed (y = 1) but the model said p = 0.01: very sure and very wrong. With cross-entropy the slope of the loss for the score z is p − y = −0.99: a strong push. With squared error it is 2(p − y) × p(1 − p) ≈ −0.0196, about 50 times weaker, because the sigmoid is nearly flat at its ends. The model would learn slowest exactly when it is most wrong.</p>
+  <p>You could put the sigmoid’s output into Lesson 7’s squared error. It works badly, for a clear reason. Say a motor failed (y = 1) but the model said p = 0.01: very sure and very wrong. With cross-entropy the slope of the loss for the score z is p − y = −0.99: a strong push.</p>
+  <p>With squared error it is 2(p − y) × p(1 − p) ≈ −0.0196, about 50 times weaker, because the sigmoid is nearly flat at its ends. The model would learn slowest exactly when it is most wrong.</p>
   <p>Cross-entropy also gives one bowl-shaped valley for logistic regression, so gradient descent cannot get stuck in a wrong dip.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–3 · yes-or-no questions, the sigmoid, one neuron", ["classify", "sigmoid", "neuron"]),

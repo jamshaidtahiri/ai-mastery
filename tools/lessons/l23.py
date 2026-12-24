@@ -32,7 +32,8 @@ S.append(dict(id="formats", toc="Three float formats", h2="Three float formats, 
    <tr><th>float16</th><td>1 · 5 · 10</td><td>0.0999755859375</td><td>0.00098</td><td>65,504</td></tr>
    <tr><th><a href="{G}bfloat16">bfloat16</a></th><td>1 · 8 · 7</td><td>0.10009765625</td><td>0.0078</td><td>3.4 × 10³⁸</td></tr>
   </tbody></table></div>
-  <p>Not even float32 stores 0.1 exactly, because 0.1 has no finite binary expansion, just as 1/3 has none in decimal. The two 16-bit formats split their bits differently. <b>float16</b> keeps more digits but a short range: 70,000 becomes infinity, and 1 + 0.0001 rounds back to 1. <b>bfloat16</b> (“brain float”, from Google) keeps float32’s whole range and gives up digits: 70,000 becomes 70,144. Training mostly cares about range, because slopes can be tiny or huge, so bfloat16 is the usual training format on recent hardware.</p>
+  <p>Not even float32 stores 0.1 exactly, because 0.1 has no finite binary expansion, just as 1/3 has none in decimal. The two 16-bit formats split their bits differently. <b>float16</b> keeps more digits but a short range: 70,000 becomes infinity, and 1 + 0.0001 rounds back to 1. <b>bfloat16</b> (“brain float”, from Google) keeps float32’s whole range and gives up digits: 70,000 becomes 70,144.</p>
+  <p>Training mostly cares about range, because slopes can be tiny or huge, so bfloat16 is the usual training format on recent hardware.</p>
   <p>For answering, the digit reader does not notice either: with its weights in float16 or bfloat16, it scores exactly the same 98.3% on validation and 96.9% on test as in float32. Its file shrinks from 21,429 bytes to 11,701.</p>
   {quizbox("q1")}'''))
 
@@ -56,11 +57,14 @@ S.append(dict(id="lab", toc="The quantisation lab", h2="Try it: round the digit 
     <div class="ctl"><label for="qrow">Row (neuron)</label><input id="qrow" type="range" min="0" max="63" step="1" value="44"><output id="qrowo">44</output></div></div>
    <div><div class="res" id="qres" aria-live="polite"></div><p class="small" id="qnote"></p></div>
   </div>
-  <p>Start at 4 bits with one scale on row 44. Its weights are all smaller than 0.12, but the layer’s largest weight is 2.975, so the step between allowed values is 2.975 ÷ 7 = 0.425 and every one of the 64 weights rounds to 0: that neuron has been switched off. Switch to per-row scales and its weights come back. Over the whole network, 8 and 6 bits change nothing beyond luck (one validation picture is 0.28 points). At 4 bits, one scale starts to hurt and per-row scales hold up. At 3 bits both lose, and 2 bits breaks the reader.</p>'''))
+  <p>Start at 4 bits with one scale on row 44. Its weights are all smaller than 0.12, but the layer’s largest weight is 2.975, so the step between allowed values is 2.975 ÷ 7 = 0.425 and every one of the 64 weights rounds to 0: that neuron has been switched off.</p>
+  <p>Switch to per-row scales and its weights come back. Over the whole network, 8 and 6 bits change nothing beyond luck (one validation picture is 0.28 points). At 4 bits, one scale starts to hurt and per-row scales hold up. At 3 bits both lose, and 2 bits breaks the reader.</p>'''))
 
 S.append(dict(id="real", toc="Quantising for real", h2="What real quantisers add", body=f'''
-  <p>The lab rounds weights and then multiplies in floats again, which shows the error but not the speed. Real int8 inference keeps the multiplications in whole numbers and scales once at the end. PyTorch’s built-in dynamic quantiser does exactly that for linear layers: it stores int8 weights and turns each layer’s inputs into int8 on the fly. On the digit reader it scores 97.2% on test, and the file shrinks from about 21 KB to about 8.4 KB, not a full quarter because the file’s names and layout do not shrink.</p>
-  <p>Three refinements you will meet later. <b>Calibration</b> runs some real inputs through the model to pick scales for the activations too, not only the weights. <b>Quantisation-aware training</b> simulates the rounding during training, so the model learns weights that survive it. And large language models use <b>4-bit</b> formats with a scale for every small group of weights (32 to 128), which is how a model that needs 28 GB in float32 runs in about 4 GB (Stage 6 and 12). The quantisation survey in this lesson’s reading covers all three.</p>
+  <p>The lab rounds weights and then multiplies in floats again, which shows the error but not the speed. Real int8 inference keeps the multiplications in whole numbers and scales once at the end. PyTorch’s built-in dynamic quantiser does exactly that for linear layers: it stores int8 weights and turns each layer’s inputs into int8 on the fly.</p>
+  <p>On the digit reader it scores 97.2% on test, and the file shrinks from about 21 KB to about 8.4 KB, not a full quarter because the file’s names and layout do not shrink.</p>
+  <p>Three refinements you will meet later. <b>Calibration</b> runs some real inputs through the model to pick scales for the activations too, not only the weights. <b>Quantisation-aware training</b> simulates the rounding during training, so the model learns weights that survive it.</p>
+  <p>And large language models use <b>4-bit</b> formats with a scale for every small group of weights (32 to 128), which is how a model that needs 28 GB in float32 runs in about 4 GB (Stage 6 and 12). The quantisation survey in this lesson’s reading covers all three.</p>
   {quizbox("q3")}'''))
 
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the same layers in 8 bits", body='''
@@ -71,7 +75,8 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the same layers in 
    <tr><td>one input</td><td>1.7 to 1.85 ms</td><td>0.63 to 0.77 ms</td></tr>
    <tr><td>64 inputs</td><td>12 to 23 ms</td><td>3.3 to 4.5 ms</td></tr>
   </tbody></table></div>
-  <p>A quarter of the memory and two to five times the speed, with outputs that differ by at most 2.5% of the largest output on random inputs. Whether that difference matters is decided by accuracy on your own task, as in the lab, never by the speed table. This processor has fast whole-number instructions; an older or smaller processor may gain less or more, and many small boards and phone chips have units built only for int8. Run the notebook’s timing cell on your board before planning around these numbers.</p>
+  <p>A quarter of the memory and two to five times the speed, with outputs that differ by at most 2.5% of the largest output on random inputs. Whether that difference matters is decided by accuracy on your own task, as in the lab, never by the speed table.</p>
+  <p>This processor has fast whole-number instructions; an older or smaller processor may gain less or more, and many small boards and phone chips have units built only for int8. Run the notebook’s timing cell on your board before planning around these numbers.</p>
   <p>PyTorch now marks its built-in quantiser as deprecated, though it is still present in version 2.16; its successor is the separate open-source <b>torchao</b> package. The notebook uses the built-in one if it is there and does the rounding by hand either way, so the ideas do not depend on either.</p>
   </div>'''))
 
@@ -84,7 +89,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where low-bit numbers run", bo
   </div>'''))
 
 S.append(dict(id="zero", toc="Zero points", num=False, fold=True, h2="Zero points: when values are not centred", body='''
-  <p>The lab’s symmetric scheme maps −max … max onto −127 … 127. ReLU outputs are never negative, so half of those levels would be wasted on them. <b>Asymmetric</b> quantisation adds a zero point z: q = round(x ÷ s) + z, using 0 … 255 for the range min … max. Example: values from 0 to 6 with 8 bits give s = 6 ÷ 255 ≈ 0.0235 and z = 0, twice as fine as the symmetric scale 6 ÷ 127. Activations usually use zero points; weights, which are roughly centred on 0, usually do not.</p>'''))
+  <p>The lab’s symmetric scheme maps −max … max onto −127 … 127. ReLU outputs are never negative, so half of those levels would be wasted on them. <b>Asymmetric</b> quantisation adds a zero point z: q = round(x ÷ s) + z, using 0 … 255 for the range min … max.</p>
+  <p>Example: values from 0 to 6 with 8 bits give s = 6 ÷ 255 ≈ 0.0235 and z = 0, twice as fine as the symmetric scale 6 ÷ 127. Activations usually use zero points; weights, which are roughly centred on 0, usually do not.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–2 · numbers as bits, three float formats", ["bits", "formats"]),
          ("Quantise", "Sections 3–4 · scales, int8, and the lab on real weights", ["quant", "lab"]),

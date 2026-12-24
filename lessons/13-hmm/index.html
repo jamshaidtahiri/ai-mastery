@@ -129,7 +129,8 @@
 </section>
 <section class="band" id="cost">
  <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Why the forward algorithm is fast</h2></summary>
-  <p>The chance of a set of readings is a sum over every hidden path: kⁿ paths for k states and n minutes. Adding them one by one is hopeless for long sequences. The forward algorithm notices that every path through state s at minute t shares the same past, so it adds those up once and carries one number per state forward. The cost becomes about n × k² multiplications: for 2 states and 100 minutes, 400 instead of 2¹⁰⁰ ≈ 10³⁰.</p>
+  <p>The chance of a set of readings is a sum over every hidden path: kⁿ paths for k states and n minutes. Adding them one by one is hopeless for long sequences.</p>
+  <p>The forward algorithm notices that every path through state s at minute t shares the same past, so it adds those up once and carries one number per state forward. The cost becomes about n × k² multiplications: for 2 states and 100 minutes, 400 instead of 2¹⁰⁰ ≈ 10³⁰.</p>
   <p>In practice the beliefs are rescaled every step, as in the lesson, or kept as logarithms, because a product of 100 small chances would round to zero on a computer.</p></details></div>
 </section>
 <section class="band plane" id="quiz">

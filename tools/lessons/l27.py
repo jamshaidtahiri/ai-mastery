@@ -43,7 +43,8 @@ S.append(dict(id="lab", toc="The memory lab", h2="Try it: how long does a memory
   <div class="ctl"><label for="mef">LSTM forget gate f</label><input id="mef" type="range" min="0.5" max="1" step="0.01" value="0.95"><output id="mefo">0.95</output></div>
   <svg id="me" class="fig2" viewBox="0 0 520 220" role="img" aria-label="Slope from step 1 to each later step, on a log scale, for an RNN and an LSTM cell"></svg>
   <div class="res" id="meres" aria-live="polite"></div>
-  <p>With w = 0.5 the RNN’s slope falls below 1% of its start by step 8. Push w up towards 1 and the memory lasts longer, but past 1 the hidden state saturates near ±1, where tanh is flat, and the slope collapses again: the RNN has a narrow band of good weights, and a trained network with many units rarely stays in it. The LSTM’s memory multiplies by f alone, with no squashing: with f = 0.95 it keeps 1% of the slope for 90 steps, and the network can learn to set f close to 1 for exactly the things worth keeping.</p>'''))
+  <p>With w = 0.5 the RNN’s slope falls below 1% of its start by step 8. Push w up towards 1 and the memory lasts longer, but past 1 the hidden state saturates near ±1, where tanh is flat, and the slope collapses again: the RNN has a narrow band of good weights, and a trained network with many units rarely stays in it.</p>
+  <p>The LSTM’s memory multiplies by f alone, with no squashing: with f = 0.95 it keeps 1% of the slope for 90 steps, and the network can learn to set f close to 1 for exactly the things worth keeping.</p>'''))
 
 S.append(dict(id="vanish", toc="Vanishing in time", h2="Why plain RNNs forget: slopes vanish through time", body=f'''
   <p>The slope from step 3 back to the input at step 1 is a product, one factor per step, by the chain rule of Lesson 3:</p>
@@ -71,7 +72,8 @@ S.append(dict(id="lstm", toc="The LSTM", h2="The LSTM: a memory with gates", bod
    <li>c<sub>t</sub> = f × c<sub>t−1</sub> + i × g, and h<sub>t</sub> = o × tanh(c<sub>t</sub>).</li>
   </ul>
   {STEP}
-  <p>The key is the first term, f × c<sub>t−1</sub>: the memory passes from step to step by a multiplication and an addition, with no squashing in between. When the network learns f ≈ 1 for something worth keeping, the slope flows back almost unchanged, which is exactly what the lab showed. The price is four layers instead of one: here each symbol enters as 8 numbers from the embedding and there are 64 memory units, so the plain RNN layer has 64 × 8 input weights, 64 × 64 memory weights and two sets of 64 biases, 4,736 in all, and the LSTM layer four times as many, 18,944.</p>
+  <p>The key is the first term, f × c<sub>t−1</sub>: the memory passes from step to step by a multiplication and an addition, with no squashing in between. When the network learns f ≈ 1 for something worth keeping, the slope flows back almost unchanged, which is exactly what the lab showed.</p>
+  <p>The price is four layers instead of one: here each symbol enters as 8 numbers from the embedding and there are 64 memory units, so the plain RNN layer has 64 × 8 input weights, 64 × 64 memory weights and two sets of 64 biases, 4,736 in all, and the LSTM layer four times as many, 18,944.</p>
   {quizbox("q3")}'''))
 
 S.append(dict(id="memory", toc="Measured", h2="The memory test, measured", body='''
@@ -93,7 +95,8 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: memory that does no
    <tr><td>a 400-step sequence at once</td><td>1.2 to 2.1 ms</td><td>0.67 to 1.05 ms</td></tr>
    <tr><td>memory carried between steps</td><td>64 numbers</td><td>128 numbers (h and c)</td></tr>
   </tbody></table></div>
-  <p>This is why recurrent networks suit small devices that listen all day: the memory is a fixed 64 or 128 numbers whether the stream has run for a second or a week, and each new sample costs a few microseconds. Time grows only in proportion to the length. One surprise: for whole sequences PyTorch’s LSTM was faster than its plain RNN, because the library has a specially tuned routine for it. How a layer is implemented can matter more than its textbook cost, so measure. Times on a microcontroller will differ; run the notebook’s timing cell there.</p>
+  <p>This is why recurrent networks suit small devices that listen all day: the memory is a fixed 64 or 128 numbers whether the stream has run for a second or a week, and each new sample costs a few microseconds. Time grows only in proportion to the length.</p>
+  <p>One surprise: for whole sequences PyTorch’s LSTM was faster than its plain RNN, because the library has a specially tuned routine for it. How a layer is implemented can matter more than its textbook cost, so measure. Times on a microcontroller will differ; run the notebook’s timing cell there.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where recurrent networks still run", body='''
@@ -105,7 +108,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where recurrent networks still
   </div>'''))
 
 S.append(dict(id="gru", toc="GRUs and both directions", num=False, fold=True, h2="GRUs and bidirectional RNNs", body='''
-  <p>The gated recurrent unit, GRU, merges the LSTM’s forget and input gates into one update gate and drops the separate cell state: three layers instead of four, often about as good. A bidirectional RNN runs one RNN forwards and another backwards over the sequence and joins their hidden states, so every step knows both what came before and what comes after. That helps for tagging a finished sentence, and is impossible for live streams, where the future has not arrived yet.</p>'''))
+  <p>The gated recurrent unit, GRU, merges the LSTM’s forget and input gates into one update gate and drops the separate cell state: three layers instead of four, often about as good.</p>
+  <p>A bidirectional RNN runs one RNN forwards and another backwards over the sequence and joins their hidden states, so every step knows both what came before and what comes after. That helps for tagging a finished sentence, and is impossible for live streams, where the future has not arrived yet.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–2 · sequences, and an RNN by hand", ["seq", "rnn"]),
          ("Memory", "Sections 3–4 · the memory lab, and why slopes vanish through time", ["lab", "vanish"]),

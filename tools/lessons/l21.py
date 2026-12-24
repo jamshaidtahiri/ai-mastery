@@ -78,7 +78,8 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: when the framework 
    <tr><td>PyTorch, 4 threads</td><td>16 to 17 µs</td><td>73 to 80 µs</td></tr>
    <tr><td>NumPy, same maths</td><td>9 to 11 µs</td><td>108 to 144 µs</td></tr>
   </tbody></table></div>
-  <p>For one input at a time, plain NumPy is faster here: PyTorch spends a few microseconds per operation deciding what to do, and the maths is too small to hide that. More threads do not help a single input either. With a batch of 64, PyTorch’s four threads pay off and it is the fastest. The lesson for small devices: a framework’s overhead matters most for small models called one input at a time, such as a controller running every few milliseconds, and there an export to a lean runtime (Stage 12) or plain arrays can win. A small board will give different numbers, and the ranking can change, so run the notebook’s timing cell there before deciding.</p>
+  <p>For one input at a time, plain NumPy is faster here: PyTorch spends a few microseconds per operation deciding what to do, and the maths is too small to hide that. More threads do not help a single input either. With a batch of 64, PyTorch’s four threads pay off and it is the fastest.</p>
+  <p>The lesson for small devices: a framework’s overhead matters most for small models called one input at a time, such as a controller running every few milliseconds, and there an export to a lean runtime (Stage 12) or plain arrays can win. A small board will give different numbers, and the ranking can change, so run the notebook’s timing cell there before deciding.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where PyTorch runs", body='''
@@ -90,7 +91,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where PyTorch runs", body='''
   </div>'''))
 
 S.append(dict(id="devices", toc="GPUs and other devices", num=False, fold=True, h2="The same code on a GPU", body='''
-  <p>Every tensor lives on a device. <code>model.to("cuda")</code> and <code>x.to("cuda")</code> move them to an NVIDIA GPU; on a Mac it is <code>"mps"</code>. The rest of the code does not change. Both tensors in an operation must be on the same device, or PyTorch stops with an error, the third common error after shapes and dtypes. For small networks like this lesson’s, copying data to a GPU can cost more than the GPU saves; GPUs pay off for big matrices and big batches.</p>'''))
+  <p>Every tensor lives on a device. <code>model.to("cuda")</code> and <code>x.to("cuda")</code> move them to an NVIDIA GPU; on a Mac it is <code>"mps"</code>. The rest of the code does not change.</p>
+  <p>Both tensors in an operation must be on the same device, or PyTorch stops with an error, the third common error after shapes and dtypes. For small networks like this lesson’s, copying data to a GPU can cost more than the GPU saves; GPUs pay off for big matrices and big batches.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–2 · why a framework, tensors and shapes", ["why", "tensors"]),
          ("Shapes", "Section 3 · the two shape rules and the shape lab", ["shapes"]),

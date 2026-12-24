@@ -43,7 +43,8 @@ S.append(dict(id="backtrack", toc="Backtracking", h2="Backtracking: choose, chec
    <li>F: 1 clashes with A, 2 with C and D, 3 fits. G: 1 clashes with B, 2 with C, 3 with F.</li>
    <li>G has no channel left. Go back to F: it has no other channel either, so go back to E, try its next channel, and carry on.</li>
   </ol>
-  <p>The mistake was made early. With A = 1, B = 1 and C = 2, drone G can only take 3 (its links to B and C), and drone F can also only take 3 (its links to A and C), but F and G are linked. Plain backtracking only finds this out at G, and then undoes the most recent choices first, so it takes many tries to get back to B. In total it tries <b>95</b> values and undoes <b>27</b> choices before it finds A1, B2, C3, D3, E2, F2, G1.</p>'''))
+  <p>The mistake was made early. With A = 1, B = 1 and C = 2, drone G can only take 3 (its links to B and C), and drone F can also only take 3 (its links to A and C), but F and G are linked.</p>
+  <p>Plain backtracking only finds this out at G, and then undoes the most recent choices first, so it takes many tries to get back to B. In total it tries <b>95</b> values and undoes <b>27</b> choices before it finds A1, B2, C3, D3, E2, F2, G1.</p>'''))
 
 STEP = stepper_html("fcsteps", "Worked example: forward checking, fewest channels first",
     "Under each drone: the channels it could still take. Each step picks the drone with the fewest left, gives it the first one, and crosses that channel off its neighbours. Press Play, or use Back and Next.",
@@ -98,7 +99,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where constraint solvers work 
   </div>'''))
 
 S.append(dict(id="local", toc="Local search", num=False, fold=True, h2="Local search: start anywhere, repair conflicts", body='''
-  <p>For huge problems, give every variable a value at random, then repeat: pick a variable that breaks a rule and change it to the value that breaks the fewest rules. This <b>min-conflicts</b> method keeps no search tree at all, so it uses almost no memory, and it often solves very large scheduling problems in a few hundred repairs. It cannot prove that no solution exists, which backtracking can: if every channel list empties at the top level, the problem has no answer.</p>
+  <p>For huge problems, give every variable a value at random, then repeat: pick a variable that breaks a rule and change it to the value that breaks the fewest rules.</p>
+  <p>This <b>min-conflicts</b> method keeps no search tree at all, so it uses almost no memory, and it often solves very large scheduling problems in a few hundred repairs. It cannot prove that no solution exists, which backtracking can: if every channel list empties at the top level, the problem has no answer.</p>
   <p>The notebook runs min-conflicts on the seven drones from five random starts: four finish within 14 repairs and one goes round in circles, which is why real versions restart from a fresh random plan or add a little randomness.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–2 · variables, domains, rules, then backtracking", ["csp", "backtrack"]),

@@ -65,7 +65,8 @@ S.append(dict(id="pca", toc="PCA", h2="Squeezing many numbers into few: PCA", bo
     <div class="res" id="pres" aria-live="polite"></div>
    </div>
   </div>
-  <p>The spread of the shadows (their variance) is largest, 19.40, at an angle of 44.7°: the direction (0.711, 0.703), almost “the average of the two thermometers”. At right angles, 134.7°, it is smallest, 0.40: the small disagreements between the two. Keeping only the first direction keeps 19.40 ÷ 19.80 = 98% of the spread with half the numbers. Each shadow is a dot product with the direction, the <a href="../01-vectors/#formulas">projection from Lesson 1</a>. The directions themselves are the <a href="{G}eigenvector">eigenvectors</a> of the data’s covariance matrix, which is how libraries find them in one step.</p>
+  <p>The spread of the shadows (their variance) is largest, 19.40, at an angle of 44.7°: the direction (0.711, 0.703), almost “the average of the two thermometers”. At right angles, 134.7°, it is smallest, 0.40: the small disagreements between the two.</p>
+  <p>Keeping only the first direction keeps 19.40 ÷ 19.80 = 98% of the spread with half the numbers. Each shadow is a dot product with the direction, the <a href="../01-vectors/#formulas">projection from Lesson 1</a>. The directions themselves are the <a href="{G}eigenvector">eigenvectors</a> of the data’s covariance matrix, which is how libraries find them in one step.</p>
   {quizbox("q3")}'''))
 
 S.append(dict(id="search", toc="Vector search", h2="From here to vector search", body=f'''

@@ -79,7 +79,8 @@
   <div class="ctl"><label for="mef">LSTM forget gate f</label><input id="mef" type="range" min="0.5" max="1" step="0.01" value="0.95"><output id="mefo">0.95</output></div>
   <svg id="me" class="fig2" viewBox="0 0 520 220" role="img" aria-label="Slope from step 1 to each later step, on a log scale, for an RNN and an LSTM cell"></svg>
   <div class="res" id="meres" aria-live="polite"></div>
-  <p>With w = 0.5 the RNN’s slope falls below 1% of its start by step 8. Push w up towards 1 and the memory lasts longer, but past 1 the hidden state saturates near ±1, where tanh is flat, and the slope collapses again: the RNN has a narrow band of good weights, and a trained network with many units rarely stays in it. The LSTM’s memory multiplies by f alone, with no squashing: with f = 0.95 it keeps 1% of the slope for 90 steps, and the network can learn to set f close to 1 for exactly the things worth keeping.</p>
+  <p>With w = 0.5 the RNN’s slope falls below 1% of its start by step 8. Push w up towards 1 and the memory lasts longer, but past 1 the hidden state saturates near ±1, where tanh is flat, and the slope collapses again: the RNN has a narrow band of good weights, and a trained network with many units rarely stays in it.</p>
+  <p>The LSTM’s memory multiplies by f alone, with no squashing: with f = 0.95 it keeps 1% of the slope for 90 steps, and the network can learn to set f close to 1 for exactly the things worth keeping.</p>
  </div>
 </section>
 <section class="band" id="vanish">
@@ -112,7 +113,8 @@
    <li>c<sub>t</sub> = f × c<sub>t−1</sub> + i × g, and h<sub>t</sub> = o × tanh(c<sub>t</sub>).</li>
   </ul>
   <div class="stepper" id="lstmsteps"><h3>Worked example: one LSTM step</h3><p>One number of memory. The cell memory from before is c = 0.8. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 230" role="img" aria-label="Step-through of an LSTM cell: forget, input and output gates updating the cell memory"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
-  <p>The key is the first term, f × c<sub>t−1</sub>: the memory passes from step to step by a multiplication and an addition, with no squashing in between. When the network learns f ≈ 1 for something worth keeping, the slope flows back almost unchanged, which is exactly what the lab showed. The price is four layers instead of one: here each symbol enters as 8 numbers from the embedding and there are 64 memory units, so the plain RNN layer has 64 × 8 input weights, 64 × 64 memory weights and two sets of 64 biases, 4,736 in all, and the LSTM layer four times as many, 18,944.</p>
+  <p>The key is the first term, f × c<sub>t−1</sub>: the memory passes from step to step by a multiplication and an addition, with no squashing in between. When the network learns f ≈ 1 for something worth keeping, the slope flows back almost unchanged, which is exactly what the lab showed.</p>
+  <p>The price is four layers instead of one: here each symbol enters as 8 numbers from the embedding and there are 64 memory units, so the plain RNN layer has 64 × 8 input weights, 64 × 64 memory weights and two sets of 64 biases, 4,736 in all, and the LSTM layer four times as many, 18,944.</p>
   <div class="quiz" data-quiz="q3"></div>
  </div>
 </section>
@@ -142,7 +144,8 @@
    <tr><td>a 400-step sequence at once</td><td>1.2 to 2.1 ms</td><td>0.67 to 1.05 ms</td></tr>
    <tr><td>memory carried between steps</td><td>64 numbers</td><td>128 numbers (h and c)</td></tr>
   </tbody></table></div>
-  <p>This is why recurrent networks suit small devices that listen all day: the memory is a fixed 64 or 128 numbers whether the stream has run for a second or a week, and each new sample costs a few microseconds. Time grows only in proportion to the length. One surprise: for whole sequences PyTorch’s LSTM was faster than its plain RNN, because the library has a specially tuned routine for it. How a layer is implemented can matter more than its textbook cost, so measure. Times on a microcontroller will differ; run the notebook’s timing cell there.</p>
+  <p>This is why recurrent networks suit small devices that listen all day: the memory is a fixed 64 or 128 numbers whether the stream has run for a second or a week, and each new sample costs a few microseconds. Time grows only in proportion to the length.</p>
+  <p>One surprise: for whole sequences PyTorch’s LSTM was faster than its plain RNN, because the library has a specially tuned routine for it. How a layer is implemented can matter more than its textbook cost, so measure. Times on a microcontroller will differ; run the notebook’s timing cell there.</p>
   </div>
  </div>
 </section>
@@ -160,7 +163,8 @@
 </section>
 <section class="band plane" id="gru">
  <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>GRUs and bidirectional RNNs</h2></summary>
-  <p>The gated recurrent unit, GRU, merges the LSTM’s forget and input gates into one update gate and drops the separate cell state: three layers instead of four, often about as good. A bidirectional RNN runs one RNN forwards and another backwards over the sequence and joins their hidden states, so every step knows both what came before and what comes after. That helps for tagging a finished sentence, and is impossible for live streams, where the future has not arrived yet.</p></details></div>
+  <p>The gated recurrent unit, GRU, merges the LSTM’s forget and input gates into one update gate and drops the separate cell state: three layers instead of four, often about as good.</p>
+  <p>A bidirectional RNN runs one RNN forwards and another backwards over the sequence and joins their hidden states, so every step knows both what came before and what comes after. That helps for tagging a finished sentence, and is impossible for live streams, where the future has not arrived yet.</p></details></div>
 </section>
 <section class="band" id="quiz">
  <div class="wrap">

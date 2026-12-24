@@ -98,7 +98,8 @@ STEPS = stepper_html("toolsteps", "Worked example: one tool call, start to finis
     "Step-through of a tool call: tools described, model asks for a call, program checks and runs it, result goes back, model answers", "0 0 440 300")
 
 S.append(dict(id="tools", toc="Tool calls", h2="Tool calls: letting the model act", body=f'''
-  <p>A model cannot read a sensor or a database by itself. A <a href="{G}tool-call">tool call</a> lets it ask your program to. You describe each tool, a name, what it does and its arguments as a JSON schema, in the system part of the prompt. When the model wants one, it writes the call in a fixed format instead of an answer. Your program checks the call, runs the tool, and adds the result to the conversation. The model then answers with the facts in front of it.</p>
+  <p>A model cannot read a sensor or a database by itself. A <a href="{G}tool-call">tool call</a> lets it ask your program to. You describe each tool, a name, what it does and its arguments as a JSON schema, in the system part of the prompt.</p>
+  <p>When the model wants one, it writes the call in a fixed format instead of an answer. Your program checks the call, runs the tool, and adds the result to the conversation. The model then answers with the facts in front of it.</p>
   <p>Qwen3’s template lists the tools inside <code>&lt;tools&gt;</code> tags, asks for each call as JSON with a name and arguments inside <code>&lt;tool_call&gt;</code> tags, and wraps each result in <code>&lt;tool_response&gt;</code> tags in the next turn.</p>
   {STEPS}
   <h3>The rules that keep tools safe</h3>

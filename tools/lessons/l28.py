@@ -85,7 +85,8 @@ S.append(dict(id="memory", toc="The memory test again", h2="The memory test, sol
    <li>Gap 40, β = 10: e¹⁰ = 22,026, so the weight is 22,026 ÷ (22,026 + 39) = <b>0.998</b>.</li>
    <li>Gap 400, β = 10: 22,026 ÷ (22,026 + 399) = <b>0.982</b>. With β = 20 it rounds to 1.000.</li>
   </ul>
-  <p>That route was set by hand, in the notebook, to show it exists. Does training find it? On the course machine, one trained attention layer (width 32, learned positions, the same data and optimiser as Lesson 27) was at 100% on the test sequences by the first check, after 250 steps, for gaps of 10, 40 and 100, and by 500 steps for a gap of 400. It put an average weight of 1.000 on step 1. Where the LSTM needed thousands of steps for a gap of 20 and failed at 40, attention found the direct route almost at once.</p>'''))
+  <p>That route was set by hand, in the notebook, to show it exists. Does training find it? On the course machine, one trained attention layer (width 32, learned positions, the same data and optimiser as Lesson 27) was at 100% on the test sequences by the first check, after 250 steps, for gaps of 10, 40 and 100, and by 500 steps for a gap of 400.</p>
+  <p>It put an average weight of 1.000 on step 1. Where the LSTM needed thousands of steps for a gap of 20 and failed at 40, attention found the direct route almost at once.</p>'''))
 
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the price is n²", body='''
   <div class="note edge">
@@ -96,7 +97,10 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the price is n²", 
    <tr><td>1,024</td><td>16 to 21 ms</td><td>4 MB</td><td>37 to 52 µs</td></tr>
    <tr><td>4,096</td><td>357 to 545 ms</td><td>64 MB</td><td>306 to 378 µs</td></tr>
   </tbody></table></div>
-  <p>Every step compares with every step, so four times the length is sixteen times the arithmetic and the memory. Measured, going from 1,024 to 4,096 steps took 17 to 34 times as long: at least the sixteen-fold arithmetic, and more when the shared machine was busy moving the 64 MB score matrix through memory. An RNN’s memory stayed at 64 numbers however long the stream; attention must keep every step it may look back at. When text is generated one step at a time, only the new step’s query is needed against the stored keys and values: one row of scores, so the arithmetic grows only in proportion to n. Measured, one query took 11 to 16 µs at 64 steps and 37 to 52 µs at 1,024, where fixed overhead outweighs the arithmetic, then 306 to 378 µs at 4,096, about 8 times as long for 4 times the length. The likely reason is memory, not arithmetic: at 4,096 steps the stored keys and values take 2 MB, the size of this machine’s cache for each core, so they start coming from slower memory. Storing those keys and values is the KV cache of Lesson 35, and its size is what limits long contexts on small devices. Run the notebook’s timing cell on your own machine.</p>
+  <p>Every step compares with every step, so four times the length is sixteen times the arithmetic and the memory. Measured, going from 1,024 to 4,096 steps took 17 to 34 times as long: at least the sixteen-fold arithmetic, and more when the shared machine was busy moving the 64 MB score matrix through memory.</p>
+  <p>An RNN’s memory stayed at 64 numbers however long the stream; attention must keep every step it may look back at. When text is generated one step at a time, only the new step’s query is needed against the stored keys and values: one row of scores, so the arithmetic grows only in proportion to n.</p>
+  <p>Measured, one query took 11 to 16 µs at 64 steps and 37 to 52 µs at 1,024, where fixed overhead outweighs the arithmetic, then 306 to 378 µs at 4,096, about 8 times as long for 4 times the length.</p>
+  <p>The likely reason is memory, not arithmetic: at 4,096 steps the stored keys and values take 2 MB, the size of this machine’s cache for each core, so they start coming from slower memory. Storing those keys and values is the KV cache of Lesson 35, and its size is what limits long contexts on small devices. Run the notebook’s timing cell on your own machine.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where attention works", body='''
@@ -108,7 +112,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where attention works", body='
   </div>'''))
 
 S.append(dict(id="kinds", toc="Other attention", num=False, fold=True, h2="Cross-attention and cheaper attention", body='''
-  <p>In cross-attention the queries come from one sequence and the keys and values from another: a translator’s output words query the source sentence, or a captioner’s words query image patches. To tame the n² cost, many variants exist: attention only within a sliding window of nearby steps, a few global steps that see everything, and methods that compute exactly the same result in small tiles so the full score matrix is never stored (FlashAttention). The last one changes memory and speed, not the answer.</p>'''))
+  <p>In cross-attention the queries come from one sequence and the keys and values from another: a translator’s output words query the source sentence, or a captioner’s words query image patches.</p>
+  <p>To tame the n² cost, many variants exist: attention only within a sliding window of nearby steps, a few global steps that see everything, and methods that compute exactly the same result in small tiles so the full score matrix is never stored (FlashAttention). The last one changes memory and speed, not the answer.</p>'''))
 
 ROUTE = [("The idea", "Sections 1–2 · why look back directly, and query, key, value by hand", ["why", "qkv"]),
          ("Get a feel", "Sections 3–4 · the attention lab, and why scores are divided by √d", ["lab", "scale"]),

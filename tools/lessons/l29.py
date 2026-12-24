@@ -38,7 +38,8 @@ S.append(dict(id="spectro", toc="Spectrograms", h2="A spectrogram: pitches over 
   {quizbox("q1")}'''))
 
 S.append(dict(id="mel", toc="Mel and log", h2="Mel bands and logs: hearing like a person", body=f'''
-  <p>Two more steps make the picture match human hearing. People hear pitch on a stretched scale: a step of 100 Hz sounds much bigger low down than high up, so the first 500 Hz sound about as wide a range as the whole stretch from 2,000 to 4,000 Hz. The <a href="{G}mel-spectrogram">mel scale</a> captures this, and 40 overlapping mel bands replace the 129 even frequency bins: narrow bands at the bottom, wide ones at the top. Then take the log of each band’s energy, because loudness is heard in ratios too.</p>
+  <p>Two more steps make the picture match human hearing. People hear pitch on a stretched scale: a step of 100 Hz sounds much bigger low down than high up, so the first 500 Hz sound about as wide a range as the whole stretch from 2,000 to 4,000 Hz.</p>
+  <p>The <a href="{G}mel-spectrogram">mel scale</a> captures this, and 40 overlapping mel bands replace the 129 even frequency bins: narrow bands at the bottom, wide ones at the top. Then take the log of each band’s energy, because loudness is heard in ratios too.</p>
   <ul class="work">
    <li>Mel of a frequency f: 2,595 × log₁₀(1 + f ÷ 700).</li>
    <li>0 to 500 Hz spans <b>607</b> mel; 2,000 to 4,000 Hz spans <b>625</b> mel. So the lowest 500 Hz get about as many bands as the top 2,000 Hz.</li>
@@ -61,7 +62,8 @@ S.append(dict(id="model", toc="A spoken-digit reader", h2="A CNN reads spectrogr
    <tr><td>plain training</td><td>64.0%</td><td>75.2%</td><td>37.8%</td><td>81.6%</td><td>88.8%</td><td>81.6%</td><td>71.5%</td></tr>
    <tr><td>with masking and shifts</td><td>59.4%</td><td>63.8%</td><td>65.6%</td><td>73.8%</td><td>86.6%</td><td>70.6%</td><td>70.0%</td></tr>
   </tbody></table></div>
-  <p>A new voice drops accuracy from 98% to between 38% and 89%. Five voices are not enough to learn what a “three” sounds like in general; the network has learned these five people. Masking random stripes of the spectrogram and shifting it in time, the usual speech augmentation, rescued one voice (lucas, 38% to 66%) and hurt others, with no gain on average. Augmentation reshuffles the voices it has; it does not invent new ones. The real cure is data from many speakers, which is why open speech datasets such as Common Voice (CC0) and LibriSpeech (CC BY 4.0) hold thousands of voices. For any speech system the rule is the same as Lesson 9’s: test on people who were not in training.</p>
+  <p>A new voice drops accuracy from 98% to between 38% and 89%. Five voices are not enough to learn what a “three” sounds like in general; the network has learned these five people. Masking random stripes of the spectrogram and shifting it in time, the usual speech augmentation, rescued one voice (lucas, 38% to 66%) and hurt others, with no gain on average.</p>
+  <p>Augmentation reshuffles the voices it has; it does not invent new ones. The real cure is data from many speakers, which is why open speech datasets such as Common Voice (CC0) and LibriSpeech (CC BY 4.0) hold thousands of voices. For any speech system the rule is the same as Lesson 9’s: test on people who were not in training.</p>
   {quizbox("q2")}'''))
 
 STEP = stepper_html("ctcsteps", "Worked example: reading a word with CTC",
@@ -70,7 +72,9 @@ STEP = stepper_html("ctcsteps", "Worked example: reading a word with CTC",
 S.append(dict(id="ctc", toc="From words to sentences", h2="From one word to whole sentences: CTC", body=f'''
   <p>Reading a single digit is classification. Real speech is a stream of letters or word pieces with no marks for where each one starts. A recogniser that outputs one symbol for every 10 ms frame needs a way to turn “sssseeeeevvvveeennn” into “seven”. <a href="{G}ctc">Connectionist temporal classification</a>, CTC, does it with one extra symbol, the blank “–”, and a rule: merge repeated symbols, then drop the blanks.</p>
   {STEP}
-  <p>For training, the network does not need to know where each letter is. CTC adds up the probability of every frame-by-frame path that collapses to the right answer: for the two letters “ab” over 3 frames there are 5 such paths, over 4 frames 15, and a clever recursion counts them all quickly. Open recognisers you can run offline build on these ideas: Vosk, whose code is Apache-2.0, uses compact models made for small devices, and OpenAI’s Whisper models, released with their code under the MIT licence, use attention (Lesson 28) to write text from the spectrogram, and run on a laptop through the open whisper.cpp project. A newer family built for live, streaming use is <a href="https://github.com/moonshine-ai/moonshine">Moonshine</a>: its code and models are MIT-licensed (a few older non-English models are not), and its makers report higher accuracy than Whisper Large V3 on a public English leaderboard. Treat that as their claim, for English; for Urdu or any other language, the only test that counts is your own recordings.</p>
+  <p>For training, the network does not need to know where each letter is. CTC adds up the probability of every frame-by-frame path that collapses to the right answer: for the two letters “ab” over 3 frames there are 5 such paths, over 4 frames 15, and a clever recursion counts them all quickly.</p>
+  <p>Open recognisers you can run offline build on these ideas: Vosk, whose code is Apache-2.0, uses compact models made for small devices, and OpenAI’s Whisper models, released with their code under the MIT licence, use attention (Lesson 28) to write text from the spectrogram, and run on a laptop through the open whisper.cpp project.</p>
+  <p>A newer family built for live, streaming use is <a href="https://github.com/moonshine-ai/moonshine">Moonshine</a>: its code and models are MIT-licensed (a few older non-English models are not), and its makers report higher accuracy than Whisper Large V3 on a public English leaderboard. Treat that as their claim, for English; for Urdu or any other language, the only test that counts is your own recordings.</p>
   {quizbox("q3")}'''))
 
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: a thousand times faster than speech", body='''
@@ -81,7 +85,8 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: a thousand times fa
    <tr><td>reading one clip</td><td>0.63 to 0.93 ms</td><td>0.35 to 0.50 ms</td></tr>
    <tr><td>reading 300 clips at once</td><td>190 to 317 ms</td><td>74 to 99 ms</td></tr>
   </tbody></table></div>
-  <p>One second of speech costs about 1 ms here, about a thousand times faster than it is spoken. The file is 123 KB; in int8 (Lesson 23) the 30,058 weights would take about 30 KB, small enough for the flash memory of a microcontroller. That is why “say a command” works on tiny devices with no network: a small keyword model listens all the time, and a larger recogniser, if there is one, wakes only when needed. A small board will be slower than this machine, so run the notebook’s timing cell there; and remember the accuracy on new voices, which no amount of speed fixes.</p>
+  <p>One second of speech costs about 1 ms here, about a thousand times faster than it is spoken. The file is 123 KB; in int8 (Lesson 23) the 30,058 weights would take about 30 KB, small enough for the flash memory of a microcontroller.</p>
+  <p>That is why “say a command” works on tiny devices with no network: a small keyword model listens all the time, and a larger recogniser, if there is one, wakes only when needed. A small board will be slower than this machine, so run the notebook’s timing cell there; and remember the accuracy on new voices, which no amount of speed fixes.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where offline speech helps", body='''
@@ -93,7 +98,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where offline speech helps", b
   </div>'''))
 
 S.append(dict(id="mfcc", toc="Other features", num=False, fold=True, h2="MFCCs, and models that hear raw sound", body='''
-  <p>Older systems compressed the log-mel bands further with a cosine transform into 13 or so mel-frequency cepstral coefficients, MFCCs, which roughly separate the shape of the mouth from the pitch of the voice. They remain common on very small devices. At the other end, models such as wav2vec 2.0 learn their own features from the raw wave, pretrained on many hours of unlabelled speech, and then need far fewer labelled examples, which is one way round the few-speakers problem of section 5.</p>'''))
+  <p>Older systems compressed the log-mel bands further with a cosine transform into 13 or so mel-frequency cepstral coefficients, MFCCs, which roughly separate the shape of the mouth from the pitch of the voice. They remain common on very small devices.</p>
+  <p>At the other end, models such as wav2vec 2.0 learn their own features from the raw wave, pretrained on many hours of unlabelled speech, and then need far fewer labelled examples, which is one way round the few-speakers problem of section 5.</p>'''))
 
 ROUTE = [("The sound", "Sections 1–3 · samples, spectrograms and mel bands", ["sound", "spectro", "mel"]),
          ("See it", "Section 4 · real spoken digits", ["lab"]),
@@ -198,7 +204,7 @@ LESSON = dict(
     sections=S, route=ROUTE, quiz=QUIZ, js=[CTC, LAB], browser=False,
     notebook="lesson-29-speech-recognition.ipynb",
     nb_intro="Now type it yourself. The notebook downloads the Free Spoken Digit Dataset once, checks where a tone lands in a spectrogram, builds log-mel features in NumPy, trains the CNN on the official split, holds out each speaker in turn, tries masking and shifting, decodes CTC by hand, and times features and model on your machine.",
-    nb_note="This notebook needs PyTorch, NumPy and SciPy, so it runs in Colab or on your own computer, not in the in-browser lab. Its first run downloads the Free Spoken Digit Dataset, about 16 MB, released under CC BY-SA 4.0; copy the <code>fsdd</code> folder it makes to an offline machine and the notebook needs no internet there. All the training together takes about five minutes on a laptop processor. For a CPU-only PyTorch, which is much smaller, add <code>--index-url https://download.pytorch.org/whl/cpu</code> when you install torch.",
+    nb_note="This notebook needs PyTorch, NumPy and SciPy, so run it in Colab or on your own computer, not the in-browser lab. Its first run downloads the Free Spoken Digit Dataset, about 16 MB, released under CC BY-SA 4.0; copy the <code>fsdd</code> folder it makes to an offline machine and the notebook needs no internet there. All the training together takes about five minutes on a laptop processor. For a smaller, CPU-only PyTorch, add <code>--index-url https://download.pytorch.org/whl/cpu</code> when you install torch.",
     pip="torch numpy scipy matplotlib jupyterlab", nb_setup_md=SETUP_MD, nb_setup=SETUP,
     keyterms=[("sample-rate", "sample rate"), ("spectrogram", "spectrogram"), ("mel-spectrogram", "mel spectrogram"), ("ctc", "CTC"), ("keyword-spotting", "keyword spotting")],
     prev=("Lesson 28 · Attention from scratch", "Look back directly.", "../28-attention/"),

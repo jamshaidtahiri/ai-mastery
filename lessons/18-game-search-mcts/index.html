@@ -96,7 +96,8 @@
  <div class="wrap">
   <h2>5 · When the tree is too big: cut it off and estimate</h2>
 
-  <p>Chess programs cannot search to the end. They search to a fixed depth, say 20 half-moves with heavy pruning, and score the positions there with an <a href="../../glossary/#evaluation-function">evaluation function</a>: a quick guess of who is better. The classic guess counts material: queen 9, rook 5, bishop and knight 3, pawn 1, then adds points for safe kings and active pieces. Modern open engines such as Stockfish use alpha-beta with a small neural network as the evaluation, and run on an ordinary laptop.</p>
+  <p>Chess programs cannot search to the end. They search to a fixed depth, say 20 half-moves with heavy pruning, and score the positions there with an <a href="../../glossary/#evaluation-function">evaluation function</a>: a quick guess of who is better.</p>
+  <p>The classic guess counts material: queen 9, rook 5, bishop and knight 3, pawn 1, then adds points for safe kings and active pieces. Modern open engines such as Stockfish use alpha-beta with a small neural network as the evaluation, and run on an ordinary laptop.</p>
   <p>An evaluation function is the game version of Lesson 15’s heuristic: a fast estimate standing in for a search you cannot afford. And like a heuristic, its quality decides how strong the whole player is.</p>
  </div>
 </section>
@@ -138,7 +139,8 @@
 </section>
 <section class="band" id="chance">
  <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Games with dice: expectimax</h2></summary>
-  <p>In backgammon, dice decide what moves are possible. Add a third kind of node, <b>chance</b>, between the players’ turns. Its value is the average of its children, weighted by their probabilities: the expected value from Lesson 5. If a roll gives a score of 8 with chance 1/6 and 2 with chance 5/6, the chance node is worth 8 × 1/6 + 2 × 5/6 = 3. Searching with max, min and average nodes is called <b>expectimax</b>. MCTS handles chance with no change at all: its random playouts simply roll the dice.</p></details></div>
+  <p>In backgammon, dice decide what moves are possible. Add a third kind of node, <b>chance</b>, between the players’ turns. Its value is the average of its children, weighted by their probabilities: the expected value from Lesson 5.</p>
+  <p>If a roll gives a score of 8 with chance 1/6 and 2 with chance 5/6, the chance node is worth 8 × 1/6 + 2 × 5/6 = 3. Searching with max, min and average nodes is called <b>expectimax</b>. MCTS handles chance with no change at all: its random playouts simply roll the dice.</p></details></div>
 </section>
 <section class="band plane" id="quiz">
  <div class="wrap">

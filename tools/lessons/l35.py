@@ -103,7 +103,8 @@ S.append(dict(id="kv", toc="The KV cache", h2="The key-value cache", body=f'''
    <li><b>Reading against writing:</b> a 120-character prompt took {rng(FL["f16"]["pp_ms"], 1)} ms in one batch, about 0.05 ms a character; writing took about 0.28 ms a character. That is why a long prompt appears quickly and the answer arrives one token at a time.</li>
   </ul>
   <h3>What it costs</h3>
-  <p>The cache holds a key and a value per position, per layer, per key-value head. For our model llama.cpp reported {R["kv_f16_mib"]:.2f} MiB for {R["kv_cells"]} positions in 16-bit, which is 2 × 4 layers × 128 numbers × 2 bytes per position. It can store the cache in Q8_0 too: {R["kv_q8_mib"]:.2f} MiB, and the loss went from {R["kv_f16"]:.4f} to {R["kv_q8_0"]:.4f}. For Qwen3-0.6B the cache is 112 KiB a token in 16-bit, 3.5 GiB at its full 32,768 tokens: on a small machine, the window you allow decides the memory as much as the weights do.</p>
+  <p>The cache holds a key and a value per position, per layer, per key-value head. For our model llama.cpp reported {R["kv_f16_mib"]:.2f} MiB for {R["kv_cells"]} positions in 16-bit, which is 2 × 4 layers × 128 numbers × 2 bytes per position.</p>
+  <p>It can store the cache in Q8_0 too: {R["kv_q8_mib"]:.2f} MiB, and the loss went from {R["kv_f16"]:.4f} to {R["kv_q8_0"]:.4f}. For Qwen3-0.6B the cache is 112 KiB a token in 16-bit, 3.5 GiB at its full 32,768 tokens: on a small machine, the window you allow decides the memory as much as the weights do.</p>
   {quizbox("q2")}
 '''))
 
@@ -137,7 +138,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where local inference is used"
 '''))
 
 S.append(dict(id="further", toc="Bytes on disk", num=False, fold=True, h2="Why the bits add up the way they do", body=f'''
-  <p>Our Q4_0 file holds 24 matrices in Q4_0 at 4.5 bits, the token table in Q8_0 at 8.5 bits, four down matrices in F16 at 16 bits and nine norm vectors in F32 at 32 bits, plus 4,288 bytes of header, metadata and padding, and a few bytes more that start each tensor on a 32-byte boundary: {FL["q4_0"]["bytes"]:,} bytes on disk in all. On a real model, almost all the bytes are the big matrices, so the file size is very close to weights × bits ÷ 8.</p>
+  <p>Our Q4_0 file holds 24 matrices in Q4_0 at 4.5 bits, the token table in Q8_0 at 8.5 bits, four down matrices in F16 at 16 bits and nine norm vectors in F32 at 32 bits, plus 4,288 bytes of header, metadata and padding, and a few bytes more that start each tensor on a 32-byte boundary: {FL["q4_0"]["bytes"]:,} bytes on disk in all.</p>
+  <p>On a real model, almost all the bytes are the big matrices, so the file size is very close to weights × bits ÷ 8.</p>
 '''))
 
 ROUTE = [("The idea", "Sections 1–3 · running locally, the GGUF file, block formats", ["why", "gguf", "blocks"]),

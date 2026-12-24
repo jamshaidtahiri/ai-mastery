@@ -89,7 +89,8 @@ S.append(dict(id="fails", toc="Where it fails", h2="Where the reader fails, and 
   <p>We trained the reader for {N["seconds"] // 60} more minutes with noise added to half of each batch. At noise 0.1 it now reads {pc(N["n01"]["exact"])} exactly instead of {pc(C["n01"]["exact"], 1)}. The price was small: clean pictures fell from {pc(C["same"]["exact"], 1)} to {pc(N["same"]["exact"], 1)}. The new font did not improve, because noise was not its problem; it needs pictures in more fonts.</p>
   <h3>Fix 2: know when not to trust it</h3>
   <p>On a picture of pure noise, the clean-trained reader writes things like <code>{C["noise_pic"][0]}</code>. The noise-trained one writes something worse, because it looks real: <code>{N["noise_pic"][1]}</code>, <code>{N["noise_pic"][7]}</code>. It never learned to say “there is no text here”. Large VLMs do the same when they describe things that are not in the picture; it is called <a href="{G}hallucination">hallucination</a>.</p>
-  <p>A cheap guard is the model’s own confidence. Each character comes with a probability. If any character of a reading is below 0.7, send it to a person. On the noise-trained reader this rule flagged all 200 pure-noise pictures we tried, {pc(CF["clean_wrong_flagged"])} of its wrong readings of clean labels, and only {pc(CF["clean_right_flagged"])} of its right ones. It cannot catch a confident mistake, so for anything that matters, check the reading against something else: a list of known part numbers, or a checksum on a serial number.</p>
+  <p>A cheap guard is the model’s own confidence. Each character comes with a probability. If any character of a reading is below 0.7, send it to a person. On the noise-trained reader this rule flagged all 200 pure-noise pictures we tried, {pc(CF["clean_wrong_flagged"])} of its wrong readings of clean labels, and only {pc(CF["clean_right_flagged"])} of its right ones.</p>
+  <p>It cannot catch a confident mistake, so for anything that matters, check the reading against something else: a list of known part numbers, or a checksum on a serial number.</p>
   {quizbox("q2")}
 '''))
 
@@ -100,7 +101,8 @@ S.append(dict(id="real", toc="Real open models", h2="Real open models: what goes
    <li><b>Classic OCR engines.</b> <a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a> (Apache-2.0) has used an LSTM line reader since version 4. It is small, fast, runs on a CPU and has no language model to make things up, but it expects clean printed text laid out in lines.</li>
    <li><b>Small open-weight VLMs.</b> The LLaVA recipe of this page, built with an open vision encoder and an open language model. They can read messy labels and answer questions about a page, but they need far more memory, and they can hallucinate.</li>
   </ul>
-  <p>When weights can be downloaded, this section will report, on the same test pictures and on the course machine: exact readings and CER on clean, new-font and noisy labels; what each writes on a blank and a pure-noise picture; time per label; and memory, at full precision and quantised as in <a href="{L23}">Lesson 23</a>. Until then, the notebook’s section 5, “Adapt the reader to a new font”, shows how to adapt our own reader: 300 steps on a font it had never seen took it from 82% to 93% exact, while the old practice pictures fell from 95% to 85%.</p>
+  <p>When weights can be downloaded, this section will report, on the same test pictures and on the course machine: exact readings and CER on clean, new-font and noisy labels; what each writes on a blank and a pure-noise picture; time per label; and memory, at full precision and quantised as in <a href="{L23}">Lesson 23</a>.</p>
+  <p>Until then, the notebook’s section 5, “Adapt the reader to a new font”, shows how to adapt our own reader: 300 steps on a font it had never seen took it from 82% to 93% exact, while the old practice pictures fell from 95% to 85%.</p>
 '''))
 
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: reading on a small device", body=f'''
@@ -122,7 +124,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where reading machines are use
 '''))
 
 S.append(dict(id="further", toc="The language side helps", num=False, fold=True, h2="Why part labels are read better than codes", body=f'''
-  <p>On part labels the reader is wrong in {pc(1 - C["labels"]["exact"], 1)} of cases; on random codes in {pc(1 - C["codes"]["exact"], 1)}. Both are drawn the same way, so the difference is the language side. After “MOT” the only label word it knows is MOTOR, so the next two letters are nearly free; in a random code every letter must be seen. This is the same language model that, on pure noise, invents labels that look real. Its knowledge of what text usually says is a help on clear pictures and a danger on unclear ones.</p>
+  <p>On part labels the reader is wrong in {pc(1 - C["labels"]["exact"], 1)} of cases; on random codes in {pc(1 - C["codes"]["exact"], 1)}. Both are drawn the same way, so the difference is the language side. After “MOT” the only label word it knows is MOTOR, so the next two letters are nearly free; in a random code every letter must be seen.</p>
+  <p>This is the same language model that, on pure noise, invents labels that look real. Its knowledge of what text usually says is a help on clear pictures and a danger on unclear ones.</p>
 '''))
 
 ROUTE = [("The idea", "Sections 1–2 · pictures into words, how a VLM is built", ["why", "arch"]),

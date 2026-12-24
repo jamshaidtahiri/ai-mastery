@@ -78,7 +78,8 @@ S.append(dict(id="positions", toc="Positions", h2="Where am I? Telling the model
 '''))
 
 S.append(dict(id="rope", toc="RoPE lab", h2="Try it: rotary positions (RoPE)", body=f'''
-  <p>Today’s open models mostly use <a href="{G}rope">rotary position embedding</a>, RoPE. It adds nothing to the input. Instead it turns each pair of numbers in every query and key by an angle that grows with the position. A query at position m is turned by m × θ, a key at position n by n × θ. Their dot product then depends only on the gap m − n, because turning both by the same extra angle leaves the angle between them alone.</p>
+  <p>Today’s open models mostly use <a href="{G}rope">rotary position embedding</a>, RoPE. It adds nothing to the input. Instead it turns each pair of numbers in every query and key by an angle that grows with the position.</p>
+  <p>A query at position m is turned by m × θ, a key at position n by n × θ. Their dot product then depends only on the gap m − n, because turning both by the same extra angle leaves the angle between them alone.</p>
   <div class="ctl"><label for="rm">Query position m</label><input type="range" id="rm" min="0" max="20" step="1" value="3"><output id="rmo" class="num">3</output></div>
   <div class="ctl"><label for="rn">Key position n</label><input type="range" id="rn" min="0" max="20" step="1" value="1"><output id="rno" class="num">1</output></div>
   <div class="ctl"><label for="rt">Angle step θ</label><input type="range" id="rt" min="0.1" max="1.5" step="0.1" value="0.5"><output id="rto" class="num">0.5</output></div>
@@ -138,7 +139,8 @@ S.append(dict(id="config", toc="Reading a config", h2="Reading a real model’s 
 
 S.append(dict(id="hybrid", toc="Hybrid models", h2="Not attention in every layer any more", body='''
   <p>Many of the newest open models keep full attention in only some layers. The rest keep a fixed-size running state, updated word by word, in layers called Gated DeltaNet or Mamba-2. Qwen3.5-0.8B, for example, has 24 layers in six groups: three running-state layers, then one attention layer.</p>
-  <p>That running state is the RNN idea of Lesson 27 coming back, with the same trade. It costs the same memory however long the text, but a fixed-size state cannot keep every word, so a few attention layers stay to look back exactly. For a small machine it matters a lot: only the attention layers keep a growing store of keys and values, so here a quarter of the layers instead of all of them. Lesson 35 measures what that means for memory.</p>
+  <p>That running state is the RNN idea of Lesson 27 coming back, with the same trade. It costs the same memory however long the text, but a fixed-size state cannot keep every word, so a few attention layers stay to look back exactly.</p>
+  <p>For a small machine it matters a lot: only the attention layers keep a growing store of keys and values, so here a quarter of the layers instead of all of them. Lesson 35 measures what that means for memory.</p>
 '''))
 
 MODELS = models_table(["qwen3-0.6b", "qwen3.5-0.8b"])
@@ -167,7 +169,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where the transformer block wo
 '''))
 
 S.append(dict(id="shapes", toc="Three shapes", num=False, fold=True, h2="Encoder, decoder, or both", body='''
-  <p>The 2017 model has two stacks: an encoder that reads the whole input with no mask, and a decoder that writes with a causal mask and, in each block, an extra cross-attention layer that looks at the encoder’s output. Later models kept one half. Encoder-only models (BERT and its descendants) read and are used for search and labelling. Decoder-only models (the GPT line, Llama, Qwen, Gemma) write, and today they are the language models. Encoder-decoder models such as T5 and Whisper keep both, which suits tasks with a clear input and output, like translation and speech to text.</p>
+  <p>The 2017 model has two stacks: an encoder that reads the whole input with no mask, and a decoder that writes with a causal mask and, in each block, an extra cross-attention layer that looks at the encoder’s output. Later models kept one half.</p>
+  <p>Encoder-only models (BERT and its descendants) read and are used for search and labelling. Decoder-only models (the GPT line, Llama, Qwen, Gemma) write, and today they are the language models. Encoder-decoder models such as T5 and Whisper keep both, which suits tasks with a clear input and output, like translation and speech to text.</p>
 '''))
 
 ROUTE = [("The idea", "Sections 1–2 · the block’s four parts, residuals and norms by hand", ["why", "plumbing"]),

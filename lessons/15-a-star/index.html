@@ -67,7 +67,8 @@
   <div class="eq">f(n) = g(n) + h(n)</div>
   <p>f is the best total a route through n could possibly have. A* is uniform-cost search with the frontier ordered by f instead of g.</p>
   <div class="stepper" id="assteps"><h3>Worked example: A* on the drone map</h3><p>Each place on the frontier has f = g + h: minutes flown so far plus the estimate still to go. Take the lowest f each time. Solid red: done. Outlined: on the frontier, labelled with f. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 450 250" role="img" aria-label="Step-through of A* search from Depot to Clinic"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
-  <p>A* returns <b>D → B → F → H → C, 9 minutes</b>, the best route, and takes 5 places off the frontier where uniform cost took 6. The Market sits on the frontier with f = 5 + 6 = 11 the whole time. Since the goal was reached at 9, no route through the Market can win, and A* never looks beyond it. On a real road map with thousands of side streets, that is most of the work saved.</p>
+  <p>A* returns <b>D → B → F → H → C, 9 minutes</b>, the best route, and takes 5 places off the frontier where uniform cost took 6. The Market sits on the frontier with f = 5 + 6 = 11 the whole time.</p>
+  <p>Since the goal was reached at 9, no route through the Market can win, and A* never looks beyond it. On a real road map with thousands of side streets, that is most of the work saved.</p>
  </div>
 </section>
 <section class="band plane" id="admissible">
@@ -141,7 +142,8 @@
 <section class="band" id="proof">
  <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Why A* with an admissible estimate finds the cheapest path</h2></summary>
   <p>Let C* be the cost of the cheapest path to the goal. Suppose A* were about to take the goal off the frontier with a path that costs more than C*. Look at the cheapest path. Its first place that A* has not yet expanded, call it n, must be on the frontier, reached along the cheapest path, so g(n) is its true cost from the start.</p>
-  <p>Because h never overestimates, f(n) = g(n) + h(n) is at most the true cost of the cheapest path through n, which is C*. The goal’s entry has f = its path cost + 0, which is more than C*. A* always takes the lowest f, so it would take n first, then the next place on the cheapest path, and so on, until it reaches the goal along the cheapest path. So the first time the goal comes off the frontier, its cost is C*.</p></details></div>
+  <p>Because h never overestimates, f(n) = g(n) + h(n) is at most the true cost of the cheapest path through n, which is C*. The goal’s entry has f = its path cost + 0, which is more than C*.</p>
+  <p>A* always takes the lowest f, so it would take n first, then the next place on the cheapest path, and so on, until it reaches the goal along the cheapest path. So the first time the goal comes off the frontier, its cost is C*.</p></details></div>
 </section>
 <section class="band plane" id="quiz">
  <div class="wrap">
