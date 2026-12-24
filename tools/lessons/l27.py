@@ -265,3 +265,6 @@ TERMS = [
  dict(id="gradient-clipping", name="Gradient clipping", also="clip grad norm", defn="Scaling the slopes down whenever their overall size exceeds a limit, so one unlucky batch cannot throw the weights far off. Standard for recurrent networks and transformers.",
       phys="Every training step in the memory test clipped the slopes to an overall size of 1.0.", first=(F + "#vanish", "Lesson 27 · 4 Vanishing in time"), rel=["vanishing-gradient"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l27_yt.py"))

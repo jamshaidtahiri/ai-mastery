@@ -7,7 +7,7 @@ import html, json, re
 
 SITE = "https://jamshaidtahiri.github.io/ai-mastery/"
 REPO = "jamshaidtahiri/ai-mastery"
-VER = "22"   # asset cache version; bump with sed across *.html when site.css/site.js/lesson.* change
+VER = "23"   # asset cache version; bump with sed across *.html when site.css/site.js/lesson.* change
 
 LOGO = '''<svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg>'''
 MENU = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
@@ -73,9 +73,10 @@ def fold(kicker, title, body, h="h2"):
 
 def lesson_page(L):
     P = "../../"
-    paper = L.get("kind") == "paper"
-    who = "Paper walk-through" if paper else f'Lesson {L["num"]}'
-    unit = "walk-through" if paper else "lesson"
+    proj = L.get("kind") == "project"
+    paper = L.get("kind") == "paper" or proj
+    who = f'Stage {L["stage"]} project' if proj else "Paper walk-through" if paper else f'Lesson {L["num"]}'
+    unit = "project" if proj else "walk-through" if paper else "lesson"
     nb = L["notebook"]
     secs = L["sections"]
     n_num = [s for s in secs if s.get("num", True)]
@@ -89,7 +90,7 @@ def lesson_page(L):
         f'<li data-secs="{" ".join(ids)}"><span class="rt-n">{i}</span><div><a href="#{ids[0]}">{t}</a><small>{sm}</small><span class="rt-c"></span></div></li>'
         for i, (t, sm, ids) in enumerate(L["route"], 1))
     toc = "".join(f'<li><a href="#{s["id"]}">{(str(s["n"]) + " ") if s.get("n") and s.get("num", True) else ""}{s["toc"]}</a></li>' for s in secs if not s.get("fold"))
-    toc += '<li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li>'
+    toc += ('' if proj else '<li><a href="#quiz">Quiz</a></li>') + '<li><a href="#code">Notebook</a></li>'
     body = []
     band = 0
     for s in secs:
@@ -103,11 +104,13 @@ def lesson_page(L):
             body.append(f'<section class="{cls}" id="{s["id"]}">\n <div class="wrap">\n  <h2>{h2}</h2>\n{inner}\n </div>\n</section>')
     qcls = "band plane" if band % 2 == 0 else "band"
     ccls = "band" if qcls == "band plane" else "band plane"
-    nfinal = len(L["quiz"]["final"])
+    if proj:
+        qcls, ccls = ccls, qcls
+    nfinal = len(L["quiz"]["final"]) if not proj else 0
     words = {8: "Eight", 9: "Nine", 10: "Ten", 7: "Seven", 6: "Six", 12: "Twelve"}.get(nfinal, str(nfinal))
     quiz = (f'<section class="{qcls}" id="quiz">\n <div class="wrap">\n  <h2>{"Paper quiz" if paper else "Lesson quiz"}</h2>\n'
             f'  <p>{words} questions across the whole {unit}. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>\n'
-            f'  {quizbox("final")}\n </div>\n</section>')
+            f'  {quizbox("final")}\n </div>\n</section>') if not proj else ''
     pipl = L.get("pip", "jupyterlab numpy matplotlib ipywidgets")
     code = (f'<section class="{ccls}" id="code">\n <div class="wrap">\n  <h2>Code it in the notebook</h2>\n  <p>{L["nb_intro"]}</p>\n'
             + (f'  <p class="nbacts"><a class="am-btn pri" href="{lab_link(P, nb)}">Run it in your browser</a><a class="am-btn" href="{colab(nb)}">Open in Colab</a></p>\n'
@@ -131,23 +134,24 @@ def lesson_page(L):
     if prev:
         pager.append(f'<a href="{prev[2]}"><small>Before this</small><b>{prev[0]}</b><span>{prev[1]}</span></a>')
     if nxt and nxt[2]:
-        pager.append(f'<a href="{nxt[2]}"><small>{"Back to the lesson" if paper else "Next lesson"}</small><b>{nxt[0]}</b><span>{nxt[1]}</span></a>')
+        pager.append(f'<a href="{nxt[2]}"><small>{"Next" if proj else "Back to the lesson" if paper else "Next lesson"}</small><b>{nxt[0]}</b><span>{nxt[1]}</span></a>')
     elif nxt:
         pager.append(f'<div aria-disabled="true"><small>Coming next</small><b>{nxt[0]}</b><span>{nxt[1]}</span></div>')
     nexts = (f'<section class="band lnext" id="next">\n <div class="wrap">\n  <h2>What next</h2>\n  <p>{L["next_text"]} See where this {unit} leads on the <a href="{P}concept-map/#{L["concept"]}">concept map</a>.</p>\n'
-             f'  <p class="small"><b>{"The paper itself" if paper else "Read beside this lesson"}:</b> {L["read"]}</p>\n'
+             f'  <p class="small"><b>{"Uses" if proj else "The paper itself" if paper else "Read beside this lesson"}:</b> {L["read"]}</p>\n'
              f'  <p class="small" id="keyterms"><b>Words from this {unit}:</b> {kt}</p>\n  <div class="am-pager">\n   ' + "\n   ".join(pager) + '\n  </div>\n </div>\n</section>')
     crumbs = (f'<ol class="am-crumbs" aria-label="You are here"><li><a href="{P}">Home</a></li><li><a href="{P}#stage-{L["stage"]}">Stage {L["stage"]} · {L["stage_name"]}</a></li>'
               f'<li aria-current="page">{who}</li></ol>')
     first = secs[0]["id"]
     header = (f'<header class="band lhead">\n <div class="wrap">\n  <div class="lh-main">\n  {crumbs}\n  <h1>{L["title"]}</h1>\n  <p class="lede">{L["lede"]}</p>\n'
               f'  <p class="lmeta">Stage {L["stage"]} · {who} · about {L["minutes"]} minutes · {L["needs"]}</p>\n'
-              f'  <div class="acts"><a class="am-btn pri" id="am-resume" href="#{first}">{"Start reading" if paper else "Start the lesson"}</a><a class="am-btn" id="am-restart" hidden href="#{first}">Start from the beginning</a></div>\n'
-              f'  <p class="also">Also here: ' + ('' if paper else '<a href="cheatsheet/">one-page cheat sheet</a> · ') + f'<a href="{colab(nb)}">notebook</a> · <a href="#quiz">jump to the quiz</a></p>\n  </div>\n'
+              f'  <div class="acts"><a class="am-btn pri" id="am-resume" href="#{first}">{"Start the project" if proj else "Start reading" if paper else "Start the lesson"}</a><a class="am-btn" id="am-restart" hidden href="#{first}">Start from the beginning</a></div>\n'
+              f'  <p class="also">Also here: ' + ('' if paper else '<a href="cheatsheet/">one-page cheat sheet</a> · ') + f'<a href="{colab(nb)}">notebook</a>' + ('' if proj else ' · <a href="#quiz">jump to the quiz</a>') + '</p>\n  </div>\n'
               f'  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">{len(n_num)} sections</span></div><ol>\n{route}\n</ol></aside>\n </div>\n</header>')
     quizjs = json.dumps(L["quiz"], ensure_ascii=False)
-    page = (head(P, f'{"Paper" if paper else "Lesson " + str(L["num"])} · {L["short"]}', L.get("css", ""))
-            + f'<body data-lesson="{L["slug"]}" data-title="{"Paper" if paper else "Lesson " + str(L["num"])} · {html.escape(L["short"])}">\n'
+    tl = f'Stage {L["stage"]} project' if proj else "Paper" if paper else "Lesson " + str(L["num"])
+    page = (head(P, f'{tl} · {L["short"]}', L.get("css", ""))
+            + f'<body data-lesson="{L["slug"]}" data-title="{tl} · {html.escape(L["short"])}">\n'
             + topbar(P, "Lessons", nb if L.get("browser", True) else None) + '\n\n<main id="main">\n' + header + '\n'
             + (f'<section class="band rv-band" aria-label="Warm-up">\n <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span>'
                f'<h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary>'
@@ -156,7 +160,7 @@ def lesson_page(L):
                if not paper and L["num"] > 1 else '')
             + f'<nav class="am-toc" aria-label="Sections in this lesson"><ol>{toc}</ol></nav>\n\n'
             + "\n".join(body) + "\n" + quiz + "\n" + code + "\n" + nexts + "\n</main>\n"
-            + footer(P, f'From the dot product to Agentic AI · Stage {L["stage"]}, ' + ('paper walk-through' if paper else f'Lesson {L["num"]}'), nb if L.get("browser", True) else None)
+            + footer(P, f'From the dot product to Agentic AI · Stage {L["stage"]}, ' + ('project' if proj else 'paper walk-through' if paper else f'Lesson {L["num"]}'), nb if L.get("browser", True) else None)
             + f'\n<script src="{P}assets/lesson.js?v={VER}"></script>\n<script>\nAM.quiz({quizjs});\nAM.review(document.getElementById("am-review"));\n</script>\n'
             + "".join(f'<script>\n{{\n{js}\n}}\n</script>\n' for js in L.get("js", []))
             + '</body>\n</html>\n')
@@ -224,17 +228,18 @@ except ImportError:
 
 def notebook(L, cells):
     nb = L["notebook"]
+    proj = L.get("kind") == "project"
     paper = L.get("kind") == "paper"
-    top = ((f'# Paper walk-through: {L["short"]} (Stage {L["stage"]})\n\n' if paper else f'# Lesson {L["num"]}: {L["short"]} (Stage {L["stage"]})\n\n')
+    top = ((f'# Stage {L["stage"]} project: {L["short"]}\n\n' if proj else f'# Paper walk-through: {L["short"]} (Stage {L["stage"]})\n\n' if paper else f'# Lesson {L["num"]}: {L["short"]} (Stage {L["stage"]})\n\n')
            + f'[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]({colab(nb)})\n\n'
-           + (f'**Walk-through page:** [{L["short"]}]({SITE}papers/{L["slug"]}/) on the course site,' if paper else f'**Lesson page:** [{L["short"]}]({SITE}lessons/{L["slug"]}/) on the course site,') + f' From the dot product to Agentic AI. '
+           + (f'**Project page:** [{L["short"]}]({SITE}projects/{L["slug"]}/) on the course site,' if proj else f'**Walk-through page:** [{L["short"]}]({SITE}papers/{L["slug"]}/) on the course site,' if paper else f'**Lesson page:** [{L["short"]}]({SITE}lessons/{L["slug"]}/) on the course site,') + f' From the dot product to Agentic AI. '
            f'The [concept map]({SITE}concept-map/) shows where this lesson leads.\n\n{L["nb_top"]}')
     setup_md = ('## 0. Setup\n\nColab and a local Jupyter already have what this notebook needs. In JupyterLite (Python running inside the browser) '
                 'the next cell installs the widget package first; elsewhere it does nothing.')
     allc = [("md", top), ("md", L.get("nb_setup_md", setup_md)), ("code", L.get("nb_setup", SETUP))] + cells
     quiz = [[q[0], q[1], q[2], q[3], q[4]] for q in L["quiz"]["final"]]
     qtxt = "[\n" + ",\n".join("    " + repr(_plain(q)) for q in quiz) + ",\n]"
-    allc += [("md", "## Quiz\n\nThe same questions as the lesson page. A wrong answer tells you where the thinking slipped. In a plain Python console without widgets, the questions print with the answers at the bottom."),
+    if not proj: allc += [("md", "## Quiz\n\nThe same questions as the lesson page. A wrong answer tells you where the thinking slipped. In a plain Python console without widgets, the questions print with the answers at the bottom."),
              ("code", QUIZ_CELL.format(quiz=qtxt))]
     out = {"cells": [], "metadata": {"colab": {"name": nb, "provenance": []}, "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                                       "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
@@ -302,3 +307,19 @@ def _guard(stub):
     if not tail or any(l.startswith((" ", "\t", "def ", "class ", "try:", "@")) for l in tail): return stub
     return "\n".join(lines[:k + 1] + ["try:"] + ["    " + l for l in tail] +
                      ["except (TypeError, ValueError, IndexError, AttributeError):", "    print(\"Fill in the ... above, then run this cell again.\")"])
+
+
+def project_steps(steps, first=1):
+    """Notebook cells for a stage project: each step is (title, task, stub, check, answer), laid out like a
+    'Your turn' exercise with a plain-words check and a folded answer. No marks and no score."""
+    import re
+    cells = []
+    for n, (title, task, stub, check, answer) in enumerate(steps, first):
+        check = re.sub(r"except \([^)]*\):", "except (TypeError, ValueError, AttributeError, IndexError, KeyError, ZeroDivisionError, RuntimeError, NameError):", check)
+        check = check.replace('print("Not yet: run the cell above first', 'print("Not yet: finish the steps before this one and run the cell above')
+        stub = _guard(stub).replace("except (TypeError, ValueError, IndexError, AttributeError):\n    print(\"Fill in the ... above, then run this cell again.\")",
+                                    "except (TypeError, ValueError, IndexError, AttributeError, KeyError, ZeroDivisionError, RuntimeError, NameError):\n    print(\"Fill in the ... above (and finish the steps before this one), then run this cell again.\")")
+        c = your_turn(n, title, task, stub, check, answer)
+        c[0] = ("md", c[0][1].replace(f"### Your turn {n}:", f"## Step {n}:", 1))
+        cells += c
+    return cells

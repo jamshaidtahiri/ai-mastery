@@ -256,3 +256,6 @@ TERMS = [
  dict(id="multi-head-attention", name="Multi-head attention", also="attention heads", defn="Several attention layers run side by side on slices of the width, each free to look for something different; their outputs are joined and mixed by one more matrix.",
       phys="Width 64 with 4 heads: each head works in 16 numbers; 16,640 parameters for any number of heads.", first=(F + "#heads", "Lesson 28 · 6 Many heads"), rel=["self-attention", "attention"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l28_yt.py"))

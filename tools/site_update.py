@@ -4,7 +4,7 @@ the "Notebook lab" default stays Lesson 1. Also rewrites the lesson plan Markdow
 A topic counts as having a lesson only when every lesson that covers it is live.
 Only one session at a time should run this (it rewrites index.html and concept-map/index.html).
 """
-import html, json, math, os, re, subprocess, sys
+import glob, html, json, math, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from plan import LESSONS, STATUS, STAGE_NAMES
 
@@ -93,6 +93,11 @@ for s in range(1, 14):
     art = re.sub(r'<p class="meta">.*?</p>', f'<p class="meta">{meta}</p>', art, count=1, flags=re.S)
     lis = "".join(f'<li><a href="lessons/{l[1]}/"><b>Lesson {l[0]:02d}:</b> {html.escape(l[2])}</a> <a class="cs" href="lessons/{l[1]}/cheatsheet/">cheat sheet</a>'
                   f'<span>{blurbs.get(str(l[0]), "")}</span></li>' for l in ls)
+    pj = glob.glob(os.path.join(ROOT, "projects", f"stage-{s}-*", "index.html"))
+    if pj and lis:
+        pslug = os.path.basename(os.path.dirname(pj[0]))
+        pt = re.search(r"<h1[^>]*>(.*?)</h1>", open(pj[0]).read(), re.S).group(1)
+        lis += f'<li class="proj"><a href="projects/{pslug}/"><b>Stage project:</b> {pt}</a><span>Optional, no marks: an hour or two that puts the stage to work.</span></li>'
     art = re.sub(r'\n <details class="ls".*?</details>', "", art, flags=re.S)
     art = re.sub(r'\n <ul class="lessons">.*?</ul>', "", art, flags=re.S)
     if lis:

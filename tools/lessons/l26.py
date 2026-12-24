@@ -264,3 +264,6 @@ TERMS = [
  dict(id="skip-connection", name="Skip connection", also="shortcut, residual connection (when added rather than joined)", defn="A path that carries a layer’s output past later layers to be joined or added further on. In a U-Net it brings full-detail encoder maps to the decoder; in residual networks and transformers it adds a layer’s input to its output.",
       phys="Skips lifted the U-Net’s accuracy on boundary pixels from 86.0% to 91.5%.", first=(F + "#unet", "Lesson 26 · 4 Encoder and decoder"), rel=["encoder-decoder"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l26_yt.py"))

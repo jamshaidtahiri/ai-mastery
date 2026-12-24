@@ -286,3 +286,6 @@ TERMS = [
  dict(id="anchor-box", name="Anchor box", also="anchor, prior box", defn="A box of set size and shape attached to each grid cell; the detector predicts small corrections to it instead of a box from scratch. Several anchors per cell let one cell hold more than one object.",
       phys="Tall anchors suit people, wide ones suit cars.", first=(F + "#anchors", "Lesson 25 · Anchors and beyond"), rel=["object-detection", "bounding-box"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l25_yt.py"))

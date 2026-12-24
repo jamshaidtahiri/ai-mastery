@@ -278,3 +278,6 @@ TERMS = [
  dict(id="data-augmentation", name="Data augmentation", also="augmentation", defn="Training on randomly changed copies of the examples, such as shifted, flipped, rotated or noisier pictures, so the model learns to ignore changes that do not alter the answer.",
       phys="Trained on digits shifted by a pixel, the CNN kept 93% on shifted test digits instead of 65%.", first=(F + "#cnn", "Lesson 24 · 5 A CNN on the digits"), rel=["overfitting", "generalisation"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l24_yt.py"))

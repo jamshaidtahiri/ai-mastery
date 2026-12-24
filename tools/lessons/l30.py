@@ -251,3 +251,6 @@ TERMS = [
  dict(id="voice-activity-detection", name="Voice activity detection", also="VAD, endpointing", defn="Deciding, frame by frame, whether someone is speaking, and when they have finished. A hold time keeps short pauses from ending a turn, at the cost of waiting.",
       phys="With a 500 ms hold, two words separated by a 300 ms pause became one utterance, decided 490 ms after the end.", first=(F + "#loop", "Lesson 30 · 5 The voice loop"), rel=["keyword-spotting"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l30_yt.py"))

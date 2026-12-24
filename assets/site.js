@@ -166,13 +166,14 @@ async function sidebar(){
  const d=load(),here=rel(location.href.split(/[?#]/)[0]);
  const nav=document.createElement('nav');nav.className='am-side';nav.setAttribute('aria-label','All lessons');
  let h='<h2>Course</h2>';
- for(const st of c.stages){const live=st.lessons.filter(l=>l.url).length,mine=st.lessons.some(l=>l.url===here||l.papers.some(p=>p.url===here));
+ for(const st of c.stages){const live=st.lessons.filter(l=>l.url).length,mine=st.lessons.some(l=>l.url===here||l.papers.some(p=>p.url===here))||(st.project&&st.project.url===here);
   h+=`<details${mine?' open':''}><summary>${st.n}. ${st.name}<small>${live}/${st.lessons.length}</small></summary><ol>`;
   for(const l of st.lessons){
    if(!l.url){h+=`<li class="soon"><span class="n">${l.n}</span><span>${l.title}</span></li>`;continue}
    const done=d.quiz&&d.quiz[l.slug];
    h+=`<li><a href="${root.href+l.url}"${l.url===here?' aria-current="page"':''}><span class="n">${l.n}</span><span>${l.title}</span>${done?'<i class="ok" title="Quiz done"></i>':''}</a></li>`;
    for(const p of l.papers)h+=`<li><a href="${root.href+p.url}"${p.url===here?' aria-current="page"':''}><span class="n">·</span><span>Paper: ${p.title}</span></a></li>`}
+  if(st.project)h+=`<li class="proj"><a href="${root.href+st.project.url}"${st.project.url===here?' aria-current="page"':''}><span class="n">✦</span><span>Project: ${st.project.title}</span></a></li>`;
   h+='</ol></details>'}
  nav.innerHTML=h;document.querySelector('.am-top').after(nav);
  const cur=nav.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'center'});

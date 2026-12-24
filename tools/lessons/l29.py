@@ -262,3 +262,6 @@ TERMS = [
  dict(id="keyword-spotting", name="Keyword spotting", also="wake-word detection, KWS", defn="Recognising a small, fixed set of spoken words or commands, usually with a small model that listens all the time on the device itself.",
       phys="A 30,058-parameter CNN reads one second of audio in about 1 ms on a laptop processor.", first=(F + "#edge", "Lesson 29 · 7 Edge corner"), rel=["mel-spectrogram", "convolutional-network"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l29_yt.py"))
