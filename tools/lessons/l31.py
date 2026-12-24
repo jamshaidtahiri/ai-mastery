@@ -66,7 +66,7 @@ S.append(dict(id="block", toc="The 2017 block", h2="The 2017 block, step by step
 
 S.append(dict(id="positions", toc="Positions", h2="Where am I? Telling the model the order", body=f'''
   <p>Lesson 28 showed that attention ignores order: shuffle the inputs and the outputs shuffle with them. For language that is fatal, since “dog bites man” is not “man bites dog”. Something has to tell each position where it is.</p>
-  <p>To see how much it matters, the notebook trains small two-block models to reverse a list of 12 digits. They read the 12 digits and a separator, then must write them backwards. Each needs to know where it is to know which digit comes next. Measured on 2,000 test lists, after 1,500 training steps:</p>
+  <p>To see how much it matters, the notebook trains small two-block models to reverse a list of 12 digits. They read the 12 digits and a separator, then must write them backwards. Each needs to know where it is to know which digit comes next. Measured on 2,000 test lists at three points during 1,500 training steps:</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>positions given</th><th>after 250 steps</th><th>after 500</th><th>after 1,500</th></tr></thead><tbody>
    <tr><td>none at all</td><td>0% on all three runs</td><td>0 to 0.1%</td><td>5 to 22%</td></tr>
    <tr><td>sines, as in 2017</td><td>100% on all three</td><td>100%</td><td>100%</td></tr>
@@ -74,7 +74,7 @@ S.append(dict(id="positions", toc="Positions", h2="Where am I? Telling the model
   </tbody></table></div>
   <p class="small">Share of the 2,000 test lists whose whole reversed half was right, over three runs with different random starts. Course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the processor, one thread), about 80 seconds a run. Two 2017 blocks, width 64, 4 heads, about 101,500 weights.</p>
   <p>With no positions the models still got 5 to 22% of lists right after 1,500 steps. The only hint of order left to them is the causal mask, which limits what each step can see, and that is a weak hint.</p>
-  <p>The 2017 paper added a <a href="{G}positional-encoding">positional encoding</a> to each input: a fixed pattern of sines and cosines at many speeds, so each position gets its own signature. A learned table of position vectors did about as well, both in the paper and here. Both have a limit: they name absolute positions, and a model never trained on position 5,000 has no signature for it.</p>
+  <p>The 2017 paper added a <a href="{G}positional-encoding">positional encoding</a> to each input: a fixed pattern of sines and cosines at many speeds, so each position gets its own signature. A learned table of position vectors did about as well in the paper; here it reached the same place a few hundred steps later. Both have a limit: they name absolute positions, and a model never trained on position 5,000 has no signature for it.</p>
 '''))
 
 S.append(dict(id="rope", toc="RoPE lab", h2="Try it: rotary positions (RoPE)", body=f'''
@@ -150,7 +150,9 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: what a block costs 
    <tr><td>one new position</td><td>17 to 25 ms</td><td>about 0.5 to 0.7 s, worked out from one block</td></tr>
    <tr><td>128 positions at once</td><td>65 to 92 ms, 0.51 to 0.72 ms each</td><td></td></tr>
   </tbody></table></div>
-  <p>The arithmetic per position is the same in both rows, yet one position alone took about 30 times as long as each of 128 together. For one position the machine spends its time fetching all 60 MiB of weights from memory; for 128 it fetches them once and reuses them. So when a model writes word by word, its speed on a small device is set mostly by memory speed and the size of its weights, which is why 4-bit weights (Lesson 23, and Lesson 74 in depth) make it faster, not only smaller. These times leave out attention over earlier words, which Lesson 28 measured, and real runtimes such as llama.cpp are much faster than plain NumPy; Lesson 35 measures one. Run the notebook’s timing cell on your own machine.</p>
+  <p>The arithmetic per position is the same in both rows, yet one position alone took about 30 times as long as each of 128 together.</p>
+  <p>For one position the machine spends its time fetching all 60 MiB of weights from memory; for 128 it fetches them once and reuses them. So when a model writes word by word, its speed on a small device is set mostly by memory speed and the size of its weights, which is why 4-bit weights (Lesson 23, and Lesson 74 in depth) make it faster, not only smaller.</p>
+  <p>These times leave out attention over earlier words, which Lesson 28 measured, and real runtimes such as llama.cpp are much faster than plain NumPy; Lesson 35 measures one. Run the notebook’s timing cell on your own machine.</p>
   {MODELS}
   </div>
 '''))
@@ -253,7 +255,9 @@ LESSON = dict(
     minutes=55, needs="needs Lesson 28",
     sections=S, route=ROUTE, quiz=QUIZ, js=[BLOCK, ROPE],
     notebook="lesson-31-transformer.ipynb",
-    nb_intro="Now build it yourself. The notebook writes LayerNorm, RMSNorm, RoPE, SwiGLU and grouped-query attention in plain NumPy, runs a 2017 block and a modern block side by side, counts Qwen3-0.6B’s weights and memory from its settings, trains small models on the reversal task if PyTorch is present, and times both blocks on your machine.",
+    nb_note="The browser version needs nothing installed; the first start downloads Python, so give it a minute. Section 6, the training run, needs PyTorch, so it runs only in Colab or on your own computer; in the browser it says it skipped.",
+    pip="jupyterlab numpy matplotlib ipywidgets torch",
+    nb_intro="Now build it yourself. The notebook writes LayerNorm, RMSNorm, RoPE, SwiGLU and grouped-query attention in plain NumPy, runs a 2017 block and a modern block side by side, counts Qwen3-0.6B’s weights and memory from its settings, trains small models on the reversal task if PyTorch is present, and times one block of Qwen3-0.6B’s shape on your machine.",
     keyterms=[("transformer-block", "transformer block"), ("residual-connection", "residual connection"), ("layer-norm", "LayerNorm"), ("rmsnorm", "RMSNorm"), ("positional-encoding", "positional encoding"), ("rope", "RoPE"), ("swiglu", "SwiGLU"), ("grouped-query-attention", "grouped-query attention"), ("mixture-of-experts", "mixture of experts")],
     prev=("Lesson 30 · Text-to-speech", "An offline voice loop.", "../30-text-to-speech/"),
     next=("Lesson 32 · LLMs", "Tokens, pretraining and sampling.", "../32-llm/"),

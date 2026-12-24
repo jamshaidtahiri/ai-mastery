@@ -141,6 +141,8 @@ LESSON = dict(
     minutes=40, needs="read after Lesson 31",
     sections=S, route=ROUTE, quiz=QUIZ, js=[],
     notebook="paper-attention-is-all-you-need.ipynb", browser=False,
+    nb_note="This notebook needs PyTorch, so it runs in Colab or on your own computer, not in the in-browser lab. It needs no internet: the data is made inside the notebook. Training takes about two minutes on one laptop processor thread.",
+    pip="torch numpy matplotlib ipywidgets jupyterlab",
     nb_intro="Rebuild the paper’s model at toy size in PyTorch, with its own choices: post-norm encoder and decoder, sine positions, shared embeddings, label smoothing and the warm-up schedule, trained to turn English number words into digits.",
     keyterms=[("transformer-block", "transformer block"), ("positional-encoding", "positional encoding"), ("multi-head-attention", "multi-head attention"), ("label-smoothing", "label smoothing"), ("cross-attention", "cross-attention")],
     prev=None,

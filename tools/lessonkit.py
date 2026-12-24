@@ -113,7 +113,7 @@ def lesson_page(L):
             + (f'  <p class="nbacts"><a class="am-btn pri" href="{lab_link(P, nb)}">Run it in your browser</a><a class="am-btn" href="{colab(nb)}">Open in Colab</a></p>\n'
                if L.get("browser", True) else
                f'  <p class="nbacts"><a class="am-btn pri" href="{colab(nb)}">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/{REPO}/main/notebooks/{nb}" download>Download the notebook</a></p>\n')
-            + f'  <p class="small">{L.get("nb_note", "The browser version needs nothing installed; the first start downloads Python, so give it a minute.")} The file is <a href="https://github.com/{REPO}/blob/main/notebooks/{nb}"><code>{nb}</code></a>.</p>\n'
+            + f'  <p class="small">{L.get("nb_note", "The browser version needs nothing installed; the first start downloads Python, so give it a minute." if L.get("browser", True) else "This notebook needs PyTorch, so it runs in Colab or on your own computer, not in the in-browser lab.")} The file is <a href="https://github.com/{REPO}/blob/main/notebooks/{nb}"><code>{nb}</code></a>.</p>\n'
             + fold("Optional", "Run it on your own computer, or fully offline",
                    f'<p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div>'
                    f'<pre><code id="c1">pip install {pipl}\njupyter lab {nb}</code></pre>'
