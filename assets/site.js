@@ -84,7 +84,7 @@ function offline(){
  if(!('serviceWorker' in navigator)||!('caches' in window)||location.protocol!=='https:'&&location.hostname!=='localhost')return;
  navigator.serviceWorker.register(root.href+'sw.js').catch(()=>{});
  const foot=document.querySelector('.am-foot .am-wrap');
- if(foot&&!document.getElementById('am-off')){
+ if(foot&&!document.getElementById('am-off')&&!/offline\.html$/.test(location.pathname)){
   const p=document.createElement('p');p.id='am-off';p.className='am-off';foot.appendChild(p);
   const say=async()=>{const hit=await caches.open(PAGES).then(c=>c.match(pkey(location.href))).catch(()=>null);
    p.textContent=hit?'Saved on this device: this page opens without internet.':'Not saved on this device yet.';

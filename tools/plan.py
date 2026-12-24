@@ -119,5 +119,38 @@ STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic
 DRIVE_REFRESH = [
     ([28], "Dec 24", "causal self-attention example now divides scores by the square root of d, as the formula says (step 3 keeps 0.503, not 0.576), the worked example’s output reads (7.02, 2.98), and a note on the browser clock", "not asked yet"),
     ([30], "Dec 24", "a note that the browser clock counts in 0.1 ms steps", "not asked yet"),
+    (list(range(2, 31)), "Dec 24", "quiz cells show each option in full beside its letter button, and every quiz rewritten so the right option is no longer the longest (right answers and their letters unchanged); Lesson 26 also says the local model is two 3 × 3 convolutions and a 1 × 1, and Lessons 25, 27 and 29 carry the corrected wording from the Stage 5 check", "not asked yet"),
 ]
 # Done: Lessons 1 to 6 (quiz answers re-ordered) were replaced in Drive on Dec 24 at the user's word; old copies trashed.
+
+# Changes for planned lessons, from the course review of Dec 24
+# (/mnt/project-files/ai-learning/review/modernise-plan.md, sections B5 and C).
+# Figures and versions named in the review are checked again at their source when each lesson is built.
+REVIEW_NOTES = {
+    42: "C3: retitle to RLHF, DPO and GRPO: aligning and reasoning. Short RLHF, DPO by hand, GRPO with a reward a program can check, a section on on-policy distillation; notebook: tiny GRPO run on arithmetic with Qwen3-0.6B and a rank-1 LoRA in Colab, saved results for no GPU.",
+    49: "C13: short section on vision-language-action models for robots (SmolVLA named as the small one that runs on a processor; check the licence and size at source).",
+    50: "C4: one-screen threat primer here, pointing to Lesson 71, since security corners start now.",
+    53: "C6: third retrieval route beside BM25 and embeddings: an agent searching with simple keyword tools; compare all three on the learner's own questions.",
+    54: "C6 and C7: keep ColBERTv2 and PLAID; add late interaction over page images (no OCR) with the storage sum per page, for manuals full of drawings and tables.",
+    58: "C8: compare graph and plain retrieval on simple and multi-step questions, add up the cost of building the graph, finish with routing each question to one or the other.",
+    59: "C2 and B5: teach the harness (step and token budgets, stop conditions, trimming tool results, compaction, a notes file that survives a restart, instructions loaded only when needed, Agent Skills); first agent flight recorder: recorded runs replayed step by step, with one branch point.",
+    60: "C2, C4, C10, B5: harness continues; sandbox ladder (process, container, small VM; the smolagents local Python runner is not a sandbox); approvals show the raw command, never the agent's summary; flight recorder with an approval removed.",
+    61: "C2: harness continues (compaction and notes across sessions).",
+    62: "B5: flight recorder replay.",
+    63: "C6: Self-RAG and CRAG taught as the papers that led to agentic search.",
+    64: "C9 and B5: run every task several times and report the spread; include tasks where the right action is no tool call; check the parser before blaming the model; flight recorder replay.",
+    66: "C1 and B5: when not to use multi-agent: same 20 tasks, one agent against a small team at the same token budget; rule: split work that divides into independent parts, keep step-by-step work with one agent; flight recorder replay.",
+    68: "C5: teach the current MCP and A2A versions, pinned, with one line on what older tutorials show; check Infante chapter 13 against the current MCP first.",
+    70: "C11: the lesson's test is stopping halfway and starting again: saved state after each step, no action done twice, approvals that wait; compare with LangGraph and Pydantic AI at the end.",
+    71: "C4: the 2026 OWASP LLM list and the OWASP Top 10 for Agentic Applications, each of the ten mapped to the lesson whose security corner tries it; fixed controls first, filters only as an extra layer.",
+    72: "C13: shrink the KV cache beside the weights, measured at 8-bit and 4-bit in llama.cpp; check at build time whether TurboQuant is in llama.cpp (the review says it is not).",
+    75: "C12: sign a model file and verify it offline, keep an AI bill of materials; signing proves integrity and origin, not safety; converted and merged weights count as new items.",
+    76: "C10 and C13: sandbox ladder revisited; NIST control overlays for agents mentioned as coming, checked again when built.",
+    79: "C4: security corner uses the 2026 lists.",
+    82: "C13: judge bias, and the judge compared with 20 answers marked by hand.",
+    84: "C13: OpenTelemetry names for agent steps, pinned to the version current at build time.",
+}
+REVIEW_STAGE_NOTES = {
+    10: "C13: the SLP3 agents chapter was still unwritten in the Aug 2026 draft; check again when building Stage 10 readings.",
+    12: "C4: replace the older OWASP list on the sources page with the 2026 edition and add the agentic list.",
+}

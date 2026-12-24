@@ -5,9 +5,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/ai-mastery/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ai-mastery/assets/site.css?v=16">
+<link rel="stylesheet" href="/ai-mastery/assets/site.css?v=17">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="/ai-mastery/assets/site.js?v=16"></script>
+<script defer src="/ai-mastery/assets/site.js?v=17"></script>
 <style>.off{max-width:760px;margin:0 auto;padding:48px var(--gut)}.off .k{font:600 clamp(48px,10vw,88px)/1 var(--f-head);color:var(--hot);margin:0}.off p{color:var(--mute);max-width:60ch}.off ul{padding-left:1.2em}.off li{margin:6px 0}.off li a{font-weight:600;color:var(--ink)}</style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,7 @@
 <script>
 (async()=>{const ul=document.getElementById('saved');try{const c=await caches.open('am-pages');const ks=(await c.keys()).map(r=>new URL(r.url).pathname).filter(p=>/\/lessons\/[^/]+\/$/.test(p)||/\/papers\/[^/]+\/$/.test(p)).sort();
 ul.innerHTML=ks.length?'':'<li>No lessons saved yet.</li>';
-for(const p of ks){const li=document.createElement('li'),a=document.createElement('a');a.href=p;const m=p.match(/\/(lessons|papers)\/(\d+)?-?([^/]+)\/$/);a.textContent=(m[1]==='papers'?'Paper: ':'Lesson '+(+m[2])+': ')+m[3].replace(/-/g,' ');li.appendChild(a);ul.appendChild(li)}}catch(_){ul.innerHTML='<li>This browser could not list saved pages.</li>'}})();
+for(const p of ks){const li=document.createElement('li'),a=document.createElement('a');a.href=p;let t='';try{const r=await c.match(new URL(p,location.href).href);const m=r&&(await r.text()).match(/<title>(.*) · From the dot product/);t=m?m[1].replace(' · ',': '):''}catch(_){}a.textContent=t||p.split('/').slice(-2,-1)[0].replace(/-/g,' ');li.appendChild(a);ul.appendChild(li)}}catch(_){ul.innerHTML='<li>This browser could not list saved pages.</li>'}})();
 </script>
 <footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI</span><nav aria-label="Footer"><a href="/ai-mastery/">Home</a><a href="/ai-mastery/concept-map/">Concept map</a><a href="/ai-mastery/glossary/">Glossary</a><a href="/ai-mastery/sources/">Sources</a><a href="/ai-mastery/lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
 </body></html>
