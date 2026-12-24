@@ -6,7 +6,7 @@ from lessonkit import stepper_html, quizbox
 G = "../../glossary/#"
 S = []
 S.append(dict(id="rate", toc="Rate of change", h2="How fast is it changing?", body=f'''
-  <p>You ride your YBR at a steady 40 km/h. After 1 hour you have gone 40 km, after 2 hours 80 km. Distance grows by 40 for every hour: that 40 is a <b>rate of change</b>, how much the output moves when the input moves by 1.</p>
+  <p>You ride your motorbike at a steady 40 km/h. After 1 hour you have gone 40 km, after 2 hours 80 km. Distance grows by 40 for every hour: that 40 is a <b>rate of change</b>, how much the output moves when the input moves by 1.</p>
   <p>On a graph of distance against time, a steady rate is a straight line, and the rate is its <a href="{G}slope">slope</a>: rise ÷ run. From (1 h, 40 km) to (3 h, 120 km) the rise is 80 km and the run is 2 h, so the slope is 80 ÷ 2 = 40 km/h.</p>
   <div class="keybox"><div><h3>Slope in one line</h3><p>slope = (change in output) ÷ (change in input). Positive: going up. Zero: flat. Negative: going down.</p></div>
    <table class="ktab"><thead><tr><th></th><th>rise</th><th>run</th><th>slope</th></tr></thead><tbody><tr><th>bike</th><td>80 km</td><td>2 h</td><td>40</td></tr><tr><th>flat road</th><td>0 m</td><td>100 m</td><td>0</td></tr><tr><th>downhill</th><td>−5 m</td><td>100 m</td><td>−0.05</td></tr></tbody></table></div>

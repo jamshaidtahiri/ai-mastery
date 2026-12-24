@@ -80,7 +80,7 @@ S.append(dict(id="curves", toc="Curves and overfitting", h2="Curves, and a warni
 S.append(dict(id="meaning", toc="Real world", h2="Where linear regression works every day", body=f'''
   <div class="ex">
    <div><h3>Calibrating a sensor</h3><p>A temperature probe gives a voltage. Measure it at a few known temperatures, fit a line, and the slope and intercept turn every later reading into degrees. Most cheap sensors on a drone or a PCB are calibrated this way.</p></div>
-   <div><h3>Fuel and range</h3><p>Litres used against kilometres ridden: the slope is litres per km, and the line predicts how far the YBR can go on what is left in the tank.</p></div>
+   <div><h3>Fuel and range</h3><p>Litres used against kilometres ridden: the slope is litres per km, and the line predicts how far the motorbike can go on what is left in the tank.</p></div>
    <div><h3>Battery on a small board</h3><p>Fit the battery voltage over the last minutes of flight or runtime and extend the line to the cut-off voltage: a simple time-remaining estimate that runs on any microcontroller.</p></div>
    <div><h3>Trend lines</h3><p>The trendline button in a spreadsheet is least squares. So is “sales grew by about X per month”.</p></div>
    <div><h3>The last layer of a network</h3><p>A neural network that predicts a number often ends in exactly this: a linear layer trained on mean squared error. Everything before it learns good features; this part is Lesson 7.</p></div>
