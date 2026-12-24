@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 39 · Markov decision processes · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="39-mdp" data-title="Lesson 39 · Markov decision processes">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-39-mdp.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-7">Stage 7 · Reinforcement learning</a></li><li aria-current="page">Lesson 39</li></ol>
+  <h1>Markov decision processes</h1>
+  <p class="lede">How to write down a problem of acting over time: states, actions, chances, rewards and a discount. You will add up a return by hand, work one Bellman update, solve a windy landing field with value iteration, and watch the best plan change as the wind grows.</p>
+  <p class="lmeta">Stage 7 · Lesson 39 · about 45 minutes · needs Lessons 5 and 13</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-39-mdp.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why parts return"><span class="rt-n">1</span><div><a href="#why">The frame</a><small>Sections 1–3 · acting, the five parts, return and discount</small><span class="rt-c"></span></div></li><li data-secs="bellman vi wind"><span class="rt-n">2</span><div><a href="#bellman">Solving it</a><small>Sections 4–6 · the Bellman equation, value iteration, what wind changes</small><span class="rt-c"></span></div></li><li data-secs="lab edge meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and size it</a><small>Sections 7–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="39" data-stage="7" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Learning to act</a></li><li><a href="#parts">2 Five parts</a></li><li><a href="#return">3 Return and discount</a></li><li><a href="#bellman">4 The Bellman equation</a></li><li><a href="#vi">5 Value iteration</a></li><li><a href="#wind">6 What wind changes</a></li><li><a href="#lab">7 Planning lab</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · From predicting to acting</h2>
+
+  <p>Every model so far answered a question: which digit, which word, how much. Stage 7 is about models that <i>act</i>. An action changes the world, the world answers with a new situation and a score, and the next action has to take that into account. A drone landing in wind, a robot arm picking parts and a chatbot holding a conversation all work this way.</p>
+  <p>The loop has two sides. The <a href="../../glossary/#agent">agent</a> chooses actions; the <a href="../../glossary/#environment">environment</a> is everything else, and it replies to each action with a new <a href="../../glossary/#state">state</a> and a <a href="../../glossary/#reward">reward</a>, a number that says how good that step was. Nobody tells the agent the right action. It has to work out which actions lead, over many steps, to the most reward.</p>
+  <p>Think of riding your motorbike home in the rain. No single turn is “correct” on its own; a shortcut through narrow lanes saves two minutes but risks a skid, the main road is longer but safe. Whether the shortcut is worth it depends on how wet the road is. This lesson builds exactly that judgement for a drone, with numbers you can check by hand.</p>
+
+ </div>
+</section>
+<section class="band" id="parts">
+ <div class="wrap">
+  <h2>2 · The five parts of a Markov decision process</h2>
+
+  <p>A <a href="../../glossary/#markov-decision-process">Markov decision process</a> (MDP) is the standard way to write a problem of acting over time. It has five parts. Our running example is a drone on a 4 × 5 field: it starts at the bottom left, the landing pad is at the top, and three trees stand between.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>part</th><th>meaning</th><th>in our field</th></tr></thead><tbody>
+   <tr><td>states</td><td>every situation the agent can be in</td><td>the 20 cells; the pad and the trees end the flight</td></tr>
+   <tr><td>actions</td><td>what it can do in each state</td><td>fly up, right, down or left one cell</td></tr>
+   <tr><td>transitions</td><td>where each action leads, with what chance</td><td>wind pushes it sideways with chance <i>slip</i>, half each way; flying into the edge leaves it in place</td></tr>
+   <tr><td>rewards</td><td>the score for each step</td><td>landing +10, hitting a tree −50, any other move −1 (battery used)</td></tr>
+   <tr><td>discount γ</td><td>how much a later reward counts</td><td>0.9 per step</td></tr>
+  </tbody></table></div>
+  <p>“Markov” means the next state depends only on the present state and action, not on how the agent got there: the <a href="../../glossary/#markov-property">Markov property</a> of Lesson 13. If that is not true, add what matters to the state. A drone whose battery matters needs the battery level in its state, which makes the state count grow fast (see the edge corner).</p>
+  <p>The agent’s answer is a <a href="../../glossary/#policy">policy</a>: a rule that says which action to take in each state. Solving the MDP means finding the best policy.</p>
+
+ </div>
+</section>
+<section class="band plane" id="return">
+ <div class="wrap">
+  <h2>3 · Adding up rewards: the return and the discount</h2>
+
+  <p>The agent wants the most reward in total, not on the next step. That total, with later rewards counted a little less, is the <a href="../../glossary/#return">return</a>:</p>
+  <p class="eq">G = r₁ + γ r₂ + γ² r₃ + γ³ r₄ + …</p>
+  <p>Worked example: with no wind, the shortest flight is five moves at −1 and then the landing at +10. With γ = 0.9:</p>
+  <p class="eq">G = −1 − 0.9 − 0.81 − 0.729 − 0.6561 + 0.59049 × 10 = −4.0951 + 5.9049 = 1.81</p>
+  <p>The <a href="../../glossary/#discount-factor">discount factor</a> γ has a plain meaning: a reward that is k steps away counts γ<sup>k</sup> as much as one now. At 0.9, a reward ten steps away counts 0.9¹⁰ ≈ 0.35. It works like an interest rate, or like impatience: the further away, the less it pulls. A useful rule of thumb is that the agent looks about 1 ÷ (1 − γ) steps ahead, ten steps here. It also keeps the sum finite when a task could go on for ever.</p>
+
+ </div>
+</section>
+<section class="band" id="bellman">
+ <div class="wrap">
+  <h2>4 · Values, and the Bellman equation</h2>
+
+  <p>The <a href="../../glossary/#value-function">value</a> of a state, V(s), is the return the agent can expect from there if it acts as well as possible. Values satisfy a simple rule, the <a href="../../glossary/#bellman-equation">Bellman equation</a>: the value of a state is the best, over actions, of the expected reward of the next step plus the discounted value of where you land.</p>
+  <p class="eq">V(s) = max<sub>a</sub> Σ<sub>s′</sub> P(s′ | s, a) · [ r(s′) + γ V(s′) ]</p>
+  <p>The quantity inside the max, for one action, is called Q(s, a): how good that action is in that state. Worked example, with wind slip 0.2, in the cell right below the gap (row 3, column 3), for the action <i>up</i>, using the values the drone ends up with:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>where it goes</th><th>chance</th><th>reward</th><th>value there</th><th>chance × (reward + 0.9 × value)</th></tr></thead><tbody>
+   <tr><td>up, as asked (into the gap)</td><td class="num">0.8</td><td class="num">-1</td><td class="num">-4.983</td><td class="num">-4.388</td></tr>
+   <tr><td>blown left</td><td class="num">0.1</td><td class="num">-1</td><td class="num">-5.590</td><td class="num">-0.603</td></tr>
+   <tr><td>blown right</td><td class="num">0.1</td><td class="num">-1</td><td class="num">-3.985</td><td class="num">-0.459</td></tr>
+   <tr><td colspan="4"><b>Q(cell, up)</b></td><td class="num"><b>-5.45</b></td></tr>
+  </tbody></table></div>
+  <p>Doing the same for the other three actions gives up -5.45, right -4.70, down -4.93 and left -5.86. The largest is <i>right</i>, so in this wind the best policy turns away from the gap. The value of the cell is that largest Q, -4.70.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="vi">
+ <div class="wrap">
+  <h2>5 · Value iteration: solve by repeating the rule</h2>
+
+  <p>The Bellman equation says what the values must satisfy, but we do not know them yet. <a href="../../glossary/#value-iteration">Value iteration</a> finds them by brute repetition: start with every value at 0, apply the rule to every cell (one sweep), and repeat until nothing changes any more. Then in each cell pick the action with the largest Q. That is the best policy.</p>
+  <div class="stepper" id="visteps"><h3>Worked example: value iteration, sweep by sweep</h3><p>No wind. Every sweep updates every cell from its neighbours. Watch the good news spread back from the pad. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 320" role="img" aria-label="Step-through of value iteration on the 4 by 5 field: values start at zero and spread from the landing pad over seven sweeps"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>With no wind the values settle in 7 sweeps, one per step of the longest useful route. Wind makes the future uncertain and the values settle more slowly: 67 sweeps at slip 0.2, 84 at 0.3 (stopping when no value changes by more than one millionth).</p>
+  <p><b>Policy iteration</b> is the other classic method. It alternates two steps: work out the values of the current policy, then change the policy to the best action under those values. It needed only 4, 5 and 4 rounds here, but each round evaluates the policy with many sweeps of its own, about 406 sweeps in all, so on a field this small value iteration is the cheaper of the two. Both give the same policy.</p>
+
+ </div>
+</section>
+<section class="band" id="wind">
+ <div class="wrap">
+  <h2>6 · What the wind changes</h2>
+
+  <p>Here is the result that makes MDPs worth learning. The same field, three winds, three different best plans:</p>
+  <ul>
+   <li><b>Calm:</b> straight through the gap between the trees, 6 moves; expected return 1.81.</li>
+   <li><b>Slip 0.2:</b> the long way round along the right edge, 8 moves, far from the trees; expected return -5.68. Two extra moves cost about 2 points; a gust in the gap could cost 50.</li>
+   <li><b>Slip 0.3:</b> it flies up the right edge and then <i>waits</i> beside the pad, pressing against the edge of the field. Flying up from there would risk being blown left into the tree under the pad; instead it lets a gust lift it into the top corner, and lands from there. Expected return -6.82.</li>
+  </ul>
+  <p>Nobody wrote “avoid the trees in wind” or “wait for a gust”. Those behaviours come out of the numbers: the chances, the rewards and the discount. Change the penalty for a tree from −50 to −10 and the drone goes back through the gap even in wind, because losing it no longer costs much more than two extra moves. The lab below lets you try this. It is the first lesson of reinforcement learning: <i>the rewards you choose decide the behaviour you get</i>.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>7 · Try it: plan in the wind</h2>
+
+  <p>The field and value iteration run in your browser. Each cell shows its value and the best action; the line is the route the drone plans from the start.</p>
+  <div class="ctl"><label for="vslip">Wind (slip)</label><input type="range" id="vslip" min="0" max="0.4" step="0.05" value="0"><output id="vslipo" class="num">0</output></div>
+  <div class="ctl"><label for="vcrash">Tree penalty</label><input type="range" id="vcrash" min="-100" max="-5" step="5" value="-50"><output id="vcrasho" class="num">−50</output></div>
+  <div class="ctl"><label for="vgam">Discount γ</label><input type="range" id="vgam" min="0.5" max="0.99" step="0.01" value="0.9"><output id="vgamo" class="num">0.90</output></div>
+  <svg id="vgrid" viewBox="0 0 420 340" width="420" role="img" aria-label="The field with each cell's value and best action, and the planned route"></svg>
+  <div class="res" id="vres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Raise the wind step by step from 0. At which slip does the route leave the gap?</li>
+   <li>With slip 0.2, lower the tree penalty to −10. What does the drone do now, and why?</li>
+   <li>Set γ to 0.5. The values near the start shrink towards −2: why does a short-sighted drone care so little about the pad?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: when the table gets too big</h2>
+
+  <p>Value iteration keeps one number per state and looks at every state on every sweep. Measured on the course machine (an Intel Xeon at 2.10 GHz, NumPy, all cells done at once), on open square fields with 10% trees and slip 0.2:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>field</th><th>states</th><th>sweeps</th><th>time to solve</th><th>Q table, 64-bit</th></tr></thead><tbody>
+   <tr><td>10 × 10</td><td class="num">100</td><td class="num">125</td><td class="num">1.78 ms</td><td class="num">3.2 kB</td></tr><tr><td>30 × 30</td><td class="num">900</td><td class="num">133</td><td class="num">3.72 ms</td><td class="num">28.8 kB</td></tr><tr><td>100 × 100</td><td class="num">10,000</td><td class="num">133</td><td class="num">60.12 ms</td><td class="num">320.0 kB</td></tr><tr><td>300 × 300</td><td class="num">90,000</td><td class="num">133</td><td class="num">793.87 ms</td><td class="num">2,880.0 kB</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li><b>Time grows with the states:</b> nine times the states cost roughly nine to thirteen times the time once the field is large; the number of sweeps stops growing.</li>
+   <li><b>The real problem is the state count:</b> add battery level (100 steps) and wind direction (8) to the 300 × 300 field, and there are 72 million states, 800 times the biggest field above: about 2.3 GB just for the Q table.</li>
+   <li><b>And the model:</b> value iteration needs the chances and rewards written down. A real drone has no such table. Lesson 40 learns values from experience instead, and replaces the table with a small network.</li>
+   <li><b>On a small board,</b> times will differ, but a planner for a few thousand states fits easily and solves in milliseconds; this is how simple onboard planners work.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where MDPs are used</h2>
+
+  <ul>
+   <li><b>Maintenance:</b> each month, replace a part or keep running it, when wear is uncertain and a failure costs far more than a spare. The state is the measured wear; the best policy says at what wear to replace.</li>
+   <li><b>Batteries and energy:</b> when to charge, when to fly, when to return home.</li>
+   <li><b>Robots and drones:</b> route planning under uncertain motion, like our field.</li>
+   <li><b>Language models:</b> in Lessons 42 and 43 each token is an action and the reward comes from a judge or a check at the end, so a chat becomes an MDP too.</li>
+  </ul>
+  <p>Two cautions. A plan is only as good as its model: if the real wind is stronger than the 0.2 you assumed, the “safe” route may not be safe. And an agent optimises the reward you wrote, not the one you meant; Lesson 42 shows what happens when the two differ.</p>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: the field as an MDP in NumPy, the return of a flight, one Bellman update, value iteration and policy iteration, and the timing of a large field.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-39-mdp.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-39-mdp.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-39-mdp.ipynb"><code>lesson-39-mdp.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-39-mdp.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-39-mdp.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Value iteration needed the chances and rewards written down. Lesson 40 learns the same values from experience alone, first in a table and then with a small network. See where this lesson leads on the <a href="../../concept-map/#mdp">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Sutton and Barto, <a href="https://incompleteideas.net/book/the-book-2nd.html"><i>Reinforcement Learning: An Introduction</i></a> (2nd edition, free online), chapter 3, finite Markov decision processes. See the <a href="../../sources/#src-suttonbarto">sources page</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#markov-decision-process">Markov decision process</a> · <a href="../../glossary/#reward">reward</a> · <a href="../../glossary/#discount-factor">discount factor</a> · <a href="../../glossary/#value-function">value function</a> · <a href="../../glossary/#bellman-equation">Bellman equation</a> · <a href="../../glossary/#policy">policy</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 39 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../38-diffusion/"><small>Before this</small><b>Lesson 38 · Diffusion</b><span>The end of Stage 6.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 40 · Q-learning and DQN</b><span>Learning values from experience, without a model.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 7, Lesson 39</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-39-mdp.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"q1": [["With γ = 0.9, how much does a reward three steps away count compared with one now?", ["0.9", "0.729", "0.27", "Exactly the same"], 1, "0.9³ = 0.729.", ["That is one step away.", null, "That is 3 × 0.09, not 0.9³.", "Then there would be no discount."]], ["What is Q(s, a)?", ["The chance of reaching the goal from s, whatever action is taken there first", "The number of steps left until the flight ends", "The reward of the very next step only", "The expected return of taking action a in s and acting well afterwards"], 3, "Q adds the next reward and the discounted value of where you land, averaged over what the wind does.", ["Values are returns, not chances.", "That is not what Q measures.", "Q includes everything after the next step too.", null]]], "q2": [["Why does the drone take the longer route in wind slip 0.2?", ["It was programmed with a rule to stay away from trees whenever it is windy", "The gap is closed in wind", "Two extra moves cost about 2 points, a gust in the gap could cost 50", "Longer routes always have higher value"], 2, "The policy comes from the numbers: chances, rewards and discount.", ["No rule mentions trees.", "The gap is still there.", null, "Each move costs 1."]], ["Lower the tree penalty to −10 in the same wind. What happens?", ["It goes back through the gap", "Nothing changes", "It refuses to fly", "It flies into a tree on purpose"], 0, "Losing the drone no longer costs much more than two extra moves, so the short route wins again.", [null, "The penalty is part of the problem.", "Flying still pays.", "−10 is still worse than landing."]]], "final": [["Which list holds the five parts of an MDP?", ["Layers, weights, a loss function, an optimiser and training data", "Nodes, edges, costs, heuristic, goal", "Inputs, outputs, labels, features, accuracy", "States, actions, transitions, rewards, discount"], 3, "Those five define any problem of acting over time.", ["That is a network.", "That is graph search, which has no chance or discount.", "That is supervised learning.", null]], ["The calm flight is five moves at −1 and then +10. With γ = 0.9, what is its return?", ["1.81", "5", "10", "−4.1"], 0, "−4.0951 + 0.59049 × 10 = 1.81.", [null, "That ignores the discount.", "That is the landing alone.", "That is the moves alone."]], ["What does the Markov property ask of the state?", ["That it has fewer than 100 values", "That it holds everything the future depends on", "That rewards are always positive", "That the agent can always see the goal from wherever it is standing"], 1, "Given the state and action, how you got there must not matter.", ["Size has nothing to do with it.", null, "Rewards can be negative.", "It is about the state, not about seeing."]], ["Value iteration starts with all values at 0. What does one sweep do?", ["Picks a random action in every cell", "Flies the drone once through the field and records every reward it gets", "Applies the Bellman rule once to every state", "Removes the cells with the lowest values"], 2, "Each sweep updates every value from its neighbours’ current values.", ["It does not sample actions.", "It needs no flying; it uses the model.", null, "No cell is removed."]], ["Why did value iteration need 67 sweeps in wind but 7 in calm?", ["The field was larger when there was wind, so there were more cells to update each time", "Uncertain moves spread value back more slowly, so it takes longer to settle", "Wind adds new states", "The computer was slower"], 1, "With slips, values depend on many neighbours and keep changing a little for longer.", ["The field is the same.", null, "The states are the same.", "Sweeps are counted, not seconds."]], ["In wind slip 0.3 the drone waits beside the pad. Why?", ["Its battery is empty", "It has reached the goal", "Flying up there risks a sideways gust into the tree; waiting for a gust to lift it to the corner is safer", "The policy is broken: value iteration stopped too early and left this cell with the wrong action"], 2, "The best action at that cell presses against the edge and lets the wind do the risky part.", ["The model has no battery.", "The pad is the next cell.", null, "It is the optimal policy for those numbers."]], ["Adding battery level (100) and wind direction (8) to a 300 × 300 field gives how many states?", ["72 million", "90,000", "800", "90 million"], 0, "90,000 × 100 × 8 = 72,000,000.", [null, "That is the field alone.", "That is the factor.", "That would be ×1,000."]], ["A maintenance planner is told a failure costs only twice a spare part. What should you expect?", ["It replaces parts very early, long before they show any wear, just to be on the safe side", "It becomes more careful", "It ignores the rewards", "It will run parts until they fail, because the reward says failures are cheap"], 3, "An agent optimises the rewards you give it, not the ones you meant.", ["Cheap failures push the other way.", "Cheap failures make it less careful.", "Rewards drive everything it does.", null]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const VS=[['Sweep 0','Every value starts at 0. Nothing is known.'],['Sweep 1','Cells next to the pad learn landing is worth +10; cells next to trees learn −50 is near. Everything else costs one move: −1.'],
+ ['Sweep 2','The good news spreads one cell further back from the pad.'],['Sweep 3','The route through the gap starts to show.'],['Sweep 4','Values keep growing along the route, discounted by 0.9 per cell.'],
+ ['Sweep 5','One more cell back.'],['Sweep 6','Nearly done.'],['Sweep 7: settled','No value changes any more. The start is worth 1.81, the return of the 6-move route worked out by hand.']];
+const VSN={"0": {"0,0": 0.0, "0,1": 0.0, "0,2": 0.0, "0,3": 0.0, "0,4": 0.0, "1,0": 0.0, "1,1": 0.0, "1,2": 0.0, "1,3": 0.0, "1,4": 0.0, "2,0": 0.0, "2,1": 0.0, "2,2": 0.0, "2,3": 0.0, "2,4": 0.0, "3,0": 0.0, "3,1": 0.0, "3,2": 0.0, "3,3": 0.0, "3,4": 0.0}, "1": {"0,0": -1.0, "0,1": -1.0, "0,2": 10.0, "0,3": 0.0, "0,4": 10.0, "1,0": 0.0, "1,1": 0.0, "1,2": -1.0, "1,3": 0.0, "1,4": -1.0, "2,0": -1.0, "2,1": -1.0, "2,2": -1.0, "2,3": -1.0, "2,4": -1.0, "3,0": -1.0, "3,1": -1.0, "3,2": -1.0, "3,3": -1.0, "3,4": -1.0}, "2": {"0,0": -1.9, "0,1": 8.0, "0,2": 10.0, "0,3": 0.0, "0,4": 10.0, "1,0": 0.0, "1,1": 0.0, "1,2": 8.0, "1,3": 0.0, "1,4": 8.0, "2,0": -1.9, "2,1": -1.9, "2,2": -1.9, "2,3": -1.9, "2,4": -1.9, "3,0": -1.9, "3,1": -1.9, "3,2": -1.9, "3,3": -1.9, "3,4": -1.9}, "3": {"0,0": 6.2, "0,1": 8.0, "0,2": 10.0, "0,3": 0.0, "0,4": 10.0, "1,0": 0.0, "1,1": 0.0, "1,2": 8.0, "1,3": 0.0, "1,4": 8.0, "2,0": -2.71, "2,1": -2.71, "2,2": 6.2, "2,3": -2.71, "2,4": 6.2, "3,0": -2.71, "3,1": -2.71, "3,2": -2.71, "3,3": -2.71, "3,4": -2.71}, "4": {"0,0": 6.2, "0,1": 8.0, "0,2": 10.0, "0,3": 0.0, "0,4": 10.0, "1,0": 0.0, "1,1": 0.0, "1,2": 8.0, "1,3": 0.0, "1,4": 8.0, "2,0": -3.44, "2,1": 4.58, "2,2": 6.2, "2,3": 4.58, "2,4": 6.2, "3,0": -3.44, "3,1": -3.44, "3,2": 4.58, "3,3": -3.44, "3,4": 4.58}, "5": {"0,0": 6.2, "0,1": 8.0, "0,2": 10.0, "0,3": 0.0, "0,4": 10.0, "1,0": 0.0, "1,1": 0.0, "1,2": 8.0, "1,3": 0.0, "1,4": 8.0, "2,0": 3.12, "2,1": 4.58, "2,2": 6.2, "2,3": 4.58, "2,4": 6.2, "3,0": -4.1, "3,1": 3.12, "3,2": 4.58, "3,3": 3.12, "3,4": 4.58}, "6": {"0,0": 6.2, "0,1": 8.0, "0,2": 10.0, "0,3": 0.0, "0,4": 10.0, "1,0": 0.0, "1,1": 0.0, "1,2": 8.0, "1,3": 0.0, "1,4": 8.0, "2,0": 3.12, "2,1": 4.58, "2,2": 6.2, "2,3": 4.58, "2,4": 6.2, "3,0": 1.81, "3,1": 3.12, "3,2": 4.58, "3,3": 3.12, "3,4": 4.58}, "7": {"0,0": 6.2, "0,1": 8.0, "0,2": 10.0, "0,3": 0.0, "0,4": 10.0, "1,0": 0.0, "1,1": 0.0, "1,2": 8.0, "1,3": 0.0, "1,4": 8.0, "2,0": 3.12, "2,1": 4.58, "2,2": 6.2, "2,3": 4.58, "2,4": 6.2, "3,0": 1.81, "3,1": 3.12, "3,2": 4.58, "3,3": 3.12, "3,4": 4.58}},VG=["...G.", "TT.T.", ".....", "S...."];
+function drawVi(st){const v=VSN[String(st)],c=78,x0=15,y0=20;let h='';
+ for(let r=0;r<4;r++)for(let q=0;q<5;q++){const ch=VG[r][q],x=x0+q*c,y=y0+r*c,val=v[r+','+q];
+  const fill=ch==='G'?'var(--ok)':ch==='T'?'var(--bad)':'var(--acc)',op=ch==='G'||ch==='T'?0.35:Math.min(0.85,Math.max(0.05,(val+6)/18));
+  h+=`<rect x="${x}" y="${y}" width="${c-3}" height="${c-3}" rx="6" style="fill:${fill};opacity:${op.toFixed(2)}"/>`;
+  h+=`<text x="${x+c/2-1}" y="${y+c/2+5}" text-anchor="middle" style="font:600 15px var(--f-mono);fill:var(--ink)">${ch==='G'?'pad':ch==='T'?'tree':ch==='S'&&st===0?'0':val.toFixed(2)}</text>`;
+  if(ch==='S')h+=`<text x="${x+6}" y="${y+16}" style="font:600 11px var(--f-body);fill:var(--mute)">start</text>`}
+ return h}
+AM.stepper('visteps',{steps:VS,draw:drawVi});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);const GR=["...G.", "TT.T.", ".....", "S...."],NR=4,NC=5,AC=[[-1,0],[0,1],[1,0],[0,-1]],AR='↑→↓←';
+const term=(r,c)=>GR[r][c]==='G'||GR[r][c]==='T';
+function mv(r,c,a){const rr=r+AC[a][0],cc=c+AC[a][1];return(rr>=0&&rr<NR&&cc>=0&&cc<NC)?[rr,cc]:[r,c]}
+function solve(slip,crash,g){const rew=(r,c)=>GR[r][c]==='G'?10:GR[r][c]==='T'?crash:-1;let V=Array.from({length:NR},()=>Array(NC).fill(0)),it=0;
+ const Q=(r,c,a)=>[[1-slip,a],[slip/2,(a+3)%4],[slip/2,(a+1)%4]].reduce((s,[p,b])=>{const[rr,cc]=mv(r,c,b);return s+p*(rew(rr,cc)+g*(term(rr,cc)?0:V[rr][cc]))},0);
+ while(it<2000){it++;let d=0;const N=V.map(x=>x.slice());for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){if(term(r,c))continue;const m=Math.max(...[0,1,2,3].map(a=>Q(r,c,a)));d=Math.max(d,Math.abs(m-V[r][c]));N[r][c]=m}V=N;if(d<1e-6)break}
+ const P=V.map((row,r)=>row.map((_,c)=>{if(term(r,c))return -1;let b=0,bv=-1e9;for(let a=0;a<4;a++){const q=Q(r,c,a);if(q>bv+1e-9){bv=q;b=a}}return b}));return{V,P,it}}
+function draw(){const slip=+$('vslip').value,crash=+$('vcrash').value,g=+$('vgam').value;$('vslipo').textContent=slip.toFixed(2);$('vcrasho').textContent='−'+Math.abs(crash);$('vgamo').textContent=g.toFixed(2);
+ const {V,P,it}=solve(slip,crash,g),c=80,x0=10,y0=10;let h='';
+ for(let r=0;r<NR;r++)for(let q=0;q<NC;q++){const ch=GR[r][q],x=x0+q*c,y=y0+r*c;const fill=ch==='G'?'var(--ok)':ch==='T'?'var(--bad)':'var(--acc)',op=term(r,q)?0.35:Math.min(0.85,Math.max(0.05,(V[r][q]+8)/20));
+  h+=`<rect x="${x}" y="${y}" width="${c-4}" height="${c-4}" rx="6" style="fill:${fill};opacity:${op.toFixed(2)}"/>`;
+  if(term(r,q))h+=`<text x="${x+c/2-2}" y="${y+c/2+5}" text-anchor="middle" style="font:600 14px var(--f-body);fill:var(--ink)">${ch==='G'?'pad':'tree'}</text>`;
+  else h+=`<text x="${x+c/2-2}" y="${y+32}" text-anchor="middle" style="font:600 14px var(--f-mono);fill:var(--ink)">${V[r][q].toFixed(2)}</text><text x="${x+c/2-2}" y="${y+60}" text-anchor="middle" style="font:700 22px var(--f-body);fill:var(--ink)">${AR[P[r][q]]}</text>`}
+ let r=3,q=0,pts=[[r,q]],seen=new Set(['3,0']),wait=false;
+ while(!term(r,q)&&pts.length<30){const[rr,cc]=mv(r,q,P[r][q]);if(rr===r&&cc===q){wait=true;break}r=rr;q=cc;if(seen.has(r+','+q)){wait=true;break}seen.add(r+','+q);pts.push([r,q])}
+ h+=`<polyline points="${pts.map(([a,b])=>`${x0+b*c+c/2-2},${y0+a*c+c/2-2}`).join(' ')}" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.55"/>`;
+ $('vgrid').innerHTML=h;
+ $('vres').innerHTML=`<div><span>Sweeps to settle</span><b class="num">${it}</b></div><div><span>Value of the start</span><b class="num">${V[3][0].toFixed(2)}</b></div><div><span>Planned route</span><b>${wait?'flies '+(pts.length-1)+' moves, then waits for a gust':term(r,q)&&GR[r][q]==='G'?(pts.length-1)+' moves to the pad':'ends at a tree'}</b></div>`}
+['vslip','vcrash','vgam'].forEach(i=>$(i).oninput=draw);draw();
+
+}
+</script>
+</body>
+</html>

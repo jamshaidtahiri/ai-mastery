@@ -128,6 +128,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/15-a-star/#admissible">Lesson 15 · 3 Never overestimate</a></p>
  <div class="rel"><a class="chip" href="#heuristic">Heuristic</a> <a class="chip" href="#a-star">A*</a> <a class="chip" href="#relaxed-problem">Relaxed problem</a></div>
 </article>
+<article class="term" id="agent" data-text="agent learner, controller the part of a reinforcement-learning system that chooses actions, from what it observes, to collect as much reward as possible over time. in lesson 39 the agent is the drone’s planner, choosing up, right, down or left in each cell.">
+ <h2><a href="#agent">Agent</a></h2>
+ <p class="also">Also called: learner, controller</p>
+ <p>The part of a reinforcement-learning system that chooses actions, from what it observes, to collect as much reward as possible over time.</p>
+ <p class="phys"><b>What it means in the real world:</b> In Lesson 39 the agent is the drone’s planner, choosing up, right, down or left in each cell.</p>
+ <p class="meta">First seen in <a href="../lessons/39-mdp/#why">Lesson 39 · 1 From predicting to acting</a></p>
+ <div class="rel"><a class="chip" href="#environment">Environment</a> <a class="chip" href="#policy">Policy</a></div>
+</article>
 <article class="term" id="alpha-beta-pruning" data-text="alpha-beta pruning alpha-beta search minimax that skips branches which cannot change the decision, by tracking the best score each side is already sure of (α for max, β for min). it returns the same move as minimax. tic-tac-toe solved after visiting 18,297 positions instead of 549,946.">
  <h2><a href="#alpha-beta-pruning">Alpha-beta pruning</a></h2>
  <p class="also">Also called: alpha-beta search</p>
@@ -215,6 +223,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Why a beep from a 95%-accurate tester means only a 28% chance of a fault when faults are rare: false alarms on the many good boards outnumber true ones.</p>
  <p class="meta">First seen in <a href="../lessons/05-probability/#bayes">Lesson 5 · 4 Bayes’ rule</a></p>
  <div class="rel"><a class="chip" href="#conditional-probability">Conditional probability</a></div>
+</article>
+<article class="term" id="bellman-equation" data-text="bellman equation bellman optimality equation the rule that the value of a state equals the best, over actions, of the expected next reward plus the discounted value of the next state. below the gap in wind, q(up) = −5.45 and q(right) = −4.70, so the drone turns right.">
+ <h2><a href="#bellman-equation">Bellman equation</a></h2>
+ <p class="also">Also called: Bellman optimality equation</p>
+ <p>The rule that the value of a state equals the best, over actions, of the expected next reward plus the discounted value of the next state.</p>
+ <p class="phys"><b>What it means in the real world:</b> Below the gap in wind, Q(up) = −5.45 and Q(right) = −4.70, so the drone turns right.</p>
+ <p class="meta">First seen in <a href="../lessons/39-mdp/#bellman">Lesson 39 · 4 The Bellman equation</a></p>
+ <div class="rel"><a class="chip" href="#value-function">Value function</a> <a class="chip" href="#value-iteration">Value iteration</a></div>
 </article>
 <article class="term" id="bfloat16" data-text="bfloat16 brain float, bf16 a 16-bit float format with float32’s 8 exponent bits and only 7 mantissa bits: the full range of float32 with less precision. the usual format for training large models on recent hardware. 70,000 becomes 70,144: rough, but never infinity.">
  <h2><a href="#bfloat16">bfloat16</a></h2>
@@ -568,6 +584,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/01-vectors/#lists">Lesson 1 · 3 Lists of numbers</a></p>
  <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#embedding">Embedding</a></div>
 </article>
+<article class="term" id="discount-factor" data-text="discount factor γ, gamma the number between 0 and 1 by which each later reward is multiplied once more; it sets how far ahead the agent looks. at γ = 0.9 a reward ten steps away counts 0.35 of one now; the agent looks about ten steps ahead.">
+ <h2><a href="#discount-factor">Discount factor</a></h2>
+ <p class="also">Also called: γ, gamma</p>
+ <p>The number between 0 and 1 by which each later reward is multiplied once more; it sets how far ahead the agent looks.</p>
+ <p class="phys"><b>What it means in the real world:</b> At γ = 0.9 a reward ten steps away counts 0.35 of one now; the agent looks about ten steps ahead.</p>
+ <p class="meta">First seen in <a href="../lessons/39-mdp/#return">Lesson 39 · 3 Adding up rewards</a></p>
+ <div class="rel"><a class="chip" href="#return">Return</a></div>
+</article>
 <article class="term" id="distribution-shift" data-text="distribution shift dataset shift, domain shift when the data a model meets in use differs from the data it was trained on, so its tested accuracy no longer holds. a font the reader never saw cut its exact readings from 96% to 52%.">
  <h2><a href="#distribution-shift">Distribution shift</a></h2>
  <p class="also">Also called: dataset shift, domain shift</p>
@@ -647,6 +671,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> How unpredictable a source is: a fair coin 1 bit, a 90/10 coin 0.47 bits, a fair die 2.585 bits. The limit of compression.</p>
  <p class="meta">First seen in <a href="../lessons/06-information/#entropy">Lesson 6 · 3 Entropy</a></p>
  <div class="rel"><a class="chip" href="#surprise">Surprise</a> <a class="chip" href="#cross-entropy">Cross-entropy</a></div>
+</article>
+<article class="term" id="environment" data-text="environment world, task everything outside the agent: it receives each action and replies with a new state and a reward. the windy field is the environment: it moves the drone, sometimes sideways, and scores each move.">
+ <h2><a href="#environment">Environment</a></h2>
+ <p class="also">Also called: world, task</p>
+ <p>Everything outside the agent: it receives each action and replies with a new state and a reward.</p>
+ <p class="phys"><b>What it means in the real world:</b> The windy field is the environment: it moves the drone, sometimes sideways, and scores each move.</p>
+ <p class="meta">First seen in <a href="../lessons/39-mdp/#why">Lesson 39 · 1 From predicting to acting</a></p>
+ <div class="rel"><a class="chip" href="#agent">Agent</a> <a class="chip" href="#state">State</a></div>
 </article>
 <article class="term" id="epoch" data-text="epoch pass one full pass through all the training examples, usually made of many mini-batch steps. reading every page of the textbook once.">
  <h2><a href="#epoch">Epoch</a></h2>
@@ -1088,6 +1120,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/27-rnn-lstm/#lstm">Lesson 27 · 5 The LSTM</a></p>
  <div class="rel"><a class="chip" href="#gate">Gate</a> <a class="chip" href="#recurrent-neural-network">Recurrent neural network</a> <a class="chip" href="#vanishing-gradient">Vanishing gradient</a></div>
 </article>
+<article class="term" id="markov-decision-process" data-text="markov decision process mdp a model of acting over time made of states, actions, transition chances, rewards and a discount, in which the next state depends only on the present state and action. the course’s 4 × 5 landing field is an mdp with 20 states and 4 actions.">
+ <h2><a href="#markov-decision-process">Markov decision process</a></h2>
+ <p class="also">Also called: MDP</p>
+ <p>A model of acting over time made of states, actions, transition chances, rewards and a discount, in which the next state depends only on the present state and action.</p>
+ <p class="phys"><b>What it means in the real world:</b> The course’s 4 × 5 landing field is an MDP with 20 states and 4 actions.</p>
+ <p class="meta">First seen in <a href="../lessons/39-mdp/#parts">Lesson 39 · 2 The five parts</a></p>
+ <div class="rel"><a class="chip" href="#markov-property">Markov property</a> <a class="chip" href="#policy">Policy</a> <a class="chip" href="#value-iteration">Value iteration</a></div>
+</article>
 <article class="term" id="markov-property" data-text="markov property memorylessness the next state depends only on the current state, not on how the system got there. whether the next minute is windy depends on whether this minute is windy, not on the last hour.">
  <h2><a href="#markov-property">Markov property</a></h2>
  <p class="also">Also called: memorylessness</p>
@@ -1360,6 +1400,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/30-text-to-speech/#pipeline">Lesson 30 · 1 From text to sound</a></p>
  <div class="rel"><a class="chip" href="#text-to-speech">Text-to-speech</a></div>
 </article>
+<article class="term" id="policy" data-text="policy π, strategy, controller a rule that gives the action to take in each state (or a chance for each action). in calm air the best policy flies through the gap; in wind slip 0.2 it goes round the edge.">
+ <h2><a href="#policy">Policy</a></h2>
+ <p class="also">Also called: π, strategy, controller</p>
+ <p>A rule that gives the action to take in each state (or a chance for each action).</p>
+ <p class="phys"><b>What it means in the real world:</b> In calm air the best policy flies through the gap; in wind slip 0.2 it goes round the edge.</p>
+ <p class="meta">First seen in <a href="../lessons/39-mdp/#parts">Lesson 39 · 2 The five parts</a></p>
+ <div class="rel"><a class="chip" href="#value-function">Value function</a> <a class="chip" href="#agent">Agent</a></div>
+</article>
 <article class="term" id="pooling" data-text="pooling max pooling, average pooling, downsampling shrinking a feature map by summarising each small block, usually by its largest value (max pooling). it makes later layers cheaper and adds a little tolerance to small shifts. 2 × 2 max pooling turns 8 maps of 8 × 8 into 8 maps of 4 × 4.">
  <h2><a href="#pooling">Pooling</a></h2>
  <p class="also">Also called: max pooling, average pooling, downsampling</p>
@@ -1576,6 +1624,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/01-vectors/#arrows">Lesson 1 · 2 Everyday arrows</a></p>
  <div class="rel"><a class="chip" href="#vector-addition">Vector addition</a> <a class="chip" href="#vector">Vector</a></div>
 </article>
+<article class="term" id="return" data-text="return discounted return, g the sum of the rewards from now on, each later one multiplied by one more factor of the discount. the calm flight, five moves at −1 then +10, has a return of 1.81 with discount 0.9.">
+ <h2><a href="#return">Return</a></h2>
+ <p class="also">Also called: discounted return, G</p>
+ <p>The sum of the rewards from now on, each later one multiplied by one more factor of the discount.</p>
+ <p class="phys"><b>What it means in the real world:</b> The calm flight, five moves at −1 then +10, has a return of 1.81 with discount 0.9.</p>
+ <p class="meta">First seen in <a href="../lessons/39-mdp/#return">Lesson 39 · 3 Adding up rewards</a></p>
+ <div class="rel"><a class="chip" href="#discount-factor">Discount factor</a> <a class="chip" href="#reward">Reward</a></div>
+</article>
+<article class="term" id="reward" data-text="reward reward signal, payoff the number the environment returns after each action, saying how good that step was; the agent tries to maximise their discounted sum. landing +10, a tree −50, any other move −1: change −50 to −10 and the drone’s route changes.">
+ <h2><a href="#reward">Reward</a></h2>
+ <p class="also">Also called: reward signal, payoff</p>
+ <p>The number the environment returns after each action, saying how good that step was; the agent tries to maximise their discounted sum.</p>
+ <p class="phys"><b>What it means in the real world:</b> Landing +10, a tree −50, any other move −1: change −50 to −10 and the drone’s route changes.</p>
+ <p class="meta">First seen in <a href="../lessons/39-mdp/#why">Lesson 39 · 1 From predicting to acting</a></p>
+ <div class="rel"><a class="chip" href="#return">Return</a> <a class="chip" href="#agent">Agent</a></div>
+</article>
 <article class="term" id="rmsnorm" data-text="rmsnorm root-mean-square normalisation dividing a vector by its root mean square and applying a learned scale, without subtracting the mean. cheaper than layernorm and used before each sub-layer in most current open models. (2, 4, 6, 8) divided by √30 = 5.477 gives (0.365, 0.730, 1.095, 1.461).">
  <h2><a href="#rmsnorm">RMSNorm</a></h2>
  <p class="also">Also called: root-mean-square normalisation</p>
@@ -1719,6 +1783,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Vowels appear as a few bright horizontal bands; an “s” as a hiss across the top.</p>
  <p class="meta">First seen in <a href="../lessons/29-speech-recognition/#spectro">Lesson 29 · 2 Spectrograms</a></p>
  <div class="rel"><a class="chip" href="#sample-rate">Sample rate</a> <a class="chip" href="#mel-spectrogram">Mel spectrogram</a></div>
+</article>
+<article class="term" id="state" data-text="state situation, observation (when fully seen) a description of the situation that holds everything the agent needs to choose its next action. a cell of the field is a state; with battery and wind added, the count grows to millions.">
+ <h2><a href="#state">State</a></h2>
+ <p class="also">Also called: situation, observation (when fully seen)</p>
+ <p>A description of the situation that holds everything the agent needs to choose its next action.</p>
+ <p class="phys"><b>What it means in the real world:</b> A cell of the field is a state; with battery and wind added, the count grows to millions.</p>
+ <p class="meta">First seen in <a href="../lessons/39-mdp/#why">Lesson 39 · 1 From predicting to acting</a></p>
+ <div class="rel"><a class="chip" href="#markov-decision-process">Markov decision process</a> <a class="chip" href="#markov-property">Markov property</a></div>
 </article>
 <article class="term" id="state-space" data-text="state space search space, state graph all the states a problem can be in, joined by the actions that move between them. solving the problem means finding a path from the start state to a goal state. the 16 ways two jugs of 3 and 5 litres can be filled, or the places a drone can fly between.">
  <h2><a href="#state-space">State space</a></h2>
@@ -1927,6 +1999,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Mock exams you use to decide how to study.</p>
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#split">Lesson 9 · 2 Three piles</a></p>
  <div class="rel"><a class="chip" href="#training-set">Training set</a> <a class="chip" href="#test-set">Test set</a> <a class="chip" href="#cross-validation">Cross-validation</a></div>
+</article>
+<article class="term" id="value-function" data-text="value function v(s), state value; q(s, a), action value the expected return from a state (v) or from taking an action in a state (q), when acting well afterwards. the drone’s start is worth 1.81 in calm air and −5.68 in wind slip 0.2.">
+ <h2><a href="#value-function">Value function</a></h2>
+ <p class="also">Also called: V(s), state value; Q(s, a), action value</p>
+ <p>The expected return from a state (V) or from taking an action in a state (Q), when acting well afterwards.</p>
+ <p class="phys"><b>What it means in the real world:</b> The drone’s start is worth 1.81 in calm air and −5.68 in wind slip 0.2.</p>
+ <p class="meta">First seen in <a href="../lessons/39-mdp/#bellman">Lesson 39 · 4 The Bellman equation</a></p>
+ <div class="rel"><a class="chip" href="#bellman-equation">Bellman equation</a> <a class="chip" href="#policy">Policy</a></div>
+</article>
+<article class="term" id="value-iteration" data-text="value iteration dynamic programming a method that solves an mdp by applying the bellman equation to every state again and again until the values stop changing. the landing field settles in 7 sweeps in calm air and 67 in wind slip 0.2.">
+ <h2><a href="#value-iteration">Value iteration</a></h2>
+ <p class="also">Also called: dynamic programming</p>
+ <p>A method that solves an MDP by applying the Bellman equation to every state again and again until the values stop changing.</p>
+ <p class="phys"><b>What it means in the real world:</b> The landing field settles in 7 sweeps in calm air and 67 in wind slip 0.2.</p>
+ <p class="meta">First seen in <a href="../lessons/39-mdp/#vi">Lesson 39 · 5 Value iteration</a></p>
+ <div class="rel"><a class="chip" href="#bellman-equation">Bellman equation</a> <a class="chip" href="#markov-decision-process">Markov decision process</a></div>
 </article>
 <article class="term" id="vanishing-gradient" data-text="vanishing gradient vanishing gradients slopes that shrink as they pass back through many layers, because each layer multiplies them by a small number, so the early layers barely learn. ten sigmoid layers can shrink the blame to a millionth: 0.25¹⁰ ≈ 9.5 × 10⁻⁷.">
  <h2><a href="#vanishing-gradient">Vanishing gradient</a></h2>

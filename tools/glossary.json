@@ -79,6 +79,21 @@
   ]
  },
  {
+  "id": "agent",
+  "name": "Agent",
+  "also": "learner, controller",
+  "defn": "The part of a reinforcement-learning system that chooses actions, from what it observes, to collect as much reward as possible over time.",
+  "phys": "In Lesson 39 the agent is the drone’s planner, choosing up, right, down or left in each cell.",
+  "first": [
+   "../lessons/39-mdp/#why",
+   "Lesson 39 · 1 From predicting to acting"
+  ],
+  "rel": [
+   "environment",
+   "policy"
+  ]
+ },
+ {
   "id": "alpha-beta-pruning",
   "name": "Alpha-beta pruning",
   "also": "alpha-beta search",
@@ -242,6 +257,21 @@
    "conditional-probability-table",
    "inference",
    "bayes-rule"
+  ]
+ },
+ {
+  "id": "bellman-equation",
+  "name": "Bellman equation",
+  "also": "Bellman optimality equation",
+  "defn": "The rule that the value of a state equals the best, over actions, of the expected next reward plus the discounted value of the next state.",
+  "phys": "Below the gap in wind, Q(up) = −5.45 and Q(right) = −4.70, so the drone turns right.",
+  "first": [
+   "../lessons/39-mdp/#bellman",
+   "Lesson 39 · 4 The Bellman equation"
+  ],
+  "rel": [
+   "value-function",
+   "value-iteration"
   ]
  },
  {
@@ -922,6 +952,20 @@
   ]
  },
  {
+  "id": "discount-factor",
+  "name": "Discount factor",
+  "also": "γ, gamma",
+  "defn": "The number between 0 and 1 by which each later reward is multiplied once more; it sets how far ahead the agent looks.",
+  "phys": "At γ = 0.9 a reward ten steps away counts 0.35 of one now; the agent looks about ten steps ahead.",
+  "first": [
+   "../lessons/39-mdp/#return",
+   "Lesson 39 · 3 Adding up rewards"
+  ],
+  "rel": [
+   "return"
+  ]
+ },
+ {
   "id": "distribution",
   "name": "Probability distribution",
   "also": "distribution",
@@ -1086,6 +1130,21 @@
   "rel": [
    "surprise",
    "cross-entropy"
+  ]
+ },
+ {
+  "id": "environment",
+  "name": "Environment",
+  "also": "world, task",
+  "defn": "Everything outside the agent: it receives each action and replies with a new state and a reward.",
+  "phys": "The windy field is the environment: it moves the drone, sometimes sideways, and scores each move.",
+  "first": [
+   "../lessons/39-mdp/#why",
+   "Lesson 39 · 1 From predicting to acting"
+  ],
+  "rel": [
+   "agent",
+   "state"
   ]
  },
  {
@@ -1907,6 +1966,22 @@
   ]
  },
  {
+  "id": "markov-decision-process",
+  "name": "Markov decision process",
+  "also": "MDP",
+  "defn": "A model of acting over time made of states, actions, transition chances, rewards and a discount, in which the next state depends only on the present state and action.",
+  "phys": "The course’s 4 × 5 landing field is an MDP with 20 states and 4 actions.",
+  "first": [
+   "../lessons/39-mdp/#parts",
+   "Lesson 39 · 2 The five parts"
+  ],
+  "rel": [
+   "markov-property",
+   "policy",
+   "value-iteration"
+  ]
+ },
+ {
   "id": "markov-property",
   "name": "Markov property",
   "also": "memorylessness",
@@ -2451,6 +2526,21 @@
   ]
  },
  {
+  "id": "policy",
+  "name": "Policy",
+  "also": "π, strategy, controller",
+  "defn": "A rule that gives the action to take in each state (or a chance for each action).",
+  "phys": "In calm air the best policy flies through the gap; in wind slip 0.2 it goes round the edge.",
+  "first": [
+   "../lessons/39-mdp/#parts",
+   "Lesson 39 · 2 The five parts"
+  ],
+  "rel": [
+   "value-function",
+   "agent"
+  ]
+ },
+ {
   "id": "pooling",
   "name": "Pooling",
   "also": "max pooling, average pooling, downsampling",
@@ -2827,6 +2917,36 @@
   ]
  },
  {
+  "id": "return",
+  "name": "Return",
+  "also": "discounted return, G",
+  "defn": "The sum of the rewards from now on, each later one multiplied by one more factor of the discount.",
+  "phys": "The calm flight, five moves at −1 then +10, has a return of 1.81 with discount 0.9.",
+  "first": [
+   "../lessons/39-mdp/#return",
+   "Lesson 39 · 3 Adding up rewards"
+  ],
+  "rel": [
+   "discount-factor",
+   "reward"
+  ]
+ },
+ {
+  "id": "reward",
+  "name": "Reward",
+  "also": "reward signal, payoff",
+  "defn": "The number the environment returns after each action, saying how good that step was; the agent tries to maximise their discounted sum.",
+  "phys": "Landing +10, a tree −50, any other move −1: change −50 to −10 and the drone’s route changes.",
+  "first": [
+   "../lessons/39-mdp/#why",
+   "Lesson 39 · 1 From predicting to acting"
+  ],
+  "rel": [
+   "return",
+   "agent"
+  ]
+ },
+ {
   "id": "rmsnorm",
   "name": "RMSNorm",
   "also": "root-mean-square normalisation",
@@ -3080,6 +3200,21 @@
   "rel": [
    "sample-rate",
    "mel-spectrogram"
+  ]
+ },
+ {
+  "id": "state",
+  "name": "State",
+  "also": "situation, observation (when fully seen)",
+  "defn": "A description of the situation that holds everything the agent needs to choose its next action.",
+  "phys": "A cell of the field is a state; with battery and wind added, the count grows to millions.",
+  "first": [
+   "../lessons/39-mdp/#why",
+   "Lesson 39 · 1 From predicting to acting"
+  ],
+  "rel": [
+   "markov-decision-process",
+   "markov-property"
   ]
  },
  {
@@ -3476,6 +3611,36 @@
    "training-set",
    "test-set",
    "cross-validation"
+  ]
+ },
+ {
+  "id": "value-function",
+  "name": "Value function",
+  "also": "V(s), state value; Q(s, a), action value",
+  "defn": "The expected return from a state (V) or from taking an action in a state (Q), when acting well afterwards.",
+  "phys": "The drone’s start is worth 1.81 in calm air and −5.68 in wind slip 0.2.",
+  "first": [
+   "../lessons/39-mdp/#bellman",
+   "Lesson 39 · 4 The Bellman equation"
+  ],
+  "rel": [
+   "bellman-equation",
+   "policy"
+  ]
+ },
+ {
+  "id": "value-iteration",
+  "name": "Value iteration",
+  "also": "dynamic programming",
+  "defn": "A method that solves an MDP by applying the Bellman equation to every state again and again until the values stop changing.",
+  "phys": "The landing field settles in 7 sweeps in calm air and 67 in wind slip 0.2.",
+  "first": [
+   "../lessons/39-mdp/#vi",
+   "Lesson 39 · 5 Value iteration"
+  ],
+  "rel": [
+   "bellman-equation",
+   "markov-decision-process"
   ]
  },
  {
