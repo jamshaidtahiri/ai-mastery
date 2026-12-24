@@ -43,7 +43,9 @@ for n in range(lo,hi+1):
         f"- **Cheat sheet:** [Lesson {n} on one page]({url}cheatsheet/) (printable)",
         f"- **Quiz:** [lesson quiz]({url}#quiz), plus quick checks inside the lesson; every wrong answer explains the mistake",
         f"- **Glossary:** [course glossary]({SITE}glossary/), Lesson {n} adds {len(m.TERMS)} terms",
-        f"- **Notebook in the browser (nothing to install):** [JupyterLite lab]({SITE}lab/notebooks/index.html?path={nb})",
+        (f"- **Notebook in the browser (nothing to install):** [JupyterLite lab]({SITE}lab/notebooks/index.html?path={nb})"
+         if L.get("browser", True) else
+         "- **Notebook:** needs PyTorch, so it runs in Colab or on your own computer (no internet needed once installed), not in the in-browser lab"),
         f"- **Open in Colab:** [{nb}](https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/{nb})",
         f"- **Notebook in the repo:** [notebooks/{nb}](https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/{nb})",
         f"- **Notebook in Drive:** [{nb}](https://colab.research.google.com/drive/{fid})",
