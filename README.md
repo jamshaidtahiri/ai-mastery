@@ -73,6 +73,7 @@ Lesson 1 is a hand-written page. From Lesson 2 on, every lesson is generated fro
 tools/plan.py               the whole course: 85 lessons, their topics, prerequisites, readings, extras, and STATUS
 tools/plan_md.py            writes the plan as Markdown (copy kept as tools/lesson-plan.md)
 tools/lessonkit.py          page, cheat-sheet and notebook builders; stepper_html(), quizbox(), fold()
+tools/answers.py            spreads right answers over A to D, and checks the spread
 tools/lessons/lNN.py        one lesson: LESSON (sections, route, quiz, scripts), CHEAT, NB_TOP, NOTEBOOK, TERMS
 tools/build.py NN           writes lessons/<slug>/index.html, lessons/<slug>/cheatsheet/index.html, notebooks/<notebook>.ipynb
 tools/glossary.py           merges every lesson's TERMS into tools/glossary.json and rewrites the glossary list and A–Z bar
@@ -106,6 +107,7 @@ Written for a learner with school maths who is not yet confident in it.
 - Every section ends with something to do: a slider, a step-through or a quick check.
 - Every quiz option that is wrong says what thinking leads to it and how to fix it (the fifth item of each question in the quiz data; `HINTS` in the notebook). Never just "wrong".
 - The quiz only asks about things the lesson teaches.
+- The right answers are spread evenly over A to D, so a learner cannot guess a pattern. Write a spec's questions in any order: `tools/build.py` moves each right option with `tools/answers.py` (swapping the matching reasons too, with a fixed seed per lesson), and `tools/check.py` fails a page or notebook whose letters are uneven or repeat three times in a row. Lesson 1 and its notebook were spread once by hand with the same tool.
 - Extra depth (more dimensions, where it comes back later, install steps) goes in a folded `details.gf` block marked "Go further · optional". Its section keeps its id, and `site.js` opens the fold when a link points into it.
 
 **Layout**

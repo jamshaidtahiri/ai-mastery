@@ -7,10 +7,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import lessonkit as K
+from answers import balance, check
 
 n = sys.argv[1].zfill(2)
 spec = importlib.import_module(f"lessons.l{n}")
 L = spec.LESSON
+L["quiz"] = balance(L["quiz"], seed=1000 + int(n))   # spread the right answers over A to D
+for p in check(L["quiz"]):
+    sys.exit("answer spread: " + p)
 for key in ("prev", "next"):   # link a neighbour only once its page exists; otherwise show "coming next"
     v = L.get(key)
     if v and v[2] and not os.path.exists(os.path.join(ROOT, "lessons", L["slug"], v[2], "index.html")):

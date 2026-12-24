@@ -36,3 +36,29 @@ for p in pages:
         open(os.path.join(os.environ.get('TMPDIR','/tmp'),'am-check.js'),'w').write(js)
         r=subprocess.run(['node','-e','new Function(require("fs").readFileSync(process.argv[1],"utf8"))',os.path.join(os.environ.get('TMPDIR','/tmp'),'am-check.js')],capture_output=True,text=True)
         if r.returncode: print('JS ERROR',p,k,r.stderr[:300])
+# answer spread: right answers even over A to D, no letter three times running,
+# and the right option never carries a wrong-answer reason (tools/answers.py)
+import json as _json, ast as _ast, glob as _glob, sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from answers import check as _spread
+def _l1_quiz(s):
+    i = s.index('{', s.index('const Q ='))
+    js = 'const Q=' + s[i:s.index('\n  };', i) + 4] + ';process.stdout.write(JSON.stringify(Q))'
+    return _json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True).stdout)
+for p in sorted(_glob.glob(R + 'lessons/*/index.html')):
+    s = open(p).read()
+    m = re.search(r'AM\.quiz\((\{.*?\})\);\n', s, re.S)
+    Q = _json.loads(m.group(1)) if m else (_l1_quiz(s) if 'const Q =' in s else None)
+    for prob in (_spread(Q) if Q else ['no quiz found']):
+        print('ANSWER SPREAD', p[len(R):], prob)
+for p in sorted(_glob.glob(R + 'notebooks/*.ipynb')):
+    for c in _json.load(open(p))['cells']:
+        src = ''.join(c['source'])
+        if 'QUIZ = [' not in src: continue
+        vals = {n.targets[0].id: _ast.literal_eval(n.value) for n in _ast.parse(src).body
+                if isinstance(n, _ast.Assign) and getattr(n.targets[0], 'id', '') in ('QUIZ', 'HINTS')}
+        qs = [list(q) for q in vals['QUIZ']]
+        if 'HINTS' in vals: qs = [q[:4] + [h] for q, h in zip(qs, vals['HINTS'])]
+        for prob in _spread(qs):
+            print('ANSWER SPREAD', p[len(R):], prob)
+print('answer spread checked')
