@@ -191,6 +191,7 @@ AM.stepper('writesteps',{steps:WS,draw:drawWrite});
 '''
 
 LABJS = r'''
+const $=id=>document.getElementById(id);
 @@CLM@@
 let LM=null,busy=false;
 function probs(lg,T,P){const V=lg.length,idx=[...Array(V).keys()];let p=new Float32Array(V);

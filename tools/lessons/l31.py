@@ -231,6 +231,7 @@ AM.stepper('blocksteps',{steps:BS,draw:drawBlock});
 '''
 
 ROPE = r'''
+const $=id=>document.getElementById(id);
 function rot(v,a){const c=Math.cos(a),s=Math.sin(a);return [v[0]*c-v[1]*s,v[0]*s+v[1]*c]}
 const Q0=[1,2],K0=[3,1];
 function ropeDraw(){const m=+$('rm').value,n=+$('rn').value,t=+$('rt').value;$('rmo').textContent=m;$('rno').textContent=n;$('rto').textContent=t.toFixed(1);

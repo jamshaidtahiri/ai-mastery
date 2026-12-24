@@ -84,3 +84,10 @@ for _p in _g.glob(_os.path.join(_root, "**", "*.html"), recursive=True):
 for _b in _bad:
     print("UNDEFINED CSS VARIABLE", _b)
 print("css variables checked")
+
+# ---- inline lab scripts: each runs in its own { } block, so a script that calls $('id') must define $ itself
+for _p in pages:
+    for _k, _js in enumerate(_re.findall(r'<script>(.*?)</script>', open(R + _p).read(), _re.S)):
+        if "$(" in _js and not _re.search(r"[,\s;{(]\$\s*=\s*(id|\()|function \$\(|const \$\s*=", _js):
+            print("SCRIPT USES $ WITHOUT DEFINING IT", _p, _k)
+print("lab scripts checked")

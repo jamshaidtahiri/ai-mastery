@@ -248,7 +248,7 @@ jupyter lab lesson-31-transformer.ipynb</code></pre></details>
   <div class="am-pager">
    <a href="cheatsheet/"><small>Revise</small><b>Lesson 31 cheat sheet</b><span>Everything on one printable page.</span></a>
    <a href="../30-text-to-speech/"><small>Before this</small><b>Lesson 30 · Text-to-speech</b><span>An offline voice loop.</span></a>
-   <div aria-disabled="true"><small>Coming next</small><b>Lesson 32 · LLMs</b><span>Tokens, pretraining and sampling.</span></div>
+   <a href="../32-llm/"><small>Next lesson</small><b>Lesson 32 · LLMs</b><span>Tokens, pretraining and sampling.</span></a>
   </div>
  </div>
 </section>
@@ -281,6 +281,7 @@ AM.stepper('blocksteps',{steps:BS,draw:drawBlock});
 <script>
 {
 
+const $=id=>document.getElementById(id);
 function rot(v,a){const c=Math.cos(a),s=Math.sin(a);return [v[0]*c-v[1]*s,v[0]*s+v[1]*c]}
 const Q0=[1,2],K0=[3,1];
 function ropeDraw(){const m=+$('rm').value,n=+$('rn').value,t=+$('rt').value;$('rmo').textContent=m;$('rno').textContent=n;$('rto').textContent=t.toFixed(1);

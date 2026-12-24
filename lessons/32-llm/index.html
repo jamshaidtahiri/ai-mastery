@@ -221,7 +221,7 @@ and…</td></tr>
    <tr><td>4 bits, one scale per row</td><td>0.4 MB</td><td>1.544</td></tr>
   </tbody></table></div>
   <p class="small">Measured on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, PyTorch 2.16), same 40 batches of unseen text as section 4. Sizes count the weights only.</p>
-  <p>Going from 32 to 8 bits cut the size by four and changed the loss by 0.000, too little to notice in the text. Going to 4 bits cost 0.018. A model this small has few weights to spare, so it feels 4 bits more than a large one does; Lesson 23 showed the formats, and Lesson 74 covers the methods real 4-bit models use to lose less.</p>
+  <p>Going from 32 to 8 bits cut the size by four and left the loss the same to three decimals, 1.526. Going to 4 bits cost 0.018. A model this small has few weights to spare, so it feels 4 bits more than a large one does; Lesson 23 showed the formats, and Lesson 74 covers the methods real 4-bit models use to lose less.</p>
   <p>Speed: in Node.js 22 (the same V8 JavaScript engine as Chrome) on the course machine, the lab’s code took 1.4 to 2.5 ms per character over five runs once the beginning was read, so several hundred characters a second. It is fast because it keeps each earlier character’s keys and values instead of recomputing them, the key-value cache that Lesson 35 measures on a real model. Your browser and machine will give different times; a small board will be slower.</p>
 
  </div>
@@ -303,6 +303,7 @@ AM.stepper('writesteps',{steps:WS,draw:drawWrite});
 <script>
 {
 
+const $=id=>document.getElementById(id);
 // Tiny character model in plain JavaScript: pre-norm RMSNorm, RoPE, SwiGLU, tied embedding, with a key-value cache.
 const CLM={};
 CLM.load=async function(url){
