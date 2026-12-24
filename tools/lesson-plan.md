@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 13 of 85 lessons live.
+Progress: 18 of 85 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -34,11 +34,11 @@ Progress: 13 of 85 lessons live.
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 14 | State-space search: BFS, DFS and uniform cost | State-space search | school maths | Poole & Mackworth ch 3 |  | planned |
-| 15 | A* and heuristics | A* & heuristics | Lesson 14 | Poole & Mackworth ch 3 (heuristic search); LaValle ch 2 |  | planned |
-| 16 | Constraint satisfaction: propagation and backtracking | Constraint satisfaction | Lesson 14 | Poole & Mackworth ch 4 |  | planned |
-| 17 | Classical planning with STRIPS and PDDL | Classical planning | Lessons 15 and 16 | Poole & Mackworth ch 6 |  | planned |
-| 18 | Game search, alpha-beta and Monte Carlo tree search | Game search & MCTS | Lesson 14 | Sutton & Barto ch 8 (MCTS section) |  | planned |
+| 14 | [State-space search: BFS, DFS and uniform cost](https://jamshaidtahiri.github.io/ai-mastery/lessons/14-state-space-search/) | State-space search | school maths | Poole & Mackworth ch 3, sections 3.1 to 3.5 |  | live |
+| 15 | [A* and heuristics](https://jamshaidtahiri.github.io/ai-mastery/lessons/15-a-star/) | A* & heuristics | Lesson 14 | Poole & Mackworth ch 3, sections 3.6 to 3.7; LaValle ch 2 |  | live |
+| 16 | [Constraint satisfaction: propagation and backtracking](https://jamshaidtahiri.github.io/ai-mastery/lessons/16-constraints/) | Constraint satisfaction | Lesson 14 | Poole & Mackworth ch 4, sections 4.1 to 4.4 and 4.6 |  | live |
+| 17 | [Classical planning with STRIPS and PDDL](https://jamshaidtahiri.github.io/ai-mastery/lessons/17-classical-planning/) | Classical planning | Lessons 15 and 16 | Poole & Mackworth ch 6, sections 6.1 to 6.4 |  | live |
+| 18 | [Game search, alpha-beta and Monte Carlo tree search](https://jamshaidtahiri.github.io/ai-mastery/lessons/18-game-search-mcts/) | Game search & MCTS | Lesson 14 | Poole & Mackworth ch 14, section 14.3; Sutton & Barto ch 8, section 8.11 |  | live |
 
 ## Stage 4 · Neural networks and PyTorch
 

@@ -1,5 +1,21 @@
 [
  {
+  "id": "a-star",
+  "name": "A*",
+  "also": "A-star search",
+  "defn": "Best-first search that takes the state with the lowest f = g + h off the frontier: cost so far plus estimated cost still to go. With an admissible heuristic it returns a cheapest path.",
+  "phys": "The 9-minute drone route found without ever looking beyond the Market.",
+  "first": [
+   "../lessons/15-a-star/#astar",
+   "Lesson 15 · 2 A*"
+  ],
+  "rel": [
+   "heuristic",
+   "admissible-heuristic",
+   "uniform-cost-search"
+  ]
+ },
+ {
   "id": "accuracy",
   "name": "Accuracy",
   "also": "",
@@ -31,6 +47,36 @@
   ]
  },
  {
+  "id": "admissible-heuristic",
+  "name": "Admissible heuristic",
+  "also": "optimistic estimate",
+  "defn": "A heuristic that never overestimates the true cost to the goal. A* with an admissible heuristic always finds a cheapest path.",
+  "phys": "No drone can beat a straight line at top speed, so that estimate is admissible; guessing the Farm at 10 minutes instead of 3 is not.",
+  "first": [
+   "../lessons/15-a-star/#admissible",
+   "Lesson 15 · 3 Never overestimate"
+  ],
+  "rel": [
+   "heuristic",
+   "a-star",
+   "relaxed-problem"
+  ]
+ },
+ {
+  "id": "alpha-beta-pruning",
+  "name": "Alpha-beta pruning",
+  "also": "alpha-beta search",
+  "defn": "Minimax that skips branches which cannot change the decision, by tracking the best score each side is already sure of (α for MAX, β for MIN). It returns the same move as minimax.",
+  "phys": "Tic-tac-toe solved after visiting 18,297 positions instead of 549,946.",
+  "first": [
+   "../lessons/18-game-search-mcts/#alphabeta",
+   "Lesson 18 · 3 Alpha-beta"
+  ],
+  "rel": [
+   "minimax"
+  ]
+ },
+ {
   "id": "angle",
   "name": "Angle between vectors",
   "also": "θ",
@@ -42,6 +88,37 @@
   ],
   "rel": [
    "cosine-similarity"
+  ]
+ },
+ {
+  "id": "arc-consistency",
+  "name": "Arc consistency",
+  "also": "constraint propagation, AC-3",
+  "defn": "A constraint between X and Y is arc consistent when every value left for X has some value left for Y that satisfies it. AC-3 removes unsupported values until every constraint is arc consistent.",
+  "phys": "Fix A = 1 and E = 2, and the rules alone decide the other five drones.",
+  "first": [
+   "../lessons/16-constraints/#propagate",
+   "Lesson 16 · 4 Propagation"
+  ],
+  "rel": [
+   "forward-checking",
+   "constraint-satisfaction"
+  ]
+ },
+ {
+  "id": "backtracking",
+  "name": "Backtracking",
+  "also": "backtracking search",
+  "defn": "Depth-first search for a CSP: assign one variable at a time, check the constraints, and undo the last choice when no value fits.",
+  "phys": "Give drone after drone a channel, and step back when one has nothing left.",
+  "first": [
+   "../lessons/16-constraints/#backtrack",
+   "Lesson 16 · 2 Backtracking"
+  ],
+  "rel": [
+   "depth-first-search",
+   "forward-checking",
+   "constraint-satisfaction"
   ]
  },
  {
@@ -105,6 +182,37 @@
   ]
  },
  {
+  "id": "branching-factor",
+  "name": "Branching factor",
+  "also": "b",
+  "defn": "The number of actions available in a typical state. Searching d steps deep reaches about b to the power d states, which is why search gets hard quickly.",
+  "phys": "With 10 moves a turn, looking 10 turns ahead means about 10 billion states.",
+  "first": [
+   "../lessons/14-state-space-search/#compare",
+   "Lesson 14 · 7 Which one when"
+  ],
+  "rel": [
+   "state-space",
+   "breadth-first-search"
+  ]
+ },
+ {
+  "id": "breadth-first-search",
+  "name": "Breadth-first search",
+  "also": "BFS",
+  "defn": "Search that takes the oldest state off the frontier (a queue), so it explores in rings by number of steps and finds the path with the fewest steps.",
+  "phys": "A ripple spreading from a stone: the jug puzzle solved in the fewest moves, 6.",
+  "first": [
+   "../lessons/14-state-space-search/#bfs",
+   "Lesson 14 · 3 Breadth-first"
+  ],
+  "rel": [
+   "depth-first-search",
+   "uniform-cost-search",
+   "frontier"
+  ]
+ },
+ {
   "id": "chain-rule",
   "name": "Chain rule",
   "also": "dy/dx = dy/du · du/dx",
@@ -117,6 +225,22 @@
   "rel": [
    "derivative",
    "gradient"
+  ]
+ },
+ {
+  "id": "classical-planning",
+  "name": "Classical planning",
+  "also": "automated planning, AI planning",
+  "defn": "Finding a sequence of actions that turns a start state into one where all goal facts are true, in a world that is fully known and changes only by the agent’s actions.",
+  "phys": "A drone working out pick, fly, drop, fly back, pick, fly, drop to deliver two parcels.",
+  "first": [
+   "../lessons/17-classical-planning/#search",
+   "Lesson 17 · 3 Planning is search"
+  ],
+  "rel": [
+   "strips",
+   "pddl",
+   "state-space"
   ]
  },
  {
@@ -207,6 +331,22 @@
    "precision",
    "recall",
    "accuracy"
+  ]
+ },
+ {
+  "id": "constraint-satisfaction",
+  "name": "Constraint satisfaction problem",
+  "also": "CSP",
+  "defn": "A problem given as variables, a domain of possible values for each, and constraints on which combinations are allowed. A solution gives every variable a value that breaks no constraint.",
+  "phys": "Seven drones, three radio channels, and close neighbours must not share one.",
+  "first": [
+   "../lessons/16-constraints/#csp",
+   "Lesson 16 · 1 Variables and rules"
+  ],
+  "rel": [
+   "backtracking",
+   "arc-consistency",
+   "state-space"
   ]
  },
  {
@@ -310,6 +450,37 @@
   "rel": [
    "information-gain",
    "random-forest"
+  ]
+ },
+ {
+  "id": "delete-relaxation",
+  "name": "Delete relaxation",
+  "also": "ignoring delete lists, h_add, h_max",
+  "defn": "An easier version of a planning problem in which actions only add facts and never remove them. Costs computed in it give fast heuristics for planners.",
+  "phys": "A drone that stays “at the depot” after flying away: the estimate of 6 actions for a job that needs 7.",
+  "first": [
+   "../lessons/17-classical-planning/#heuristic",
+   "Lesson 17 · 6 Planning heuristics"
+  ],
+  "rel": [
+   "relaxed-problem",
+   "heuristic",
+   "classical-planning"
+  ]
+ },
+ {
+  "id": "depth-first-search",
+  "name": "Depth-first search",
+  "also": "DFS",
+  "defn": "Search that takes the newest state off the frontier (a stack), so it follows one route as deep as it goes before backing up. It uses little memory but returns any path, not the best.",
+  "phys": "A person in a maze keeping a hand on one wall.",
+  "first": [
+   "../lessons/14-state-space-search/#dfs",
+   "Lesson 14 · 4 Depth-first"
+  ],
+  "rel": [
+   "breadth-first-search",
+   "frontier"
   ]
  },
  {
@@ -480,6 +651,21 @@
   ]
  },
  {
+  "id": "evaluation-function",
+  "name": "Evaluation function",
+  "also": "static evaluation, position score",
+  "defn": "A quick estimate of how good a game position is, used where the search must stop before the end of the game.",
+  "phys": "Counting chess material: queen 9, rook 5, bishop and knight 3, pawn 1.",
+  "first": [
+   "../lessons/18-game-search-mcts/#limits",
+   "Lesson 18 · 5 Too big to finish"
+  ],
+  "rel": [
+   "minimax",
+   "heuristic"
+  ]
+ },
+ {
   "id": "expected-value",
   "name": "Expected value",
   "also": "mean, E[X], average",
@@ -585,6 +771,36 @@
   ]
  },
  {
+  "id": "forward-checking",
+  "name": "Forward checking",
+  "also": "look-ahead",
+  "defn": "After each assignment, remove the chosen value from the domains of the variables it constrains, and undo at once if any domain becomes empty.",
+  "phys": "Drone A takes channel 1, so 1 is crossed off its neighbours D and F straight away.",
+  "first": [
+   "../lessons/16-constraints/#forward",
+   "Lesson 16 · 3 Look ahead"
+  ],
+  "rel": [
+   "backtracking",
+   "arc-consistency"
+  ]
+ },
+ {
+  "id": "frontier",
+  "name": "Frontier",
+  "also": "open list, fringe",
+  "defn": "The states a search has reached but not yet expanded. Every search method takes its next state from the frontier; they differ only in which one.",
+  "phys": "The places a drone planner has found a route to but has not yet looked beyond.",
+  "first": [
+   "../lessons/14-state-space-search/#frontier",
+   "Lesson 14 · 2 The frontier"
+  ],
+  "rel": [
+   "state-space",
+   "uniform-cost-search"
+  ]
+ },
+ {
   "id": "generalisation",
   "name": "Generalisation",
   "also": "generalization, out-of-sample performance",
@@ -648,6 +864,22 @@
   ]
  },
  {
+  "id": "heuristic",
+  "name": "Heuristic",
+  "also": "h(n), estimate of cost to go",
+  "defn": "A quick estimate of the cost still to go from a state to the goal, used to steer a search towards the goal.",
+  "phys": "Straight-line flying time to the Clinic at top speed; rows plus columns to the goal on a grid.",
+  "first": [
+   "../lessons/15-a-star/#direction",
+   "Lesson 15 · 1 A sense of direction"
+  ],
+  "rel": [
+   "a-star",
+   "admissible-heuristic",
+   "relaxed-problem"
+  ]
+ },
+ {
   "id": "hidden-markov-model",
   "name": "Hidden Markov model",
   "also": "HMM",
@@ -662,6 +894,21 @@
    "transition-matrix",
    "emission-probability",
    "bayesian-network"
+  ]
+ },
+ {
+  "id": "htn",
+  "name": "Hierarchical task network",
+  "also": "HTN planning",
+  "defn": "Planning by breaking tasks into subtasks with given methods (recipes) until only primitive actions remain.",
+  "phys": "deliver(med, clinic) becomes go to the med, pick it, go to the clinic, drop it.",
+  "first": [
+   "../lessons/17-classical-planning/#htn",
+   "Lesson 17 · 7 Task networks"
+  ],
+  "rel": [
+   "classical-planning",
+   "strips"
   ]
  },
  {
@@ -955,6 +1202,21 @@
   ]
  },
  {
+  "id": "mcts",
+  "name": "Monte Carlo tree search",
+  "also": "MCTS, UCT",
+  "defn": "Game search that grows a tree by repeating select, expand, simulate (random playout) and back up, so that promising moves get most of the playouts. It needs only the rules, not an evaluation function.",
+  "phys": "After 1,000 playouts, half of them went to the square that wins at once.",
+  "first": [
+   "../lessons/18-game-search-mcts/#mcts",
+   "Lesson 18 · 6 Monte Carlo tree search"
+  ],
+  "rel": [
+   "ucb",
+   "minimax"
+  ]
+ },
+ {
   "id": "mean-squared-error",
   "name": "Mean squared error",
   "also": "MSE",
@@ -981,6 +1243,22 @@
   "rel": [
    "epoch",
    "gradient-descent"
+  ]
+ },
+ {
+  "id": "minimax",
+  "name": "Minimax",
+  "also": "minimax search",
+  "defn": "Valuing a game tree from the bottom up: at your turn take the highest child value, at the opponent’s turn the lowest. It gives the best score you can guarantee against a perfect opponent.",
+  "phys": "Move C could score 10, but a sensible opponent holds it to 1, so you play B for a sure 6.",
+  "first": [
+   "../lessons/18-game-search-mcts/#minimax",
+   "Lesson 18 · 2 Minimax"
+  ],
+  "rel": [
+   "alpha-beta-pruning",
+   "evaluation-function",
+   "state-space"
   ]
  },
  {
@@ -1135,6 +1413,21 @@
    "projection",
    "eigenvector",
    "variance"
+  ]
+ },
+ {
+  "id": "pddl",
+  "name": "PDDL",
+  "also": "Planning Domain Definition Language",
+  "defn": "The standard text language for planning problems: a domain file with types, predicates and actions, and a problem file with objects, start facts and goal.",
+  "phys": "Two short files that any open planner can read offline to plan the drone’s deliveries.",
+  "first": [
+   "../lessons/17-classical-planning/#pddl",
+   "Lesson 17 · 4 PDDL"
+  ],
+  "rel": [
+   "strips",
+   "classical-planning"
   ]
  },
  {
@@ -1304,6 +1597,21 @@
   ]
  },
  {
+  "id": "relaxed-problem",
+  "name": "Relaxed problem",
+  "also": "relaxation",
+  "defn": "An easier version of a problem with a rule removed. Its exact solution cost is an admissible heuristic for the real problem.",
+  "phys": "Let 8-puzzle tiles slide over each other and you get the Manhattan distance heuristic.",
+  "first": [
+   "../lessons/15-a-star/#design",
+   "Lesson 15 · 5 Inventing heuristics"
+  ],
+  "rel": [
+   "heuristic",
+   "admissible-heuristic"
+  ]
+ },
+ {
   "id": "residual",
   "name": "Residual",
   "also": "error, miss",
@@ -1456,6 +1764,37 @@
   ]
  },
  {
+  "id": "state-space",
+  "name": "State space",
+  "also": "search space, state graph",
+  "defn": "All the states a problem can be in, joined by the actions that move between them. Solving the problem means finding a path from the start state to a goal state.",
+  "phys": "The 16 ways two jugs of 3 and 5 litres can be filled, or the places a drone can fly between.",
+  "first": [
+   "../lessons/14-state-space-search/#problem",
+   "Lesson 14 · 1 A search problem"
+  ],
+  "rel": [
+   "frontier",
+   "breadth-first-search",
+   "branching-factor"
+  ]
+ },
+ {
+  "id": "strips",
+  "name": "STRIPS",
+  "also": "precondition–add–delete actions",
+  "defn": "A way of writing actions by their preconditions (facts that must be true), add list (facts made true) and delete list (facts made false). Named after the 1971 Stanford Research Institute Problem Solver.",
+  "phys": "“pick med at depot” needs the drone at the depot, the med there and an empty hook; it adds “holding med” and removes the other two.",
+  "first": [
+   "../lessons/17-classical-planning/#strips",
+   "Lesson 17 · 2 Actions in STRIPS"
+  ],
+  "rel": [
+   "classical-planning",
+   "pddl"
+  ]
+ },
+ {
   "id": "supervised-learning",
   "name": "Supervised learning",
   "also": "learning from labelled data",
@@ -1574,6 +1913,20 @@
   ]
  },
  {
+  "id": "ucb",
+  "name": "UCB",
+  "also": "upper confidence bound, UCT score",
+  "defn": "A score for choosing which option to try next: its average reward plus a bonus that is large for options tried few times. It balances exploiting good options and exploring uncertain ones.",
+  "phys": "A move that won 3 of 4 scores 1.90 and is tried before one that won 6 of 10 (1.33).",
+  "first": [
+   "../lessons/18-game-search-mcts/#mcts",
+   "Lesson 18 · 6 Monte Carlo tree search"
+  ],
+  "rel": [
+   "mcts"
+  ]
+ },
+ {
   "id": "underfitting",
   "name": "Underfitting",
   "also": "high bias",
@@ -1585,6 +1938,22 @@
   ],
   "rel": [
    "overfitting"
+  ]
+ },
+ {
+  "id": "uniform-cost-search",
+  "name": "Uniform-cost search",
+  "also": "Dijkstra’s algorithm, cheapest-first search",
+  "defn": "Search that takes the state with the lowest cost from the start off the frontier, so the first time it takes the goal, the path is the cheapest. Costs must not be negative.",
+  "phys": "The 9-minute Depot to Clinic route over four flights, beating a 13-minute route over two.",
+  "first": [
+   "../lessons/14-state-space-search/#ucs",
+   "Lesson 14 · 5 Uniform cost"
+  ],
+  "rel": [
+   "breadth-first-search",
+   "frontier",
+   "state-space"
   ]
  },
  {

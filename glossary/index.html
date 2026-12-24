@@ -63,6 +63,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <span class="count" id="count" aria-live="polite"></span>
 </div>
 <div class="list" id="list">
+<article class="term" id="a-star" data-text="a* a-star search best-first search that takes the state with the lowest f = g + h off the frontier: cost so far plus estimated cost still to go. with an admissible heuristic it returns a cheapest path. the 9-minute drone route found without ever looking beyond the market.">
+ <h2><a href="#a-star">A*</a></h2>
+ <p class="also">Also called: A-star search</p>
+ <p>Best-first search that takes the state with the lowest f = g + h off the frontier: cost so far plus estimated cost still to go. With an admissible heuristic it returns a cheapest path.</p>
+ <p class="phys"><b>What it means in the real world:</b> The 9-minute drone route found without ever looking beyond the Market.</p>
+ <p class="meta">First seen in <a href="../lessons/15-a-star/#astar">Lesson 15 · 2 A*</a></p>
+ <div class="rel"><a class="chip" href="#heuristic">Heuristic</a> <a class="chip" href="#admissible-heuristic">Admissible heuristic</a> <a class="chip" href="#uniform-cost-search">Uniform-cost search</a></div>
+</article>
 <article class="term" id="accuracy" data-text="accuracy  the share of answers that were right: (tp + tn) ÷ all. misleading when one class is rare. an “always fine” tester is 98% accurate on boards that are 2% faulty, and catches nothing.">
  <h2><a href="#accuracy">Accuracy</a></h2>
  <p>The share of answers that were right: (TP + TN) ÷ all. Misleading when one class is rare.</p>
@@ -78,6 +86,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#meaning">Lesson 4 · 7 Real world</a></p>
  <div class="rel"><a class="chip" href="#momentum">Momentum</a> <a class="chip" href="#gradient-descent">Gradient descent</a></div>
 </article>
+<article class="term" id="admissible-heuristic" data-text="admissible heuristic optimistic estimate a heuristic that never overestimates the true cost to the goal. a* with an admissible heuristic always finds a cheapest path. no drone can beat a straight line at top speed, so that estimate is admissible; guessing the farm at 10 minutes instead of 3 is not.">
+ <h2><a href="#admissible-heuristic">Admissible heuristic</a></h2>
+ <p class="also">Also called: optimistic estimate</p>
+ <p>A heuristic that never overestimates the true cost to the goal. A* with an admissible heuristic always finds a cheapest path.</p>
+ <p class="phys"><b>What it means in the real world:</b> No drone can beat a straight line at top speed, so that estimate is admissible; guessing the Farm at 10 minutes instead of 3 is not.</p>
+ <p class="meta">First seen in <a href="../lessons/15-a-star/#admissible">Lesson 15 · 3 Never overestimate</a></p>
+ <div class="rel"><a class="chip" href="#heuristic">Heuristic</a> <a class="chip" href="#a-star">A*</a> <a class="chip" href="#relaxed-problem">Relaxed problem</a></div>
+</article>
+<article class="term" id="alpha-beta-pruning" data-text="alpha-beta pruning alpha-beta search minimax that skips branches which cannot change the decision, by tracking the best score each side is already sure of (α for max, β for min). it returns the same move as minimax. tic-tac-toe solved after visiting 18,297 positions instead of 549,946.">
+ <h2><a href="#alpha-beta-pruning">Alpha-beta pruning</a></h2>
+ <p class="also">Also called: alpha-beta search</p>
+ <p>Minimax that skips branches which cannot change the decision, by tracking the best score each side is already sure of (α for MAX, β for MIN). It returns the same move as minimax.</p>
+ <p class="phys"><b>What it means in the real world:</b> Tic-tac-toe solved after visiting 18,297 positions instead of 549,946.</p>
+ <p class="meta">First seen in <a href="../lessons/18-game-search-mcts/#alphabeta">Lesson 18 · 3 Alpha-beta</a></p>
+ <div class="rel"><a class="chip" href="#minimax">Minimax</a></div>
+</article>
 <article class="term" id="angle" data-text="angle between vectors θ the angle θ between two arrows drawn from the same point; cos θ = a·b / (|a| |b|). how far apart two directions are: 0° same way, 90° unrelated, 180° opposite. the rope angle when pulling a trolley; the sun&#x27;s angle on a panel.">
  <h2><a href="#angle">Angle between vectors</a></h2>
  <p class="also">Also called: θ</p>
@@ -85,6 +109,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> How far apart two directions are: 0° same way, 90° unrelated, 180° opposite. The rope angle when pulling a trolley; the sun's angle on a panel.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · 7 The angle</a></p>
  <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
+</article>
+<article class="term" id="arc-consistency" data-text="arc consistency constraint propagation, ac-3 a constraint between x and y is arc consistent when every value left for x has some value left for y that satisfies it. ac-3 removes unsupported values until every constraint is arc consistent. fix a = 1 and e = 2, and the rules alone decide the other five drones.">
+ <h2><a href="#arc-consistency">Arc consistency</a></h2>
+ <p class="also">Also called: constraint propagation, AC-3</p>
+ <p>A constraint between X and Y is arc consistent when every value left for X has some value left for Y that satisfies it. AC-3 removes unsupported values until every constraint is arc consistent.</p>
+ <p class="phys"><b>What it means in the real world:</b> Fix A = 1 and E = 2, and the rules alone decide the other five drones.</p>
+ <p class="meta">First seen in <a href="../lessons/16-constraints/#propagate">Lesson 16 · 4 Propagation</a></p>
+ <div class="rel"><a class="chip" href="#forward-checking">Forward checking</a> <a class="chip" href="#constraint-satisfaction">Constraint satisfaction problem</a></div>
+</article>
+<article class="term" id="backtracking" data-text="backtracking backtracking search depth-first search for a csp: assign one variable at a time, check the constraints, and undo the last choice when no value fits. give drone after drone a channel, and step back when one has nothing left.">
+ <h2><a href="#backtracking">Backtracking</a></h2>
+ <p class="also">Also called: backtracking search</p>
+ <p>Depth-first search for a CSP: assign one variable at a time, check the constraints, and undo the last choice when no value fits.</p>
+ <p class="phys"><b>What it means in the real world:</b> Give drone after drone a channel, and step back when one has nothing left.</p>
+ <p class="meta">First seen in <a href="../lessons/16-constraints/#backtrack">Lesson 16 · 2 Backtracking</a></p>
+ <div class="rel"><a class="chip" href="#depth-first-search">Depth-first search</a> <a class="chip" href="#forward-checking">Forward checking</a> <a class="chip" href="#constraint-satisfaction">Constraint satisfaction problem</a></div>
 </article>
 <article class="term" id="bayesian-network" data-text="bayesian network belief network, bayes net, directed graphical model a graph with a node for each variable and arrows from direct causes to effects, where each node has a table of its chances given its parents. low battery and interference pointing to a dropped video feed; low battery also pointing to the motor alarm.">
  <h2><a href="#bayesian-network">Bayesian network</a></h2>
@@ -118,6 +158,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/06-information/#surprise">Lesson 6 · 1 Surprise</a></p>
  <div class="rel"><a class="chip" href="#surprise">Surprise</a> <a class="chip" href="#nat">Nat</a></div>
 </article>
+<article class="term" id="branching-factor" data-text="branching factor b the number of actions available in a typical state. searching d steps deep reaches about b to the power d states, which is why search gets hard quickly. with 10 moves a turn, looking 10 turns ahead means about 10 billion states.">
+ <h2><a href="#branching-factor">Branching factor</a></h2>
+ <p class="also">Also called: b</p>
+ <p>The number of actions available in a typical state. Searching d steps deep reaches about b to the power d states, which is why search gets hard quickly.</p>
+ <p class="phys"><b>What it means in the real world:</b> With 10 moves a turn, looking 10 turns ahead means about 10 billion states.</p>
+ <p class="meta">First seen in <a href="../lessons/14-state-space-search/#compare">Lesson 14 · 7 Which one when</a></p>
+ <div class="rel"><a class="chip" href="#state-space">State space</a> <a class="chip" href="#breadth-first-search">Breadth-first search</a></div>
+</article>
+<article class="term" id="breadth-first-search" data-text="breadth-first search bfs search that takes the oldest state off the frontier (a queue), so it explores in rings by number of steps and finds the path with the fewest steps. a ripple spreading from a stone: the jug puzzle solved in the fewest moves, 6.">
+ <h2><a href="#breadth-first-search">Breadth-first search</a></h2>
+ <p class="also">Also called: BFS</p>
+ <p>Search that takes the oldest state off the frontier (a queue), so it explores in rings by number of steps and finds the path with the fewest steps.</p>
+ <p class="phys"><b>What it means in the real world:</b> A ripple spreading from a stone: the jug puzzle solved in the fewest moves, 6.</p>
+ <p class="meta">First seen in <a href="../lessons/14-state-space-search/#bfs">Lesson 14 · 3 Breadth-first</a></p>
+ <div class="rel"><a class="chip" href="#depth-first-search">Depth-first search</a> <a class="chip" href="#uniform-cost-search">Uniform-cost search</a> <a class="chip" href="#frontier">Frontier</a></div>
+</article>
 <article class="term" id="chain-rule" data-text="chain rule dy/dx = dy/du · du/dx when one change feeds the next, the rates multiply: the rate of y with respect to x is the outside rate times the inside rate. gears in a row; litres per km times rupees per litre. run backwards through a network, it is backpropagation.">
  <h2><a href="#chain-rule">Chain rule</a></h2>
  <p class="also">Also called: dy/dx = dy/du · du/dx</p>
@@ -125,6 +181,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Gears in a row; litres per km times rupees per litre. Run backwards through a network, it is backpropagation.</p>
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#chain">Lesson 3 · 4 Chain rule</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a> <a class="chip" href="#gradient">Gradient</a></div>
+</article>
+<article class="term" id="classical-planning" data-text="classical planning automated planning, ai planning finding a sequence of actions that turns a start state into one where all goal facts are true, in a world that is fully known and changes only by the agent’s actions. a drone working out pick, fly, drop, fly back, pick, fly, drop to deliver two parcels.">
+ <h2><a href="#classical-planning">Classical planning</a></h2>
+ <p class="also">Also called: automated planning, AI planning</p>
+ <p>Finding a sequence of actions that turns a start state into one where all goal facts are true, in a world that is fully known and changes only by the agent’s actions.</p>
+ <p class="phys"><b>What it means in the real world:</b> A drone working out pick, fly, drop, fly back, pick, fly, drop to deliver two parcels.</p>
+ <p class="meta">First seen in <a href="../lessons/17-classical-planning/#search">Lesson 17 · 3 Planning is search</a></p>
+ <div class="rel"><a class="chip" href="#strips">STRIPS</a> <a class="chip" href="#pddl">PDDL</a> <a class="chip" href="#state-space">State space</a></div>
 </article>
 <article class="term" id="classification" data-text="classification classifier predicting a category, such as fail or not, spam or not, or cat, dog or bird, instead of a number. deciding whether a motor vibrating at 3.8 mm/s should be replaced.">
  <h2><a href="#classification">Classification</a></h2>
@@ -173,6 +237,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> For the factory tester: 19 caught, 49 false alarms, 1 missed, 931 correctly passed.</p>
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#accuracy">Lesson 9 · 5 Accuracy can lie</a></p>
  <div class="rel"><a class="chip" href="#precision">Precision</a> <a class="chip" href="#recall">Recall</a> <a class="chip" href="#accuracy">Accuracy</a></div>
+</article>
+<article class="term" id="constraint-satisfaction" data-text="constraint satisfaction problem csp a problem given as variables, a domain of possible values for each, and constraints on which combinations are allowed. a solution gives every variable a value that breaks no constraint. seven drones, three radio channels, and close neighbours must not share one.">
+ <h2><a href="#constraint-satisfaction">Constraint satisfaction problem</a></h2>
+ <p class="also">Also called: CSP</p>
+ <p>A problem given as variables, a domain of possible values for each, and constraints on which combinations are allowed. A solution gives every variable a value that breaks no constraint.</p>
+ <p class="phys"><b>What it means in the real world:</b> Seven drones, three radio channels, and close neighbours must not share one.</p>
+ <p class="meta">First seen in <a href="../lessons/16-constraints/#csp">Lesson 16 · 1 Variables and rules</a></p>
+ <div class="rel"><a class="chip" href="#backtracking">Backtracking</a> <a class="chip" href="#arc-consistency">Arc consistency</a> <a class="chip" href="#state-space">State space</a></div>
 </article>
 <article class="term" id="cosine-distance" data-text="cosine distance 1 − cosine 1 − cos θ. zero for the same direction, 1 for unrelated, 2 for opposite. many vector databases report this instead of the similarity. the same alignment idea turned into a &#x27;how far apart&#x27; number, so smaller means more alike.">
  <h2><a href="#cosine-distance">Cosine distance</a></h2>
@@ -229,6 +301,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> A pre-flight checklist learned from 120 past flights: wind ≤ 21.5 km/h, then temperature limits.</p>
  <p class="meta">First seen in <a href="../lessons/10-trees/#questions">Lesson 10 · 1 Twenty questions</a></p>
  <div class="rel"><a class="chip" href="#information-gain">Information gain</a> <a class="chip" href="#random-forest">Random forest</a></div>
+</article>
+<article class="term" id="delete-relaxation" data-text="delete relaxation ignoring delete lists, h_add, h_max an easier version of a planning problem in which actions only add facts and never remove them. costs computed in it give fast heuristics for planners. a drone that stays “at the depot” after flying away: the estimate of 6 actions for a job that needs 7.">
+ <h2><a href="#delete-relaxation">Delete relaxation</a></h2>
+ <p class="also">Also called: ignoring delete lists, h_add, h_max</p>
+ <p>An easier version of a planning problem in which actions only add facts and never remove them. Costs computed in it give fast heuristics for planners.</p>
+ <p class="phys"><b>What it means in the real world:</b> A drone that stays “at the depot” after flying away: the estimate of 6 actions for a job that needs 7.</p>
+ <p class="meta">First seen in <a href="../lessons/17-classical-planning/#heuristic">Lesson 17 · 6 Planning heuristics</a></p>
+ <div class="rel"><a class="chip" href="#relaxed-problem">Relaxed problem</a> <a class="chip" href="#heuristic">Heuristic</a> <a class="chip" href="#classical-planning">Classical planning</a></div>
+</article>
+<article class="term" id="depth-first-search" data-text="depth-first search dfs search that takes the newest state off the frontier (a stack), so it follows one route as deep as it goes before backing up. it uses little memory but returns any path, not the best. a person in a maze keeping a hand on one wall.">
+ <h2><a href="#depth-first-search">Depth-first search</a></h2>
+ <p class="also">Also called: DFS</p>
+ <p>Search that takes the newest state off the frontier (a stack), so it follows one route as deep as it goes before backing up. It uses little memory but returns any path, not the best.</p>
+ <p class="phys"><b>What it means in the real world:</b> A person in a maze keeping a hand on one wall.</p>
+ <p class="meta">First seen in <a href="../lessons/14-state-space-search/#dfs">Lesson 14 · 4 Depth-first</a></p>
+ <div class="rel"><a class="chip" href="#breadth-first-search">Breadth-first search</a> <a class="chip" href="#frontier">Frontier</a></div>
 </article>
 <article class="term" id="derivative" data-text="derivative f′(x), df/dx, rate of change at a point the slope of a curve at one point: the limit of (f(x + h) − f(x)) ÷ h as the step h shrinks to zero. for x², it is 2x. the rate right now: the speedometer reading as the derivative of distance, a thermometer’s trend.">
  <h2><a href="#derivative">Derivative</a></h2>
@@ -310,6 +398,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#batch">Lesson 4 · 6 Mini-batches</a></p>
  <div class="rel"><a class="chip" href="#mini-batch">Mini-batch</a></div>
 </article>
+<article class="term" id="evaluation-function" data-text="evaluation function static evaluation, position score a quick estimate of how good a game position is, used where the search must stop before the end of the game. counting chess material: queen 9, rook 5, bishop and knight 3, pawn 1.">
+ <h2><a href="#evaluation-function">Evaluation function</a></h2>
+ <p class="also">Also called: static evaluation, position score</p>
+ <p>A quick estimate of how good a game position is, used where the search must stop before the end of the game.</p>
+ <p class="phys"><b>What it means in the real world:</b> Counting chess material: queen 9, rook 5, bishop and knight 3, pawn 1.</p>
+ <p class="meta">First seen in <a href="../lessons/18-game-search-mcts/#limits">Lesson 18 · 5 Too big to finish</a></p>
+ <div class="rel"><a class="chip" href="#minimax">Minimax</a> <a class="chip" href="#heuristic">Heuristic</a></div>
+</article>
 <article class="term" id="expected-value" data-text="expected value mean, e[x], average the long-run average of a random variable: each value times its probability, added up. one die: 3.5. where repeated readings cluster.">
  <h2><a href="#expected-value">Expected value</a></h2>
  <p class="also">Also called: mean, E[X], average</p>
@@ -366,6 +462,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/13-hmm/#filter">Lesson 13 · 4 Filtering</a></p>
  <div class="rel"><a class="chip" href="#filtering">Filtering</a> <a class="chip" href="#viterbi">Viterbi algorithm</a></div>
 </article>
+<article class="term" id="forward-checking" data-text="forward checking look-ahead after each assignment, remove the chosen value from the domains of the variables it constrains, and undo at once if any domain becomes empty. drone a takes channel 1, so 1 is crossed off its neighbours d and f straight away.">
+ <h2><a href="#forward-checking">Forward checking</a></h2>
+ <p class="also">Also called: look-ahead</p>
+ <p>After each assignment, remove the chosen value from the domains of the variables it constrains, and undo at once if any domain becomes empty.</p>
+ <p class="phys"><b>What it means in the real world:</b> Drone A takes channel 1, so 1 is crossed off its neighbours D and F straight away.</p>
+ <p class="meta">First seen in <a href="../lessons/16-constraints/#forward">Lesson 16 · 3 Look ahead</a></p>
+ <div class="rel"><a class="chip" href="#backtracking">Backtracking</a> <a class="chip" href="#arc-consistency">Arc consistency</a></div>
+</article>
+<article class="term" id="frontier" data-text="frontier open list, fringe the states a search has reached but not yet expanded. every search method takes its next state from the frontier; they differ only in which one. the places a drone planner has found a route to but has not yet looked beyond.">
+ <h2><a href="#frontier">Frontier</a></h2>
+ <p class="also">Also called: open list, fringe</p>
+ <p>The states a search has reached but not yet expanded. Every search method takes its next state from the frontier; they differ only in which one.</p>
+ <p class="phys"><b>What it means in the real world:</b> The places a drone planner has found a route to but has not yet looked beyond.</p>
+ <p class="meta">First seen in <a href="../lessons/14-state-space-search/#frontier">Lesson 14 · 2 The frontier</a></p>
+ <div class="rel"><a class="chip" href="#state-space">State space</a> <a class="chip" href="#uniform-cost-search">Uniform-cost search</a></div>
+</article>
 <article class="term" id="generalisation" data-text="generalisation generalization, out-of-sample performance how well a model does on examples it did not see while training. the thing we actually care about. passing the real exam, not last year’s papers you memorised.">
  <h2><a href="#generalisation">Generalisation</a></h2>
  <p class="also">Also called: generalization, out-of-sample performance</p>
@@ -398,6 +510,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#fog">Lesson 4 · 1 Downhill in fog</a></p>
  <div class="rel"><a class="chip" href="#gradient">Gradient</a> <a class="chip" href="#learning-rate">Learning rate</a> <a class="chip" href="#loss">Loss</a></div>
 </article>
+<article class="term" id="heuristic" data-text="heuristic h(n), estimate of cost to go a quick estimate of the cost still to go from a state to the goal, used to steer a search towards the goal. straight-line flying time to the clinic at top speed; rows plus columns to the goal on a grid.">
+ <h2><a href="#heuristic">Heuristic</a></h2>
+ <p class="also">Also called: h(n), estimate of cost to go</p>
+ <p>A quick estimate of the cost still to go from a state to the goal, used to steer a search towards the goal.</p>
+ <p class="phys"><b>What it means in the real world:</b> Straight-line flying time to the Clinic at top speed; rows plus columns to the goal on a grid.</p>
+ <p class="meta">First seen in <a href="../lessons/15-a-star/#direction">Lesson 15 · 1 A sense of direction</a></p>
+ <div class="rel"><a class="chip" href="#a-star">A*</a> <a class="chip" href="#admissible-heuristic">Admissible heuristic</a> <a class="chip" href="#relaxed-problem">Relaxed problem</a></div>
+</article>
 <article class="term" id="hidden-markov-model" data-text="hidden markov model hmm a model of a hidden state that changes over time by fixed transition chances and produces observations by emission chances. a bayesian network repeated at each time step. calm or windy at altitude, seen only through the drone’s battery draw each minute.">
  <h2><a href="#hidden-markov-model">Hidden Markov model</a></h2>
  <p class="also">Also called: HMM</p>
@@ -405,6 +525,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Calm or windy at altitude, seen only through the drone’s battery draw each minute.</p>
  <p class="meta">First seen in <a href="../lessons/13-hmm/#hidden">Lesson 13 · 1 A hidden state</a></p>
  <div class="rel"><a class="chip" href="#markov-property">Markov property</a> <a class="chip" href="#transition-matrix">Transition matrix</a> <a class="chip" href="#emission-probability">Emission probability</a> <a class="chip" href="#bayesian-network">Bayesian network</a></div>
+</article>
+<article class="term" id="htn" data-text="hierarchical task network htn planning planning by breaking tasks into subtasks with given methods (recipes) until only primitive actions remain. deliver(med, clinic) becomes go to the med, pick it, go to the clinic, drop it.">
+ <h2><a href="#htn">Hierarchical task network</a></h2>
+ <p class="also">Also called: HTN planning</p>
+ <p>Planning by breaking tasks into subtasks with given methods (recipes) until only primitive actions remain.</p>
+ <p class="phys"><b>What it means in the real world:</b> deliver(med, clinic) becomes go to the med, pick it, go to the clinic, drop it.</p>
+ <p class="meta">First seen in <a href="../lessons/17-classical-planning/#htn">Lesson 17 · 7 Task networks</a></p>
+ <div class="rel"><a class="chip" href="#classical-planning">Classical planning</a> <a class="chip" href="#strips">STRIPS</a></div>
 </article>
 <article class="term" id="identity-matrix" data-text="identity matrix i, unit matrix the square matrix with 1s down the diagonal and 0s elsewhere. i x = x for every vector x. the “do nothing” move: no stretch, no turn. like multiplying a number by 1.">
  <h2><a href="#identity-matrix">Identity matrix</a></h2>
@@ -574,6 +702,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#batch">Lesson 4 · 6 Mini-batches</a></p>
  <div class="rel"><a class="chip" href="#epoch">Epoch</a> <a class="chip" href="#gradient-descent">Gradient descent</a></div>
 </article>
+<article class="term" id="minimax" data-text="minimax minimax search valuing a game tree from the bottom up: at your turn take the highest child value, at the opponent’s turn the lowest. it gives the best score you can guarantee against a perfect opponent. move c could score 10, but a sensible opponent holds it to 1, so you play b for a sure 6.">
+ <h2><a href="#minimax">Minimax</a></h2>
+ <p class="also">Also called: minimax search</p>
+ <p>Valuing a game tree from the bottom up: at your turn take the highest child value, at the opponent’s turn the lowest. It gives the best score you can guarantee against a perfect opponent.</p>
+ <p class="phys"><b>What it means in the real world:</b> Move C could score 10, but a sensible opponent holds it to 1, so you play B for a sure 6.</p>
+ <p class="meta">First seen in <a href="../lessons/18-game-search-mcts/#minimax">Lesson 18 · 2 Minimax</a></p>
+ <div class="rel"><a class="chip" href="#alpha-beta-pruning">Alpha-beta pruning</a> <a class="chip" href="#evaluation-function">Evaluation function</a> <a class="chip" href="#state-space">State space</a></div>
+</article>
 <article class="term" id="momentum" data-text="momentum heavy ball keep a running total of recent gradients (v ← β v + ∇l) and step along it, so consistent directions build up speed. a ball rolling down a long valley picks up speed instead of creeping.">
  <h2><a href="#momentum">Momentum</a></h2>
  <p class="also">Also called: heavy ball</p>
@@ -581,6 +717,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> A ball rolling down a long valley picks up speed instead of creeping.</p>
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#two">Lesson 4 · 5 Two weights</a></p>
  <div class="rel"><a class="chip" href="#gradient-descent">Gradient descent</a> <a class="chip" href="#adam">Adam</a></div>
+</article>
+<article class="term" id="mcts" data-text="monte carlo tree search mcts, uct game search that grows a tree by repeating select, expand, simulate (random playout) and back up, so that promising moves get most of the playouts. it needs only the rules, not an evaluation function. after 1,000 playouts, half of them went to the square that wins at once.">
+ <h2><a href="#mcts">Monte Carlo tree search</a></h2>
+ <p class="also">Also called: MCTS, UCT</p>
+ <p>Game search that grows a tree by repeating select, expand, simulate (random playout) and back up, so that promising moves get most of the playouts. It needs only the rules, not an evaluation function.</p>
+ <p class="phys"><b>What it means in the real world:</b> After 1,000 playouts, half of them went to the square that wins at once.</p>
+ <p class="meta">First seen in <a href="../lessons/18-game-search-mcts/#mcts">Lesson 18 · 6 Monte Carlo tree search</a></p>
+ <div class="rel"><a class="chip" href="#ucb">UCB</a> <a class="chip" href="#minimax">Minimax</a></div>
 </article>
 <article class="term" id="nat" data-text="nat natural unit of information the unit of information with the natural log ln. 1 nat ≈ 1.443 bits. the unit pytorch losses are reported in.">
  <h2><a href="#nat">Nat</a></h2>
@@ -645,6 +789,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> How a heating bill changes with the thermostat setting while the hours stay the same; how a score changes when one weight moves.</p>
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#partial">Lesson 3 · 5 Many inputs</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a> <a class="chip" href="#gradient">Gradient</a></div>
+</article>
+<article class="term" id="pddl" data-text="pddl planning domain definition language the standard text language for planning problems: a domain file with types, predicates and actions, and a problem file with objects, start facts and goal. two short files that any open planner can read offline to plan the drone’s deliveries.">
+ <h2><a href="#pddl">PDDL</a></h2>
+ <p class="also">Also called: Planning Domain Definition Language</p>
+ <p>The standard text language for planning problems: a domain file with types, predicates and actions, and a problem file with objects, start facts and goal.</p>
+ <p class="phys"><b>What it means in the real world:</b> Two short files that any open planner can read offline to plan the drone’s deliveries.</p>
+ <p class="meta">First seen in <a href="../lessons/17-classical-planning/#pddl">Lesson 17 · 4 PDDL</a></p>
+ <div class="rel"><a class="chip" href="#strips">STRIPS</a> <a class="chip" href="#classical-planning">Classical planning</a></div>
 </article>
 <article class="term" id="perplexity" data-text="perplexity ppl e to the cross-entropy loss in nats (or 2 to the loss in bits): the number of equally likely choices the model is as unsure as. an llm with a loss of 2 nats per token is about as unsure as choosing among 7 tokens.">
  <h2><a href="#perplexity">Perplexity</a></h2>
@@ -742,6 +894,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#fight">Lesson 9 · 4 Fighting overfitting</a></p>
  <div class="rel"><a class="chip" href="#overfitting">Overfitting</a> <a class="chip" href="#loss">Loss</a></div>
 </article>
+<article class="term" id="relaxed-problem" data-text="relaxed problem relaxation an easier version of a problem with a rule removed. its exact solution cost is an admissible heuristic for the real problem. let 8-puzzle tiles slide over each other and you get the manhattan distance heuristic.">
+ <h2><a href="#relaxed-problem">Relaxed problem</a></h2>
+ <p class="also">Also called: relaxation</p>
+ <p>An easier version of a problem with a rule removed. Its exact solution cost is an admissible heuristic for the real problem.</p>
+ <p class="phys"><b>What it means in the real world:</b> Let 8-puzzle tiles slide over each other and you get the Manhattan distance heuristic.</p>
+ <p class="meta">First seen in <a href="../lessons/15-a-star/#design">Lesson 15 · 5 Inventing heuristics</a></p>
+ <div class="rel"><a class="chip" href="#heuristic">Heuristic</a> <a class="chip" href="#admissible-heuristic">Admissible heuristic</a></div>
+</article>
 <article class="term" id="residual" data-text="residual error, miss actual value minus the model’s prediction for one example. paid 200 rupees, the line said 180: the residual is 20 rupees, the vertical gap on the plot.">
  <h2><a href="#residual">Residual</a></h2>
  <p class="also">Also called: error, miss</p>
@@ -830,6 +990,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#softmax">Lesson 8 · 7 Many classes</a></p>
  <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#cross-entropy">Cross-entropy</a> <a class="chip" href="#classification">Classification</a></div>
 </article>
+<article class="term" id="state-space" data-text="state space search space, state graph all the states a problem can be in, joined by the actions that move between them. solving the problem means finding a path from the start state to a goal state. the 16 ways two jugs of 3 and 5 litres can be filled, or the places a drone can fly between.">
+ <h2><a href="#state-space">State space</a></h2>
+ <p class="also">Also called: search space, state graph</p>
+ <p>All the states a problem can be in, joined by the actions that move between them. Solving the problem means finding a path from the start state to a goal state.</p>
+ <p class="phys"><b>What it means in the real world:</b> The 16 ways two jugs of 3 and 5 litres can be filled, or the places a drone can fly between.</p>
+ <p class="meta">First seen in <a href="../lessons/14-state-space-search/#problem">Lesson 14 · 1 A search problem</a></p>
+ <div class="rel"><a class="chip" href="#frontier">Frontier</a> <a class="chip" href="#breadth-first-search">Breadth-first search</a> <a class="chip" href="#branching-factor">Branching factor</a></div>
+</article>
+<article class="term" id="strips" data-text="strips precondition–add–delete actions a way of writing actions by their preconditions (facts that must be true), add list (facts made true) and delete list (facts made false). named after the 1971 stanford research institute problem solver. “pick med at depot” needs the drone at the depot, the med there and an empty hook; it adds “holding med” and removes the other two.">
+ <h2><a href="#strips">STRIPS</a></h2>
+ <p class="also">Also called: precondition–add–delete actions</p>
+ <p>A way of writing actions by their preconditions (facts that must be true), add list (facts made true) and delete list (facts made false). Named after the 1971 Stanford Research Institute Problem Solver.</p>
+ <p class="phys"><b>What it means in the real world:</b> “pick med at depot” needs the drone at the depot, the med there and an empty hook; it adds “holding med” and removes the other two.</p>
+ <p class="meta">First seen in <a href="../lessons/17-classical-planning/#strips">Lesson 17 · 2 Actions in STRIPS</a></p>
+ <div class="rel"><a class="chip" href="#classical-planning">Classical planning</a> <a class="chip" href="#pddl">PDDL</a></div>
+</article>
 <article class="term" id="supervised-learning" data-text="supervised learning learning from labelled data learning from examples that come with the right answers, such as charges, or failed and not failed. every lesson from 7 to 10: receipts with prices, motors with outcomes, flights marked fine or not.">
  <h2><a href="#supervised-learning">Supervised learning</a></h2>
  <p class="also">Also called: learning from labelled data</p>
@@ -894,6 +1070,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/02-matrices/#transpose">Lesson 2 · 7 Transpose, identity</a></p>
  <div class="rel"><a class="chip" href="#matrix">Matrix</a> <a class="chip" href="#dot-product">Dot product</a></div>
 </article>
+<article class="term" id="ucb" data-text="ucb upper confidence bound, uct score a score for choosing which option to try next: its average reward plus a bonus that is large for options tried few times. it balances exploiting good options and exploring uncertain ones. a move that won 3 of 4 scores 1.90 and is tried before one that won 6 of 10 (1.33).">
+ <h2><a href="#ucb">UCB</a></h2>
+ <p class="also">Also called: upper confidence bound, UCT score</p>
+ <p>A score for choosing which option to try next: its average reward plus a bonus that is large for options tried few times. It balances exploiting good options and exploring uncertain ones.</p>
+ <p class="phys"><b>What it means in the real world:</b> A move that won 3 of 4 scores 1.90 and is tried before one that won 6 of 10 (1.33).</p>
+ <p class="meta">First seen in <a href="../lessons/18-game-search-mcts/#mcts">Lesson 18 · 6 Monte Carlo tree search</a></p>
+ <div class="rel"><a class="chip" href="#mcts">Monte Carlo tree search</a></div>
+</article>
 <article class="term" id="underfitting" data-text="underfitting high bias when a model is too simple to capture the pattern, so its error is high on training and new data alike. a flat line through a day that warms up and cools down.">
  <h2><a href="#underfitting">Underfitting</a></h2>
  <p class="also">Also called: high bias</p>
@@ -901,6 +1085,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> A flat line through a day that warms up and cools down.</p>
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#ucurve">Lesson 9 · 3 Too simple, too wiggly</a></p>
  <div class="rel"><a class="chip" href="#overfitting">Overfitting</a></div>
+</article>
+<article class="term" id="uniform-cost-search" data-text="uniform-cost search dijkstra’s algorithm, cheapest-first search search that takes the state with the lowest cost from the start off the frontier, so the first time it takes the goal, the path is the cheapest. costs must not be negative. the 9-minute depot to clinic route over four flights, beating a 13-minute route over two.">
+ <h2><a href="#uniform-cost-search">Uniform-cost search</a></h2>
+ <p class="also">Also called: Dijkstra’s algorithm, cheapest-first search</p>
+ <p>Search that takes the state with the lowest cost from the start off the frontier, so the first time it takes the goal, the path is the cheapest. Costs must not be negative.</p>
+ <p class="phys"><b>What it means in the real world:</b> The 9-minute Depot to Clinic route over four flights, beating a 13-minute route over two.</p>
+ <p class="meta">First seen in <a href="../lessons/14-state-space-search/#ucs">Lesson 14 · 5 Uniform cost</a></p>
+ <div class="rel"><a class="chip" href="#breadth-first-search">Breadth-first search</a> <a class="chip" href="#frontier">Frontier</a> <a class="chip" href="#state-space">State space</a></div>
 </article>
 <article class="term" id="unit-vector" data-text="unit vector normalised vector, direction vector a vector of length 1, made by dividing by its norm: â = a / |a|. pure direction with the size removed, such as a compass heading or the direction a solar panel faces. two unit vectors&#x27; dot product is their cosine.">
  <h2><a href="#unit-vector">Unit vector</a></h2>

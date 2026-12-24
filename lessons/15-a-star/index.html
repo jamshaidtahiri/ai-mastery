@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 15 · A* and heuristics · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="15-a-star" data-title="Lesson 15 · A* and heuristics">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-15-a-star.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-3">Stage 3 · Search and classical planning</a></li><li aria-current="page">Lesson 15</li></ol>
+  <h1>A* and heuristics: searching with a sense of direction</h1>
+  <p class="lede">A good guess of the distance left turns a blind search into a directed one. You will see greedy search go wrong, add cost so far to the estimate to get A*, learn the one rule that keeps its answer the best, and invent estimates by relaxing a puzzle’s rules.</p>
+  <p class="lmeta">Stage 3 · Lesson 15 · about 45 minutes · needs Lesson 14</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#direction">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#direction">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-15-a-star.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">7 sections</span></div><ol>
+<li data-secs="direction astar"><span class="rt-n">1</span><div><a href="#direction">The idea</a><small>Sections 1–2 · a heuristic, greedy search, then A*</small><span class="rt-c"></span></div></li><li data-secs="admissible lab"><span class="rt-n">2</span><div><a href="#admissible">Why it works</a><small>Sections 3–4 · never overestimate, then the lab</small><span class="rt-c"></span></div></li><li data-secs="design trade"><span class="rt-n">3</span><div><a href="#design">Make it better</a><small>Sections 5–6 · inventing heuristics, trading speed for quality</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 7, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#direction">1 A sense of direction</a></li><li><a href="#astar">2 A*</a></li><li><a href="#admissible">3 Never overestimate</a></li><li><a href="#lab">4 The A* lab</a></li><li><a href="#design">5 Inventing heuristics</a></li><li><a href="#trade">6 Speed against quality</a></li><li><a href="#meaning">7 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="direction">
+ <div class="wrap">
+  <h2>1 · A search that knows roughly where the goal is</h2>
+
+  <p>In Lesson 14, uniform-cost search found the 9-minute route from Depot to Clinic, but it spread out in every direction: it even expanded the Market, which lies off to one side. A person with a map would not do that. They would glance at how far each place still is from the Clinic.</p>
+  <p>Give the planner that glance. It knows how far each place is from the Clinic in a straight line, and the drone’s top speed. Flying straight at top speed is the fastest anything could possibly go, so this gives a guess of the minutes still to fly that can only be too low, never too high:</p>
+  <svg class="fig2" viewBox="0 0 450 250" role="img" aria-label="The drone map again, with straight-line estimates to the Clinic: Depot 7, Bridge 6, Market 6, Farm 3, Hill 2, Clinic 0" style="max-width:560px"><line x1="40" y1="125" x2="150" y2="45" style="stroke:var(--line);stroke-width:2.5"/><circle cx="95.0" cy="85.0" r="10" style="fill:var(--bg)"/><text x="95.0" y="89.0" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--mute)">2</text><line x1="40" y1="125" x2="150" y2="205" style="stroke:var(--line);stroke-width:2.5"/><circle cx="95.0" cy="165.0" r="10" style="fill:var(--bg)"/><text x="95.0" y="169.0" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--mute)">5</text><line x1="150" y1="45" x2="285" y2="45" style="stroke:var(--line);stroke-width:2.5"/><circle cx="217.5" cy="45.0" r="10" style="fill:var(--bg)"/><text x="217.5" y="49.0" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--mute)">4</text><line x1="150" y1="45" x2="315" y2="140" style="stroke:var(--line);stroke-width:2.5"/><circle cx="232.5" cy="92.5" r="10" style="fill:var(--bg)"/><text x="232.5" y="96.5" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--mute)">7</text><line x1="150" y1="205" x2="410" y2="125" style="stroke:var(--line);stroke-width:2.5"/><circle cx="280.0" cy="165.0" r="10" style="fill:var(--bg)"/><text x="280.0" y="169.0" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--mute)">8</text><line x1="285" y1="45" x2="315" y2="140" style="stroke:var(--line);stroke-width:2.5"/><circle cx="300.0" cy="92.5" r="10" style="fill:var(--bg)"/><text x="300.0" y="96.5" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--mute)">1</text><line x1="315" y1="140" x2="410" y2="125" style="stroke:var(--line);stroke-width:2.5"/><circle cx="362.5" cy="132.5" r="10" style="fill:var(--bg)"/><text x="362.5" y="136.5" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--mute)">2</text><line x1="285" y1="45" x2="410" y2="125" style="stroke:var(--line);stroke-width:2.5"/><circle cx="347.5" cy="85.0" r="10" style="fill:var(--bg)"/><text x="347.5" y="89.0" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--mute)">6</text><circle cx="40" cy="125" r="19" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="40" y="130" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">D</text><circle cx="150" cy="45" r="19" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="150" y="50" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">B</text><circle cx="150" cy="205" r="19" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="150" y="210" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">M</text><circle cx="285" cy="45" r="19" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="285" y="50" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">F</text><circle cx="315" cy="140" r="19" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="315" y="145" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">H</text><circle cx="410" cy="125" r="19" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="410" y="130" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">C</text>
+   <g style="font:700 12px var(--f-mono);fill:var(--acc)"><text x="40" y="160" text-anchor="middle">h 7</text><text x="150" y="80" text-anchor="middle">h 6</text><text x="150" y="240" text-anchor="middle">h 6</text><text x="285" y="80" text-anchor="middle">h 3</text><text x="315" y="175" text-anchor="middle">h 2</text><text x="410" y="160" text-anchor="middle">h 0</text></g></svg>
+  <p class="small">Blue h: the estimate of minutes still to fly, from straight-line distance at top speed. The true cheapest times are 9, 7, 8, 3, 2 and 0.</p>
+  <p>Such a guess is called a <a href="../../glossary/#heuristic">heuristic</a>, written h(n). The simplest way to use it is to always fly towards the place that looks closest to the goal. That is <b>greedy best-first search</b>:</p>
+  <ol class="work">
+   <li>At D: B looks 6 away, M looks 6 away. Tie, take B (it was added first).</li>
+   <li>At B: F looks 3 away, H looks 2 away. Take H.</li>
+   <li>At H: the Clinic looks 0 away. Take it. Done after looking at only four places.</li>
+  </ol>
+  <p>Path: D → B → H → C, 2 + 7 + 2 = <b>11 minutes</b>. Fast to find, but 2 minutes slower than the best route. Greedy looks only ahead and forgets that the Bridge to Hill flight itself is long.</p>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band" id="astar">
+ <div class="wrap">
+  <h2>2 · A*: cost so far plus the estimate still to go</h2>
+
+  <p>Uniform cost looks only backwards (minutes already flown, g). Greedy looks only forwards (minutes still to go, h). <a href="../../glossary/#a-star">A*</a>, published in 1968 for the robot Shakey, adds the two. Work out one entry first: the Bridge is 2 minutes from the Depot and looks 6 from the Clinic, so any route through the Bridge looks like at least 2 + 6 = 8 minutes in total.</p>
+  <div class="eq">f(n) = g(n) + h(n)</div>
+  <p>f is the best total a route through n could possibly have. A* is uniform-cost search with the frontier ordered by f instead of g.</p>
+  <div class="stepper" id="assteps"><h3>Worked example: A* on the drone map</h3><p>Each place on the frontier has f = g + h: minutes flown so far plus the estimate still to go. Take the lowest f each time. Solid red: done. Outlined: on the frontier, labelled with f. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 450 250" role="img" aria-label="Step-through of A* search from Depot to Clinic"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>A* returns <b>D → B → F → H → C, 9 minutes</b>, the best route, and takes 5 places off the frontier where uniform cost took 6. The Market sits on the frontier with f = 5 + 6 = 11 the whole time. Since the goal was reached at 9, no route through the Market can win, and A* never looks beyond it. On a real road map with thousands of side streets, that is most of the work saved.</p>
+ </div>
+</section>
+<section class="band plane" id="admissible">
+ <div class="wrap">
+  <h2>3 · The one rule: never overestimate</h2>
+
+  <p>Why did A* find the best route here and greedy did not? Because each estimate was never more than the true minutes left. A heuristic with that property is <a href="../../glossary/#admissible-heuristic">admissible</a>, and then A* always returns a cheapest path.</p>
+  <p>See what happens when one guess is too high. Suppose the Farm’s estimate were 10 instead of 3, though the Clinic is really 3 minutes from it. Then every route through the Farm looks like at least 6 + 10 = 16 minutes, worse than going Bridge → Hill → Clinic (f = 11). A* takes that, and returns <b>11 minutes</b>. An optimistic guess only wastes a little time; a pessimistic one can hide the best route.</p>
+  <div class="note"><p><b>Why optimism is safe.</b> While a cheaper route to the goal exists, some place on that route is on the frontier. Its f is at most the route’s true cost, because h never overestimates. So it would come off the frontier before the goal could come off with a higher cost. The goal is therefore taken only at the cheapest cost.</p></div>
+  <p>A slightly stronger property, <b>consistency</b>, says the estimate never drops by more than the cost of one step: h(n) ≤ cost(n, m) + h(m) for every step from n to m. Straight-line distance has it, like every real distance. With it, a place’s first time off the frontier is its final time, as in uniform cost, so nothing is ever reopened.</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>4 · Try it: four searches on the grid</h2>
+
+  <p>The same robot grid as Lesson 14. The heuristic is the <b>Manhattan distance</b>: rows apart plus columns apart. A robot that moves only up, down, left and right, each move costing at least 1, can never reach the goal in fewer, so it never overestimates. Weighted A* (w = 2) uses f = g + 2h: it trusts the estimate twice as much.</p>
+  <div class="lab2"><div><svg id="al" class="fig2" viewBox="0 0 362 242" role="img" aria-label="Grid map; the chosen search shades expanded cells and marks the path"></svg><p class="small">Tap or click a cell to change it: free → wall → mud (costs 5) → free. S is the start, G the goal.</p></div><div><div class="btns" id="alalg" role="group" aria-label="Search method"></div><div class="res" id="alres" aria-live="polite"></div><div class="btns"><button id="alreset">Reset the map</button><button id="alclear">Open field: no walls or mud</button></div></div></div>
+  <ul class="work">
+   <li>Uniform cost: 76 expanded, cost 18.</li>
+   <li>Greedy: only 19 expanded, but it wades into the mud: cost <b>22</b>.</li>
+   <li>A*: 65 expanded, cost <b>18</b>, the best.</li>
+   <li>Weighted A*: 32 expanded, cost 22.</li>
+  </ul>
+  <p>A* saved only 11 cells here because the mud fools the estimate: Manhattan distance assumes every cell costs 1. Press <b>Open field</b> to remove walls and mud: uniform cost now expands 74 cells, A* only <b>20</b>, both finding the 10-step path. The closer h is to the truth, the less A* explores.</p>
+ </div>
+</section>
+<section class="band plane" id="design">
+ <div class="wrap">
+  <h2>5 · Where good estimates come from: relax the rules</h2>
+
+  <p>The 8-puzzle slides tiles into the gap until they read 1 to 8. A good heuristic comes from solving an <b>easier version</b> of the problem, with a rule removed. The easier answer can never be longer than the real one, so it is admissible:</p>
+  <div class="ex">
+   <div><h3>Misplaced tiles</h3><p>Rule removed: a tile may jump anywhere. Then each misplaced tile needs one move. Count them.</p></div>
+   <div><h3>Manhattan distance</h3><p>Rule removed: a tile may slide over others. Then each tile needs as many moves as rows plus columns it is from home. Add them up.</p></div>
+  </div>
+  <h3>Worked example</h3>
+  <div class="mathrow"><span>1 5 6<br>4 2 8<br>3 7 _</span><span>→</span><span>1 2 3<br>4 5 6<br>7 8 _</span></div>
+  <p>Six tiles are out of place (5, 6, 2, 8, 3, 7), so misplaced tiles gives 6. Their Manhattan distances are 1, 1, 1, 2, 4 and 1, so Manhattan gives 10. The true answer is 18 moves. Both are below 18, so both are admissible, and Manhattan is closer. The notebook solves it three ways:</p>
+  <div class="scroll-x"><table class="wtab" style="max-width:460px"><thead><tr><th>method</th><th>estimate at the start</th><th>states expanded</th></tr></thead><tbody>
+   <tr><td>uniform cost (h = 0)</td><td>0</td><td>19,498</td></tr>
+   <tr><td>A*, misplaced tiles</td><td>6</td><td>1,365</td></tr>
+   <tr><td>A*, Manhattan</td><td>10</td><td><b>238</b></td></tr>
+  </tbody></table></div>
+  <p>All three find the 18-move solution. Manhattan is never below misplaced tiles for any position (it <b>dominates</b>), so it never expands more. The same trick runs through AI: the straight line ignores roads, Manhattan ignores other tiles, and in Lesson 17 a planner ignores the bad side effects of its actions.</p>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band" id="trade">
+ <div class="wrap">
+  <h2>6 · Trading quality for speed, and memory for time</h2>
+
+  <p><b>Weighted A*</b> multiplies the estimate: f = g + w·h with w above 1. It heads for the goal more eagerly and expands fewer states, and its path is guaranteed to cost at most w times the best. In the lab, w = 2 expanded 32 cells instead of 65 and returned cost 22, within the promise of 2 × 18 = 36. Planners for games and robots use this when an answer is needed within a few milliseconds.</p>
+  <p>A* keeps every state it has seen in memory. On a small board or a flight controller that runs out. <b>Iterative deepening A*</b> (IDA*) repeats a depth-first search with a limit on f, raising the limit each round, exactly as iterative deepening did for depth in Lesson 14. It needs memory for only one route.</p>
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>7 · Where A* works every day</h2>
+
+  <div class="ex">
+   <div><h3>Game characters</h3><p>Units in strategy games and characters in open worlds find their way with A* on a grid or a mesh of walkable areas, many times a second.</p></div>
+   <div><h3>Robots and drones</h3><p>Warehouse robots and drone planners search grids and maps with A*. The open robot navigation stack used in Stage 8 offers it as a planner.</p></div>
+   <div><h3>Route planners</h3><p>Phone and car navigation search road graphs with A*-style guidance, adding precomputed shortcuts to answer in milliseconds.</p></div>
+   <div><h3>Puzzles and scheduling</h3><p>Solvers for sliding puzzles, Rubik’s cubes and job sequences use A* or IDA* with relaxed-problem estimates.</p></div>
+   <div><h3>AI planners</h3><p>The planners of Lesson 17, and the plan-then-act agents of Stage 10, search their state spaces with heuristics built the same way.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band" id="proof">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Why A* with an admissible estimate finds the cheapest path</h2></summary>
+  <p>Let C* be the cost of the cheapest path to the goal. Suppose A* were about to take the goal off the frontier with a path that costs more than C*. Look at the cheapest path. Its first place that A* has not yet expanded, call it n, must be on the frontier, reached along the cheapest path, so g(n) is its true cost from the start.</p>
+  <p>Because h never overestimates, f(n) = g(n) + h(n) is at most the true cost of the cheapest path through n, which is C*. The goal’s entry has f = its path cost + 0, which is more than C*. A* always takes the lowest f, so it would take n first, then the next place on the cheapest path, and so on, until it reaches the goal along the cheapest path. So the first time the goal comes off the frontier, its cost is C*.</p></details></div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook runs greedy search and A* on the drone map, breaks A* with one estimate that is too high, compares four searches on the grid and the open field, and solves the 8-puzzle with two heuristics, counting the states each one expands.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-15-a-star.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-15-a-star.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-15-a-star.ipynb"><code>lesson-15-a-star.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-15-a-star.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-15-a-star.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 16: constraint satisfaction, where the search fills in variables, such as radio channels for a team of drones, and prunes every choice that breaks a rule. See where this lesson leads on the <a href="../../concept-map/#astar">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-poole">Poole &amp; Mackworth</a>, chapter 3, sections 3.6 and 3.7 (informed heuristic search, pruning the search space), and <a href="../../sources/#src-lavalle">LaValle, Planning Algorithms</a>, chapter 2, Discrete Planning (the same search written as planning). Free; read them after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#heuristic">heuristic</a> · <a href="../../glossary/#a-star">A*</a> · <a href="../../glossary/#admissible-heuristic">admissible heuristic</a> · <a href="../../glossary/#relaxed-problem">relaxed problem</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 15 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../14-state-space-search/"><small>Before this</small><b>Lesson 14 · State-space search</b><span>Breadth-first, depth-first and uniform cost.</span></a>
+   <a href="../16-constraints/"><small>Next lesson</small><b>Lesson 16 · Constraint satisfaction</b><span>Searching for an assignment that breaks no rule.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 3, Lesson 15</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-15-a-star.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["A heuristic h(n) is…", ["the cost already paid to reach n", "an estimate of the cost still to go from n to the goal", "the number of neighbours of n", "the exact best cost"], 1, "A guess of what is left, computed quickly.", ["That is g(n).", null, "That is the branching factor.", "If we knew it exactly, there would be nothing to search."]], ["Greedy best-first returned 11 minutes on the drone map. What went wrong?", ["It used a queue", "The estimates were too high", "It ignored the minutes already flown, so it took the long Bridge to Hill flight", "The map has a loop"], 2, "Greedy looks only at h, never at g.", ["It uses the estimate to order the frontier.", "Every estimate was below the truth.", null, "Loops do not change its choice here."]]], "q2": [["A* takes off the frontier the place with the lowest…", ["g + h", "h", "g", "number of steps"], 0, "f = cost so far + estimate still to go.", [null, "That is greedy.", "That is uniform cost.", "That is BFS."]], ["If one estimate is too high (Farm guessed at 10, truly 3), A*…", ["finds the best route anyway", "becomes BFS", "runs forever", "may return a worse route, here 11 minutes"], 3, "The best route looked too expensive, so A* finished on a worse one first.", ["Only an estimate that never overestimates guarantees that.", "It still uses f, just with a bad h.", "It still finishes on a finite map.", null]]], "q3": [["Manhattan distance for the 8-puzzle comes from relaxing which rule?", ["tiles must be numbered", "the board is 3 by 3", "tiles may only move into the gap", "the gap must end bottom right"], 2, "If tiles could slide over each other, each needs rows plus columns moves.", ["Numbers name the tiles; they are not a rule of movement.", "The board size stays.", null, "That is the goal, not a movement rule."]], ["Both 8-puzzle estimates are admissible, but Manhattan expanded 238 states and misplaced tiles 1,365. Why?", ["Luck in tie-breaking", "Manhattan is not admissible", "Misplaced tiles overestimates", "Manhattan is never lower, so it is closer to the truth"], 3, "A larger admissible estimate rules out more states.", ["The gap is far too large to be luck.", "It never overestimates: tiles really need at least that many moves.", "Each misplaced tile needs at least one move.", null]]], "final": [["A* orders its frontier by…", ["h(n) only", "g(n) only", "the depth of n", "g(n) + h(n)"], 3, "Cost so far plus estimate still to go.", ["That is greedy best-first.", "That is uniform cost.", "That is BFS.", null]], ["An admissible heuristic…", ["never overestimates the true cost to the goal", "is always exact", "never underestimates", "must be zero at the start"], 0, "Optimistic estimates keep A*’s answer the cheapest.", [null, "Exact would be ideal but is rarely possible.", "That is the dangerous direction.", "It is zero at the goal, not the start."]], ["With h = 0 everywhere, A* becomes…", ["greedy search", "depth-first search", "uniform-cost search", "random search"], 2, "f = g + 0 = g.", ["Greedy would be f = h = 0 for everything.", "The frontier is still ordered by cost.", null, "It is still systematic."]], ["Why is straight-line distance admissible for a drone’s flying time?", ["It is always exact", "No route can be shorter than a straight line at top speed", "It is the longest possible route", "It ignores the goal"], 1, "It describes a relaxed problem: fly through everything, at top speed.", ["Real routes are usually longer.", null, "It is the shortest possible.", "It measures distance to the goal."]], ["On the open field, uniform cost expanded 74 cells and A* 20. On the mud map, 76 and 65. Why is the saving smaller with mud?", ["Mud makes A* overestimate", "Mud cells cannot be expanded", "A* turns off on mud", "The estimate assumes cost 1 per cell, so it is further below the true cost"], 3, "A looser estimate gives less direction.", ["Manhattan still never overestimates.", "Mud cells are expanded, just dearer.", "A* runs the same way.", null]], ["Weighted A* with w = 2 returns a path that costs…", ["exactly the best", "always worse than greedy", "at most twice the best", "nothing: it fails"], 2, "The bound is w times the best; in the lab 22 against a best of 18.", ["That needs w = 1.", "It is usually better than greedy.", null, "It still finds a path."]], ["A good way to invent an admissible heuristic is to…", ["solve a simpler version of the problem with a rule removed", "guess high to be safe", "use the number of states", "copy g(n)"], 0, "Relaxed problems never take longer than the real one.", [null, "High guesses can hide the best path.", "That says nothing about distance to the goal.", "g is the past, not the future."]], ["On a flight controller with little memory, which variant fits best?", ["A* with a larger frontier", "IDA*, which keeps only one route", "breadth-first search", "storing every state ever seen"], 1, "Depth-first rounds with an f limit need little memory.", ["A larger frontier needs more memory.", null, "BFS keeps a whole ring of states.", "That is exactly what runs out."]]]});
+</script>
+<script>
+{
+
+const POS={D:[40,125],B:[150,45],M:[150,205],F:[285,45],H:[315,140],C:[410,125]},HH={D:7,B:6,M:6,F:3,H:2,C:0};
+const EDGES=[['D','B',2],['D','M',5],['B','F',4],['B','H',7],['M','C',8],['F','H',1],['H','C',2],['F','C',6]];
+const SS=[
+ ['Start','D: g = 0, h = 7, so f = 7.','frontier: D 7',{},{D:7},[]],
+ ['Take D (f 7)','B: g 2 + h 6 = 8. M: g 5 + h 6 = 11.','frontier: B 8 · M 11',{D:7},{B:8,M:11},[]],
+ ['Take B (f 8)','F: g 6 + h 3 = 9. H: g 9 + h 2 = 11.','frontier: F 9 · M 11 · H 11',{D:7,B:8},{F:9,M:11,H:11},[]],
+ ['Take F (f 9)','H improves: g 7 + h 2 = 9. C: g 12 + h 0 = 12.','frontier: H <mark>9</mark> · M 11 · C 12',{D:7,B:8,F:9},{H:9,M:11,C:12},[]],
+ ['Take H (f 9)','C improves: g 9 + h 0 = 9.','frontier: C <mark>9</mark> · M 11',{D:7,B:8,F:9,H:9},{C:9,M:11},[]],
+ ['Take C (f 9): goal','The Market never came off the frontier: its f of 11 is above 9.','<mark>D → B → F → H → C, 9 minutes, 5 places expanded</mark>',{D:7,B:8,F:9,H:9,C:9},{M:11},['D','B','F','H','C']],
+];
+function draw(st){const [, , ,done,fr,path]=SS[st];let h='';
+ const onp=(a,b)=>path.some((p,i)=>i&&((path[i-1]===a&&p===b)||(path[i-1]===b&&p===a)));
+ for(const[a,b,w]of EDGES){const[x1,y1]=POS[a],[x2,y2]=POS[b],mx=(x1+x2)/2,my=(y1+y2)/2;
+  h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${onp(a,b)?'var(--hot)':'var(--line)'};stroke-width:${onp(a,b)?5:2.5}"/><circle cx="${mx}" cy="${my}" r="10" style="fill:var(--bg)"/><text x="${mx}" y="${my+4}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--mute)">${w}</text>`}
+ for(const k in POS){const[x,y]=POS[k],d=k in done,f=k in fr;
+  h+=`<circle cx="${x}" cy="${y}" r="19" style="fill:${d?'var(--hot)':'var(--bg2)'};stroke:${f?'var(--acc)':'var(--ink)'};stroke-width:${f?3.5:1.5}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:700 14px var(--f-sans);fill:${d?'#fff':'var(--ink)'}">${k}</text>`;
+  h+=`<text x="${x}" y="${y+35}" text-anchor="middle" style="font:600 11px var(--f-mono);fill:var(--mute)">h ${HH[k]}</text>`;
+  const v=d?done[k]:f?fr[k]:null;if(v!==null)h+=`<text x="${x}" y="${y-25}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:${d?'var(--hot)':'var(--acc)'}">f ${v}</text>`}
+ return h}
+AM.stepper('assteps',{steps:SS.map(s=>[s[0],s[1],s[2]]),draw});
+
+}
+</script>
+<script>
+{
+
+const DIRS=[[-1,0],[0,1],[1,0],[0,-1]];
+function gnb(g,u){const R=g.length,C=g[0].length,o=[];for(const[dr,dc]of DIRS){const r=u[0]+dr,c=u[1]+dc;if(r>=0&&r<R&&c>=0&&c<C&&g[r][c]!=='#')o.push([r,c])}return o}
+const gcost=(g,v)=>g[v[0]][v[1]]==='~'?5:1,K=v=>v[0]+','+v[1];
+function gsearch(g,S,G,alg,w){w=w||1;const par=new Map(),order=[];let exp=0;const h=v=>Math.abs(v[0]-G[0])+Math.abs(v[1]-G[1]);
+ if(alg==='bfs'){par.set(K(S),null);const q=[S];let i=0;while(i<q.length){const u=q[i++];exp++;order.push(u);if(K(u)===K(G))break;for(const v of gnb(g,u))if(!par.has(K(v))){par.set(K(v),u);q.push(v)}}}
+ else if(alg==='dfs'){par.set(K(S),null);const st=[S],done=new Set();while(st.length){const u=st.pop();if(done.has(K(u)))continue;done.add(K(u));exp++;order.push(u);if(K(u)===K(G))break;for(const v of gnb(g,u).reverse())if(!done.has(K(v))){par.set(K(v),u);st.push(v)}}}
+ else{const f=(d,v)=>alg==='greedy'?h(v):alg==='astar'?d+w*h(v):d;let cnt=0;const pq=[[f(0,S),cnt++,0,S,null]],done=new Map();
+  while(pq.length){let bi=0;for(let i=1;i<pq.length;i++){const a=pq[i],b=pq[bi];if(a[0]<b[0]||(a[0]===b[0]&&a[1]<b[1]))bi=i}
+   const[,,d,u,p]=pq.splice(bi,1)[0];if(done.has(K(u)))continue;done.set(K(u),p);exp++;order.push(u);if(K(u)===K(G))break;
+   for(const v of gnb(g,u))if(!done.has(K(v))){const nd=d+gcost(g,v);pq.push([f(nd,v),cnt++,nd,v,u])}}
+  done.forEach((v,k)=>par.set(k,v))}
+ if(!par.has(K(G)))return{exp,order,path:null,steps:null,cost:null};
+ const path=[G];while(par.get(K(path[0])))path.unshift(par.get(K(path[0])));
+ return{exp,order,path,steps:path.length-1,cost:path.slice(1).reduce((s,v)=>s+gcost(g,v),0)}}
+
+const P="al",ALG=[["ucs", "Uniform cost"], ["greedy", "Greedy"], ["astar", "A*"], ["wastar", "Weighted A*"]],ROWS0=[".......~~...", "...#...~~...", ".S.#...~~...", "...#...~~.G.", "...#...~~...", ".......~~...", "...####~~...", "............"];
+const $=id=>document.getElementById(id);let g=ROWS0.map(r=>r.split('')),alg="astar";
+const find=ch=>{for(let r=0;r<g.length;r++)for(let c=0;c<g[0].length;c++)if(g[r][c]===ch)return[r,c]};
+function draw(){
+ $(P+'alg').innerHTML=ALG.map(([k,l])=>`<button data-a="${k}" class="${k===alg?'pri':''}" aria-pressed="${k===alg}">${l}</button>`).join('');
+ $(P+'alg').querySelectorAll('button').forEach(b=>b.onclick=()=>{alg=b.dataset.a;draw()});
+ const S=find('S'),G=find('G'),res=alg==='wastar'?gsearch(g,S,G,'astar',2):gsearch(g,S,G,alg);
+ const seen=new Set(res.order.map(K)),onp=new Set((res.path||[]).map(K));let h='';
+ for(let r=0;r<g.length;r++)for(let c=0;c<g[0].length;c++){const ch=g[r][c],x=1+c*30,y=1+r*30,k=r+','+c;
+  let fill=ch==='#'?'var(--ink)':ch==='~'?'var(--acc)':'var(--bg2)',op=ch==='~'?0.28:1;
+  h+=`<rect data-r="${r}" data-c="${c}" tabindex="0" x="${x}" y="${y}" width="29" height="29" rx="4" style="fill:${fill};opacity:${op};cursor:pointer"><title>row ${r+1}, column ${c+1}</title></rect>`;
+  if(seen.has(k)&&ch!=='#')h+=`<rect x="${x+5}" y="${y+5}" width="19" height="19" rx="3" style="fill:var(--hot);opacity:.18;pointer-events:none"/>`;
+  if(onp.has(k))h+=`<circle cx="${x+14.5}" cy="${y+14.5}" r="6" style="fill:var(--hot);pointer-events:none"/>`;
+  if(ch==='S'||ch==='G')h+=`<text x="${x+14.5}" y="${y+20}" text-anchor="middle" style="font:700 15px var(--f-sans);fill:var(--ink);pointer-events:none">${ch}</text>`}
+ const svg=$(P);svg.innerHTML=h;
+ svg.querySelectorAll('rect[data-r]').forEach(el=>{const go=()=>{const r=+el.dataset.r,c=+el.dataset.c,ch=g[r][c];if(ch==='S'||ch==='G')return;g[r][c]=ch==='.'?'#':ch==='#'?'~':'.';draw()};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ $(P+'res').innerHTML=res.path?`<div><span>Cells expanded</span><b class="big">${res.exp}</b></div><div><span>Path length</span><b class="num">${res.steps} steps</b></div><div><span>Path cost</span><b class="num">${res.cost}</b></div>`:`<div><span>Cells expanded</span><b class="big">${res.exp}</b></div><div><span>Path</span><b class="num">none: the goal is walled off</b></div>`;
+}
+$(P+'reset').onclick=()=>{g=ROWS0.map(r=>r.split(''));draw()};
+if($(P+'clear'))$(P+'clear').onclick=()=>{g=g.map(r=>r.map(ch=>ch==='#'||ch==='~'?'.':ch));draw()};
+draw();
+
+}
+</script>
+</body>
+</html>

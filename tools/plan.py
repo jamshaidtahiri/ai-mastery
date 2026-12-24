@@ -22,11 +22,11 @@ LESSONS = [
  (12, "12-bayesian-networks", "Bayesian networks: reasoning about causes", 2, ["bayesnet"], "Lesson 5", "Poole & Mackworth ch 9, sections 9.2 to 9.5 and 9.7", ""),
  (13, "13-hmm", "Hidden Markov models: filtering and Viterbi", 2, ["hmm"], "Lesson 12", "SLP3 Appendix A; Poole & Mackworth ch 9, section 9.6", ""),
  # ---- Stage 3 · Search and classical planning
- (14, "14-state-space-search", "State-space search: BFS, DFS and uniform cost", 3, ["search"], "school maths", "Poole & Mackworth ch 3", ""),
- (15, "15-a-star", "A* and heuristics", 3, ["astar"], "Lesson 14", "Poole & Mackworth ch 3 (heuristic search); LaValle ch 2", ""),
- (16, "16-constraints", "Constraint satisfaction: propagation and backtracking", 3, ["csp"], "Lesson 14", "Poole & Mackworth ch 4", ""),
- (17, "17-classical-planning", "Classical planning with STRIPS and PDDL", 3, ["pddl"], "Lessons 15 and 16", "Poole & Mackworth ch 6", ""),
- (18, "18-game-search-mcts", "Game search, alpha-beta and Monte Carlo tree search", 3, ["mcts"], "Lesson 14", "Sutton & Barto ch 8 (MCTS section)", ""),
+ (14, "14-state-space-search", "State-space search: BFS, DFS and uniform cost", 3, ["search"], "school maths", "Poole & Mackworth ch 3, sections 3.1 to 3.5", ""),
+ (15, "15-a-star", "A* and heuristics", 3, ["astar"], "Lesson 14", "Poole & Mackworth ch 3, sections 3.6 to 3.7; LaValle ch 2", ""),
+ (16, "16-constraints", "Constraint satisfaction: propagation and backtracking", 3, ["csp"], "Lesson 14", "Poole & Mackworth ch 4, sections 4.1 to 4.4 and 4.6", ""),
+ (17, "17-classical-planning", "Classical planning with STRIPS and PDDL", 3, ["pddl"], "Lessons 15 and 16", "Poole & Mackworth ch 6, sections 6.1 to 6.4", ""),
+ (18, "18-game-search-mcts", "Game search, alpha-beta and Monte Carlo tree search", 3, ["mcts"], "Lesson 14", "Poole & Mackworth ch 14, section 14.3; Sutton & Barto ch 8, section 8.11", ""),
  # ---- Stage 4 · Neural networks and PyTorch (edge corner from here)
  (19, "19-neuron", "The neuron and its activations", 4, ["neuron"], "Lessons 1, 2 and 8", "SLP3 ch 6, Neural Networks", "edge"),
  (20, "20-backprop", "Backpropagation by hand", 4, ["backprop"], "Lessons 3 and 19", "SLP3 ch 6 (computation graphs and backprop)", "edge"),
@@ -106,7 +106,7 @@ LESSONS = [
  (85, "85-agentrag", "agentRAG: the whole system", 13, ["agentrag"], "all of stage 13", "LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10", "edge sec"),
 ]
 
-STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live", 11: "live", 12: "live", 13: "live"}
+STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live", 11: "live", 12: "live", 13: "live", 14: "live", 15: "live", 16: "live", 17: "live", 18: "live"}
 
 STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic models", "Search and classical planning",
                "Neural networks and PyTorch", "Vision, sequences and speech", "Transformers, LLMs and LLM engineering",

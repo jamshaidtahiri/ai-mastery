@@ -8,7 +8,7 @@ import html, json, math, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from plan import LESSONS, STATUS, STAGE_NAMES
 
-KEEP_CASE = {"Bayesian", "Markov", "PyTorch", "A*", "Monte", "PDDL", "ROS", "PX4", "LoRA", "Self-RAG", "CRAG", "GraphRAG", "ColBERTv2", "DDPM", "PCA", "MCP", "RAG", "LLM", "LLMs", "Kalman"}
+KEEP_CASE = {"Bayesian", "Markov", "PyTorch", "A*", "Monte", "Carlo", "PDDL", "ROS", "PX4", "LoRA", "Self-RAG", "CRAG", "GraphRAG", "ColBERTv2", "DDPM", "PCA", "MCP", "RAG", "LLM", "LLMs", "Kalman"}
 def lc(title):
     """Title in running text: lower-case each word except names and acronyms."""
     words = title.split(":")[0].split(" ")

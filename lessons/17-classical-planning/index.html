@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 17 · Classical planning · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="17-classical-planning" data-title="Lesson 17 · Classical planning">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-17-classical-planning.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-3">Stage 3 · Search and classical planning</a></li><li aria-current="page">Lesson 17</li></ol>
+  <h1>Classical planning with STRIPS and PDDL</h1>
+  <p class="lede">Tell a planner what each action needs and what it changes, and it works out the order by itself. You will describe a delivery drone in facts and actions, let search find the plan, write it in the standard PDDL language, speed it up with a relaxed estimate, and see planning top-down with task networks.</p>
+  <p class="lmeta">Stage 3 · Lesson 17 · about 50 minutes · needs Lessons 15 and 16</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#facts">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#facts">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-17-classical-planning.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="facts strips"><span class="rt-n">1</span><div><a href="#facts">The idea</a><small>Sections 1–2 · facts, then actions in STRIPS</small><span class="rt-c"></span></div></li><li data-secs="search pddl lab"><span class="rt-n">2</span><div><a href="#search">Plan it</a><small>Sections 3–5 · planning as search, PDDL, the lab</small><span class="rt-c"></span></div></li><li data-secs="heuristic htn"><span class="rt-n">3</span><div><a href="#heuristic">Plan faster</a><small>Sections 6–7 · relaxed heuristics, task networks</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#facts">1 States as facts</a></li><li><a href="#strips">2 Actions in STRIPS</a></li><li><a href="#search">3 Planning is search</a></li><li><a href="#pddl">4 PDDL</a></li><li><a href="#lab">5 The planning lab</a></li><li><a href="#heuristic">6 Planning heuristics</a></li><li><a href="#htn">7 Task networks</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="facts">
+ <div class="wrap">
+  <h2>1 · A state as a list of true facts</h2>
+
+  <p>A drone at the depot must take a box of medicine to the clinic and a first-aid kit to the school. It carries one parcel at a time. In Lesson 14 we wrote states by hand. A planner instead describes the world with short <b>facts</b> that are either true or false, and a state is simply the set of facts that are true now:</p>
+  <div class="eq">drone-at depot · at med depot · at kit depot · empty</div>
+  <p>“empty” means the drone’s hook holds nothing. Anything not on the list is false: the drone is not at the school, it is not holding the kit. The <b>goal</b> is a list of facts that must be true at the end, and it says nothing about the rest:</p>
+  <div class="eq">at med clinic · at kit school</div>
+  <p>Where the drone ends up does not matter, so any of several final states counts as reaching the goal.</p>
+ </div>
+</section>
+<section class="band" id="strips">
+ <div class="wrap">
+  <h2>2 · Actions: what they need, what they add, what they remove</h2>
+
+  <p>Each action is written once, in three parts. This way of writing actions is called <a href="../../glossary/#strips">STRIPS</a>, after the 1971 planner built for the Shakey robot, the same project that gave us A*.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>action</th><th>needs (precondition)</th><th>adds</th><th>removes</th></tr></thead><tbody>
+   <tr><td>fly from A to B</td><td>drone-at A</td><td>drone-at B</td><td>drone-at A</td></tr>
+   <tr><td>pick parcel P at L</td><td>drone-at L, at P L, empty</td><td>holding P</td><td>at P L, empty</td></tr>
+   <tr><td>drop parcel P at L</td><td>drone-at L, holding P</td><td>at P L, empty</td><td>holding P</td></tr>
+  </tbody></table></div>
+  <h3>Worked example: one action</h3>
+  <p>In the start state, can the drone <b>pick med at depot</b>? It needs drone-at depot, at med depot and empty. All three are on the list, so yes. Apply it: take away “at med depot” and “empty”, add “holding med”. The new state is</p>
+  <div class="eq">drone-at depot · at kit depot · holding med</div>
+  <p>Now “pick kit at depot” is not allowed: it needs “empty”, which has just gone. The one-parcel rule was never written as a special case; it falls out of the facts. With three places and two parcels these three action types become 18 concrete actions, and the drone can be in 45 different states.</p>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band plane" id="search">
+ <div class="wrap">
+  <h2>3 · Planning is search over these states</h2>
+
+  <p>A <a href="../../glossary/#classical-planning">classical planner</a> is the search of Lesson 14 with states made of facts. From a state, the moves are the actions whose needs are met, and the goal test asks whether every goal fact is true. Breadth-first search returns the shortest plan, seven actions:</p>
+  <div class="stepper" id="plsteps"><h3>Worked example: the seven-step plan</h3><p>Each step checks the action’s needs against the state, removes its facts (struck out) and adds new ones (marked). Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 230" role="img" aria-label="Step-through of the delivery plan, showing the true facts after each action"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>Breadth-first expands 35 of the 45 states to prove nothing shorter exists. The planner was never told how to deliver parcels. It was told what each action needs and does, and the order fell out of the search, including the flight back to the depot that a quick human plan might forget.</p>
+ </div>
+</section>
+<section class="band" id="pddl">
+ <div class="wrap">
+  <h2>4 · Writing it down for any planner: PDDL</h2>
+
+  <p>Planners share one language, <a href="../../glossary/#pddl">PDDL</a> (Planning Domain Definition Language), used by the International Planning Competition since 1998. A problem is two files. The <b>domain</b> describes the kinds of things and the actions, with variables marked by ?:</p>
+  <pre><code>(define (domain delivery)
+  (:requirements :strips :typing)
+  (:types place parcel)
+  (:predicates (drone-at ?l - place) (at ?p - parcel ?l - place)
+               (holding ?p - parcel) (empty))
+  (:action fly
+    :parameters (?from ?to - place)
+    :precondition (drone-at ?from)
+    :effect (and (drone-at ?to) (not (drone-at ?from))))
+  (:action pick
+    :parameters (?p - parcel ?l - place)
+    :precondition (and (drone-at ?l) (at ?p ?l) (empty))
+    :effect (and (holding ?p) (not (at ?p ?l)) (not (empty))))
+  (:action drop
+    :parameters (?p - parcel ?l - place)
+    :precondition (and (drone-at ?l) (holding ?p))
+    :effect (and (at ?p ?l) (empty) (not (holding ?p)))))</code></pre>
+  <p>The <b>problem</b> lists the actual objects, the start facts and the goal:</p>
+  <pre><code>(define (problem two-parcels)
+  (:domain delivery)
+  (:objects depot clinic school - place  med kit - parcel)
+  (:init (drone-at depot) (at med depot) (at kit depot) (empty))
+  (:goal (and (at med clinic) (at kit school))))</code></pre>
+  <p>The split matters: the same domain file serves every delivery job, with any number of places and parcels. Open planners such as Fast Downward read these two files and print a plan, entirely offline. The notebook writes both files and solves them with a short planner of its own.</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>5 · Try it: plan by hand, then ask the planner</h2>
+
+  <p>The buttons show only the actions whose needs are met in the current state. Build a plan by hand, watch the facts change, and see when the goal is reached. At any point, ask the planner to finish from where you are.</p>
+  <div class="lab2">
+   <div><div class="res" id="plstate" aria-live="polite"></div><div class="btns" id="placts" role="group" aria-label="Actions allowed now"></div></div>
+   <div>
+    <div class="res" id="plres" aria-live="polite"></div>
+    <div class="btns"><button id="plsolve" class="pri">Plan from here</button><button id="plundo">Undo</button><button id="plreset">Start again</button></div>
+    <p class="small" id="plplan"></p>
+   </div>
+  </div>
+  <p>Try picking the kit first, or flying to the school empty-handed. The planner from that state still finds the shortest way to finish, and you can compare its length with your own.</p>
+ </div>
+</section>
+<section class="band" id="heuristic">
+ <div class="wrap">
+  <h2>6 · Heuristics for free: pretend nothing is ever removed</h2>
+
+  <p>For bigger jobs, breadth-first is too slow. With five places and four parcels there are 5,625 states and the best plan has 15 actions. Lesson 15 said: estimate the cost to go by solving an easier problem. Planners use a famous one, the <a href="../../glossary/#delete-relaxation">delete relaxation</a>: pretend actions only add facts and never remove them. A drone that has been at the depot stays “at the depot” even after it flies away, and dropping a parcel does not stop you holding it.</p>
+  <h3>Worked example: the estimate at the start</h3>
+  <ol class="work">
+   <li>holding med costs 1 (pick, whose needs are all true now). drone-at clinic costs 1 (fly).</li>
+   <li>at med clinic needs both of those: 1 + 1 + 1 = 3. In the same way at kit school costs 3.</li>
+   <li>Add the goal facts: 3 + 3 = <b>6</b>. The true answer is 7.</li>
+  </ol>
+  <p>Here it came out below the truth, but adding up can count shared steps twice, so it can overestimate. Planners accept that: like weighted A*, they trade the guarantee for speed.</p>
+  <div class="scroll-x"><table class="wtab" style="max-width:560px"><thead><tr><th>A* with…</th><th>2 parcels: states expanded</th><th>4 parcels: states expanded</th></tr></thead><tbody>
+   <tr><td>no estimate (breadth-first)</td><td>35</td><td>4,385</td></tr>
+   <tr><td>number of goal facts still false</td><td>30</td><td>2,838</td></tr>
+   <tr><td>delete relaxation, added up</td><td><b>12</b></td><td><b>33</b></td></tr>
+  </tbody></table></div>
+  <p>All three found the best plans here, 7 and 15 actions, but the relaxed estimate looked at 33 states instead of 4,385. Estimates like this are why modern planners handle problems with millions of states in seconds.</p>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band plane" id="htn">
+ <div class="wrap">
+  <h2>7 · Planning top-down: hierarchical task networks</h2>
+
+  <p>People rarely plan by searching over facts. They split a job into smaller jobs they already know how to do. A <a href="../../glossary/#htn">hierarchical task network</a> (HTN) planner works that way. It is given <b>methods</b>, recipes that break a task into subtasks:</p>
+  <div class="ex">
+   <div><h3>deliver(parcel, place)</h3><p>go to where the parcel is → pick it → go to the place → drop it</p></div>
+   <div><h3>go to(place)</h3><p>if already there: nothing · otherwise: fly from here to the place</p></div>
+  </div>
+  <p>Ask for “deliver med to the clinic, then deliver kit to the school”. The methods unfold into exactly the seven actions of the stepper, with almost no search, because the recipes already contain the know-how. The price: someone must write good methods, and the planner can only find plans the recipes allow. Industrial and game planners often use HTNs for this reason: they are fast and predictable, and an engineer can read why each step is there. The same top-down idea returns in Stage 10, where an LLM agent breaks a goal into steps before acting.</p>
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where planners run</h2>
+
+  <div class="ex">
+   <div><h3>Space missions</h3><p>NASA’s Remote Agent planned and ran a spacecraft, Deep Space 1, on its own in 1999. Rover and satellite operations planning still uses planners.</p></div>
+   <div><h3>Logistics and factories</h3><p>Moving parcels, containers and parts between machines is this lesson’s problem with thousands of objects.</p></div>
+   <div><h3>Game characters</h3><p>The shooter F.E.A.R. (2005) gave enemies a STRIPS-style planner, so they found their own ways to cover and flank; many games since use the same approach.</p></div>
+   <div><h3>Robots</h3><p>A robot task planner chooses the steps (open the door, pick the cup); the motion planner of Stage 8 decides how each step moves.</p></div>
+   <div><h3>AI agents</h3><p>An agent that calls tools is choosing actions with preconditions and effects. Writing tools that way lets a classical planner check, or even make, the agent’s plan (Stage 10).</p></div>
+  </div>
+ </div>
+</section>
+<section class="band plane" id="regress">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Planning backwards from the goal</h2></summary>
+  <p>Instead of starting from the start state, a <b>regression</b> planner starts from the goal and asks which action could make a goal fact true. “at kit school” can be made by “drop kit at school”, so the subgoal becomes that action’s needs: drone-at school and holding kit, plus the other goal facts. It continues until every remaining fact is true at the start.</p>
+  <p>Regression only looks at actions that are relevant to the goal, which helps when there are thousands of actions but few matter, for example a big warehouse where the goal mentions two parcels. Partial-order planners go further and leave the order of independent steps open until the end.</p></details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook grounds the delivery domain into 18 actions, counts the 45 states, finds the 7-action plan, compares three heuristics on a bigger job, writes the two PDDL files, and runs a small task-network planner.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-17-classical-planning.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-17-classical-planning.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-17-classical-planning.ipynb"><code>lesson-17-classical-planning.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-17-classical-planning.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-17-classical-planning.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 18: game search, where someone else moves between your actions: minimax, alpha-beta pruning and Monte Carlo tree search. See where this lesson leads on the <a href="../../concept-map/#pddl">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-poole">Poole &amp; Mackworth</a>, chapter 6, sections 6.1 to 6.3 (representing states, actions and goals; forward planning; regression planning), and 6.4 (planning as a CSP) to see Lesson 16 return. Free; read it after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#classical-planning">classical planning</a> · <a href="../../glossary/#strips">STRIPS</a> · <a href="../../glossary/#pddl">PDDL</a> · <a href="../../glossary/#delete-relaxation">delete relaxation</a> · <a href="../../glossary/#htn">hierarchical task network</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 17 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../16-constraints/"><small>Before this</small><b>Lesson 16 · Constraint satisfaction</b><span>Variables, domains, rules and propagation.</span></a>
+   <a href="../18-game-search-mcts/"><small>Next lesson</small><b>Lesson 18 · Game search and MCTS</b><span>Planning when an opponent moves too.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 3, Lesson 17</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-17-classical-planning.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["The drone holds the med at the depot. Why can it not pick up the kit?", ["“pick” needs the fact “empty”, which picking the med removed", "The kit is at the school", "Only one action is allowed per place", "The kit is too heavy"], 0, "The one-parcel rule falls out of the facts.", [null, "The kit is at the depot.", "There is no such rule.", "Weight is not part of the model."]], ["Which facts does “drop med at clinic” add?", ["holding med", "at med clinic and empty", "drone-at clinic", "at med depot"], 1, "Dropping puts the parcel at the place and frees the hook.", ["That one is removed.", null, "That must already be true (a need).", "The med is dropped where the drone is."]]], "q2": [["In PDDL, the domain file holds…", ["the objects and start facts", "the goal only", "the plan", "the kinds of things, the predicates and the actions"], 3, "The domain is reusable; the problem file names the objects, start and goal.", ["That is the problem file.", "The goal is in the problem file.", "The planner produces the plan.", null]], ["Breadth-first search returned a 7-action plan after expanding 35 states. Why expand so many for a short plan?", ["PDDL requires it", "It ran out of memory", "To prove no shorter plan exists", "It expands every state twice"], 2, "It must look at everything up to depth 6 first.", ["PDDL does not choose the search.", "45 states fit easily.", null, "Each state is expanded once."]]], "q3": [["The delete relaxation estimates cost by pretending that…", ["actions cost nothing", "actions only add facts and never remove them", "the goal is already true", "the drone can carry everything"], 1, "With no deletions, nothing is ever undone, so the easier problem is quick to solve.", ["Each action still costs 1.", null, "Then the estimate would be 0.", "That is a consequence for “holding”, not the definition."]], ["With four parcels, the relaxed estimate expanded 33 states, breadth-first 4,385. What did it give up?", ["The guarantee that the plan is the shortest", "Nothing at all", "The ability to find any plan", "The PDDL files"], 0, "Adding up relaxed costs can overestimate; here the plan was still the best, but that is not promised.", [null, "The sum is not always below the truth.", "It still finds plans.", "The files are unchanged."]]], "final": [["In classical planning, a state is…", ["a picture", "a number", "a probability distribution", "a set of facts that are true now"], 3, "Anything not listed is false.", ["Facts, not pixels.", "States are lists of facts, not single numbers.", "Classical planning has no uncertainty.", null]], ["A STRIPS action is described by…", ["its cost only", "its needs (preconditions), the facts it adds and the facts it removes", "the plan that uses it", "a probability table"], 1, "Three lists are enough to apply it to any state.", ["Cost alone cannot say what it does.", null, "Actions exist before any plan.", "That would be uncertain planning."]], ["An action may be applied in a state when…", ["all of its preconditions are true in that state", "its add list is false", "the goal is true", "it was used before"], 0, "Needs first; then remove and add.", [null, "Add facts may already be true.", "The goal is irrelevant to applicability.", "History does not matter."]], ["The goal in planning usually…", ["lists every fact of the final state", "is the start state", "lists only the facts that must be true, and ignores the rest", "is a number of steps"], 2, "Many final states can satisfy it.", ["The rest can be anything.", "The start is given separately.", null, "Plan length is what we minimise, not the goal."]], ["Why are domain and problem kept in separate PDDL files?", ["The same domain serves many problems", "Planners cannot read one file", "It makes plans shorter", "It hides the goal"], 0, "Write the actions once; change only objects, start and goal.", [null, "They can, but reuse is the point.", "File layout does not change plans.", "The goal is in the problem file."]], ["The delete relaxation estimate at the start was 6, the true cost 7. This estimate…", ["is always exact", "always overestimates", "was below the truth here, but adding up costs can overestimate", "is the number of states"], 2, "Shared steps can be counted twice.", ["It is an estimate of an easier problem.", "Here it was lower.", null, "It counts actions, not states."]], ["A hierarchical task network planner…", ["searches over pixels", "needs no knowledge", "learns from rewards", "breaks tasks into subtasks using given methods"], 3, "Recipes like deliver → go, pick, go, drop.", ["It plans over tasks.", "Its methods are the knowledge.", "That is reinforcement learning, Stage 7.", null]], ["An AI agent’s tool “send_report” needs a finished report and adds “report sent”. This is…", ["a constraint", "a STRIPS-style action with a precondition and an effect", "a heuristic", "a quiz"], 1, "Describing tools this way lets a planner check the agent’s plan.", ["A constraint limits values; this changes the state.", null, "A heuristic estimates cost.", "It is an action."]]]});
+</script>
+<script>
+{
+function plGround(P,K){const A=[];for(const a of P)for(const b of P)if(a!==b)A.push([`fly ${a} ${b}`,[`drone-at ${a}`],[`drone-at ${b}`],[`drone-at ${a}`]]);
+ for(const p of K)for(const l of P){A.push([`pick ${p} ${l}`,[`drone-at ${l}`,`at ${p} ${l}`,'empty'],[`holding ${p}`],[`at ${p} ${l}`,'empty']]);A.push([`drop ${p} ${l}`,[`drone-at ${l}`,`holding ${p}`],[`at ${p} ${l}`,'empty'],[`holding ${p}`]])}return A}
+const plKey=s=>[...s].sort().join('|');
+function plApply(s,a){const t=new Set(s);a[3].forEach(f=>t.delete(f));a[2].forEach(f=>t.add(f));return t}
+function plBFS(init,goal,A){const k0=plKey(init),par=new Map([[k0,null]]),q=[init];let i=0,exp=0;
+ while(i<q.length){const s=q[i++];exp++;if(goal.every(f=>s.has(f))){const p=[];let k=plKey(s);while(par.get(k)){p.unshift(par.get(k)[1]);k=par.get(k)[0]}return{plan:p,exp}}
+  for(const a of A)if(a[1].every(f=>s.has(f))){const t=plApply(s,a),k=plKey(t);if(!par.has(k)){par.set(k,[plKey(s),a[0]]);q.push(t)}}}
+ return{plan:null,exp}}
+
+const PLAN=['start','pick med depot','fly depot clinic','drop med clinic','fly clinic depot','pick kit depot','fly depot school','drop kit school'];
+const A0=plGround(['depot','clinic','school'],['med','kit']);
+const ST=[new Set(['drone-at depot','at med depot','at kit depot','empty'])];
+for(let i=1;i<PLAN.length;i++)ST.push(plApply(ST[i-1],A0.find(a=>a[0]===PLAN[i])));
+const SS=PLAN.map((p,i)=>i===0?['Start','The drone, the med and the kit are at the depot.','4 facts true']:[`${i}. ${p}`,'Needs met, so apply it.',i===7?'<mark>goal reached: at med clinic · at kit school</mark>':`${ST[i].size} facts true`]);
+function draw(st){const cur=ST[st],prev=st?ST[st-1]:cur,all=[...new Set([...prev,...cur])].sort();let h='';
+ all.forEach((f,i)=>{const y=24+i*28,added=st&&!prev.has(f),gone=!cur.has(f),goal=f==='at med clinic'||f==='at kit school';
+  h+=`<rect x="20" y="${y-17}" width="400" height="24" rx="6" style="fill:${added?'var(--hot)':'var(--bg2)'};opacity:${added?0.18:gone?0.4:1}"/>`;
+  h+=`<text x="34" y="${y}" style="font:600 14px var(--f-mono);fill:${gone?'var(--mute)':'var(--ink)'};${gone?'text-decoration:line-through':''}">${f}${goal&&!gone?'  ★ goal':''}</text>`;
+  if(added)h+=`<text x="410" y="${y}" text-anchor="end" style="font:700 12px var(--f-sans);fill:var(--hot)">added</text>`;
+  if(gone)h+=`<text x="410" y="${y}" text-anchor="end" style="font:700 12px var(--f-sans);fill:var(--mute)">removed</text>`});
+ return h}
+AM.stepper('plsteps',{steps:SS,draw});
+
+}
+</script>
+<script>
+{
+function plGround(P,K){const A=[];for(const a of P)for(const b of P)if(a!==b)A.push([`fly ${a} ${b}`,[`drone-at ${a}`],[`drone-at ${b}`],[`drone-at ${a}`]]);
+ for(const p of K)for(const l of P){A.push([`pick ${p} ${l}`,[`drone-at ${l}`,`at ${p} ${l}`,'empty'],[`holding ${p}`],[`at ${p} ${l}`,'empty']]);A.push([`drop ${p} ${l}`,[`drone-at ${l}`,`holding ${p}`],[`at ${p} ${l}`,'empty'],[`holding ${p}`]])}return A}
+const plKey=s=>[...s].sort().join('|');
+function plApply(s,a){const t=new Set(s);a[3].forEach(f=>t.delete(f));a[2].forEach(f=>t.add(f));return t}
+function plBFS(init,goal,A){const k0=plKey(init),par=new Map([[k0,null]]),q=[init];let i=0,exp=0;
+ while(i<q.length){const s=q[i++];exp++;if(goal.every(f=>s.has(f))){const p=[];let k=plKey(s);while(par.get(k)){p.unshift(par.get(k)[1]);k=par.get(k)[0]}return{plan:p,exp}}
+  for(const a of A)if(a[1].every(f=>s.has(f))){const t=plApply(s,a),k=plKey(t);if(!par.has(k)){par.set(k,[plKey(s),a[0]]);q.push(t)}}}
+ return{plan:null,exp}}
+
+const $=id=>document.getElementById(id),A=plGround(['depot','clinic','school'],['med','kit']),GOAL=['at med clinic','at kit school'];
+const S0=new Set(['drone-at depot','at med depot','at kit depot','empty']);let hist=[S0],done=[],note='',plan='';
+function draw(){const s=hist[hist.length-1],ok=GOAL.every(f=>s.has(f));
+ $('plstate').innerHTML=`<div><span>True facts now</span><b class="num">${[...s].sort().join(' · ')}</b></div>`;
+ const app=A.filter(a=>a[1].every(f=>s.has(f)));
+ $('placts').innerHTML=app.map(a=>`<button data-a="${a[0]}">${a[0]}</button>`).join('');
+ $('placts').querySelectorAll('button').forEach(b=>b.onclick=()=>{hist.push(plApply(s,A.find(a=>a[0]===b.dataset.a)));done.push(b.dataset.a);note='';plan='';draw()});
+ $('plres').innerHTML=`<div><span>Your plan so far</span><b class="big">${done.length}</b></div><div><span>Goal</span><b class="num">${ok?'reached':'not yet'}</b></div>`+(note?`<div><span>Planner</span><b class="num">${note}</b></div>`:'');
+ $('plplan').textContent=plan||(done.length?'Your steps: '+done.join(' → '):'');
+}
+$('plsolve').onclick=()=>{const r=plBFS(hist[hist.length-1],GOAL,A);if(!r.plan){note='no plan';plan=''}else if(!r.plan.length){note='already at the goal';plan=''}else{note=`${r.plan.length} more actions, ${r.exp} states expanded`;plan='Planner from here: '+r.plan.join(' → ')}draw()};
+$('plundo').onclick=()=>{if(hist.length>1){hist.pop();done.pop();note='';plan='';draw()}};
+$('plreset').onclick=()=>{hist=[S0];done=[];note='';plan='';draw()};
+draw();
+
+}
+</script>
+</body>
+</html>

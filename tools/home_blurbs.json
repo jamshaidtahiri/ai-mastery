@@ -11,5 +11,10 @@
  "10": "A pre-flight checklist learned from 200 drone flights: entropy and information gain, depth and overfitting, random forests and boosting by hand.",
  "11": "A pump’s three modes found by k-means with no labels, drone flights predicted from their nearest neighbours, two thermometers squeezed into one number with PCA, and the road to vector search.",
  "12": "Why did the video feed drop? Causes drawn as arrows, the chance of a whole story, reasoning backwards from symptoms, and explaining away.",
- "13": "Is it windy up there? A hidden state that changes each minute, tracked live with predict-and-update, smoothed in hindsight, and decoded with Viterbi."
+ "13": "Is it windy up there? A hidden state that changes each minute, tracked live with predict-and-update, smoothed in hindsight, and decoded with Viterbi.",
+ "14": "Two jugs and a tap turned into states and actions, then a drone map searched three ways: in rings, by diving deep, and cheapest first, with a grid lab.",
+ "15": "A guess of the distance left gives search a direction: greedy goes wrong, A* stays right, and relaxed puzzles give estimates that cut 19,498 states to 238.",
+ "16": "Seven drones, three radio channels: backtracking, forward checking that cuts 95 tries to 7, and propagation that solves it with no guessing; Sudoku too.",
+ "17": "A delivery drone described as facts and actions: planning as search, the PDDL files any planner reads, relaxed estimates and top-down task networks.",
+ "18": "Planning against an opponent: minimax, alpha-beta solving tic-tac-toe in 18,297 positions instead of 549,946, and Monte Carlo tree search with UCB."
 }

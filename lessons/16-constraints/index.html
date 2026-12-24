@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 16 · Constraint satisfaction · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="16-constraints" data-title="Lesson 16 · Constraint satisfaction">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-16-constraints.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-3">Stage 3 · Search and classical planning</a></li><li aria-current="page">Lesson 16</li></ol>
+  <h1>Constraint satisfaction: propagation and backtracking</h1>
+  <p class="lede">Seven drones, three radio channels, and neighbours must not share. You will write the puzzle as variables, domains and rules, solve it by choosing and undoing, cut the work from 95 tries to 7 by looking ahead, and watch the rules solve it with no guessing at all.</p>
+  <p class="lmeta">Stage 3 · Lesson 16 · about 45 minutes · needs Lesson 14</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#csp">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#csp">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-16-constraints.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">6 sections</span></div><ol>
+<li data-secs="csp backtrack"><span class="rt-n">1</span><div><a href="#csp">The idea</a><small>Sections 1–2 · variables, domains, rules, then backtracking</small><span class="rt-c"></span></div></li><li data-secs="forward propagate"><span class="rt-n">2</span><div><a href="#forward">Smarter search</a><small>Sections 3–4 · forward checking and propagation</small><span class="rt-c"></span></div></li><li data-secs="lab"><span class="rt-n">3</span><div><a href="#lab">Try it</a><small>Section 5 · the channel lab</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 6, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#csp">1 Variables and rules</a></li><li><a href="#backtrack">2 Backtracking</a></li><li><a href="#forward">3 Look ahead</a></li><li><a href="#propagate">4 Propagation</a></li><li><a href="#lab">5 The channel lab</a></li><li><a href="#meaning">6 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="csp">
+ <div class="wrap">
+  <h2>1 · A puzzle made of choices and rules</h2>
+
+  <p>Seven survey drones, A to G, each need a radio channel, and there are three channels: 1, 2 and 3. Drones that fly close together interfere if they share a channel. The lines below join the pairs that fly close together.</p>
+  <svg class="fig2" viewBox="0 0 440 260" role="img" aria-label="Seven drones with twelve links: A–D, A–F, B–C, B–D, B–G, C–F, C–G, D–E, D–F, D–G, E–G, F–G" style="max-width:460px"><line x1="220" y1="30" x2="298" y2="68" style="stroke:var(--line);stroke-width:2.5"/><line x1="220" y1="30" x2="142" y2="68" style="stroke:var(--line);stroke-width:2.5"/><line x1="177" y1="220" x2="123" y2="152" style="stroke:var(--line);stroke-width:2.5"/><line x1="177" y1="220" x2="298" y2="68" style="stroke:var(--line);stroke-width:2.5"/><line x1="177" y1="220" x2="263" y2="220" style="stroke:var(--line);stroke-width:2.5"/><line x1="123" y1="152" x2="142" y2="68" style="stroke:var(--line);stroke-width:2.5"/><line x1="123" y1="152" x2="263" y2="220" style="stroke:var(--line);stroke-width:2.5"/><line x1="298" y1="68" x2="317" y2="152" style="stroke:var(--line);stroke-width:2.5"/><line x1="298" y1="68" x2="142" y2="68" style="stroke:var(--line);stroke-width:2.5"/><line x1="298" y1="68" x2="263" y2="220" style="stroke:var(--line);stroke-width:2.5"/><line x1="317" y1="152" x2="263" y2="220" style="stroke:var(--line);stroke-width:2.5"/><line x1="142" y1="68" x2="263" y2="220" style="stroke:var(--line);stroke-width:2.5"/><circle cx="220" cy="30" r="18" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="220" y="35" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">A</text><circle cx="298" cy="68" r="18" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="298" y="73" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">D</text><circle cx="317" cy="152" r="18" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="317" y="157" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">E</text><circle cx="263" cy="220" r="18" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="263" y="225" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">G</text><circle cx="177" cy="220" r="18" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="177" y="225" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">B</text><circle cx="123" cy="152" r="18" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="123" y="157" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">C</text><circle cx="142" cy="68" r="18" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="142" y="73" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">F</text></svg>
+  <p>This is a <a href="../../glossary/#constraint-satisfaction">constraint satisfaction problem</a> (CSP), written in three parts:</p>
+  <div class="ex">
+   <div><h3>Variables</h3><p>The things to decide: the channel of each drone, A to G.</p></div>
+   <div><h3>Domains</h3><p>The values each variable may take: {1, 2, 3} for every drone.</p></div>
+   <div><h3>Constraints</h3><p>Rules on the values: for every line, the two drones get different channels. Twelve rules.</p></div>
+  </div>
+  <p>Unlike Lessons 14 and 15, the path does not matter here, only the final answer. You could list every assignment: 3 choices for 7 drones is 3<sup>7</sup> = <b>2,187</b>, and only <b>6</b> of them break no rule. Checking all of them is fine for 7 drones, but 30 drones would mean 3<sup>30</sup>, about 200 trillion. A smarter search rules out whole groups of bad assignments at once.</p>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band" id="backtrack">
+ <div class="wrap">
+  <h2>2 · Backtracking: choose, check, undo</h2>
+
+  <p><a href="../../glossary/#backtracking">Backtracking</a> is depth-first search (Lesson 14) where a state is a partial assignment. Give the drones channels one at a time, A first. Try channel 1, then 2, then 3. Before keeping a value, check it against the neighbours already given a channel. If no value fits, undo the last choice and try that drone’s next value.</p>
+  <h3>The first few moves</h3>
+  <ol class="work">
+   <li>A = 1. B = 1 (B is not linked to A). C = 1 clashes with B, C = 2 fits.</li>
+   <li>D: 1 clashes with A and B, 2 fits. E: 1 fits.</li>
+   <li>F: 1 clashes with A, 2 with C and D, 3 fits. G: 1 clashes with B, 2 with C, 3 with F.</li>
+   <li>G has no channel left. Go back to F: it has no other channel either, so go back to E, try its next channel, and carry on.</li>
+  </ol>
+  <p>The mistake was made early. With A = 1, B = 1 and C = 2, drone G can only take 3 (its links to B and C), and drone F can also only take 3 (its links to A and C), but F and G are linked. Plain backtracking only finds this out at G, and then undoes the most recent choices first, so it takes many tries to get back to B. In total it tries <b>95</b> values and undoes <b>27</b> choices before it finds A1, B2, C3, D3, E2, F2, G1.</p>
+ </div>
+</section>
+<section class="band plane" id="forward">
+ <div class="wrap">
+  <h2>3 · Look ahead: forward checking and fewest choices first</h2>
+
+  <p>Two cheap ideas fix most of that waste.</p>
+  <div class="ex">
+   <div><h3><a href="../../glossary/#forward-checking">Forward checking</a></h3><p>When a drone gets a channel, cross that channel off each neighbour’s list at once. If any list becomes empty, the choice is already a dead end: undo it now, not seven moves later.</p></div>
+   <div><h3>Fewest choices first</h3><p>Choose next the drone with the fewest channels left (the “minimum remaining values” rule). A drone with one choice left must take it; doing it first exposes trouble early.</p></div>
+  </div>
+  <div class="stepper" id="fcsteps"><h3>Worked example: forward checking, fewest channels first</h3><p>Under each drone: the channels it could still take. Each step picks the drone with the fewest left, gives it the first one, and crosses that channel off its neighbours. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 270" role="img" aria-label="Step-through of forward checking on the seven drones"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <div class="scroll-x"><table class="wtab" style="max-width:520px"><thead><tr><th>method</th><th>values tried</th><th>choices undone</th></tr></thead><tbody>
+   <tr><td>plain backtracking, A to G</td><td>95</td><td>27</td></tr>
+   <tr><td>+ forward checking</td><td>23</td><td>16</td></tr>
+   <tr><td>+ fewest choices first</td><td><b>7</b></td><td><b>0</b></td></tr>
+  </tbody></table></div>
+  <p>With both ideas, every value is right first time on this problem. That is not luck: after A = 1, drones D and F each have only two channels left, and after D = 2, drone F has only one. The rule follows the squeeze.</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band" id="propagate">
+ <div class="wrap">
+  <h2>4 · Propagation: let the rules do the work</h2>
+
+  <p>Sometimes no search is needed at all. Suppose two facts are fixed: drone A has an old radio that only does channel 1, and drone E must use channel 2. Follow the rules outwards:</p>
+  <ol class="work">
+   <li>D is linked to A (1) and E (2), so <b>D = 3</b>.</li>
+   <li>F is linked to A (1) and D (3), so <b>F = 2</b>.</li>
+   <li>G is linked to D (3), E (2) and F (2), so <b>G = 1</b>.</li>
+   <li>B is linked to D (3) and G (1), so <b>B = 2</b>.</li>
+   <li>C is linked to B (2), F (2) and G (1), so <b>C = 3</b>.</li>
+  </ol>
+  <p>Every drone is decided, and not a single guess was made. Each step removed values that had no partner left on the other side of a rule. A link X–Y is <a href="../../glossary/#arc-consistency">arc consistent</a> when every value still in X’s list has at least one value in Y’s list that works with it. The algorithm <b>AC-3</b> keeps a to-do list of links, removes unsupported values, and re-checks the links of any drone whose list shrank, until nothing changes.</p>
+  <div class="eq">keep x in X’s list only if some y in Y’s list satisfies the rule between X and Y</div>
+  <p>Real solvers mix the two: propagate as far as possible, guess one value (fewest choices first), propagate again, and undo if a list empties. Sudoku shows it well. In the notebook, a puzzle with 36 given digits is solved by propagation alone, while one with 24 given digits needs 38 guesses on top.</p>
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>5 · Try it: give the drones channels</h2>
+
+  <p>Tap a drone to cycle its channel: none, 1, 2, 3. After every change the lab propagates the rules: under each free drone you see the channels it could still take. A red line is two linked drones on the same channel. When a drone has nothing left, that partial assignment cannot be finished.</p>
+  <div class="lab2">
+   <svg id="cl" class="fig2" viewBox="0 0 440 270" role="img" aria-label="Seven linked drones; each shows its channel or the channels it could still take"></svg>
+   <div>
+    <div class="res" id="clres" aria-live="polite"></div>
+    <div class="btns"><button id="clfin" class="pri">Finish with search</button><button id="clclr">Clear all</button></div>
+    <p class="small">Try A = 1 and E = 2 first, and watch propagation fill in the rest. Then try A = 1 and G = 1: allowed by A and G alone, since they are not linked.</p>
+   </div>
+  </div>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>6 · Where constraint solvers work every day</h2>
+
+  <div class="ex">
+   <div><h3>Radio frequencies</h3><p>Assigning frequencies to transmitters, cells or radios so that neighbours do not interfere is this lesson’s problem at the scale of a whole network.</p></div>
+   <div><h3>Timetables and rosters</h3><p>Exams with shared students in different slots, nurses’ shifts with rest rules, classes in rooms that fit them.</p></div>
+   <div><h3>Configuration</h3><p>Which parts can go together in a machine, a car or a software install: package managers resolve version rules with the same search.</p></div>
+   <div><h3>Layout</h3><p>Placing parts on a circuit board or boxes in a container, without overlaps and within limits.</p></div>
+   <div><h3>Planning</h3><p>Lesson 17 can turn a planning problem into a CSP: one variable per fact per time step. Open solvers such as OR-Tools CP-SAT run offline on a laptop.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band plane" id="local">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Local search: start anywhere, repair conflicts</h2></summary>
+  <p>For huge problems, give every variable a value at random, then repeat: pick a variable that breaks a rule and change it to the value that breaks the fewest rules. This <b>min-conflicts</b> method keeps no search tree at all, so it uses almost no memory, and it often solves very large scheduling problems in a few hundred repairs. It cannot prove that no solution exists, which backtracking can: if every channel list empties at the top level, the problem has no answer.</p>
+  <p>The notebook runs min-conflicts on the seven drones from five random starts: four finish within 14 repairs and one goes round in circles, which is why real versions restart from a fresh random plan or add a little randomness.</p></details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook counts all 2,187 channel plans, runs plain backtracking, forward checking and fewest-choices-first, propagates A = 1 and E = 2 with AC-3, solves two Sudokus, and repairs random plans with min-conflicts.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-16-constraints.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-16-constraints.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-16-constraints.ipynb"><code>lesson-16-constraints.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-16-constraints.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-16-constraints.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 17: classical planning, where actions are described by what they need and what they change, and a planner searches for the sequence that reaches a goal. See where this lesson leads on the <a href="../../concept-map/#csp">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-poole">Poole &amp; Mackworth</a>, chapter 4, sections 4.1 to 4.4 (variables and constraints, solving CSPs by searching, consistency algorithms, domain splitting), and section 4.6 (local search). Free; read it after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#constraint-satisfaction">constraint satisfaction problem</a> · <a href="../../glossary/#backtracking">backtracking</a> · <a href="../../glossary/#forward-checking">forward checking</a> · <a href="../../glossary/#arc-consistency">arc consistency</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 16 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../15-a-star/"><small>Before this</small><b>Lesson 15 · A* and heuristics</b><span>Searching with a sense of direction.</span></a>
+   <a href="../17-classical-planning/"><small>Next lesson</small><b>Lesson 17 · Classical planning</b><span>Actions with preconditions and effects, in PDDL.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 3, Lesson 16</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-16-constraints.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["In the drone problem, the domain of drone C is…", ["the drones linked to C", "the rule that C differs from B", "the channels C could use, {1, 2, 3}", "the final answer"], 2, "A domain is the set of values a variable may take.", ["Those are C’s neighbours in the constraint graph.", "That is a constraint.", null, "The answer is one value from the domain."]], ["Three channels and seven drones give how many assignments to check by brute force?", ["2,187", "343", "21", "5,040"], 0, "3 × 3 × … seven times: 3⁷ = 2,187.", [null, "That is 7³.", "That is 3 × 7.", "That is 7!, the number of orderings."]]], "q2": [["Forward checking helps because it…", ["tries every value", "spots a dead end as soon as a neighbour’s list is empty", "orders values randomly", "removes constraints"], 1, "It finds the trouble at the choice that caused it, not several moves later.", ["That is brute force.", null, "Order is not the point.", "The rules stay."]], ["After A = 1, which drone does “fewest choices first” pick next?", ["B", "the last in the alphabet", "G, which has the most links", "a drone linked to A, which now has only two channels left"], 3, "D and F lost channel 1; the first of them, D, goes next.", ["B still has all three.", "The rule ignores names.", "Links are a common tie-breaker, but the rule counts channels left.", null]]], "q3": [["A = 1 and E = 2 lead to a full answer with no guesses because…", ["the problem has only one solution", "each step leaves some drone with exactly one channel, which forces its neighbours", "the lab cheats", "E has no links"], 1, "Propagation keeps forcing values until every drone is decided.", ["It has six solutions in all.", null, "It is the same rules applied by hand.", "E is linked to D and G."]], ["A link X–Y is arc consistent when…", ["every value left for X has a value left for Y that works with it", "X has more values than Y", "X and Y have the same value", "Y is assigned"], 0, "Unsupported values are removed until this holds everywhere.", [null, "List sizes do not matter.", "The rule here says they must differ.", "Y can still have several values."]]], "final": [["A constraint satisfaction problem has…", ["variables, domains and constraints", "states and a goal path", "weights and a loss", "a transition table"], 0, "Decide each variable from its domain without breaking a constraint.", [null, "That is a search problem where the path matters, Lesson 14.", "That is learning, Stage 2.", "That is an HMM."]], ["Backtracking is…", ["breadth-first search over complete assignments", "depth-first search that assigns one variable at a time and undoes on failure", "random guessing", "gradient descent"], 1, "It dives down one partial assignment and backs up at a dead end.", ["It works on partial assignments, depth first.", null, "It is systematic.", "Nothing is differentiated."]], ["On the seven drones, forward checking with fewest choices first tried 7 values. Plain backtracking tried…", ["7", "23", "2,187", "95"], 3, "Plain backtracking discovers dead ends late.", ["That is the smart version.", "That is forward checking alone.", "That is brute force over every assignment.", null]], ["Choosing the variable with the fewest values left first is a good idea because…", ["it is alphabetical", "it uses less memory", "it fails early if it must fail, and forced choices are made first", "it never needs to undo"], 2, "Tight variables expose dead ends at once.", ["Names do not matter.", "Memory is about the same.", null, "It can still undo on harder problems."]], ["AC-3 removes a value from X’s list when…", ["no value left for a linked Y works with it", "it is the largest", "X has more than two values", "Y is unassigned"], 0, "That value can never be part of a solution.", [null, "Size is irrelevant.", "Count is irrelevant.", "It also works with Y unassigned."]], ["A Sudoku is a CSP with…", ["a path to find", "9 variables and one rule", "81 variables, domains 1 to 9, and all-different rules for rows, columns and boxes", "one variable per digit"], 2, "27 groups must each contain different digits.", ["Only the final grid matters.", "Every cell is a variable.", null, "Cells are the variables; digits are the values."]], ["Min-conflicts local search…", ["can prove there is no solution", "starts from a full random assignment and repairs broken rules one at a time", "is the same as AC-3", "needs a heuristic h(n)"], 1, "It keeps no search tree, so it scales to huge problems.", ["Only systematic search can prove that.", null, "AC-3 removes values; it does not repair.", "It counts broken rules, not distance to a goal."]], ["Which of these is naturally a constraint problem?", ["sorting a list", "finding the cheapest flight route", "predicting a price", "an exam timetable where students cannot sit two exams at once"], 3, "Variables: exam slots. Rules: shared students differ.", ["There is a direct algorithm.", "That is a path problem, Lesson 14.", "That is regression, Lesson 7.", null]]]});
+</script>
+<script>
+{
+const POS={"A": [220, 30], "D": [298, 68], "E": [317, 152], "G": [263, 220], "B": [177, 220], "C": [123, 152], "F": [142, 68]},CE=[["A", "D"], ["A", "F"], ["B", "C"], ["B", "D"], ["B", "G"], ["C", "F"], ["C", "G"], ["D", "E"], ["D", "F"], ["D", "G"], ["E", "G"], ["F", "G"]],CV=[...'ABCDEFG'];
+
+const CH=['','var(--hot)','var(--acc)','var(--ink)'];
+function gdraw(dom,asg,bad){let h='';
+ for(const[a,b]of CE){const[x1,y1]=POS[a],[x2,y2]=POS[b],r=bad&&bad.has(a+b);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${r?'var(--hot)':'var(--line)'};stroke-width:${r?5:2.5}"/>`}
+ for(const v of CV){const[x,y]=POS[v],c=asg[v];
+  h+=`<circle data-v="${v}" tabindex="0" cx="${x}" cy="${y}" r="18" style="fill:${c?CH[c]:'var(--bg2)'};stroke:var(--ink);stroke-width:1.5;cursor:pointer"><title>drone ${v}</title></circle><text x="${x}" y="${y+5}" text-anchor="middle" style="font:700 14px var(--f-sans);fill:${c?'var(--bg)':'var(--ink)'};pointer-events:none">${v}</text>`;
+  const dx=x-220,dy=y-130,L=Math.hypot(dx,dy),tx=220+dx/L*134,ty=130+dy/L*134+4,lab=c?'ch '+c:(dom[v].length?'{'+dom[v].join(' ')+'}':'none!');
+  h+=`<text x="${tx}" y="${ty}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:${!c&&!dom[v].length?'var(--hot)':c?CH[c]:'var(--mute)'}">${lab}</text>`}
+ return h}
+
+const SS=[
+ ['Start','Every drone could take any channel.','all lists {1 2 3}',{}, {A:'123',B:'123',C:'123',D:'123',E:'123',F:'123',G:'123'}],
+ ['A = 1','All lists are equal, so take A. Cross 1 off D and F.','D {2 3} · F {2 3}',{A:1},{A:'1',B:'123',C:'123',D:'23',E:'123',F:'23',G:'123'}],
+ ['D = 2','D and F have two left; D comes first. Cross 2 off B, E, F, G.','F has only {3} left',{A:1,D:2},{A:'1',B:'13',C:'123',D:'2',E:'13',F:'3',G:'13'}],
+ ['F = 3','F has one choice. Cross 3 off C and G.','G has only {1} left',{A:1,D:2,F:3},{A:'1',B:'13',C:'12',D:'2',E:'13',F:'3',G:'1'}],
+ ['G = 1','Forced. Cross 1 off B, C and E.','B {3} · C {2} · E {3}',{A:1,D:2,F:3,G:1},{A:'1',B:'3',C:'2',D:'2',E:'3',F:'3',G:'1'}],
+ ['B = 3','Forced.','C {2} · E {3}',{A:1,D:2,F:3,G:1,B:3},{A:'1',B:'3',C:'2',D:'2',E:'3',F:'3',G:'1'}],
+ ['C = 2','Forced.','E {3}',{A:1,D:2,F:3,G:1,B:3,C:2},{A:'1',B:'3',C:'2',D:'2',E:'3',F:'3',G:'1'}],
+ ['E = 3','Forced. Every drone has a channel; no link shares one.','<mark>7 values tried, none undone</mark>',{A:1,D:2,F:3,G:1,B:3,C:2,E:3},{A:'1',B:'3',C:'2',D:'2',E:'3',F:'3',G:'1'}],
+];
+function draw(st){const s=SS[st],dom={};for(const v of CV)dom[v]=s[4][v].split('').map(Number);return gdraw(dom,s[3],null)}
+AM.stepper('fcsteps',{steps:SS.map(s=>[s[0],s[1],s[2]]),draw});
+
+}
+</script>
+<script>
+{
+const POS={"A": [220, 30], "D": [298, 68], "E": [317, 152], "G": [263, 220], "B": [177, 220], "C": [123, 152], "F": [142, 68]},CE=[["A", "D"], ["A", "F"], ["B", "C"], ["B", "D"], ["B", "G"], ["C", "F"], ["C", "G"], ["D", "E"], ["D", "F"], ["D", "G"], ["E", "G"], ["F", "G"]],CV=[...'ABCDEFG'];
+function cspNb(V,E){const nb={};V.forEach(v=>nb[v]=new Set());E.forEach(([a,b])=>{nb[a].add(b);nb[b].add(a)});return nb}
+function cspSolve(V,E,dom,method,asg0){const nb=cspNb(V,E),st={nodes:0,back:0};
+ function rec(asg,doms){if(Object.keys(asg).length===V.length)return Object.assign({},asg);
+  const un=V.filter(v=>!(v in asg));let v=un[0];
+  if(method==='mrv')v=un.reduce((b,x)=>doms[x].length<doms[b].length?x:b,un[0]);
+  for(const val of doms[v]){st.nodes++;
+   if(method==='bt'&&[...nb[v]].some(n=>asg[n]===val))continue;
+   asg[v]=val;let nd=doms;
+   if(method!=='bt'){nd={};V.forEach(x=>{nd[x]=(x in asg)?doms[x].slice():doms[x].filter(y=>!(nb[v].has(x)&&y===val))});nd[v]=[val];
+    if(V.some(x=>!(x in asg)&&nd[x].length===0)){delete asg[v];st.back++;continue}}
+   const r=rec(asg,nd);if(r)return r;delete asg[v];st.back++}
+  return null}
+ const doms={};V.forEach(v=>doms[v]=(asg0&&v in asg0)?[asg0[v]]:dom.slice());
+ const asg=Object.assign({},asg0||{});
+ if(method!=='bt'){for(const v in asg)for(const n of nb[v])if(!(n in asg))doms[n]=doms[n].filter(y=>y!==asg[v])}
+ const r=rec(asg,doms);return{sol:r,nodes:st.nodes,back:st.back}}
+function cspAC3(V,E,doms){const nb=cspNb(V,E),D={};V.forEach(v=>D[v]=doms[v].slice());const q=[];V.forEach(x=>nb[x].forEach(y=>q.push([x,y])));
+ while(q.length){const[x,y]=q.shift();if(D[y].length===1&&D[x].includes(D[y][0])){D[x]=D[x].filter(v=>v!==D[y][0]);if(!D[x].length)return{D,dead:x};nb[x].forEach(z=>{if(z!==y)q.push([z,x])})}}
+ return{D,dead:null}}
+
+const CH=['','var(--hot)','var(--acc)','var(--ink)'];
+function gdraw(dom,asg,bad){let h='';
+ for(const[a,b]of CE){const[x1,y1]=POS[a],[x2,y2]=POS[b],r=bad&&bad.has(a+b);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${r?'var(--hot)':'var(--line)'};stroke-width:${r?5:2.5}"/>`}
+ for(const v of CV){const[x,y]=POS[v],c=asg[v];
+  h+=`<circle data-v="${v}" tabindex="0" cx="${x}" cy="${y}" r="18" style="fill:${c?CH[c]:'var(--bg2)'};stroke:var(--ink);stroke-width:1.5;cursor:pointer"><title>drone ${v}</title></circle><text x="${x}" y="${y+5}" text-anchor="middle" style="font:700 14px var(--f-sans);fill:${c?'var(--bg)':'var(--ink)'};pointer-events:none">${v}</text>`;
+  const dx=x-220,dy=y-130,L=Math.hypot(dx,dy),tx=220+dx/L*134,ty=130+dy/L*134+4,lab=c?'ch '+c:(dom[v].length?'{'+dom[v].join(' ')+'}':'none!');
+  h+=`<text x="${tx}" y="${ty}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:${!c&&!dom[v].length?'var(--hot)':c?CH[c]:'var(--mute)'}">${lab}</text>`}
+ return h}
+
+const $=id=>document.getElementById(id);let asg={},note='';
+function draw(){
+ const bad=new Set();CE.forEach(([a,b])=>{if(asg[a]&&asg[a]===asg[b])bad.add(a+b)});
+ const d0={};CV.forEach(v=>d0[v]=asg[v]?[asg[v]]:[1,2,3]);
+ const pr=bad.size?{D:d0,dead:null}:cspAC3(CV,CE,d0);
+ const shown={};CV.forEach(v=>shown[v]=pr.D[v]);
+ $('cl').innerHTML=gdraw(shown,asg,bad);
+ $('cl').querySelectorAll('circle[data-v]').forEach(el=>{const go=()=>{const v=el.dataset.v;asg[v]=((asg[v]||0)+1)%4;if(!asg[v])delete asg[v];note='';draw()};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ const n=Object.keys(asg).length,forced=CV.filter(v=>!asg[v]&&pr.D[v].length===1).length;
+ let st=bad.size?`${bad.size} clash${bad.size>1?'es':''}`:pr.dead?`dead end: drone ${pr.dead} has no channel left`:n===7?'all seven set, no clashes':`${forced} drone${forced===1?'':'s'} forced by propagation`;
+ $('clres').innerHTML=`<div><span>Drones set by you</span><b class="big">${n}</b></div><div><span>State</span><b class="num">${st}</b></div>`+(note?`<div><span>Search</span><b class="num">${note}</b></div>`:'');
+}
+$('clfin').onclick=()=>{const bad=CE.some(([a,b])=>asg[a]&&asg[a]===asg[b]);if(bad){note='fix the clashes first';draw();return}
+ const r=cspSolve(CV,CE,[1,2,3],'mrv',asg);if(r.sol){asg=r.sol;note=`finished, ${r.nodes} values tried`}else note=`no way to finish (${r.nodes} values tried)`;draw()};
+$('clclr').onclick=()=>{asg={};note='';draw()};
+draw();
+
+}
+</script>
+</body>
+</html>

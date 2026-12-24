@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 18 · Game search and MCTS · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="18-game-search-mcts" data-title="Lesson 18 · Game search and MCTS">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-18-game-search-mcts.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-3">Stage 3 · Search and classical planning</a></li><li aria-current="page">Lesson 18</li></ol>
+  <h1>Game search: minimax, alpha-beta and Monte Carlo tree search</h1>
+  <p class="lede">What if someone else moves between your moves, and wants you to lose? You will value a game tree with minimax, skip most of it with alpha-beta, play a perfect tic-tac-toe opponent, and see how Monte Carlo tree search judges positions by playing them out.</p>
+  <p class="lmeta">Stage 3 · Lesson 18 · about 50 minutes · needs Lesson 14</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#games">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#games">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-18-game-search-mcts.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">7 sections</span></div><ol>
+<li data-secs="games minimax"><span class="rt-n">1</span><div><a href="#games">The idea</a><small>Sections 1–2 · game trees and minimax</small><span class="rt-c"></span></div></li><li data-secs="alphabeta lab"><span class="rt-n">2</span><div><a href="#alphabeta">Search less</a><small>Sections 3–4 · alpha-beta, then the game lab</small><span class="rt-c"></span></div></li><li data-secs="limits mcts"><span class="rt-n">3</span><div><a href="#limits">Bigger games</a><small>Sections 5–6 · evaluation functions and MCTS</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 7, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#games">1 Someone else moves</a></li><li><a href="#minimax">2 Minimax</a></li><li><a href="#alphabeta">3 Alpha-beta</a></li><li><a href="#lab">4 The game lab</a></li><li><a href="#limits">5 Too big to finish</a></li><li><a href="#mcts">6 Monte Carlo tree search</a></li><li><a href="#meaning">7 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="games">
+ <div class="wrap">
+  <h2>1 · When someone else moves between your moves</h2>
+
+  <p>In Lessons 14 to 17 the world changed only when our agent acted. In a game, an opponent moves too, and wants the opposite outcome. A drone dodging a pursuer, a chess engine and a security team thinking about an attacker’s best reply all face the same problem: plan your move assuming the other side will make <b>its</b> best move.</p>
+  <p>A game is written like a search problem with two extra parts: whose turn it is, and a final score, the <b>utility</b>, for each finished game. In tic-tac-toe: +1 if X wins, −1 if O wins, 0 for a draw. X wants the score high, O wants it low.</p>
+  <p>Draw every possible continuation and you get a <b>game tree</b>. For tic-tac-toe it is small enough to search completely: 549,946 positions on all paths from the empty board, although only 5,478 different positions exist (many orders of moves reach the same board). For chess the number of legal positions is around 10<sup>44</sup>, and complete search is out of the question.</p>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band" id="minimax">
+ <div class="wrap">
+  <h2>2 · Minimax: assume the opponent plays well</h2>
+
+  <p>Start small. You (MAX) have three moves, A, B and C. After each, the opponent (MIN) has three replies, and the numbers at the bottom are the final scores for you:</p>
+  <div class="scroll-x"><table class="wtab" style="max-width:460px"><thead><tr><th>your move</th><th>scores after each reply</th><th>MIN will pick</th></tr></thead><tbody>
+   <tr><td>A</td><td>5, 9, 2</td><td>2</td></tr><tr><td>B</td><td>7, 8, 6</td><td>6</td></tr><tr><td>C</td><td>1, 10, 4</td><td>1</td></tr></tbody></table></div>
+  <p>Move C has the best score on the board, 10, but a sensible opponent will never allow it; it will answer with the reply worth 1. Assuming the opponent picks its best reply, A is worth 2, B is worth 6 and C is worth 1, so you play <b>B</b> and are sure of at least 6. Working values up the tree this way, max at your levels and min at the opponent’s, is <a href="../../glossary/#minimax">minimax</a>:</p>
+  <div class="eq">value(n) = max over children if it is MAX’s turn, min over children if it is MIN’s turn; the utility if the game is over</div>
+  <div class="stepper" id="absteps"><h3>Worked example: minimax, then alpha-beta</h3><p>MAX (top) picks the highest of its children, MIN (middle) the lowest. Alpha-beta skips leaves that cannot change MAX’s choice. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 250" role="img" aria-label="Step-through of minimax and alpha-beta pruning on a small game tree"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+ </div>
+</section>
+<section class="band plane" id="alphabeta">
+ <div class="wrap">
+  <h2>3 · Alpha-beta: skip what cannot matter</h2>
+
+  <p>Look at the last two steps of the step-through again. After A and B, you already know you can get 6. The first reply under C scores 1, so C is worth <b>at most 1</b>, whatever the other two replies are. Nothing under C can beat 6, so the 10 and the 4 are never looked at. That is <a href="../../glossary/#alpha-beta-pruning">alpha-beta pruning</a>. It keeps two numbers as it searches:</p>
+  <div class="ex">
+   <div><h3>α (alpha)</h3><p>The best score MAX is already sure of on the way down. Here it rises to 2, then 6.</p></div>
+   <div><h3>β (beta)</h3><p>The best score MIN is already sure of. Inside a MIN node, once its value drops to α or below, stop: MAX will never come here.</p></div>
+  </div>
+  <p>Alpha-beta always returns the same value as minimax, and so the same move. It only skips work, and how much depends on the order of the moves. Here, looking at B first would skip four leaves instead of two: after B is worth 6, the first leaf under A (5) and under C (1) already settle them.</p>
+  <p>On tic-tac-toe from the empty board, plain minimax visits 549,946 positions. Alpha-beta, trying the squares simply in order, visits <b>18,297</b>, thirty times fewer, and reaches the same verdict: with perfect play the game is a draw. With the best possible move ordering, alpha-beta can search about twice as deep as minimax in the same time.</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>4 · Try it: play against a perfect opponent</h2>
+
+  <p>You are X and move first. The computer plays O by minimax, so it never loses. Switch on hints to see what each empty square is worth for you if both sides play perfectly from there. After each computer move, the panel shows how many positions plain minimax and alpha-beta had to visit to choose it.</p>
+  <div class="lab2">
+   <div><svg id="tt" class="fig2" viewBox="0 0 300 300" role="img" aria-label="Tic-tac-toe board" style="max-width:330px"></svg></div>
+   <div>
+    <div class="res" id="ttres" aria-live="polite"></div>
+    <div class="btns"><button id="tthint" aria-pressed="false">Show hints</button><button id="ttnew" class="pri">New game</button></div>
+    <p class="small">Hints: <b>win</b> means you can force a win from there, <b>draw</b> that best play ends level, <b>lose</b> that O can force a win.</p>
+   </div>
+  </div>
+  <p>Start in a corner and O answers in the centre, its only reply that does not lose. With hints on, see which of your next squares still hold the draw. The notebook shows the trap the other way round: with X in two opposite corners and O in the centre, an O corner loses and an O edge draws.</p>
+ </div>
+</section>
+<section class="band plane" id="limits">
+ <div class="wrap">
+  <h2>5 · When the tree is too big: cut it off and estimate</h2>
+
+  <p>Chess programs cannot search to the end. They search to a fixed depth, say 20 half-moves with heavy pruning, and score the positions there with an <a href="../../glossary/#evaluation-function">evaluation function</a>: a quick guess of who is better. The classic guess counts material: queen 9, rook 5, bishop and knight 3, pawn 1, then adds points for safe kings and active pieces. Modern open engines such as Stockfish use alpha-beta with a small neural network as the evaluation, and run on an ordinary laptop.</p>
+  <p>An evaluation function is the game version of Lesson 15’s heuristic: a fast estimate standing in for a search you cannot afford. And like a heuristic, its quality decides how strong the whole player is.</p>
+ </div>
+</section>
+<section class="band" id="mcts">
+ <div class="wrap">
+  <h2>6 · Monte Carlo tree search: estimate by playing it out</h2>
+
+  <p>Some games have no good evaluation function. In Go, counting stones says little about who is winning. <a href="../../glossary/#mcts">Monte Carlo tree search</a> (MCTS) avoids the need: to judge a position, play many quick games from it with random moves and see how often you win. It grows a tree of the positions it has tried, repeating four steps:</p>
+  <div class="ex">
+   <div><h3>1 · Select</h3><p>From the root, walk down the tree, at each node choosing the child with the best UCB score (below).</p></div>
+   <div><h3>2 · Expand</h3><p>At a node with an untried move, add that move as a new child.</p></div>
+   <div><h3>3 · Simulate</h3><p>From the new position, play random moves to the end of the game.</p></div>
+   <div><h3>4 · Back up</h3><p>Walk back up, adding one visit to every node, and a win (or half for a draw) to the nodes of the player who won.</p></div>
+  </div>
+  <h3>Worked example: choosing which move to try next</h3>
+  <p>After 14 playouts, move A has won 6 of its 10, move B 3 of its 4. A has the better record, but B has been tried only four times: it might be better than it looks. The <a href="../../glossary/#ucb">UCB</a> score balances the two:</p>
+  <div class="eq">UCB = wins ÷ visits + c × √( ln(parent visits) ÷ visits ),  with c ≈ 1.41</div>
+  <ul class="work">
+   <li>A: 6 ÷ 10 + 1.41 × √(ln 14 ÷ 10) = 0.60 + 0.73 = <b>1.33</b></li>
+   <li>B: 3 ÷ 4 + 1.41 × √(ln 14 ÷ 4) = 0.75 + 1.15 = <b>1.90</b></li>
+  </ul>
+  <p>B is tried next. The first part rewards moves that win; the second rewards moves we know little about, and shrinks as a move is tried more. This balance of <b>exploiting</b> what looks good and <b>exploring</b> what is uncertain returns in reinforcement learning, Stage 7.</p>
+  <p>In the notebook, MCTS gets the position X O · / · X · / O · · with X to move. After 1,000 playouts it has spent 506 of them on the bottom-right square, the immediate win. From the empty board, 3,000 playouts make the centre the most-visited first move. No evaluation function and no game knowledge were given, only the rules.</p>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>7 · Where game search works</h2>
+
+  <div class="ex">
+   <div><h3>Board games</h3><p>Stockfish (alpha-beta) and Leela Chess Zero (MCTS with a neural network) are open-source engines far stronger than any human, running offline.</p></div>
+   <div><h3>AlphaGo and AlphaZero</h3><p>MCTS guided by neural networks beat the world’s best Go players in 2016. A network suggests promising moves and judges positions; Stage 7 shows how it learns from self-play.</p></div>
+   <div><h3>Security and defence</h3><p>Red-team and blue-team planning, and security games for patrol scheduling, assume an adversary that responds to your choice: the minimax idea.</p></div>
+   <div><h3>Robots and drones</h3><p>MCTS plans under uncertainty when outcomes are random, for example exploring with a drone whose sensors are noisy.</p></div>
+   <div><h3>Video game opponents</h3><p>Card and strategy game AIs use MCTS because it needs only a simulator of the rules.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band" id="chance">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Games with dice: expectimax</h2></summary>
+  <p>In backgammon, dice decide what moves are possible. Add a third kind of node, <b>chance</b>, between the players’ turns. Its value is the average of its children, weighted by their probabilities: the expected value from Lesson 5. If a roll gives a score of 8 with chance 1/6 and 2 with chance 5/6, the chance node is worth 8 × 1/6 + 2 × 5/6 = 3. Searching with max, min and average nodes is called <b>expectimax</b>. MCTS handles chance with no change at all: its random playouts simply roll the dice.</p></details></div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook values the small tree, solves tic-tac-toe with minimax and alpha-beta and counts the positions each visits, checks which O replies lose, computes UCB scores, and runs Monte Carlo tree search on three positions.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-18-game-search-mcts.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-18-game-search-mcts.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-18-game-search-mcts.ipynb"><code>lesson-18-game-search-mcts.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-18-game-search-mcts.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-18-game-search-mcts.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>This finishes Stage 3. Next, Stage 4 opens with Lesson 19: the neuron and its activations, the first step to the neural networks that later judge positions for search like this. See where this lesson leads on the <a href="../../concept-map/#mcts">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-poole">Poole &amp; Mackworth</a>, chapter 14, section 14.3, Solving Perfect Information Games (minimax and alpha-beta), and <a href="../../sources/#src-suttonbarto">Sutton &amp; Barto, Reinforcement Learning</a>, chapter 8, section 8.11, Monte Carlo Tree Search. Free; read them after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#minimax">minimax</a> · <a href="../../glossary/#alpha-beta-pruning">alpha-beta pruning</a> · <a href="../../glossary/#evaluation-function">evaluation function</a> · <a href="../../glossary/#mcts">Monte Carlo tree search</a> · <a href="../../glossary/#ucb">UCB</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 18 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../17-classical-planning/"><small>Before this</small><b>Lesson 17 · Classical planning</b><span>Facts, actions and PDDL.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 19 · The neuron and its activations</b><span>Stage 4 begins: neural networks.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 3, Lesson 18</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-18-game-search-mcts.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["What makes a game different from the searches of Lessons 14 to 17?", ["It has no goal", "It uses probabilities only", "It has no states", "Another player chooses some of the moves, against you"], 3, "You must plan for the opponent’s best reply.", ["It has goals: winning positions.", "Chance is optional (dice games).", "Boards are states.", null]], ["Tic-tac-toe has 549,946 positions in its tree but only 5,478 different boards. Why?", ["Most boards are illegal", "Different orders of the same moves reach the same board", "The tree counts each board twice exactly", "The board is 3 by 3"], 1, "X at 0 then 4 and X at 4 then 0 give the same board by different paths.", ["They are all legal.", null, "Some boards are reached by many more paths than two.", "That says nothing about repeats."]]], "q2": [["In the small tree, why can alpha-beta skip the 10 and the 4 under C?", ["They are too large", "They were looked at before", "C is already worth at most 1, and MAX can get 6 from B", "MIN never moves there"], 2, "Once a MIN node drops to α or below, its other children cannot help MAX.", ["Size alone does not matter.", "They were never looked at.", null, "MIN might, but it cannot raise C above 1."]], ["Compared with minimax, alpha-beta returns…", ["the same value and move, with less work", "a worse move, faster", "a random move", "a value for MIN only"], 0, "Pruning only skips branches that cannot change the choice.", [null, "It loses nothing.", "It is exact.", "It values the whole tree."]]], "q3": [["MCTS judges a position mainly by…", ["counting material", "playing many quick random games from it and counting wins", "asking an expert", "its distance to the goal"], 1, "No evaluation function is needed, only the rules.", ["That is a chess evaluation function.", null, "It uses no outside knowledge.", "Games have no single goal distance."]], ["In UCB, the second term c × √(ln N ÷ n)…", ["rewards moves that are rarely tried", "penalises winning moves", "is the win rate", "is always zero"], 0, "Exploration: uncertainty shrinks as n grows.", [null, "It does not look at wins.", "The win rate is the first term.", "It is zero only with infinite visits."]]], "final": [["Minimax assumes the opponent…", ["plays randomly", "always resigns", "copies your moves", "plays its best move"], 3, "Plan for the strongest reply and you are safe against any reply.", ["That is MCTS’s playouts, not minimax’s assumption.", "Then there would be nothing to plan.", "There is no such rule.", null]], ["A MIN node with children 7, 8 and 6 is worth…", ["6", "21", "7", "8"], 0, "MIN picks the lowest.", [null, "Scores are not added.", "That is its first child.", "That is the highest, MAX’s choice."]], ["Alpha-beta pruning…", ["can change the move chosen", "only works on tic-tac-toe", "never changes the result, and skips more when good moves are tried first", "needs random playouts"], 2, "Order the moves well and it can search about twice as deep.", ["It is exactly minimax’s answer.", "It works on any two-player game tree.", null, "That is MCTS."]], ["With perfect play from both sides, tic-tac-toe is…", ["a win for X", "a draw", "a win for O", "impossible to work out"], 1, "Minimax from the empty board gives 0.", ["O can always hold a draw.", null, "X moves first and can always hold a draw.", "The tree is small enough to search fully."]], ["An evaluation function in chess is like which earlier idea?", ["the frontier", "backtracking", "a transition matrix", "a heuristic estimate, used where search must stop"], 3, "A quick estimate stands in for search you cannot afford.", ["The frontier holds unexplored states.", "That is a CSP method.", "That is an HMM.", null]], ["UCB for a move that won 3 of 4 playouts, with 14 at the parent, is about…", ["0.75", "1.15", "1.90", "3.00"], 2, "0.75 + 1.41 × √(ln 14 ÷ 4) ≈ 0.75 + 1.15.", ["That is only the win rate.", "That is only the exploration term.", null, "That is not a UCB value here."]], ["X has opposite corners and O the centre; O to move. Which reply loses for O?", ["a corner square", "an edge square", "any square draws", "O cannot move"], 0, "A corner lets X make a double threat; an edge forces X to block.", [null, "Edges hold the draw.", "Corners lose.", "Six squares are free."]], ["Why did AlphaGo use MCTS rather than plain alpha-beta?", ["Go has no rules", "Go’s tree is huge and simple position counts say little, so playouts and learned networks judge positions better", "MCTS is always exact", "Alpha-beta cannot handle two players"], 1, "Without a good evaluation function, sampling plus learning works better.", ["Go has clear rules.", null, "MCTS is approximate.", "It was made for two players."]]]});
+</script>
+<script>
+{
+
+const XS=[40,80,120,180,220,260,320,360,400],LV=[5,9,2,7,8,6,1,10,4],MN=[80,220,360],NAMES=['A','B','C'];
+function tree(seen,mins,root,pruned,alpha,best){let h='';
+ for(let k=0;k<3;k++){h+=`<line x1="220" y1="38" x2="${MN[k]}" y2="112" style="stroke:${best===k?'var(--hot)':'var(--line)'};stroke-width:${best===k?5:2}"/>`;
+  for(let j=0;j<3;j++){const i=k*3+j;h+=`<line x1="${MN[k]}" y1="112" x2="${XS[i]}" y2="196" style="stroke:var(--line);stroke-width:2;opacity:${pruned.includes(i)?0.3:1}"/>`}}
+ h+=`<rect x="196" y="16" width="48" height="34" rx="8" style="fill:var(--bg2);stroke:var(--ink)"/><text x="220" y="39" text-anchor="middle" style="font:700 14px var(--f-mono);fill:var(--ink)">${root}</text><text x="262" y="30" style="font:600 11px var(--f-sans);fill:var(--mute)">MAX</text>`;
+ if(alpha!==null)h+=`<text x="262" y="46" style="font:700 12px var(--f-mono);fill:var(--acc)">α = ${alpha}</text>`;
+ for(let k=0;k<3;k++)h+=`<circle cx="${MN[k]}" cy="112" r="20" style="fill:var(--bg2);stroke:var(--ink)"/><text x="${MN[k]}" y="117" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--ink)">${mins[k]}</text><text x="${MN[k]-30}" y="100" style="font:600 11px var(--f-sans);fill:var(--mute)">${NAMES[k]}</text>`;
+ h+=`<text x="4" y="117" style="font:600 11px var(--f-sans);fill:var(--mute)">MIN</text>`;
+ for(let i=0;i<9;i++){const s=seen.includes(i),p=pruned.includes(i);h+=`<rect x="${XS[i]-15}" y="196" width="30" height="28" rx="6" style="fill:${p?'var(--bg)':s?'var(--hot)':'var(--bg2)'};opacity:${s?0.9:1};stroke:var(--line)"/><text x="${XS[i]}" y="215" text-anchor="middle" style="font:700 13px var(--f-mono);fill:${p?'var(--mute)':s?'#fff':'var(--ink)'};${p?'text-decoration:line-through':''}">${LV[i]}</text>`}
+ return h}
+const SS=[
+ ['The tree','Three moves for MAX, three replies for MIN each. Values are not known yet.','minimax works from the bottom up',[],['?','?','?'],'?',[],null,-1],
+ ['Minimax: A','MIN picks the lowest of 5, 9, 2.','A = min(5, 9, 2) = 2',[0,1,2],['2','?','?'],'?',[],null,-1],
+ ['Minimax: B and C','B = min(7, 8, 6) = 6. C = min(1, 10, 4) = 1.','B = 6 · C = 1',[0,1,2,3,4,5,6,7,8],['2','6','1'],'?',[],null,-1],
+ ['Minimax: the root','MAX picks the highest: B.','<mark>value 6, play B</mark>',[0,1,2,3,4,5,6,7,8],['2','6','1'],'6',[],null,1],
+ ['Alpha-beta: A','Same start. After A, MAX is sure of 2.','α = 2',[0,1,2],['2','?','?'],'?',[],2,-1],
+ ['Alpha-beta: B','B is worth 6, better than 2. MAX is now sure of 6.','α = 6',[0,1,2,3,4,5],['2','6','?'],'?',[],6,-1],
+ ['Alpha-beta: C','The first reply under C is 1, so C ≤ 1 ≤ α. Skip 10 and 4.','<mark>2 of 9 leaves never looked at</mark>',[0,1,2,3,4,5,6],['2','6','≤1'],'6',[7,8],6,1],
+];
+function draw(st){const s=SS[st];return tree(s[3],s[4],s[5],s[6],s[7],s[8])}
+AM.stepper('absteps',{steps:SS.map(s=>[s[0],s[1],s[2]]),draw});
+
+}
+</script>
+<script>
+{
+const TL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const twin=b=>{for(const[a,c,d]of TL)if(b[a]!=='.'&&b[a]===b[c]&&b[c]===b[d])return b[a];return null};
+const tmoves=b=>{const m=[];for(let i=0;i<9;i++)if(b[i]==='.')m.push(i);return m};
+const tput=(b,i,p)=>b.slice(0,i)+p+b.slice(i+1),toth=p=>p==='X'?'O':'X';
+function tmm(b,p,c){c.n++;const w=twin(b);if(w)return w==='X'?1:-1;const m=tmoves(b);if(!m.length)return 0;
+ let v=p==='X'?-2:2;for(const i of m){const x=tmm(tput(b,i,p),toth(p),c);v=p==='X'?Math.max(v,x):Math.min(v,x)}return v}
+function tab(b,p,a,be,c){c.n++;const w=twin(b);if(w)return w==='X'?1:-1;const m=tmoves(b);if(!m.length)return 0;
+ if(p==='X'){let v=-2;for(const i of m){v=Math.max(v,tab(tput(b,i,p),'O',a,be,c));a=Math.max(a,v);if(a>=be)break}return v}
+ let v=2;for(const i of m){v=Math.min(v,tab(tput(b,i,p),'X',a,be,c));be=Math.min(be,v);if(a>=be)break}return v}
+
+const $=id=>document.getElementById(id);let b='.........',hint=false,last=null;
+function status(){const w=twin(b);if(w)return w==='X'?'You win':'O wins';if(!tmoves(b).length)return 'Draw';return 'Your move (X)'}
+function draw(){let h='';const over=twin(b)||!tmoves(b).length;
+ h+=`<path d="M100 10V290M200 10V290M10 100H290M10 200H290" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/>`;
+ for(let i=0;i<9;i++){const x=50+(i%3)*100,y=50+Math.floor(i/3)*100,ch=b[i];
+  h+=`<rect data-i="${i}" tabindex="0" x="${x-46}" y="${y-46}" width="92" height="92" rx="10" style="fill:transparent;cursor:${ch==='.'&&!over?'pointer':'default'}"><title>square ${i+1}</title></rect>`;
+  if(ch!=='.')h+=`<text x="${x}" y="${y+20}" text-anchor="middle" style="font:700 56px var(--f-sans);fill:${ch==='X'?'var(--hot)':'var(--acc)'};pointer-events:none">${ch}</text>`;
+  else if(hint&&!over){const v=tmm(tput(b,i,'X'),'O',{n:0}),t=v>0?'win':v<0?'lose':'draw';h+=`<text x="${x}" y="${y+6}" text-anchor="middle" style="font:700 15px var(--f-sans);fill:${v>0?'var(--hot)':v<0?'var(--mute)':'var(--ink)'};pointer-events:none">${t}</text>`}}
+ $('tt').innerHTML=h;
+ $('tt').querySelectorAll('rect[data-i]').forEach(el=>{const go=()=>{const i=+el.dataset.i;if(b[i]!=='.'||over)return;b=tput(b,i,'X');reply();draw()};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ $('ttres').innerHTML=`<div><span>Game</span><b class="num">${status()}</b></div>`+(last?`<div><span>O’s last move, positions visited</span><b class="num">minimax ${last.mm.toLocaleString('en')} · alpha-beta ${last.ab.toLocaleString('en')}</b></div>`:'');
+}
+function reply(){if(twin(b)||!tmoves(b).length)return;
+ const c1={n:0};tmm(b,'O',c1);const c2={n:0};tab(b,'O',-2,2,c2);
+ let best=null,bv=3;for(const i of tmoves(b)){const v=tmm(tput(b,i,'O'),'X',{n:0});if(v<bv){bv=v;best=i}}
+ b=tput(b,best,'O');last={mm:c1.n,ab:c2.n}}
+$('tthint').onclick=()=>{hint=!hint;$('tthint').setAttribute('aria-pressed',hint);$('tthint').textContent=hint?'Hide hints':'Show hints';draw()};
+$('ttnew').onclick=()=>{b='.........';last=null;draw()};
+draw();
+
+}
+</script>
+</body>
+</html>
