@@ -154,7 +154,7 @@ const S=[
 const X=v=>40+v*52,Y=v=>215-v*27;
 function draw(st){
  const s=ST[st];let h='';
- for(let v=0;v<=7;v++)h+=`<text x="${X(v)}" y="228" text-anchor="middle" class="mut" style="font-size:10px">${v}</text>`;
+ for(let v=0;v<=7;v++)h+=`<text x="${X(v)}" y="228" text-anchor="middle" class="mut" style="font-size:12px">${v}</text>`;
  P.forEach((p,i)=>{const l=s.lab?s.lab[i]:-1,col=l===0?'var(--hot)':l===1?'var(--acc)':'var(--mute)';
   if(s.lab)h+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(s.c[l][0])}" y2="${Y(s.c[l][1])}" style="stroke:${col}" stroke-width="1" opacity=".5"/>`;
   h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" style="fill:${col}"/><text x="${X(p[0])+9}" y="${Y(p[1])-6}" style="font-size:12px;fill:var(--ink)">${N[i]}</text>`});
@@ -178,9 +178,9 @@ function step(){if(done)return;const nl=Z.map(p=>{let b=0;c.forEach((q,j)=>{if(d
  done=lab&&nl.every((v,i)=>v===lab[i])&&nc.every((q,j)=>d2(q,c[j])<1e-12);lab=nl;c=nc;if(!done)steps++;draw()}
 function draw(){
  const k=+$('kk').value;$('kko').textContent=k;
- let h='';[0,2,4,6,8].forEach(v=>h+=`<text x="${X(v)}" y="296" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
- [20,40,60,70].forEach(t=>h+=`<line x1="36" y1="${Y(t)}" x2="372" y2="${Y(t)}" class="gr"/><text x="32" y="${Y(t)+4}" text-anchor="end" class="mut" style="font-size:11px">${t}</text>`);
- h+=`<text x="372" y="290" text-anchor="end" class="mut" style="font-size:11px">vibration mm/s</text><text x="40" y="14" class="mut" style="font-size:11px">temperature °C</text>`;
+ let h='';[0,2,4,6,8].forEach(v=>h+=`<text x="${X(v)}" y="296" text-anchor="middle" class="mut" style="font-size:12px">${v}</text>`);
+ [20,40,60,70].forEach(t=>h+=`<line x1="36" y1="${Y(t)}" x2="372" y2="${Y(t)}" class="gr"/><text x="32" y="${Y(t)+4}" text-anchor="end" class="mut" style="font-size:12px">${t}</text>`);
+ h+=`<text x="372" y="290" text-anchor="end" class="mut" style="font-size:12px">vibration mm/s</text><text x="40" y="14" class="mut" style="font-size:12px">temperature °C</text>`;
  D.forEach((p,i)=>h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" style="fill:${lab?cols[lab[i]]:'var(--mute)'}"/>`);
  c.forEach((q,j)=>h+=`<path d="M${X(q[0])-10} ${Y(q[1]*10)}h20M${X(q[0])} ${Y(q[1]*10)-10}v20" style="stroke:${cols[j]};stroke-width:4"/>`);
  $('km').innerHTML=h;
@@ -199,9 +199,9 @@ function draw(){
  const k=+$('nk').value;$('nko').textContent=k;
  const ds=D.w.map((w,i)=>[Math.hypot(w-q[0],D.t[i]-q[1]),i]).sort((a,b)=>a[0]-b[0]).slice(0,k);
  let h=`<rect x="40" y="20" width="${X(40)-40}" height="${Y(-5)-20}" fill="transparent"/>`;
- [0,10,20,30,40].forEach(v=>h+=`<text x="${X(v)}" y="308" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
- [-5,10,25,40].forEach(v=>h+=`<text x="34" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
- h+=`<text x="368" y="318" text-anchor="end" class="mut" style="font-size:11px">wind km/h</text><text x="44" y="12" class="mut" style="font-size:11px">temperature °C</text>`;
+ [0,10,20,30,40].forEach(v=>h+=`<text x="${X(v)}" y="308" text-anchor="middle" class="mut" style="font-size:12px">${v}</text>`);
+ [-5,10,25,40].forEach(v=>h+=`<text x="34" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:12px">${v}</text>`);
+ h+=`<text x="368" y="318" text-anchor="end" class="mut" style="font-size:12px">wind km/h</text><text x="44" y="12" class="mut" style="font-size:12px">temperature °C</text>`;
  D.w.forEach((w,i)=>h+=`<circle cx="${X(w)}" cy="${Y(D.t[i])}" r="3.4" style="fill:${D.y[i]?'var(--acc)':'var(--hot)'};opacity:.55"/>`);
  ds.forEach(([d,i])=>h+=`<line x1="${X(q[0])}" y1="${Y(q[1])}" x2="${X(D.w[i])}" y2="${Y(D.t[i])}" style="stroke:var(--ink)" stroke-width="1"/><circle cx="${X(D.w[i])}" cy="${Y(D.t[i])}" r="6" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>`);
  const fine=ds.filter(([d,i])=>D.y[i]).length,pred=fine*2>k;
@@ -226,8 +226,8 @@ const S=[
 ];
 const X=a=>60+(a-18)*30,Y=b=>200-(b-18)*14;
 function draw(st){
- let h='';[20,24,28].forEach(a=>h+=`<text x="${X(a)}" y="232" text-anchor="middle" class="mut" style="font-size:11px">${a}</text><text x="40" y="${Y(a)+4}" text-anchor="end" class="mut" style="font-size:11px">${a}</text>`);
- h+=`<text x="420" y="232" text-anchor="end" class="mut" style="font-size:11px">thermometer 1 °C</text><text x="46" y="14" class="mut" style="font-size:11px">thermometer 2 °C</text>`;
+ let h='';[20,24,28].forEach(a=>h+=`<text x="${X(a)}" y="232" text-anchor="middle" class="mut" style="font-size:12px">${a}</text><text x="40" y="${Y(a)+4}" text-anchor="end" class="mut" style="font-size:12px">${a}</text>`);
+ h+=`<text x="420" y="232" text-anchor="end" class="mut" style="font-size:12px">thermometer 1 °C</text><text x="46" y="14" class="mut" style="font-size:12px">thermometer 2 °C</text>`;
  if(st>=1)h+=`<circle cx="${X(m[0])}" cy="${Y(m[1])}" r="5" class="fhot"/>`;
  if(st>=3){const L=7;h+=`<line x1="${X(m[0]-L*v[0])}" y1="${Y(m[1]-L*v[1])}" x2="${X(m[0]+L*v[0])}" y2="${Y(m[1]+L*v[1])}" class="acc" stroke-width="3"/>`}
  if(st>=5){const L=2;h+=`<line x1="${X(m[0]-L*v[1])}" y1="${Y(m[1]+L*v[0])}" x2="${X(m[0]+L*v[1])}" y2="${Y(m[1]-L*v[0])}" class="hot" stroke-width="2" stroke-dasharray="4 3"/>`}
@@ -246,7 +246,7 @@ function draw(){
  const s=T.map(p=>(p[0]-m[0])*v[0]+(p[1]-m[1])*v[1]),va=s.reduce((q,x)=>q+x*x,0)/4;
  let h=`<line x1="${X(m[0]-9*v[0])}" y1="${Y(m[1]-9*v[1])}" x2="${X(m[0]+9*v[0])}" y2="${Y(m[1]+9*v[1])}" class="acc" stroke-width="3"/>`;
  T.forEach((p,i)=>h+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(m[0]+s[i]*v[0])}" y2="${Y(m[1]+s[i]*v[1])}" class="hot" stroke-dasharray="3 3"/><circle cx="${X(m[0]+s[i]*v[0])}" cy="${Y(m[1]+s[i]*v[1])}" r="4" class="fhot"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" class="fink"/>`);
- [20,24,28].forEach(t=>h+=`<text x="${X(t)}" y="252" text-anchor="middle" class="mut" style="font-size:11px">${t}</text>`);
+ [20,24,28].forEach(t=>h+=`<text x="${X(t)}" y="252" text-anchor="middle" class="mut" style="font-size:12px">${t}</text>`);
  svg.innerHTML=h;
  $('pres').innerHTML=`<div><span>Variance of the shadows</span><b class="big">${f(va,2)}</b></div><div><span>Share of the total 19.80</span><b class="num">${f(va/19.8*100,1)}%</b></div><div><span>Best</span><b class="num">19.40 at 44.7°</b></div>`;
 }

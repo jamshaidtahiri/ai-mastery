@@ -187,7 +187,7 @@ const $=id=>document.getElementById(id),svg=$('dice'),f=AM.fmt;
 const exact=[1,2,3,4,5,6,5,4,3,2,1].map(n=>n/36);let counts=Array(11).fill(0),n=0;
 const X=t=>30+(t-2)*33,Y=p=>210-p*1000;
 function draw(){
- let h='';[0,0.05,0.1,0.15].forEach(p=>h+=`<line x1="20" y1="${Y(p)}" x2="395" y2="${Y(p)}" class="gr"/><text x="18" y="${Y(p)+4}" text-anchor="end" class="mut" style="font-size:10px">${p}</text>`);
+ let h='';[0,0.05,0.1,0.15].forEach(p=>h+=`<line x1="20" y1="${Y(p)}" x2="395" y2="${Y(p)}" class="gr"/><text x="18" y="${Y(p)+4}" text-anchor="end" class="mut" style="font-size:12px">${p}</text>`);
  exact.forEach((p,i)=>{h+=`<rect x="${X(i+2)-11}" y="${Y(p)}" width="22" height="${210-Y(p)}" rx="3" style="fill:var(--acc-soft);stroke:var(--acc)"/><text x="${X(i+2)}" y="228" text-anchor="middle" class="mut" style="font-size:12px">${i+2}</text>`;
   if(n)h+=`<circle cx="${X(i+2)}" cy="${Y(Math.min(0.2,counts[i]/n))}" r="5" class="fhot"/>`});
  svg.innerHTML=h;

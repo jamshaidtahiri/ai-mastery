@@ -144,8 +144,8 @@ const F=['–','s','s','–','e','e','v','–','e','n','n','–'];
 function draw(st){let h='';const x0=10,w=34;
  F.forEach((c,i)=>{const merged=st>=2&&i>0&&F[i-1]===c,blank=c==='–',gone=(st>=2&&merged)||(st>=3&&blank);
   h+=`<rect x="${x0+i*w}" y="40" width="${w-3}" height="34" rx="5" style="fill:${gone?'var(--bg3)':'var(--bg2)'};stroke:${st===1?'var(--hot)':'var(--line)'}"/><text x="${x0+i*w+(w-3)/2}" y="62" text-anchor="middle" style="font:700 15px var(--f-mono);fill:${gone?'var(--mute)':'var(--ink)'};${gone?'text-decoration:line-through':''}">${c}</text>`;
-  h+=`<text x="${x0+i*w+(w-3)/2}" y="30" text-anchor="middle" style="font:500 10px var(--f-mono);fill:var(--mute)">${(i+1)*10}</text>`});
- h+=`<text x="${x0}" y="16" style="font:600 11px var(--f-body);fill:var(--mute)">frame end, ms</text>`;
+  h+=`<text x="${x0+i*w+(w-3)/2}" y="30" text-anchor="middle" style="font:500 12px var(--f-mono);fill:var(--mute)">${(i+1)*10}</text>`});
+ h+=`<text x="${x0}" y="16" style="font:600 12px var(--f-body);fill:var(--mute)">frame end, ms</text>`;
  if(st>=4)h+=`<text x="220" y="130" text-anchor="middle" style="font:800 30px var(--f-mono);fill:var(--hot)">seven</text>`;
  if(st>=5){h+=`<text x="220" y="175" text-anchor="middle" style="font:600 13px var(--f-mono);fill:var(--ink)">h e l – l o  →  hello</text><text x="220" y="200" text-anchor="middle" style="font:600 13px var(--f-mono);fill:var(--mute)">h e l l o  →  helo</text>`}
  return h}
@@ -165,13 +165,13 @@ $('spdig').querySelectorAll('button').forEach(b=>b.onclick=()=>{dg=+b.dataset.d;
 $('spspk').querySelectorAll('button').forEach(b=>b.onclick=()=>{spk=b.dataset.s;$('spspk').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
 const B36='0123456789abcdefghijklmnopqrstuvwxyz';
 function draw(){const c=SC.find(x=>x.spk===spk&&x.d===dg);let h='';const x0=40,cw=4.2,ch=3.6,top=60;
- h+=`<text x="${x0}" y="14" style="font:600 11px var(--f-body);fill:var(--mute)">sound wave loudness (${c.secs.toFixed(2)} s)</text>`;
+ h+=`<text x="${x0}" y="14" style="font:600 12px var(--f-body);fill:var(--mute)">sound wave loudness (${c.secs.toFixed(2)} s)</text>`;
  c.env.forEach((v,i)=>{h+=`<rect x="${(x0+i*cw*80/160).toFixed(1)}" y="${(36-18*v).toFixed(1)}" width="${(cw*80/160-0.4).toFixed(1)}" height="${(36*v).toFixed(1)}" style="fill:var(--acc)"/>`});
  for(let b=0;b<40;b++)for(let t=0;t<80;t++){const v=B36.indexOf(c.mel[b*80+t])/35;if(v>0.05)h+=`<rect x="${(x0+t*cw).toFixed(1)}" y="${(top+(39-b)*ch).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" style="fill:var(--hot);fill-opacity:${v.toFixed(2)}"/>`}
  h+=`<rect x="${x0}" y="${top}" width="${80*cw}" height="${40*ch}" style="fill:none;stroke:var(--line)"/>`;
- h+=`<text x="${x0-6}" y="${top+8}" text-anchor="end" style="font:500 10px var(--f-mono);fill:var(--mute)">4k</text><text x="${x0-6}" y="${top+40*ch}" text-anchor="end" style="font:500 10px var(--f-mono);fill:var(--mute)">0</text><text x="${x0}" y="${top+40*ch+14}" style="font:500 10px var(--f-body);fill:var(--mute)">0 s</text><text x="${x0+80*cw}" y="${top+40*ch+14}" text-anchor="end" style="font:500 10px var(--f-body);fill:var(--mute)">0.8 s · 40 mel bands</text>`;
- const bx=400;h+=`<text x="${bx}" y="${top-6}" style="font:700 11.5px var(--f-body);fill:var(--ink)">network’s answer</text>`;
- c.p.forEach((p,i)=>{const y=top+i*14.4;h+=`<text x="${bx}" y="${y+10}" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${i}</text><rect x="${bx+12}" y="${y+1}" width="${(100*p).toFixed(1)}" height="11" rx="2" style="fill:${i===dg?'var(--ok)':'var(--acc)'}"/>`});
+ h+=`<text x="${x0-6}" y="${top+8}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--mute)">4k</text><text x="${x0-6}" y="${top+40*ch}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--mute)">0</text><text x="${x0}" y="${top+40*ch+14}" style="font:500 12px var(--f-body);fill:var(--mute)">0 s</text><text x="${x0+80*cw}" y="${top+40*ch+14}" text-anchor="end" style="font:500 12px var(--f-body);fill:var(--mute)">0.8 s · 40 mel bands</text>`;
+ const bx=400;h+=`<text x="${bx}" y="${top-6}" style="font:700 12px var(--f-body);fill:var(--ink)">network’s answer</text>`;
+ c.p.forEach((p,i)=>{const y=top+i*14.4;h+=`<text x="${bx}" y="${y+10}" style="font:500 12px var(--f-mono);fill:var(--mute)">${i}</text><rect x="${bx+12}" y="${y+1}" width="${(100*p).toFixed(1)}" height="11" rx="2" style="fill:${i===dg?'var(--ok)':'var(--acc)'}"/>`});
  $('sp').innerHTML=h;const best=c.p.indexOf(Math.max(...c.p));
  $('spres').innerHTML=`<div><span>Said</span><b class="num">${NM[dg]} (${spk})</b></div><div><span>Network’s answer</span><b class="num">${NM[best]}, chance ${c.p[best].toFixed(3)}</b></div>`}
 draw();

@@ -44,7 +44,7 @@ S.append(dict(id="lab", toc="The attention lab", h2="Try it: point the query", b
   <p>Four stored items sit at the four compass directions; each holds one number as its value. Turn the query with the angle slider and make it longer or shorter with the second. The bars show the attention weights; the output is the weighted average of the four values.</p>
   <div class="ctl"><label for="atang">Query direction</label><input id="atang" type="range" min="0" max="359" step="1" value="20"><output id="atango">20°</output></div>
   <div class="ctl"><label for="atlen">Query length</label><input id="atlen" type="range" min="0" max="8" step="0.1" value="2"><output id="atleno">2.0</output></div>
-  <svg id="at" class="fig2" viewBox="0 0 520 210" role="img" aria-label="Query arrow among four keys, with attention weights"></svg>
+  <svg id="at" class="fig2" viewBox="0 0 560 232" role="img" aria-label="Query arrow among four keys, with attention weights"></svg>
   <div class="res" id="atres" aria-live="polite"></div>
   <p>Length 0 gives every item the same weight, 0.25, whatever the direction: the output is the plain average, 25. A long query makes the weights sharp, close to a hard look-up of the nearest key. Between two keys the output blends their values smoothly, and that smoothness is what lets backpropagation tune the query. The query’s length is the sharpness dial, and the next section shows why it has to be kept under control.</p>'''))
 
@@ -156,8 +156,8 @@ QUIZ = {
 
 SELF = r'''
 const X=[[1,0],[0,1],[1,1]],S=[[0.707,0,0.707],[0,0.707,0.707],[0.707,0.707,1.414]],W=[[1,0,0],[0.330,0.670,0],[0.248,0.248,0.503]],O=[[1,0],[0.330,0.670],[0.752,0.752]];
-function mat(ox,oy,M,t,fmt,hl){let h=`<text x="${ox}" y="${oy-8}" style="font:700 11.5px var(--f-body);fill:var(--ink)">${t}</text>`;
- M.forEach((r,i)=>r.forEach((v,j)=>{const c=(hl&&hl(i,j));h+=`<rect x="${ox+j*46}" y="${oy+i*30}" width="44" height="28" rx="4" style="fill:${c==='mask'?'var(--bg3)':c?'var(--hot-soft)':'var(--bg2)'};stroke:${c&&c!=='mask'?'var(--hot)':'var(--line)'}"/><text x="${ox+j*46+22}" y="${oy+i*30+18}" text-anchor="middle" style="font:600 11px var(--f-mono);fill:${c==='mask'?'var(--mute)':'var(--ink)'}">${fmt(v,i,j)}</text>`}));return h}
+function mat(ox,oy,M,t,fmt,hl){let h=`<text x="${ox}" y="${oy-8}" style="font:700 12px var(--f-body);fill:var(--ink)">${t}</text>`;
+ M.forEach((r,i)=>r.forEach((v,j)=>{const c=(hl&&hl(i,j));h+=`<rect x="${ox+j*46}" y="${oy+i*30}" width="44" height="28" rx="4" style="fill:${c==='mask'?'var(--bg3)':c?'var(--hot-soft)':'var(--bg2)'};stroke:${c&&c!=='mask'?'var(--hot)':'var(--line)'}"/><text x="${ox+j*46+22}" y="${oy+i*30+18}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:${c==='mask'?'var(--mute)':'var(--ink)'}">${fmt(v,i,j)}</text>`}));return h}
 function draw(st){let h='';h+=mat(10,40,X,'X (= Q = K = V)',v=>v);
  if(st>=1)h+=mat(120,40,S,st>=2?'scores, masked':'scores Q Kᵀ ÷ √2',(v,i,j)=>st>=2&&j>i?'−∞':v,(i,j)=>st>=2&&j>i?'mask':false);
  if(st>=3)h+=mat(280,40,W,'weights (softmax per row)',v=>v.toFixed(3),(i,j)=>st===3&&j<=i);
@@ -176,12 +176,12 @@ const $=id=>document.getElementById(id);
 const KEYS=[{n:'east',a:0,v:10},{n:'north',a:90,v:20},{n:'west',a:180,v:30},{n:'south',a:270,v:40}];
 function weights(ang,len){const q=[len*Math.cos(ang*Math.PI/180),len*Math.sin(ang*Math.PI/180)];const s=KEYS.map(k=>q[0]*Math.cos(k.a*Math.PI/180)+q[1]*Math.sin(k.a*Math.PI/180));const m=Math.max(...s);const e=s.map(x=>Math.exp(x-m));const z=e.reduce((a,b)=>a+b,0);return {s,w:e.map(x=>x/z)}}
 function draw(){const ang=+$('atang').value,len=+$('atlen').value;$('atango').textContent=ang+'°';$('atleno').textContent=len.toFixed(1);
- const {s,w}=weights(ang,len),out=w.reduce((a,x,i)=>a+x*KEYS[i].v,0);const cx=110,cy=105,R=70,L=len/8*R*1.15;let h='';
+ const {s,w}=weights(ang,len),out=w.reduce((a,x,i)=>a+x*KEYS[i].v,0);const cx=135,cy=116,R=70,L=len/8*R*1.15;let h='';
  h+=`<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:none;stroke:var(--line)"/>`;
- KEYS.forEach((k,i)=>{const x=cx+R*Math.cos(k.a*Math.PI/180),y=cy-R*Math.sin(k.a*Math.PI/180);h+=`<circle cx="${x}" cy="${y}" r="${5+16*w[i]}" style="fill:var(--acc);fill-opacity:${(0.25+0.75*w[i]).toFixed(2)}"/><text x="${x+(k.a===180?-26:k.a===0?24:0)}" y="${y+(k.a===90?-26:k.a===270?32:4)}" text-anchor="middle" style="font:600 11px var(--f-body);fill:var(--ink)">${k.n} (${k.v})</text>`});
+ KEYS.forEach((k,i)=>{const x=cx+R*Math.cos(k.a*Math.PI/180),y=cy-R*Math.sin(k.a*Math.PI/180);h+=`<circle cx="${x}" cy="${y}" r="${5+16*w[i]}" style="fill:var(--acc);fill-opacity:${(0.25+0.75*w[i]).toFixed(2)}"/><text x="${x+(k.a===180?-26:k.a===0?24:0)}" y="${y+(k.a===90?-26:k.a===270?32:4)}" text-anchor="middle" style="font:600 12px var(--f-body);fill:var(--ink)">${k.n} (${k.v})</text>`});
  h+=`<line x1="${cx}" y1="${cy}" x2="${(cx+L*Math.cos(ang*Math.PI/180)).toFixed(1)}" y2="${(cy-L*Math.sin(ang*Math.PI/180)).toFixed(1)}" style="stroke:var(--hot);stroke-width:3.5"/><circle cx="${cx}" cy="${cy}" r="3.5" style="fill:var(--hot)"/>`;
- const bx=250;h+=`<text x="${bx}" y="22" style="font:700 12px var(--f-body);fill:var(--ink)">attention weights</text>`;
- KEYS.forEach((k,i)=>{const y=36+i*36;h+=`<text x="${bx}" y="${y+16}" style="font:500 11.5px var(--f-body);fill:var(--mute)">${k.n}</text><rect x="${bx+48}" y="${y+3}" width="${(200*w[i]).toFixed(1)}" height="18" rx="3" style="fill:var(--acc)"/><text x="${bx+56+200*w[i]}" y="${y+16}" style="font:600 11.5px var(--f-mono);fill:var(--ink)">${w[i].toFixed(3)}</text>`});
+ const bx=285;h+=`<text x="${bx}" y="22" style="font:700 12px var(--f-body);fill:var(--ink)">attention weights</text>`;
+ KEYS.forEach((k,i)=>{const y=36+i*36;h+=`<text x="${bx}" y="${y+16}" style="font:500 12px var(--f-body);fill:var(--mute)">${k.n}</text><rect x="${bx+48}" y="${y+3}" width="${(200*w[i]).toFixed(1)}" height="18" rx="3" style="fill:var(--acc)"/><text x="${bx+56+200*w[i]}" y="${y+16}" style="font:600 12px var(--f-mono);fill:var(--ink)">${w[i].toFixed(3)}</text>`});
  $('at').innerHTML=h;
  $('atres').innerHTML=`<div><span>Scores q · k (east, north, west, south)</span><b class="num">${s.map(x=>x.toFixed(2).replace('-','−')).join(', ')}</b></div><div><span>Output: weighted average of 10, 20, 30, 40</span><b class="num">${out.toFixed(2)}</b></div>`}
 ['atang','atlen'].forEach(id=>$(id).oninput=draw);draw();

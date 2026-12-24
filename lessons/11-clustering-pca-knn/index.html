@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=13">
-<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<link rel="stylesheet" href="../../assets/site.css?v=14">
+<link rel="stylesheet" href="../../assets/lesson.css?v=14">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../../assets/site.js?v=13"></script>
+<script defer src="../../assets/site.js?v=14"></script>
 </head>
 <body data-lesson="11-clustering-pca-knn" data-title="Lesson 11 · Clustering, PCA and k-NN">
 <a class="skip" href="#main">Skip to content</a>
@@ -173,7 +173,7 @@ jupyter lab lesson-11-clustering-pca-knn.ipynb</code></pre></details>
 </section>
 </main>
 <footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 2, Lesson 11</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-11-clustering-pca-knn.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
-<script src="../../assets/lesson.js?v=13"></script>
+<script src="../../assets/lesson.js?v=14"></script>
 <script>
 AM.quiz({"q1": [["In k-means, what happens in the “move” step?", ["Each centre moves to the average of its points", "Each point moves to its nearest centre", "k is increased by one", "The data is labelled"], 0, "Points are assigned; centres move to their points’ mean.", [null, "Points never move; they only choose a centre.", "k stays fixed while the loop runs.", "k-means never sees labels."]], ["Inertia for k = 1 to 4 is 337, 110, 28.5, 21.5. A good k is…", ["1", "2", "3", "4"], 2, "The big drops stop after 3: the elbow.", ["One cluster ignores the obvious groups.", "Going to 3 still cuts the inertia by three quarters.", null, "4 barely improves on 3."]]], "q2": [["k-NN with k = 1 scores 100% on its own training data. Why is that not impressive?", ["k = 1 is always best", "Each training point is its own nearest neighbour", "It used the test set", "Distances were scaled"], 1, "It just looks itself up; only validation data shows real skill.", ["On validation, k = 5 beats k = 1.", null, "No test data was used.", "Scaling does not explain a perfect training score."]], ["Wind is changed from km/h to metres per hour. What happens to k-NN?", ["Nothing", "It needs more neighbours", "It trains faster", "Distances are ruled by wind and temperature is nearly ignored"], 3, "Wind differences become 1,000 times larger, so they swamp temperature.", ["Distance-based models care a lot about units.", "Changing k does not fix the scale problem.", "k-NN does not train at all.", null]]], "q3": [["Two thermometers that nearly always agree are fed to PCA. The first direction is close to…", ["(1, 0): the first thermometer only", "(0.7, 0.7): their average", "(0.7, −0.7): their difference", "(0, 0)"], 1, "Most of the spread is the shared temperature, along (0.711, 0.703).", ["That ignores the second thermometer, which carries the same signal.", null, "The difference is the second, tiny direction.", "A direction must have length 1."]], ["The first direction keeps a variance of 19.40 out of a total of 19.80. Keeping only it keeps…", ["about 98% of the spread", "about 2% of the spread", "half the spread", "all of it"], 0, "19.40 ÷ 19.80 ≈ 0.98.", [null, "That is the share in the second direction.", "The two directions are far from equal.", "The second direction still holds 0.40."]]], "final": [["Which task is unsupervised?", ["Finding the operating modes of a pump from unlabelled readings", "Predicting a delivery charge", "Deciding whether a motor will fail", "Classifying drone flights"], 0, "No answer column: the computer finds the groups itself.", [null, "That has a charge to learn from.", "That has failed or not as labels.", "Those flights are labelled fine or not."]], ["k-means always stops because…", ["k is small", "the data is scaled", "each assign or move step can only lower the inertia, and there are finitely many groupings", "it uses gradient descent"], 2, "The inertia keeps falling or stays the same, so the loop cannot go on for ever.", ["It stops for any k.", "Scaling changes the answer, not whether it stops.", null, "It uses assign-and-move, not gradients."]], ["Where do k-means centres end up?", ["At the farthest points", "At the first k points", "At the origin", "At the average of the points assigned to them"], 3, "Each centre is the mean of its cluster.", ["Centres sit in the middle of their groups.", "Those may be where they start.", "Only if the data sits around 0.", null]], ["k-NN’s training step is…", ["gradient descent", "storing the training examples", "growing a tree", "computing PCA"], 1, "All the work happens when a new example arrives.", ["k-NN has no weights to learn.", null, "That is Lesson 10.", "PCA is optional preparation, not k-NN itself."]], ["For k-NN, a very large k tends to…", ["memorise the training data", "always be best", "need no distances", "blur predictions toward the majority class"], 3, "With many neighbours, the local detail is averaged away.", ["That is k = 1.", "k is chosen on validation data.", "Distances are still needed.", null]], ["PCA’s first direction is the one that…", ["has the least spread", "has the most spread when the data is projected onto it", "points at the origin", "is the first feature"], 1, "It catches the most variance of the projected data.", ["That is the last direction.", null, "Directions start at the data’s average.", "It can mix all features."]], ["IVF vector search uses k-means to…", ["label documents", "make vectors longer", "split vectors into buckets so a search only checks a few nearby clusters", "train the embedding model"], 2, "Compare with the centres first, then only with vectors in the closest clusters.", ["No labels are involved.", "It does not change the vectors.", null, "The embeddings are made beforehand."]], ["Why do distance-based methods need features on similar scales?", ["Otherwise the feature with the biggest numbers rules every distance", "To make training faster", "Because PCA needs it", "They do not need it"], 0, "Metres per hour drowns out degrees.", [null, "k-NN does not train.", "PCA also needs it, but that is not the reason here.", "The units demo shows they do."]]]});
 </script>
@@ -200,7 +200,7 @@ const S=[
 const X=v=>40+v*52,Y=v=>215-v*27;
 function draw(st){
  const s=ST[st];let h='';
- for(let v=0;v<=7;v++)h+=`<text x="${X(v)}" y="228" text-anchor="middle" class="mut" style="font-size:10px">${v}</text>`;
+ for(let v=0;v<=7;v++)h+=`<text x="${X(v)}" y="228" text-anchor="middle" class="mut" style="font-size:12px">${v}</text>`;
  P.forEach((p,i)=>{const l=s.lab?s.lab[i]:-1,col=l===0?'var(--hot)':l===1?'var(--acc)':'var(--mute)';
   if(s.lab)h+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(s.c[l][0])}" y2="${Y(s.c[l][1])}" style="stroke:${col}" stroke-width="1" opacity=".5"/>`;
   h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" style="fill:${col}"/><text x="${X(p[0])+9}" y="${Y(p[1])-6}" style="font-size:12px;fill:var(--ink)">${N[i]}</text>`});
@@ -227,9 +227,9 @@ function step(){if(done)return;const nl=Z.map(p=>{let b=0;c.forEach((q,j)=>{if(d
  done=lab&&nl.every((v,i)=>v===lab[i])&&nc.every((q,j)=>d2(q,c[j])<1e-12);lab=nl;c=nc;if(!done)steps++;draw()}
 function draw(){
  const k=+$('kk').value;$('kko').textContent=k;
- let h='';[0,2,4,6,8].forEach(v=>h+=`<text x="${X(v)}" y="296" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
- [20,40,60,70].forEach(t=>h+=`<line x1="36" y1="${Y(t)}" x2="372" y2="${Y(t)}" class="gr"/><text x="32" y="${Y(t)+4}" text-anchor="end" class="mut" style="font-size:11px">${t}</text>`);
- h+=`<text x="372" y="290" text-anchor="end" class="mut" style="font-size:11px">vibration mm/s</text><text x="40" y="14" class="mut" style="font-size:11px">temperature °C</text>`;
+ let h='';[0,2,4,6,8].forEach(v=>h+=`<text x="${X(v)}" y="296" text-anchor="middle" class="mut" style="font-size:12px">${v}</text>`);
+ [20,40,60,70].forEach(t=>h+=`<line x1="36" y1="${Y(t)}" x2="372" y2="${Y(t)}" class="gr"/><text x="32" y="${Y(t)+4}" text-anchor="end" class="mut" style="font-size:12px">${t}</text>`);
+ h+=`<text x="372" y="290" text-anchor="end" class="mut" style="font-size:12px">vibration mm/s</text><text x="40" y="14" class="mut" style="font-size:12px">temperature °C</text>`;
  D.forEach((p,i)=>h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" style="fill:${lab?cols[lab[i]]:'var(--mute)'}"/>`);
  c.forEach((q,j)=>h+=`<path d="M${X(q[0])-10} ${Y(q[1]*10)}h20M${X(q[0])} ${Y(q[1]*10)-10}v20" style="stroke:${cols[j]};stroke-width:4"/>`);
  $('km').innerHTML=h;
@@ -250,9 +250,9 @@ function draw(){
  const k=+$('nk').value;$('nko').textContent=k;
  const ds=D.w.map((w,i)=>[Math.hypot(w-q[0],D.t[i]-q[1]),i]).sort((a,b)=>a[0]-b[0]).slice(0,k);
  let h=`<rect x="40" y="20" width="${X(40)-40}" height="${Y(-5)-20}" fill="transparent"/>`;
- [0,10,20,30,40].forEach(v=>h+=`<text x="${X(v)}" y="308" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
- [-5,10,25,40].forEach(v=>h+=`<text x="34" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
- h+=`<text x="368" y="318" text-anchor="end" class="mut" style="font-size:11px">wind km/h</text><text x="44" y="12" class="mut" style="font-size:11px">temperature °C</text>`;
+ [0,10,20,30,40].forEach(v=>h+=`<text x="${X(v)}" y="308" text-anchor="middle" class="mut" style="font-size:12px">${v}</text>`);
+ [-5,10,25,40].forEach(v=>h+=`<text x="34" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:12px">${v}</text>`);
+ h+=`<text x="368" y="318" text-anchor="end" class="mut" style="font-size:12px">wind km/h</text><text x="44" y="12" class="mut" style="font-size:12px">temperature °C</text>`;
  D.w.forEach((w,i)=>h+=`<circle cx="${X(w)}" cy="${Y(D.t[i])}" r="3.4" style="fill:${D.y[i]?'var(--acc)':'var(--hot)'};opacity:.55"/>`);
  ds.forEach(([d,i])=>h+=`<line x1="${X(q[0])}" y1="${Y(q[1])}" x2="${X(D.w[i])}" y2="${Y(D.t[i])}" style="stroke:var(--ink)" stroke-width="1"/><circle cx="${X(D.w[i])}" cy="${Y(D.t[i])}" r="6" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>`);
  const fine=ds.filter(([d,i])=>D.y[i]).length,pred=fine*2>k;
@@ -280,8 +280,8 @@ const S=[
 ];
 const X=a=>60+(a-18)*30,Y=b=>200-(b-18)*14;
 function draw(st){
- let h='';[20,24,28].forEach(a=>h+=`<text x="${X(a)}" y="232" text-anchor="middle" class="mut" style="font-size:11px">${a}</text><text x="40" y="${Y(a)+4}" text-anchor="end" class="mut" style="font-size:11px">${a}</text>`);
- h+=`<text x="420" y="232" text-anchor="end" class="mut" style="font-size:11px">thermometer 1 °C</text><text x="46" y="14" class="mut" style="font-size:11px">thermometer 2 °C</text>`;
+ let h='';[20,24,28].forEach(a=>h+=`<text x="${X(a)}" y="232" text-anchor="middle" class="mut" style="font-size:12px">${a}</text><text x="40" y="${Y(a)+4}" text-anchor="end" class="mut" style="font-size:12px">${a}</text>`);
+ h+=`<text x="420" y="232" text-anchor="end" class="mut" style="font-size:12px">thermometer 1 °C</text><text x="46" y="14" class="mut" style="font-size:12px">thermometer 2 °C</text>`;
  if(st>=1)h+=`<circle cx="${X(m[0])}" cy="${Y(m[1])}" r="5" class="fhot"/>`;
  if(st>=3){const L=7;h+=`<line x1="${X(m[0]-L*v[0])}" y1="${Y(m[1]-L*v[1])}" x2="${X(m[0]+L*v[0])}" y2="${Y(m[1]+L*v[1])}" class="acc" stroke-width="3"/>`}
  if(st>=5){const L=2;h+=`<line x1="${X(m[0]-L*v[1])}" y1="${Y(m[1]+L*v[0])}" x2="${X(m[0]+L*v[1])}" y2="${Y(m[1]-L*v[0])}" class="hot" stroke-width="2" stroke-dasharray="4 3"/>`}
@@ -303,7 +303,7 @@ function draw(){
  const s=T.map(p=>(p[0]-m[0])*v[0]+(p[1]-m[1])*v[1]),va=s.reduce((q,x)=>q+x*x,0)/4;
  let h=`<line x1="${X(m[0]-9*v[0])}" y1="${Y(m[1]-9*v[1])}" x2="${X(m[0]+9*v[0])}" y2="${Y(m[1]+9*v[1])}" class="acc" stroke-width="3"/>`;
  T.forEach((p,i)=>h+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(m[0]+s[i]*v[0])}" y2="${Y(m[1]+s[i]*v[1])}" class="hot" stroke-dasharray="3 3"/><circle cx="${X(m[0]+s[i]*v[0])}" cy="${Y(m[1]+s[i]*v[1])}" r="4" class="fhot"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" class="fink"/>`);
- [20,24,28].forEach(t=>h+=`<text x="${X(t)}" y="252" text-anchor="middle" class="mut" style="font-size:11px">${t}</text>`);
+ [20,24,28].forEach(t=>h+=`<text x="${X(t)}" y="252" text-anchor="middle" class="mut" style="font-size:12px">${t}</text>`);
  svg.innerHTML=h;
  $('pres').innerHTML=`<div><span>Variance of the shadows</span><b class="big">${f(va,2)}</b></div><div><span>Share of the total 19.80</span><b class="num">${f(va/19.8*100,1)}%</b></div><div><span>Best</span><b class="num">19.40 at 44.7°</b></div>`;
 }

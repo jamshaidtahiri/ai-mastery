@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=13">
-<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<link rel="stylesheet" href="../../assets/site.css?v=14">
+<link rel="stylesheet" href="../../assets/lesson.css?v=14">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../../assets/site.js?v=13"></script>
+<script defer src="../../assets/site.js?v=14"></script>
 </head>
 <body data-lesson="12-bayesian-networks" data-title="Lesson 12 · Bayesian networks">
 <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +61,7 @@
    <circle cx="220" cy="130" r="26" style="fill:var(--bg2);stroke:var(--ink)"/><text x="220" y="135" text-anchor="middle" style="fill:var(--ink)">F</text>
    <circle cx="50" cy="130" r="26" style="fill:var(--bg2);stroke:var(--ink)"/><text x="50" y="135" text-anchor="middle" style="fill:var(--ink)">M</text></g>
    <g style="stroke:var(--ink);stroke-width:1.8" marker-end="url(#bnA)"><line x1="128" y1="59" x2="198" y2="114" marker-end="url(#bnA)"/><line x1="312" y1="59" x2="242" y2="114" marker-end="url(#bnA)"/><line x1="95" y1="62" x2="66" y2="106" marker-end="url(#bnA)"/></g>
-   <text x="220" y="166" text-anchor="middle" class="mut" style="font-size:11px">B low battery · I interference · F feed drops · M motor alarm</text>
+   <text x="220" y="166" text-anchor="middle" class="mut" style="font-size:12px">B low battery · I interference · F feed drops · M motor alarm</text>
   </svg>
   <p>Each node only needs a small table of its chance given its parents, a <a href="../../glossary/#conditional-probability-table">conditional probability table</a>. Here that is 1 + 1 + 4 + 2 = <b>8 numbers</b> instead of 15 for the full table. With 30 variables of at most 3 parents each, it is at most 240 numbers instead of a billion. The missing arrows carry the saving: no arrow from I to M says interference does not set off the motor alarm.</p>
  </div>
@@ -173,7 +173,7 @@ jupyter lab lesson-12-bayesian-networks.ipynb</code></pre></details>
 </section>
 </main>
 <footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 2, Lesson 12</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-12-bayesian-networks.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
-<script src="../../assets/lesson.js?v=13"></script>
+<script src="../../assets/lesson.js?v=14"></script>
 <script>
 AM.quiz({"q1": [["With 4 yes-or-no variables, the full table of every combination has how many rows?", ["16", "8", "4", "24"], 0, "2 × 2 × 2 × 2 = 16.", [null, "That is the number of free values in the network’s tables.", "Each variable doubles the rows, it does not add one.", "That is 4 × 6."]], ["P(B) = 0.1, P(no I) = 0.8, P(F | B, no I) = 0.7, P(M | B) = 0.9. The chance of “low battery, no interference, drop, alarm” is…", ["0.63", "2.5", "0.0504", "0.07"], 2, "0.1 × 0.8 × 0.7 × 0.9 = 0.0504.", ["That leaves out P(B) and P(no I).", "That adds the numbers; the chain rule multiplies.", null, "That leaves out P(no I) and P(M | B)."]]], "q2": [["P(B and F) = 0.075 and P(F) = 0.219. P(B | F) is…", ["0.0164", "0.342", "0.075", "0.219"], 1, "0.075 ÷ 0.219 ≈ 0.342.", ["That multiplies them.", null, "That is P(B and F), not given F.", "That is P(F)."]], ["Seeing the feed drop raised the chance of low battery from 0.1 to about…", ["0.1, it cannot change", "1", "0.9", "0.34"], 3, "The drop is evidence for both causes; the battery goes to 0.3425.", ["Evidence about an effect changes our belief about its causes.", "Interference could also explain the drop.", "That needs the motor alarm too.", null]]], "final": [["What does an arrow in a Bayesian network usually mean?", ["The two variables are equal", "The variables are independent", "Time order only", "A direct influence, often a cause, from parent to child"], 3, "Each node’s table gives its chance given its parents.", ["They can take different values.", "A missing arrow is what suggests independence.", "Time comes in Lesson 13; arrows here are influence.", null]], ["Why does a network need far fewer numbers than the full table?", ["Each node only needs a table given its parents, not every other variable", "It rounds them", "It ignores rare events", "It stores only yes answers"], 0, "8 numbers instead of 15 here; hundreds instead of billions for big networks.", [null, "No rounding happens.", "Rare events are kept.", "Each table covers yes and no."]], ["The chance of one complete story is…", ["the sum of the table entries", "the largest table entry", "the product of one entry from each node’s table", "always 1/16"], 2, "P(B) P(I) P(F | B, I) P(M | B).", ["Chances of joint events multiply.", "Every node takes part.", null, "Stories are not equally likely."]], ["After seeing the feed drop and the motor alarm, interference falls from 0.58 to 0.30. This is called…", ["overfitting", "explaining away", "a chain", "smoothing"], 1, "The battery explains the drop, so the other cause becomes less needed.", ["That is Lesson 9.", null, "This is a collider pattern, not a chain.", "Smoothing is about counts."]], ["In B → F ← I, before anything is observed, B and I are…", ["opposites", "always equal", "certain", "independent"], 3, "Two causes with no link between them are independent until their shared effect is seen.", ["Nothing forces them to be opposite.", "They can differ freely.", "Both are uncertain.", null]], ["In the fork F ← B → M, if B is known, F and M are…", ["still linked", "independent", "the same", "impossible"], 1, "Knowing the shared cause blocks the link between its effects.", ["The link ran only through B.", null, "They are different variables.", "Both can still happen."]], ["100 low-battery flights, 90 with the alarm. A counted estimate of P(M | B) is…", ["0.9", "0.09", "90", "0.1"], 0, "90 ÷ 100.", [null, "That divides by 1,000 flights.", "A probability cannot be 90.", "That is P(B)."]], ["Why use sampling for large networks?", ["It needs no network", "It is exact", "Adding up every story takes 2ⁿ steps, too many for big n", "It avoids probabilities"], 2, "Simulated flights give a close answer quickly; 100,000 give P(B | F) ≈ 0.34.", ["It follows the network’s arrows.", "It is approximate, though it gets close.", null, "It counts simulated outcomes, which are probabilities."]]]});
 </script>
@@ -190,7 +190,7 @@ const S=[
 ];
 function draw(st){
  const W=380,x0=30;let h=`<rect x="${x0}" y="20" width="${W}" height="34" rx="6" style="fill:var(--bg2);stroke:var(--line2)"/><text x="${x0+W/2}" y="42" text-anchor="middle" class="mut" style="font-size:12px">all flights</text>`;
- if(st>=2){const wB=W*0.1;h+=`<rect x="${x0}" y="20" width="${wB}" height="34" style="fill:var(--hot);opacity:.25"/><text x="${x0+wB/2}" y="72" text-anchor="middle" class="hot" style="font-size:11px">B 10%</text>`}
+ if(st>=2){const wB=W*0.1;h+=`<rect x="${x0}" y="20" width="${wB}" height="34" style="fill:var(--hot);opacity:.25"/><text x="${x0+wB/2}" y="72" text-anchor="middle" class="hot" style="font-size:12px">B 10%</text>`}
  if(st>=1){h+=`<text x="${x0}" y="104" class="mut" style="font-size:12px">flights where the feed drops:</text>`}
  if(st>=2){const s=W/0.219*0.075/1;h+=`<rect x="${x0}" y="114" width="${W*0.075/0.219}" height="40" style="fill:var(--hot);opacity:.85"/><text x="${x0+W*0.075/0.219/2}" y="139" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--bg)">0.075</text>`}
  if(st>=3){h+=`<rect x="${x0+W*0.075/0.219}" y="114" width="${W*0.144/0.219}" height="40" style="fill:var(--acc);opacity:.7"/><text x="${x0+W*0.075/0.219+W*0.144/0.219/2}" y="139" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--bg)">0.144</text>`}

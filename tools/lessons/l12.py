@@ -26,7 +26,7 @@ S.append(dict(id="graph", toc="The graph", h2="Draw the causes: a Bayesian netwo
    <circle cx="220" cy="130" r="26" style="fill:var(--bg2);stroke:var(--ink)"/><text x="220" y="135" text-anchor="middle" style="fill:var(--ink)">F</text>
    <circle cx="50" cy="130" r="26" style="fill:var(--bg2);stroke:var(--ink)"/><text x="50" y="135" text-anchor="middle" style="fill:var(--ink)">M</text></g>
    <g style="stroke:var(--ink);stroke-width:1.8" marker-end="url(#bnA)"><line x1="128" y1="59" x2="198" y2="114" marker-end="url(#bnA)"/><line x1="312" y1="59" x2="242" y2="114" marker-end="url(#bnA)"/><line x1="95" y1="62" x2="66" y2="106" marker-end="url(#bnA)"/></g>
-   <text x="220" y="166" text-anchor="middle" class="mut" style="font-size:11px">B low battery · I interference · F feed drops · M motor alarm</text>
+   <text x="220" y="166" text-anchor="middle" class="mut" style="font-size:12px">B low battery · I interference · F feed drops · M motor alarm</text>
   </svg>
   <p>Each node only needs a small table of its chance given its parents, a <a href="{G}conditional-probability-table">conditional probability table</a>. Here that is 1 + 1 + 4 + 2 = <b>8 numbers</b> instead of 15 for the full table. With 30 variables of at most 3 parents each, it is at most 240 numbers instead of a billion. The missing arrows carry the saving: no arrow from I to M says interference does not set off the motor alarm.</p>'''))
 
@@ -138,7 +138,7 @@ const S=[
 ];
 function draw(st){
  const W=380,x0=30;let h=`<rect x="${x0}" y="20" width="${W}" height="34" rx="6" style="fill:var(--bg2);stroke:var(--line2)"/><text x="${x0+W/2}" y="42" text-anchor="middle" class="mut" style="font-size:12px">all flights</text>`;
- if(st>=2){const wB=W*0.1;h+=`<rect x="${x0}" y="20" width="${wB}" height="34" style="fill:var(--hot);opacity:.25"/><text x="${x0+wB/2}" y="72" text-anchor="middle" class="hot" style="font-size:11px">B 10%</text>`}
+ if(st>=2){const wB=W*0.1;h+=`<rect x="${x0}" y="20" width="${wB}" height="34" style="fill:var(--hot);opacity:.25"/><text x="${x0+wB/2}" y="72" text-anchor="middle" class="hot" style="font-size:12px">B 10%</text>`}
  if(st>=1){h+=`<text x="${x0}" y="104" class="mut" style="font-size:12px">flights where the feed drops:</text>`}
  if(st>=2){const s=W/0.219*0.075/1;h+=`<rect x="${x0}" y="114" width="${W*0.075/0.219}" height="40" style="fill:var(--hot);opacity:.85"/><text x="${x0+W*0.075/0.219/2}" y="139" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--bg)">0.075</text>`}
  if(st>=3){h+=`<rect x="${x0+W*0.075/0.219}" y="114" width="${W*0.144/0.219}" height="40" style="fill:var(--acc);opacity:.7"/><text x="${x0+W*0.075/0.219+W*0.144/0.219/2}" y="139" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--bg)">0.144</text>`}

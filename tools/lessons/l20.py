@@ -180,7 +180,7 @@ function draw(){let h='';const n=24;
  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=-0.1+(i+0.5)*1.2/n,y=-0.1+(j+0.5)*1.2/n,v=fwd(net,[x,y])[1];
   h+=`<rect x="${P(x-0.6/n)-0.2}" y="${P(1-(y+0.6/n))-0.2}" width="${240*1.2/n+0.6}" height="${240*1.2/n+0.6}" style="fill:${v>0.5?'var(--acc)':'var(--hot)'};opacity:${(0.1+Math.abs(v-0.5)*0.7).toFixed(2)}"/>`}
  XX.forEach((x,i)=>{const y=fwd(net,x)[1],ok=(y>0.5)===(TT[i]===1);
-  h+=`<circle cx="${P(x[0])}" cy="${P(1-x[1])}" r="13" style="fill:${TT[i]?'var(--acc)':'var(--hot)'};stroke:${ok?'var(--bg)':'var(--ink)'};stroke-width:${ok?2:4}"/><text x="${P(x[0])}" y="${P(1-x[1])+4}" text-anchor="middle" style="font:700 11px var(--f-mono);fill:#fff">${y.toFixed(2)}</text>`});
+  h+=`<circle cx="${P(x[0])}" cy="${P(1-x[1])}" r="13" style="fill:${TT[i]?'var(--acc)':'var(--hot)'};stroke:${ok?'var(--bg)':'var(--ink)'};stroke-width:${ok?2:4}"/><text x="${P(x[0])}" y="${P(1-x[1])+4}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:#fff">${y.toFixed(2)}</text>`});
  $('bx').innerHTML=h;const [L,ok]=loss(net);
  $('bxres').innerHTML=`<div><span>Steps</span><b class="big">${steps}</b></div><div><span>Loss</span><b class="num">${L.toFixed(4)}</b></div><div><span>Corners right</span><b class="num">${ok} of 4</b></div>`}
 const run=k=>{for(let i=0;i<k;i++)step(net,lr);steps+=k;draw()};

@@ -136,8 +136,8 @@ const X=z=>30+(z+6)*28,Y=p=>190-p*165;
 function draw(){
  const z=+$('sz').value;$('szo').textContent=f(z,1);
  let h=`<line x1="30" y1="${Y(0.5)}" x2="366" y2="${Y(0.5)}" class="gr"/><line x1="${X(0)}" y1="20" x2="${X(0)}" y2="190" class="gr"/>`;
- [-6,-4,-2,0,2,4,6].forEach(v=>h+=`<text x="${X(v)}" y="208" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
- [0,0.5,1].forEach(v=>h+=`<text x="24" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
+ [-6,-4,-2,0,2,4,6].forEach(v=>h+=`<text x="${X(v)}" y="208" text-anchor="middle" class="mut" style="font-size:12px">${v}</text>`);
+ [0,0.5,1].forEach(v=>h+=`<text x="24" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:12px">${v}</text>`);
  let d='';for(let v=-6;v<=6.01;v+=0.1)d+=(d?'L':'M')+X(v).toFixed(1)+' '+Y(sg(v)).toFixed(1);
  h+=`<path d="${d}" fill="none" class="acc" stroke-width="3"/><line x1="${X(z)}" y1="190" x2="${X(z)}" y2="${Y(sg(z))}" class="hot" stroke-dasharray="4 3"/><line x1="30" y1="${Y(sg(z))}" x2="${X(z)}" y2="${Y(sg(z))}" class="hot" stroke-dasharray="4 3"/><circle cx="${X(z)}" cy="${Y(sg(z))}" r="7" class="fhot"/>`;
  svg.innerHTML=h;
@@ -179,12 +179,12 @@ let steps=0;
 function draw(){
  const w=+$('tw').value,b=+$('tb').value;$('two').textContent=f(w,2);$('tbo').textContent=f(b,1);
  let h=`<line x1="30" y1="${Y(0.5)}" x2="370" y2="${Y(0.5)}" class="gr" stroke-dasharray="4 4"/>`;
- [0,1,2,3,4,5,6].forEach(v=>h+=`<text x="${X(v)}" y="262" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
- [0,0.5,1].forEach(v=>h+=`<text x="24" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
- h+=`<text x="370" y="276" text-anchor="end" class="mut" style="font-size:11px">vibration mm/s</text><text x="34" y="30" class="mut" style="font-size:11px">chance of failure</text>`;
+ [0,1,2,3,4,5,6].forEach(v=>h+=`<text x="${X(v)}" y="262" text-anchor="middle" class="mut" style="font-size:12px">${v}</text>`);
+ [0,0.5,1].forEach(v=>h+=`<text x="24" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:12px">${v}</text>`);
+ h+=`<text x="370" y="276" text-anchor="end" class="mut" style="font-size:12px">vibration mm/s</text><text x="34" y="30" class="mut" style="font-size:12px">chance of failure</text>`;
  let d='';for(let v=0;v<=6.01;v+=0.05)d+=(d?'L':'M')+X(v).toFixed(1)+' '+Y(sg(w*v+b)).toFixed(1);
  h+=`<path d="${d}" fill="none" class="acc" stroke-width="3"/>`;
- if(Math.abs(w)>1e-6){const bx=-b/w;if(bx>=0&&bx<=6.2)h+=`<line x1="${X(bx)}" y1="30" x2="${X(bx)}" y2="240" class="hot" stroke-width="2"/><text x="${X(bx)+4}" y="48" class="hot" style="font-size:11px">boundary ${f(bx,2)}</text>`}
+ if(Math.abs(w)>1e-6){const bx=-b/w;if(bx>=0&&bx<=6.2)h+=`<line x1="${X(bx)}" y1="30" x2="${X(bx)}" y2="240" class="hot" stroke-width="2"/><text x="${X(bx)+4}" y="48" class="hot" style="font-size:12px">boundary ${f(bx,2)}</text>`}
  x.forEach((xi,i)=>{const p=sg(w*xi+b),ok=(p>=0.5)===(y[i]===1);h+=`<circle cx="${X(xi)}" cy="${Y(y[i])}" r="6" style="fill:${y[i]?'var(--hot)':'var(--bg)'};stroke:var(--ink);stroke-width:1.5"/>`;if(!ok)h+=`<circle cx="${X(xi)}" cy="${Y(y[i])}" r="10" fill="none" style="stroke:var(--bad)" stroke-width="2"/>`});
  svg.innerHTML=h;
  const right=x.filter((xi,i)=>(sg(w*xi+b)>=0.5)===(y[i]===1)).length;

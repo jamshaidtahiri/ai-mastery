@@ -134,10 +134,10 @@ const XS=[40,80,120,180,220,260,320,360,400],LV=[5,9,2,7,8,6,1,10,4],MN=[80,220,
 function tree(seen,mins,root,pruned,alpha,best){let h='';
  for(let k=0;k<3;k++){h+=`<line x1="220" y1="38" x2="${MN[k]}" y2="112" style="stroke:${best===k?'var(--hot)':'var(--line)'};stroke-width:${best===k?5:2}"/>`;
   for(let j=0;j<3;j++){const i=k*3+j;h+=`<line x1="${MN[k]}" y1="112" x2="${XS[i]}" y2="196" style="stroke:var(--line);stroke-width:2;opacity:${pruned.includes(i)?0.3:1}"/>`}}
- h+=`<rect x="196" y="16" width="48" height="34" rx="8" style="fill:var(--bg2);stroke:var(--ink)"/><text x="220" y="39" text-anchor="middle" style="font:700 14px var(--f-mono);fill:var(--ink)">${root}</text><text x="262" y="30" style="font:600 11px var(--f-body);fill:var(--mute)">MAX</text>`;
+ h+=`<rect x="196" y="16" width="48" height="34" rx="8" style="fill:var(--bg2);stroke:var(--ink)"/><text x="220" y="39" text-anchor="middle" style="font:700 14px var(--f-mono);fill:var(--ink)">${root}</text><text x="262" y="30" style="font:600 12px var(--f-body);fill:var(--mute)">MAX</text>`;
  if(alpha!==null)h+=`<text x="262" y="46" style="font:700 12px var(--f-mono);fill:var(--acc)">α = ${alpha}</text>`;
- for(let k=0;k<3;k++)h+=`<circle cx="${MN[k]}" cy="112" r="20" style="fill:var(--bg2);stroke:var(--ink)"/><text x="${MN[k]}" y="117" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--ink)">${mins[k]}</text><text x="${MN[k]-30}" y="100" style="font:600 11px var(--f-body);fill:var(--mute)">${NAMES[k]}</text>`;
- h+=`<text x="4" y="117" style="font:600 11px var(--f-body);fill:var(--mute)">MIN</text>`;
+ for(let k=0;k<3;k++)h+=`<circle cx="${MN[k]}" cy="112" r="20" style="fill:var(--bg2);stroke:var(--ink)"/><text x="${MN[k]}" y="117" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--ink)">${mins[k]}</text><text x="${MN[k]-30}" y="100" style="font:600 12px var(--f-body);fill:var(--mute)">${NAMES[k]}</text>`;
+ h+=`<text x="4" y="117" style="font:600 12px var(--f-body);fill:var(--mute)">MIN</text>`;
  for(let i=0;i<9;i++){const s=seen.includes(i),p=pruned.includes(i);h+=`<rect x="${XS[i]-15}" y="196" width="30" height="28" rx="6" style="fill:${p?'var(--bg)':s?'var(--hot)':'var(--bg2)'};opacity:${s?0.9:1};stroke:var(--line)"/><text x="${XS[i]}" y="215" text-anchor="middle" style="font:700 13px var(--f-mono);fill:${p?'var(--mute)':s?'#fff':'var(--ink)'};${p?'text-decoration:line-through':''}">${LV[i]}</text>`}
  return h}
 const SS=[

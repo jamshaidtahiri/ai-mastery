@@ -148,12 +148,12 @@ LOOPJS = r'''
 const EV=[['user stops talking',0,'var(--ink)'],['detector waits its hold time',200,'var(--acc)'],['recognise (Lesson 29)',201,'var(--hot)'],['decide the reply',201,'var(--hot)'],['synthesise 0.5 s of reply',207,'var(--hot)'],['first sound plays',207,'var(--ok)']];
 function draw(st){let h='';const x0=30,W=380,X=t=>x0+t/250*W;
  h+=`<line x1="${x0}" y1="190" x2="${x0+W}" y2="190" style="stroke:var(--line2);stroke-width:1.5"/>`;
- [0,50,100,150,200,250].forEach(t=>h+=`<text x="${X(t)}" y="208" text-anchor="middle" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${t}</text>`);
- h+=`<text x="${x0+W}" y="224" text-anchor="end" style="font:500 10.5px var(--f-body);fill:var(--mute)">ms after the end of speech</text>`;
+ [0,50,100,150,200,250].forEach(t=>h+=`<text x="${X(t)}" y="208" text-anchor="middle" style="font:500 12px var(--f-mono);fill:var(--mute)">${t}</text>`);
+ h+=`<text x="${x0+W}" y="224" text-anchor="end" style="font:500 12px var(--f-body);fill:var(--mute)">ms after the end of speech</text>`;
  EV.slice(0,st+1).forEach(([n,t,c],i)=>{const prev=i?EV[i-1][1]:0,y=20+i*28;
   if(t>prev)h+=`<rect x="${X(prev)}" y="${y-10}" width="${Math.max(2,X(t)-X(prev))}" height="14" rx="3" style="fill:${c};opacity:0.85"/>`;
   else h+=`<circle cx="${X(t)}" cy="${y-3}" r="5" style="fill:${c}"/>`;
-  h+=`<text x="${X(t)+8}" y="${y+1}" style="font:600 11px var(--f-body);fill:var(--ink)">${n}</text>`;
+  h+=`<text x="${X(t)+8}" y="${y+1}" style="font:600 12px var(--f-body);fill:var(--ink)">${n}</text>`;
   h+=`<line x1="${X(t)}" y1="${y+6}" x2="${X(t)}" y2="190" style="stroke:${c};stroke-dasharray:2 3;opacity:0.6"/>`});
  return h}
 const SS=[['The end of speech','The person stops. The loop does not know yet whether this is a pause or the end.','t = 0'],
@@ -173,11 +173,11 @@ $('vwpre').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=PRE[b.da
 function cur(){return {F:[+$('vwf1').value,+$('vwf2').value,F3],f0:+$('vwp').value}}
 function draw(){const {F,f0}=cur();$('vwf1o').textContent=F[0];$('vwf2o').textContent=F[1];$('vwpo').textContent=f0;
  const x0=40,W=460,y0=170,H=150,fmax=4000,X=f=>x0+f/fmax*W,dB=a=>20*Math.log10(a),Y=d=>y0-Math.max(0,Math.min(H,(d+40)/70*H));let h='';
- [0,1000,2000,3000,4000].forEach(f=>h+=`<line x1="${X(f)}" y1="${y0}" x2="${X(f)}" y2="${y0-H}" style="stroke:var(--line);stroke-width:0.6"/><text x="${X(f)}" y="${y0+14}" text-anchor="middle" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${f}</text>`);
- h+=`<text x="${x0+W}" y="${y0+28}" text-anchor="end" style="font:500 10.5px var(--f-body);fill:var(--mute)">Hz</text>`;
+ [0,1000,2000,3000,4000].forEach(f=>h+=`<line x1="${X(f)}" y1="${y0}" x2="${X(f)}" y2="${y0-H}" style="stroke:var(--line);stroke-width:0.6"/><text x="${X(f)}" y="${y0+14}" text-anchor="middle" style="font:500 12px var(--f-mono);fill:var(--mute)">${f}</text>`);
+ h+=`<text x="${x0+W}" y="${y0+28}" text-anchor="end" style="font:500 12px var(--f-body);fill:var(--mute)">Hz</text>`;
  for(let k=1;k*f0<=fmax;k++){const f=k*f0,d=dB(env(f,F)/k);h+=`<line x1="${X(f).toFixed(1)}" y1="${y0}" x2="${X(f).toFixed(1)}" y2="${Y(d).toFixed(1)}" style="stroke:var(--acc);stroke-width:1.6"/>`}
  let p='';for(let f=20;f<=fmax;f+=10)p+=(f===20?'M':'L')+X(f).toFixed(1)+' '+Y(dB(env(f,F))).toFixed(1);h+=`<path d="${p}" style="fill:none;stroke:var(--hot);stroke-width:2.4"/>`;
- F.forEach((Fi,i)=>h+=`<text x="${X(Fi)}" y="${y0-H-4}" text-anchor="middle" style="font:700 10.5px var(--f-mono);fill:var(--hot)">F${i+1}</text>`);
+ F.forEach((Fi,i)=>h+=`<text x="${X(Fi)}" y="${y0-H-4}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:var(--hot)">F${i+1}</text>`);
  $('vw').innerHTML=h;
  let best=null,bd=1e9;Object.entries(PRE).forEach(([k,p])=>{const d=Math.hypot((p[0]-F[0])/100,(p[1]-F[1])/300);if(d<bd){bd=d;best=k}});
  const loud=[];for(let k=1;k*f0<4000;k++)loud.push([k*f0,env(k*f0,F)/k]);loud.sort((a,b)=>b[1]-a[1]);

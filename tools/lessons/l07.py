@@ -141,9 +141,9 @@ const X=v=>40+v*55,Y=v=>270-v*0.8;
 const mse=(w,b)=>x.reduce((s,xi,i)=>s+(w*xi+b-y[i])**2,0)/5;
 function draw(){
  const w=+$('rw').value,b=+$('rb').value;$('rwo').textContent=w;$('rbo').textContent=b;
- let h='';[0,100,200,300].forEach(v=>h+=`<line x1="35" y1="${Y(v)}" x2="370" y2="${Y(v)}" class="gr"/><text x="30" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
- [0,1,2,3,4,5,6].forEach(v=>h+=`<text x="${X(v)}" y="290" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
- h+=`<text x="372" y="290" text-anchor="end" class="mut" style="font-size:11px">km</text><text x="40" y="14" class="mut" style="font-size:11px">rupees</text>`;
+ let h='';[0,100,200,300].forEach(v=>h+=`<line x1="35" y1="${Y(v)}" x2="370" y2="${Y(v)}" class="gr"/><text x="30" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:12px">${v}</text>`);
+ [0,1,2,3,4,5,6].forEach(v=>h+=`<text x="${X(v)}" y="290" text-anchor="middle" class="mut" style="font-size:12px">${v}</text>`);
+ h+=`<text x="372" y="290" text-anchor="end" class="mut" style="font-size:12px">km</text><text x="40" y="14" class="mut" style="font-size:12px">rupees</text>`;
  x.forEach((xi,i)=>{const p=w*xi+b,r=y[i]-p,s=Math.abs(Y(y[i])-Y(p));const left=r>0?X(xi):X(xi)-s;
   if(s>0.5)h+=`<rect x="${left}" y="${Math.min(Y(y[i]),Y(p))}" width="${s}" height="${s}" style="fill:var(--hot);opacity:.16;stroke:var(--hot);stroke-width:1"/>`;
   h+=`<line x1="${X(xi)}" y1="${Y(y[i])}" x2="${X(xi)}" y2="${Y(p)}" class="hot" stroke-width="1.5"/>`});
@@ -171,8 +171,8 @@ const S=[
 ];
 const X=v=>40+v*62,Y=v=>205-v*0.62;
 function draw(st){
- let h='';[0,100,200,300].forEach(v=>h+=`<line x1="35" y1="${Y(v)}" x2="420" y2="${Y(v)}" class="gr"/><text x="30" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
- [1,2,3,4,5].forEach(v=>h+=`<text x="${X(v)}" y="222" text-anchor="middle" class="mut" style="font-size:11px">${v} km</text>`);
+ let h='';[0,100,200,300].forEach(v=>h+=`<line x1="35" y1="${Y(v)}" x2="420" y2="${Y(v)}" class="gr"/><text x="30" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:12px">${v}</text>`);
+ [1,2,3,4,5].forEach(v=>h+=`<text x="${X(v)}" y="222" text-anchor="middle" class="mut" style="font-size:12px">${v} km</text>`);
  if(st>=1){h+=`<line x1="${X(3)}" y1="${Y(0)}" x2="${X(3)}" y2="${Y(320)}" class="hot" stroke-dasharray="4 4" opacity=".6"/><line x1="35" y1="${Y(186)}" x2="420" y2="${Y(186)}" class="hot" stroke-dasharray="4 4" opacity=".6"/><circle cx="${X(3)}" cy="${Y(186)}" r="6" class="fhot"/><text x="${X(3)+8}" y="${Y(186)-8}" class="hot" style="font-size:12px">(3, 186)</text>`}
  if(st>=2&&st<=4)x.forEach((xi,i)=>{h+=`<rect x="${Math.min(X(xi),X(3))}" y="${Math.min(Y(y[i]),Y(186))}" width="${Math.abs(X(xi)-X(3))}" height="${Math.abs(Y(y[i])-Y(186))}" style="fill:${dx[i]*dy[i]>0?'var(--acc)':'var(--hot)'};opacity:${st===3?0.18:0.07}"/>`});
  if(st>=5){const w=38;h+=`<line x1="${X(0.4)}" y1="${Y(w*0.4+72)}" x2="${X(6.1)}" y2="${Y(w*6.1+72)}" class="acc" stroke-width="3"/>`}
@@ -192,9 +192,9 @@ const X=v=>40+v*52,Y=v=>270-v*0.44;
 let deg=1;
 function draw(){
  const c=C[deg];let h='';
- [0,200,400,600].forEach(v=>h+=`<line x1="35" y1="${Y(v)}" x2="370" y2="${Y(v)}" class="gr"/><text x="30" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
- [0,1,2,3,4,5,6].forEach(v=>h+=`<text x="${X(v)}" y="290" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
- h+=`<text x="372" y="290" text-anchor="end" class="mut" style="font-size:11px">km</text><rect x="${X(5.15)}" y="20" width="${X(6.2)-X(5.15)}" height="250" style="fill:var(--hot);opacity:.07"/><text x="${X(5.7)}" y="34" text-anchor="middle" class="hot" style="font-size:11px">new trip</text>`;
+ [0,200,400,600].forEach(v=>h+=`<line x1="35" y1="${Y(v)}" x2="370" y2="${Y(v)}" class="gr"/><text x="30" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:12px">${v}</text>`);
+ [0,1,2,3,4,5,6].forEach(v=>h+=`<text x="${X(v)}" y="290" text-anchor="middle" class="mut" style="font-size:12px">${v}</text>`);
+ h+=`<text x="372" y="290" text-anchor="end" class="mut" style="font-size:12px">km</text><rect x="${X(5.15)}" y="20" width="${X(6.2)-X(5.15)}" height="250" style="fill:var(--hot);opacity:.07"/><text x="${X(5.7)}" y="34" text-anchor="middle" class="hot" style="font-size:12px">new trip</text>`;
  let d='';for(let v=0;v<=6.2;v+=0.05)d+=(d?'L':'M')+X(v).toFixed(1)+' '+Y(P(c,v)).toFixed(1);
  h+=`<path d="${d}" fill="none" class="acc" stroke-width="3"/>`;
  x.forEach((xi,i)=>h+=`<circle cx="${X(xi)}" cy="${Y(y[i])}" r="5" class="fink"/>`);

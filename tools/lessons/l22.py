@@ -137,7 +137,7 @@ const LINES=[['logits = model(xb)','forward: 32 pictures → 32 × 10 scores'],[
 function draw(st){let h='';LINES.forEach(([c,n],i)=>{const y=22+i*40,on=i===st-1,done=i<st-1;
  h+=`<rect x="6" y="${y-16}" width="428" height="32" rx="7" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:${on?'var(--hot)':'var(--line)'}"/>`;
  h+=`<text x="16" y="${y+4}" style="font:600 12.5px var(--f-mono);fill:${on||done||st===6?'var(--ink)':'var(--mute)'}">${i+1}  ${c}</text>`;
- if(on||done||st===6)h+=`<text x="428" y="${y+4}" text-anchor="end" style="font:500 11px var(--f-body);fill:var(--mute)">${n}</text>`});
+ if(on||done||st===6)h+=`<text x="428" y="${y+4}" text-anchor="end" style="font:500 12px var(--f-body);fill:var(--mute)">${n}</text>`});
  if(st===6)h+=`<text x="220" y="226" text-anchor="middle" style="font:700 13px var(--f-body);fill:var(--hot)">same batch again: loss 2.342 → 2.195</text>`;
  return h}
 const SS=[['The batch','32 shuffled pictures and their digits, e.g. 3, 1, 1, 7, 8, …','xb: (32, 64) · yb: (32,)'],
@@ -156,9 +156,9 @@ $('trrun').innerHTML=Object.keys(NAMES).map(k=>`<button data-k="${k}" aria-press
 $('trrun').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;$('trrun').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
 function panel(x0,title,ymax,ticks,series){const W=210,H=150,y0=40,X=e=>x0+e*W/30,Y=v=>y0+H-Math.min(v,ymax)/ymax*H;let h='';
  h+=`<text x="${x0}" y="24" style="font:700 13px var(--f-body);fill:var(--ink)">${title}</text>`;
- ticks.forEach(t=>{h+=`<line x1="${x0}" y1="${Y(t)}" x2="${x0+W}" y2="${Y(t)}" style="stroke:var(--line);stroke-width:${t?0.6:1.4}"/><text x="${x0-6}" y="${Y(t)+4}" text-anchor="end" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${t}</text>`});
- [0,10,20,30].forEach(e=>h+=`<text x="${X(e)}" y="${y0+H+16}" text-anchor="middle" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${e}</text>`);
- h+=`<text x="${x0+W}" y="${y0+H+30}" text-anchor="end" style="font:500 10.5px var(--f-body);fill:var(--mute)">epoch</text>`;
+ ticks.forEach(t=>{h+=`<line x1="${x0}" y1="${Y(t)}" x2="${x0+W}" y2="${Y(t)}" style="stroke:var(--line);stroke-width:${t?0.6:1.4}"/><text x="${x0-6}" y="${Y(t)+4}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--mute)">${t}</text>`});
+ [0,10,20,30].forEach(e=>h+=`<text x="${X(e)}" y="${y0+H+16}" text-anchor="middle" style="font:500 12px var(--f-mono);fill:var(--mute)">${e}</text>`);
+ h+=`<text x="${x0+W}" y="${y0+H+30}" text-anchor="end" style="font:500 12px var(--f-body);fill:var(--mute)">epoch</text>`;
  series.forEach(([vals,col,dash])=>{h+=`<path d="${vals.map((v,e)=>(e?'L':'M')+X(e).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" style="fill:none;stroke:${col};stroke-width:2.5;${dash?'stroke-dasharray:6 4':''}"/>`});
  return h}
 function draw(){const R=RUNS[cur];const tl=R.map(r=>r[0]),va=R.map(r=>r[1]),vl=R.map(r=>r[2]);

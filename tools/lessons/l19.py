@@ -176,8 +176,8 @@ $('acf').innerHTML=Object.keys(F).map(k=>`<button data-k="${k}" aria-pressed="${
 $('acf').querySelectorAll('button').forEach(b=>b.onclick=()=>{act=b.dataset.k;$('acf').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
 const fmt=v=>(Math.abs(v)<5e-4?0:v).toFixed(3);
 function draw(){const w=+$('acw').value,b=+$('acb').value;$('acwo').textContent=w;$('acbo').textContent=b;const [nm,f,d]=F[act];
- let h='';for(let gx=-4;gx<=4;gx++)h+=`<line x1="${X(gx)}" y1="${Y(-1.5)}" x2="${X(gx)}" y2="${Y(4.5)}" style="stroke:var(--line);stroke-width:${gx?0.6:1.4}"/><text x="${X(gx)}" y="${Y(-1.5)+16}" text-anchor="middle" style="font:500 11px var(--f-mono);fill:var(--mute)">${gx}</text>`;
- for(let gy=-1;gy<=4;gy++)h+=`<line x1="${X(-4)}" y1="${Y(gy)}" x2="${X(4)}" y2="${Y(gy)}" style="stroke:var(--line);stroke-width:${gy?0.6:1.4}"/><text x="${X(-4)-6}" y="${Y(gy)+4}" text-anchor="end" style="font:500 11px var(--f-mono);fill:var(--mute)">${gy}</text>`;
+ let h='';for(let gx=-4;gx<=4;gx++)h+=`<line x1="${X(gx)}" y1="${Y(-1.5)}" x2="${X(gx)}" y2="${Y(4.5)}" style="stroke:var(--line);stroke-width:${gx?0.6:1.4}"/><text x="${X(gx)}" y="${Y(-1.5)+16}" text-anchor="middle" style="font:500 12px var(--f-mono);fill:var(--mute)">${gx}</text>`;
+ for(let gy=-1;gy<=4;gy++)h+=`<line x1="${X(-4)}" y1="${Y(gy)}" x2="${X(4)}" y2="${Y(gy)}" style="stroke:var(--line);stroke-width:${gy?0.6:1.4}"/><text x="${X(-4)-6}" y="${Y(gy)+4}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--mute)">${gy}</text>`;
  const clip=v=>Math.max(-1.5,Math.min(4.5,v));let p='',q='';
  for(let i=0;i<=320;i++){const x=-4+i*8/320,z=w*x+b;p+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(clip(f(z))).toFixed(1);q+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(clip(w*d(z))).toFixed(1)}
  h+=`<path d="${q}" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:6 4"/><path d="${p}" style="fill:none;stroke:var(--hot);stroke-width:3"/>`;

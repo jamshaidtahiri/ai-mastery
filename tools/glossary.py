@@ -27,7 +27,7 @@ if "--extract" in sys.argv:
 
 terms = {t["id"]: t for t in json.load(open(DATA))}
 for f in sorted(os.listdir(os.path.join(HERE, "lessons"))):
-    if re.match(r"l\d\d\.py$", f):
+    if re.match(r"[lp]\d\d\.py$", f):
         mod = importlib.import_module("lessons." + f[:-3])
         for t in getattr(mod, "TERMS", []):
             t = dict(t); t["first"] = list(t["first"]) if t.get("first") else None

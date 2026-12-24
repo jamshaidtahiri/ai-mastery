@@ -1,0 +1,19 @@
+{
+ "_about": "Open-weight models named in Stage 6 onward. One place to update; lessons read it with lessonkit.models_table(). Every figure was read on the source page on the date in 'checked'. Nothing here was run on the course machine (it cannot reach Hugging Face).",
+ "qwen3-0.6b": {"name": "Qwen3-0.6B", "job": "the plain modern transformer to read, fine-tune and run", "licence": "Apache 2.0",
+   "facts": "28 layers, 16 query heads and 8 key-value heads of 128 numbers, width 1,024, vocabulary 151,936, context 32,768 tokens",
+   "file": "429 MB at 4-bit (Q4_0), 805 MB at 8-bit (Q8_0)", "checked": "2026-12-24",
+   "sources": ["https://huggingface.co/Qwen/Qwen3-0.6B-Base", "https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF", "https://github.com/rasbt/LLMs-from-scratch/blob/main/ch05/11_qwen3/standalone-qwen3.ipynb"]},
+ "qwen3.5-0.8b": {"name": "Qwen3.5-0.8B", "job": "a current small model with hybrid layers that also reads images", "licence": "Apache 2.0",
+   "facts": "24 layers in six groups of three Gated DeltaNet layers and one attention layer, context 262,144 tokens, thinks only when asked",
+   "file": "533 MB at 4-bit (Q4_K_M), 812 MB at 8-bit (Q8_0)", "checked": "2026-12-24",
+   "sources": ["https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF"]},
+ "gemma-4-e2b": {"name": "Gemma 4 E2B", "job": "a small-board example", "licence": "Apache 2.0",
+   "facts": "about 2 billion effective parameters; one tester reported 8 to 12 tokens a second on a Raspberry Pi 5 with 8 GB at 4-bit (a single report, method not described)",
+   "file": "not checked", "checked": "2026-12-24",
+   "sources": ["https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/", "https://dev.to/alanwest/gemma-4-runs-on-a-raspberry-pi-i-tested-it-56c5"]},
+ "paddleocr-vl-1.8": {"name": "PaddleOCR-VL-1.8", "job": "reading whole document pages", "licence": "Apache 2.0 (the card says the exact string awaits confirmation)",
+   "facts": "a layout model plus a 0.9-billion-parameter reader; text, tables, formulas and charts to Markdown or JSON; the scores on its card are the makers' own runs, and it gives no processor-only speed",
+   "file": "not checked", "checked": "2026-12-24",
+   "sources": ["https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"]}
+}

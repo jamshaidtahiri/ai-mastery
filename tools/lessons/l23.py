@@ -141,10 +141,10 @@ function quant(row){if(bits===32)return [row.slice(),0];const qm=2**(bits-1)-1,s
 function draw(){const r=+$('qrow').value;$('qrowo').textContent=r;const row=QW[r],[qr,s]=quant(row);
  const lim=Math.max(amax(row),bits===32?0:s*0.5)*1.08,X=i=>48+i*(300/63),Y=v=>115-v/lim*95;let h='';
  h+=`<line x1="44" y1="${Y(0)}" x2="352" y2="${Y(0)}" style="stroke:var(--line);stroke-width:1.4"/>`;
- [lim/1.08,-lim/1.08].forEach(v=>h+=`<text x="40" y="${Y(v)+4}" text-anchor="end" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${v.toFixed(2)}</text>`);
+ [lim/1.08,-lim/1.08].forEach(v=>h+=`<text x="40" y="${Y(v)+4}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--mute)">${v.toFixed(2)}</text>`);
  if(bits!==32){const qm=2**(bits-1)-1;for(let k=-qm;k<=qm;k++){const v=k*s;if(Math.abs(v)<=lim)h+=`<line x1="44" y1="${Y(v)}" x2="352" y2="${Y(v)}" style="stroke:var(--hot);stroke-width:0.6;opacity:0.35"/>`}}
  row.forEach((v,i)=>{h+=`<line x1="${X(i)}" y1="${Y(v)}" x2="${X(i)}" y2="${Y(qr[i])}" style="stroke:var(--mute);stroke-width:1"/><circle cx="${X(i)}" cy="${Y(v)}" r="3" style="fill:var(--mute)"/><circle cx="${X(i)}" cy="${Y(qr[i])}" r="3.2" style="fill:var(--hot)"/>`});
- h+=`<text x="198" y="226" text-anchor="middle" style="font:500 11px var(--f-body);fill:var(--mute)">grey: original · red: rounded · lines: allowed values</text>`;
+ h+=`<text x="198" y="226" text-anchor="middle" style="font:500 12px var(--f-body);fill:var(--mute)">grey: original · red: rounded · lines: allowed values</text>`;
  $('qv').innerHTML=h;
  const zeros=bits===32?0:qr.filter(v=>v===0).length,key=bits===32?'32':bits+mode,res=QR[key];
  let err=0,n=0;QW.forEach(rw=>{const [q]=quant(rw);rw.forEach((v,i)=>{err+=Math.abs(q[i]-v);n++})});

@@ -131,7 +131,7 @@ const W=[100,100,100,100,137.25,137.25,149.67],sc=440/250;
 const X=w=>30+(w-80)*2.6,Yp=v=>215-v*0.3;
 function draw(st){
  const w=W[st];let h='';
- for(let v=0;v<=600;v+=200)h+=`<line x1="20" y1="${Yp(v)}" x2="430" y2="${Yp(v)}" class="gr"/><text x="16" y="${Yp(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`;
+ for(let v=0;v<=600;v+=200)h+=`<line x1="20" y1="${Yp(v)}" x2="430" y2="${Yp(v)}" class="gr"/><text x="16" y="${Yp(v)+4}" text-anchor="end" class="mut" style="font-size:12px">${v}</text>`;
  h+=`<text x="430" y="240" text-anchor="end" class="mut" style="font-size:12px">bars: actual · dots: w × kg</text>`;
  k.forEach((kg,i)=>{const x=60+i*95;h+=`<rect x="${x}" y="${Yp(p[i])}" width="34" height="${215-Yp(p[i])}" rx="4" style="fill:var(--acc-soft)"/><text x="${x+17}" y="232" text-anchor="middle" class="mut">${kg} kg</text>`;
   if(st>=1){const pr=w*kg;h+=`<circle cx="${x+17}" cy="${Yp(pr)}" r="6" class="fhot"/>`;if(st>=1&&st<=3)h+=`<line x1="${x+17}" y1="${Yp(pr)}" x2="${x+17}" y2="${Yp(p[i])}" class="hot" stroke-width="2" stroke-dasharray="4 3"/>`;}});
@@ -182,8 +182,8 @@ function draw(){
  [5,20,60,150,400,1000,2500].forEach(c=>h+=`<path d="${ell(c)}" fill="none" style="stroke:var(--line2)"/>`);
  if(shown){[[run(0.02,0.9,60),'acc','momentum',1.5],[run(0.05,0,60),'hot','plain',3]].forEach(([P,c,n,sw])=>{h+=`<path d="${P.map((t,i)=>(i?'L':'M')+X(t[0]).toFixed(1)+' '+Y(t[1]).toFixed(1)).join('')}" fill="none" class="${c}" stroke-width="${sw}" opacity="${c==='acc'?0.7:1}"/>`;P.forEach(t=>h+=`<circle cx="${X(t[0])}" cy="${Y(t[1])}" r="2" class="f${c}"/>`)});}
  h+=`</g><circle cx="${X(148)}" cy="${Y(5)}" r="5" class="fink"/><circle cx="${X(100)}" cy="${Y(0)}" r="5" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
- [100,120,140,160,180].forEach(w=>h+=`<text x="${X(w)}" y="296" text-anchor="middle" class="mut" style="font-size:11px">${w}</text>`);
- [0,10,20,30].forEach(b=>h+=`<text x="16" y="${Y(b)+4}" text-anchor="end" class="mut" style="font-size:11px">${b}</text>`);
+ [100,120,140,160,180].forEach(w=>h+=`<text x="${X(w)}" y="296" text-anchor="middle" class="mut" style="font-size:12px">${w}</text>`);
+ [0,10,20,30].forEach(b=>h+=`<text x="16" y="${Y(b)+4}" text-anchor="end" class="mut" style="font-size:12px">${b}</text>`);
  h+=`<text x="372" y="16" text-anchor="end" class="mut" style="font-size:12px">w across · b up · ● best fit · ○ start</text>`;
  svg.innerHTML=h;
  if(shown){const a=run(0.05,0,60).pop(),m=run(0.02,0.9,60).pop();

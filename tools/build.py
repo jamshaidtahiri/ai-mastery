@@ -9,12 +9,21 @@ sys.path.insert(0, HERE)
 import lessonkit as K
 from answers import balance, check
 
-n = sys.argv[1].zfill(2)
-spec = importlib.import_module(f"lessons.l{n}")
+arg = sys.argv[1]
+paper = arg.startswith("p")                         # p31: the paper walk-through that goes with Lesson 31
+n = arg[1:].zfill(2) if paper else arg.zfill(2)
+spec = importlib.import_module(f"lessons.p{n}" if paper else f"lessons.l{n}")
 L = spec.LESSON
-L["quiz"] = balance(L["quiz"], seed=1000 + int(n))   # spread the right answers over A to D
+L["quiz"] = balance(L["quiz"], seed=(2000 if paper else 1000) + int(n))   # spread the right answers over A to D
 for p in check(L["quiz"]):
     sys.exit("answer spread: " + p)
+if paper:                                           # papers/<slug>/: same depth as lessons/<slug>/, no cheat sheet
+    L["kind"] = "paper"
+    out = os.path.join(ROOT, "papers", L["slug"]); os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "index.html"), "w").write(K.lesson_page(L))
+    L["nb_top"] = spec.NB_TOP
+    open(os.path.join(ROOT, "notebooks", L["notebook"]), "w").write(K.notebook(L, spec.NOTEBOOK))
+    sys.exit(print("built papers/" + L["slug"], "and", L["notebook"]))
 for key in ("prev", "next"):   # link a neighbour only once its page exists; otherwise show "coming next"
     v = L.get(key)
     if v and v[2] and not os.path.exists(os.path.normpath(os.path.join(ROOT, "lessons", L["slug"], v[2], "index.html"))):

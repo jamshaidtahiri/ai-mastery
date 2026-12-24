@@ -141,7 +141,7 @@ const S=[
 ];
 const W=[0.4,0.2,0.3,0.6,0.5,0.778],lab=['start','min 1','min 2 predicted','min 2','min 3 predicted','min 3'];
 function draw(st){
- let h='';for(let i=0;i<=st;i++){const x=20+i*70,hgt=W[i]*150,pred=i===2||i===4;h+=`<rect x="${x}" y="${180-hgt}" width="44" height="${hgt}" rx="5" style="fill:var(--hot);opacity:${pred?0.35:(i===st?1:0.7)}"/><text x="${x+22}" y="${172-hgt}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:var(--ink)">${W[i]}</text><text x="${x+22}" y="198" text-anchor="middle" class="mut" style="font-size:10px">${lab[i].split(' ').slice(0,2).join(' ')}</text>${pred?`<text x="${x+22}" y="210" text-anchor="middle" class="mut" style="font-size:10px">predicted</text>`:''}`}
+ let h='';for(let i=0;i<=st;i++){const x=20+i*70,hgt=W[i]*150,pred=i===2||i===4;h+=`<rect x="${x}" y="${180-hgt}" width="44" height="${hgt}" rx="5" style="fill:var(--hot);opacity:${pred?0.35:(i===st?1:0.7)}"/><text x="${x+22}" y="${172-hgt}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:var(--ink)">${W[i]}</text><text x="${x+22}" y="198" text-anchor="middle" class="mut" style="font-size:12px">${lab[i].split(' ').slice(0,2).join(' ')}</text>${pred?`<text x="${x+22}" y="210" text-anchor="middle" class="mut" style="font-size:12px">predicted</text>`:''}`}
  h+=`<line x1="14" y1="180" x2="430" y2="180" class="gr"/><text x="14" y="16" class="mut" style="font-size:12px">chance of wind</text>`;
  return h;
 }
@@ -155,14 +155,14 @@ function draw(){
  $('hmbtn').innerHTML=o.map((v,t)=>`<button data-t="${t}" class="${v?'pri':''}" aria-label="Minute ${t+1} reading">${t+1}: ${v?'high':'normal'}</button>`).join('');
  $('hmbtn').querySelectorAll('button').forEach(b=>b.onclick=()=>{o[+b.dataset.t]^=1;draw()});
  const fl=fwd(o),sm=smooth(o),vp=vit(o);
- let h=`<line x1="20" y1="190" x2="370" y2="190" class="gr"/><line x1="20" y1="${190-0.5*160}" x2="370" y2="${190-0.5*160}" class="gr" stroke-dasharray="4 4"/><text x="24" y="${186-0.5*160}" class="mut" style="font-size:10px">0.5</text>`;
+ let h=`<line x1="20" y1="190" x2="370" y2="190" class="gr"/><line x1="20" y1="${190-0.5*160}" x2="370" y2="${190-0.5*160}" class="gr" stroke-dasharray="4 4"/><text x="24" y="${186-0.5*160}" class="mut" style="font-size:12px">0.5</text>`;
  o.forEach((v,t)=>{const x=40+t*56;
   h+=`<rect x="${x}" y="${190-sm[t][1]*160}" width="34" height="${sm[t][1]*160}" rx="4" style="fill:var(--hot);opacity:.25"/>`;
   h+=`<rect x="${x+8}" y="${190-fl[t][1]*160}" width="18" height="${fl[t][1]*160}" rx="3" style="fill:var(--hot)"/>`;
-  h+=`<text x="${x+17}" y="${184-Math.max(fl[t][1],sm[t][1])*160}" text-anchor="middle" style="font:600 10px var(--f-mono);fill:var(--ink)">${fl[t][1].toFixed(2)}</text>`;
-  h+=`<text x="${x+17}" y="206" text-anchor="middle" class="mut" style="font-size:10px">${v?'high':'norm.'}</text>`;
+  h+=`<text x="${x+17}" y="${184-Math.max(fl[t][1],sm[t][1])*160}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--ink)">${fl[t][1].toFixed(2)}</text>`;
+  h+=`<text x="${x+17}" y="206" text-anchor="middle" class="mut" style="font-size:12px">${v?'high':'norm.'}</text>`;
   h+=`<circle cx="${x+17}" cy="232" r="8" style="fill:${vp[t]?'var(--acc)':'var(--bg)'};stroke:var(--acc);stroke-width:2"/>`});
- h+=`<text x="20" y="14" class="mut" style="font-size:11px">chance of wind each minute</text><text x="20" y="252" class="mut" style="font-size:10px">best path</text>`;
+ h+=`<text x="20" y="14" class="mut" style="font-size:12px">chance of wind each minute</text><text x="20" y="252" class="mut" style="font-size:12px">best path</text>`;
  svg.innerHTML=h;
  $('hmres').innerHTML=`<div><span>Filtered wind now (minute 6)</span><b class="big">${f(fl[5][1],3)}</b></div><div><span>Best path</span><b class="num">${vp.map(s=>s?'W':'C').join(' ')}</b></div><div><span>Smoothed wind at minute 4</span><b class="num">${f(sm[3][1],3)}</b></div>`;
 }

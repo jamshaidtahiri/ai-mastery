@@ -152,7 +152,7 @@ QUIZ = {
 }
 
 LSTM = r'''
-function draw(st){const box=(x,y,w,h,t,v,on)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:${on?'var(--hot)':'var(--line)'}"/><text x="${x+w/2}" y="${y+16}" text-anchor="middle" style="font:600 11px var(--f-body);fill:var(--mute)">${t}</text><text x="${x+w/2}" y="${y+34}" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--ink)">${v}</text>`;
+function draw(st){const box=(x,y,w,h,t,v,on)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:${on?'var(--hot)':'var(--line)'}"/><text x="${x+w/2}" y="${y+16}" text-anchor="middle" style="font:600 12px var(--f-body);fill:var(--mute)">${t}</text><text x="${x+w/2}" y="${y+34}" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--ink)">${v}</text>`;
  let h='';const V=[['old c','0.8',0],['forget f','σ(2) = 0.881',1],['input i','σ(0) = 0.5',2],['candidate g','tanh(1) = 0.762',2],['kept','0.881 × 0.8 = 0.705',3],['written','0.5 × 0.762 = 0.381',3],['new c','0.705 + 0.381 = 1.085',4],['output o','σ(1) = 0.731',5],['new h','0.731 × tanh(1.085) = 0.581',5]];
  const P=[[10,90],[10,20],[150,20],[290,20],[80,90],[220,90],[150,160],[290,160],[10,160]],W=[110,130,130,140,130,130,130,140,130];
  V.forEach(([t,v,s],k)=>{if(s<=st)h+=box(P[k][0],P[k][1],W[k],44,t,v,s===st)});
@@ -172,10 +172,10 @@ function rnnSlopes(w,T){let h=0;const hs=[];for(let t=1;t<=T;t++){h=Math.tanh(w*
 function draw(){const w=+$('mew').value,f=+$('mef').value;$('mewo').textContent=w.toFixed(2);$('mefo').textContent=f.toFixed(2);
  const T=30,r=rnnSlopes(w,T).map(v=>Math.abs(v)/Math.abs(rnnSlopes(w,T)[0])),l=[...Array(T)].map((_,k)=>Math.pow(f,k));
  const x0=56,y0=16,W=440,H=170,X=t=>x0+(t-1)*W/(T-1),Y=v=>y0+Math.min(H,Math.max(0,-Math.log10(Math.max(v,1e-12))/6*H));
- let h='';[0,1,2,3,4,5,6].forEach(k=>{const y=y0+k*H/6;h+=`<line x1="${x0}" y1="${y}" x2="${x0+W}" y2="${y}" style="stroke:var(--line);stroke-width:${k?0.6:1.2}"/><text x="${x0-6}" y="${y+4}" text-anchor="end" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${k?'10⁻'+'⁰¹²³⁴⁵⁶'[k]:'1'}</text>`});
- h+=`<line x1="${x0}" y1="${Y(0.01)}" x2="${x0+W}" y2="${Y(0.01)}" style="stroke:var(--mute);stroke-dasharray:4 4"/><text x="${x0+W}" y="${Y(0.01)-4}" text-anchor="end" style="font:500 10.5px var(--f-body);fill:var(--mute)">1% of the start</text>`;
- [1,10,20,30].forEach(t=>h+=`<text x="${X(t)}" y="${y0+H+16}" text-anchor="middle" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${t}</text>`);
- h+=`<text x="${x0+W}" y="${y0+H+30}" text-anchor="end" style="font:500 10.5px var(--f-body);fill:var(--mute)">step</text>`;
+ let h='';[0,1,2,3,4,5,6].forEach(k=>{const y=y0+k*H/6;h+=`<line x1="${x0}" y1="${y}" x2="${x0+W}" y2="${y}" style="stroke:var(--line);stroke-width:${k?0.6:1.2}"/><text x="${x0-6}" y="${y+4}" text-anchor="end" style="font:500 12px var(--f-mono);fill:var(--mute)">${k?'10⁻'+'⁰¹²³⁴⁵⁶'[k]:'1'}</text>`});
+ h+=`<line x1="${x0}" y1="${Y(0.01)}" x2="${x0+W}" y2="${Y(0.01)}" style="stroke:var(--mute);stroke-dasharray:4 4"/><text x="${x0+W}" y="${Y(0.01)-4}" text-anchor="end" style="font:500 12px var(--f-body);fill:var(--mute)">1% of the start</text>`;
+ [1,10,20,30].forEach(t=>h+=`<text x="${X(t)}" y="${y0+H+16}" text-anchor="middle" style="font:500 12px var(--f-mono);fill:var(--mute)">${t}</text>`);
+ h+=`<text x="${x0+W}" y="${y0+H+30}" text-anchor="end" style="font:500 12px var(--f-body);fill:var(--mute)">step</text>`;
  h+=`<path d="${r.map((v,k)=>(k?'L':'M')+X(k+1).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" style="fill:none;stroke:var(--hot);stroke-width:2.6"/>`;
  h+=`<path d="${l.map((v,k)=>(k?'L':'M')+X(k+1).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" style="fill:none;stroke:var(--acc);stroke-width:2.6"/>`;
  $('me').innerHTML=h;

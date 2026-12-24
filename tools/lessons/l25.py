@@ -160,7 +160,7 @@ function draw(st){const s=ST[st],sc=3;let h='';const ox=20,oy=16;
  h+=`<circle cx="${ox+44*sc*0.95}" cy="${oy+42*sc*0.95}" r="${16*sc*0.95}" style="fill:var(--line)"/><rect x="${ox+86*sc*0.95}" y="${oy+34*sc*0.95}" width="${22*sc*0.95}" height="${22*sc*0.95}" style="fill:var(--line)"/>`;
  B.forEach((b,i)=>{const k=s[i];if(k==='drop')return;const [n,x0,y0,x1,y1,p]=b;const X=v=>ox+v*sc*0.95,Y=v=>oy+(v-6)*sc*0.95;
   h+=`<rect x="${X(x0)}" y="${Y(y0)}" width="${(x1-x0)*sc*0.95}" height="${(y1-y0)*sc*0.95}" style="fill:none;stroke:${k==='keep'?'var(--hot)':'var(--acc)'};stroke-width:${k==='keep'?3:1.6};${k==='?'?'stroke-dasharray:5 3':''}"/>`;
-  h+=`<text x="${X(x0)+3}" y="${Y(y0)-3}" style="font:700 11px var(--f-mono);fill:${k==='keep'?'var(--hot)':'var(--acc)'}">${n} ${p}</text>`});
+  h+=`<text x="${X(x0)+3}" y="${Y(y0)-3}" style="font:700 12px var(--f-mono);fill:${k==='keep'?'var(--hot)':'var(--acc)'}">${n} ${p}</text>`});
  return h}
 const SS=[['The raw boxes','A, B and C all cover the round object; D covers the square one.','scores: A 0.92 · B 0.81 · D 0.77 · C 0.58'],
  ['Sort by score','Work from the most confident box down.','order: A, B, D, C'],
@@ -186,11 +186,11 @@ function draw(){const th=(+$('dtth').value)*0.05,sc=DS[si];$('dtthv').textConten
  h+=`<rect x="${ox}" y="${oy}" width="${32*z}" height="${32*z}" style="fill:none;stroke:var(--line)"/>`;
  sc.gt.forEach(g=>h+=`<rect x="${ox+g[0]*z}" y="${oy+g[1]*z}" width="${(g[2]-g[0])*z}" height="${(g[3]-g[1])*z}" style="fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 3"/>`);
  const d=shown(sc,th),s=score(d,sc.gt);
- d.forEach(p=>{const good=s.ok.includes(p);h+=`<rect x="${(ox+p[0]*z).toFixed(1)}" y="${(oy+p[1]*z).toFixed(1)}" width="${((p[2]-p[0])*z).toFixed(1)}" height="${((p[3]-p[1])*z).toFixed(1)}" style="fill:none;stroke:${good?'var(--hot)':'var(--acc)'};stroke-width:2.2"/><text x="${(ox+p[0]*z+2).toFixed(1)}" y="${(oy+p[1]*z+11).toFixed(1)}" style="font:700 10px var(--f-mono);fill:${good?'var(--hot)':'var(--acc)'}">${p[4]} ${p[5].toFixed(2)}</text>`});
+ d.forEach(p=>{const good=s.ok.includes(p);h+=`<rect x="${(ox+p[0]*z).toFixed(1)}" y="${(oy+p[1]*z).toFixed(1)}" width="${((p[2]-p[0])*z).toFixed(1)}" height="${((p[3]-p[1])*z).toFixed(1)}" style="fill:none;stroke:${good?'var(--hot)':'var(--acc)'};stroke-width:2.2"/><text x="${(ox+p[0]*z+2).toFixed(1)}" y="${(oy+p[1]*z+11).toFixed(1)}" style="font:700 12px var(--f-mono);fill:${good?'var(--hot)':'var(--acc)'}">${p[4]} ${p[5].toFixed(2)}</text>`});
  const lx=220;h+=`<text x="${lx}" y="30" style="font:700 12.5px var(--f-body);fill:var(--ink)">This scene</text>`;
  h+=`<text x="${lx}" y="52" style="font:500 12px var(--f-body);fill:var(--mute)">true digits: ${sc.gt.map(g=>g[4]).join(', ')}</text>`;
  h+=`<text x="${lx}" y="72" style="font:500 12px var(--f-body);fill:var(--hot)">hits: ${s.tp}</text><text x="${lx}" y="92" style="font:500 12px var(--f-body);fill:var(--acc)">false alarms: ${s.fp}</text><text x="${lx}" y="112" style="font:500 12px var(--f-body);fill:var(--mute)">missed: ${s.fn}</text>`;
- h+=`<text x="${lx}" y="148" style="font:500 11px var(--f-body);fill:var(--mute)">dashed: true box · red: hit · blue: false alarm</text>`;
+ h+=`<text x="${lx}" y="148" style="font:500 12px var(--f-body);fill:var(--mute)">dashed: true box · red: hit · blue: false alarm</text>`;
  $('dt').innerHTML=h;
  const row=DT.find(r=>Math.abs(r[0]-th)<1e-6&&r[1]===nmsOn),[_,__,tp,fp,fn]=row;
  $('dtres').innerHTML=`<div><span>Whole test set: hits · false alarms · missed</span><b class="num">${tp.toLocaleString('en')} · ${fp} · ${fn}</b></div><div><span>Precision</span><b class="num">${(100*tp/(tp+fp)).toFixed(1)}%</b></div><div><span>Recall</span><b class="num">${(100*tp/(tp+fn)).toFixed(1)}%</b></div>`}

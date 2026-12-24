@@ -174,7 +174,7 @@ const S=48,O=160,X=x=>O+x*S,Y=y=>O-y*S,iX=px=>(px-O)/S,iY=py=>(O-py)/S;
 let p=[2,1];
 function draw(){
  let h=`<defs><marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fhot"/></marker><marker id="gd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="facc"/></marker></defs>`;
- [1,2,4,6,9,12,16].forEach(c=>{h+=`<ellipse cx="${O}" cy="${O}" rx="${Math.sqrt(c)*S}" ry="${Math.sqrt(c/2)*S}" fill="none" class="gr" style="stroke:var(--line2)"/>`;if(c<=9)h+=`<text x="${O+Math.sqrt(c)*S+3}" y="${O-3}" class="mut" style="font-size:11px">${c}</text>`});
+ [1,2,4,6,9,12,16].forEach(c=>{h+=`<ellipse cx="${O}" cy="${O}" rx="${Math.sqrt(c)*S}" ry="${Math.sqrt(c/2)*S}" fill="none" class="gr" style="stroke:var(--line2)"/>`;if(c<=9)h+=`<text x="${O+Math.sqrt(c)*S+3}" y="${O-3}" class="mut" style="font-size:12px">${c}</text>`});
  h+=`<line x1="0" y1="${O}" x2="320" y2="${O}" class="ax" opacity=".5"/><line x1="${O}" y1="0" x2="${O}" y2="320" class="ax" opacity=".5"/>`;
  const g=[2*p[0],4*p[1]],k=0.18;
  h+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(p[0]+g[0]*k)}" y2="${Y(p[1]+g[1]*k)}" class="hot" stroke-width="3" marker-end="url(#ga)"/>`;

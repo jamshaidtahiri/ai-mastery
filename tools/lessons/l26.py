@@ -147,7 +147,7 @@ function draw(st){let h='';const show=[0,1,2,3,4,5,6,7,8].slice(0,[1,2,3,4,6,6,8
  if(st>=6)h+=`<path d="M ${POS[1][0]+50} ${POS[1][1]+10} L ${POS[6][0]-4} ${POS[6][1]+10}" style="stroke:var(--ok);stroke-width:2.4;stroke-dasharray:6 4;fill:none"/>`;
  [[0,1],[1,2],[2,3],[3,4],[4,6],[6,8]].forEach(([a,b])=>{if(show.includes(b)){const A=POS[a],B=POS[b];h+=`<path d="M ${A[0]+25} ${A[1]+24} L ${B[0]+25} ${B[1]-2}" style="stroke:var(--line2);stroke-width:1.6;fill:none"/>`}});
  [0,1,2,3,4,6,8].forEach(i=>{if(!show.includes(i))return;let b=BOX[i];if(i===4&&st>=5)b=BOX[5];if(i===6&&st>=7)b=BOX[7];const [n,c,s]=b,[x,y]=POS[i];const on=(i===[0,1,2,3,4,4,6,6,8,8][st]);
-  h+=`<rect x="${x}" y="${y}" width="50" height="22" rx="5" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:${on?'var(--hot)':'var(--line)'}"/><text x="${x+25}" y="${y+15}" text-anchor="middle" style="font:600 10.5px var(--f-mono);fill:var(--ink)">${c}×${s}×${s}</text><text x="${x+25}" y="${y-4}" text-anchor="middle" style="font:500 10px var(--f-body);fill:var(--mute)">${n}</text>`});
+  h+=`<rect x="${x}" y="${y}" width="50" height="22" rx="5" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:${on?'var(--hot)':'var(--line)'}"/><text x="${x+25}" y="${y+15}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--ink)">${c}×${s}×${s}</text><text x="${x+25}" y="${y-4}" text-anchor="middle" style="font:500 12px var(--f-body);fill:var(--mute)">${n}</text>`});
  if(st>=9)h+=`<text x="300" y="20" style="font:700 12px var(--f-body);fill:var(--hot)">argmax → 32 × 32 mask</text>`;
  return h}
 const SS=[['Input','One grey-scale scene.','1 channel × 32 × 32'],

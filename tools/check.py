@@ -45,7 +45,7 @@ def _l1_quiz(s):
     i = s.index('{', s.index('const Q ='))
     js = 'const Q=' + s[i:s.index('\n  };', i) + 4] + ';process.stdout.write(JSON.stringify(Q))'
     return _json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True).stdout)
-for p in sorted(_glob.glob(R + 'lessons/*/index.html')):
+for p in sorted(_glob.glob(R + 'lessons/*/index.html') + _glob.glob(R + 'papers/*/index.html')):
     s = open(p).read()
     m = re.search(r'AM\.quiz\((\{.*?\})\);\n', s, re.S)
     Q = _json.loads(m.group(1)) if m else (_l1_quiz(s) if 'const Q =' in s else None)

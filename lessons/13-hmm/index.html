@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=13">
-<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<link rel="stylesheet" href="../../assets/site.css?v=14">
+<link rel="stylesheet" href="../../assets/lesson.css?v=14">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../../assets/site.js?v=13"></script>
+<script defer src="../../assets/site.js?v=14"></script>
 </head>
 <body data-lesson="13-hmm" data-title="Lesson 13 · Hidden Markov models">
 <a class="skip" href="#main">Skip to content</a>
@@ -160,7 +160,7 @@ jupyter lab lesson-13-hmm.ipynb</code></pre></details>
 </section>
 </main>
 <footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 2, Lesson 13</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-13-hmm.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
-<script src="../../assets/lesson.js?v=13"></script>
+<script src="../../assets/lesson.js?v=14"></script>
 <script>
 AM.quiz({"q1": [["In a transition matrix, each row adds up to…", ["0", "it varies", "the number of states", "1"], 3, "From any state, the next minute must be in some state.", ["Chances of all next states cannot sum to 0.", "Every row of chances adds to exactly 1.", "Rows are chances, not counts.", null]], ["Calm stays calm 0.8, windy stays windy 0.7. In the long run, the share of windy minutes is…", ["0.3", "0.4", "0.5", "0.7"], 1, "0.2 ÷ (0.2 + 0.3) = 0.4: flow in equals flow out.", ["That is the chance of windy turning calm.", null, "That would need equal switching chances.", "That is the chance of staying windy."]]], "q2": [["After minute 1 the belief is calm 0.8, windy 0.2. Predicting minute 2 gives windy…", ["0.2", "0.56", "0.3", "0.7"], 2, "0.8 × 0.2 + 0.2 × 0.7 = 0.16 + 0.14 = 0.3.", ["That ignores the chance of calm turning windy.", "That adds the wrong pair of products.", null, "That is the chance of staying windy, not the prediction."]], ["Prediction calm 0.7, windy 0.3, then the reading is high. Before rescaling, the weights are…", ["0.14 and 0.21", "0.56 and 0.09", "0.7 and 0.3", "0.2 and 0.7"], 0, "0.7 × 0.2 = 0.14 and 0.3 × 0.7 = 0.21, which rescale to 0.4 and 0.6.", [null, "That uses the chances of a normal reading.", "That skips the update with the reading.", "Those are the emission chances alone."]]], "q3": [["Filtering at minute 4 says wind 0.35, yet the Viterbi path says windy at minute 4. Why?", ["Viterbi is wrong", "Viterbi picks the best whole sequence, which also uses the later readings", "Filtering is wrong", "The readings were changed"], 1, "The best path weighs every minute together; filtering only sees up to minute 4.", ["It matches a brute-force check of all 64 paths.", null, "Filtering correctly uses only the past.", "Both use the same readings."]], ["Smoothing differs from filtering because it…", ["only works live", "ignores the transitions", "uses the readings after time t as well", "picks one path"], 2, "Smoothing looks back from the end of the flight.", ["Filtering is the live one.", "Both use the transitions.", null, "That is Viterbi."]]], "final": [["The Markov property says the next state depends on…", ["the whole past", "only the current state", "the readings", "nothing"], 1, "The present is all you need to predict the next step.", ["That is what the property removes.", null, "Readings depend on states, not the other way round.", "It depends on the current state."]], ["An HMM is defined by…", ["start chances, a transition table and an emission table", "a single weight vector", "a decision tree", "k cluster centres"], 0, "Those three tables are the whole model.", [null, "That is a linear model.", "That is Lesson 10.", "That is Lesson 11."]], ["Filtering answers…", ["the long-run share of states", "the best whole path", "the chance of each hidden state now, given readings so far", "the emission table"], 2, "Live tracking from past readings.", ["That is the chain’s long-run mix.", "That is Viterbi.", null, "That is given, not answered."]], ["Each forward-algorithm step is…", ["sort then search", "add all paths one by one", "pick the maximum and stop", "predict with transitions, update with the reading, rescale"], 3, "Predict, update (Bayes’ rule), normalise.", ["No sorting is involved.", "That is the slow way it avoids.", "Max belongs to Viterbi.", null]], ["Viterbi differs from the forward algorithm by…", ["using the test set", "using no transitions", "using a max instead of a sum, and remembering the winners", "ignoring the start chances"], 2, "Max keeps the best path; back-pointers recover it.", ["No train-test split here.", "Transitions are central to both.", null, "Start chances matter to both."]], ["For 2 states and 100 minutes, the forward algorithm needs about…", ["400 multiplications", "2¹⁰⁰ steps", "2 steps", "100² steps"], 0, "About n × k² = 100 × 4.", [null, "That is checking every path.", "Each minute needs a few steps.", "It grows with k², not n²."]], ["When the hidden state is a smoothly varying position with bell-curve noise, the HMM loop becomes…", ["k-means", "PCA", "a decision tree", "the Kalman filter"], 3, "Same predict-update loop, with Gaussians instead of tables (Stage 8).", ["k-means has no time.", "PCA has no time.", "Trees have no hidden state.", null]], ["A reading of “normal” at minute 4, between windy minutes, makes filtering drop to 0.35 but smoothing say 0.55. What changed?", ["Smoothing used a different model", "Smoothing also used minutes 5 and 6, which were high", "Nothing, they should match", "Smoothing ignores the reading"], 1, "Later high readings suggest the wind continued through minute 4.", ["Same three tables.", null, "They answer different questions.", "It uses every reading."]]]});
 </script>
@@ -177,7 +177,7 @@ const S=[
 ];
 const W=[0.4,0.2,0.3,0.6,0.5,0.778],lab=['start','min 1','min 2 predicted','min 2','min 3 predicted','min 3'];
 function draw(st){
- let h='';for(let i=0;i<=st;i++){const x=20+i*70,hgt=W[i]*150,pred=i===2||i===4;h+=`<rect x="${x}" y="${180-hgt}" width="44" height="${hgt}" rx="5" style="fill:var(--hot);opacity:${pred?0.35:(i===st?1:0.7)}"/><text x="${x+22}" y="${172-hgt}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:var(--ink)">${W[i]}</text><text x="${x+22}" y="198" text-anchor="middle" class="mut" style="font-size:10px">${lab[i].split(' ').slice(0,2).join(' ')}</text>${pred?`<text x="${x+22}" y="210" text-anchor="middle" class="mut" style="font-size:10px">predicted</text>`:''}`}
+ let h='';for(let i=0;i<=st;i++){const x=20+i*70,hgt=W[i]*150,pred=i===2||i===4;h+=`<rect x="${x}" y="${180-hgt}" width="44" height="${hgt}" rx="5" style="fill:var(--hot);opacity:${pred?0.35:(i===st?1:0.7)}"/><text x="${x+22}" y="${172-hgt}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:var(--ink)">${W[i]}</text><text x="${x+22}" y="198" text-anchor="middle" class="mut" style="font-size:12px">${lab[i].split(' ').slice(0,2).join(' ')}</text>${pred?`<text x="${x+22}" y="210" text-anchor="middle" class="mut" style="font-size:12px">predicted</text>`:''}`}
  h+=`<line x1="14" y1="180" x2="430" y2="180" class="gr"/><text x="14" y="16" class="mut" style="font-size:12px">chance of wind</text>`;
  return h;
 }
@@ -205,14 +205,14 @@ function draw(){
  $('hmbtn').innerHTML=o.map((v,t)=>`<button data-t="${t}" class="${v?'pri':''}" aria-label="Minute ${t+1} reading">${t+1}: ${v?'high':'normal'}</button>`).join('');
  $('hmbtn').querySelectorAll('button').forEach(b=>b.onclick=()=>{o[+b.dataset.t]^=1;draw()});
  const fl=fwd(o),sm=smooth(o),vp=vit(o);
- let h=`<line x1="20" y1="190" x2="370" y2="190" class="gr"/><line x1="20" y1="${190-0.5*160}" x2="370" y2="${190-0.5*160}" class="gr" stroke-dasharray="4 4"/><text x="24" y="${186-0.5*160}" class="mut" style="font-size:10px">0.5</text>`;
+ let h=`<line x1="20" y1="190" x2="370" y2="190" class="gr"/><line x1="20" y1="${190-0.5*160}" x2="370" y2="${190-0.5*160}" class="gr" stroke-dasharray="4 4"/><text x="24" y="${186-0.5*160}" class="mut" style="font-size:12px">0.5</text>`;
  o.forEach((v,t)=>{const x=40+t*56;
   h+=`<rect x="${x}" y="${190-sm[t][1]*160}" width="34" height="${sm[t][1]*160}" rx="4" style="fill:var(--hot);opacity:.25"/>`;
   h+=`<rect x="${x+8}" y="${190-fl[t][1]*160}" width="18" height="${fl[t][1]*160}" rx="3" style="fill:var(--hot)"/>`;
-  h+=`<text x="${x+17}" y="${184-Math.max(fl[t][1],sm[t][1])*160}" text-anchor="middle" style="font:600 10px var(--f-mono);fill:var(--ink)">${fl[t][1].toFixed(2)}</text>`;
-  h+=`<text x="${x+17}" y="206" text-anchor="middle" class="mut" style="font-size:10px">${v?'high':'norm.'}</text>`;
+  h+=`<text x="${x+17}" y="${184-Math.max(fl[t][1],sm[t][1])*160}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--ink)">${fl[t][1].toFixed(2)}</text>`;
+  h+=`<text x="${x+17}" y="206" text-anchor="middle" class="mut" style="font-size:12px">${v?'high':'norm.'}</text>`;
   h+=`<circle cx="${x+17}" cy="232" r="8" style="fill:${vp[t]?'var(--acc)':'var(--bg)'};stroke:var(--acc);stroke-width:2"/>`});
- h+=`<text x="20" y="14" class="mut" style="font-size:11px">chance of wind each minute</text><text x="20" y="252" class="mut" style="font-size:10px">best path</text>`;
+ h+=`<text x="20" y="14" class="mut" style="font-size:12px">chance of wind each minute</text><text x="20" y="252" class="mut" style="font-size:12px">best path</text>`;
  svg.innerHTML=h;
  $('hmres').innerHTML=`<div><span>Filtered wind now (minute 6)</span><b class="big">${f(fl[5][1],3)}</b></div><div><span>Best path</span><b class="num">${vp.map(s=>s?'W':'C').join(' ')}</b></div><div><span>Smoothed wind at minute 4</span><b class="num">${f(sm[3][1],3)}</b></div>`;
 }

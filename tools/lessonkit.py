@@ -7,7 +7,7 @@ import html, json, re
 
 SITE = "https://jamshaidtahiri.github.io/ai-mastery/"
 REPO = "jamshaidtahiri/ai-mastery"
-VER = "13"   # asset cache version; bump with sed across *.html when site.css/site.js/lesson.* change
+VER = "14"   # asset cache version; bump with sed across *.html when site.css/site.js/lesson.* change
 
 LOGO = '''<svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg>'''
 MENU = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
@@ -72,6 +72,9 @@ def fold(kicker, title, body, h="h2"):
 
 def lesson_page(L):
     P = "../../"
+    paper = L.get("kind") == "paper"
+    who = "Paper walk-through" if paper else f'Lesson {L["num"]}'
+    unit = "walk-through" if paper else "lesson"
     nb = L["notebook"]
     secs = L["sections"]
     n_num = [s for s in secs if s.get("num", True)]
@@ -101,8 +104,8 @@ def lesson_page(L):
     ccls = "band" if qcls == "band plane" else "band plane"
     nfinal = len(L["quiz"]["final"])
     words = {8: "Eight", 9: "Nine", 10: "Ten", 7: "Seven", 6: "Six", 12: "Twelve"}.get(nfinal, str(nfinal))
-    quiz = (f'<section class="{qcls}" id="quiz">\n <div class="wrap">\n  <h2>Lesson quiz</h2>\n'
-            f'  <p>{words} questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>\n'
+    quiz = (f'<section class="{qcls}" id="quiz">\n <div class="wrap">\n  <h2>{"Paper quiz" if paper else "Lesson quiz"}</h2>\n'
+            f'  <p>{words} questions across the whole {unit}. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>\n'
             f'  {quizbox("final")}\n </div>\n</section>')
     pipl = L.get("pip", "jupyterlab numpy matplotlib ipywidgets")
     code = (f'<section class="{ccls}" id="code">\n <div class="wrap">\n  <h2>Code it in the notebook</h2>\n  <p>{L["nb_intro"]}</p>\n'
@@ -122,31 +125,32 @@ def lesson_page(L):
     prev = L.get("prev")
     nxt = L.get("next")
     pager = []
-    pager.append(f'<a href="cheatsheet/"><small>Revise</small><b>Lesson {L["num"]} cheat sheet</b><span>Everything on one printable page.</span></a>')
+    if not paper:
+        pager.append(f'<a href="cheatsheet/"><small>Revise</small><b>Lesson {L["num"]} cheat sheet</b><span>Everything on one printable page.</span></a>')
     if prev:
         pager.append(f'<a href="{prev[2]}"><small>Before this</small><b>{prev[0]}</b><span>{prev[1]}</span></a>')
     if nxt and nxt[2]:
-        pager.append(f'<a href="{nxt[2]}"><small>Next lesson</small><b>{nxt[0]}</b><span>{nxt[1]}</span></a>')
+        pager.append(f'<a href="{nxt[2]}"><small>{"Back to the lesson" if paper else "Next lesson"}</small><b>{nxt[0]}</b><span>{nxt[1]}</span></a>')
     elif nxt:
         pager.append(f'<div aria-disabled="true"><small>Coming next</small><b>{nxt[0]}</b><span>{nxt[1]}</span></div>')
-    nexts = (f'<section class="band lnext" id="next">\n <div class="wrap">\n  <h2>What next</h2>\n  <p>{L["next_text"]} See where this lesson leads on the <a href="{P}concept-map/#{L["concept"]}">concept map</a>.</p>\n'
-             f'  <p class="small"><b>Read beside this lesson:</b> {L["read"]}</p>\n'
-             f'  <p class="small" id="keyterms"><b>Words from this lesson:</b> {kt}</p>\n  <div class="am-pager">\n   ' + "\n   ".join(pager) + '\n  </div>\n </div>\n</section>')
+    nexts = (f'<section class="band lnext" id="next">\n <div class="wrap">\n  <h2>What next</h2>\n  <p>{L["next_text"]} See where this {unit} leads on the <a href="{P}concept-map/#{L["concept"]}">concept map</a>.</p>\n'
+             f'  <p class="small"><b>{"The paper itself" if paper else "Read beside this lesson"}:</b> {L["read"]}</p>\n'
+             f'  <p class="small" id="keyterms"><b>Words from this {unit}:</b> {kt}</p>\n  <div class="am-pager">\n   ' + "\n   ".join(pager) + '\n  </div>\n </div>\n</section>')
     crumbs = (f'<ol class="am-crumbs" aria-label="You are here"><li><a href="{P}">Home</a></li><li><a href="{P}#stage-{L["stage"]}">Stage {L["stage"]} · {L["stage_name"]}</a></li>'
-              f'<li aria-current="page">Lesson {L["num"]}</li></ol>')
+              f'<li aria-current="page">{who}</li></ol>')
     first = secs[0]["id"]
     header = (f'<header class="band lhead">\n <div class="wrap">\n  <div class="lh-main">\n  {crumbs}\n  <h1>{L["title"]}</h1>\n  <p class="lede">{L["lede"]}</p>\n'
-              f'  <p class="lmeta">Stage {L["stage"]} · Lesson {L["num"]} · about {L["minutes"]} minutes · {L["needs"]}</p>\n'
-              f'  <div class="acts"><a class="am-btn pri" id="am-resume" href="#{first}">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#{first}">Start from the beginning</a></div>\n'
-              f'  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="{colab(nb)}">notebook</a> · <a href="#quiz">jump to the quiz</a></p>\n  </div>\n'
+              f'  <p class="lmeta">Stage {L["stage"]} · {who} · about {L["minutes"]} minutes · {L["needs"]}</p>\n'
+              f'  <div class="acts"><a class="am-btn pri" id="am-resume" href="#{first}">{"Start reading" if paper else "Start the lesson"}</a><a class="am-btn" id="am-restart" hidden href="#{first}">Start from the beginning</a></div>\n'
+              f'  <p class="also">Also here: ' + ('' if paper else '<a href="cheatsheet/">one-page cheat sheet</a> · ') + f'<a href="{colab(nb)}">notebook</a> · <a href="#quiz">jump to the quiz</a></p>\n  </div>\n'
               f'  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">{len(n_num)} sections</span></div><ol>\n{route}\n</ol></aside>\n </div>\n</header>')
     quizjs = json.dumps(L["quiz"], ensure_ascii=False)
-    page = (head(P, f'Lesson {L["num"]} · {L["short"]}', L.get("css", ""))
-            + f'<body data-lesson="{L["slug"]}" data-title="Lesson {L["num"]} · {html.escape(L["short"])}">\n'
+    page = (head(P, f'{"Paper" if paper else "Lesson " + str(L["num"])} · {L["short"]}', L.get("css", ""))
+            + f'<body data-lesson="{L["slug"]}" data-title="{"Paper" if paper else "Lesson " + str(L["num"])} · {html.escape(L["short"])}">\n'
             + topbar(P, "Lessons", nb if L.get("browser", True) else None) + '\n\n<main id="main">\n' + header + '\n'
             + f'<nav class="am-toc" aria-label="Sections in this lesson"><ol>{toc}</ol></nav>\n\n'
             + "\n".join(body) + "\n" + quiz + "\n" + code + "\n" + nexts + "\n</main>\n"
-            + footer(P, f'From the dot product to Agentic AI · Stage {L["stage"]}, Lesson {L["num"]}', nb if L.get("browser", True) else None)
+            + footer(P, f'From the dot product to Agentic AI · Stage {L["stage"]}, ' + ('paper walk-through' if paper else f'Lesson {L["num"]}'), nb if L.get("browser", True) else None)
             + f'\n<script src="{P}assets/lesson.js?v={VER}"></script>\n<script>\nAM.quiz({quizjs});\n</script>\n'
             + "".join(f'<script>\n{{\n{js}\n}}\n</script>\n' for js in L.get("js", []))
             + '</body>\n</html>\n')
@@ -213,9 +217,10 @@ except ImportError:
 
 def notebook(L, cells):
     nb = L["notebook"]
-    top = (f'# Lesson {L["num"]}: {L["short"]} (Stage {L["stage"]})\n\n'
-           f'[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]({colab(nb)})\n\n'
-           f'**Lesson page:** [{L["short"]}]({SITE}lessons/{L["slug"]}/) on the course site, From the dot product to Agentic AI. '
+    paper = L.get("kind") == "paper"
+    top = ((f'# Paper walk-through: {L["short"]} (Stage {L["stage"]})\n\n' if paper else f'# Lesson {L["num"]}: {L["short"]} (Stage {L["stage"]})\n\n')
+           + f'[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]({colab(nb)})\n\n'
+           + (f'**Walk-through page:** [{L["short"]}]({SITE}papers/{L["slug"]}/) on the course site,' if paper else f'**Lesson page:** [{L["short"]}]({SITE}lessons/{L["slug"]}/) on the course site,') + f' From the dot product to Agentic AI. '
            f'The [concept map]({SITE}concept-map/) shows where this lesson leads.\n\n{L["nb_top"]}')
     setup_md = ('## 0. Setup\n\nColab and a local Jupyter already have what this notebook needs. In JupyterLite (Python running inside the browser) '
                 'the next cell installs the widget package first; elsewhere it does nothing.')
@@ -241,3 +246,15 @@ def _plain(q):
     """Quiz text for the notebook: strip HTML tags."""
     strip = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)) if isinstance(s, str) else s
     return [strip(q[0]), [strip(o) for o in q[1]], q[2], strip(q[3]), [strip(h) if h else None for h in q[4]]]
+
+
+def models_table(keys, intro=True):
+    """The shared model table (tools/models.json): name, job, licence, size, date checked. One edit updates every lesson."""
+    import os as _os
+    M = json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "models.json")))
+    rows = "".join(f'<tr><td><b>{M[k]["name"]}</b><br><span class="small">{M[k]["job"]}</span></td><td>{M[k]["licence"]}</td>'
+                   f'<td>{M[k]["facts"]}</td><td>{M[k]["file"]}</td><td>{M[k]["checked"]}</td></tr>' for k in keys)
+    lead = ('<p class="small">The open models this stage names. Figures were read on each model\'s own page on the date shown; models change every few months, so check before you download. '
+            'None of them was run on the course machine.</p>' if intro else '')
+    return (lead + '<div class="scroll-x"><table class="wtab"><thead><tr><th>model</th><th>licence</th><th>facts</th><th>file size</th><th>checked</th></tr></thead><tbody>'
+            + rows + '</tbody></table></div>')

@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=13">
-<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<link rel="stylesheet" href="../../assets/site.css?v=14">
+<link rel="stylesheet" href="../../assets/lesson.css?v=14">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../../assets/site.js?v=13"></script>
+<script defer src="../../assets/site.js?v=14"></script>
 </head>
 <body data-lesson="30-text-to-speech" data-title="Lesson 30 · Text-to-speech and a voice loop">
 <a class="skip" href="#main">Skip to content</a>
@@ -180,7 +180,7 @@ jupyter lab lesson-30-text-to-speech.ipynb</code></pre></details>
 </section>
 </main>
 <footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 5, Lesson 30</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-30-text-to-speech.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
-<script src="../../assets/lesson.js?v=13"></script>
+<script src="../../assets/lesson.js?v=14"></script>
 <script>
 AM.quiz({"q1": [["With a 120 Hz buzz, which harmonic lies nearest a formant at 730 Hz?", ["The 7th, at 730 Hz", "The 1st, at 120 Hz", "The 6th, at 720 Hz", "None"], 2, "6 × 120 = 720.", ["7 × 120 is 840.", "That is the fundamental.", null, "Every formant has a nearest harmonic."]], ["What makes the vowel in “see” different from the vowel in “father”?", ["The pitch of the buzz", "The formants, set by the shape of the mouth and tongue", "The loudness", "The speed"], 1, "The pitch is the buzz; the vowel is the filter.", ["The same pitch can say any vowel.", null, "Loudness changes neither.", "Speed changes length, not the vowel."]]], "q2": [["Why does turning a spectrogram back into sound need a vocoder?", ["The spectrogram keeps only strengths, not phases, which must be rebuilt", "The spectrogram is too small", "Speakers need it", "It is faster"], 0, "Phase is thrown away when the picture is made.", [null, "Size is not the issue.", "It is about the numbers, not the speaker.", "It is the slow part."]], ["Griffin-Lim’s error fell from 0.60 to 0.10 in 100 rounds. What did it cost for one second of audio on the course machine?", ["About 0.03 ms", "About 10 s", "About 1 ms", "About 0.2 s"], 3, "158 to 275 ms: fine for short replies, slow for long ones.", ["That is voice detection.", "Far less than that.", "That is the digit model.", null]]], "q3": [["Why do voice detectors keep “speaking” on for a while after the sound stops?", ["To save power", "So a short pause inside a sentence does not end the turn", "To measure loudness", "Because microphones lag"], 1, "With 500 ms the two words became one utterance.", ["It costs time, not power.", null, "Loudness is measured every frame.", "It is a choice, not a delay in the hardware."]], ["In the measured loop, what took the most time between the end of speech and the reply?", ["Recognition", "Text normalisation", "Waiting out the voice detector’s hold time", "Voice detection maths"], 2, "Hundreds of milliseconds of waiting against a few of computing.", ["About 1 ms.", "Microseconds.", null, "0.03 ms per second of audio."]]], "final": [["What are the four steps of text-to-speech, in order?", ["Vocoder, phonemes, text, spectrogram", "Phonemes, text, wave, spectrogram", "Normalise text, phonemes, acoustic model to spectrogram, vocoder to wave", "Spectrogram, vocoder, text, phonemes"], 2, "Text in, wave out.", ["That is backwards.", "The wave comes last.", null, "Text comes first."]], ["Why must “200 m” be normalised?", ["It is too short", "It need not be", "To translate it", "Numbers and units must be spelled out as words before they can be turned into sounds"], 3, "“two hundred metres”, read by context.", ["Length is not the issue.", "A phoneme step cannot read digits.", "It stays in English.", null]], ["What is a phoneme?", ["A sound unit of a language, such as the T and ER in “turn”", "A letter", "A word", "A formant"], 0, "Spelling and sound differ: “turn” has four letters and three phonemes.", [null, "Letters are spelling.", "Words contain several.", "Formants are resonances."]], ["In the source-filter model, what does the source provide?", ["The vowel", "A buzz from the vocal folds, rich in harmonics, which sets the pitch", "The words", "The formants"], 1, "The filter then shapes it.", ["That is the filter.", null, "Words need many sounds.", "Those are the filter’s resonances."]], ["What does Griffin-Lim do?", ["Removes noise", "Detects voices", "Rebuilds the missing phase by repeatedly converting between wave and spectrogram", "Normalises text"], 2, "A classic vocoder.", ["It does not denoise.", "That is voice detection.", null, "That is step 1."]], ["What does a hold time of 500 ms cost, compared with 200 ms?", ["Nothing", "Memory", "Accuracy", "About 300 ms more waiting before the reply, in return for not splitting a sentence at a short pause"], 3, "Decided 490 ms after the end instead of 190 ms.", ["It costs time.", "Memory is unchanged.", "It is about timing.", null]], ["Why read a voice model’s card before shipping an open neural voice?", ["For its speed", "Each voice carries its own licence from its training recordings, and copying a real voice needs consent", "For the colour", "It is not needed"], 1, "Code and voice licences can differ.", ["Speed is measured, not licensed.", null, "There is no colour.", "Licences matter."]], ["All the measured pieces ran far faster than speech. What still limits a small board?", ["Bigger neural recognisers and voices, which cost much more and must be measured on the board", "Nothing", "The microphone", "Text normalisation"], 0, "The hand-built pieces are a floor, not a forecast.", [null, "Real models are heavier.", "The microphone is fast.", "It is cheap."]]]});
 </script>
@@ -190,12 +190,12 @@ AM.quiz({"q1": [["With a 120 Hz buzz, which harmonic lies nearest a formant at 7
 const EV=[['user stops talking',0,'var(--ink)'],['detector waits its hold time',200,'var(--acc)'],['recognise (Lesson 29)',201,'var(--hot)'],['decide the reply',201,'var(--hot)'],['synthesise 0.5 s of reply',207,'var(--hot)'],['first sound plays',207,'var(--ok)']];
 function draw(st){let h='';const x0=30,W=380,X=t=>x0+t/250*W;
  h+=`<line x1="${x0}" y1="190" x2="${x0+W}" y2="190" style="stroke:var(--line2);stroke-width:1.5"/>`;
- [0,50,100,150,200,250].forEach(t=>h+=`<text x="${X(t)}" y="208" text-anchor="middle" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${t}</text>`);
- h+=`<text x="${x0+W}" y="224" text-anchor="end" style="font:500 10.5px var(--f-body);fill:var(--mute)">ms after the end of speech</text>`;
+ [0,50,100,150,200,250].forEach(t=>h+=`<text x="${X(t)}" y="208" text-anchor="middle" style="font:500 12px var(--f-mono);fill:var(--mute)">${t}</text>`);
+ h+=`<text x="${x0+W}" y="224" text-anchor="end" style="font:500 12px var(--f-body);fill:var(--mute)">ms after the end of speech</text>`;
  EV.slice(0,st+1).forEach(([n,t,c],i)=>{const prev=i?EV[i-1][1]:0,y=20+i*28;
   if(t>prev)h+=`<rect x="${X(prev)}" y="${y-10}" width="${Math.max(2,X(t)-X(prev))}" height="14" rx="3" style="fill:${c};opacity:0.85"/>`;
   else h+=`<circle cx="${X(t)}" cy="${y-3}" r="5" style="fill:${c}"/>`;
-  h+=`<text x="${X(t)+8}" y="${y+1}" style="font:600 11px var(--f-body);fill:var(--ink)">${n}</text>`;
+  h+=`<text x="${X(t)+8}" y="${y+1}" style="font:600 12px var(--f-body);fill:var(--ink)">${n}</text>`;
   h+=`<line x1="${X(t)}" y1="${y+6}" x2="${X(t)}" y2="190" style="stroke:${c};stroke-dasharray:2 3;opacity:0.6"/>`});
  return h}
 const SS=[['The end of speech','The person stops. The loop does not know yet whether this is a pause or the end.','t = 0'],
@@ -218,11 +218,11 @@ $('vwpre').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=PRE[b.da
 function cur(){return {F:[+$('vwf1').value,+$('vwf2').value,F3],f0:+$('vwp').value}}
 function draw(){const {F,f0}=cur();$('vwf1o').textContent=F[0];$('vwf2o').textContent=F[1];$('vwpo').textContent=f0;
  const x0=40,W=460,y0=170,H=150,fmax=4000,X=f=>x0+f/fmax*W,dB=a=>20*Math.log10(a),Y=d=>y0-Math.max(0,Math.min(H,(d+40)/70*H));let h='';
- [0,1000,2000,3000,4000].forEach(f=>h+=`<line x1="${X(f)}" y1="${y0}" x2="${X(f)}" y2="${y0-H}" style="stroke:var(--line);stroke-width:0.6"/><text x="${X(f)}" y="${y0+14}" text-anchor="middle" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${f}</text>`);
- h+=`<text x="${x0+W}" y="${y0+28}" text-anchor="end" style="font:500 10.5px var(--f-body);fill:var(--mute)">Hz</text>`;
+ [0,1000,2000,3000,4000].forEach(f=>h+=`<line x1="${X(f)}" y1="${y0}" x2="${X(f)}" y2="${y0-H}" style="stroke:var(--line);stroke-width:0.6"/><text x="${X(f)}" y="${y0+14}" text-anchor="middle" style="font:500 12px var(--f-mono);fill:var(--mute)">${f}</text>`);
+ h+=`<text x="${x0+W}" y="${y0+28}" text-anchor="end" style="font:500 12px var(--f-body);fill:var(--mute)">Hz</text>`;
  for(let k=1;k*f0<=fmax;k++){const f=k*f0,d=dB(env(f,F)/k);h+=`<line x1="${X(f).toFixed(1)}" y1="${y0}" x2="${X(f).toFixed(1)}" y2="${Y(d).toFixed(1)}" style="stroke:var(--acc);stroke-width:1.6"/>`}
  let p='';for(let f=20;f<=fmax;f+=10)p+=(f===20?'M':'L')+X(f).toFixed(1)+' '+Y(dB(env(f,F))).toFixed(1);h+=`<path d="${p}" style="fill:none;stroke:var(--hot);stroke-width:2.4"/>`;
- F.forEach((Fi,i)=>h+=`<text x="${X(Fi)}" y="${y0-H-4}" text-anchor="middle" style="font:700 10.5px var(--f-mono);fill:var(--hot)">F${i+1}</text>`);
+ F.forEach((Fi,i)=>h+=`<text x="${X(Fi)}" y="${y0-H-4}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:var(--hot)">F${i+1}</text>`);
  $('vw').innerHTML=h;
  let best=null,bd=1e9;Object.entries(PRE).forEach(([k,p])=>{const d=Math.hypot((p[0]-F[0])/100,(p[1]-F[1])/300);if(d<bd){bd=d;best=k}});
  const loud=[];for(let k=1;k*f0<4000;k++)loud.push([k*f0,env(k*f0,F)/k]);loud.sort((a,b)=>b[1]-a[1]);

@@ -8,15 +8,15 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=13">
+<link rel="stylesheet" href="../assets/site.css?v=14">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../assets/site.js?v=13"></script>
+<script defer src="../assets/site.js?v=14"></script>
 <style>
 a{color:inherit}
 .scroll{overflow-x:auto}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
 header{padding:clamp(28px,5vw,56px) 0 22px}
-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:end}
 h1{margin:0 0 12px}
 header p{margin:0;color:var(--sl);max-width:62ch}
 .ring{margin:0;width:min(100%,300px);justify-self:end;text-align:center}
@@ -266,7 +266,7 @@ E.forEach(([a,b])=>{const A=by[a],B=by[b],k=a+'>'+b,th=TE.has(k);let d;
  h+=`<path class="e${th?' th':''}" data-k="${k}" d="${d}" marker-end="url(#m${th?'t':'b'})"/>`});
 h+='</g><g id="nodes">';
 Object.values(by).forEach(o=>{const lines=o.label.split('\n'),cls=['n',TH.has(o.id)?'th':'',o.st].join(' ');
- h+=`<g class="${cls}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(name(o.id))}, stage ${o.s}${o.st?', '+o.st:''}"><rect x="${o.x-NW/2}" y="${o.y-NH/2}" width="${NW}" height="${NH}" rx="8"/>`+
+ h+=`<g class="${cls}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(name(o.id))}, stage ${o.s}${o.st==='done'?', lesson ready':''}"><rect x="${o.x-NW/2}" y="${o.y-NH/2}" width="${NW}" height="${NH}" rx="8"/>`+
  lines.map((l,i)=>`<text x="${o.x}" y="${o.y+5+(i-(lines.length-1)/2)*15}" text-anchor="middle">${esc(l)}</text>`).join('')+
  (o.st==='done'?`<g class="badge"><circle cx="${o.x+NW/2-4}" cy="${o.y-NH/2+4}" r="9"/><text x="${o.x+NW/2-4}" y="${o.y-NH/2+8}" text-anchor="middle">✓</text></g>`:'')+'</g>'});
 svg.innerHTML=h+'</g>';

@@ -125,9 +125,9 @@ function draw(){
  const d=+$('td').value;$('tdo').textContent=d;const L=D.depth[d];
  let h='';
  L.leaves.forEach(b=>{const x0=X(b[0]),x1=X(b[1]),y0=Y(b[3]),y1=Y(b[2]);h+=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" style="fill:${b[4]?'var(--acc)':'var(--hot)'};opacity:.14;stroke:var(--line2)"/>`});
- [0,10,20,30,40].forEach(v=>h+=`<text x="${X(v)}" y="308" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
- [-5,10,25,40].forEach(v=>h+=`<text x="34" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
- h+=`<text x="368" y="318" text-anchor="end" class="mut" style="font-size:11px">wind km/h</text><text x="44" y="12" class="mut" style="font-size:11px">temperature °C</text>`;
+ [0,10,20,30,40].forEach(v=>h+=`<text x="${X(v)}" y="308" text-anchor="middle" class="mut" style="font-size:12px">${v}</text>`);
+ [-5,10,25,40].forEach(v=>h+=`<text x="34" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:12px">${v}</text>`);
+ h+=`<text x="368" y="318" text-anchor="end" class="mut" style="font-size:12px">wind km/h</text><text x="44" y="12" class="mut" style="font-size:12px">temperature °C</text>`;
  D.wind.forEach((w,i)=>{const tr=i<D.ntr,col=D.y[i]?'var(--acc)':'var(--hot)';h+=tr?`<circle cx="${X(w)}" cy="${Y(D.temp[i])}" r="3.6" style="fill:${col}"/>`:`<circle cx="${X(w)}" cy="${Y(D.temp[i])}" r="3.6" style="fill:var(--bg);stroke:${col};stroke-width:1.6"/>`});
  $('tm').innerHTML=h;
  $('tdres').innerHTML=`<div><span>Leaves (boxes)</span><b class="big">${L.leaves.length}</b></div><div><span>Training accuracy</span><b class="num">${f(L.tr*100,1)}%</b></div><div><span>Validation accuracy</span><b class="num">${f(L.va*100,1)}%</b></div>`;
@@ -167,8 +167,8 @@ const S=[
 ];
 const X=v=>50+v*62,Yv=v=>200-(v-80)*0.85;
 function draw(st){
- let h='';[100,150,200,250].forEach(v=>h+=`<line x1="45" y1="${Yv(v)}" x2="420" y2="${Yv(v)}" class="gr"/><text x="40" y="${Yv(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
- x.forEach(v=>h+=`<text x="${X(v)}" y="216" text-anchor="middle" class="mut" style="font-size:11px">${v} km</text>`);
+ let h='';[100,150,200,250].forEach(v=>h+=`<line x1="45" y1="${Yv(v)}" x2="420" y2="${Yv(v)}" class="gr"/><text x="40" y="${Yv(v)+4}" text-anchor="end" class="mut" style="font-size:12px">${v}</text>`);
+ x.forEach(v=>h+=`<text x="${X(v)}" y="216" text-anchor="middle" class="mut" style="font-size:12px">${v} km</text>`);
  const p=P[st];
  x.forEach((v,i)=>{h+=`<line x1="${X(v)}" y1="${Yv(y[i])}" x2="${X(v)}" y2="${Yv(p[i])}" class="hot" stroke-width="2"/>`;h+=`<line x1="${X(v)-22}" y1="${Yv(p[i])}" x2="${X(v)+22}" y2="${Yv(p[i])}" class="acc" stroke-width="4"/>`;h+=`<circle cx="${X(v)}" cy="${Yv(y[i])}" r="5" class="fink"/>`});
  h+=`<text x="50" y="18" class="mut" style="font-size:12px">dots: real charges · bars: model after ${st} round${st===1?'':'s'} · red: residuals</text>`;
