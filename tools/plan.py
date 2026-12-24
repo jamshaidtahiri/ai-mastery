@@ -137,6 +137,7 @@ STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic
 # Lessons whose notebook in Drive is older than the one in the repo. The user is asked once,
 # for the whole list, before new copies go up and the old ones go to Drive's bin.
 DRIVE_REFRESH = [
+    (list(range(1, 31)), 'Dec 24', 'Your turn exercises in every notebook (two or three each, with a check and a folded answer); Lessons 1, 3 and 7 say “your motorbike”; Lesson 25 adds RF-DETR and Lesson 29 Moonshine', 'not asked yet'),
     ([28], "Dec 24", "causal self-attention example now divides scores by the square root of d, as the formula says (step 3 keeps 0.503, not 0.576), the worked example’s output reads (7.02, 2.98), and a note on the browser clock", "not asked yet"),
     ([30], "Dec 24", "a note that the browser clock counts in 0.1 ms steps", "not asked yet"),
     (list(range(2, 31)), "Dec 24", "quiz cells show each option in full beside its letter button, and every quiz rewritten so the right option is no longer the longest (right answers and their letters unchanged); Lesson 26 also says the local model is two 3 × 3 convolutions and a 1 × 1, and Lessons 25, 27 and 29 carry the corrected wording from the Stage 5 check", "not asked yet"),

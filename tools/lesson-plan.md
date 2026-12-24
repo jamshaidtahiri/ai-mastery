@@ -161,16 +161,16 @@ Progress: 38 of 87 lessons live.
 
 ## Optional stage projects
 
-One small build at the end of each stage, an hour or two, unmarked, that reuses the stage and feeds agentRAG. Built from Stage 6 on as each stage is written, then added to Stages 1 to 5. Stage 13 is itself the project.
+One small build at the end of each stage, an hour or two, unmarked, that reuses the stage and feeds agentRAG. Stages 1 to 6 are live; each later stage gets its project when the stage is written. Stage 13 is itself the project.
 
 | Stage | Project | What you build | Status |
 |---|---|---|---|
-| 1 | A tiny search by hand | rank ten short notes against a question by the cosine of their word counts, in NumPy, and see which words decide the order | planned |
-| 2 | Sort your own messages | label 100 short messages of your own, train a logistic-regression classifier, and report precision and recall on ones it never saw | planned |
-| 3 | Plan a delivery round | an A* route over a small map, then a planner that orders three pickups for one drone | planned |
-| 4 | A digit reader on a tight budget | train a small network, store it in int8, and measure its size, speed and accuracy against the float version | planned |
-| 5 | An offline voice command box | recognise five spoken commands and answer each one out loud, with no internet | planned |
-| 6 | An offline chat program with a fixed answer form | a small open-weight model that runs on your machine and always answers in a fixed form your code can check | planned |
+| 1 | A tiny search by hand | rank ten short notes against a question by the cosine of their word counts, in NumPy, and see which words decide the order | live |
+| 2 | Sort your own messages | label 100 short messages of your own, train a logistic-regression classifier, and report precision and recall on ones it never saw | live |
+| 3 | Plan a delivery round | an A* route over a small map, then a planner that orders three pickups for one drone | live |
+| 4 | A digit reader on a tight budget | train a small network, store it in int8, and measure its size, speed and accuracy against the float version | live |
+| 5 | An offline voice command box | recognise five spoken commands and answer each one out loud, with no internet | live |
+| 6 | An offline chat program with a fixed answer form | a small open-weight model that runs on your machine and always answers in a fixed form your code can check | live |
 | 7 | Teach a model with a reward you can check | a grid-world drone that learns to land with Q-learning, then a tiny reward-checked run on arithmetic | planned |
 | 8 | Hold a simulated drone at a height | a PID loop fed by a Kalman filter, tested in simulation with noisy sensors | planned |
 | 9 | Search over your own ten documents | chunk, embed and index ten of your own files, then measure recall at 5 on questions you write | planned |
@@ -215,6 +215,7 @@ Notebooks already in Drive that were corrected later in the repo. The list is pu
 
 | Lessons | Changed | What changed | Your answer |
 |---|---|---|---|
+| 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 | Dec 24 | Your turn exercises in every notebook (two or three each, with a check and a folded answer); Lessons 1, 3 and 7 say “your motorbike”; Lesson 25 adds RF-DETR and Lesson 29 Moonshine | not asked yet |
 | 28 | Dec 24 | causal self-attention example now divides scores by the square root of d, as the formula says (step 3 keeps 0.503, not 0.576), the worked example’s output reads (7.02, 2.98), and a note on the browser clock | not asked yet |
 | 30 | Dec 24 | a note that the browser clock counts in 0.1 ms steps | not asked yet |
 | 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 | Dec 24 | quiz cells show each option in full beside its letter button, and every quiz rewritten so the right option is no longer the longest (right answers and their letters unchanged); Lesson 26 also says the local model is two 3 × 3 convolutions and a 1 × 1, and Lessons 25, 27 and 29 carry the corrected wording from the Stage 5 check | not asked yet |
