@@ -134,10 +134,10 @@ const XS=[40,80,120,180,220,260,320,360,400],LV=[5,9,2,7,8,6,1,10,4],MN=[80,220,
 function tree(seen,mins,root,pruned,alpha,best){let h='';
  for(let k=0;k<3;k++){h+=`<line x1="220" y1="38" x2="${MN[k]}" y2="112" style="stroke:${best===k?'var(--hot)':'var(--line)'};stroke-width:${best===k?5:2}"/>`;
   for(let j=0;j<3;j++){const i=k*3+j;h+=`<line x1="${MN[k]}" y1="112" x2="${XS[i]}" y2="196" style="stroke:var(--line);stroke-width:2;opacity:${pruned.includes(i)?0.3:1}"/>`}}
- h+=`<rect x="196" y="16" width="48" height="34" rx="8" style="fill:var(--bg2);stroke:var(--ink)"/><text x="220" y="39" text-anchor="middle" style="font:700 14px var(--f-mono);fill:var(--ink)">${root}</text><text x="262" y="30" style="font:600 11px var(--f-sans);fill:var(--mute)">MAX</text>`;
+ h+=`<rect x="196" y="16" width="48" height="34" rx="8" style="fill:var(--bg2);stroke:var(--ink)"/><text x="220" y="39" text-anchor="middle" style="font:700 14px var(--f-mono);fill:var(--ink)">${root}</text><text x="262" y="30" style="font:600 11px var(--f-body);fill:var(--mute)">MAX</text>`;
  if(alpha!==null)h+=`<text x="262" y="46" style="font:700 12px var(--f-mono);fill:var(--acc)">α = ${alpha}</text>`;
- for(let k=0;k<3;k++)h+=`<circle cx="${MN[k]}" cy="112" r="20" style="fill:var(--bg2);stroke:var(--ink)"/><text x="${MN[k]}" y="117" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--ink)">${mins[k]}</text><text x="${MN[k]-30}" y="100" style="font:600 11px var(--f-sans);fill:var(--mute)">${NAMES[k]}</text>`;
- h+=`<text x="4" y="117" style="font:600 11px var(--f-sans);fill:var(--mute)">MIN</text>`;
+ for(let k=0;k<3;k++)h+=`<circle cx="${MN[k]}" cy="112" r="20" style="fill:var(--bg2);stroke:var(--ink)"/><text x="${MN[k]}" y="117" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--ink)">${mins[k]}</text><text x="${MN[k]-30}" y="100" style="font:600 11px var(--f-body);fill:var(--mute)">${NAMES[k]}</text>`;
+ h+=`<text x="4" y="117" style="font:600 11px var(--f-body);fill:var(--mute)">MIN</text>`;
  for(let i=0;i<9;i++){const s=seen.includes(i),p=pruned.includes(i);h+=`<rect x="${XS[i]-15}" y="196" width="30" height="28" rx="6" style="fill:${p?'var(--bg)':s?'var(--hot)':'var(--bg2)'};opacity:${s?0.9:1};stroke:var(--line)"/><text x="${XS[i]}" y="215" text-anchor="middle" style="font:700 13px var(--f-mono);fill:${p?'var(--mute)':s?'#fff':'var(--ink)'};${p?'text-decoration:line-through':''}">${LV[i]}</text>`}
  return h}
 const SS=[
@@ -161,8 +161,8 @@ function draw(){let h='';const over=twin(b)||!tmoves(b).length;
  h+=`<path d="M100 10V290M200 10V290M10 100H290M10 200H290" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/>`;
  for(let i=0;i<9;i++){const x=50+(i%3)*100,y=50+Math.floor(i/3)*100,ch=b[i];
   h+=`<rect data-i="${i}" tabindex="0" x="${x-46}" y="${y-46}" width="92" height="92" rx="10" style="fill:transparent;cursor:${ch==='.'&&!over?'pointer':'default'}"><title>square ${i+1}</title></rect>`;
-  if(ch!=='.')h+=`<text x="${x}" y="${y+20}" text-anchor="middle" style="font:700 56px var(--f-sans);fill:${ch==='X'?'var(--hot)':'var(--acc)'};pointer-events:none">${ch}</text>`;
-  else if(hint&&!over){const v=tmm(tput(b,i,'X'),'O',{n:0}),t=v>0?'win':v<0?'lose':'draw';h+=`<text x="${x}" y="${y+6}" text-anchor="middle" style="font:700 15px var(--f-sans);fill:${v>0?'var(--hot)':v<0?'var(--mute)':'var(--ink)'};pointer-events:none">${t}</text>`}}
+  if(ch!=='.')h+=`<text x="${x}" y="${y+20}" text-anchor="middle" style="font:700 56px var(--f-body);fill:${ch==='X'?'var(--hot)':'var(--acc)'};pointer-events:none">${ch}</text>`;
+  else if(hint&&!over){const v=tmm(tput(b,i,'X'),'O',{n:0}),t=v>0?'win':v<0?'lose':'draw';h+=`<text x="${x}" y="${y+6}" text-anchor="middle" style="font:700 15px var(--f-body);fill:${v>0?'var(--hot)':v<0?'var(--mute)':'var(--ink)'};pointer-events:none">${t}</text>`}}
  $('tt').innerHTML=h;
  $('tt').querySelectorAll('rect[data-i]').forEach(el=>{const go=()=>{const i=+el.dataset.i;if(b[i]!=='.'||over)return;b=tput(b,i,'X');reply();draw()};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  $('ttres').innerHTML=`<div><span>Game</span><b class="num">${status()}</b></div>`+(last?`<div><span>O’s last move, positions visited</span><b class="num">minimax ${last.mm.toLocaleString('en')} · alpha-beta ${last.ab.toLocaleString('en')}</b></div>`:'');

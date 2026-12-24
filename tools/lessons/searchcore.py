@@ -52,7 +52,7 @@ function draw(){
   h+=`<rect data-r="${r}" data-c="${c}" tabindex="0" x="${x}" y="${y}" width="29" height="29" rx="4" style="fill:${fill};opacity:${op};cursor:pointer"><title>row ${r+1}, column ${c+1}</title></rect>`;
   if(seen.has(k)&&ch!=='#')h+=`<rect x="${x+5}" y="${y+5}" width="19" height="19" rx="3" style="fill:var(--hot);opacity:.18;pointer-events:none"/>`;
   if(onp.has(k))h+=`<circle cx="${x+14.5}" cy="${y+14.5}" r="6" style="fill:var(--hot);pointer-events:none"/>`;
-  if(ch==='S'||ch==='G')h+=`<text x="${x+14.5}" y="${y+20}" text-anchor="middle" style="font:700 15px var(--f-sans);fill:var(--ink);pointer-events:none">${ch}</text>`}
+  if(ch==='S'||ch==='G')h+=`<text x="${x+14.5}" y="${y+20}" text-anchor="middle" style="font:700 15px var(--f-body);fill:var(--ink);pointer-events:none">${ch}</text>`}
  const svg=$(P);svg.innerHTML=h;
  svg.querySelectorAll('rect[data-r]').forEach(el=>{const go=()=>{const r=+el.dataset.r,c=+el.dataset.c,ch=g[r][c];if(ch==='S'||ch==='G')return;g[r][c]=ch==='.'?'#':ch==='#'?'~':'.';draw()};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  $(P+'res').innerHTML=res.path?`<div><span>Cells expanded</span><b class="big">${res.exp}</b></div><div><span>Path length</span><b class="num">${res.steps} steps</b></div><div><span>Path cost</span><b class="num">${res.cost}</b></div>`:`<div><span>Cells expanded</span><b class="big">${res.exp}</b></div><div><span>Path</span><b class="num">none: the goal is walled off</b></div>`;

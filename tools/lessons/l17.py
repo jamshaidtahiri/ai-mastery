@@ -173,8 +173,8 @@ function draw(st){const cur=ST[st],prev=st?ST[st-1]:cur,all=[...new Set([...prev
  all.forEach((f,i)=>{const y=24+i*28,added=st&&!prev.has(f),gone=!cur.has(f),goal=f==='at med clinic'||f==='at kit school';
   h+=`<rect x="20" y="${y-17}" width="400" height="24" rx="6" style="fill:${added?'var(--hot)':'var(--bg2)'};opacity:${added?0.18:gone?0.4:1}"/>`;
   h+=`<text x="34" y="${y}" style="font:600 14px var(--f-mono);fill:${gone?'var(--mute)':'var(--ink)'};${gone?'text-decoration:line-through':''}">${f}${goal&&!gone?'  ★ goal':''}</text>`;
-  if(added)h+=`<text x="410" y="${y}" text-anchor="end" style="font:700 12px var(--f-sans);fill:var(--hot)">added</text>`;
-  if(gone)h+=`<text x="410" y="${y}" text-anchor="end" style="font:700 12px var(--f-sans);fill:var(--mute)">removed</text>`});
+  if(added)h+=`<text x="410" y="${y}" text-anchor="end" style="font:700 12px var(--f-body);fill:var(--hot)">added</text>`;
+  if(gone)h+=`<text x="410" y="${y}" text-anchor="end" style="font:700 12px var(--f-body);fill:var(--mute)">removed</text>`});
  return h}
 AM.stepper('plsteps',{steps:SS,draw});
 '''

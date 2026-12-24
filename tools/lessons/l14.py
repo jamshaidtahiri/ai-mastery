@@ -24,7 +24,7 @@ def map_svg():
         mx, my = (x1 + x2) / 2, (y1 + y2) / 2
         h.append(f'<circle cx="{mx}" cy="{my}" r="10" style="fill:var(--bg)"/><text x="{mx}" y="{my + 4}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--mute)">{w}</text>')
     for k, (x, y) in POS.items():
-        h.append(f'<circle cx="{x}" cy="{y}" r="19" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="{x}" y="{y + 5}" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">{k}</text>')
+        h.append(f'<circle cx="{x}" cy="{y}" r="19" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="{x}" y="{y + 5}" text-anchor="middle" style="font:700 14px var(--f-body);fill:var(--ink)">{k}</text>')
     return "".join(h)
 
 
@@ -187,7 +187,7 @@ function draw(st){const [, , ,done,fr,path]=SS[st];let h='';
  for(const[a,b,w]of EDGES){const[x1,y1]=POS[a],[x2,y2]=POS[b],mx=(x1+x2)/2,my=(y1+y2)/2;
   h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${onp(a,b)?'var(--hot)':'var(--line)'};stroke-width:${onp(a,b)?5:2.5}"/><circle cx="${mx}" cy="${my}" r="10" style="fill:var(--bg)"/><text x="${mx}" y="${my+4}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--mute)">${w}</text>`}
  for(const k in POS){const[x,y]=POS[k],d=k in done,f=k in fr;
-  h+=`<circle cx="${x}" cy="${y}" r="19" style="fill:${d?'var(--hot)':'var(--bg2)'};stroke:${f?'var(--acc)':'var(--ink)'};stroke-width:${f?3.5:1.5}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:700 14px var(--f-sans);fill:${d?'#fff':'var(--ink)'}">${k}</text>`;
+  h+=`<circle cx="${x}" cy="${y}" r="19" style="fill:${d?'var(--hot)':'var(--bg2)'};stroke:${f?'var(--acc)':'var(--ink)'};stroke-width:${f?3.5:1.5}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:700 14px var(--f-body);fill:${d?'#fff':'var(--ink)'}">${k}</text>`;
   const v=d?done[k]:f?fr[k]:null;if(v!==null)h+=`<text x="${x}" y="${y-25}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:${d?'var(--hot)':'var(--acc)'}">${v}</text>`}
  return h}
 AM.stepper('ucsteps',{steps:SS.map(s=>[s[0],s[1],s[2]]),draw});

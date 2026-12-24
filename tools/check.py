@@ -62,3 +62,21 @@ for p in sorted(_glob.glob(R + 'notebooks/*.ipynb')):
         for prob in _spread(qs):
             print('ANSWER SPREAD', p[len(R):], prob)
 print('answer spread checked')
+
+# ---- CSS variables: every var(--x) used in a page must be defined in the shared CSS (an unknown one silently breaks the whole rule)
+import glob as _g, re as _re, os as _os
+_root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_defined = set()
+for _css in _g.glob(_os.path.join(_root, "assets", "*.css")):
+    _defined |= set(_re.findall(r"(--[a-z0-9-]+)\s*:", open(_css).read()))
+_bad = []
+for _p in _g.glob(_os.path.join(_root, "**", "*.html"), recursive=True):
+    if "/lab/" in _p:
+        continue
+    _txt = open(_p).read()
+    _defined_here = _defined | set(_re.findall(r"(--[a-z0-9-]+)\s*:", _txt))
+    for _v in sorted(set(_re.findall(r"var\((--[a-z0-9-]+)", _txt)) - _defined_here):
+        _bad.append((_os.path.relpath(_p, _root), _v))
+for _b in _bad:
+    print("UNDEFINED CSS VARIABLE", _b)
+print("css variables checked")

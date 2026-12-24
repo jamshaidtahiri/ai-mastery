@@ -17,7 +17,7 @@ EDGES = [("A", "D"), ("A", "F"), ("B", "C"), ("B", "D"), ("B", "G"), ("C", "F"),
 def graph_svg():
     h = [f'<line x1="{POS[a][0]}" y1="{POS[a][1]}" x2="{POS[b][0]}" y2="{POS[b][1]}" style="stroke:var(--line);stroke-width:2.5"/>' for a, b in EDGES]
     for k, (x, y) in POS.items():
-        h.append(f'<circle cx="{x}" cy="{y}" r="18" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="{x}" y="{y + 5}" text-anchor="middle" style="font:700 14px var(--f-sans);fill:var(--ink)">{k}</text>')
+        h.append(f'<circle cx="{x}" cy="{y}" r="18" style="fill:var(--bg2);stroke:var(--ink);stroke-width:1.5"/><text x="{x}" y="{y + 5}" text-anchor="middle" style="font:700 14px var(--f-body);fill:var(--ink)">{k}</text>')
     return "".join(h)
 
 
@@ -149,12 +149,12 @@ CORE = open(os.path.join(os.path.dirname(__file__), "csp_core.js")).read()
 DATA = f"const POS={json.dumps(POS)},CE={json.dumps([list(e) for e in EDGES])},CV=[...'ABCDEFG'];\n"
 DRAW = r'''
 const CH=['','var(--hot)','var(--acc)','var(--ink)'];
-function gdraw(dom,asg,bad){let h='';
+function gdraw(dom,asg,bad,live){let h='';
  for(const[a,b]of CE){const[x1,y1]=POS[a],[x2,y2]=POS[b],r=bad&&bad.has(a+b);h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${r?'var(--hot)':'var(--line)'};stroke-width:${r?5:2.5}"/>`}
  for(const v of CV){const[x,y]=POS[v],c=asg[v];
-  h+=`<circle data-v="${v}" tabindex="0" cx="${x}" cy="${y}" r="18" style="fill:${c?CH[c]:'var(--bg2)'};stroke:var(--ink);stroke-width:1.5;cursor:pointer"><title>drone ${v}</title></circle><text x="${x}" y="${y+5}" text-anchor="middle" style="font:700 14px var(--f-sans);fill:${c?'var(--bg)':'var(--ink)'};pointer-events:none">${v}</text>`;
-  const dx=x-220,dy=y-130,L=Math.hypot(dx,dy),tx=220+dx/L*134,ty=130+dy/L*134+4,lab=c?'ch '+c:(dom[v].length?'{'+dom[v].join(' ')+'}':'none!');
-  h+=`<text x="${tx}" y="${ty}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:${!c&&!dom[v].length?'var(--hot)':c?CH[c]:'var(--mute)'}">${lab}</text>`}
+  h+=`<circle ${live?`data-v="${v}" tabindex="0"`:''} cx="${x}" cy="${y}" r="18" style="fill:${c?CH[c]:'var(--bg2)'};stroke:var(--ink);stroke-width:1.5;cursor:${live?'pointer':'default'}"><title>drone ${v}</title></circle><text x="${x}" y="${y+5}" text-anchor="middle" style="font:700 14px var(--f-body);fill:${c?'var(--bg)':'var(--ink)'};pointer-events:none">${v}</text>`;
+  const left=x<200,lab=c?'ch '+c:(dom[v].length?'{'+dom[v].join(' ')+'}':'none!');
+  h+=`<text x="${left?x-26:x+26}" y="${y+5}" text-anchor="${left?'end':'start'}" style="font:700 13px var(--f-mono);fill:${!c&&!dom[v].length?'var(--hot)':c?CH[c]:'var(--mute)'}">${lab}</text>`}
  return h}
 '''
 JS_STEP = DATA + DRAW + r'''
@@ -168,7 +168,7 @@ const SS=[
  ['C = 2','Forced.','E {3}',{A:1,D:2,F:3,G:1,B:3,C:2},{A:'1',B:'3',C:'2',D:'2',E:'3',F:'3',G:'1'}],
  ['E = 3','Forced. Every drone has a channel; no link shares one.','<mark>7 values tried, none undone</mark>',{A:1,D:2,F:3,G:1,B:3,C:2,E:3},{A:'1',B:'3',C:'2',D:'2',E:'3',F:'3',G:'1'}],
 ];
-function draw(st){const s=SS[st],dom={};for(const v of CV)dom[v]=s[4][v].split('').map(Number);return gdraw(dom,s[3],null)}
+function draw(st){const s=SS[st],dom={};for(const v of CV)dom[v]=s[4][v].split('').map(Number);return gdraw(dom,s[3],null,false)}
 AM.stepper('fcsteps',{steps:SS.map(s=>[s[0],s[1],s[2]]),draw});
 '''
 JS_LAB = DATA + CORE + DRAW + r'''
@@ -178,7 +178,7 @@ function draw(){
  const d0={};CV.forEach(v=>d0[v]=asg[v]?[asg[v]]:[1,2,3]);
  const pr=bad.size?{D:d0,dead:null}:cspAC3(CV,CE,d0);
  const shown={};CV.forEach(v=>shown[v]=pr.D[v]);
- $('cl').innerHTML=gdraw(shown,asg,bad);
+ $('cl').innerHTML=gdraw(shown,asg,bad,true);
  $('cl').querySelectorAll('circle[data-v]').forEach(el=>{const go=()=>{const v=el.dataset.v;asg[v]=((asg[v]||0)+1)%4;if(!asg[v])delete asg[v];note='';draw()};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
  const n=Object.keys(asg).length,forced=CV.filter(v=>!asg[v]&&pr.D[v].length===1).length;
  let st=bad.size?`${bad.size} clash${bad.size>1?'es':''}`:pr.dead?`dead end: drone ${pr.dead} has no channel left`:n===7?'all seven set, no clashes':`${forced} drone${forced===1?'':'s'} forced by propagation`;
