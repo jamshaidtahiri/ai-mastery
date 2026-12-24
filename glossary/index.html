@@ -246,11 +246,11 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/21-pytorch/#shapes">Lesson 21 · 3 The shape lab</a></p>
  <div class="rel"><a class="chip" href="#tensor">Tensor</a> <a class="chip" href="#shape">Shape</a></div>
 </article>
-<article class="term" id="causal-mask" data-text="causal mask look-ahead mask setting the attention scores for later positions to minus infinity before the softmax, so each step can only attend to itself and earlier steps. needed for generating sequences one step at a time. step 2 of three gets weights 0.269, 0.731 and exactly 0 for step 3.">
+<article class="term" id="causal-mask" data-text="causal mask look-ahead mask setting the attention scores for later positions to minus infinity before the softmax, so each step can only attend to itself and earlier steps. needed for generating sequences one step at a time. in the three-step example, step 2 gets weights 0.330, 0.670 and exactly 0 for step 3.">
  <h2><a href="#causal-mask">Causal mask</a></h2>
  <p class="also">Also called: look-ahead mask</p>
  <p>Setting the attention scores for later positions to minus infinity before the softmax, so each step can only attend to itself and earlier steps. Needed for generating sequences one step at a time.</p>
- <p class="phys"><b>What it means in the real world:</b> Step 2 of three gets weights 0.269, 0.731 and exactly 0 for step 3.</p>
+ <p class="phys"><b>What it means in the real world:</b> In the three-step example, step 2 gets weights 0.330, 0.670 and exactly 0 for step 3.</p>
  <p class="meta">First seen in <a href="../lessons/28-attention/#self">Lesson 28 · 5 Self-attention</a></p>
  <div class="rel"><a class="chip" href="#self-attention">Self-attention</a></div>
 </article>

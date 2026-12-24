@@ -354,7 +354,7 @@
   "name": "Causal mask",
   "also": "look-ahead mask",
   "defn": "Setting the attention scores for later positions to minus infinity before the softmax, so each step can only attend to itself and earlier steps. Needed for generating sequences one step at a time.",
-  "phys": "Step 2 of three gets weights 0.269, 0.731 and exactly 0 for step 3.",
+  "phys": "In the three-step example, step 2 gets weights 0.330, 0.670 and exactly 0 for step 3.",
   "first": [
    "../lessons/28-attention/#self",
    "Lesson 28 · 5 Self-attention"

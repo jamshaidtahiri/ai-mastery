@@ -247,7 +247,7 @@ TERMS = [
  dict(id="self-attention", name="Self-attention", also="intra-attention", defn="Attention in which the queries, keys and values all come from the same sequence, so every step can look at every other step.",
       phys="softmax(Q Kᵀ ÷ √d) V: three matrix products and a softmax for the whole sequence.", first=(F + "#self", "Lesson 28 · 5 Self-attention"), rel=["attention", "causal-mask", "multi-head-attention"]),
  dict(id="causal-mask", name="Causal mask", also="look-ahead mask", defn="Setting the attention scores for later positions to minus infinity before the softmax, so each step can only attend to itself and earlier steps. Needed for generating sequences one step at a time.",
-      phys="Step 2 of three gets weights 0.269, 0.731 and exactly 0 for step 3.", first=(F + "#self", "Lesson 28 · 5 Self-attention"), rel=["self-attention"]),
+      phys="In the three-step example, step 2 gets weights 0.330, 0.670 and exactly 0 for step 3.", first=(F + "#self", "Lesson 28 · 5 Self-attention"), rel=["self-attention"]),
  dict(id="multi-head-attention", name="Multi-head attention", also="attention heads", defn="Several attention layers run side by side on slices of the width, each free to look for something different; their outputs are joined and mixed by one more matrix.",
       phys="Width 64 with 4 heads: each head works in 16 numbers; 16,640 parameters for any number of heads.", first=(F + "#heads", "Lesson 28 · 6 Many heads"), rel=["self-attention", "attention"]),
 ]
