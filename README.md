@@ -71,6 +71,28 @@ Every lesson carries these standing parts:
 6. Push to `main`. The workflow redeploys the site and rebuilds the lab.
 7. Keep the permanent copies in step: put the notebook in the lesson's Google Drive folder (AI Learning > Lesson NN) so it opens in Colab, and add a lesson sub-page under the course's hub page in Notion (From the dot product to Agentic AI) linking the lesson page, cheat sheet, notebook (repo, Colab, Drive) and readings.
 
+## Teaching and layout rules (every lesson follows these)
+
+Written for a learner with school maths who is not yet confident in it.
+
+**Teaching**
+- One idea per section, in plain words, with an everyday example before any symbol.
+- Nothing is used before it is explained. If a later section needs a word, it says which section explains it ("section 11 shows how").
+- A worked example with small numbers comes first; the formula comes after, as a summary of what the example did.
+- Every section ends with something to do: a slider, a step-through or a quick check.
+- Every quiz option that is wrong says what thinking leads to it and how to fix it (the fifth item of each question in the quiz data; `HINTS` in the notebook). Never just "wrong".
+- The quiz only asks about things the lesson teaches.
+- Extra depth (more dimensions, where it comes back later, install steps) goes in a folded `details.gf` block marked "Go further · optional". Its section keeps its id, and `site.js` opens the fold when a link points into it.
+
+**Layout**
+- One clear next step per screen. The lesson top has the title, one sentence on what you will be able to do, one line (stage, time, maths needed), one primary button and one line of quiet links. Nothing else above the route card.
+- The route card (`.am-route`) lists the four phases only, each a single link with a `data-secs` list; the section bar (`.am-toc`) lists the sections. Never list the sections twice.
+- Number the main sections 1, 2, 3 … in reading order; the section bar uses the same numbers.
+- Progress words must be true: "visited" for sections scrolled to, quiz scores for what was answered, and "has a lesson" or "lesson ready" for what the course has published. Never "done" or "read" for something the learner may only have scrolled past.
+- No builder notes on learner pages (link formats, file names to edit); those live here.
+- On a phone nothing important hides in a sideways scroll: shelves wrap, the concept map becomes a list, tables are short.
+- Check every page at phone and desktop width, light and dark, before pushing.
+
 ## Design system
 
 Every page links `assets/site.css` first, then keeps only its own layout rules in a short `<style>` block that uses the shared tokens. Change a token once and every page follows, in light and dark.
@@ -79,7 +101,7 @@ Every page links `assets/site.css` first, then keeps only its own layout rules i
 - **Type:** Literata for headings, Inter for text, the system monospace for maths and code. Body 16.5px.
 - **Components:** `.am-top` top bar (turns into a Menu button under 1020px), `.am-crumbs` breadcrumbs, `.am-btn` (`.pri`, `.hot`), `.am-pill` (`.hot`, `.acc`, `.ok`), `.am-continue` resume card, `.am-toc` sticky section bar, `.am-pager` next steps, `.am-foot` footer.
 - **Learner path:** a lesson page sets `<body data-lesson="NN-slug" data-title="Lesson N · Title">`, lists its sections in `<nav class="am-toc">` (one `<li><a href="#section-id">` per section) and adds `<i class="am-read">` to the top bar. `site.js` then highlights the current section, marks the ones already read with a red dot, draws the reading progress line, offers "Pick up where you stopped" and feeds the "Continue where you left off" card on the home page. Progress stays in the browser's local storage; nothing is sent anywhere.
-- **Each page has one picture that does its job:** the home page draws the dot product turning into a route through the course; a lesson opens with `.am-route`, its sections grouped into four phases (build it by hand, see it move, use it, prove it), and `site.js` marks the ones read and counts them in `#am-route-count`; the concept map opens with a ring of the 13 stages sized by their topics and filled as topics are done; the sources page shows the core books and papers as a shelf of spines that link to their entries; the glossary opens with flip cards for practice (built from the entries themselves, so new terms join automatically); the cheat sheet opens with the key formula, each part labelled (hidden when printing, so the sheet still fits one page); the 404 page draws an arrow that points off the map and a dashed one home. A new lesson copies Lesson 1's `.am-route` block and lists its own sections.
+- **Each page has one picture that does its job:** the home page draws the dot product turning into a route through the course; a lesson opens with `.am-route`, its sections grouped into four phases (build it by hand, add the angle, use it, prove it), and `site.js` counts the sections visited in each phase and in `#am-route-count`; the concept map opens with a ring of the 13 stages sized by their topics and filled as lessons are added (on a phone the map is a list of topics by stage); the sources page shows the core books and papers as a shelf of spines that link to their entries; the glossary opens with flip cards for practice (built from the entries themselves, so new terms join automatically); the cheat sheet opens with the key formula, each part labelled (hidden when printing, so the sheet still fits one page); the 404 page draws an arrow that points off the map and a dashed one home. A new lesson copies Lesson 1's `.am-route` block and sets each phase's `data-secs` to its own section ids.
 - **Accessibility:** a skip link on every page, visible focus rings, 44px touch targets, reduced motion respected, text contrast checked in both themes.
 
 ## GitHub Pages setup (once)

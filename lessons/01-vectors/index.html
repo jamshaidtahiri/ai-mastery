@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=8">
+<link rel="stylesheet" href="../../assets/site.css?v=9">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../../assets/site.js?v=8"></script>
+<script defer src="../../assets/site.js?v=9"></script>
 <style>
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -158,11 +158,31 @@ h3 a{text-decoration-thickness:1px}
 .lnext{border-top:1px solid var(--line)}
 @media(max-width:600px){.eq{white-space:normal}}
 .lnext h2{margin-bottom:6px}.lnext>.wrap>p{color:var(--mute)}
+
+.lmeta{color:var(--mute);font-size:14.5px;margin:-6px 0 18px}
+.lhead .acts{margin-bottom:12px}
+#am-restart[hidden]{display:none}
+.also{font-size:14px;color:var(--mute);margin:0 0 6px}.also a{color:var(--ink)}
+.am-route li>div>a{font-weight:650;font-size:15.5px;color:var(--ink);text-decoration:none}.am-route li>div>a:hover{text-decoration:underline}
+.am-route small{margin-bottom:2px}
+.rt-c{display:block;font-size:12.5px;color:var(--hot);font-weight:600;min-height:1em}
+.am-route li.done .rt-n{background:var(--hot);color:var(--on-hot)}
+.cosbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0 26px}
+.cosbox h3{margin:0 0 6px}.cosbox p{margin:0}
+.costab{border-collapse:collapse;font-size:14.5px}.costab th,.costab td{padding:6px 10px;text-align:center;border-bottom:1px solid var(--line)}.costab thead th{color:var(--mute);font-weight:600}.costab tbody th{text-align:left;color:var(--mute);font-weight:600}.costab tbody tr:first-child td{font:600 16px var(--f-mono);color:var(--acc)}
+.fh{margin-top:30px}
+.gf>summary{cursor:pointer;list-style:none;display:block;padding:4px 0}.gf>summary::-webkit-details-marker{display:none}
+.gf>summary h2,.gf>summary h3{display:inline;margin:0}.gf>summary::after{content:"Show";margin-left:12px;font:600 13.5px var(--f-body);color:var(--acc);border:1px solid var(--line2);border-radius:999px;padding:3px 12px;vertical-align:middle}
+.gf[open]>summary::after{content:"Hide"}
+.gf-k{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.gf[open]>summary{margin-bottom:14px}
+.nbacts{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:620px){.cosbox{grid-template-columns:minmax(0,1fr)}.costab{width:100%}.costab th,.costab td{padding:6px 4px}}
 </style>
 </head>
 <body data-lesson="01-vectors" data-title="Lesson 1 · Vectors and the dot product">
 <a class="skip" href="#main">Skip to content</a>
-<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a class="am-gh" href="https://github.com/jamshaidtahiri/ai-mastery"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>GitHub</a></div><i class="am-read" aria-hidden="true"></i></nav>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
 
 <main id="main">
 <header class="band lhead">
@@ -170,18 +190,20 @@ h3 a{text-decoration-thickness:1px}
   <div class="lh-main">
   <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-1">Stage 1 · Math foundations</a></li><li aria-current="page">Lesson 1</li></ol>
   <h1>Vectors and the dot product</h1>
-  <p class="lede">Start from zero. Sections 1 to 6 build everything from plain numbers: what a vector is, arrows you already know, adding them, their length and the dot product, worked by hand. Then the drag lab, the formulas, real-world meaning and search. Quick checks along the way and a quiz at the end.</p>
-  <div class="meta"><span class="am-pill hot">Stage 1 · Lesson 1</span><span class="am-pill">16 sections</span><span class="am-pill">Quick checks and an 8-question quiz</span><span class="am-pill acc">Notebook included</span></div>
-  <a class="resume" id="am-resume" hidden href="#zero">Pick up where you stopped: <b>where you stopped</b></a>
-  <div class="acts"><a class="am-btn pri" href="#zero">Start at section 1</a><a class="am-btn" href="#quiz">Take the quiz</a><a class="am-btn" href="cheatsheet/">Cheat sheet</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-01-vectors.ipynb">Open the notebook</a></div>
-  <p class="small" id="keyterms"><b>Key terms:</b> <a href="../../glossary/#scalar">Scalar</a> · <a href="../../glossary/#vector">Vector</a> · <a href="../../glossary/#component">Component</a> · <a href="../../glossary/#dot-product">Dot product</a> · <a href="../../glossary/#norm">Norm (length)</a> · <a href="../../glossary/#cosine-similarity">Cosine similarity</a> · <a href="../../glossary/#projection">Projection</a> · <a href="../../glossary/#embedding">Embedding</a> · <a href="../../glossary/#semantic-search">Semantic search</a> · <a href="../../glossary/#rag">RAG (retrieval-augmented generation)</a> &nbsp;|&nbsp; <a href="cheatsheet/"><b>One-page cheat sheet</b></a></p>
-
-
+  <p class="lede">How can two lists of numbers say how alike they are? You will work it out by hand, with arrows you already know, and finish by building the search step of an AI assistant.</p>
+  <p class="lmeta">Stage 1 · Lesson 1 · about 45 minutes · school maths is enough</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#zero">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#zero">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-01-vectors.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
   </div>
-  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route through this lesson</h2><span class="am-pill hot" id="am-route-count">16 sections</span></div><ol><li><span class="rt-n">1</span><div><b>Build it by hand</b><small>Plain numbers, no formulas yet</small><p><a href="#zero">1 Number or arrow</a><a href="#arrows">2 Everyday arrows</a><a href="#lists">3 Lists as vectors</a><a href="#add">4 Adding</a><a href="#length">5 Length</a><a href="#dotintro">6 Dot product by hand</a></p></div></li><li><span class="rt-n">2</span><div><b>See it move</b><small>Drag, watch, step through</small><p><a href="#labsec">7 Drag lab</a><a href="#formulas">8 Formulas</a><a href="#steps">Step-through</a></p></div></li><li><span class="rt-n">3</span><div><b>Use it</b><small>Where the numbers matter</small><p><a href="#meaning">Real-world meaning</a><a href="#magnitude">Cosine or magnitude</a><a href="#nd">More dimensions</a><a href="#search">Mini search</a><a href="#returns">Where it returns</a></p></div></li><li><span class="rt-n">4</span><div><b>Prove it</b><small>Check yourself, then code it</small><p><a href="#quiz">Quiz</a><a href="#code">Code it</a></p></div></li></ol></aside>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">11 sections</span></div><ol>
+<li data-secs="zero arrows lists add length dotintro"><span class="rt-n">1</span><div><a href="#zero">Build it by hand</a><small>Sections 1–6 · plain numbers, no formulas yet</small><span class="rt-c"></span></div></li>
+<li data-secs="formulas labsec"><span class="rt-n">2</span><div><a href="#formulas">Add the angle</a><small>Sections 7–8 · one worked example, then the drag lab</small><span class="rt-c"></span></div></li>
+<li data-secs="meaning magnitude search"><span class="rt-n">3</span><div><a href="#meaning">Use it</a><small>Sections 9–11 · everyday uses and a mini search</small><span class="rt-c"></span></div></li>
+<li data-secs="quiz code"><span class="rt-n">4</span><div><a href="#quiz">Prove it</a><small>The quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
  </div>
 </header>
-<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#zero">1 Number or arrow</a></li><li><a href="#arrows">2 Everyday arrows</a></li><li><a href="#lists">3 Lists as vectors</a></li><li><a href="#add">4 Adding</a></li><li><a href="#length">5 Length</a></li><li><a href="#dotintro">6 Dot product by hand</a></li><li><a href="#labsec">Drag lab</a></li><li><a href="#formulas">Formulas</a></li><li><a href="#steps">Step-through</a></li><li><a href="#meaning">Real-world meaning</a></li><li><a href="#magnitude">Cosine or magnitude</a></li><li><a href="#nd">More dimensions</a></li><li><a href="#search">Mini search</a></li><li><a href="#returns">Where it returns</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Code it</a></li></ol></nav>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#zero">1 Number or arrow</a></li><li><a href="#arrows">2 Everyday arrows</a></li><li><a href="#lists">3 Lists</a></li><li><a href="#add">4 Adding</a></li><li><a href="#length">5 Length</a></li><li><a href="#dotintro">6 Dot product</a></li><li><a href="#formulas">7 The angle</a></li><li><a href="#labsec">8 Drag lab</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#magnitude">10 Cosine or size</a></li><li><a href="#search">11 Mini search</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
 
 <section class="band plane" id="zero">
  <div class="wrap">
@@ -276,6 +298,7 @@ h3 a{text-decoration-thickness:1px}
     </ol>
     <p>So |(3, 4)| = 5. The bars <code>| |</code> mean “length of”. This is also called the <a href="../../glossary/#norm">magnitude</a> or norm. It is why 40 km/h forward and 30 km/h sideways gives 50 km/h: √(40² + 30²) = √2500 = 50.</p>
     <p>More components? Same rule, one more square each: |(1, 2, 2)| = √(1 + 4 + 4) = √9 = 3.</p>
+    <p><b>Length 1, same direction.</b> Divide every component by the length and you get an arrow exactly 1 long that points the same way, a <a href="../../glossary/#unit-vector">unit vector</a>: (3, 4) ÷ 5 = (0.6, 0.8). Check: 0.6² + 0.8² = 0.36 + 0.64 = 1. It keeps the direction and drops the size; section 7 uses this idea.</p>
    </div>
    <div>
     <svg class="fig" viewBox="0 0 320 300" role="img" aria-label="Right-angled triangle with sides 3 and 4 and the arrow (3, 4) of length 5 as the long side">
@@ -322,15 +345,66 @@ h3 a{text-decoration-thickness:1px}
     <tr><td>(2, 1)</td><td>(4, 2)</td><td>2 × 4 = 8</td><td>1 × 2 = 2</td><td><b>10</b></td><td>same direction and bigger: the biggest number</td></tr>
    </tbody>
   </table></div>
-  <p>The answer is <b>one plain number</b>, not an arrow. Big and positive: same direction. Zero: sideways. Negative: opposite. The drag lab and the formulas below show why the angle decides this.</p>
+  <p>The answer is <b>one plain number</b>, not an arrow. Big and positive: same direction. Zero: sideways. Negative: opposite. Section 7 shows why the angle between the arrows decides the sign.</p>
   <div class="quiz" data-quiz="c"></div>
  </div>
 </section>
 
-<section class="band plane" id="labsec">
+
+<section class="band plane" id="formulas">
  <div class="wrap">
-  <h2>7 · Try it yourself: the drag lab</h2>
-  <p>Everything so far in one picture. Drag the two arrows and watch the lengths, the dot product, the angle, the shadow and the cosine change together.</p>
+  <h2>7 · The angle inside the dot product</h2>
+  <p>Section 6 got the dot product by multiplying and adding. There is a second way to the same number, using the lengths from section 5 and the angle between the arrows. First, one minute on cosine.</p>
+  <div class="cosbox">
+   <div>
+    <h3>Cosine in one minute</h3>
+    <p>Tilt an arrow away from a flat line by an angle θ (say “theta”). <b>cos θ</b> is the share of the arrow that still points along the line. You met it in school trigonometry.</p>
+   </div>
+   <table class="costab"><thead><tr><th>angle θ</th><th>0°</th><th>60°</th><th>90°</th><th>180°</th></tr></thead><tbody><tr><th>cos θ</th><td>1</td><td>0.5</td><td>0</td><td>−1</td></tr><tr><th>meaning</th><td>all of it</td><td>half</td><td>none</td><td>all, backwards</td></tr></tbody></table>
+  </div>
+  <div class="stepper" id="steps">
+   <h3>Worked example: one number, two ways</h3>
+   <p>Take a = (3, 1) and b = (1, 2.5). Press Play, or use Back and Next. Steps 2 to 4 are the recipe from section 6; steps 5 to 8 get the same number from the lengths and the angle.</p>
+   <div class="stp">
+    <svg id="stsvg" viewBox="0 0 420 320" role="img" aria-label="Step-through of the dot product of a = (3, 1) and b = (1, 2.5)"></svg>
+    <div>
+     <div class="stctl" role="group" aria-label="Step controls">
+      <button id="stback" aria-label="Previous step">Back</button>
+      <button id="stplay" class="pri" aria-label="Play">Play</button>
+      <button id="stnext" aria-label="Next step">Next</button>
+      <button id="streset" aria-label="Start again">Start again</button>
+     </div>
+     <div class="stcount" id="stcount" aria-live="polite"></div>
+     <ol class="stlist" id="stlist"></ol>
+     <div class="eq" id="steq"></div>
+    </div>
+   </div>
+  </div>
+  <h3 class="fh">Now the same thing as formulas</h3>
+  <div class="cols">
+   <div>
+    <h3>Multiply and add</h3>
+    <p>Line the two lists up, multiply each pair, add the results. This is what a computer does.</p>
+    <div class="eq">a·b = a₁b₁ + a₂b₂ + … + aₙbₙ</div>
+   </div>
+   <div>
+    <h3>Lengths and angle</h3>
+    <p>The same number equals the two lengths times the cosine of the angle between them. This is what the picture shows.</p>
+    <div class="eq">a·b = |a| |b| cos θ</div>
+   </div>
+   <div>
+    <h3>Divide out the lengths</h3>
+    <p>Put the two together and the lengths cancel, leaving pure direction, from +1 to −1.</p>
+    <div class="eq">cos θ = a·b / (|a| |b|)</div>
+   </div>
+  </div>
+  <p class="small">The red part in the worked example is the <a href="../../glossary/#projection">projection</a>, the shadow of b on a’s line, (a·b)/|a| long. And a vector’s length can be written with the dot product too: |a| = √(a·a).</p>
+ </div>
+</section>
+<section class="band" id="labsec">
+ <div class="wrap">
+  <h2>8 · Try it yourself: the drag lab</h2>
+  <p>Everything from sections 1 to 7 in one picture, starting from the worked example’s a = (3, 1) and b = (1, 2.5). Drag either arrow tip and watch the lengths, the dot product, the angle, the shadow and the cosine change together.</p>
   <section class="lab" id="lab" aria-label="Vector drag lab">
    <svg id="plot" viewBox="-5.5 -5.5 11 11" role="img" aria-label="Grid with two draggable vectors a and b"></svg>
    <div class="read">
@@ -363,52 +437,9 @@ h3 a{text-decoration-thickness:1px}
  </div>
 </section>
 
-<section class="band" id="formulas">
- <div class="wrap">
-  <h2>8 · The formulas: one number, two ways to get it</h2>
-  <div class="cols">
-   <div>
-    <h3>Multiply and add</h3>
-    <p>Line the two lists up, multiply each pair, add the results. This is what a computer does.</p>
-    <div class="eq">a·b = a₁b₁ + a₂b₂ + … + aₙbₙ</div>
-   </div>
-   <div>
-    <h3>Lengths and angle</h3>
-    <p>The same number equals the two lengths times the cosine of the angle between them. This is what the picture shows.</p>
-    <div class="eq">a·b = |a| |b| cos θ</div>
-   </div>
-   <div>
-    <h3>Divide out the lengths</h3>
-    <p>Put the two together and the lengths cancel, leaving pure direction, from +1 to −1.</p>
-    <div class="eq">cos θ = a·b / (|a| |b|)</div>
-   </div>
-  </div>
-  <p>A vector is just a list of numbers that describes something. A pixel is three numbers (red, green, blue). A word or a paragraph, run through an <a href="../../glossary/#embedding">embedding model</a>, becomes a few hundred numbers. The length is <code>|a| = √(a·a)</code>, and the highlighted segment in the lab is the <a href="../../glossary/#projection">projection</a>, the shadow b casts on a’s line: <code>(a·b)/|a|</code> long.</p>
-  <div class="stepper" id="steps">
-   <h3 style="margin-top:26px">Watch it compute, one step at a time</h3>
-   <p>The same a = (3, 1) and b = (1, 2.5) as the drag lab. Press Play, or step with Back and Next, to see the dot product built item by item and the projection form.</p>
-   <div class="stp">
-    <svg id="stsvg" viewBox="0 0 420 320" role="img" aria-label="Step-through of the dot product of a = (3, 1) and b = (1, 2.5)"></svg>
-    <div>
-     <div class="stctl" role="group" aria-label="Step controls">
-      <button id="stback" aria-label="Previous step">Back</button>
-      <button id="stplay" class="pri" aria-label="Play">Play</button>
-      <button id="stnext" aria-label="Next step">Next</button>
-      <button id="streset" aria-label="Start again">Start again</button>
-     </div>
-     <div class="stcount" id="stcount" aria-live="polite"></div>
-     <ol class="stlist" id="stlist"></ol>
-     <div class="eq" id="steq"></div>
-    </div>
-   </div>
-  </div>
-
- </div>
-</section>
-
 <section class="band plane" id="meaning">
  <div class="wrap">
-  <h2>What the numbers mean in the real world</h2>
+  <h2>9 · What the numbers mean in the real world</h2>
   <div class="cols">
    <div>
     <h3><a href="../../glossary/#dot-product">Dot product</a>: how much goes the same way</h3>
@@ -442,10 +473,10 @@ h3 a{text-decoration-thickness:1px}
   <h3 style="margin-top:28px">Where you meet it every day</h3>
   <div class="ex">
    <div><h3>Solar panel angle</h3><p>A panel collects power in proportion to the cosine of the angle between the sun’s rays and the panel’s face direction. A 320 W panel facing the sun gives about 160 W when the sun is 60° off, and almost nothing near sunset. That is why trackers turn panels toward the sun.</p></div>
-   <div><h3>Wind on a run or a drone</h3><p>Only the part of the wind along your direction slows you down: headwind = wind · your unit direction. A 20 km/h wind from 60° off your nose costs you 10 km/h, the same sum as the trolley.</p></div>
+   <div><h3>Wind on a run or a drone</h3><p>Only the part of the wind along your direction slows you down: headwind = wind · (an arrow of length 1 pointing your way). A 20 km/h wind from 60° off your nose costs you 10 km/h, the same sum as the trolley.</p></div>
    <div><h3>Camera or antenna pointing</h3><p>How well a camera, antenna or flashlight points at a target is the cosine between its axis and the direction to the target. 1 means dead on; a gimbal or tracker keeps that number near 1.</p></div>
    <div><h3>Same taste, different amount</h3><p>Ali watched 40 action, 2 romance and 10 sci-fi films; Sara watched 4, 0 and 1. Their dot product is just 170, but their cosine is 0.999: same taste, Ali simply watches more. A romance fan (2, 30, 1) gets a dot product of 150 with Ali, almost as high, but a cosine of only 0.12. That is why recommenders use cosine.</p></div>
-   <div><h3>Finding the right manual page</h3><p>Turn a fault description (“board resets when the motor starts”) and every section of a repair manual into embedding vectors. The sections with the highest cosine to the question are the ones to read first. This is exactly the retrieval step of a RAG system.</p></div>
+   <div><h3>Finding the right manual page</h3><p>Turn a fault description (“board resets when the motor starts”) and every section of a repair manual into lists of numbers (section 11 shows how). The sections with the highest cosine to the question are the ones to read first. This is the lookup step of the AI assistant you build in stage 13.</p></div>
    <div><h3>A shop’s bill</h3><p>Quantities (3, 2, 1) of bread, milk and eggs dotted with prices (60, 120, 300) gives 3·60 + 2·120 + 1·300 = 720: the dot product is the total bill. Here size matters, so you use the dot product, not cosine.</p></div>
   </div>
  </div>
@@ -453,7 +484,7 @@ h3 a{text-decoration-thickness:1px}
 
 <section class="band" id="magnitude">
  <div class="wrap">
-  <h2>Cosine or magnitude: which one, when?</h2>
+  <h2>10 · Cosine or magnitude: which one, when?</h2>
   <p>Cosine tells you <b>what kind</b>: do two arrows point the same way, is it the same mix? <a href="../../glossary/#norm">Magnitude</a> (length) tells you <b>how much</b>. The dot product mixes both: |a| × |b| × cos θ. Neither one alone is the whole story, so pick the one that answers your question.</p>
   <div class="cart">
    <div>
@@ -481,23 +512,10 @@ h3 a{text-decoration-thickness:1px}
  </div>
 </section>
 
-<section class="band plane" id="nd">
+<section class="band plane" id="search">
  <div class="wrap">
-  <h2>The same maths in any number of dimensions</h2>
-  <p>You can’t draw 6 or 384 axes, but the recipe never changes: multiply pairs, add, divide by lengths. Edit either list (comma-separated, same count).</p>
-  <div class="cols">
-   <div><label for="va">Vector a</label><input type="text" id="va" value="0.2, 0.8, -0.1, 0.5, 0.0, 0.3"></div>
-   <div><label for="vb">Vector b</label><input type="text" id="vb" value="0.1, 0.7, 0.2, 0.4, -0.3, 0.2"></div>
-  </div>
-  <div class="scroll" style="margin-top:14px"><table id="ndt"><thead><tr><th>i</th><th>aᵢ</th><th>bᵢ</th><th>aᵢ × bᵢ</th><th style="text-align:left">contribution</th></tr></thead><tbody></tbody></table></div>
-  <div class="res plane" style="padding:12px;border-radius:6px" id="ndr"></div>
- </div>
-</section>
-
-<section class="band" id="search">
- <div class="wrap">
-  <h2>Mini semantic search: rank chunks by cosine</h2>
-  <p>Each chunk of text has a vector. The query gets one too. Retrieval simply sorts chunks by cosine similarity to the query and keeps the top few. Move the sliders, or pick a query.</p>
+  <h2>11 · Mini search: how an AI finds the right page</h2>
+  <p>An AI model can turn a piece of text into a list of numbers, called an <a href="../../glossary/#embedding">embedding</a>, so that texts with similar meaning point the same way. To find the right page, turn the question into numbers too, sort the pages by cosine with the question, and keep the best few (the “top k”). Here each text has only 3 hand-made numbers, for electronics, food and travel, so you can watch it work. Pick a question or move the sliders.</p>
   <div class="search">
    <div>
     <div class="btns" id="qp">
@@ -508,7 +526,7 @@ h3 a{text-decoration-thickness:1px}
     <div class="sl"><label for="q0">electronics</label><input type="range" id="q0" min="-1" max="1" step="0.05"><output id="o0"></output></div>
     <div class="sl"><label for="q1">food</label><input type="range" id="q1" min="-1" max="1" step="0.05"><output id="o1"></output></div>
     <div class="sl"><label for="q2">travel</label><input type="range" id="q2" min="-1" max="1" step="0.05"><output id="o2"></output></div>
-    <p class="small" style="margin-top:12px">Query vector: <span class="num" id="qv"></span>. The three highlighted chunks are what a <a href="../../glossary/#rag">RAG system</a> would hand to the language model (top k = 3).</p>
+    <p class="small" style="margin-top:12px">Query vector: <span class="num" id="qv"></span>. The three highlighted texts are the top k = 3. An AI assistant that looks things up before it answers (a <a href="../../glossary/#rag">RAG system</a>) reads exactly these.</p>
     <p class="small">Sample data: hand-made 3-number vectors with readable dimensions. A real open embedding model such as all-MiniLM-L6-v2 gives 384 numbers per chunk, and no single dimension has a readable meaning.</p>
    </div>
    <ol class="rank" id="rank"></ol>
@@ -516,21 +534,36 @@ h3 a{text-decoration-thickness:1px}
  </div>
 </section>
 
+<section class="band" id="nd">
+ <div class="wrap">
+  <details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>The same maths in any number of dimensions</h2></summary>
+  <p>You can’t draw 6 or 384 axes, but the recipe never changes: multiply pairs, add, divide by lengths. Edit either list (comma-separated, same count).</p>
+  <div class="cols">
+   <div><label for="va">Vector a</label><input type="text" id="va" value="0.2, 0.8, -0.1, 0.5, 0.0, 0.3"></div>
+   <div><label for="vb">Vector b</label><input type="text" id="vb" value="0.1, 0.7, 0.2, 0.4, -0.3, 0.2"></div>
+  </div>
+  <div class="scroll" style="margin-top:14px"><table id="ndt"><thead><tr><th>i</th><th>aᵢ</th><th>bᵢ</th><th>aᵢ × bᵢ</th><th style="text-align:left">contribution</th></tr></thead><tbody></tbody></table></div>
+  <div class="res plane" style="padding:12px;border-radius:6px" id="ndr"></div>
+  </details>
+ </div>
+</section>
+
 <section class="band plane" id="returns">
  <div class="wrap">
-  <h2>The dot product comes back in every stage</h2>
+  <details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>The dot product comes back in every stage</h2></summary>
   <div class="steps">
    <div><div class="st">Stage 4 · neural networks</div><h3>A neuron</h3><div class="eq">out = w·x + b</div><p>Inputs dotted with learned weights, plus a bias. Lesson 2 stacks many of these into a matrix.</p></div>
    <div><div class="st">Stage 5 · attention</div><h3>Attention scores</h3><div class="eq">score = q·k / √d</div><p>Each token’s query is dotted with every other token’s key to decide what to pay attention to.</p></div>
    <div><div class="st">Stage 9 · RAG</div><h3>Retrieval</h3><div class="eq">rank by cos(q, chunk)</div><p>Exactly the mini search above, over thousands of chunks stored in a local vector index.</p></div>
   </div>
+  </details>
  </div>
 </section>
 
 <section class="band" id="quiz">
  <div class="wrap">
   <h2>Lesson quiz</h2>
-  <p>Eight questions across the whole lesson. Pick an answer to see right away whether it is right and why. Nothing is saved or sent anywhere.</p>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
   <div class="quiz" data-quiz="final"></div>
  </div>
 </section>
@@ -538,14 +571,10 @@ h3 a{text-decoration-thickness:1px}
 <section class="band plane" id="code">
  <div class="wrap">
   <h2>Code it in the notebook</h2>
-  <div class="cols">
-   <div>
-    <p>The coding half of this lesson is the notebook <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-01-vectors.ipynb"><code>lesson-01-vectors.ipynb</code></a>. Part A starts from zero (numbers vs arrows, adding, length, the dot product by hand) and section 9 is a quiz. Part B builds the dot product by hand, checks it against NumPy, reruns the mini search above, and has two slider labs: one for two vectors, one for steering a search query, plus a 3D view you can rotate.</p>
-    <p><a class="nbbtn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-01-vectors.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" width="117" height="20"></a></p>
-    <p><a class="nbbtn" href="../../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Run it in your browser (JupyterLite, nothing to install)</a></p>
-    <p class="small">JupyterLite runs Python inside the browser tab. The first start downloads the Python runtime, so give it a minute.</p>
-   </div>
-   <div>
+  <p>Now type it yourself. Part A of the notebook repeats sections 1 to 6 in Python, one small cell at a time. Part B checks your by-hand dot product against NumPy, reruns the mini search, and has two slider labs and a 3D view you can rotate.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-01-vectors.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-01-vectors.ipynb"><code>lesson-01-vectors.ipynb</code></a>.</p>
+  <details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary>
     <p>On your own machine, connected:</p>
     <div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div>
     <pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets plotly
@@ -556,8 +585,7 @@ jupyter lab lesson-01-vectors.ipynb</code></pre>
     <div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div>
     <pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets plotly
 jupyter lab lesson-01-vectors.ipynb</code></pre>
-   </div>
-  </div>
+  </details>
  </div>
 </section>
 
@@ -565,6 +593,7 @@ jupyter lab lesson-01-vectors.ipynb</code></pre>
  <div class="wrap">
   <h2>What next</h2>
   <p>Next, lesson 2: matrices, and why a whole neural network layer is one matrix multiply. See where this lesson leads on the <a href="../../concept-map/#dot">concept map</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#scalar">scalar</a> · <a href="../../glossary/#vector">vector</a> · <a href="../../glossary/#component">component</a> · <a href="../../glossary/#norm">length (norm)</a> · <a href="../../glossary/#unit-vector">unit vector</a> · <a href="../../glossary/#dot-product">dot product</a> · <a href="../../glossary/#cosine-similarity">cosine similarity</a> · <a href="../../glossary/#projection">projection</a> · <a href="../../glossary/#embedding">embedding</a> · <a href="../../glossary/#semantic-search">semantic search</a> · <a href="../../glossary/#rag">RAG</a></p>
   <div class="am-pager">
    <a href="cheatsheet/"><small>Revise</small><b>Lesson 1 cheat sheet</b><span>Everything on one printable page.</span></a>
    <a href="#quiz"><small>Test yourself</small><b>The lesson quiz</b><span>Eight questions, instant feedback.</span></a>
@@ -966,29 +995,29 @@ const mk = (id, cls) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5
 {
   const Q = {
     a: [
-      ['Which of these is a vector?', ['5 kg of flour', '30 °C outside', 'Walk 5 steps towards the mosque', '12 volts'], 2, 'It has a size (5 steps) and a direction (towards the mosque). The others are only “how much”, so they are scalars.'],
-      ['The shopping list 2 kg flour, 1 kg sugar, 3 kg rice is written (2, 1, 3). How many dimensions does it have?', ['1', '2', '3', '6'], 2, 'Three numbers in the list, so three dimensions: one each for flour, sugar and rice.'],
-      ['Your YBR goes 40 km/h forward and a crosswind pushes 30 km/h sideways. About how fast are you really moving?', ['70 km/h', '10 km/h', '50 km/h', '35 km/h'], 2, 'The arrows are at right angles, so use Pythagoras: √(40² + 30²) = √(1600 + 900) = √2500 = 50.'],
+      ['Which of these is a vector?', ['5 kg of flour', '30 °C outside', 'Walk 5 steps towards the mosque', '12 volts'], 2, 'It has a size (5 steps) and a direction (towards the mosque). The others are only “how much”, so they are scalars.', ["5 kg says how much, but not which way, so it is a scalar.", "A temperature has no direction, so it is a scalar.", null, "12 volts is only an amount, so it is a scalar."]],
+      ['The shopping list 2 kg flour, 1 kg sugar, 3 kg rice is written (2, 1, 3). How many dimensions does it have?', ['1', '2', '3', '6'], 2, 'Three numbers in the list, so three dimensions: one each for flour, sugar and rice.', ["Count the numbers in the list (2, 1, 3).", "Count again: (2, 1, 3) holds three numbers.", null, "6 is the total weight, 2 + 1 + 3. The dimension counts how many numbers there are, not their sum."]],
+      ['Your YBR goes 40 km/h forward and a crosswind pushes 30 km/h sideways. About how fast are you really moving?', ['70 km/h', '10 km/h', '50 km/h', '35 km/h'], 2, 'The arrows are at right angles, so use Pythagoras: √(40² + 30²) = √(1600 + 900) = √2500 = 50.', ["70 is 40 + 30, as if both pushed the same way. They push at right angles, so use Pythagoras.", "10 is 40 − 30, as if the wind pushed straight back. It pushes sideways.", null, "Try Pythagoras: √(40² + 30²)."]],
     ],
     b: [
-      ['(2, 1) + (1, 3) = ?', ['(3, 4)', '(2, 3)', '(3, 3)', '(1, 2)'], 0, 'Add matching parts: across 2 + 1 = 3, up 1 + 3 = 4.'],
-      ['What is the length of (3, 4)?', ['7', '5', '12', '25'], 1, '3² + 4² = 9 + 16 = 25, and √25 = 5. 25 is the length squared, not the length.'],
-      ['What is 2 × (1, 3)?', ['(2, 3)', '(1, 6)', '(2, 6)', '(3, 5)'], 2, 'Scaling multiplies every component: 2 × 1 = 2 and 2 × 3 = 6. Same direction, twice as long.'],
+      ['(2, 1) + (1, 3) = ?', ['(3, 4)', '(2, 3)', '(3, 3)', '(1, 2)'], 0, 'Add matching parts: across 2 + 1 = 3, up 1 + 3 = 4.', [null, "Add matching parts: across with across (2 + 1), up with up (1 + 3).", "Across is right (2 + 1 = 3). Check up: 1 + 3.", "That is taking away. Adding means 2 + 1 across and 1 + 3 up."]],
+      ['What is the length of (3, 4)?', ['7', '5', '12', '25'], 1, '3² + 4² = 9 + 16 = 25, and √25 = 5. 25 is the length squared, not the length.', ["7 is 3 + 4, walking along both sides. The arrow cuts straight across, so it is shorter.", null, "12 is 3 × 4. Length is √(3² + 4²).", "25 is 3² + 4², the length squared. Take the square root."]],
+      ['What is 2 × (1, 3)?', ['(2, 3)', '(1, 6)', '(2, 6)', '(3, 5)'], 2, 'Scaling multiplies every component: 2 × 1 = 2 and 2 × 3 = 6. Same direction, twice as long.', ["Only the first number was doubled. Scaling multiplies every component.", "Only the second number was doubled. Scaling multiplies every component.", null, "That adds 2 to each number. Scaling multiplies: 2 × 1 and 2 × 3."]],
     ],
     c: [
-      ['(2, 1) · (1, 3) = ?', ['(2, 3)', '5', '7', '6'], 1, 'Multiply matching numbers and add: 2 × 1 + 1 × 3 = 2 + 3 = 5. The answer is one number, not an arrow.'],
-      ['Ali pulls forward and Bilal pulls exactly sideways. What is the dot product of their pulls?', ['Very large', 'Zero', 'Negative', 'The same as Ali’s pull'], 1, 'None of a sideways pull goes along Ali’s direction, so it adds nothing: the dot product is 0.'],
-      ['A negative dot product means the two arrows…', ['point the same way', 'are at right angles', 'point partly against each other', 'have the same length'], 2, 'Negative means one works against the other, like Bilal pulling backwards.'],
+      ['(2, 1) · (1, 3) = ?', ['(2, 3)', '5', '7', '6'], 1, 'Multiply matching numbers and add: 2 × 1 + 1 × 3 = 2 + 3 = 5. The answer is one number, not an arrow.', ["A dot product is one number, not an arrow. Multiply each pair, then add.", null, "7 adds all four numbers. Multiply the pairs first: 2 × 1 and 1 × 3.", "Check the pairs: 2 × 1 = 2 and 1 × 3 = 3, then add them."]],
+      ['Ali pulls forward and Bilal pulls exactly sideways. What is the dot product of their pulls?', ['Very large', 'Zero', 'Negative', 'The same as Ali’s pull'], 1, 'None of a sideways pull goes along Ali’s direction, so it adds nothing: the dot product is 0.', ["A sideways pull does not help Ali at all, so it cannot be large.", null, "Negative means pulling against Ali. Sideways neither helps nor hurts.", "Only the part of Bilal’s pull along Ali’s direction counts, and a sideways pull has none."]],
+      ['A negative dot product means the two arrows…', ['point the same way', 'are at right angles', 'point partly against each other', 'have the same length'], 2, 'Negative means one works against the other, like Bilal pulling backwards.', ["Pointing the same way gives a positive dot product.", "Right angles give exactly zero.", null, "The sign of the dot product is about direction, not length."]],
     ],
     final: [
-      ['Two arrows point in exactly the same direction. Their cosine similarity is…', ['0', '1', '−1', 'it depends on their lengths'], 1, 'Same direction means an angle of 0°, and cos 0° = 1, whatever the lengths.'],
-      ['Order A is 1 kg flour + 2 kg sugar; order B is 10 kg + 20 kg. Their cosine similarity is…', ['0.1', '0.5', '1', '10'], 2, 'B is exactly 10 × A, so it points the same way: cosine 1. Same mix, different amount; only magnitude shows the 10 times.'],
-      ['Which number tells you how much there is in total, not just the kind?', ['Cosine similarity', 'Magnitude (length)', 'The angle', 'The number of dimensions'], 1, 'Magnitude is the size of the arrow. Cosine throws size away on purpose.'],
-      ['A search system ranks manual pages for a fault description. What score does it usually rank by?', ['Cosine similarity of their embeddings', 'Length of each page', 'Number of words in common', 'The dot product of the page numbers'], 0, 'Cosine compares meaning (direction) and is not fooled by longer pages having bigger numbers.'],
-      ['You pull a trolley with 50 N at 60° to the ground for 10 m. How much work is done?', ['500 J', '433 J', '250 J', '0 J'], 2, 'Work = F·d = 50 × 10 × cos 60° = 500 × 0.5 = 250 J. Only the pull along the ground counts.'],
-      ['Quantities (3, 2, 1) and prices (60, 120, 300). Which gives the total bill?', ['Cosine similarity', 'The dot product', 'The length of the quantities', 'Adding the two lists'], 1, 'Bill = 3 × 60 + 2 × 120 + 1 × 300 = 720, the dot product. Here the amount matters, so cosine is the wrong tool.'],
-      ['What is the unit vector (length 1, same direction) of (3, 4)?', ['(0.3, 0.4)', '(0.6, 0.8)', '(1, 1)', '(0.75, 1)'], 1, 'Divide by the length 5: (3/5, 4/5) = (0.6, 0.8). Check: 0.36 + 0.64 = 1.'],
-      ['Which of these is a scalar, not a vector?', ['Wind at 20 km/h towards the north-east', 'A PCB’s readings (3.3, 5.0, 12.0)', 'The temperature 30 °C', 'Your bike’s velocity'], 2, 'Temperature has no direction, just an amount. The others all have a direction or several components.'],
+      ['Two arrows point in exactly the same direction. Their cosine similarity is…', ['0', '1', '−1', 'it depends on their lengths'], 1, 'Same direction means an angle of 0°, and cos 0° = 1, whatever the lengths.', ["0 is for arrows at right angles (cos 90°).", null, "−1 is for opposite arrows (cos 180°).", "Cosine ignores length on purpose. Only the angle counts, and here it is 0°."]],
+      ['Order A is 1 kg flour + 2 kg sugar; order B is 10 kg + 20 kg. Their cosine similarity is…', ['0.1', '0.5', '1', '10'], 2, 'B is exactly 10 × A, so it points the same way: cosine 1. Same mix, different amount; only magnitude shows the 10 times.', ["0.1 is A’s size divided by B’s. Cosine asks only about direction, and B = 10 × A points the same way.", "Cosine 0.5 means a 60° angle. B is exactly 10 × A, so the angle is 0°.", null, "Cosine is never more than 1. B being 10 times bigger is about magnitude."]],
+      ['Which number tells you how much there is in total, not just the kind?', ['Cosine similarity', 'Magnitude (length)', 'The angle', 'The number of dimensions'], 1, 'Magnitude is the size of the arrow. Cosine throws size away on purpose.', ["Cosine throws the size away and keeps only the direction.", null, "The angle only tells you about direction.", "The dimension is how many numbers are in the list, not how big they are."]],
+      ['A search system ranks manual pages for a fault description. What score does it usually rank by?', ['Cosine similarity of their embeddings', 'Length of each page', 'Number of words in common', 'The dot product of the page numbers'], 0, 'Cosine compares meaning (direction) and is not fooled by longer pages having bigger numbers.', [null, "A long page is not more relevant just for being long.", "Counting shared words misses pages that use other words for the same idea. Search compares meaning.", "Page numbers say nothing about what a page is about."]],
+      ['You pull a trolley with 50 N at 60° to the ground for 10 m. How much work is done?', ['500 J', '433 J', '250 J', '0 J'], 2, 'Work = F·d = 50 × 10 × cos 60° = 500 × 0.5 = 250 J. Only the pull along the ground counts.', ["500 J would be a pull flat along the ground. At 60° only cos 60° = 0.5 of it counts.", "433 J uses sin 60°, the wasted upward part. Work uses the part along the ground, cos 60°.", null, "0 J would be a pull straight up (90°). At 60°, half the pull still moves the trolley."]],
+      ['Quantities (3, 2, 1) and prices (60, 120, 300). Which gives the total bill?', ['Cosine similarity', 'The dot product', 'The length of the quantities', 'Adding the two lists'], 1, 'Bill = 3 × 60 + 2 × 120 + 1 × 300 = 720, the dot product. Here the amount matters, so cosine is the wrong tool.', ["Cosine ignores amounts, but a bill depends on how much you buy.", null, "The length ignores the prices completely.", "Adding gives another list, (63, 122, 301), not a total. Multiply each quantity by its price, then add."]],
+      ['What is the unit vector (length 1, same direction) of (3, 4)?', ['(0.3, 0.4)', '(0.6, 0.8)', '(1, 1)', '(0.75, 1)'], 1, 'Divide by the length 5: (3/5, 4/5) = (0.6, 0.8). Check: 0.36 + 0.64 = 1.', ["That divides by 10. Divide by the length, which is 5.", null, "(1, 1) points a different way. Divide each part by the length 5.", "That divides by 4. Divide by the length, which is 5."]],
+      ['Which of these is a scalar, not a vector?', ['Wind at 20 km/h towards the north-east', 'A PCB’s readings (3.3, 5.0, 12.0)', 'The temperature 30 °C', 'Your bike’s velocity'], 2, 'Temperature has no direction, just an amount. The others all have a direction or several components.', ["Wind has a direction (north-east), so it is a vector.", "A list of several readings is a vector.", null, "Velocity is a speed with a direction, so it is a vector."]],
     ],
   };
   const L = 'ABCD';
@@ -998,7 +1027,7 @@ const mk = (id, cls) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5
     const title = box.dataset.quiz === 'final' ? '' : '<h3 class="qt">Quick check</h3>';
     box.innerHTML = title + qs.map((q, i) => `<fieldset class="qq" data-i="${i}"><legend>${i + 1}. ${q[0]}</legend><div class="qo">${q[1].map((o, j) => `<button type="button" data-j="${j}"><span>${L[j]}</span> ${o}</button>`).join('')}</div><p class="qf" aria-live="polite"></p></fieldset>`).join('') + '<p class="qs"></p><button type="button" class="qr">Try again</button>';
     const score = box.querySelector('.qs'), reset = box.querySelector('.qr');
-    function upd() { const n = [...done.values()].filter(Boolean).length; score.textContent = done.size ? `${n} of ${qs.length} right on the first try` + (done.size < qs.length ? ` (${qs.length - done.size} left)` : '') : ''; reset.hidden = !done.size; }
+    function upd() { const n = [...done.values()].filter(Boolean).length; if (box.dataset.quiz === 'final' && done.size === qs.length) { try { const K = 'am.progress.v1', d = JSON.parse(localStorage.getItem(K)) || {}; d.quiz = d.quiz || {}; d.quiz[document.body.dataset.lesson] = { right: n, total: qs.length, t: Date.now() }; localStorage.setItem(K, JSON.stringify(d)); } catch (e) {} } score.textContent = done.size ? `${n} of ${qs.length} right on the first try` + (done.size < qs.length ? ` (${qs.length - done.size} left)` : '') : ''; reset.hidden = !done.size; }
     box.querySelectorAll('.qq').forEach(fs => {
       const i = +fs.dataset.i, q = qs[i], fb = fs.querySelector('.qf');
       fs.querySelectorAll('button').forEach(bt => bt.onclick = () => {
@@ -1007,7 +1036,7 @@ const mk = (id, cls) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5
         bt.classList.add(ok ? 'ok' : 'no');
         if (ok) fs.querySelectorAll('button').forEach(b => b.disabled = true);
         fb.className = 'qf ' + (ok ? 'ok' : 'no');
-        fb.textContent = (ok ? 'Right. ' : 'Not quite, try another. ') + (ok ? q[3] : '');
+        fb.textContent = ok ? 'Right. ' + q[3] : 'Not quite. ' + ((q[4] && q[4][j]) || '') + ' Try another.';
         upd();
       });
     });

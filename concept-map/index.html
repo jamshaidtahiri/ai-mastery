@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=8">
+<link rel="stylesheet" href="../assets/site.css?v=9">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../assets/site.js?v=8"></script>
+<script defer src="../assets/site.js?v=9"></script>
 <style>
 a{color:inherit}
 .scroll{overflow-x:auto}
@@ -89,19 +89,27 @@ ol.thread{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:
 @media(max-width:980px){main .wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media(max-width:640px){header .wrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 4em}.row .bar{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:no-preference){.n,.e{transition:opacity .15s}}
+.tlist{display:none}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:650;color:var(--acc);text-decoration:underline;cursor:pointer}
+.tlist h3{font-size:15px;margin:16px 0 8px;display:flex;gap:8px;align-items:baseline}.tlist h3 span{color:var(--mute);font:600 12.5px var(--f-body)}
+.tlist .tb{display:flex;flex-wrap:wrap;gap:6px}
+.tlist button{font:500 14px var(--f-body);min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer}
+.tlist button.done{border-color:var(--ink);font-weight:650}.tlist button.next{border-style:dashed}.tlist button.thr{background:var(--hot-soft);border-color:var(--hot)}
+.tlist button[aria-current]{background:var(--hot);color:var(--on-hot);border-color:var(--hot)}
+@media (max-width:760px){.tlist{display:block}.mapbox{display:none}.mapbox.on{display:block}.mapbox.on #map{min-width:1150px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="am-top" aria-label="Course"><a class="am-brand" href="../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../">Home</a><a href="../#stages">Lessons</a><a href="../concept-map/" aria-current="page">Concept map</a><a href="../glossary/">Glossary</a><a href="../sources/">Sources</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a class="am-gh" href="https://github.com/jamshaidtahiri/ai-mastery"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>GitHub</a></div></nav>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../">Home</a><a href="../#stages">Lessons</a><a href="../concept-map/" aria-current="page">Concept map</a><a href="../glossary/">Glossary</a><a href="../sources/">Sources</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a></div></nav>
 <header><div class="wrap">
 <div>
 <ol class="am-crumbs" aria-label="You are here"><li><a href="../">Home</a></li><li aria-current="page">Concept map</li></ol>
 <h1>The concept map</h1>
-<p>85 topics across 13 stages, joined by what each one needs first. Click any node to see what it is and what it unlocks. The red path is the thread that runs from Lesson 1 to your own offline agentic RAG system.</p>
+<p>All 85 topics of the course and what each one needs first. Tap a topic to see what it is and what it unlocks. The red path follows one idea, the dot product, from Lesson 1 to the AI assistant you build at the end.</p>
 </div>
-<figure class="ring"><svg viewBox="-10 -10 240 240" role="img" aria-label="Course progress: 2 of 85 topics done. Each arc is one of the 13 stages, sized by its number of topics."><path class="sg cur" d="M111.7 22.0A88 88 0 0 1 152.1 32.7"><title>Stage 1 · Math foundations: 2 of 7 topics done</title></path><path class="dn" d="M111.7 22.0A88 88 0 0 1 123.7 23.1"/><path class="sg " d="M155.0 34.4A88 88 0 0 1 181.2 58.2"><title>Stage 2 · Classical ML and probabilistic models: 0 of 6 topics done</title></path><path class="sg " d="M183.1 61.0A88 88 0 0 1 195.1 87.4"><title>Stage 3 · Search and classical planning: 0 of 5 topics done</title></path><path class="sg " d="M195.9 90.7A88 88 0 0 1 197.5 119.7"><title>Stage 4 · Neural networks and PyTorch: 0 of 5 topics done</title></path><path class="sg " d="M197.0 123.0A88 88 0 0 1 181.2 161.7"><title>Stage 5 · Vision, sequences and speech: 0 of 7 topics done</title></path><path class="sg " d="M179.2 164.4A88 88 0 0 1 140.3 192.6"><title>Stage 6 · Transformers, LLMs and LLM engineering: 0 of 8 topics done</title></path><path class="sg " d="M137.1 193.7A88 88 0 0 1 108.4 198.0"><title>Stage 7 · Reinforcement learning: 0 of 5 topics done</title></path><path class="sg " d="M105.1 197.9A88 88 0 0 1 70.8 188.8"><title>Stage 8 · Robotics and control: 0 of 6 topics done</title></path><path class="sg " d="M67.8 187.2A88 88 0 0 1 30.5 147.8"><title>Stage 9 · Knowledge representation and retrieval: 0 of 9 topics done</title></path><path class="sg " d="M29.1 144.7A88 88 0 0 1 22.0 110.1"><title>Stage 10 · Single agents: 0 of 6 topics done</title></path><path class="sg " d="M22.1 106.7A88 88 0 0 1 30.5 72.3"><title>Stage 11 · Multi-agent systems and frameworks: 0 of 6 topics done</title></path><path class="sg " d="M32.0 69.3A88 88 0 0 1 70.7 31.3"><title>Stage 12 · Edge and secure deployment: 0 of 9 topics done</title></path><path class="sg " d="M73.8 29.8A88 88 0 0 1 108.3 22.0"><title>Stage 13 · Build agentRAG: 0 of 6 topics done</title></path><text class="sn" x="137.1" y="11.5" text-anchor="middle">1</text><text class="sn" x="181.4" y="35.7" text-anchor="middle">2</text><text class="sn" x="206.6" y="70.3" text-anchor="middle">3</text><text class="sn" x="215.8" y="108.1" text-anchor="middle">4</text><text class="sn" x="208.1" y="154.1" text-anchor="middle">5</text><text class="sn" x="172.3" y="199.8" text-anchor="middle">6</text><text class="sn" x="125.6" y="218.8" text-anchor="middle">7</text><text class="sn" x="82.9" y="216.5" text-anchor="middle">8</text><text class="sn" x="33.0" y="186.8" text-anchor="middle">9</text><text class="sn" x="6.2" y="135.4" text-anchor="middle">10</text><text class="sn" x="7.0" y="88.8" text-anchor="middle">11</text><text class="sn" x="35.7" y="38.4" text-anchor="middle">12</text><text class="sn" x="86.7" y="10.6" text-anchor="middle">13</text><text class="big" x="110" y="112" text-anchor="middle">2 of 85</text><text class="sm" x="110" y="136" text-anchor="middle">topics done</text></svg>
-<figcaption>Each arc is a stage, sized by its topics. Stage 1 is under way; <a href="../lessons/01-vectors/">Lesson 1</a> is done and matrices come next.</figcaption></figure>
+<figure class="ring"><svg viewBox="-10 -10 240 240" role="img" aria-label="Course progress: 2 of 85 topics with a lesson. Each arc is one of the 13 stages, sized by its number of topics."><path class="sg cur" d="M111.7 22.0A88 88 0 0 1 152.1 32.7"><title>Stage 1 · Math foundations: 2 of 7 topics with a lesson</title></path><path class="dn" d="M111.7 22.0A88 88 0 0 1 123.7 23.1"/><path class="sg " d="M155.0 34.4A88 88 0 0 1 181.2 58.2"><title>Stage 2 · Classical ML and probabilistic models: 0 of 6 topics with a lesson</title></path><path class="sg " d="M183.1 61.0A88 88 0 0 1 195.1 87.4"><title>Stage 3 · Search and classical planning: 0 of 5 topics with a lesson</title></path><path class="sg " d="M195.9 90.7A88 88 0 0 1 197.5 119.7"><title>Stage 4 · Neural networks and PyTorch: 0 of 5 topics with a lesson</title></path><path class="sg " d="M197.0 123.0A88 88 0 0 1 181.2 161.7"><title>Stage 5 · Vision, sequences and speech: 0 of 7 topics with a lesson</title></path><path class="sg " d="M179.2 164.4A88 88 0 0 1 140.3 192.6"><title>Stage 6 · Transformers, LLMs and LLM engineering: 0 of 8 topics with a lesson</title></path><path class="sg " d="M137.1 193.7A88 88 0 0 1 108.4 198.0"><title>Stage 7 · Reinforcement learning: 0 of 5 topics with a lesson</title></path><path class="sg " d="M105.1 197.9A88 88 0 0 1 70.8 188.8"><title>Stage 8 · Robotics and control: 0 of 6 topics with a lesson</title></path><path class="sg " d="M67.8 187.2A88 88 0 0 1 30.5 147.8"><title>Stage 9 · Knowledge representation and retrieval: 0 of 9 topics with a lesson</title></path><path class="sg " d="M29.1 144.7A88 88 0 0 1 22.0 110.1"><title>Stage 10 · Single agents: 0 of 6 topics with a lesson</title></path><path class="sg " d="M22.1 106.7A88 88 0 0 1 30.5 72.3"><title>Stage 11 · Multi-agent systems and frameworks: 0 of 6 topics with a lesson</title></path><path class="sg " d="M32.0 69.3A88 88 0 0 1 70.7 31.3"><title>Stage 12 · Edge and secure deployment: 0 of 9 topics with a lesson</title></path><path class="sg " d="M73.8 29.8A88 88 0 0 1 108.3 22.0"><title>Stage 13 · Build agentRAG: 0 of 6 topics with a lesson</title></path><text class="sn" x="137.1" y="11.5" text-anchor="middle">1</text><text class="sn" x="181.4" y="35.7" text-anchor="middle">2</text><text class="sn" x="206.6" y="70.3" text-anchor="middle">3</text><text class="sn" x="215.8" y="108.1" text-anchor="middle">4</text><text class="sn" x="208.1" y="154.1" text-anchor="middle">5</text><text class="sn" x="172.3" y="199.8" text-anchor="middle">6</text><text class="sn" x="125.6" y="218.8" text-anchor="middle">7</text><text class="sn" x="82.9" y="216.5" text-anchor="middle">8</text><text class="sn" x="33.0" y="186.8" text-anchor="middle">9</text><text class="sn" x="6.2" y="135.4" text-anchor="middle">10</text><text class="sn" x="7.0" y="88.8" text-anchor="middle">11</text><text class="sn" x="35.7" y="38.4" text-anchor="middle">12</text><text class="sn" x="86.7" y="10.6" text-anchor="middle">13</text><text class="big" x="110" y="112" text-anchor="middle">2 of 85</text><text class="sm" x="110" y="136" text-anchor="middle">topics with a lesson</text></svg>
+<figcaption>Each arc is a stage, sized by its topics. So far <a href="../lessons/01-vectors/">Lesson 1</a> covers two topics; matrices come next.</figcaption></figure>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -109,12 +117,13 @@ ol.thread{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:
 <div class="tools">
 <button class="tg" id="tt" aria-pressed="true">Red thread on</button>
 <span class="lg"><i class="sw t"></i>thread</span>
-<span class="lg"><i class="sw d"></i>done</span>
+<span class="lg"><i class="sw d"></i>lesson ready</span>
 <span class="lg"><i class="sw n"></i>next</span>
 <span class="lg"><i class="sw"></i>to come</span>
 </div>
-<p class="maphint">Swipe sideways to see the whole map, and tap any topic.</p>
-<div class="scroll mapbox"><svg id="map" viewBox="0 0 1300 1540" role="img" aria-label="Concept map of 85 AI topics in 13 stages, with arrows from each topic to the topics that build on it. A highlighted path runs from the dot product through the neuron, attention, the transformer, embeddings, retrieval and the agent loop to agentRAG."></svg></div>
+<p class="maphint">On a phone the topics are listed by stage. Tap one to read about it. <button type="button" class="linkbtn" id="showmap">Show the full drawing</button></p>
+<div id="tlist" class="tlist"></div>
+<div class="scroll mapbox" id="mapbox"><svg id="map" viewBox="0 0 1300 1540" role="img" aria-label="Concept map of 85 AI topics in 13 stages, with arrows from each topic to the topics that build on it. A highlighted path runs from the dot product through the neuron, attention, the transformer, embeddings, retrieval and the agent loop to agentRAG."></svg></div>
 </div>
 <aside id="panel" aria-live="polite"></aside>
 </div></main>
@@ -127,11 +136,11 @@ ol.thread{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:
 
 <section><div class="wrap">
 <h2>Progress by stage</h2>
-<p>Each bar fills as lessons are finished.</p>
+<p>Each bar fills as new lessons are added.</p>
 <div class="rows" id="rows"></div>
 </div></section>
 
-<footer class="am-foot"><div class="am-wrap"><span>Part of the course From the dot product to Agentic AI. Nodes with a link open their lesson; the map fills in as lessons are finished.</span><nav aria-label="Footer"><a href="../">Home</a><a href="../concept-map/">Concept map</a><a href="../glossary/">Glossary</a><a href="../sources/">Sources</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<footer class="am-foot"><div class="am-wrap"><span>Part of the course From the dot product to Agentic AI. Nodes with a link open their lesson; the map fills in as lessons are added.</span><nav aria-label="Footer"><a href="../">Home</a><a href="../concept-map/">Concept map</a><a href="../glossary/">Glossary</a><a href="../sources/">Sources</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
 
 <script>
 {
@@ -260,7 +269,7 @@ Object.values(by).forEach(o=>{const lines=o.label.split('\n'),cls=['n',TH.has(o.
  lines.map((l,i)=>`<text x="${o.x}" y="${o.y+5+(i-(lines.length-1)/2)*15}" text-anchor="middle">${esc(l)}</text>`).join('')+
  (o.st==='done'?`<g class="badge"><circle cx="${o.x+NW/2-4}" cy="${o.y-NH/2+4}" r="9"/><text x="${o.x+NW/2-4}" y="${o.y-NH/2+8}" text-anchor="middle">✓</text></g>`:'')+'</g>'});
 svg.innerHTML=h+'</g>';
-const ST={done:'Done',next:'Next lesson','':'To come'};
+const ST={done:'Lesson ready',next:'Next lesson','':'To come'};
 const chips=ids=>ids.length?`<div class="chips">${ids.map(i=>`<button class="chip${TH.has(i)?' th':''}" data-go="${i}">${esc(name(i))}</button>`).join('')}</div>`:'<p class="stg">Nothing. This is a starting point.</p>';
 const panel=document.getElementById('panel');
 function intro(){panel.innerHTML=`<div class="stg">How to read the map</div><h2>Pick any topic</h2><p>Each row is a stage. An arrow points from a topic to the topics that need it first, so reading downward follows the order of the course.</p><p>The red nodes are the thread: the dot product turns into a neuron, then attention, then the transformer, embeddings, retrieval, the agent loop and finally agentRAG.</p><h3>Start here</h3>${chips(['dot','mat','agentrag'])}`}
@@ -287,6 +296,13 @@ document.getElementById('thread').innerHTML=THREAD.map(([id,t])=>`<li class="ste
 document.getElementById('rows').innerHTML=STAGES.map((s,i)=>{const ns=N.filter(n=>n[1]===i+1),dn=ns.filter(n=>n[4]==='done').length,first=ns.find(n=>TH.has(n[0]))||ns[0];return`<div class="row"><button data-go="${first[0]}">${i+1}. ${esc(s[2])}</button><div class="bar"><i style="width:${dn/ns.length*100}%"></i></div><small>${dn} of ${ns.length}</small></div>`}).join('');
 addEventListener('claude:export',e=>e.detail.setRows('#map',Object.values(by).map(o=>({Stage:`${o.s}. ${STAGES[o.s-1][2]}`,Topic:name(o.id),Status:ST[o.st],'On the thread':TH.has(o.id)?'yes':'',Description:o.d,'Builds on':o.ins.map(name).join(', '),'Leads to':o.outs.map(name).join(', '),Link:o.href}))));
 fromHash();
+
+/* phone list: the same topics, readable, grouped by stage */
+{const tl=document.getElementById('tlist'),mb=document.getElementById('mapbox'),sm=document.getElementById('showmap');
+ if(tl){tl.innerHTML=STAGES.map((st,i)=>`<h3>${i+1}. ${esc(st[2])}</h3><div class="tb">${N.filter(n=>n[1]===i+1).map(n=>`<button type="button" data-id="${n[0]}" class="${n[4]||''}${TH.has(n[0])?' thr':''}">${esc(n[2].replace('\n',' '))}</button>`).join('')}</div>`).join('');
+  tl.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)go(b.dataset.id)});
+  addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));tl.querySelectorAll('button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.id===id))});}
+ if(sm)sm.addEventListener('click',()=>{const on=mb.classList.toggle('on');sm.textContent=on?'Hide the full drawing':'Show the full drawing'});}
 }
 </script>
 </body>

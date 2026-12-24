@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="assets/site.js?v=8"></script>
+<script defer src="assets/site.js?v=9"></script>
 <meta name="description" content="A thirteen-stage AI course from math fundamentals to an offline agentic RAG system, with interactive lessons and runnable notebooks. Open tools only.">
 <style>
 .hero{padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,48px);border-bottom:1px solid var(--line);background:
@@ -77,19 +77,26 @@
 .chip:hover{border-color:var(--ink);color:var(--ink)}.chip.done:hover{color:var(--bg)}
 .am-continue{margin-top:4px;max-width:520px}
 @media (max-width:900px){.hero .am-wrap{grid-template-columns:minmax(0,1fr)}.plate{max-width:560px;margin:0 auto}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
+.tl{align-self:center;font-weight:650;color:var(--acc);padding:8px 4px}
+.how3{margin:14px 0 10px;padding:0;list-style:none;counter-reset:h;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how3 li{counter-increment:h;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 58px;position:relative;color:var(--mute)}
+.how3 li::before{content:counter(h);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--hot-soft);color:var(--hot);font:700 15px var(--f-head)}
+.how3 b{display:block;color:var(--ink);margin-bottom:4px}
+.sd{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.sd summary{cursor:pointer;font-weight:650;font-size:14px;color:var(--acc);list-style:none;display:flex;align-items:center;gap:6px;min-height:32px}.sd summary::-webkit-details-marker{display:none}.sd summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc-soft);font-size:15px}.sd[open] summary::before{content:"−"}.sd .rd{margin-top:8px}
+@media (max-width:900px){.how3{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="am-top" aria-label="Course"><a class="am-brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="./" aria-current="page">Home</a><a href="#stages">Lessons</a><a href="concept-map/">Concept map</a><a href="glossary/">Glossary</a><a href="sources/">Sources</a><a href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a class="am-gh" href="https://github.com/jamshaidtahiri/ai-mastery"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>GitHub</a></div></nav>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="./" aria-current="page">Home</a><a href="#stages">Lessons</a><a href="concept-map/">Concept map</a><a href="glossary/">Glossary</a><a href="sources/">Sources</a><a href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a></div></nav>
 <main id="main">
 <section class="hero"><div class="am-wrap">
 <div>
-<span class="am-pill hot">13 stages · 85 topics · open tools, fully offline</span>
+<span class="am-pill hot">Free · open tools · runs offline</span>
 <h1>From the dot product to Agentic AI</h1>
-<p class="lede">Thirteen stages, from vectors and gradients through search and planning, vision, speech, transformers, image generation, reinforcement learning, robotics and control, knowledge graphs and retrieval, single agents and multi-agent systems, secure edge deployment, to an agentic RAG system you build and run fully offline. Open-weight models and open-source tools only.</p>
-<div class="cta"><a class="am-btn pri" id="am-start" href="lessons/01-vectors/">Start Lesson 1</a><a class="am-btn" href="concept-map/">Open the concept map</a><a class="am-btn" href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a></div>
-<a class="am-continue" id="am-continue" hidden href="lessons/01-vectors/"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20"/></svg><span><small>Continue where you left off · <span data-k="pct">0%</span> read</small><b data-k="title">Lesson 1</b><small data-k="sec"></small></span><span class="go">Resume</span></a>
+<p class="lede">Start with plain numbers and arrows. Thirteen stages later, you build your own AI assistant that reads your documents and runs on your own machine, with no internet. One small idea at a time; school maths is enough to begin.</p>
+<div class="cta"><a class="am-btn pri" id="am-start" href="lessons/01-vectors/">Start Lesson 1</a><a class="tl" href="#stages">See all 13 stages</a></div>
+<a class="am-continue" id="am-continue" hidden href="lessons/01-vectors/"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20"/></svg><span><small>Continue where you left off · <span data-k="pct">0</span></small><b data-k="title">Lesson 1</b><small data-k="sec"></small></span><span class="go">Resume</span></a>
 </div>
 <figure style="margin:0"><svg class="plate" viewBox="0 0 600 480" role="img" aria-labelledby="plt pld">
 <title id="plt">The dot product, and where it leads</title>
@@ -117,119 +124,118 @@
 </svg></figure>
 </div>
 <div class="am-wrap figwrap"><div class="figs">
-<div><b>2 of 85</b><span>topics done</span><div class="meter" aria-hidden="true"><i style="width:2.4%"></i></div></div>
-<div><b>Stage 1</b><span>Math foundations, in progress</span></div>
-<div><b>1 lesson</b><span>live, with quizzes and a notebook</span></div>
+<div><b>School maths</b><span>is all you need to start</span></div>
+<div><b>About 45 min</b><span>per lesson, with quick checks</span></div>
+<div><b>Lesson 1</b><span>ready now: vectors and the dot product</span></div>
 <div><b>Next</b><span>Lesson 2 · matrices</span></div>
 </div></div>
 </section>
 
-<section class="sec"><div class="am-wrap">
-<h2>Every lesson comes as a set</h2>
-<p>Read it, play with it, run it, revise it. Each part links to the others.</p>
-<div class="how">
-<div><h3>Lesson pages</h3><p>Each lesson is an interactive page: drag, slide and watch the maths change live.</p></div>
-<div><h3>Notebooks</h3><p>Every lesson has a notebook with slider labs. Open it in Colab, in the in-browser lab, or locally on an air-gapped machine.</p></div>
-<div><h3>Glossary and cheat sheets</h3><p>Every term in one <a href="glossary/">linked glossary</a>, and a one-page cheat sheet per lesson for quick revision.</p></div>
-<div><h3>Sources</h3><p>Twelve core books and papers, <a href="sources/">mapped chapter by chapter</a> to each stage, with the open-tools swap for each.</p></div>
-<div><h3>Concept map</h3><p>All 85 topics and how they depend on each other, with the thread that runs from the dot product to agentRAG.</p></div>
-</div>
+<section class="sec" id="how"><div class="am-wrap">
+<h2>How each lesson works</h2>
+<ol class="how3">
+<li><b>Read one idea, then play with it.</b> Every idea comes with an everyday example and a picture you can drag or step through.</li>
+<li><b>Check yourself.</b> Short quick checks along the way and a quiz at the end. A wrong answer tells you why.</li>
+<li><b>Code it and revise.</b> Run the <a href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">notebook</a> in your browser, then keep the one-page cheat sheet. Look up any word in the <a href="glossary/">glossary</a>.</li>
+</ol>
+<p class="small">Going further: the <a href="concept-map/">concept map</a> shows how all 85 topics connect, and <a href="sources/">sources</a> lists the free books and papers to read beside each stage.</p>
 </div></section>
 
 <section class="sec stagesec" id="stages" aria-labelledby="stages-h"><div class="am-wrap">
 <h2 id="stages-h">The thirteen stages</h2>
-<p>Each stage builds on the one before. The red ring marks where you are; topic chips open the concept map.</p>
+<p>Each stage builds on the one before. Start at stage 1; open any stage to see its topics and reading.</p>
 <div class="grid">
 <article class="stage active" id="stage-1">
- <header><span class="num">1</span><div><h2>Math foundations</h2><p class="meta"><span class="am-pill hot">In progress</span> 2 of 7 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:29%"></i></div>
+ <header><span class="num">1</span><div><h2>Math foundations</h2><p class="meta"><span class="am-pill hot">In progress</span> 2 of 7 topics have a lesson</p></div></header>
  <ul class="lessons"><li><a href="lessons/01-vectors/"><b>Lesson 01:</b> Vectors and the dot product</a> <a class="cs" href="lessons/01-vectors/cheatsheet/">cheat sheet</a><span>Starts from zero: numbers vs arrows, adding arrows, length by Pythagoras and the dot product by hand, then cosine, magnitude and search. Quick checks and a quiz.</span></li></ul>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-1">Reading:</a> Deisenroth, Faisal &amp; Ong, Mathematics for ML; MacKay, Information Theory; Jurafsky &amp; Martin, SLP3</p>
  <div class="chips"><a class="chip " href="concept-map/#prob">Probability</a><a class="chip " href="concept-map/#info">Information theory</a><a class="chip " href="concept-map/#calculus">Calculus &amp; gradients</a><a class="chip " href="concept-map/#optim">Optimization</a><a class="chip done" href="concept-map/#vec">Vectors</a><a class="chip done" href="concept-map/#dot">Dot product &amp; cosine</a><a class="chip next" href="concept-map/#mat">Matrices</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-2">
- <header><span class="num">2</span><div><h2>Classical machine learning and probabilistic models</h2><p class="meta">0 of 6 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">2</span><div><h2>Classical machine learning and probabilistic models</h2><p class="meta">6 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-2">Reading:</a> Jurafsky &amp; Martin, SLP3; Huyen, Designing ML Systems; Deisenroth, Faisal &amp; Ong, Mathematics for ML; Poole &amp; Mackworth, AI: Foundations of Computational Agents</p>
  <div class="chips"><a class="chip " href="concept-map/#bayesnet">Bayesian networks</a><a class="chip " href="concept-map/#hmm">HMMs &amp; inference</a><a class="chip " href="concept-map/#trees">Trees &amp; ensembles</a><a class="chip " href="concept-map/#eval">Train, validate, metrics</a><a class="chip " href="concept-map/#linreg">Linear &amp; logistic reg.</a><a class="chip " href="concept-map/#clustering">Clustering, PCA, k-NN</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-3">
- <header><span class="num">3</span><div><h2>Search and classical planning</h2><p class="meta">0 of 5 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">3</span><div><h2>Search and classical planning</h2><p class="meta">5 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-3">Reading:</a> Poole &amp; Mackworth, AI: Foundations of Computational Agents; LaValle, Planning Algorithms; Sutton &amp; Barto, Reinforcement Learning</p>
  <div class="chips"><a class="chip " href="concept-map/#search">State-space search</a><a class="chip " href="concept-map/#astar">A* &amp; heuristics</a><a class="chip " href="concept-map/#csp">Constraint satisfaction</a><a class="chip " href="concept-map/#pddl">Classical planning</a><a class="chip " href="concept-map/#mcts">Game search &amp; MCTS</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-4">
- <header><span class="num">4</span><div><h2>Neural networks and PyTorch</h2><p class="meta">0 of 5 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">4</span><div><h2>Neural networks and PyTorch</h2><p class="meta">5 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-4">Reading:</a> Jurafsky &amp; Martin, SLP3; Raschka, LLM from Scratch; Gholami et al., Quantization survey; Huyen, AI Engineering</p>
  <div class="chips"><a class="chip " href="concept-map/#backprop">Backprop</a><a class="chip " href="concept-map/#mlp">Training loop (MLP)</a><a class="chip " href="concept-map/#neuron">Neuron &amp; activations</a><a class="chip " href="concept-map/#pytorch">PyTorch</a><a class="chip " href="concept-map/#numfmt">Number formats &amp; quant primer</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-5">
- <header><span class="num">5</span><div><h2>Vision, sequences and speech</h2><p class="meta">0 of 7 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">5</span><div><h2>Vision, sequences and speech</h2><p class="meta">7 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-5">Reading:</a> Dive into Deep Learning, Computer Vision; Jurafsky &amp; Martin, SLP3; Raschka, LLM from Scratch</p>
  <div class="chips"><a class="chip " href="concept-map/#speech">Speech (ASR)</a><a class="chip " href="concept-map/#tts">Text-to-speech &amp; voice</a><a class="chip " href="concept-map/#cnn">CNNs</a><a class="chip " href="concept-map/#detect">Object detection</a><a class="chip " href="concept-map/#segment">Segmentation</a><a class="chip " href="concept-map/#attention">Attention</a><a class="chip " href="concept-map/#rnn">RNNs &amp; LSTMs</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-6">
- <header><span class="num">6</span><div><h2>Transformers, LLMs and LLM engineering</h2><p class="meta">0 of 8 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">6</span><div><h2>Transformers, LLMs and LLM engineering</h2><p class="meta">8 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-6">Reading:</a> Raschka, LLM from Scratch; Jurafsky &amp; Martin, SLP3; Huyen, AI Engineering; Labonne &amp; Iusztin, LLM Engineer&#x27;s Handbook; Infante, AI Agents and Applications; Luo, Understanding Diffusion Models; DDPM; Latent Diffusion</p>
  <div class="chips"><a class="chip " href="concept-map/#vit">ViT</a><a class="chip " href="concept-map/#vlm">Vision-language &amp; doc OCR</a><a class="chip " href="concept-map/#diffusion">Diffusion &amp; image gen</a><a class="chip " href="concept-map/#transformer">Transformer</a><a class="chip " href="concept-map/#llm">LLMs</a><a class="chip " href="concept-map/#llmeng">LLM engineering</a><a class="chip " href="concept-map/#lora">LoRA fine-tuning</a><a class="chip " href="concept-map/#localinf">Local inference</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-7">
- <header><span class="num">7</span><div><h2>Reinforcement learning</h2><p class="meta">0 of 5 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">7</span><div><h2>Reinforcement learning</h2><p class="meta">5 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-7">Reading:</a> Sutton &amp; Barto, Reinforcement Learning; Albrecht, Christianos &amp; Schäfer, Multi-Agent RL; Jurafsky &amp; Martin, SLP3; Labonne &amp; Iusztin, LLM Engineer&#x27;s Handbook; Huyen, AI Engineering; Poole &amp; Mackworth, AI: Foundations of Computational Agents</p>
  <div class="chips"><a class="chip " href="concept-map/#mdp">MDPs</a><a class="chip " href="concept-map/#qlearn">Q-learning</a><a class="chip " href="concept-map/#pg">Policy gradients</a><a class="chip " href="concept-map/#rlhf">RLHF &amp; DPO</a><a class="chip " href="concept-map/#marl">Multi-agent RL</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-8">
- <header><span class="num">8</span><div><h2>Robotics and control</h2><p class="meta">0 of 6 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">8</span><div><h2>Robotics and control</h2><p class="meta">6 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-8">Reading:</a> Lynch &amp; Park, Modern Robotics; Åström &amp; Murray, Feedback Systems; Labbe, Kalman and Bayesian Filters in Python; LaValle, Planning Algorithms; PX4 Autopilot User Guide; Poole &amp; Mackworth, AI: Foundations of Computational Agents; Albrecht, Christianos &amp; Schäfer, Multi-Agent RL</p>
  <div class="chips"><a class="chip " href="concept-map/#frames">Frames &amp; kinematics</a><a class="chip " href="concept-map/#pid">Feedback control (PID)</a><a class="chip " href="concept-map/#estimation">State estimation &amp; sensor fusion</a><a class="chip " href="concept-map/#motionplan">Motion planning</a><a class="chip " href="concept-map/#ros">ROS 2, PX4 &amp; simulation</a><a class="chip " href="concept-map/#learnedctrl">Learned control &amp; sim-to-real</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-9">
- <header><span class="num">9</span><div><h2>Knowledge representation, ingestion and retrieval</h2><p class="meta">0 of 9 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">9</span><div><h2>Knowledge representation, ingestion and retrieval</h2><p class="meta">9 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-9">Reading:</a> Lin, Nogueira &amp; Yates; ColBERTv2; PLAID; GraphRAG; Hogan et al., Knowledge Graphs; Jurafsky &amp; Martin, SLP3; Huyen, AI Engineering; Labonne &amp; Iusztin, LLM Engineer&#x27;s Handbook; Infante, AI Agents and Applications; Poole &amp; Mackworth, AI: Foundations of Computational Agents</p>
  <div class="chips"><a class="chip " href="concept-map/#ontology">Ontologies &amp; graph queries</a><a class="chip " href="concept-map/#ie">Extraction &amp; entity linking</a><a class="chip " href="concept-map/#kg">Knowledge graphs</a><a class="chip " href="concept-map/#ingestion">Ingestion &amp; chunking</a><a class="chip " href="concept-map/#embeddings">Embeddings</a><a class="chip " href="concept-map/#indexing">Vector DB &amp; indexing</a><a class="chip " href="concept-map/#retrieval">Retrieval (hybrid)</a><a class="chip " href="concept-map/#rerank">Rewrite &amp; rerank</a><a class="chip " href="concept-map/#ireval">Retrieval evaluation</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-10">
- <header><span class="num">10</span><div><h2>Single agents: loops, tools and memory</h2><p class="meta">0 of 6 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">10</span><div><h2>Single agents: loops, tools and memory</h2><p class="meta">6 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-10">Reading:</a> Infante, AI Agents and Applications; Huyen, AI Engineering; Self-RAG; CRAG; Jurafsky &amp; Martin, SLP3</p>
  <div class="chips"><a class="chip " href="concept-map/#memory">Memory</a><a class="chip " href="concept-map/#tools">Tool use</a><a class="chip " href="concept-map/#agentloop">Agent loop</a><a class="chip " href="concept-map/#planning">Planning</a><a class="chip " href="concept-map/#reflection">Reflection</a><a class="chip " href="concept-map/#agenteval">Agent evaluation</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-11">
- <header><span class="num">11</span><div><h2>Multi-agent systems and framework design</h2><p class="meta">0 of 6 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">11</span><div><h2>Multi-agent systems and framework design</h2><p class="meta">6 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-11">Reading:</a> Infante, AI Agents and Applications; Shoham &amp; Leyton-Brown, Multiagent Systems; Albrecht, Christianos &amp; Schäfer, Multi-Agent RL; Labonne &amp; Iusztin, LLM Engineer&#x27;s Handbook; Poole &amp; Mackworth, AI: Foundations of Computational Agents</p>
  <div class="chips"><a class="chip " href="concept-map/#state">State graphs &amp; HITL</a><a class="chip " href="concept-map/#multiagent">Multi-agent patterns</a><a class="chip " href="concept-map/#coord">Coordination &amp; negotiation</a><a class="chip " href="concept-map/#protocols">Agent protocols</a><a class="chip " href="concept-map/#factory">Agent factories</a><a class="chip " href="concept-map/#runtime">Your own agent runtime</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-12">
- <header><span class="num">12</span><div><h2>Edge and secure deployment</h2><p class="meta">0 of 9 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">12</span><div><h2>Edge and secure deployment</h2><p class="meta">9 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-12">Reading:</a> Huyen, AI Engineering; Huyen, Designing ML Systems; Labonne &amp; Iusztin, LLM Engineer&#x27;s Handbook; OWASP Top 10 for LLM Applications; MITRE ATLAS; NIST AI 600-1; SLSA</p>
  <div class="chips"><a class="chip " href="concept-map/#threats">LLM threat model</a><a class="chip " href="concept-map/#quant">Quantization</a><a class="chip " href="concept-map/#edgehw">Edge hardware</a><a class="chip " href="concept-map/#airgap">Air-gapped deploy</a><a class="chip " href="concept-map/#supply">Supply-chain integrity</a><a class="chip " href="concept-map/#hardening">Hardening &amp; access</a><a class="chip " href="concept-map/#clearance">Clearance-aware retrieval</a><a class="chip " href="concept-map/#audit">Auditing</a><a class="chip " href="concept-map/#redteam">Red-teaming</a></div>
+ </details>
 </article>
 <article class="stage" id="stage-13">
- <header><span class="num">13</span><div><h2>Build agentRAG end to end</h2><p class="meta">0 of 6 topics done</p></div></header>
- <div class="bar" aria-hidden="true"><i style="width:0%"></i></div>
- <p class="soon">Lessons to come.</p>
+ <header><span class="num">13</span><div><h2>Build agentRAG end to end</h2><p class="meta">6 topics · lessons to come</p></div></header>
+ <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-13">Reading:</a> Huyen, AI Engineering; Labonne &amp; Iusztin, LLM Engineer&#x27;s Handbook; Huyen, Designing ML Systems; Infante, AI Agents and Applications; Self-RAG; CRAG</p>
  <div class="chips"><a class="chip " href="concept-map/#synthesis">Synthesis &amp; citations</a><a class="chip " href="concept-map/#validation">Validation</a><a class="chip " href="concept-map/#evaluation">Evaluation</a><a class="chip " href="concept-map/#agentrag">agentRAG</a><a class="chip " href="concept-map/#backend">Backend, API, UI, auth</a><a class="chip " href="concept-map/#observ">Observability</a></div>
+ </details>
 </article>
 </div>
 </div></section>

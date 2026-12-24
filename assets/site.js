@@ -27,12 +27,14 @@ function lesson(){
  const links=[...document.querySelectorAll('.am-toc a[href^="#"]')];
  const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
  const data=load();data.seen=data.seen||{};const seen=new Set(data.seen[id]||[]);
- const route=[...document.querySelectorAll('.am-route a[href^="#"]')],cnt=document.getElementById('am-route-count');
- const mark=()=>{[...links,...route].forEach(a=>a.classList.toggle('seen',seen.has(a.getAttribute('href').slice(1))));if(cnt)cnt.textContent=seen.size?seen.size+' of '+secs.length+' read':secs.length+' sections'};mark();
+ const phases=[...document.querySelectorAll('.am-route li[data-secs]')],cnt=document.getElementById('am-route-count');
+ const mark=()=>{links.forEach(a=>a.classList.toggle('seen',seen.has(a.getAttribute('href').slice(1))));
+  phases.forEach(li=>{const ids=li.dataset.secs.split(' '),n=ids.filter(x=>seen.has(x)).length;li.classList.toggle('done',n===ids.length);const c=li.querySelector('.rt-c');if(c)c.textContent=n?(n===ids.length?'All visited':n+' of '+ids.length+' visited'):''});
+  if(cnt)cnt.textContent=seen.size?seen.size+' of '+secs.length+' visited':secs.length+' sections'};mark();
  let cur=null,t=0;
  const store=()=>{const d=load();d.seen=d.seen||{};d.seen[id]=[...seen];
   const a=cur&&links.find(l=>l.getAttribute('href')==='#'+cur.id);
-  d.last={lesson:id,title,page,sec:cur?cur.id:'',secTitle:a?a.textContent.trim():'',pct:Math.round(100*seen.size/Math.max(1,secs.length)),t:Date.now()};save(d)};
+  d.last={lesson:id,title,page,sec:cur?cur.id:'',secTitle:a?a.textContent.trim():'',total:secs.length,t:Date.now()};save(d)};
  const pick=()=>{
   const y=innerHeight*.35;let best=null;
   for(const s of secs){if(s.getBoundingClientRect().top<=y)best=s}
@@ -43,26 +45,34 @@ function lesson(){
  const prog=()=>{if(!bar)return;const h=doc.scrollHeight-innerHeight;bar.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0)};
  let raf=0;addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;pick();prog()})},{passive:true});
  addEventListener('resize',prog);pick();prog();
- /* offer to pick up where they stopped, if they came back to the top of this lesson */
- const r=document.getElementById('am-resume'),last=data.last;
- if(r&&last&&last.lesson===id&&last.sec&&!location.hash&&scrollY<200){
-  r.href='#'+last.sec;r.querySelector('b').textContent=last.secTitle||'where you stopped';r.hidden=false;
+ /* the start button becomes "Continue: <section>" for someone coming back */
+ const r=document.getElementById('am-resume'),again=document.getElementById('am-restart'),last=data.last;
+ if(r&&last&&last.lesson===id&&last.sec&&last.sec!==(secs[0]&&secs[0].id)&&!location.hash&&scrollY<200){
+  r.href='#'+last.sec;r.textContent='Continue: '+(last.secTitle||'where you stopped');if(again)again.hidden=false;
  }
 }
 
 function home(){
  const c=document.getElementById('am-continue');if(!c)return;
- const last=load().last;if(!last||!last.page)return;
+ const d=load(),last=d.last;if(!last||!last.page)return;
  c.href=root.href+last.page+(last.sec?'#'+last.sec:'');
  c.querySelector('[data-k=title]').textContent=last.title;
- c.querySelector('[data-k=sec]').textContent=last.secTitle?'Last read: '+last.secTitle:'Pick up where you stopped';
- const p=Math.max(0,Math.min(100,last.pct||0));
- c.querySelector('[data-k=pct]').textContent=p+'%';
- const fg=c.querySelector('.fg');if(fg){const L=2*Math.PI*20;fg.style.strokeDasharray=L;fg.style.strokeDashoffset=L*(1-p/100)}
+ c.querySelector('[data-k=sec]').textContent=last.secTitle?'You were at: '+last.secTitle:'Pick up where you stopped';
+ const n=(d.seen&&d.seen[last.lesson]||[]).length,tot=last.total||0,q=d.quiz&&d.quiz[last.lesson];
+ c.querySelector('[data-k=pct]').textContent=(tot?n+' of '+tot+' sections visited':'')+(q?' · quiz '+q.right+' of '+q.total:'');
+ const p=tot?Math.min(1,n/tot):0;
+ const fg=c.querySelector('.fg');if(fg){const L=2*Math.PI*20;fg.style.strokeDasharray=L;fg.style.strokeDashoffset=L*(1-p)}
  c.hidden=false;
- const s=document.getElementById('am-start');if(s){s.textContent='Continue learning';s.href=c.href}
+ const s=document.getElementById('am-start');if(s)s.hidden=true;
 }
 
-const go=()=>{menu();lesson();home()};
+/* open a folded part (details) when a link points into it */
+function folds(){
+ const open=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const t=document.getElementById(h);if(!t)return;
+  const d=t.closest('details')||t.querySelector('details.gf');if(d&&!d.open){d.open=true;requestAnimationFrame(()=>t.scrollIntoView())}};
+ addEventListener('hashchange',open);open();
+}
+
+const go=()=>{menu();folds();lesson();home()};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();
 }
