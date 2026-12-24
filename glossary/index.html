@@ -272,6 +272,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/21-pytorch/#shapes">Lesson 21 · 3 The shape lab</a></p>
  <div class="rel"><a class="chip" href="#tensor">Tensor</a> <a class="chip" href="#shape">Shape</a></div>
 </article>
+<article class="term" id="bpe" data-text="byte-pair encoding bpe, byte-level bpe a way to build a subword vocabulary: start from single bytes or characters, repeatedly merge the most frequent neighbouring pair into a new token, and stop at the size wanted. new text is split by applying the merges in order. on sing, ring, rung, sung and sings the first merges are ng (36 times), ing (20) and ung (16). qwen3’s tokenizer has 151,669 tokens built this way.">
+ <h2><a href="#bpe">Byte-pair encoding</a></h2>
+ <p class="also">Also called: BPE, byte-level BPE</p>
+ <p>A way to build a subword vocabulary: start from single bytes or characters, repeatedly merge the most frequent neighbouring pair into a new token, and stop at the size wanted. New text is split by applying the merges in order.</p>
+ <p class="phys"><b>What it means in the real world:</b> On sing, ring, rung, sung and sings the first merges are ng (36 times), ing (20) and ung (16). Qwen3’s tokenizer has 151,669 tokens built this way.</p>
+ <p class="meta">First seen in <a href="../lessons/32-llm/#tokens">Lesson 32 · 2 Tokens</a></p>
+ <div class="rel"><a class="chip" href="#token">Token</a></div>
+</article>
 <article class="term" id="causal-mask" data-text="causal mask look-ahead mask setting the attention scores for later positions to minus infinity before the softmax, so each step can only attend to itself and earlier steps. needed for generating sequences one step at a time. in the three-step example, step 2 gets weights 0.330, 0.670 and exactly 0 for step 3.">
  <h2><a href="#causal-mask">Causal mask</a></h2>
  <p class="also">Also called: look-ahead mask</p>
@@ -880,6 +888,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../papers/attention-is-all-you-need/#training">Paper · Attention Is All You Need, training</a></p>
  <div class="rel"><a class="chip" href="#cross-entropy">Cross-entropy</a></div>
 </article>
+<article class="term" id="language-model" data-text="language model llm, large language model a model that gives a probability to every possible next token given the text so far. it writes by picking a token, appending it and asking again; a large one is a deep stack of transformer blocks trained on a vast amount of text. a phone keyboard suggesting “tomorrow” after “see you” is a tiny language model; a chat model is the same loop with billions of weights.">
+ <h2><a href="#language-model">Language model</a></h2>
+ <p class="also">Also called: LLM, large language model</p>
+ <p>A model that gives a probability to every possible next token given the text so far. It writes by picking a token, appending it and asking again; a large one is a deep stack of transformer blocks trained on a vast amount of text.</p>
+ <p class="phys"><b>What it means in the real world:</b> A phone keyboard suggesting “tomorrow” after “see you” is a tiny language model; a chat model is the same loop with billions of weights.</p>
+ <p class="meta">First seen in <a href="../lessons/32-llm/#why">Lesson 32 · 1 What a model does</a></p>
+ <div class="rel"><a class="chip" href="#token">Token</a> <a class="chip" href="#transformer-block">Transformer block</a> <a class="chip" href="#temperature">Temperature</a></div>
+</article>
 <article class="term" id="layer" data-text="layer linear layer, dense layer, fully connected layer one step of a neural network: y = wx + b, a matrix multiply plus a bias. with n inputs and m outputs, w is m×n. turning raw readings, pixels or word vectors into a few scores; deep networks stack many layers.">
  <h2><a href="#layer">Layer</a></h2>
  <p class="also">Also called: linear layer, dense layer, fully connected layer</p>
@@ -927,6 +943,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> For ten motors: w = 1.35 per mm/s, b = −4.40, so failure becomes likely above about 3.25 mm/s.</p>
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#neuron">Lesson 8 · 3 One neuron</a></p>
  <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#cross-entropy">Cross-entropy</a> <a class="chip" href="#decision-boundary">Decision boundary</a></div>
+</article>
+<article class="term" id="logit" data-text="logit raw score a model’s raw score for each possible output before softmax turns the scores into probabilities. only differences between logits matter. logits 2, 1 and 0 become probabilities 0.665, 0.245 and 0.090.">
+ <h2><a href="#logit">Logit</a></h2>
+ <p class="also">Also called: raw score</p>
+ <p>A model’s raw score for each possible output before softmax turns the scores into probabilities. Only differences between logits matter.</p>
+ <p class="phys"><b>What it means in the real world:</b> Logits 2, 1 and 0 become probabilities 0.665, 0.245 and 0.090.</p>
+ <p class="meta">First seen in <a href="../lessons/32-llm/#sampling">Lesson 32 · 5 Sampling</a></p>
+ <div class="rel"><a class="chip" href="#softmax">Softmax</a> <a class="chip" href="#temperature">Temperature</a></div>
 </article>
 <article class="term" id="loss" data-text="loss loss function, cost, error one number that says how wrong a model is on a set of examples. training tries to make it small. the height of the hill in the fog: lower is better. for rice prices, the average squared error in rupees².">
  <h2><a href="#loss">Loss</a></h2>
@@ -1568,6 +1592,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#zoom">Lesson 3 · 2 Zoom in</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a></div>
 </article>
+<article class="term" id="temperature" data-text="temperature sampling temperature, t a number the logits are divided by before softmax when sampling. below 1 it sharpens the probabilities towards the favourite, above 1 it flattens them, and near 0 it becomes greedy decoding. logits 2, 1, 0 at t = 0.5 give the favourite 0.867; at t = 2 only 0.506.">
+ <h2><a href="#temperature">Temperature</a></h2>
+ <p class="also">Also called: sampling temperature, T</p>
+ <p>A number the logits are divided by before softmax when sampling. Below 1 it sharpens the probabilities towards the favourite, above 1 it flattens them, and near 0 it becomes greedy decoding.</p>
+ <p class="phys"><b>What it means in the real world:</b> Logits 2, 1, 0 at T = 0.5 give the favourite 0.867; at T = 2 only 0.506.</p>
+ <p class="meta">First seen in <a href="../lessons/32-llm/#sampling">Lesson 32 · 5 Sampling</a></p>
+ <div class="rel"><a class="chip" href="#logit">Logit</a> <a class="chip" href="#top-p">Top-p</a> <a class="chip" href="#softmax">Softmax</a></div>
+</article>
 <article class="term" id="tensor" data-text="tensor n-dimensional array a block of numbers with a shape and a number type, such as a batch of images (64, 1, 28, 28) in 32-bit floats. in pytorch it can also carry slopes and live on a gpu. a stack of 64 grey photos, each 28 rows of 28 pixel brightnesses.">
  <h2><a href="#tensor">Tensor</a></h2>
  <p class="also">Also called: n-dimensional array</p>
@@ -1592,6 +1624,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/30-text-to-speech/#pipeline">Lesson 30 · 1 From text to sound</a></p>
  <div class="rel"><a class="chip" href="#phoneme">Phoneme</a> <a class="chip" href="#vocoder">Vocoder</a> <a class="chip" href="#mel-spectrogram">Mel spectrogram</a></div>
 </article>
+<article class="term" id="token" data-text="token subword one piece of text as a model sees it: a character, a whole word, or most often a subword such as “ing”. each token has an id and a row in the embedding table. with the lesson’s five bpe merges, “singing” is two tokens: sing + ing.">
+ <h2><a href="#token">Token</a></h2>
+ <p class="also">Also called: subword</p>
+ <p>One piece of text as a model sees it: a character, a whole word, or most often a subword such as “ing”. Each token has an ID and a row in the embedding table.</p>
+ <p class="phys"><b>What it means in the real world:</b> With the lesson’s five BPE merges, “singing” is two tokens: sing + ing.</p>
+ <p class="meta">First seen in <a href="../lessons/32-llm/#tokens">Lesson 32 · 2 Tokens</a></p>
+ <div class="rel"><a class="chip" href="#bpe">Byte-pair encoding</a> <a class="chip" href="#language-model">Language model</a></div>
+</article>
 <article class="term" id="top-k" data-text="top-k k nearest neighbours (in search) keep only the k highest-scoring results after ranking. how much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model&#x27;s context.">
  <h2><a href="#top-k">Top-k</a></h2>
  <p class="also">Also called: k nearest neighbours (in search)</p>
@@ -1599,6 +1639,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> How much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model's context.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · 11 Mini search</a></p>
  <div class="rel"><a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
+</article>
+<article class="term" id="top-p" data-text="top-p nucleus sampling sampling only from the likeliest tokens whose probabilities add up to at least p, after setting the rest to zero and rescaling. it cuts off the long tail of unlikely tokens. probabilities 0.665, 0.245, 0.090 with p = 0.9: the first two are kept and become 0.731 and 0.269.">
+ <h2><a href="#top-p">Top-p</a></h2>
+ <p class="also">Also called: nucleus sampling</p>
+ <p>Sampling only from the likeliest tokens whose probabilities add up to at least p, after setting the rest to zero and rescaling. It cuts off the long tail of unlikely tokens.</p>
+ <p class="phys"><b>What it means in the real world:</b> Probabilities 0.665, 0.245, 0.090 with p = 0.9: the first two are kept and become 0.731 and 0.269.</p>
+ <p class="meta">First seen in <a href="../lessons/32-llm/#sampling">Lesson 32 · 5 Sampling</a></p>
+ <div class="rel"><a class="chip" href="#temperature">Temperature</a> <a class="chip" href="#language-model">Language model</a></div>
 </article>
 <article class="term" id="training-loop" data-text="training loop train loop the repeated cycle that trains a network: for each mini-batch, forward pass, loss, clear old slopes, backward pass, optimiser step; usually with a validation check after each epoch. five lines run 1,020 times turn a digit reader that guesses at random into one that is right 97% of the time.">
  <h2><a href="#training-loop">Training loop</a></h2>

@@ -304,6 +304,20 @@
   ]
  },
  {
+  "id": "bpe",
+  "name": "Byte-pair encoding",
+  "also": "BPE, byte-level BPE",
+  "defn": "A way to build a subword vocabulary: start from single bytes or characters, repeatedly merge the most frequent neighbouring pair into a new token, and stop at the size wanted. New text is split by applying the merges in order.",
+  "phys": "On sing, ring, rung, sung and sings the first merges are ng (36 times), ing (20) and ung (16). Qwen3’s tokenizer has 151,669 tokens built this way.",
+  "first": [
+   "../lessons/32-llm/#tokens",
+   "Lesson 32 · 2 Tokens"
+  ],
+  "rel": [
+   "token"
+  ]
+ },
+ {
   "id": "branching-factor",
   "name": "Branching factor",
   "also": "b",
@@ -1514,6 +1528,22 @@
   ]
  },
  {
+  "id": "language-model",
+  "name": "Language model",
+  "also": "LLM, large language model",
+  "defn": "A model that gives a probability to every possible next token given the text so far. It writes by picking a token, appending it and asking again; a large one is a deep stack of transformer blocks trained on a vast amount of text.",
+  "phys": "A phone keyboard suggesting “tomorrow” after “see you” is a tiny language model; a chat model is the same loop with billions of weights.",
+  "first": [
+   "../lessons/32-llm/#why",
+   "Lesson 32 · 1 What a model does"
+  ],
+  "rel": [
+   "token",
+   "transformer-block",
+   "temperature"
+  ]
+ },
+ {
   "id": "layer",
   "name": "Layer",
   "also": "linear layer, dense layer, fully connected layer",
@@ -1604,6 +1634,21 @@
    "sigmoid",
    "cross-entropy",
    "decision-boundary"
+  ]
+ },
+ {
+  "id": "logit",
+  "name": "Logit",
+  "also": "raw score",
+  "defn": "A model’s raw score for each possible output before softmax turns the scores into probabilities. Only differences between logits matter.",
+  "phys": "Logits 2, 1 and 0 become probabilities 0.665, 0.245 and 0.090.",
+  "first": [
+   "../lessons/32-llm/#sampling",
+   "Lesson 32 · 5 Sampling"
+  ],
+  "rel": [
+   "softmax",
+   "temperature"
   ]
  },
  {
@@ -2801,6 +2846,22 @@
   ]
  },
  {
+  "id": "temperature",
+  "name": "Temperature",
+  "also": "sampling temperature, T",
+  "defn": "A number the logits are divided by before softmax when sampling. Below 1 it sharpens the probabilities towards the favourite, above 1 it flattens them, and near 0 it becomes greedy decoding.",
+  "phys": "Logits 2, 1, 0 at T = 0.5 give the favourite 0.867; at T = 2 only 0.506.",
+  "first": [
+   "../lessons/32-llm/#sampling",
+   "Lesson 32 · 5 Sampling"
+  ],
+  "rel": [
+   "logit",
+   "top-p",
+   "softmax"
+  ]
+ },
+ {
   "id": "tensor",
   "name": "Tensor",
   "also": "n-dimensional array",
@@ -2848,6 +2909,21 @@
   ]
  },
  {
+  "id": "token",
+  "name": "Token",
+  "also": "subword",
+  "defn": "One piece of text as a model sees it: a character, a whole word, or most often a subword such as “ing”. Each token has an ID and a row in the embedding table.",
+  "phys": "With the lesson’s five BPE merges, “singing” is two tokens: sing + ing.",
+  "first": [
+   "../lessons/32-llm/#tokens",
+   "Lesson 32 · 2 Tokens"
+  ],
+  "rel": [
+   "bpe",
+   "language-model"
+  ]
+ },
+ {
   "id": "top-k",
   "name": "Top-k",
   "also": "k nearest neighbours (in search)",
@@ -2860,6 +2936,21 @@
   "rel": [
    "semantic-search",
    "rag"
+  ]
+ },
+ {
+  "id": "top-p",
+  "name": "Top-p",
+  "also": "nucleus sampling",
+  "defn": "Sampling only from the likeliest tokens whose probabilities add up to at least p, after setting the rest to zero and rescaling. It cuts off the long tail of unlikely tokens.",
+  "phys": "Probabilities 0.665, 0.245, 0.090 with p = 0.9: the first two are kept and become 0.731 and 0.269.",
+  "first": [
+   "../lessons/32-llm/#sampling",
+   "Lesson 32 · 5 Sampling"
+  ],
+  "rel": [
+   "temperature",
+   "language-model"
   ]
  },
  {

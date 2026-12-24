@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 32 · LLMs: tokens, pretraining and sampling · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=22">
+<link rel="stylesheet" href="../../assets/lesson.css?v=22">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=22"></script>
+</head>
+<body data-lesson="32-llm" data-title="Lesson 32 · LLMs: tokens, pretraining and sampling">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-32-llm.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-6">Stage 6 · Transformers, LLMs and LLM engineering</a></li><li aria-current="page">Lesson 32</li></ol>
+  <h1>LLMs: tokens, pretraining and sampling</h1>
+  <p class="lede">Stack the blocks into a language model. You will cut text into tokens with byte-pair encoding, see why guessing the next token teaches a model so much, follow a small model as it learns Shakespeare, and steer what it writes with temperature and top-p, live in your browser.</p>
+  <p class="lmeta">Stage 6 · Lesson 32 · about 55 minutes · needs Lesson 31</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-32-llm.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why"><span class="rt-n">1</span><div><a href="#why">The idea</a><small>Section 1 · next-token prediction</small><span class="rt-c"></span></div></li><li data-secs="tokens pretrain ours"><span class="rt-n">2</span><div><a href="#tokens">Tokens and training</a><small>Sections 2–4 · tokens and BPE, pretraining and loss, the model on this page</small><span class="rt-c"></span></div></li><li data-secs="sampling lab"><span class="rt-n">3</span><div><a href="#sampling">Writing</a><small>Sections 5–6 · temperature and top-p, then the writing lab</small><span class="rt-c"></span></div></li><li data-secs="edge meaning quiz code"><span class="rt-n">4</span><div><a href="#edge">Use it and prove it</a><small>Sections 7–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="32" data-stage="6" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 What a model does</a></li><li><a href="#tokens">2 Tokens</a></li><li><a href="#pretrain">3 Pretraining</a></li><li><a href="#ours">4 Our model</a></li><li><a href="#sampling">5 Sampling</a></li><li><a href="#lab">6 Writing lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · What a language model does: guess the next piece</h2>
+
+  <p>A <a href="../../glossary/#language-model">language model</a> does one small thing. Given some text, it gives a probability to every piece of text that could come next. To write, it picks one piece, adds it to the end, and asks again. A whole essay is that loop run a few thousand times.</p>
+  <p>Your phone keyboard does a tiny version: after “see you” it offers “tomorrow”, “soon” and “later”. A large model does the same with a far better sense of what came before, because it is a stack of the transformer blocks from Lesson 31 that has read a large share of the written internet.</p>
+  <p>This lesson builds that loop in three parts:</p>
+  <ul>
+   <li><b>Tokens:</b> how text is cut into the pieces the model guesses.</li>
+   <li><b>Pretraining:</b> how guessing the next piece, trillions of times, teaches a model about language and the world.</li>
+   <li><b>Sampling:</b> how the model’s probabilities become a choice, and how temperature and top-p change what it writes.</li>
+  </ul>
+  <p>On this page a real, small model trained for this course writes Shakespeare-like text in your browser, and you can change how it picks.</p>
+
+ </div>
+</section>
+<section class="band" id="tokens">
+ <div class="wrap">
+  <h2>2 · Tokens: cutting text into pieces</h2>
+
+  <p>A model cannot read letters; it reads numbers. So text is first cut into <a href="../../glossary/#token">tokens</a>, and each token gets an ID, a row in the embedding table of Lesson 31. There are three ways to cut:</p>
+  <ul>
+   <li><b>Characters:</b> a small vocabulary (the model on this page uses 65), but every word costs many steps, and the model must learn spelling.</li>
+   <li><b>Whole words:</b> few steps, but the vocabulary explodes, and a word never seen in training has no ID at all.</li>
+   <li><b>Subwords:</b> the middle road every open model uses. Common words are one token; rare words split into common pieces.</li>
+  </ul>
+  <p>The usual way to find subwords is <a href="../../glossary/#bpe">byte-pair encoding</a>, BPE. Start from single characters, count which neighbouring pair appears most often, merge it into one new token, and repeat until the vocabulary is as big as you want.</p>
+  <h3>Worked example: five merges by hand</h3>
+  <p>A tiny text: “sing” 10 times, “ring” 5, “rung” 12, “sung” 4 and “sings” 5.</p>
+  <ul>
+   <li>Merge 1: n + g appears 36 times (in every word), so “ng” becomes a token.</li>
+   <li>Merge 2: i + ng, 20 times (sing, ring, sings), gives “ing”.</li>
+   <li>Merge 3: u + ng, 16 times, gives “ung”.</li>
+   <li>Merge 4: s + ing, 15 times, gives “sing”. Merge 5: r + ung, 12 times, gives “rung”.</li>
+  </ul>
+  <p>Now a word the text never had, “singing”, splits as sing + ing: two tokens, both meaningful. That is the physical meaning of subwords: common endings and stems such as “ing” become pieces of their own, the way a reader sees “sing-ing” at a glance.</p>
+  <h3>Bytes, not letters</h3>
+  <p>Open models start from the 256 possible bytes rather than letters, so any text in any script has a spelling, emoji included. The catch is that scripts differ in cost. In UTF-8, “Pakistan” is 8 characters and 8 bytes; “پاکستان” is 7 characters but 14 bytes, because each Urdu letter takes two. A tokenizer that saw little Urdu in training learned few Urdu merges, so the same sentence costs more tokens, which means more of the context window and more time.</p>
+  <p>Qwen3’s tokenizer is byte-level BPE with 151,669 tokens. Its embedding table, from Lesson 31, has 151,936 rows: a few hundred spare rows round it up to a size computers handle well.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="pretrain">
+ <div class="wrap">
+  <h2>3 · Pretraining: learning by guessing the next token</h2>
+
+  <p>Pretraining needs no labels. Take any text, and at every position the next token is the right answer. One window of 128 characters gives 128 training examples at once, because the causal mask of Lesson 28 stops each position from seeing the answer.</p>
+  <p>The score is <a href="../../glossary/#cross-entropy">cross-entropy</a> from Lesson 6: minus the log of the probability the model gave to the token that really came next.</p>
+  <h3>Worked example: what the loss means</h3>
+  <ul>
+   <li>The model gives the right next character 0.9: loss −ln 0.9 = 0.105. Gives it 0.5: loss 0.693.</li>
+   <li>A model that knows nothing spreads 1 ÷ 65 over 65 characters: loss ln 65 = 4.174. Our model started at 4.15, which is exactly that: it knew nothing.</li>
+   <li><a href="../../glossary/#perplexity">Perplexity</a> is e to the loss: how many choices the model is, in effect, torn between. The model this page uses scores 1.53 on text it never saw, a perplexity of 4.6: about 5 likely characters at each step instead of 65.</li>
+  </ul>
+  <p>Why does such a plain task teach so much? To guess the next word of “The capital of Pakistan is”, a model has to know a fact. To finish a line of Python, it has to follow the code. Guessing well, across trillions of tokens, forces the model to store grammar, facts and patterns of reasoning in its weights.</p>
+
+ </div>
+</section>
+<section class="band" id="ours">
+ <div class="wrap">
+  <h2>4 · The model on this page</h2>
+
+  <p>To see pretraining happen, the course trained a small model on Tiny Shakespeare: about 1.1 million characters of Shakespeare’s plays, which are in the public domain, collected by Andrej Karpathy for his char-rnn project. It is Lesson 31’s modern block (RMSNorm, RoPE, SwiGLU), 4 blocks of width 128, 800,000 weights, reading characters with a window of 128.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>training step</th><th>1</th><th>500</th><th>1,000</th><th>1,500</th><th>2,500</th><th>3,500</th><th>5,000</th></tr></thead><tbody>
+   <tr><td>loss on unseen text</td><td>4.12</td><td>1.73</td><td>1.61</td><td>1.57</td><td>1.53</td><td>1.54</td><td>1.58</td></tr>
+   <tr><td>loss on one training batch</td><td>4.15</td><td>1.52</td><td>1.42</td><td>1.35</td><td>1.25</td><td>1.12</td><td>1.07</td></tr>
+   <tr><td>minutes so far</td><td>0.0</td><td>1.5</td><td>3.0</td><td>4.6</td><td>7.4</td><td>10.4</td><td>14.5</td></tr>
+  </tbody></table></div>
+  <p class="small">Course machine: cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the processor. Batches of 32 windows of 128 characters; loss averaged over 40 batches from the last tenth of the text, which training never saw.</p>
+  <p>Look along the two loss rows. Up to about step 2,500 both fell. After that the loss on training text kept falling, to 1.07 by step 5,000, while the loss on unseen text crept back up to 1.58. The model had started to memorise its million characters instead of learning what they have in common: overfitting, the trap of Lesson 9. So the course kept the model saved at step 2,500, which is Lesson 9’s early stopping; on unseen text it scores 1.53. Real pretraining rarely meets this, because it sees most of its text only once.</p>
+  <p>What it wrote, starting from “ROMEO:”, at three points in training (temperature 0.8, top-p 0.95, the same random seed each time):</p>
+  <p class="small"><b>After 100 steps</b></p><pre class="lmsample" style="white-space:pre-wrap">ROMEO:
+Facith, wo ter the ais, how; shasd ith of her path the lom ilir set,
+Sorte py is nonghof to
+Toveste, to nou that tho the wincild onorcesith oud teres
+I pent the my gith hon to woth bot hore nodt.
+
+Wa</pre>
+  <p class="small"><b>After 500 steps</b></p><pre class="lmsample" style="white-space:pre-wrap">ROMEO:
+I am stay, terelly I shall speech here perford.
+
+NORTHUMBELLA:
+I hear you metser, sir. But, to does for this,
+And no tell their fortunes, but a tapes
+I seen the must steer dother, a poirture,
+As I wi</pre>
+  <p class="small"><b>After 2,500 steps, the model on this page</b></p><pre class="lmsample" style="white-space:pre-wrap">ROMEO:
+Ha! where I am so lady.
+
+WARWICK:
+I would he do thee forget me not.
+
+LUCIO:
+You&#x27;ll go well; to-day, by my tent this,
+The words and the streets modertain&#x27;d with men.
+
+QUEEN MARGARET:
+So lord, now I wi</pre>
+  <p>Watch the order in which it learned: first which characters are common, then words and spaces, then names in capitals followed by a colon and a new line, the shape of a play. It never learned meaning, because 800,000 weights and a million characters are far too few. The same recipe with a billion times more of both is what makes a model like Qwen3, trained on 36 trillion tokens in up to 119 languages and dialects.</p>
+
+ </div>
+</section>
+<section class="band plane" id="sampling">
+ <div class="wrap">
+  <h2>5 · Sampling: from probabilities to a choice</h2>
+
+  <p>The model gives scores, <a href="../../glossary/#logit">logits</a>, which softmax turns into probabilities. Then something must pick. Always taking the most likely token, greedy decoding, sounds safe but writes dull, looping text. Picking at random from the probabilities is livelier but sometimes picks nonsense. Two dials sit between them.</p>
+  <ul>
+   <li><a href="../../glossary/#temperature">Temperature</a> T divides the logits before softmax. Below 1 it sharpens the distribution towards the favourite; above 1 it flattens it.</li>
+   <li><a href="../../glossary/#top-p">Top-p</a>, or nucleus sampling, keeps only the most likely tokens until their probabilities add up to p, drops the long tail of unlikely ones, and rescales the rest.</li>
+  </ul>
+  <h3>Worked example: three tokens with logits 2, 1 and 0</h3>
+  <ul>
+   <li>T = 1: softmax gives 0.665, 0.245 and 0.090.</li>
+   <li>T = 0.5 (logits doubled): 0.867, 0.117, 0.016. The favourite grows.</li>
+   <li>T = 2 (logits halved): 0.506, 0.307, 0.186. Closer to even.</li>
+   <li>Top-p 0.9 at T = 1: 0.665 alone is below 0.9, so keep the second too: 0.910. The third is dropped, and the two kept become 0.731 and 0.269.</li>
+  </ul>
+  <p>The physical picture: temperature is how adventurous the writer feels; top-p is a rule never to say anything truly unlikely, however adventurous.</p>
+  <p>Here is what each setting does to the model on this page, measured with the same random seed:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>dials</th><th>what the model on this page wrote after “ROMEO:”</th></tr></thead><tbody>
+   <tr><td>temperature 0 (greedy)</td><td style="white-space:pre-wrap">No, my lord, I will stay the court of the course.
+
+DUKE VINCENTIO:
+Not the good of the court of the courtesy.
+
+DUKE VINCENTIO:
+Not the good of the court of the courtesy.…</td></tr>
+   <tr><td>temperature 2, top-p 1</td><td style="white-space:pre-wrap">GQ sulmerr
+WRids.
+BEFVOLIzzking nocest. Hie,--a,, VoNC?
+Te, Paris!chars,elesying! pitsparyn
+fvufwshihit; fr, mRo pluSo blwains Rhich3.
+Tiurkhralo sho!…</td></tr>
+   <tr><td>temperature 2, top-p 0.6</td><td style="white-space:pre-wrap">Ha! wherefore?
+O, madger you? hath my fool&#x27;st saying
+Manta&#x27;s an old blood.
+
+Shepherd:
+Yet, I&#x27;ll trulley interr&#x27;d too tell; and all the sovereigns
+and…</td></tr>
+  </tbody></table></div>
+  <p>Greedy decoding found one likely line and repeated it. Temperature 2 gave the rare characters so much weight that the words fell apart. Cutting the tail with top-p 0.6, at the same temperature, brought the play back. Model makers publish the settings they tested. Qwen3-0.6B’s model page, read on 24 December 2026, suggests temperature 0.7 and top-p 0.8 for plain chat, temperature 0.6 and top-p 0.95 when it thinks step by step, and says plainly not to use greedy decoding, because it can repeat itself endlessly, just as ours did.</p>
+  <div class="stepper" id="writesteps"><h3>Worked example: one turn of the writing loop</h3><p>How the model on this page adds one character. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 290" role="img" aria-label="Step-through of one turn of text generation: text, token IDs, blocks, logits, temperature, top-p, pick and append"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: make the model write</h2>
+
+  <p>This is the model from section 4, about 808 KB of 8-bit weights, running in your browser with no server. Type a beginning, set the dials and press Write. The bars show its probabilities for the very next character after your text, after temperature and top-p.</p>
+  <div class="ctl"><label for="lprompt">Beginning</label><input type="text" id="lprompt" value="ROMEO:" maxlength="90" spellcheck="false" style="grid-column:2 / span 2;min-width:0;font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)"></div>
+  <div class="ctl"><label for="ltemp">Temperature</label><input type="range" id="ltemp" min="0" max="2" step="0.1" value="0.8"><output id="ltempo" class="num">0.8</output></div>
+  <div class="ctl"><label for="ltopp">Top-p</label><input type="range" id="ltopp" min="0.1" max="1" step="0.05" value="0.95"><output id="ltoppo" class="num">0.95</output></div>
+  <p class="btns"><button type="button" class="am-btn pri" id="lwrite" disabled>Loading the model…</button><button type="button" class="am-btn" id="lstep" disabled>One character</button><button type="button" class="am-btn" id="lclear">Start again</button></p>
+  <svg class="fig2" id="lbars" viewBox="0 0 560 220" role="img" aria-label="The model's probabilities for the next character"></svg>
+  <pre id="lout" class="lmout" aria-live="polite" style="white-space:pre-wrap;min-height:9em;max-height:22em;overflow:auto;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font:14px/1.5 var(--f-mono)"></pre>
+  <div class="res" id="lres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Set temperature to 0. The model always takes its favourite, and soon repeats itself.</li>
+   <li>Set temperature to 2 with top-p at 1. Watch the bars flatten and the words fall apart.</li>
+   <li>Keep temperature at 2 but bring top-p down to 0.6. The tail is cut off and the text holds together again.</li>
+   <li>Type “KING” or “To be”, and look at which character the model expects next.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: a model small enough to ship in a web page</h2>
+
+  <p>Everything in this lesson’s lab runs on your own machine: the 808 KB weight file comes with the page, and the model is under 40 lines of plain JavaScript with no library. That is the whole idea of edge AI in miniature, and the same choices decide whether a real model fits a phone or a small board.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>weights stored as</th><th>size</th><th>loss on unseen text</th></tr></thead><tbody>
+   <tr><td>32-bit floats, as trained</td><td>3.2 MB</td><td>1.526</td></tr>
+   <tr><td>8 bits, one scale per row (this page)</td><td>0.8 MB</td><td>1.526</td></tr>
+   <tr><td>4 bits, one scale per row</td><td>0.4 MB</td><td>1.544</td></tr>
+  </tbody></table></div>
+  <p class="small">Measured on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, PyTorch 2.16), same 40 batches of unseen text as section 4. Sizes count the weights only.</p>
+  <p>Going from 32 to 8 bits cut the size by four and changed the loss by 0.000, too little to notice in the text. Going to 4 bits cost 0.018. A model this small has few weights to spare, so it feels 4 bits more than a large one does; Lesson 23 showed the formats, and Lesson 74 covers the methods real 4-bit models use to lose less.</p>
+  <p>Speed: in Node.js 22 (the same V8 JavaScript engine as Chrome) on the course machine, the lab’s code took 1.4 to 2.5 ms per character over five runs once the beginning was read, so several hundred characters a second. It is fast because it keeps each earlier character’s keys and values instead of recomputing them, the key-value cache that Lesson 35 measures on a real model. Your browser and machine will give different times; a small board will be slower.</p>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where next-token prediction works</h2>
+
+  <div class="cards">
+   <div><h3>Writing and chat</h3><p>Every chat model is this loop with a far larger model, then further training (Lessons 34 and 43) to follow instructions.</p></div>
+   <div><h3>Code completion</h3><p>Editors suggest the rest of a line by sampling from a model trained on code, usually at low temperature, because code must be exact.</p></div>
+   <div><h3>Phone keyboards</h3><p>Next-word suggestions run a small model on the phone itself, a direct cousin of the one on this page.</p></div>
+   <div><h3>Speech and translation</h3><p>Whisper and translators write their output token by token the same way, often with greedy decoding or a small beam search.</p></div>
+  </div>
+
+ </div>
+</section>
+<section class="band plane" id="base">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Base model or chat model?</h2></summary>
+  <p>A pretrained model, a <i>base</i> model, only continues text. Ask it a question and it may answer, or it may write three more questions, because that also looks like text from the internet. Chat models are base models trained further on examples of instructions and good replies, and then on human or automatic preferences. Lesson 34 fine-tunes a model with LoRA, and Lesson 43 covers reasoning models trained with reinforcement learning. Open model releases usually publish both: Qwen3-0.6B-Base and Qwen3-0.6B, for example.</p>
+</details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now do it yourself. The notebook learns BPE merges and tokenizes new words, counts bytes across scripts, works out loss and perplexity, writes temperature and top-p sampling, runs the trained Shakespeare model in plain NumPy, squeezes it to 4 bits to see what breaks, and, with PyTorch, trains one from scratch.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-32-llm.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-32-llm.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The trained model sits beside the notebook in <code>data/</code>, so it runs offline; Colab fetches it once. Section 7, training from scratch, needs PyTorch, so it runs only in Colab or on your own computer. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-32-llm.ipynb"><code>lesson-32-llm.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets torch
+jupyter lab lesson-32-llm.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets torch -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets torch
+jupyter lab lesson-32-llm.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 33: put a real open model to work. Write prompts that hold up, force answers into a fixed structure, and let the model call tools, all offline. See where this lesson leads on the <a href="../../concept-map/#llm">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-raschka">Raschka, Build a Large Language Model (From Scratch)</a>, chapter 2, Working with text data (tokens and BPE), and chapter 5, Pretraining on unlabeled data (loss, temperature and top-k). For tokenization in more depth, <a href="../../sources/#src-slp3">Jurafsky &amp; Martin, SLP3</a>, chapter 2, Words and Tokens.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#language-model">language model</a> · <a href="../../glossary/#token">token</a> · <a href="../../glossary/#bpe">byte-pair encoding</a> · <a href="../../glossary/#cross-entropy">cross-entropy</a> · <a href="../../glossary/#perplexity">perplexity</a> · <a href="../../glossary/#logit">logit</a> · <a href="../../glossary/#temperature">temperature</a> · <a href="../../glossary/#top-p">top-p</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 32 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../31-transformer/"><small>Before this</small><b>Lesson 31 · The transformer block</b><span>The block every model stacks.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 33 · LLM engineering</b><span>Prompts, structured output, tool calls.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 6, Lesson 32</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-32-llm.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=22"></script>
+<script>
+AM.quiz({"q1": [["After the five merges, how does BPE split the new word “singing”?", ["sing ing", "s i n g i n g", "singing", "si ng ing"], 0, "n + g, then i + ng, then s + ing: the word becomes sing + ing.", [null, "The merges do apply here.", "No merge made the whole word.", "Merge 4 joins s and ing into sing."]], ["Why can an Urdu sentence cost more tokens than an English one of the same meaning?", ["Urdu sentences always need many more words to say it", "Urdu text cannot be byte-encoded", "Tokenizers ignore Urdu letters", "Its letters take more bytes and fewer merges"], 3, "Each Urdu letter is two UTF-8 bytes, and a tokenizer trained mostly on English learned fewer Urdu merges.", ["The meaning is the same.", "Every script has a UTF-8 spelling.", "Byte-level tokenizers spell anything.", null]]], "q2": [["What does a temperature below 1 do to the probabilities?", ["Flattens them so all tokens are nearly even", "Removes the least likely token", "Sharpens them towards the favourite", "Leaves them exactly unchanged"], 2, "Dividing the logits by T < 1 makes them further apart, so softmax gives the top token more.", ["That is T above 1.", "That is top-k or top-p.", null, "Only T = 1 leaves them unchanged."]], ["Probabilities 0.5, 0.3, 0.15, 0.05 with top-p 0.75. Which tokens are kept?", ["Only the first", "The first two", "The first three", "All four"], 1, "0.5 is below 0.75; 0.5 + 0.3 = 0.8 reaches it, so the first two are kept.", ["0.5 alone does not reach 0.75.", null, "0.8 already reached 0.75.", "Top-p drops the tail."]]], "final": [["What does a language model output at each step?", ["A probability for every token", "The next word, chosen for certain", "A summary of the text so far", "A grammar tree of the input"], 0, "It scores every token in its vocabulary; picking one is a separate step, sampling.", [null, "Choosing is the sampler’s job.", "It only guesses the next piece.", "No tree is built."]], ["Why do open models use subword tokens?", ["They are faster to type on a keyboard", "Fewer steps than characters, no unknown words", "They need no embedding table at all", "They make every single word exactly one token"], 1, "Common words take one token and rare ones split into known pieces, so nothing is unknown and sequences stay short.", ["Typing is not involved.", null, "Every token still has a row.", "Rare words split into several."]], ["A model gives the right next token probability 0.5. What is its loss for that step?", ["0.5", "0.105", "1.0", "0.693"], 3, "−ln 0.5 = 0.693.", ["The loss is minus the log of the probability.", "That is the loss for 0.9.", "That would be ln e.", null]], ["A model that knows nothing about 65 characters scores what loss?", ["0", "1", "4.174, which is ln 65", "65, one for each possible character"], 2, "Uniform guessing gives each character 1/65, and −ln(1/65) = ln 65 = 4.174.", ["Zero means always right.", "That is not tied to 65.", null, "That is the count, not the loss."]], ["What is perplexity?", ["The share of tokens predicted right", "e to the loss: the choices the model is torn between", "The number of layers in the model", "How long training took"], 1, "Perplexity e^loss reads as an effective number of equally likely choices at each step.", ["That is accuracy.", null, "Unrelated to depth.", "Unrelated to time."]], ["Greedy decoding often…", ["writes the most varied text", "skips the softmax step", "needs a higher temperature", "repeats itself in loops"], 3, "Always taking the favourite tends to fall into the same likely phrase again and again.", ["It is the least varied.", "Softmax order is all it needs.", "Greedy is temperature 0.", null]], ["Temperature 2 and top-p 1 make text fall apart. What brings it back while keeping T = 2?", ["A longer beginning", "Raising top-p above 1", "Lowering top-p", "Doubling the vocabulary"], 2, "A lower top-p cuts the unlikely tail that a high temperature has inflated.", ["The beginning does not cut the tail.", "1 already keeps everything.", null, "The model is fixed."]], ["Qwen3’s tokenizer has 151,669 tokens but its embedding table has 151,936 rows. Why?", ["The extra rows are spare, rounding the size up", "They hold the positions of each token", "They are the model’s layers stored", "The tokenizer drops 267 tokens"], 0, "The table is padded to a size computers handle efficiently; the spare rows are never used by the tokenizer.", [null, "RoPE handles positions, without rows.", "Layers are separate weights.", "The tokenizer keeps all its tokens."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const WS=[['Text in','The text so far: “To be, or not to”.','context = 18 characters'],
+ ['Tokens','Each character becomes its ID, a row of the embedding table.','IDs, one per character'],
+ ['Through the blocks','All four blocks run; only the last position’s output matters for the next guess.','4 blocks, 128 numbers each'],
+ ['Logits','The output layer scores all 65 characters.','65 scores'],
+ ['Temperature','Divide the scores by T, then softmax: probabilities that add to 1.','softmax(z ÷ T)'],
+ ['Top-p','Keep the likeliest characters until they reach p; rescale.','nucleus of the distribution'],
+ ['Pick and append','Draw one character, add it to the text, and go round again.','“To be, or not to ” + …']];
+function wbox(x,y,w,t,on,sub){return `<rect x="${x}" y="${y}" width="${w}" height="30" rx="6" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:${on?'var(--hot)':'var(--line)'}"/><text x="${x+w/2}" y="${y+19}" text-anchor="middle" style="font:600 12px var(--f-body);fill:var(--ink)">${t}</text>`+(sub?`<text x="${x+w+10}" y="${y+19}" style="font:12px var(--f-body);fill:var(--mute)">${sub}</text>`:'')}
+function drawWrite(st){let h='';const names=['text so far','token IDs','transformer blocks','logits','temperature + softmax','top-p cut','pick, append'];
+ names.forEach((n,i)=>{const y=8+i*40;h+=wbox(20,y,200,n,i===st,i===st?WS[st][2]:'');if(i<names.length-1)h+=`<line x1="120" y1="${y+30}" x2="120" y2="${y+40}" style="stroke:var(--mute);stroke-width:1.5"/>`});
+ h+=`<path d="M220 271 H236 V23 H222" style="fill:none;stroke:var(--acc);stroke-width:1.5;stroke-dasharray:4 3"/><text x="242" y="150" style="font:12px var(--f-body);fill:var(--acc)">loop</text>`;return h}
+AM.stepper('writesteps',{steps:WS,draw:drawWrite});
+
+}
+</script>
+<script>
+{
+
+// Tiny character model in plain JavaScript: pre-norm RMSNorm, RoPE, SwiGLU, tied embedding, with a key-value cache.
+const CLM={};
+CLM.load=async function(url){
+ const buf=await (await fetch(url)).arrayBuffer(),dv=new DataView(buf);
+ const hl=dv.getUint32(4,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,hl))),base=8+hl,W={};
+ for(const t of H.tensors){const n=t.shape.reduce((a,b)=>a*b,1);
+  if(t.f!==undefined){W[t.name]=new Float32Array(buf.slice(base+t.f,base+t.f+4*n));continue}
+  const q=new Int8Array(buf,base+t.q,n),s=new Float32Array(buf.slice(base+t.s,base+t.s+4*t.shape[0])),w=new Float32Array(n),c=t.shape[1];
+  for(let r=0;r<t.shape[0];r++){const sc=s[r];for(let j=0;j<c;j++)w[r*c+j]=q[r*c+j]*sc}W[t.name]=w}
+ const m={cfg:H.cfg,chars:H.chars,W,bytes:buf.byteLength};m.stoi={};[...H.chars].forEach((c,i)=>m.stoi[c]=i);
+ const hd=H.cfg.d/H.cfg.h;m.inv=new Float32Array(hd/2);for(let i=0;i<hd/2;i++)m.inv[i]=Math.pow(10000,-2*i/hd);
+ CLM.reset(m);return m};
+CLM.reset=function(m){const {d,layers,ctx}=m.cfg;m.K=[];m.V=[];for(let l=0;l<layers;l++){m.K.push(new Float32Array(ctx*d));m.V.push(new Float32Array(ctx*d))}m.pos=0};
+function mv(W,x,rows,cols,out){for(let r=0;r<rows;r++){let s=0;const o=r*cols;for(let j=0;j<cols;j++)s+=W[o+j]*x[j];out[r]=s}return out}
+function rms(x,w){let s=0;for(const v of x)s+=v*v;const k=1/Math.sqrt(s/x.length+1e-5),o=new Float32Array(x.length);for(let i=0;i<x.length;i++)o[i]=x[i]*k*w[i];return o}
+function ropeAt(v,p,m){const hd=m.cfg.d/m.cfg.h;for(let h=0;h<m.cfg.h;h++)for(let i=0;i<hd/2;i++){const a=p*m.inv[i],c=Math.cos(a),s=Math.sin(a),j=h*hd+2*i,x1=v[j],x2=v[j+1];v[j]=x1*c-x2*s;v[j+1]=x1*s+x2*c}}
+// feed one token at the next position; returns the logits for the token after it
+CLM.step=function(m,tok){const {d,h,ff,layers}=m.cfg,W=m.W,p=m.pos,hd=d/h;let x=W['emb.weight'].slice(tok*d,tok*d+d);
+ const q=new Float32Array(d),k=new Float32Array(d),v=new Float32Array(d),y=new Float32Array(d),t=new Float32Array(d),g=new Float32Array(ff),u=new Float32Array(ff),sc=new Float32Array(p+1);
+ for(let l=0;l<layers;l++){const P='blocks.'+l+'.';let a=rms(x,W[P+'n1.w']);
+  mv(W[P+'q.weight'],a,d,d,q);mv(W[P+'k.weight'],a,d,d,k);mv(W[P+'v.weight'],a,d,d,v);ropeAt(q,p,m);ropeAt(k,p,m);
+  m.K[l].set(k,p*d);m.V[l].set(v,p*d);
+  for(let hh=0;hh<h;hh++){const o=hh*hd;let mx=-1e30;
+   for(let s=0;s<=p;s++){let z=0;for(let j=0;j<hd;j++)z+=q[o+j]*m.K[l][s*d+o+j];z/=Math.sqrt(hd);sc[s]=z;if(z>mx)mx=z}
+   let tot=0;for(let s=0;s<=p;s++){sc[s]=Math.exp(sc[s]-mx);tot+=sc[s]}
+   for(let j=0;j<hd;j++){let acc=0;for(let s=0;s<=p;s++)acc+=sc[s]*m.V[l][s*d+o+j];y[o+j]=acc/tot}}
+  mv(W[P+'o.weight'],y,d,d,t);for(let i=0;i<d;i++)x[i]+=t[i];
+  const b=rms(x,W[P+'n2.w']);mv(W[P+'gate.weight'],b,ff,d,g);mv(W[P+'up.weight'],b,ff,d,u);
+  for(let i=0;i<ff;i++)g[i]=g[i]/(1+Math.exp(-g[i]))*u[i];mv(W[P+'down.weight'],g,d,ff,t);for(let i=0;i<d;i++)x[i]+=t[i]}
+ const z=rms(x,W['norm.w']),V=m.chars.length,lg=new Float32Array(V);mv(W['emb.weight'],z,V,d,lg);m.pos++;return lg};
+// run a whole prompt through (keeping at most the last ctx-32 characters), return the last logits
+CLM.prime=function(m,text){CLM.reset(m);const ids=[...text].map(c=>m.stoi[c]).filter(i=>i!==undefined).slice(-(m.cfg.ctx-32));let lg=null;for(const i of ids)lg=CLM.step(m,i);return {lg,used:ids.length}};
+if(typeof module!=='undefined')module.exports=CLM;
+
+let LM=null,busy=false;
+function probs(lg,T,P){const V=lg.length,idx=[...Array(V).keys()];let p=new Float32Array(V);
+ if(T<=0.001){let b=0;for(let i=1;i<V;i++)if(lg[i]>lg[b])b=i;p[b]=1;return {p,kept:1}}
+ let mx=-1e30;for(const v of lg)if(v>mx)mx=v;let s=0;for(let i=0;i<V;i++){p[i]=Math.exp((lg[i]-mx)/T);s+=p[i]}for(let i=0;i<V;i++)p[i]/=s;
+ idx.sort((a,b)=>p[b]-p[a]);let c=0,k=0;for(;k<V;k++){c+=p[idx[k]];if(c>=P-1e-9){k++;break}}const keep=new Set(idx.slice(0,Math.min(k,V)));let t=0;
+ for(let i=0;i<V;i++){if(!keep.has(i))p[i]=0;t+=p[i]}for(let i=0;i<V;i++)p[i]/=t;return {p,kept:keep.size}}
+function pick(p){let r=Math.random(),c=0;for(let i=0;i<p.length;i++){c+=p[i];if(r<c)return i}return p.length-1}
+function shown(c){return c==='\n'?'↵':c===' '?'␣':c}
+let cur=null;
+function drawBars(lg){const T=+$('ltemp').value,P=+$('ltopp').value,{p,kept}=probs(lg,T,P);
+ const idx=[...p.keys()].sort((a,b)=>p[b]-p[a]).slice(0,12);let h='';const bw=40;
+ idx.forEach((i,j)=>{const x=14+j*45,hh=p[i]*170;h+=`<rect x="${x}" y="${(185-hh).toFixed(1)}" width="${bw}" height="${hh.toFixed(1)}" rx="4" style="fill:${j===0?'var(--hot)':'var(--acc)'};fill-opacity:${p[i]>0?0.9:0.2}"/><text x="${x+bw/2}" y="203" text-anchor="middle" style="font:600 14px var(--f-mono);fill:var(--ink)">${shown(LM.chars[i]).replace('&','&amp;').replace('<','&lt;')}</text><text x="${x+bw/2}" y="${(180-hh).toFixed(1)}" text-anchor="middle" style="font:11px var(--f-body);fill:var(--mute)">${p[i]>=0.005?(p[i]*100).toFixed(0)+'%':''}</text>`});
+ $('lbars').innerHTML=h;$('lres').innerHTML=`<div><span>Characters still possible</span><b class="num">${kept} of ${LM.chars.length}</b></div><div><span>Characters written</span><b class="num">${$('lout').textContent.length}</b></div>`;return p}
+function restart(){if(!LM)return;const t=$('lprompt').value||'\n';$('lout').textContent=t;cur=CLM.prime(LM,t).lg;drawBars(cur)}
+function one(){const p=drawBars(cur),i=pick(p),c=LM.chars[i];$('lout').textContent+=c;
+ if(LM.pos>=LM.cfg.ctx){const t=$('lout').textContent;cur=CLM.prime(LM,t).lg}else cur=CLM.step(LM,i);$('lout').scrollTop=$('lout').scrollHeight}
+async function write(n){if(busy)return;busy=true;$('lwrite').disabled=true;for(let k=0;k<n;k++){one();if(k%8===7){drawBars(cur);await new Promise(r=>setTimeout(r,0))}}drawBars(cur);busy=false;$('lwrite').disabled=false}
+['ltemp','ltopp'].forEach(id=>$(id).oninput=()=>{$(id+'o').textContent=(+$(id).value).toFixed(id==='ltopp'?2:1);if(cur)drawBars(cur)});
+$('lprompt').onchange=restart;$('lclear').onclick=restart;$('lstep').onclick=()=>{if(LM&&!busy){one();drawBars(cur)}};$('lwrite').onclick=()=>write(240);
+CLM.load('charlm.bin').then(m=>{LM=m;$('lwrite').disabled=false;$('lwrite').textContent='Write 240 characters';$('lstep').disabled=false;restart()}).catch(()=>{$('lwrite').textContent='The model did not load';});
+
+}
+</script>
+</body>
+</html>
