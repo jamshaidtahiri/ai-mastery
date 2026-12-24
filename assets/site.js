@@ -35,7 +35,7 @@ function lesson(){
  const pick=()=>{
   const y=innerHeight*.35;let best=null;
   for(const s of secs){if(s.getBoundingClientRect().top<=y)best=s}
-  if(best!==cur){cur=best;links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on){a.setAttribute('aria-current','true');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});
+  if(best!==cur){cur=best;links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on){a.setAttribute('aria-current','true');const ol=a.closest('ol');if(ol)ol.scrollLeft=a.parentElement.offsetLeft-(ol.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')});
    if(cur){seen.add(cur.id);mark()}clearTimeout(t);t=setTimeout(store,400)}
  };
  const bar=document.querySelector('.am-read');
