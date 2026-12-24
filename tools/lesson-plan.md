@@ -161,4 +161,6 @@ Progress: 30 of 85 lessons live.
 
 Notebooks already in Drive that were corrected later in the repo. The list is put to you once, as a batch, before new copies go up and the old ones go to Drive's bin.
 
-None.
+| Lessons | Changed | What changed | Your answer |
+|---|---|---|---|
+| 28 | Dec 24 | causal self-attention example now divides scores by the square root of d, as the formula says (step 3 keeps 0.503, not 0.576) | not asked yet |
