@@ -2,6 +2,8 @@
    Plain JavaScript, no libraries. Progress is kept only in this browser (localStorage). */
 {
 const doc=document.documentElement;doc.classList.add('js');
+/* ?theme=dark or ?theme=light shows one theme for this visit; otherwise the device setting decides */
+{const t=new URLSearchParams(location.search).get('theme');if(t==='dark'||t==='light')doc.dataset.theme=t}
 const KEY='am.progress.v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
 const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
