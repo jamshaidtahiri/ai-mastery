@@ -609,6 +609,21 @@
   ]
  },
  {
+  "id": "cross-attention",
+  "name": "Cross-attention",
+  "also": "encoder-decoder attention",
+  "defn": "Attention in which the queries come from one sequence and the keys and values from another, such as a decoder’s words looking at an encoder’s reading of the source sentence.",
+  "phys": "In a translator, each written word uses cross-attention to find the source words it translates.",
+  "first": [
+   "../papers/attention-is-all-you-need/#attention",
+   "Paper · Attention Is All You Need, attention three ways"
+  ],
+  "rel": [
+   "attention",
+   "self-attention"
+  ]
+ },
+ {
   "id": "cross-entropy",
   "name": "Cross-entropy",
   "also": "H(p, q), log loss",
@@ -1228,6 +1243,21 @@
   ]
  },
  {
+  "id": "grouped-query-attention",
+  "name": "Grouped-query attention",
+  "also": "GQA",
+  "defn": "Attention in which several query heads share one key head and one value head, which cuts the keys and values that must be stored while generating.",
+  "phys": "Qwen3-0.6B: 16 query heads share 8 key-value heads, so it keeps 112 KiB per token instead of 224 KiB.",
+  "first": [
+   "../lessons/31-transformer/#now",
+   "Lesson 31 · 6 Then and now"
+  ],
+  "rel": [
+   "multi-head-attention",
+   "transformer-block"
+  ]
+ },
+ {
   "id": "heuristic",
   "name": "Heuristic",
   "also": "h(n), estimate of cost to go",
@@ -1470,6 +1500,20 @@
   ]
  },
  {
+  "id": "label-smoothing",
+  "name": "Label smoothing",
+  "also": "smoothed targets",
+  "defn": "Training against a target that puts most of the probability on the right answer and spreads a little over all the others, which keeps a model from becoming overconfident.",
+  "phys": "With smoothing 0.1 the right word gets 0.9 and the rest share 0.1; Attention Is All You Need used it.",
+  "first": [
+   "../papers/attention-is-all-you-need/#training",
+   "Paper · Attention Is All You Need, training"
+  ],
+  "rel": [
+   "cross-entropy"
+  ]
+ },
+ {
   "id": "layer",
   "name": "Layer",
   "also": "linear layer, dense layer, fully connected layer",
@@ -1483,6 +1527,21 @@
    "weight",
    "bias",
    "matrix-vector-product"
+  ]
+ },
+ {
+  "id": "layer-norm",
+  "name": "LayerNorm",
+  "also": "layer normalisation",
+  "defn": "Rescaling one position’s vector to mean 0 and spread 1, then applying a learned scale and shift. Used after each addition in the 2017 transformer.",
+  "phys": "(2, 4, 6, 8) becomes (−1.342, −0.447, 0.447, 1.342): subtract 5, divide by 2.236.",
+  "first": [
+   "../lessons/31-transformer/#plumbing",
+   "Lesson 31 · 2 Residuals and norms"
+  ],
+  "rel": [
+   "rmsnorm",
+   "residual-connection"
   ]
  },
  {
@@ -1743,6 +1802,20 @@
    "alpha-beta-pruning",
    "evaluation-function",
    "state-space"
+  ]
+ },
+ {
+  "id": "mixture-of-experts",
+  "name": "Mixture of experts",
+  "also": "MoE",
+  "defn": "A layer with many feed-forward networks (experts) and a small router that sends each token to only a few of them, so a model can hold many parameters while using only a fraction for each token.",
+  "phys": "Qwen3-Next-80B-A3B holds about 80 billion parameters and uses about 3 billion per token.",
+  "first": [
+   "../lessons/31-transformer/#now",
+   "Lesson 31 · 6 Then and now"
+  ],
+  "rel": [
+   "transformer-block"
   ]
  },
  {
@@ -2066,6 +2139,21 @@
   ]
  },
  {
+  "id": "positional-encoding",
+  "name": "Positional encoding",
+  "also": "position embedding",
+  "defn": "Information added to each input vector to say where it sits in the sequence, since attention alone ignores order. The 2017 transformer added sines and cosines at many speeds; others learn a table of position vectors.",
+  "phys": "Without any positions, small models reversing 12 digits got far fewer lists right than with them.",
+  "first": [
+   "../lessons/31-transformer/#positions",
+   "Lesson 31 · 4 Positions"
+  ],
+  "rel": [
+   "rope",
+   "self-attention"
+  ]
+ },
+ {
   "id": "precision",
   "name": "Precision",
   "also": "positive predictive value",
@@ -2338,6 +2426,21 @@
   ]
  },
  {
+  "id": "residual-connection",
+  "name": "Residual connection",
+  "also": "skip connection (in a block), x + f(x)",
+  "defn": "Adding a layer’s input to its output, so the layer only has to learn a correction and the learning signal flows straight back through the addition. It is what lets very deep stacks train.",
+  "phys": "Each half of a block computes x + f(x); if f has nothing to add, x passes through unchanged.",
+  "first": [
+   "../lessons/31-transformer/#plumbing",
+   "Lesson 31 · 2 Residuals and norms"
+  ],
+  "rel": [
+   "transformer-block",
+   "layer-norm"
+  ]
+ },
+ {
   "id": "resultant",
   "name": "Resultant",
   "also": "sum of vectors, net vector",
@@ -2350,6 +2453,36 @@
   "rel": [
    "vector-addition",
    "vector"
+  ]
+ },
+ {
+  "id": "rmsnorm",
+  "name": "RMSNorm",
+  "also": "root-mean-square normalisation",
+  "defn": "Dividing a vector by its root mean square and applying a learned scale, without subtracting the mean. Cheaper than LayerNorm and used before each sub-layer in most current open models.",
+  "phys": "(2, 4, 6, 8) divided by √30 = 5.477 gives (0.365, 0.730, 1.095, 1.461).",
+  "first": [
+   "../lessons/31-transformer/#plumbing",
+   "Lesson 31 · 2 Residuals and norms"
+  ],
+  "rel": [
+   "layer-norm",
+   "transformer-block"
+  ]
+ },
+ {
+  "id": "rope",
+  "name": "RoPE",
+  "also": "rotary position embedding",
+  "defn": "Giving positions to attention by turning each pair of numbers in a query or key by an angle proportional to its position. The score between a query and a key then depends only on the gap between their positions.",
+  "phys": "With one pair and a step of 0.5, a query at 10 and key at 8 score exactly as at 3 and 1: −1.506 for query (1, 2) and key (3, 1).",
+  "first": [
+   "../lessons/31-transformer/#rope",
+   "Lesson 31 · 5 RoPE lab"
+  ],
+  "rel": [
+   "positional-encoding",
+   "query-key-value"
   ]
  },
  {
@@ -2639,6 +2772,21 @@
   ]
  },
  {
+  "id": "swiglu",
+  "name": "SwiGLU",
+  "also": "gated feed-forward",
+  "defn": "A feed-forward layer with three matrices: one makes a gate passed through SiLU, z × sigmoid(z), which multiplies the output of a second; a third brings the result back to the model width.",
+  "phys": "Gate (2, −1) becomes (1.762, −0.269); times (3, 4) gives (5.285, −1.076).",
+  "first": [
+   "../lessons/31-transformer/#now",
+   "Lesson 31 · 6 Then and now"
+  ],
+  "rel": [
+   "transformer-block",
+   "activation-function"
+  ]
+ },
+ {
   "id": "tangent",
   "name": "Tangent",
   "also": "tangent line",
@@ -2744,6 +2892,22 @@
   "rel": [
    "validation-set",
    "test-set"
+  ]
+ },
+ {
+  "id": "transformer-block",
+  "name": "Transformer block",
+  "also": "transformer layer",
+  "defn": "The repeating unit of a transformer: an attention layer, where positions exchange information, and a feed-forward network applied to each position alone, each wrapped by a residual connection and a normalisation.",
+  "phys": "Qwen3-0.6B is 28 of these blocks, about 15.7 million weights each, on top of a 156-million-weight token table.",
+  "first": [
+   "../lessons/31-transformer/#why",
+   "Lesson 31 · 1 From layer to block"
+  ],
+  "rel": [
+   "self-attention",
+   "residual-connection",
+   "rmsnorm"
   ]
  },
  {

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 31 · The transformer block · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=22">
+<link rel="stylesheet" href="../../assets/lesson.css?v=22">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=22"></script>
+</head>
+<body data-lesson="31-transformer" data-title="Lesson 31 · The transformer block">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-31-transformer.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-6">Stage 6 · Transformers, LLMs and LLM engineering</a></li><li aria-current="page">Lesson 31</li></ol>
+  <h1>The transformer block</h1>
+  <p class="lede">Put attention to work. You will wrap it with a feed-forward network, residual connections and normalisation to make the block every language model stacks, follow one word through the 2017 block, measure why positions matter, turn queries and keys with RoPE in a lab, swap in each part today’s models use, and count the weights of a real 0.6-billion model from its settings.</p>
+  <p class="lmeta">Stage 6 · Lesson 31 · about 55 minutes · needs Lesson 28</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-31-transformer.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">10 sections</span></div><ol>
+<li data-secs="why plumbing"><span class="rt-n">1</span><div><a href="#why">The idea</a><small>Sections 1–2 · the block’s four parts, residuals and norms by hand</small><span class="rt-c"></span></div></li><li data-secs="block positions rope"><span class="rt-n">2</span><div><a href="#block">The 2017 block</a><small>Sections 3–5 · the block step by step, positions measured, the RoPE lab</small><span class="rt-c"></span></div></li><li data-secs="now config hybrid"><span class="rt-n">3</span><div><a href="#now">Today’s block</a><small>Sections 6–8 · then and now, reading a real config, hybrid models</small><span class="rt-c"></span></div></li><li data-secs="edge meaning quiz code"><span class="rt-n">4</span><div><a href="#edge">Use it and prove it</a><small>Sections 9–10, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="31" data-stage="6" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 From layer to block</a></li><li><a href="#plumbing">2 Residuals and norms</a></li><li><a href="#block">3 The 2017 block</a></li><li><a href="#positions">4 Positions</a></li><li><a href="#rope">5 RoPE lab</a></li><li><a href="#now">6 Then and now</a></li><li><a href="#config">7 Reading a config</a></li><li><a href="#hybrid">8 Hybrid models</a></li><li><a href="#edge">9 Edge corner</a></li><li><a href="#meaning">10 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · From one attention layer to a model</h2>
+
+  <p>Lesson 28 built one attention layer: every step looks at every other step and takes a weighted blend. That is only half of what a language model does at each layer. The <a href="../../glossary/#transformer-block">transformer block</a> pairs it with a second half and two pieces of plumbing, then the same block is stacked many times.</p>
+  <ul>
+   <li><b>Attention</b> lets the positions talk to each other: “which earlier words matter for this one?”</li>
+   <li>A <b>feed-forward network</b> then works on each position alone: the small MLP of Lesson 19, run once per position with the same weights.</li>
+   <li>A <b>residual connection</b> around each half adds its output back onto its input, so each half only has to add a correction.</li>
+   <li><b>Normalisation</b> keeps the numbers at a steady size, block after block.</li>
+  </ul>
+  <p>Think of an office: a short meeting where everyone hears everyone (attention), then each person goes back to their desk and thinks alone (feed-forward), and each keeps their notes from before the meeting and only adds to them (residual). A model is that day repeated 12, 28 or 60 times.</p>
+
+ </div>
+</section>
+<section class="band" id="plumbing">
+ <div class="wrap">
+  <h2>2 · The plumbing: residual connections and normalisation</h2>
+
+  <p>A <a href="../../glossary/#residual-connection">residual connection</a> computes x + f(x) instead of f(x). If a layer has nothing useful to add, it can learn to output near zero and the signal passes through unchanged. The learning signal also flows back along that plain addition, which is why stacks of dozens of blocks still train: the same reason the LSTM’s added memory survived in Lesson 27.</p>
+  <p>Normalisation rescales each position’s vector before or after a sub-layer. Two kinds matter here.</p>
+  <h3>Worked example: two ways to normalise (2, 4, 6, 8)</h3>
+  <ul>
+   <li><a href="../../glossary/#layer-norm">LayerNorm</a> subtracts the mean, 5, and divides by the spread, √5 = 2.236: (−1.342, −0.447, 0.447, 1.342). Then a learned scale and shift are applied.</li>
+   <li><a href="../../glossary/#rmsnorm">RMSNorm</a> skips the mean. It divides by the root mean square, √((4 + 16 + 36 + 64) ÷ 4) = √30 = 5.477: (0.365, 0.730, 1.095, 1.461). Then a learned scale only.</li>
+  </ul>
+  <p>Both give every position a vector of about the same size. RMSNorm does less arithmetic and has half the parameters, and models trained with it do as well in practice, which is why most open models now use it.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="block">
+ <div class="wrap">
+  <h2>3 · The 2017 block, step by step</h2>
+
+  <p>The block in <a href="../../papers/attention-is-all-you-need/">Attention Is All You Need</a> (2017) puts the norm after each addition, so it is called post-norm: x = Norm(x + Attention(x)), then x = Norm(x + FFN(x)). Its feed-forward network widens each position to four times the width, applies ReLU, and narrows it back.</p>
+  <div class="stepper" id="blocksteps"><h3>Worked example: one position through the 2017 block</h3><p>The paper’s base size: width 512, 8 heads, feed-forward 2,048. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 300" role="img" aria-label="Step-through of a 2017 transformer block: embedding plus position, attention, add and norm, feed-forward, add and norm"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <h3>Worked example: how many weights in one block?</h3>
+  <ul>
+   <li>Attention: four 512 × 512 matrices (W<sub>Q</sub>, W<sub>K</sub>, W<sub>V</sub>, W<sub>O</sub>) plus biases: 4 × 512 × 512 + 4 × 512 = 1,050,624.</li>
+   <li>Feed-forward: 512 × 2,048 and 2,048 × 512 plus biases: 2,099,712.</li>
+   <li>Two LayerNorms of 512 scales and 512 shifts: 2,048. In all 3,152,384, and two thirds of it is the feed-forward half.</li>
+  </ul>
+  <p>The paper’s full translation model has six of these on the reading side and six slightly larger ones on the writing side, about 65 million parameters in all. The <a href="../../papers/attention-is-all-you-need/">paper walk-through</a> goes through it section by section.</p>
+
+ </div>
+</section>
+<section class="band" id="positions">
+ <div class="wrap">
+  <h2>4 · Where am I? Telling the model the order</h2>
+
+  <p>Lesson 28 showed that attention ignores order: shuffle the inputs and the outputs shuffle with them. For language that is fatal, since “dog bites man” is not “man bites dog”. Something has to tell each position where it is.</p>
+  <p>To see how much it matters, the notebook trains small two-block models to reverse a list of 12 digits. They read the 12 digits and a separator, then must write them backwards. Each needs to know where it is to know which digit comes next. Measured on 2,000 test lists, after 1,500 training steps:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>positions given</th><th>after 250 steps</th><th>after 500</th><th>after 1,500</th></tr></thead><tbody>
+   <tr><td>none at all</td><td>0% on all three runs</td><td>0 to 0.1%</td><td>5 to 22%</td></tr>
+   <tr><td>sines, as in 2017</td><td>100% on all three</td><td>100%</td><td>100%</td></tr>
+   <tr><td>a learned table</td><td>2 to 27%</td><td>92 to 99.7%</td><td>98 to 100%</td></tr>
+  </tbody></table></div>
+  <p class="small">Share of the 2,000 test lists whose whole reversed half was right, over three runs with different random starts. Course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the processor, one thread), about 80 seconds a run. Two 2017 blocks, width 64, 4 heads, about 101,500 weights.</p>
+  <p>With no positions the models still got 5 to 22% of lists right after 1,500 steps. The only hint of order left to them is the causal mask, which limits what each step can see, and that is a weak hint.</p>
+  <p>The 2017 paper added a <a href="../../glossary/#positional-encoding">positional encoding</a> to each input: a fixed pattern of sines and cosines at many speeds, so each position gets its own signature. A learned table of position vectors did about as well, both in the paper and here. Both have a limit: they name absolute positions, and a model never trained on position 5,000 has no signature for it.</p>
+
+ </div>
+</section>
+<section class="band plane" id="rope">
+ <div class="wrap">
+  <h2>5 · Try it: rotary positions (RoPE)</h2>
+
+  <p>Today’s open models mostly use <a href="../../glossary/#rope">rotary position embedding</a>, RoPE. It adds nothing to the input. Instead it turns each pair of numbers in every query and key by an angle that grows with the position. A query at position m is turned by m × θ, a key at position n by n × θ. Their dot product then depends only on the gap m − n, because turning both by the same extra angle leaves the angle between them alone.</p>
+  <div class="ctl"><label for="rm">Query position m</label><input type="range" id="rm" min="0" max="20" step="1" value="3"><output id="rmo" class="num">3</output></div>
+  <div class="ctl"><label for="rn">Key position n</label><input type="range" id="rn" min="0" max="20" step="1" value="1"><output id="rno" class="num">1</output></div>
+  <div class="ctl"><label for="rt">Angle step θ</label><input type="range" id="rt" min="0.1" max="1.5" step="0.1" value="0.5"><output id="rto" class="num">0.5</output></div>
+  <p class="btns"><button type="button" class="am-btn" id="rshift">Move both 5 places later</button></p>
+  <svg class="fig2" id="ropefig" viewBox="0 0 560 250" role="img" aria-label="A query and a key turned by their positions, with their dot product"></svg>
+  <div class="res" id="roperes" aria-live="polite"></div>
+  <ol class="try">
+   <li>Press <i>Move both 5 places later</i> a few times. The arrows turn, the dot product stays put.</li>
+   <li>Keep n fixed and slide m away from it. The score swings as the gap grows: near words and far words look different.</li>
+   <li>Set θ to 0.1 and then 1.5. A small step changes slowly with distance, a large one quickly. Real models use many pairs with steps from fast to very slow, so both near and far gaps can be told apart.</li>
+  </ol>
+  <h3>Worked example: same gap, same score</h3>
+  <ul>
+   <li>One pair, θ = 0.5, query (1, 2) and key (3, 1).</li>
+   <li>At positions 3 and 1 the query turns by 1.5 radians and the key by 0.5. Their dot product is −1.506.</li>
+   <li>At positions 10 and 8 they turn by 5.0 and 4.0. The dot product is −1.506 again: only the gap of 2 counts.</li>
+  </ul>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="now">
+ <div class="wrap">
+  <h2>6 · Then and now: the block in today’s open models</h2>
+
+  <p>The idea of the block has hardly changed since 2017, but almost every part has been swapped for a better one. A learner who knows only the 2017 block cannot read the settings of a model they will run in Lesson 35, so here is each swap, with its reason and one number.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>part</th><th>2017</th><th>today</th><th>why</th></tr></thead><tbody>
+   <tr><td>norm</td><td>LayerNorm after each addition</td><td>RMSNorm before each sub-layer (pre-norm)</td><td>a clean residual path from input to output, so deep stacks train without careful warm-up</td></tr>
+   <tr><td>positions</td><td>sines added to the input</td><td>RoPE inside attention</td><td>scores depend on the gap between words, and longer texts can be handled by stretching the angles</td></tr>
+   <tr><td>feed-forward</td><td>ReLU, width 4d</td><td><a href="../../glossary/#swiglu">SwiGLU</a>, three matrices</td><td>a learned gate decides how much of each hidden number to pass; it trains a little better for the same size</td></tr>
+   <tr><td>heads</td><td>a key and value for every head</td><td><a href="../../glossary/#grouped-query-attention">grouped-query attention</a> (GQA)</td><td>several query heads share one key and value head, which shrinks the memory kept while writing</td></tr>
+   <tr><td>scores</td><td>divided by √d</td><td>also QK-norm</td><td>an RMSNorm on each query and key keeps scores from growing too large in big models</td></tr>
+   <tr><td>size</td><td>every weight used for every word</td><td>often <a href="../../glossary/#mixture-of-experts">mixture of experts</a> (MoE)</td><td>many feed-forward “experts”, a router picks a few per word: more knowledge for the same work per word</td></tr>
+  </tbody></table></div>
+  <h3>One number for each swap</h3>
+  <ul>
+   <li><b>SwiGLU:</b> gate values (2, −1) pass through SiLU, z × sigmoid(z), to (1.762, −0.269), then multiply the second set (3, 4): (5.285, −1.076). Three matrices of width 8d ÷ 3 cost the same as two of width 4d: at d = 1,024, about 2,731.</li>
+   <li><b>GQA:</b> Qwen3-0.6B has 16 query heads but 8 key-value heads. While writing it keeps 112 KiB of keys and values per word instead of 224 KiB.</li>
+   <li><b>QK-norm:</b> a query (3, 4) becomes (0.849, 1.131), whatever its size was, before RoPE turns it.</li>
+   <li><b>MoE:</b> Qwen3-Next-80B-A3B holds about 80 billion parameters but uses about 3 billion for each word, which is what “A3B” means.</li>
+  </ul>
+  <p>On the reversal task, with the same width and training, three runs each:</p>
+  <ul>
+   <li><b>Modern block, RoPE only:</b> nothing is added to the input, since RoPE works inside attention, yet it got 100% of test lists right on all three runs by step 1,500 (76 to 99% at step 500). The 2017 block with sines got there sooner on this short task, by step 250.</li>
+   <li><b>With GQA:</b> 4 query heads sharing 2 key-value heads instead of 4, so 91,648 weights instead of 99,840. It ended at 98 to 100%, a little slower to learn at this tiny size (32 to 93% at step 500).</li>
+   <li><b>Six blocks deep, at three times the learning rate:</b> both trained, but the post-norm 2017 stack kept wobbling between 95.3% and 99.9% after step 500, while the pre-norm modern stack reached 100% on every run by step 1,000 and stayed there.</li>
+  </ul>
+  <div class="quiz" data-quiz="q3"></div>
+
+ </div>
+</section>
+<section class="band plane" id="config">
+ <div class="wrap">
+  <h2>7 · Reading a real model’s settings: Qwen3-0.6B</h2>
+
+  <p>Every open model ships a small settings file. With this lesson you can turn it into a picture of the model and a count of its weights. Qwen3-0.6B, a plain modern transformer under the Apache 2.0 licence, gives width 1,024, 28 blocks, 16 query heads and 8 key-value heads of 128 numbers each, a SwiGLU width of 3,072, a vocabulary of 151,936 tokens, RMSNorm, RoPE and QK-norm.</p>
+  <h3>Worked example: counting its weights</h3>
+  <ul>
+   <li>Attention: queries 1,024 → 16 × 128 = 2,048 numbers, keys and values 1,024 → 8 × 128 = 1,024 each, output 2,048 → 1,024: 6,291,456 weights, with no biases.</li>
+   <li>SwiGLU: three 1,024 × 3,072 matrices, 9,437,184. With the norms, 15,730,944 a block, and 28 blocks make 440 million.</li>
+   <li>The token table: 151,936 × 1,024 = 156 million, used again for the output. Total: 596 million, the “0.6B” of its name.</li>
+  </ul>
+  <p>Notice that this small model spends a quarter of its weights on the vocabulary. The model table for this stage, with sizes on disk and the date each was checked, is in the edge corner below.</p>
+
+ </div>
+</section>
+<section class="band" id="hybrid">
+ <div class="wrap">
+  <h2>8 · Not attention in every layer any more</h2>
+
+  <p>Many of the newest open models keep full attention in only some layers. The rest keep a fixed-size running state, updated word by word, in layers called Gated DeltaNet or Mamba-2. Qwen3.5-0.8B, for example, has 24 layers in six groups: three running-state layers, then one attention layer.</p>
+  <p>That running state is the RNN idea of Lesson 27 coming back, with the same trade. It costs the same memory however long the text, but a fixed-size state cannot keep every word, so a few attention layers stay to look back exactly. For a small machine it matters a lot: only the attention layers keep a growing store of keys and values, so here a quarter of the layers instead of all of them. Lesson 35 measures what that means for memory.</p>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>9 · Edge corner: what a block costs on a small machine</h2>
+
+  <div class="edge">
+  <p>Measured with NumPy in float32 on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores), one block of Qwen3-0.6B’s shape with random weights: width 1,024, 16 query heads and 8 key-value heads of 128 numbers, SwiGLU width 3,072. Four separate runs of five timings each; the machine is shared, so times spread, and a small board will differ.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th></th><th>one block</th><th>28 blocks, as in the model</th></tr></thead><tbody>
+   <tr><td>weights</td><td>15.7 million: 60 MiB in float32, 30 MiB in 16-bit, 7.5 MiB at 4 bits</td><td>440 million: 1.6 GiB in float32</td></tr>
+   <tr><td>one new position</td><td>17 to 25 ms</td><td>about 0.5 to 0.7 s, worked out from one block</td></tr>
+   <tr><td>128 positions at once</td><td>65 to 92 ms, 0.51 to 0.72 ms each</td><td></td></tr>
+  </tbody></table></div>
+  <p>The arithmetic per position is the same in both rows, yet one position alone took about 30 times as long as each of 128 together. For one position the machine spends its time fetching all 60 MiB of weights from memory; for 128 it fetches them once and reuses them. So when a model writes word by word, its speed on a small device is set mostly by memory speed and the size of its weights, which is why 4-bit weights (Lesson 23, and Lesson 74 in depth) make it faster, not only smaller. These times leave out attention over earlier words, which Lesson 28 measured, and real runtimes such as llama.cpp are much faster than plain NumPy; Lesson 35 measures one. Run the notebook’s timing cell on your own machine.</p>
+  <p class="small">The open models this stage names. Figures were read on each model's own page on the date shown; models change every few months, so check before you download. None of them was run on the course machine.</p><div class="scroll-x"><table class="wtab"><thead><tr><th>model</th><th>licence</th><th>facts</th><th>file size</th><th>checked</th></tr></thead><tbody><tr><td><b>Qwen3-0.6B</b><br><span class="small">the plain modern transformer to read, fine-tune and run</span></td><td>Apache 2.0</td><td>28 layers, 16 query heads and 8 key-value heads of 128 numbers, width 1,024, vocabulary 151,936, context 32,768 tokens</td><td>429 MB at 4-bit (Q4_0), 805 MB at 8-bit (Q8_0)</td><td>2026-12-24</td></tr><tr><td><b>Qwen3.5-0.8B</b><br><span class="small">a current small model with hybrid layers that also reads images</span></td><td>Apache 2.0</td><td>24 layers in six groups of three Gated DeltaNet layers and one attention layer, context 262,144 tokens, thinks only when asked</td><td>533 MB at 4-bit (Q4_K_M), 812 MB at 8-bit (Q8_0)</td><td>2026-12-24</td></tr></tbody></table></div>
+  </div>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>10 · Where the transformer block works</h2>
+
+  <div class="cards">
+   <div><h3>Every chat model</h3><p>Open models from 0.6 billion to hundreds of billions of parameters are stacks of this block, read off a settings file like the one above.</p></div>
+   <div><h3>Reading and searching</h3><p>Encoder-only stacks such as BERT read a whole text at once; their output vectors power search and classification (Stage 9).</p></div>
+   <div><h3>Speech</h3><p>Whisper, an open recogniser, is an encoder-decoder stack: an encoder over audio frames, a decoder writing text.</p></div>
+   <div><h3>Pictures</h3><p>Vision transformers cut a picture into patches and feed them to the same block (Lesson 36).</p></div>
+  </div>
+
+ </div>
+</section>
+<section class="band plane" id="shapes">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Encoder, decoder, or both</h2></summary>
+  <p>The 2017 model has two stacks: an encoder that reads the whole input with no mask, and a decoder that writes with a causal mask and, in each block, an extra cross-attention layer that looks at the encoder’s output. Later models kept one half. Encoder-only models (BERT and its descendants) read and are used for search and labelling. Decoder-only models (the GPT line, Llama, Qwen, Gemma) write, and today they are the language models. Encoder-decoder models such as T5 and Whisper keep both, which suits tasks with a clear input and output, like translation and speech to text.</p>
+</details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself. The notebook writes LayerNorm, RMSNorm, RoPE, SwiGLU and grouped-query attention in plain NumPy, runs a 2017 block and a modern block side by side, counts Qwen3-0.6B’s weights and memory from its settings, trains small models on the reversal task if PyTorch is present, and times both blocks on your machine.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-31-transformer.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-31-transformer.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-31-transformer.ipynb"><code>lesson-31-transformer.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-31-transformer.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-31-transformer.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 32: stack these blocks into a language model. Split text into tokens, train a tiny model to guess the next one, and steer what it writes with temperature and top-p, live on the page. See where this lesson leads on the <a href="../../concept-map/#transformer">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-raschka">Raschka, Build a Large Language Model (From Scratch)</a>, chapter 4, Implementing a GPT model from scratch, and <a href="../../sources/#src-slp3">Jurafsky &amp; Martin, SLP3</a>, chapter 7, Transformers and Pretraining. Then the <a href="../../papers/attention-is-all-you-need/">paper walk-through</a> of Attention Is All You Need.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#transformer-block">transformer block</a> · <a href="../../glossary/#residual-connection">residual connection</a> · <a href="../../glossary/#layer-norm">LayerNorm</a> · <a href="../../glossary/#rmsnorm">RMSNorm</a> · <a href="../../glossary/#positional-encoding">positional encoding</a> · <a href="../../glossary/#rope">RoPE</a> · <a href="../../glossary/#swiglu">SwiGLU</a> · <a href="../../glossary/#grouped-query-attention">grouped-query attention</a> · <a href="../../glossary/#mixture-of-experts">mixture of experts</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 31 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../30-text-to-speech/"><small>Before this</small><b>Lesson 30 · Text-to-speech</b><span>An offline voice loop.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 32 · LLMs</b><span>Tokens, pretraining and sampling.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 6, Lesson 31</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-31-transformer.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=22"></script>
+<script>
+AM.quiz({"q1": [["What does a residual connection compute?", ["f(x) alone, replacing x", "x × f(x), position by position", "x + f(x)", "the mean of x and f(x)"], 2, "The input is added back, so a layer only has to learn a correction, and the learning signal flows back along the addition.", ["That is a plain layer.", "Multiplying would let one zero wipe the signal.", null, "Averaging would halve the signal each block."]], ["RMSNorm of (2, 4, 6, 8) divides each number by…", ["√30 = 5.477", "5, the mean", "2.236, the spread", "8, the largest number"], 0, "The root mean square: √((4 + 16 + 36 + 64) ÷ 4). RMSNorm does not subtract the mean.", [null, "RMSNorm does not use the mean.", "That is what LayerNorm divides by after subtracting the mean.", "It uses every number, not the largest."]]], "q2": [["With RoPE, a query at position 10 and a key at position 8 score the same as at positions…", ["10 and 10", "3 and 1", "20 and 16", "8 and 10"], 1, "Only the gap counts, and 3 − 1 = 2, like 10 − 8.", ["That is a gap of 0.", null, "That is a gap of 4.", "That is a gap of −2, turned the other way."]], ["The reversal models with no positions at all learned slowly. Why?", ["They had fewer parameters", "Reversal needs a bigger vocabulary", "They used the wrong optimiser", "Attention alone cannot tell order"], 3, "Without positions every step looks the same to attention, so the model must work out where it is from the causal mask alone.", ["Their parameter counts were nearly the same.", "The vocabulary was the same 11 tokens.", "Every model used the same optimiser.", null]]], "q3": [["Why do today’s models put the norm before each sub-layer?", ["It removes the need for attention", "The residual path stays clean", "It makes the model smaller", "It hides positions from the model"], 1, "Pre-norm leaves a plain addition from input to output, so deep stacks train without careful warm-up.", ["Attention stays.", null, "The size is the same.", "Positions are untouched."]], ["Qwen3-0.6B has 16 query heads and 8 key-value heads. What does that halve?", ["The keys and values kept", "The number of layers", "The vocabulary size", "The width of each query vector"], 0, "Each key-value head serves two query heads, so the store kept while writing is 112 KiB a word instead of 224 KiB.", [null, "It still has 28 layers.", "The vocabulary is unchanged.", "Queries keep all 16 heads of 128 numbers."]]], "final": [["What are the two halves of a transformer block?", ["Two attention layers in a row", "An encoder stack and a decoder stack", "Attention, then a feed-forward net", "A tokenizer and an embedding"], 2, "Attention lets positions talk; the feed-forward network then works on each position alone. Residuals and norms wrap both.", ["The second half works per position.", "Those are two stacks of blocks, not the halves of one.", null, "Those come before the first block."]], ["In the 2017 block at width 512, which half holds most of the weights?", ["The feed-forward half", "The attention half", "The two norms", "They are exactly equal"], 0, "2,099,712 against 1,050,624: about two thirds is the feed-forward network.", [null, "It has about half as many.", "They hold only 2,048.", "They differ by two to one."]], ["LayerNorm and RMSNorm differ because RMSNorm…", ["subtracts the mean first", "adds a learned position", "normalises over the batch", "skips subtracting the mean"], 3, "It only divides by the root mean square, which saves work and half the parameters.", ["That is LayerNorm.", "Norms do not add positions.", "That is batch norm.", null]], ["Why can a model with sine positions struggle with texts far longer than it saw in training?", ["Sines cannot be computed past 512", "Its positions there were never trained", "Attention stops working past 512", "The vocabulary runs out"], 1, "Absolute positions it never saw give patterns it never learned to read. RoPE’s dependence on the gap, plus stretching its angles, helps.", ["Sines exist for any position.", null, "Attention works at any length; memory is the limit.", "Length and vocabulary are separate."]], ["What does SwiGLU add to the feed-forward network?", ["A second attention layer inside the block", "A position for each word", "A larger vocabulary", "A learned gate on each hidden number"], 3, "One matrix makes a gate passed through SiLU, which multiplies a second matrix’s output; a third brings it back to the width.", ["It stays within one position.", "Positions come from RoPE.", "The vocabulary is separate.", null]], ["Qwen3-0.6B stores 112 KiB of keys and values per word. How much for 32,768 words?", ["112 MiB", "3.5 GiB", "429 MB", "32 KiB"], 1, "114,688 bytes × 32,768 = 3.5 GiB, far more than its 429 MB 4-bit file.", ["Off by a factor of 32.", null, "That is the size of the 4-bit model file.", "Far less than one word’s worth."]], ["In a hybrid model such as Qwen3.5-0.8B, what keeps a growing store of keys and values?", ["Every one of its 24 layers", "Only its running-state layers", "Only its attention layers", "None of its layers at all"], 2, "The Gated DeltaNet layers keep a fixed-size state; only the 6 attention layers keep keys and values for every word.", ["That would be a plain transformer.", "Their state stays the same size.", null, "Its attention layers still keep them."]], ["Qwen3-Next-80B-A3B holds about 80 billion parameters. Why is it described as A3B?", ["About 3 billion are used per word", "It was trained on 3 billion words", "It has 3 billion layers", "Its file is 3 GB"], 0, "A mixture of experts: a router picks a few experts for each word, so only about 3 billion parameters do the work each time.", [null, "The name is about parameters in use.", "Models have tens of layers.", "An 80-billion model is far larger than 3 GB."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const BS=[['Token in','The word becomes a 512-number vector from the embedding table.','x: 512 numbers'],
+ ['Add the position','The sine pattern for this position is added.','x + PE(position)'],
+ ['Attention','Eight heads of 64 numbers each blend the other positions’ values.','attention: 1,050,624 weights'],
+ ['Add, then norm','The attention output is added to x, then LayerNorm.','x = Norm(x + Attention(x))'],
+ ['Feed-forward','Widen to 2,048, ReLU, narrow back to 512, for this position alone.','FFN: 2,099,712 weights'],
+ ['Add, then norm, again','Added to x, then the second LayerNorm. The block is done.','x = Norm(x + FFN(x))'],
+ ['Next block','The same shape again, with its own weights, six times in the paper.','6 blocks; then a linear layer and softmax pick the next word']];
+function box(x,y,w,t,on,sub){return `<rect x="${x}" y="${y}" width="${w}" height="30" rx="6" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:${on?'var(--hot)':'var(--line)'}"/><text x="${x+w/2}" y="${y+19}" text-anchor="middle" style="font:600 12px var(--f-body);fill:var(--ink)">${t}</text>`+(sub?`<text x="${x+w+10}" y="${y+19}" style="font:12px var(--f-body);fill:var(--mute)">${sub}</text>`:'')}
+function drawBlock(st){let h='';const parts=[['token + position',260,[0,1]],['attention',220,[2]],['add & norm',220,[3]],['feed-forward',220,[4]],['add & norm',220,[5]],['next block',260,[6]]];
+ parts.forEach((p,i)=>{const y=10+i*48,x=20+(260-p[1])/2;h+=box(x,y,p[1],p[0],p[2].includes(st),p[2].includes(st)?BS[st][2]:'');if(i<parts.length-1)h+=`<line x1="150" y1="${y+30}" x2="150" y2="${y+48}" style="stroke:var(--mute);stroke-width:1.5"/>`});
+ [[1,2],[3,4]].forEach(([a,b])=>{const y1=10+a*48-9,y2=10+b*48+15;h+=`<path d="M40 ${y1} H12 V${y2} H30" style="fill:none;stroke:var(--acc);stroke-width:1.5;stroke-dasharray:4 3"/>`});
+ h+=`<text x="10" y="292" style="font:12px var(--f-body);fill:var(--acc)">dashed: residual path, x carried round and added back</text>`;return h}
+AM.stepper('blocksteps',{steps:BS,draw:drawBlock});
+
+}
+</script>
+<script>
+{
+
+function rot(v,a){const c=Math.cos(a),s=Math.sin(a);return [v[0]*c-v[1]*s,v[0]*s+v[1]*c]}
+const Q0=[1,2],K0=[3,1];
+function ropeDraw(){const m=+$('rm').value,n=+$('rn').value,t=+$('rt').value;$('rmo').textContent=m;$('rno').textContent=n;$('rto').textContent=t.toFixed(1);
+ const q=rot(Q0,m*t),k=rot(K0,n*t),dot=q[0]*k[0]+q[1]*k[1];const cx=125,cy=125,sc=32;let h='';
+ h+=`<circle cx="${cx}" cy="${cy}" r="${sc*3.3}" style="fill:none;stroke:var(--line)"/>`;
+ const arrow=(v,col,lab,dy)=>{const x=cx+v[0]*sc,y=cy-v[1]*sc;return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" style="stroke:${col};stroke-width:3.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" style="fill:${col}"/><text x="${(x+8).toFixed(1)}" y="${(y+dy).toFixed(1)}" style="font:600 12px var(--f-body);fill:${col}">${lab}</text>`};
+ h+=arrow(q,'var(--hot)','query, turned '+(m*t).toFixed(1),-6)+arrow(k,'var(--acc)','key, turned '+(n*t).toFixed(1),16);
+ const bx=290;h+=`<text x="${bx}" y="30" style="font:700 12px var(--f-body);fill:var(--ink)">score q · k by gap</text>`;
+ for(let g=-6;g<=6;g++){const v=rot(Q0,g*t),s=v[0]*K0[0]+v[1]*K0[1],x=bx+(g+6)*20,y=140-s*16;h+=`<line x1="${x}" y1="140" x2="${x}" y2="${y.toFixed(1)}" style="stroke:${g===m-n?'var(--hot)':'var(--acc)'};stroke-width:${g===m-n?7:4};stroke-opacity:${g===m-n?1:0.45}"/>`}
+ h+=`<line x1="${bx-6}" y1="140" x2="${bx+246}" y2="140" style="stroke:var(--line)"/><text x="${bx}" y="232" style="font:12px var(--f-body);fill:var(--mute)">gap m − n from −6 to 6; red: this gap (${m-n})</text>`;
+ $('ropefig').innerHTML=h;
+ $('roperes').innerHTML=`<div><span>Gap m − n</span><b class="num">${m-n}</b></div><div><span>Score q · k</span><b class="num">${dot.toFixed(3).replace('-','−')}</b></div>`}
+['rm','rn','rt'].forEach(id=>$(id).oninput=ropeDraw);
+$('rshift').onclick=()=>{const m=+$('rm').value,n=+$('rn').value;if(Math.max(m,n)+5>20){$('rm').value=m-n>=0?m-n:0;$('rn').value=m-n>=0?0:n-m}else{$('rm').value=m+5;$('rn').value=n+5}ropeDraw()};
+ropeDraw();
+
+}
+</script>
+</body>
+</html>

@@ -400,6 +400,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · 7 The angle</a></p>
  <div class="rel"><a class="chip" href="#dot-product">Dot product</a> <a class="chip" href="#cosine-distance">Cosine distance</a> <a class="chip" href="#semantic-search">Semantic search</a></div>
 </article>
+<article class="term" id="cross-attention" data-text="cross-attention encoder-decoder attention attention in which the queries come from one sequence and the keys and values from another, such as a decoder’s words looking at an encoder’s reading of the source sentence. in a translator, each written word uses cross-attention to find the source words it translates.">
+ <h2><a href="#cross-attention">Cross-attention</a></h2>
+ <p class="also">Also called: encoder-decoder attention</p>
+ <p>Attention in which the queries come from one sequence and the keys and values from another, such as a decoder’s words looking at an encoder’s reading of the source sentence.</p>
+ <p class="phys"><b>What it means in the real world:</b> In a translator, each written word uses cross-attention to find the source words it translates.</p>
+ <p class="meta">First seen in <a href="../papers/attention-is-all-you-need/#attention">Paper · Attention Is All You Need, attention three ways</a></p>
+ <div class="rel"><a class="chip" href="#attention">Attention</a> <a class="chip" href="#self-attention">Self-attention</a></div>
+</article>
 <article class="term" id="cross-entropy" data-text="cross-entropy h(p, q), log loss the average surprise when outcomes follow p but you believe q: σ p × (−log q). with a one-hot truth it is −log q(correct answer). the loss that trains classifiers and language models: it punishes putting little probability on the right answer, and being sure and wrong hardest.">
  <h2><a href="#cross-entropy">Cross-entropy</a></h2>
  <p class="also">Also called: H(p, q), log loss</p>
@@ -728,6 +736,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#fog">Lesson 4 · 1 Downhill in fog</a></p>
  <div class="rel"><a class="chip" href="#gradient">Gradient</a> <a class="chip" href="#learning-rate">Learning rate</a> <a class="chip" href="#loss">Loss</a></div>
 </article>
+<article class="term" id="grouped-query-attention" data-text="grouped-query attention gqa attention in which several query heads share one key head and one value head, which cuts the keys and values that must be stored while generating. qwen3-0.6b: 16 query heads share 8 key-value heads, so it keeps 112 kib per token instead of 224 kib.">
+ <h2><a href="#grouped-query-attention">Grouped-query attention</a></h2>
+ <p class="also">Also called: GQA</p>
+ <p>Attention in which several query heads share one key head and one value head, which cuts the keys and values that must be stored while generating.</p>
+ <p class="phys"><b>What it means in the real world:</b> Qwen3-0.6B: 16 query heads share 8 key-value heads, so it keeps 112 KiB per token instead of 224 KiB.</p>
+ <p class="meta">First seen in <a href="../lessons/31-transformer/#now">Lesson 31 · 6 Then and now</a></p>
+ <div class="rel"><a class="chip" href="#multi-head-attention">Multi-head attention</a> <a class="chip" href="#transformer-block">Transformer block</a></div>
+</article>
 <article class="term" id="heuristic" data-text="heuristic h(n), estimate of cost to go a quick estimate of the cost still to go from a state to the goal, used to steer a search towards the goal. straight-line flying time to the clinic at top speed; rows plus columns to the goal on a grid.">
  <h2><a href="#heuristic">Heuristic</a></h2>
  <p class="also">Also called: h(n), estimate of cost to go</p>
@@ -856,6 +872,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/06-information/#kl">Lesson 6 · 7 KL divergence</a></p>
  <div class="rel"><a class="chip" href="#cross-entropy">Cross-entropy</a> <a class="chip" href="#entropy">Entropy</a></div>
 </article>
+<article class="term" id="label-smoothing" data-text="label smoothing smoothed targets training against a target that puts most of the probability on the right answer and spreads a little over all the others, which keeps a model from becoming overconfident. with smoothing 0.1 the right word gets 0.9 and the rest share 0.1; attention is all you need used it.">
+ <h2><a href="#label-smoothing">Label smoothing</a></h2>
+ <p class="also">Also called: smoothed targets</p>
+ <p>Training against a target that puts most of the probability on the right answer and spreads a little over all the others, which keeps a model from becoming overconfident.</p>
+ <p class="phys"><b>What it means in the real world:</b> With smoothing 0.1 the right word gets 0.9 and the rest share 0.1; Attention Is All You Need used it.</p>
+ <p class="meta">First seen in <a href="../papers/attention-is-all-you-need/#training">Paper · Attention Is All You Need, training</a></p>
+ <div class="rel"><a class="chip" href="#cross-entropy">Cross-entropy</a></div>
+</article>
 <article class="term" id="layer" data-text="layer linear layer, dense layer, fully connected layer one step of a neural network: y = wx + b, a matrix multiply plus a bias. with n inputs and m outputs, w is m×n. turning raw readings, pixels or word vectors into a few scores; deep networks stack many layers.">
  <h2><a href="#layer">Layer</a></h2>
  <p class="also">Also called: linear layer, dense layer, fully connected layer</p>
@@ -863,6 +887,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Turning raw readings, pixels or word vectors into a few scores; deep networks stack many layers.</p>
  <p class="meta">First seen in <a href="../lessons/02-matrices/#layer">Lesson 2 · 4 A layer</a></p>
  <div class="rel"><a class="chip" href="#weight">Weight</a> <a class="chip" href="#bias">Bias</a> <a class="chip" href="#matrix-vector-product">Matrix × vector</a></div>
+</article>
+<article class="term" id="layer-norm" data-text="layernorm layer normalisation rescaling one position’s vector to mean 0 and spread 1, then applying a learned scale and shift. used after each addition in the 2017 transformer. (2, 4, 6, 8) becomes (−1.342, −0.447, 0.447, 1.342): subtract 5, divide by 2.236.">
+ <h2><a href="#layer-norm">LayerNorm</a></h2>
+ <p class="also">Also called: layer normalisation</p>
+ <p>Rescaling one position’s vector to mean 0 and spread 1, then applying a learned scale and shift. Used after each addition in the 2017 transformer.</p>
+ <p class="phys"><b>What it means in the real world:</b> (2, 4, 6, 8) becomes (−1.342, −0.447, 0.447, 1.342): subtract 5, divide by 2.236.</p>
+ <p class="meta">First seen in <a href="../lessons/31-transformer/#plumbing">Lesson 31 · 2 Residuals and norms</a></p>
+ <div class="rel"><a class="chip" href="#rmsnorm">RMSNorm</a> <a class="chip" href="#residual-connection">Residual connection</a></div>
 </article>
 <article class="term" id="learning-rate" data-text="learning rate η, eta, step size the number that scales each gradient-descent step. too small is slow; too big bounces or blows up. the length of your stride on the foggy hill: tiny steps take forever, huge leaps jump over the valley.">
  <h2><a href="#learning-rate">Learning rate</a></h2>
@@ -991,6 +1023,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Move C could score 10, but a sensible opponent holds it to 1, so you play B for a sure 6.</p>
  <p class="meta">First seen in <a href="../lessons/18-game-search-mcts/#minimax">Lesson 18 · 2 Minimax</a></p>
  <div class="rel"><a class="chip" href="#alpha-beta-pruning">Alpha-beta pruning</a> <a class="chip" href="#evaluation-function">Evaluation function</a> <a class="chip" href="#state-space">State space</a></div>
+</article>
+<article class="term" id="mixture-of-experts" data-text="mixture of experts moe a layer with many feed-forward networks (experts) and a small router that sends each token to only a few of them, so a model can hold many parameters while using only a fraction for each token. qwen3-next-80b-a3b holds about 80 billion parameters and uses about 3 billion per token.">
+ <h2><a href="#mixture-of-experts">Mixture of experts</a></h2>
+ <p class="also">Also called: MoE</p>
+ <p>A layer with many feed-forward networks (experts) and a small router that sends each token to only a few of them, so a model can hold many parameters while using only a fraction for each token.</p>
+ <p class="phys"><b>What it means in the real world:</b> Qwen3-Next-80B-A3B holds about 80 billion parameters and uses about 3 billion per token.</p>
+ <p class="meta">First seen in <a href="../lessons/31-transformer/#now">Lesson 31 · 6 Then and now</a></p>
+ <div class="rel"><a class="chip" href="#transformer-block">Transformer block</a></div>
 </article>
 <article class="term" id="momentum" data-text="momentum heavy ball keep a running total of recent gradients (v ← β v + ∇l) and step along it, so consistent directions build up speed. a ball rolling down a long valley picks up speed instead of creeping.">
  <h2><a href="#momentum">Momentum</a></h2>
@@ -1160,6 +1200,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/24-cnn/#sizes">Lesson 24 · 4 Sizes and pooling</a></p>
  <div class="rel"><a class="chip" href="#convolution">Convolution</a> <a class="chip" href="#receptive-field">Receptive field</a></div>
 </article>
+<article class="term" id="positional-encoding" data-text="positional encoding position embedding information added to each input vector to say where it sits in the sequence, since attention alone ignores order. the 2017 transformer added sines and cosines at many speeds; others learn a table of position vectors. without any positions, small models reversing 12 digits got far fewer lists right than with them.">
+ <h2><a href="#positional-encoding">Positional encoding</a></h2>
+ <p class="also">Also called: position embedding</p>
+ <p>Information added to each input vector to say where it sits in the sequence, since attention alone ignores order. The 2017 transformer added sines and cosines at many speeds; others learn a table of position vectors.</p>
+ <p class="phys"><b>What it means in the real world:</b> Without any positions, small models reversing 12 digits got far fewer lists right than with them.</p>
+ <p class="meta">First seen in <a href="../lessons/31-transformer/#positions">Lesson 31 · 4 Positions</a></p>
+ <div class="rel"><a class="chip" href="#rope">RoPE</a> <a class="chip" href="#self-attention">Self-attention</a></div>
+</article>
 <article class="term" id="precision" data-text="precision positive predictive value of everything the model flagged, the share that really was positive: tp ÷ (tp + fp). of 68 tester alarms, 19 were real faults: precision 0.28.">
  <h2><a href="#precision">Precision</a></h2>
  <p class="also">Also called: positive predictive value</p>
@@ -1312,6 +1360,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/07-linear-regression/#residual">Lesson 7 · 2 Residuals</a></p>
  <div class="rel"><a class="chip" href="#mean-squared-error">Mean squared error</a> <a class="chip" href="#least-squares">Least squares</a></div>
 </article>
+<article class="term" id="residual-connection" data-text="residual connection skip connection (in a block), x + f(x) adding a layer’s input to its output, so the layer only has to learn a correction and the learning signal flows straight back through the addition. it is what lets very deep stacks train. each half of a block computes x + f(x); if f has nothing to add, x passes through unchanged.">
+ <h2><a href="#residual-connection">Residual connection</a></h2>
+ <p class="also">Also called: skip connection (in a block), x + f(x)</p>
+ <p>Adding a layer’s input to its output, so the layer only has to learn a correction and the learning signal flows straight back through the addition. It is what lets very deep stacks train.</p>
+ <p class="phys"><b>What it means in the real world:</b> Each half of a block computes x + f(x); if f has nothing to add, x passes through unchanged.</p>
+ <p class="meta">First seen in <a href="../lessons/31-transformer/#plumbing">Lesson 31 · 2 Residuals and norms</a></p>
+ <div class="rel"><a class="chip" href="#transformer-block">Transformer block</a> <a class="chip" href="#layer-norm">LayerNorm</a></div>
+</article>
 <article class="term" id="resultant" data-text="resultant sum of vectors, net vector the single arrow you get by adding arrows tip to tail; it goes from the very start to the final tip. where your motorbike really goes when the engine pushes forward and a crosswind pushes sideways: 40 km/h forward and 30 km/h sideways give 50 km/h.">
  <h2><a href="#resultant">Resultant</a></h2>
  <p class="also">Also called: sum of vectors, net vector</p>
@@ -1319,6 +1375,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Where your motorbike really goes when the engine pushes forward and a crosswind pushes sideways: 40 km/h forward and 30 km/h sideways give 50 km/h.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#arrows">Lesson 1 · 2 Everyday arrows</a></p>
  <div class="rel"><a class="chip" href="#vector-addition">Vector addition</a> <a class="chip" href="#vector">Vector</a></div>
+</article>
+<article class="term" id="rmsnorm" data-text="rmsnorm root-mean-square normalisation dividing a vector by its root mean square and applying a learned scale, without subtracting the mean. cheaper than layernorm and used before each sub-layer in most current open models. (2, 4, 6, 8) divided by √30 = 5.477 gives (0.365, 0.730, 1.095, 1.461).">
+ <h2><a href="#rmsnorm">RMSNorm</a></h2>
+ <p class="also">Also called: root-mean-square normalisation</p>
+ <p>Dividing a vector by its root mean square and applying a learned scale, without subtracting the mean. Cheaper than LayerNorm and used before each sub-layer in most current open models.</p>
+ <p class="phys"><b>What it means in the real world:</b> (2, 4, 6, 8) divided by √30 = 5.477 gives (0.365, 0.730, 1.095, 1.461).</p>
+ <p class="meta">First seen in <a href="../lessons/31-transformer/#plumbing">Lesson 31 · 2 Residuals and norms</a></p>
+ <div class="rel"><a class="chip" href="#layer-norm">LayerNorm</a> <a class="chip" href="#transformer-block">Transformer block</a></div>
+</article>
+<article class="term" id="rope" data-text="rope rotary position embedding giving positions to attention by turning each pair of numbers in a query or key by an angle proportional to its position. the score between a query and a key then depends only on the gap between their positions. with one pair and a step of 0.5, a query at 10 and key at 8 score exactly as at 3 and 1: −1.506 for query (1, 2) and key (3, 1).">
+ <h2><a href="#rope">RoPE</a></h2>
+ <p class="also">Also called: rotary position embedding</p>
+ <p>Giving positions to attention by turning each pair of numbers in a query or key by an angle proportional to its position. The score between a query and a key then depends only on the gap between their positions.</p>
+ <p class="phys"><b>What it means in the real world:</b> With one pair and a step of 0.5, a query at 10 and key at 8 score exactly as at 3 and 1: −1.506 for query (1, 2) and key (3, 1).</p>
+ <p class="meta">First seen in <a href="../lessons/31-transformer/#rope">Lesson 31 · 5 RoPE lab</a></p>
+ <div class="rel"><a class="chip" href="#positional-encoding">Positional encoding</a> <a class="chip" href="#query-key-value">Query, key, value</a></div>
 </article>
 <article class="term" id="r-squared" data-text="r² coefficient of determination, r squared 1 minus the model’s squared error divided by the squared error of always guessing the average. 1 is perfect; 0 is no better than the average. 0.981 for the deliveries: distance explains about 98% of why charges differ.">
  <h2><a href="#r-squared">R²</a></h2>
@@ -1480,6 +1552,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/06-information/#surprise">Lesson 6 · 1 Surprise</a></p>
  <div class="rel"><a class="chip" href="#bit">Bit</a> <a class="chip" href="#entropy">Entropy</a></div>
 </article>
+<article class="term" id="swiglu" data-text="swiglu gated feed-forward a feed-forward layer with three matrices: one makes a gate passed through silu, z × sigmoid(z), which multiplies the output of a second; a third brings the result back to the model width. gate (2, −1) becomes (1.762, −0.269); times (3, 4) gives (5.285, −1.076).">
+ <h2><a href="#swiglu">SwiGLU</a></h2>
+ <p class="also">Also called: gated feed-forward</p>
+ <p>A feed-forward layer with three matrices: one makes a gate passed through SiLU, z × sigmoid(z), which multiplies the output of a second; a third brings the result back to the model width.</p>
+ <p class="phys"><b>What it means in the real world:</b> Gate (2, −1) becomes (1.762, −0.269); times (3, 4) gives (5.285, −1.076).</p>
+ <p class="meta">First seen in <a href="../lessons/31-transformer/#now">Lesson 31 · 6 Then and now</a></p>
+ <div class="rel"><a class="chip" href="#transformer-block">Transformer block</a> <a class="chip" href="#activation-function">Activation function</a></div>
+</article>
 <article class="term" id="tangent" data-text="tangent tangent line the straight line that touches a curve at one point with the same slope as the curve there. the direction a car would go if the road stopped curving at that point.">
  <h2><a href="#tangent">Tangent</a></h2>
  <p class="also">Also called: tangent line</p>
@@ -1535,6 +1615,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Homework: you learn from it, so you cannot use it to check yourself.</p>
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#split">Lesson 9 · 2 Three piles</a></p>
  <div class="rel"><a class="chip" href="#validation-set">Validation set</a> <a class="chip" href="#test-set">Test set</a></div>
+</article>
+<article class="term" id="transformer-block" data-text="transformer block transformer layer the repeating unit of a transformer: an attention layer, where positions exchange information, and a feed-forward network applied to each position alone, each wrapped by a residual connection and a normalisation. qwen3-0.6b is 28 of these blocks, about 15.7 million weights each, on top of a 156-million-weight token table.">
+ <h2><a href="#transformer-block">Transformer block</a></h2>
+ <p class="also">Also called: transformer layer</p>
+ <p>The repeating unit of a transformer: an attention layer, where positions exchange information, and a feed-forward network applied to each position alone, each wrapped by a residual connection and a normalisation.</p>
+ <p class="phys"><b>What it means in the real world:</b> Qwen3-0.6B is 28 of these blocks, about 15.7 million weights each, on top of a 156-million-weight token table.</p>
+ <p class="meta">First seen in <a href="../lessons/31-transformer/#why">Lesson 31 · 1 From layer to block</a></p>
+ <div class="rel"><a class="chip" href="#self-attention">Self-attention</a> <a class="chip" href="#residual-connection">Residual connection</a> <a class="chip" href="#rmsnorm">RMSNorm</a></div>
 </article>
 <article class="term" id="transition-matrix" data-text="transition matrix transition probabilities a table of the chances of moving from each state to each state in one step; each row adds to 1. calm stays calm 0.8 and turns windy 0.2; windy stays windy 0.7 and turns calm 0.3.">
  <h2><a href="#transition-matrix">Transition matrix</a></h2>
