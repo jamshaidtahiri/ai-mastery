@@ -860,6 +860,21 @@
   ]
  },
  {
+  "id": "deep-q-network",
+  "name": "Deep Q-network",
+  "also": "DQN",
+  "defn": "Q-learning with a neural network in place of the table: the network takes the state and outputs one value per action.",
+  "phys": "The course’s 4,547-weight DQN learned to land a simulated drone softly in up to 99.4% of test flights.",
+  "first": [
+   "../lessons/40-q-learning/#dqn",
+   "Lesson 40 · 4 When the table is too big"
+  ],
+  "rel": [
+   "q-learning",
+   "experience-replay"
+  ]
+ },
+ {
   "id": "delete-relaxation",
   "name": "Delete relaxation",
   "also": "ignoring delete lists, h_add, h_max",
@@ -1162,6 +1177,20 @@
   ]
  },
  {
+  "id": "epsilon-greedy",
+  "name": "Epsilon-greedy",
+  "also": "ε-greedy exploration",
+  "defn": "A way to choose actions while learning: with a small chance ε take a random action, otherwise the one with the highest estimated value.",
+  "phys": "The course starts with ε = 1, all random, and lowers it to 0.05 over the first half of training.",
+  "first": [
+   "../lessons/40-q-learning/#td",
+   "Lesson 40 · 2 Learning from one step"
+  ],
+  "rel": [
+   "q-learning"
+  ]
+ },
+ {
   "id": "evaluation-function",
   "name": "Evaluation function",
   "also": "static evaluation, position score",
@@ -1189,6 +1218,20 @@
   "rel": [
    "variance",
    "random-variable"
+  ]
+ },
+ {
+  "id": "experience-replay",
+  "name": "Experience replay",
+  "also": "replay buffer, replay memory",
+  "defn": "Keeping many past moves in a memory and training on random batches from it, so that the batches are not made of nearly identical consecutive steps.",
+  "phys": "Without replay, one of three DQN runs never learned to land; with it, all three did.",
+  "first": [
+   "../lessons/40-q-learning/#dqn",
+   "Lesson 40 · 4 When the table is too big"
+  ],
+  "rel": [
+   "deep-q-network"
   ]
  },
  {
@@ -2676,6 +2719,22 @@
   ]
  },
  {
+  "id": "q-learning",
+  "name": "Q-learning",
+  "also": "tabular Q-learning",
+  "defn": "A reinforcement-learning method that learns the value of each action in each state from experience, moving its estimate after every step towards the reward plus the best estimated value of the next state.",
+  "phys": "After 50,000 simulated flights, Q-learning found the same plan as Lesson 39’s exact method in four runs out of five.",
+  "first": [
+   "../lessons/40-q-learning/#td",
+   "Lesson 40 · 2 Learning from one step"
+  ],
+  "rel": [
+   "td-error",
+   "epsilon-greedy",
+   "value-function"
+  ]
+ },
+ {
   "id": "qlora",
   "name": "QLoRA",
   "also": "quantised LoRA",
@@ -3304,6 +3363,20 @@
   ],
   "rel": [
    "derivative"
+  ]
+ },
+ {
+  "id": "td-error",
+  "name": "Temporal-difference error",
+  "also": "TD error",
+  "defn": "The reward just received plus the discounted estimate for the next state, minus the current estimate: how much better or worse a step went than expected.",
+  "phys": "Old value −4.0, reward −1, best next −5.0: the target is −5.5 and the error −1.5.",
+  "first": [
+   "../lessons/40-q-learning/#td",
+   "Lesson 40 · 2 Learning from one step"
+  ],
+  "rel": [
+   "q-learning"
   ]
  },
  {

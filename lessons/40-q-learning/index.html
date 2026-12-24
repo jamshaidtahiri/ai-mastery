@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 40 · Q-learning and DQN · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="40-q-learning" data-title="Lesson 40 · Q-learning and DQN">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-7">Stage 7 · Reinforcement learning</a></li><li aria-current="page">Lesson 40</li></ol>
+  <h1>Q-learning and DQN</h1>
+  <p class="lede">Learn the best actions by trying them, with no model of the world. You will work one Q-learning update by hand, watch a table learn Lesson 39’s windy field, then train a small network that lands a simulated drone, and see what replay, a target network and a badly chosen reward do.</p>
+  <p class="lmeta">Stage 7 · Lesson 40 · about 50 minutes · needs Lessons 22 and 39</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-40-q-learning.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why td field"><span class="rt-n">1</span><div><a href="#why">Learning from experience</a><small>Sections 1–3 · no map, the update, back on the field</small><span class="rt-c"></span></div></li><li data-secs="dqn landing"><span class="rt-n">2</span><div><a href="#dqn">A network for Q</a><small>Sections 4–5 · DQN, and landing a drone</small><span class="rt-c"></span></div></li><li data-secs="lab edge meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and size it</a><small>Sections 6–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="40" data-stage="7" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Learning without a map</a></li><li><a href="#td">2 The update</a></li><li><a href="#field">3 Back on the field</a></li><li><a href="#dqn">4 DQN</a></li><li><a href="#landing">5 Landing a drone</a></li><li><a href="#lab">6 Learning lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Learning without a map</h2>
+
+  <p>Lesson 39 solved the windy field because it knew everything: every chance, every reward. A real drone does not get that table. It has to learn what works by flying, the way you learn a new road by riding it, not by reading the council’s traffic data.</p>
+  <p>This lesson keeps the goal, the best value for each state and action, and drops the model. The agent flies, sees what happens, and nudges its numbers a little after every step. First with a table of numbers on the same field, so we can compare with the exact answer; then with a small network, for a task where no table could list every state.</p>
+
+ </div>
+</section>
+<section class="band" id="td">
+ <div class="wrap">
+  <h2>2 · Learning from one step</h2>
+
+  <p>Q-learning keeps a table with one number Q(s, a) for each cell and action, starting at 0. After each move it has four facts: where it was (s), what it did (a), the reward r, and where it ended up (s′). It then moves Q(s, a) a little towards a better guess:</p>
+  <p class="eq">Q(s, a) ← Q(s, a) + α · [ r + γ · max<sub>a′</sub> Q(s′, a′) − Q(s, a) ]</p>
+  <p>The part in brackets is the <a href="../../glossary/#td-error">temporal-difference error</a>: the reward just seen plus the best value the table already gives the next cell, minus what the table said before. It is surprise. If the move went better than expected, Q goes up; worse, it goes down. α is the step size, how far to move each time. It is Lesson 39’s Bellman update, done for one sampled move instead of averaging over all outcomes with known chances.</p>
+  <div class="stepper" id="tdsteps"><h3>Worked example: one Q-learning update</h3><p>One move of the drone, and the change it makes to one number in the table. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of a single Q-learning update: the old value, the reward, the best value at the next cell, the target, the error and the new value"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p><b>Explore or exploit.</b> If the drone always takes the action with the highest Q, it may never discover that another route is better. The simple fix is <a href="../../glossary/#epsilon-greedy">ε-greedy</a>: with chance ε pick a random action, otherwise the best one. It is like trying a new tea stall now and then instead of always going back to the usual one. We start with ε = 1 (all random) and lower it to 0.05 over the first half of training.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="field">
+ <div class="wrap">
+  <h2>3 · Q-learning on the windy field</h2>
+
+  <p>On Lesson 39’s field with wind slip 0.2, the agent starts every flight at the bottom left and never sees the chances, only what happens. After each batch of flights we compare its best action in each of the 16 flying cells with the exact answer from value iteration (five runs with different random seeds):</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>flights</th><th>cells where it agrees with the exact plan</th><th>its value of the start (exact: -5.68)</th></tr></thead><tbody>
+   <tr><td class="num">2,000</td><td>75% to 88%</td><td>-6.17 to -5.41</td></tr><tr><td class="num">10,000</td><td>81% to 94%</td><td>-5.85 to -5.72</td></tr><tr><td class="num">50,000</td><td>94% to 100%</td><td>-5.72 to -5.67</td></tr>
+  </tbody></table></div>
+  <p>With enough experience it finds the same plan as the method that knew everything: after 50,000 flights, four runs out of five agree in every cell, and the values match to about 0.04. The cells it gets wrong last are the ones it rarely visits, such as the corner far from any good route. That is the deal of learning without a model: it works, but it needs a lot of experience, and 50,000 real flights are not cheap. That is why so much reinforcement learning happens in simulation first.</p>
+
+ </div>
+</section>
+<section class="band" id="dqn">
+ <div class="wrap">
+  <h2>4 · When the table is too big: a network for Q</h2>
+
+  <p>The table had 20 × 4 numbers. Now take a drone descending to land, whose state is its height and its vertical speed, both real numbers. There are infinitely many states; no table can hold them, and the agent would never visit the same one twice. The answer is to replace the table with a small network that takes the state and outputs one Q value per action: a <a href="../../glossary/#deep-q-network">deep Q-network</a> (DQN). States it never saw get sensible values because they are close to ones it did see, the same generalisation as any network in Stage 4.</p>
+  <p>Training it with the update above, one step at a time, tends to go wrong, because consecutive steps are almost the same and the target moves every time the network changes. Two fixes make it work:</p>
+  <ul>
+   <li><b><a href="../../glossary/#experience-replay">Experience replay</a>:</b> keep the last many thousands of moves in a buffer, and train on a random handful each time. Random batches are far less alike than consecutive steps.</li>
+   <li><b>A target network:</b> compute the targets with a copy of the network that is only updated now and then, so the goal does not shift with every step.</li>
+  </ul>
+  <p>The idea took off with Mnih and colleagues’ 2013 paper “Playing Atari with Deep Reinforcement Learning”: one network learned seven Atari 2600 games from raw pixels, beat all earlier methods on six and a human expert on three. It already used experience replay, of the one million most recent frames with batches of 32, and held the previous step’s weights fixed when computing the loss; the separate, slowly updated copy came later.</p>
+
+ </div>
+</section>
+<section class="band plane" id="landing">
+ <div class="wrap">
+  <h2>5 · Our experiment: a DQN lands a drone</h2>
+
+  <p>The task: start 10 to 20 m up, falling at up to 2 m/s, with gusts. Every quarter of a second choose to sink faster, hold the speed, or brake (−2, 0 or +2 m/s²). Touch down at 1 m/s or less: +10; faster: −10; still flying after 50 seconds: −20; each step costs 0.1 for battery. The network has two inputs, two hidden layers of 64 and three outputs, 4,547 weights. We tested every policy on the same 1,000 flights:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>policy</th><th>soft landings</th><th>average steps</th></tr></thead><tbody>
+   <tr><td>random actions</td><td class="num">3.3%</td><td class="num">64</td></tr>
+   <tr><td>a hand rule from physics (brake when the stopping distance is close)</td><td class="num">99.6%</td><td class="num">27.8</td></tr>
+   <tr><td>DQN, three training runs</td><td class="num">99.4%, 83.4%, 94.2%</td><td class="num">23.2, 82.7, 22.2</td></tr>
+   <tr><td>DQN without the target network</td><td class="num">93.7%, 91.2%, 97.0%</td><td class="num">21.5, 21.2, 22.0</td></tr>
+   <tr><td>DQN without replay (the last 64 steps as the batch)</td><td class="num">0.0%, 95.8%, 97.5%</td><td class="num">200.0, 24.3, 52.7</td></tr>
+  </tbody></table></div>
+  <p>Knowing nothing about physics, the DQN learned to land, in the best run as reliably as the hand rule and in fewer steps, because it learned to fall faster before braking. Two cautions in the same table. Runs differ: one landed softly only 83.4% of the time. And without replay one run failed completely, never landing at all; here the target network made little difference, a reminder to test such parts on your own task rather than take them on trust. Each run took about a minute of training on the course machine’s processor.</p>
+  <p><b>Our first reward was wrong.</b> In a first version, running out of time cost no more than a crash and every step was cheap. Two of three runs learned to hover until time ran out: they never landed, because hovering never crashed. The agent did exactly what the numbers paid for. We made running out of time cost more and the problem went away. Expect to spend real effort on rewards.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: watch Q-learning learn the field</h2>
+
+  <p>The windy field from Lesson 39, slip 0.2, now learned by flying. Each cell shows the best Q value the agent has so far and its chosen action; cells that already agree with the exact plan are outlined. Press the buttons to fly more.</p>
+  <p class="btns"><button type="button" class="am-btn" id="qfly1">Fly 100 flights</button><button type="button" class="am-btn" id="qfly2">Fly 2,000 flights</button><button type="button" class="am-btn" id="qreset">Start again</button></p>
+  <div class="ctl"><label for="qeps">Exploration ε</label><input type="range" id="qeps" min="0" max="1" step="0.05" value="0.2"><output id="qepso" class="num">0.20</output></div>
+  <svg id="qgrid" viewBox="0 0 420 340" width="420" role="img" aria-label="The field with each cell's learned value and action"></svg>
+  <div class="res" id="qres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Fly 100 flights at a time. How many flights until the start cell’s value is near −5.7?</li>
+   <li>Set ε to 0 and start again. Does the agent still find the edge route? Why not?</li>
+   <li>Which cells agree last? Why are those the slow ones?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: small to run, costly to train</h2>
+
+  <ul>
+   <li><b>Measured, size:</b> the landing network has 4,547 weights, 18.2 kB as 32-bit numbers. It fits any microcontroller with a few tens of kB of memory.</li>
+   <li><b>Measured, deciding:</b> one decision took 8 µs in plain NumPy and 30 µs in PyTorch, in a plain Python script on the course machine; at four decisions a second the drone’s processor is almost idle. Inside Jupyter on the same machine the NumPy version measured about 28 µs, so time it on the setup you will actually use.</li>
+   <li><b>Measured, learning:</b> 40,000 training steps, about 1,000 simulated flights, took about a minute. Learning is the expensive part, and it happens in simulation, not on the drone.</li>
+   <li><b>Replay memory:</b> 20,000 moves of 7 numbers in 32 bits is 560 kB, small here; for pictures, as in the Atari work, replay is the biggest memory cost.</li>
+   <li><b>On a small board</b> times will differ, but the pattern holds: train big in simulation, then run the small trained network on board.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where Q-learning and DQN are used</h2>
+
+  <ul>
+   <li><b>Control in simulation:</b> landing, balancing and routing tasks learned in a simulator and then tested carefully on the real machine.</li>
+   <li><b>Scheduling and resources:</b> when to charge, which job to run next, how to set a thermostat, where the actions are few and the state is large.</li>
+   <li><b>Games:</b> the Atari results started deep reinforcement learning as a field.</li>
+  </ul>
+  <p>The cautions are the lesson’s two surprises. Learning needs a lot of experience, so it needs a simulator, and a simulator is never exactly the real world: a policy that lands every time in our 1-D model has never met a crosswind. And the agent optimises the reward you wrote, as our hovering drone showed. Test learned policies on cases they were not trained on before they fly.</p>
+
+ </div>
+</section>
+<section class="band plane" id="sarsa">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>SARSA: learning the policy you actually follow</h2></summary>
+  <p>Q-learning’s target uses the best next action, max Q(s′, a′), even while the agent is still exploring. A close cousin, SARSA, uses the action the agent will actually take next, Q(s′, a′) with a′ chosen by ε-greedy. It learns the value of the exploring policy itself, random slips included, so near the trees it learns to be more careful while it is still exploring. When exploration is switched off at the end, the two give the same answer on our field; they differ when mistakes during learning are themselves costly, which is why SARSA-style learning suits learning on a real machine.</p>
+</details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: Q-learning on the windy field in NumPy, compared cell by cell with value iteration, then the landing task, a hand rule, and a DQN with replay and a target network in PyTorch.</p>
+  <p class="nbacts"><a class="am-btn pri" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-40-q-learning.ipynb">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/jamshaidtahiri/ai-mastery/main/notebooks/lesson-40-q-learning.ipynb" download>Download the notebook</a></p>
+  <p class="small">Sections 1 to 3 are plain NumPy; section 4 trains a DQN with PyTorch, so run the notebook in Colab or on your own computer, not the in-browser lab. Training takes about a minute on a laptop processor. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-40-q-learning.ipynb"><code>lesson-40-q-learning.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install torch numpy matplotlib jupyterlab
+jupyter lab lesson-40-q-learning.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download torch numpy matplotlib jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels torch numpy matplotlib jupyterlab
+jupyter lab lesson-40-q-learning.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Q-learning picks the action with the highest value, which needs a small list of actions. Lesson 41 learns the policy itself, which works for steering angles and for the words of a language model. See where this lesson leads on the <a href="../../concept-map/#qlearn">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Sutton and Barto, <a href="https://incompleteideas.net/book/the-book-2nd.html"><i>Reinforcement Learning: An Introduction</i></a> (2nd edition), chapter 6, temporal-difference learning. The paper: Mnih and others, <a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning</a> (2013).</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#q-learning">Q-learning</a> · <a href="../../glossary/#td-error">temporal-difference error</a> · <a href="../../glossary/#epsilon-greedy">ε-greedy</a> · <a href="../../glossary/#deep-q-network">DQN</a> · <a href="../../glossary/#experience-replay">experience replay</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 40 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../39-mdp/"><small>Before this</small><b>Lesson 39 · Markov decision processes</b><span>States, rewards and value iteration.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 41 · Policy gradients and PPO</b><span>Learning the policy directly.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 7, Lesson 40</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"q1": [["Q(s, a) = −4.0, the reward is −1, the best Q at the next cell is −5.0, γ = 0.9 and α = 0.1. What is the new Q(s, a)?", ["−5.5", "−4.5", "−4.15", "−3.85"], 2, "Target −1 + 0.9 × −5.0 = −5.5; error −1.5; −4.0 + 0.1 × −1.5 = −4.15.", ["That is the target, not the new value.", "That takes half the step, not α = 0.1.", null, "The error is negative, so Q goes down."]], ["Why does ε-greedy pick a random action now and then?", ["To make training faster on every single step, since random moves are cheaper to compute", "To add noise to the rewards", "Because the best action is unknown at the end", "So the agent can find out whether actions it does not favour are better"], 3, "Without exploring, it may never try the route that is actually best.", ["Random moves cost reward in the short run.", "It changes actions, not rewards.", "At the end the best action is known; ε is lowered.", null]]], "q2": [["Without experience replay, what went wrong in one of our runs?", ["It trained ten times slower, because every batch had to be read from the disk", "It never learned to land at all", "It crashed on every flight", "Nothing; replay made no difference"], 1, "That run hovered to the time limit: 0% soft landings. The other two worked.", ["Speed was similar.", null, "It hovered rather than crashed.", "One of three runs failed completely."]], ["Our first reward version learned to hover. Why?", ["Running out of time cost no more than a crash, and hovering never crashed", "The network was too small to tell hovering apart from landing, so it picked one at random", "The gusts were too strong to land", "The discount was set to 0"], 0, "The agent optimises what the rewards pay for. Making a timeout cost more fixed it.", [null, "The same network later landed.", "The same gusts later allowed landing.", "The discount was 0.99."]]], "final": [["What does Q-learning need that value iteration did not?", ["The chances of every outcome, written down before it starts", "Experience: many moves actually tried", "A network", "A larger field"], 1, "It learns from sampled moves instead of a written-down model.", ["That is what value iteration needs, and Q-learning does not.", null, "A table is enough on the field.", "The field is the same."]], ["What is the temporal-difference error?", ["The difference between the outputs of two separate networks", "The chance of a slip", "Reward plus discounted best next value, minus the current estimate", "The number of steps left"], 2, "It measures surprise, and the update moves Q by α times it.", ["It involves one estimate and one target.", "The slip is part of the world, not the error.", null, "Steps are not part of it."]], ["After 50,000 flights on the windy field, how did Q-learning compare with value iteration?", ["Four of five runs chose the same action in every cell", "It found a better plan than value iteration did, because it flew the field for real", "It never matched", "It needed only 100 flights"], 0, "Agreement 100% in four runs, 94% in one; values within about 0.04.", [null, "Value iteration is exact; it cannot be beaten.", "It did match.", "100 flights were far too few."]], ["Why can a table not hold Q for the landing task?", ["The task has only three actions, and a table needs at least four columns", "The rewards change over time", "Tables cannot hold negative numbers", "Height and speed are real numbers, so the states never repeat"], 3, "A network generalises from states it saw to nearby ones it did not.", ["Few actions are fine for a table.", "The rewards are fixed.", "Tables hold any numbers.", null]], ["What does experience replay do?", ["Plays back the best flight to the user at the end, so they can check the route", "Trains on random batches from a memory of past moves", "Repeats the last action twice in every state", "Makes the simulator run faster"], 1, "Random batches are less alike than consecutive steps, which keeps training steady.", ["It is about training, not showing.", null, "It does not change actions.", "It does not change the simulator."]], ["What did the 2013 Atari paper report?", ["A robot that taught itself to walk across a room in a day", "A chess program that beat the reigning world champion in a match", "One network that learned seven Atari games from raw pixels", "A model that only ever learned to play a single game, Pong"], 2, "Seven Atari 2600 games, better than previous methods on six and a human expert on three.", ["That is a different line of work.", "That was a different, much older system.", null, "It played seven games."]], ["How long did one landing decision take in plain NumPy on the course machine?", ["About 8 microseconds", "About 8 milliseconds", "About 1 second", "About 80 milliseconds"], 0, "A 4,547-weight network is tiny; deciding costs almost nothing.", [null, "A thousand times too long.", "Far too long.", "Ten thousand times too long."]], ["Our DQN landed softly in nearly every test flight. What should you still do before it flies a real drone?", ["Nothing more: a thousand soft landings in testing prove that it is safe to fly", "Train it for one more epoch", "Make the network larger", "Test it on cases it never trained on, such as crosswinds"], 3, "A simulator is never the real world, and the policy has only met what the simulator showed it.", ["The test only covers the simulator.", "More of the same training does not add new cases.", "Size does not fix the gap.", null]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const TS=[['The move','The drone was in a cell and flew up. Its table says Q(cell, up) = −4.0.'],['The reward','The move used battery: reward −1.'],
+ ['Look ahead','At the cell it reached, the best Q in the table is −5.0.'],['The target','r + γ × best next = −1 + 0.9 × (−5.0) = −5.5.'],
+ ['The error','target − old = −5.5 − (−4.0) = −1.5: worse than expected.'],['The step','new = old + α × error = −4.0 + 0.1 × (−1.5) = −4.15.'],
+ ['Repeat','One small step towards the target. After many moves the numbers settle on the true values.']];
+function drawTd(st){const rows=[['old Q(s,a)','−4.0'],['reward r','−1'],['best Q at s′','−5.0'],['target','−5.5'],['error','−1.5'],['new Q(s,a)','−4.15']];let h='';
+ rows.forEach((r,i)=>{const on=i<=st-0||(st===6),y=20+i*44;h+=`<rect x="40" y="${y}" width="340" height="36" rx="8" style="fill:var(--acc);opacity:${i===Math.min(st,5)?0.45:on?0.15:0.04}"/>`;
+  h+=`<text x="60" y="${y+24}" style="font:600 15px var(--f-body);fill:var(--ink);opacity:${on?1:0.3}">${r[0]}</text><text x="360" y="${y+24}" text-anchor="end" style="font:600 16px var(--f-mono);fill:var(--ink);opacity:${on?1:0.3}">${r[1]}</text>`});
+ return h}
+AM.stepper('tdsteps',{steps:TS,draw:drawTd});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);const GR=["...G.", "TT.T.", ".....", "S...."],VP={"0,0": 0, "0,1": 1, "0,2": 1, "0,4": 3, "1,2": 0, "1,4": 0, "2,0": 2, "2,1": 2, "2,2": 1, "2,3": 2, "2,4": 0, "3,0": 1, "3,1": 1, "3,2": 1, "3,3": 1, "3,4": 0},NR=4,NC=5,AC=[[-1,0],[0,1],[1,0],[0,-1]],AR='↑→↓←',SLIP=0.2,GM=0.9;
+const term=(r,c)=>GR[r][c]==='G'||GR[r][c]==='T';const rew=(r,c)=>GR[r][c]==='G'?10:GR[r][c]==='T'?-50:-1;
+function mv(r,c,a){const rr=r+AC[a][0],cc=c+AC[a][1];return(rr>=0&&rr<NR&&cc>=0&&cc<NC)?[rr,cc]:[r,c]}
+let Q,N,flights,seed;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+function reset(){Q={};N={};for(let r=0;r<NR;r++)for(let c=0;c<NC;c++)for(let a=0;a<4;a++){Q[r+','+c+','+a]=0;N[r+','+c+','+a]=0}flights=0;seed=12345;draw()}
+const best=(r,c)=>{let b=0,bv=-1e9;for(let a=0;a<4;a++){const q=Q[r+','+c+','+a];if(q>bv+1e-12){bv=q;b=a}}return[b,bv]};
+function fly(n){const eps=+$('qeps').value;for(let i=0;i<n;i++){let r=3,c=0;for(let k=0;k<200;k++){const a=rnd()<eps?Math.floor(rnd()*4):best(r,c)[0];
+  const u=rnd(),b=u<1-SLIP?a:(u<1-SLIP/2?(a+3)%4:(a+1)%4);const[r2,c2]=mv(r,c,b),rr=rew(r2,c2),key=r+','+c+','+a;
+  const target=term(r2,c2)?rr:rr+GM*best(r2,c2)[1];N[key]++;Q[key]+=(target-Q[key])/Math.pow(N[key],0.7);r=r2;c=c2;if(term(r,c))break}flights++}draw()}
+function draw(){$('qepso').textContent=(+$('qeps').value).toFixed(2);const c=80,x0=10,y0=10;let h='',agree=0,tot=0;
+ for(let r=0;r<NR;r++)for(let q=0;q<NC;q++){const ch=GR[r][q],x=x0+q*c,y=y0+r*c;
+  if(term(r,q)){h+=`<rect x="${x}" y="${y}" width="${c-4}" height="${c-4}" rx="6" style="fill:${ch==='G'?'var(--ok)':'var(--bad)'};opacity:.35"/><text x="${x+c/2-2}" y="${y+c/2+5}" text-anchor="middle" style="font:600 14px var(--f-body);fill:var(--ink)">${ch==='G'?'pad':'tree'}</text>`;continue}
+  const[b,bv]=best(r,q),seen=[0,1,2,3].some(a=>N[r+','+q+','+a]>0),ok=seen&&b===VP[r+','+q];tot++;if(ok)agree++;
+  h+=`<rect x="${x}" y="${y}" width="${c-4}" height="${c-4}" rx="6" style="fill:var(--acc);opacity:${seen?Math.min(0.85,Math.max(0.08,(bv+10)/20)).toFixed(2):0.04};stroke:var(--ink);stroke-width:${ok?3:0}"/>`;
+  h+=`<text x="${x+c/2-2}" y="${y+32}" text-anchor="middle" style="font:600 14px var(--f-mono);fill:var(--ink)">${seen?bv.toFixed(2):'?'}</text><text x="${x+c/2-2}" y="${y+60}" text-anchor="middle" style="font:700 22px var(--f-body);fill:var(--ink)">${seen?AR[b]:''}</text>`}
+ $('qgrid').innerHTML=h;$('qres').innerHTML=`<div><span>Flights so far</span><b class="num">${flights.toLocaleString()}</b></div><div><span>Cells that agree with the exact plan</span><b class="num">${agree} of ${tot}</b></div><div><span>Value of the start (exact −5.68)</span><b class="num">${best(3,0)[1].toFixed(2)}</b></div>`}
+$('qfly1').onclick=()=>fly(100);$('qfly2').onclick=()=>fly(2000);$('qreset').onclick=reset;$('qeps').oninput=draw;reset();
+
+}
+</script>
+</body>
+</html>

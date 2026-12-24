@@ -536,6 +536,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/10-trees/#questions">Lesson 10 · 1 Twenty questions</a></p>
  <div class="rel"><a class="chip" href="#information-gain">Information gain</a> <a class="chip" href="#random-forest">Random forest</a></div>
 </article>
+<article class="term" id="deep-q-network" data-text="deep q-network dqn q-learning with a neural network in place of the table: the network takes the state and outputs one value per action. the course’s 4,547-weight dqn learned to land a simulated drone softly in up to 99.4% of test flights.">
+ <h2><a href="#deep-q-network">Deep Q-network</a></h2>
+ <p class="also">Also called: DQN</p>
+ <p>Q-learning with a neural network in place of the table: the network takes the state and outputs one value per action.</p>
+ <p class="phys"><b>What it means in the real world:</b> The course’s 4,547-weight DQN learned to land a simulated drone softly in up to 99.4% of test flights.</p>
+ <p class="meta">First seen in <a href="../lessons/40-q-learning/#dqn">Lesson 40 · 4 When the table is too big</a></p>
+ <div class="rel"><a class="chip" href="#q-learning">Q-learning</a> <a class="chip" href="#experience-replay">Experience replay</a></div>
+</article>
 <article class="term" id="delete-relaxation" data-text="delete relaxation ignoring delete lists, h_add, h_max an easier version of a planning problem in which actions only add facts and never remove them. costs computed in it give fast heuristics for planners. a drone that stays “at the depot” after flying away: the estimate of 6 actions for a job that needs 7.">
  <h2><a href="#delete-relaxation">Delete relaxation</a></h2>
  <p class="also">Also called: ignoring delete lists, h_add, h_max</p>
@@ -688,6 +696,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#batch">Lesson 4 · 6 Mini-batches</a></p>
  <div class="rel"><a class="chip" href="#mini-batch">Mini-batch</a></div>
 </article>
+<article class="term" id="epsilon-greedy" data-text="epsilon-greedy ε-greedy exploration a way to choose actions while learning: with a small chance ε take a random action, otherwise the one with the highest estimated value. the course starts with ε = 1, all random, and lowers it to 0.05 over the first half of training.">
+ <h2><a href="#epsilon-greedy">Epsilon-greedy</a></h2>
+ <p class="also">Also called: ε-greedy exploration</p>
+ <p>A way to choose actions while learning: with a small chance ε take a random action, otherwise the one with the highest estimated value.</p>
+ <p class="phys"><b>What it means in the real world:</b> The course starts with ε = 1, all random, and lowers it to 0.05 over the first half of training.</p>
+ <p class="meta">First seen in <a href="../lessons/40-q-learning/#td">Lesson 40 · 2 Learning from one step</a></p>
+ <div class="rel"><a class="chip" href="#q-learning">Q-learning</a></div>
+</article>
 <article class="term" id="evaluation-function" data-text="evaluation function static evaluation, position score a quick estimate of how good a game position is, used where the search must stop before the end of the game. counting chess material: queen 9, rook 5, bishop and knight 3, pawn 1.">
  <h2><a href="#evaluation-function">Evaluation function</a></h2>
  <p class="also">Also called: static evaluation, position score</p>
@@ -703,6 +719,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Where repeated readings cluster.</p>
  <p class="meta">First seen in <a href="../lessons/05-probability/#mean">Lesson 5 · 6 Mean and spread</a></p>
  <div class="rel"><a class="chip" href="#variance">Variance and standard deviation</a> <a class="chip" href="#random-variable">Random variable</a></div>
+</article>
+<article class="term" id="experience-replay" data-text="experience replay replay buffer, replay memory keeping many past moves in a memory and training on random batches from it, so that the batches are not made of nearly identical consecutive steps. without replay, one of three dqn runs never learned to land; with it, all three did.">
+ <h2><a href="#experience-replay">Experience replay</a></h2>
+ <p class="also">Also called: replay buffer, replay memory</p>
+ <p>Keeping many past moves in a memory and training on random batches from it, so that the batches are not made of nearly identical consecutive steps.</p>
+ <p class="phys"><b>What it means in the real world:</b> Without replay, one of three DQN runs never learned to land; with it, all three did.</p>
+ <p class="meta">First seen in <a href="../lessons/40-q-learning/#dqn">Lesson 40 · 4 When the table is too big</a></p>
+ <div class="rel"><a class="chip" href="#deep-q-network">Deep Q-network</a></div>
 </article>
 <article class="term" id="explaining-away" data-text="explaining away intercausal reasoning, collider when evidence for one cause of an effect makes another cause less likely, because the first already explains the effect. the motor alarm points to the battery, so interference drops from 58% to 30% as the reason for the lost feed.">
  <h2><a href="#explaining-away">Explaining away</a></h2>
@@ -1496,6 +1520,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/21-pytorch/#why">Lesson 21 · 1 Why PyTorch</a></p>
  <div class="rel"><a class="chip" href="#tensor">Tensor</a> <a class="chip" href="#autograd">Autograd</a></div>
 </article>
+<article class="term" id="q-learning" data-text="q-learning tabular q-learning a reinforcement-learning method that learns the value of each action in each state from experience, moving its estimate after every step towards the reward plus the best estimated value of the next state. after 50,000 simulated flights, q-learning found the same plan as lesson 39’s exact method in four runs out of five.">
+ <h2><a href="#q-learning">Q-learning</a></h2>
+ <p class="also">Also called: tabular Q-learning</p>
+ <p>A reinforcement-learning method that learns the value of each action in each state from experience, moving its estimate after every step towards the reward plus the best estimated value of the next state.</p>
+ <p class="phys"><b>What it means in the real world:</b> After 50,000 simulated flights, Q-learning found the same plan as Lesson 39’s exact method in four runs out of five.</p>
+ <p class="meta">First seen in <a href="../lessons/40-q-learning/#td">Lesson 40 · 2 Learning from one step</a></p>
+ <div class="rel"><a class="chip" href="#td-error">Temporal-difference error</a> <a class="chip" href="#epsilon-greedy">Epsilon-greedy</a> <a class="chip" href="#value-function">Value function</a></div>
+</article>
 <article class="term" id="qlora" data-text="qlora quantised lora lora trained on top of a base model stored in 4 bits per weight. the base stays frozen and quantised; gradients flow through it into a full-precision adapter. on the course model, rank 8 on a 4-bit base reached drone loss 0.12, against 0.12 on the full-precision base. the paper fine-tuned a 65-billion model on one 48 gb gpu.">
  <h2><a href="#qlora">QLoRA</a></h2>
  <p class="also">Also called: quantised LoRA</p>
@@ -1847,6 +1879,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Logits 2, 1, 0 at T = 0.5 give the favourite 0.867; at T = 2 only 0.506.</p>
  <p class="meta">First seen in <a href="../lessons/32-llm/#sampling">Lesson 32 · 5 Sampling</a></p>
  <div class="rel"><a class="chip" href="#logit">Logit</a> <a class="chip" href="#top-p">Top-p</a> <a class="chip" href="#softmax">Softmax</a></div>
+</article>
+<article class="term" id="td-error" data-text="temporal-difference error td error the reward just received plus the discounted estimate for the next state, minus the current estimate: how much better or worse a step went than expected. old value −4.0, reward −1, best next −5.0: the target is −5.5 and the error −1.5.">
+ <h2><a href="#td-error">Temporal-difference error</a></h2>
+ <p class="also">Also called: TD error</p>
+ <p>The reward just received plus the discounted estimate for the next state, minus the current estimate: how much better or worse a step went than expected.</p>
+ <p class="phys"><b>What it means in the real world:</b> Old value −4.0, reward −1, best next −5.0: the target is −5.5 and the error −1.5.</p>
+ <p class="meta">First seen in <a href="../lessons/40-q-learning/#td">Lesson 40 · 2 Learning from one step</a></p>
+ <div class="rel"><a class="chip" href="#q-learning">Q-learning</a></div>
 </article>
 <article class="term" id="tensor" data-text="tensor n-dimensional array a block of numbers with a shape and a number type, such as a batch of images (64, 1, 28, 28) in 32-bit floats. in pytorch it can also carry slopes and live on a gpu. a stack of 64 grey photos, each 28 rows of 28 pixel brightnesses.">
  <h2><a href="#tensor">Tensor</a></h2>

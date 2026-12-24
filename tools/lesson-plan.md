@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 39 of 87 lessons live.
+Progress: 40 of 87 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -80,7 +80,7 @@ Progress: 39 of 87 lessons live.
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
 | 39 | [Markov decision processes](https://jamshaidtahiri.github.io/ai-mastery/lessons/39-mdp/) | MDPs | Lesson 5 | Sutton & Barto ch 3 | edge | live |
-| 40 | Q-learning and DQN | Q-learning | Lessons 22 and 39 | Sutton & Barto ch 6 | edge | planned |
+| 40 | [Q-learning and DQN](https://jamshaidtahiri.github.io/ai-mastery/lessons/40-q-learning/) | Q-learning | Lessons 22 and 39 | Sutton & Barto ch 6 | edge | live |
 | 41 | Policy gradients, actor-critic and PPO | Policy gradients | Lesson 40 | Sutton & Barto ch 13 | edge | planned |
 | 42 | RLHF and DPO: aligning an LLM | RLHF & DPO | Lessons 32 and 41 | SLP3 ch 8; LLM Engineer's Handbook ch 6 | edge | planned |
 | 43 | Reasoning models: GRPO and distillation | Reasoning models | Lessons 41 and 42 | DeepSeekMath (Shao et al., 2024), the GRPO section; SLP3 ch 8 | edge | planned |
