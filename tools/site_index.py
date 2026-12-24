@@ -17,7 +17,7 @@ for p in glob.glob(os.path.join(ROOT, "papers", "*", "index.html")):
 projects = {}
 for p in glob.glob(os.path.join(ROOT, "projects", "*", "index.html")):
     s = open(p).read(); slug = os.path.basename(os.path.dirname(p))
-    m = re.search(r'<p class="lmeta">Stage (\d+) · Stage \d+ project', s)
+    m = re.search(r'<p class="lmeta">Stage (\d+) project', s)
     t = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
     if m and t: projects[int(m.group(1))] = {"title": text(t.group(1)), "url": f"projects/{slug}/", "slug": slug}
 

@@ -144,8 +144,8 @@ def lesson_page(L):
               f'<li aria-current="page">{who}</li></ol>')
     first = secs[0]["id"]
     header = (f'<header class="band lhead">\n <div class="wrap">\n  <div class="lh-main">\n  {crumbs}\n  <h1>{L["title"]}</h1>\n  <p class="lede">{L["lede"]}</p>\n'
-              f'  <p class="lmeta">Stage {L["stage"]} · {who} · about {L["minutes"]} minutes · {L["needs"]}</p>\n'
-              f'  <div class="acts"><a class="am-btn pri" id="am-resume" href="#{first}">{"Start the project" if proj else "Start reading" if paper else "Start the lesson"}</a><a class="am-btn" id="am-restart" hidden href="#{first}">Start from the beginning</a></div>\n'
+              + (f'  <p class="lmeta">{who} · about {L["minutes"]} minutes · {L["needs"]}</p>\n' if proj else f'  <p class="lmeta">Stage {L["stage"]} · {who} · about {L["minutes"]} minutes · {L["needs"]}</p>\n')
+              + f'  <div class="acts"><a class="am-btn pri" id="am-resume" href="#{first}">{"Start the project" if proj else "Start reading" if paper else "Start the lesson"}</a><a class="am-btn" id="am-restart" hidden href="#{first}">Start from the beginning</a></div>\n'
               f'  <p class="also">Also here: ' + ('' if paper else '<a href="cheatsheet/">one-page cheat sheet</a> · ') + f'<a href="{colab(nb)}">notebook</a>' + ('' if proj else ' · <a href="#quiz">jump to the quiz</a>') + '</p>\n  </div>\n'
               f'  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">{len(n_num)} sections</span></div><ol>\n{route}\n</ol></aside>\n </div>\n</header>')
     quizjs = json.dumps(L["quiz"], ensure_ascii=False)
