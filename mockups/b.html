@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock-up B</title><style>
+@font-face{font-family:Geist;src:url(fonts/Geist-Variable.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Geist Mono';src:url(fonts/GeistMono-Variable.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Literata;src:url(../assets/fonts/literata-latin.woff2) format('woff2');font-weight:500 700}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin.woff2) format('woff2');font-weight:400 800}
+*{box-sizing:border-box}body{margin:0}
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr) 220px;gap:40px;max-width:1720px;margin:0 auto;padding:0 32px}
+.side{position:sticky;top:76px;align-self:start;height:calc(100vh - 96px);overflow:auto;padding:24px 0;font-size:14px}
+.side ol{list-style:none;margin:0 0 18px;padding:0}.side li a{display:block;padding:6px 10px;border-radius:8px;text-decoration:none}
+.side li ol{margin:4px 0 6px 12px;padding-left:10px}.side .soon{padding:6px 10px;opacity:.55}
+.sh{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin:6px 10px 8px}
+main{padding:36px 0 80px;max-width:860px}
+.rail{position:sticky;top:76px;align-self:start;padding:36px 0;font-size:13.5px}.rail ol{list-style:none;padding:0;margin:0 0 20px}.rail li{padding:5px 0 5px 12px}
+.rh{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;height:60px;padding:0 32px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;text-decoration:none;margin-right:auto}.logo{width:26px;height:26px;border-radius:8px;display:inline-block}
+.top nav{display:flex;gap:4px}.top nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-size:14.5px}
+.search{display:flex;align-items:center;gap:40px;padding:8px 10px 8px 14px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+kbd{font:12px 'Geist Mono',monospace;padding:2px 6px;border-radius:5px}
+.lh{padding:40px 0 28px}.crumb{font-size:13px;margin-bottom:10px}h1{margin:0 0 14px;line-height:1.04}.lede{font-size:19px;max-width:62ch;margin:0 0 22px}
+.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.btn{padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.prog{width:140px;height:6px;border-radius:9px;margin-left:16px;overflow:hidden}.prog i{display:block;height:100%}.pt{font-size:13px}
+section{padding-top:24px}h2{display:flex;gap:14px;align-items:baseline;margin:0 0 14px}.n{font-size:.6em}
+p{font-size:17px;line-height:1.7;max-width:68ch}
+.lab{margin:26px -60px 22px;border-radius:18px;overflow:hidden}.labh{display:flex;gap:10px;align-items:center;padding:14px 20px;font-weight:650}
+.tag{font:600 11px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.labb{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;padding:20px}.ctl label{display:block;font-size:13px;margin-top:10px}.ctl input{width:100%}.ctl output{font:14px 'Geist Mono',monospace}
+.labb svg{width:100%;grid-row:span 2}.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-column:1}.res div{padding:10px 12px;border-radius:10px}.res span{display:block;font-size:12px}.res b{font:600 15px 'Geist Mono',monospace}
+svg .t{font:500 12px Geist,Inter}svg .th{font:700 12px Geist,Inter}svg .m{font:600 12px 'Geist Mono'}svg .ring{fill:none;stroke-width:1.2}svg .q{stroke-width:3.5}
+
+body{background:#07090f;color:#e7ebf3;font-family:Geist,Inter,sans-serif;background-image:radial-gradient(900px 500px at 70% -10%,#3b2bff33,transparent 60%),radial-gradient(700px 420px at 10% 0%,#00e1ff22,transparent 60%),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
+.top{background:#07090fcc;border-bottom:1px solid #ffffff14;backdrop-filter:blur(14px)}.logo{background:linear-gradient(135deg,#00e1ff,#7c5cff)}.brand b{background:linear-gradient(90deg,#5ee7ff,#a78bff);-webkit-background-clip:text;color:transparent}
+.top nav a{color:#9aa4b8}.search{background:#ffffff0d;border:1px solid #ffffff1f;color:#9aa4b8}kbd{background:#ffffff14;border:1px solid #ffffff24;color:#cfd6e4}
+.side a{color:#9aa4b8}.side .cur>a{color:#fff;font-weight:600}.side .on a{background:linear-gradient(90deg,#5ee7ff1f,transparent);color:#fff;box-shadow:inset 2px 0 #5ee7ff}.sh{color:#6b7591}
+h1,h2{font-family:Geist,Inter;font-weight:650;letter-spacing:-.035em}h1{font-size:64px;background:linear-gradient(180deg,#fff,#b7c3dc);-webkit-background-clip:text;color:transparent}h2{font-size:34px}.n{font-family:'Geist Mono';color:#5ee7ff;font-size:.5em}.crumb{font-family:'Geist Mono';color:#5ee7ff;letter-spacing:.04em}.pt,.lede{color:#aab3c5}
+.btn{border:1px solid #ffffff24;color:#e7ebf3;background:#ffffff0a}.btn.pri{background:linear-gradient(90deg,#00d2ff,#7c5cff);color:#05070c;border:0;box-shadow:0 0 24px #4fd8ff55}.prog{background:#ffffff14}.prog i{background:linear-gradient(90deg,#00e1ff,#a78bff)}
+.lab{background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid #ffffff1f;box-shadow:0 0 0 1px #00e1ff10,0 30px 80px #000a;backdrop-filter:blur(8px)}.labh{border-bottom:1px solid #ffffff14}.tag{background:#00e1ff1f;color:#5ee7ff}
+.res div{background:#ffffff0a;border:1px solid #ffffff14}.res span{color:#8892a6}svg .t,svg .th,svg .m{fill:#e7ebf3}svg .ring{stroke:#ffffff26}svg .k1,svg .k2,svg .b{fill:#5ee7ff}svg .k2{opacity:.4}svg .q{stroke:#ff5ea8}
+.rail{color:#7f8aa1}.rail .on{color:#fff;border-left:2px solid #5ee7ff}.rail li{border-left:2px solid #ffffff14}.rh{color:#6b7591}p b{color:#fff}
+</style></head><body><header class="top"><a class="brand" href="#"><span class="logo"></span>From the dot product to <b>Agentic AI</b></a><button class="search">Search lessons and terms <kbd>/</kbd></button><nav><a href="#">Lessons</a><a href="#">Concept map</a><a href="#">Glossary</a><a href="#">Sources</a><a href="#">Lab</a></nav></header><div class="shell"><nav class="side" aria-label="Course"><div class="sh">Stage 5 · Vision, sequences and speech</div><ol>
+<li><a href="#">24 Convolutional networks</a></li><li><a href="#">25 Object detection</a></li><li><a href="#">26 Segmentation</a></li><li><a href="#">27 RNNs and LSTMs</a></li>
+<li class="cur"><a href="#">28 Attention from scratch</a><ol><li class="on"><a href="#">Why attention</a></li><li><a href="#">Query, key, value</a></li><li><a href="#">The attention lab</a></li><li><a href="#">Scaling</a></li><li><a href="#">Self-attention</a></li><li><a href="#">Many heads</a></li><li><a href="#">Edge corner</a></li><li><a href="#">Quiz</a></li></ol></li>
+<li><a href="#">29 Speech recognition</a></li><li><a href="#">30 Text-to-speech</a></li></ol><div class="sh">Stage 6 · Transformers and LLMs</div><ol><li class="soon">31 The transformer block</li><li class="soon">32 LLMs</li></ol></nav><main><header class="lh"><div class="crumb">Stage 5 · Lesson 28 · about 50 minutes</div><h1>Attention from scratch</h1>
+<p class="lede">Let every step look straight back at every other step. Compute attention by hand as a soft look-up, steer a query in a lab, see why scores are divided by √d, and measure what the n² cost means on a small machine.</p>
+<div class="acts"><a class="btn pri" href="#">Start the lesson</a><a class="btn" href="#">Cheat sheet</a><a class="btn" href="#">Notebook</a><span class="prog"><i style="width:36%"></i></span><span class="pt">4 of 11 sections</span></div></header><section><h2><span class="n">2</span>Query, key, value: a soft look-up</h2>
+<p>Attention works like a look-up in a table, with three kinds of vectors. Each stored item has a <b>key</b> (what it is about) and a <b>value</b> (what it holds); the <b>query</b> is what you are looking for. Score each key by its dot product with the query, turn the scores into weights with softmax, and return the weighted average of the values.</p>
+<div class="lab"><div class="labh"><span class="tag">Lab</span> Point the query</div><div class="labb"><div class="ctl"><label>Query direction</label><input type="range" value="20"><output>20°</output><label>Query length</label><input type="range" value="40"><output>2.0</output></div>
+<svg viewBox="0 0 560 232"><circle cx="135" cy="116" r="70" class="ring"/><circle cx="205" cy="116" r="17" class="k1"/><circle cx="135" cy="46" r="9" class="k2"/><circle cx="65" cy="116" r="5" class="k2"/><circle cx="135" cy="186" r="6" class="k2"/><line x1="135" y1="116" x2="190" y2="96" class="q"/>
+<text x="197" y="90" class="t">east (10)</text><text x="135" y="20" class="t" text-anchor="middle">north (20)</text><text x="73" y="90" class="t" text-anchor="middle">west (30)</text><text x="135" y="218" class="t" text-anchor="middle">south (40)</text>
+<text x="285" y="22" class="th">attention weights</text><rect x="333" y="39" width="143" height="18" rx="3" class="b"/><rect x="333" y="75" width="43" height="18" rx="3" class="b"/><rect x="333" y="111" width="4" height="18" rx="3" class="b"/><rect x="333" y="147" width="11" height="18" rx="3" class="b"/>
+<text x="285" y="52" class="t">east</text><text x="285" y="88" class="t">north</text><text x="285" y="124" class="t">west</text><text x="285" y="160" class="t">south</text><text x="484" y="52" class="m">0.713</text><text x="384" y="88" class="m">0.216</text><text x="345" y="124" class="m">0.017</text><text x="352" y="160" class="m">0.055</text></svg>
+<div class="res"><div><span>Scores q · k</span><b>1.88, 0.68, −1.88, −0.68</b></div><div><span>Output</span><b>14.14</b></div></div></div></div>
+<p>Length 0 gives every item the same weight, 0.25: the output is the plain average, 25. A long query makes the weights sharp, close to a hard look-up of the nearest key.</p></section></main><aside class="rail"><div class="rh">On this page</div><ol><li>Why attention</li><li class="on">Query, key, value</li><li>The attention lab</li><li>Scaling</li><li>Self-attention</li><li>Many heads</li><li>Edge corner</li><li>Quiz</li></ol><div class="rh">Words</div><p class="w">query, key, value · softmax · dot product</p></aside></div></body></html>
