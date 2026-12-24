@@ -26,7 +26,7 @@ function lesson(){
  const title=b.dataset.title||document.title,page=rel(location.href.split(/[?#]/)[0]);
  const links=[...document.querySelectorAll('.am-toc a[href^="#"]')];
  const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
- const data=load();data.seen=data.seen||{};const seen=new Set(data.seen[id]||[]);
+ const data=load();data.seen=data.seen||{};const ids=new Set(secs.map(x=>x.id)),seen=new Set((data.seen[id]||[]).filter(x=>ids.has(x)));
  const phases=[...document.querySelectorAll('.am-route li[data-secs]')],cnt=document.getElementById('am-route-count');
  const mark=()=>{links.forEach(a=>a.classList.toggle('seen',seen.has(a.getAttribute('href').slice(1))));
   phases.forEach(li=>{const ids=li.dataset.secs.split(' '),n=ids.filter(x=>seen.has(x)).length;li.classList.toggle('done',n===ids.length);const c=li.querySelector('.rt-c');if(c)c.textContent=n?(n===ids.length?'All visited':n+' of '+ids.length+' visited'):''});
@@ -58,7 +58,7 @@ function home(){
  c.href=root.href+last.page+(last.sec?'#'+last.sec:'');
  c.querySelector('[data-k=title]').textContent=last.title;
  c.querySelector('[data-k=sec]').textContent=last.secTitle?'You were at: '+last.secTitle:'Pick up where you stopped';
- const n=(d.seen&&d.seen[last.lesson]||[]).length,tot=last.total||0,q=d.quiz&&d.quiz[last.lesson];
+ const tot=last.total||0,n=Math.min(tot,(d.seen&&d.seen[last.lesson]||[]).length),q=d.quiz&&d.quiz[last.lesson];
  c.querySelector('[data-k=pct]').textContent=(tot?n+' of '+tot+' sections visited':'')+(q?' · quiz '+q.right+' of '+q.total:'');
  const p=tot?Math.min(1,n/tot):0;
  const fg=c.querySelector('.fg');if(fg){const L=2*Math.PI*20;fg.style.strokeDasharray=L;fg.style.strokeDashoffset=L*(1-p)}
