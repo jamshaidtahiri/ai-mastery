@@ -8,6 +8,12 @@ import html, json, math, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from plan import LESSONS, STATUS, STAGE_NAMES
 
+KEEP_CASE = {"Bayesian", "Markov", "PyTorch", "A*", "Monte", "PDDL", "ROS", "PX4", "LoRA", "Self-RAG", "CRAG", "GraphRAG", "ColBERTv2", "DDPM", "PCA", "MCP", "RAG", "LLM", "LLMs", "Kalman"}
+def lc(title):
+    """Title in running text: lower-case each word except names and acronyms."""
+    words = title.split(":")[0].split(" ")
+    return " ".join(w if (w in KEEP_CASE or w[:1].isdigit() or (len(w) > 1 and w[1:2].isupper())) else w[:1].lower() + w[1:] for w in words)
+
 live = [l for l in LESSONS if STATUS.get(l[0]) == "live"]
 upcoming = next((l for l in LESSONS if STATUS.get(l[0]) != "live"), None)
 cover = {}
@@ -61,7 +67,7 @@ cm = re.sub(r'<text class="big"([^>]*)>\d+ of \d+</text>', rf'<text class="big"\
 nl = len(live)
 cap = (f'Each arc is a stage, sized by its topics. So far {nl} lesson{"s cover" if nl != 1 else " covers"} {ndone} topics'
        + (f'; <a href="../lessons/{live[-1][1]}/">Lesson {live[-1][0]}</a> is the newest' if live else "")
-       + (f', and Lesson {upcoming[0]}, {html.escape(upcoming[2].split(":")[0].lower())}, comes next.' if upcoming else "."))
+       + (f', and Lesson {upcoming[0]}, {html.escape(lc(upcoming[2]))}, comes next.' if upcoming else "."))
 cm = re.sub(r"<figcaption>Each arc is a stage.*?</figcaption>", f"<figcaption>{cap}</figcaption>", cm, flags=re.S)
 open(cm_path, "w").write(cm)
 
@@ -99,11 +105,11 @@ for s in range(1, 14):
 if live:
     last = live[-1]
     h = re.sub(r'<div><b>Lesson \d+</b><span>ready now:.*?</span></div>',
-               f'<div><b>{nl} lesson{"s" if nl != 1 else ""}</b><span>ready now, up to {html.escape(last[2].split(":")[0].lower())}</span></div>', h, flags=re.S)
+               f'<div><b>{nl} lesson{"s" if nl != 1 else ""}</b><span>ready now, up to {html.escape(lc(last[2]))}</span></div>', h, flags=re.S)
     h = re.sub(r'<div><b>\d+ lessons?</b><span>ready now.*?</span></div>',
-               f'<div><b>{nl} lesson{"s" if nl != 1 else ""}</b><span>ready now, up to {html.escape(last[2].split(":")[0].lower())}</span></div>', h, flags=re.S)
+               f'<div><b>{nl} lesson{"s" if nl != 1 else ""}</b><span>ready now, up to {html.escape(lc(last[2]))}</span></div>', h, flags=re.S)
 if upcoming:
-    h = re.sub(r'<div><b>Next</b><span>.*?</span></div>', f'<div><b>Next</b><span>Lesson {upcoming[0]} · {html.escape(upcoming[2].split(":")[0].lower())}</span></div>', h, flags=re.S)
+    h = re.sub(r'<div><b>Next</b><span>.*?</span></div>', f'<div><b>Next</b><span>Lesson {upcoming[0]} · {html.escape(lc(upcoming[2]))}</span></div>', h, flags=re.S)
 open(hp, "w").write(h)
 
 if len(sys.argv) > 1:
