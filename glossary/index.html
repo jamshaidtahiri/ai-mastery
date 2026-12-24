@@ -8,14 +8,23 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=5">
+<link rel="stylesheet" href="../assets/site.css?v=6">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../assets/site.js?v=5"></script>
+<script defer src="../assets/site.js?v=6"></script>
 <style>
 .wrap{max-width:980px;margin:0 auto;padding:0 var(--gut)}
 h1{margin:clamp(28px,5vw,56px) 0 12px}
 .lede{color:var(--sl);max-width:66ch;font-size:17px;margin:0 0 18px}
 
+.fc{margin:0 0 26px;padding:clamp(18px,3vw,26px);border-radius:20px;background:radial-gradient(600px 260px at 100% 0%,var(--acc-soft),transparent 70%),var(--bg2);border:1px solid var(--line)}
+.fc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.fc-head h2{font-size:clamp(22px,3vw,28px);margin:0}
+.fc-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);min-height:180px;box-shadow:var(--sh)}
+.fc-k{margin:0 0 6px;color:var(--mute);font-size:14px}
+.fc-term{font:600 clamp(30px,6vw,44px)/1.1 var(--f-head);margin:0 0 6px;letter-spacing:-.01em}
+.fc-ans p{margin:10px 0 0}.fc-phys{background:var(--bg2);border-radius:var(--r);padding:10px 14px;color:var(--ink)}
+.fc-ans a{display:inline-block;margin-top:12px;font-weight:600;color:var(--acc)}
+.fc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .find{position:sticky;top:var(--top-h);z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .find input{flex:1 1 260px;font:16px var(--f-body);padding:10px 16px 10px 42px;border:1px solid var(--line2);border-radius:999px;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Ccircle cx=%278.5%27 cy=%278.5%27 r=%275.5%27 fill=%27none%27 stroke=%27%23808893%27 stroke-width=%272%27/%3E%3Cpath d=%27M13 13l4 4%27 stroke=%27%23808893%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") no-repeat 14px 50%/18px;color:var(--ink);min-height:46px}
 .find input:focus-visible{outline:3px solid var(--acc);outline-offset:1px;background-color:var(--bg)}
@@ -39,6 +48,15 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
 <main class="wrap" id="main">
 <h1>Glossary</h1>
 <p class="lede">Every term the course introduces, with a plain definition, what it means in the real world, and the lesson where it first appears. It grows with each lesson. Link to a term with <code>glossary/#term-id</code>.</p>
+<section class="fc" id="practise" aria-labelledby="fc-h" hidden>
+ <div class="fc-head"><h2 id="fc-h">Practise the terms</h2><span class="am-pill hot" id="fc-n"></span></div>
+ <div class="fc-card" id="fc-card" aria-live="polite">
+  <p class="fc-k">What does this mean?</p>
+  <p class="fc-term" id="fc-term"></p>
+  <div class="fc-ans" id="fc-ans" hidden><p id="fc-def"></p><p class="fc-phys" id="fc-phys"></p><a id="fc-open" href="#">Open the full entry</a></div>
+ </div>
+ <div class="fc-btns"><button class="am-btn pri" type="button" id="fc-show">Show the meaning</button><button class="am-btn" type="button" id="fc-next">Next term</button><button class="am-btn" type="button" id="fc-mix">Shuffle</button></div>
+</section>
 <div class="find">
  <input id="q" type="search" placeholder="Filter terms, e.g. cosine, length, search" aria-label="Filter glossary terms">
  <nav class="az" aria-label="Jump to letter"><a href="#L-A">A</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-N">N</a><a href="#L-P">P</a><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a></nav>
@@ -216,6 +234,17 @@ const terms=[...document.querySelectorAll('.term')], q=document.getElementById('
 const seen=new Set();terms.forEach(t=>{const l=t.querySelector('h2').textContent.trim()[0].toUpperCase();if(!seen.has(l)){seen.add(l);const a=document.createElement('span');a.id='L-'+l;t.before(a)}});
 function filter(){const v=q.value.trim().toLowerCase();let n=0;terms.forEach(t=>{const show=!v||t.dataset.text.includes(v);t.hidden=!show;if(show)n++});count.textContent=n+' of '+terms.length+' terms';empty.hidden=n>0}
 q.addEventListener('input',filter);filter();
+}
+</script>
+<script>
+{const cards=[...document.querySelectorAll('#list .term')].map(t=>({id:t.id,name:t.querySelector('h2').textContent.trim(),def:(t.querySelector('p:not(.also):not(.phys):not(.meta)')||{}).textContent||'',phys:(t.querySelector('.phys')||{}).textContent||''}));
+ const $=id=>document.getElementById(id);let order=cards.map((_,i)=>i),k=0;
+ const day=Math.floor(Date.now()/864e5);k=day%cards.length;
+ const show=()=>{const c=cards[order[k]];$('fc-term').textContent=c.name;$('fc-def').textContent=c.def;$('fc-phys').textContent=c.phys;$('fc-open').href='#'+c.id;$('fc-ans').hidden=true;$('fc-show').hidden=false;$('fc-n').textContent=(k+1)+' of '+cards.length};
+ if(cards.length){$('practise').hidden=false;show();
+  $('fc-show').addEventListener('click',()=>{$('fc-ans').hidden=false;$('fc-show').hidden=true;$('fc-next').focus()});
+  $('fc-next').addEventListener('click',()=>{k=(k+1)%cards.length;show()});
+  $('fc-mix').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}k=0;show()});}
 }
 </script>
 </body>

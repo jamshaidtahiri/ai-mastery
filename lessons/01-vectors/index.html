@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=5">
+<link rel="stylesheet" href="../../assets/site.css?v=6">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../../assets/site.js?v=5"></script>
+<script defer src="../../assets/site.js?v=6"></script>
 <style>
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -138,6 +138,23 @@ h3 a{text-decoration-thickness:1px}
 .resume{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:10px 16px;border-radius:999px;background:var(--hot-soft);color:var(--ink);text-decoration:none;font-size:15px}
 .resume[hidden]{display:none}.resume b{color:var(--hot)}
 .band>.wrap>h2{scroll-margin-top:130px}
+
+.lhead .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:900px){.lhead .wrap{grid-template-columns:minmax(0,1fr)}}
+.am-route{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px 18px 8px;box-shadow:var(--sh);margin-top:6px}
+.am-route .rt-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.am-route h2{font-size:20px;margin:0}
+.am-route ol{list-style:none;margin:0;padding:0;position:relative}
+.am-route li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:0 0 14px;position:relative}
+.am-route li:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:0;border-left:2px dashed var(--hot);opacity:.45}
+.rt-n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--f-head);background:var(--hot-soft);color:var(--hot)}
+.am-route b{display:block;font-size:15.5px;line-height:1.3}
+.am-route small{display:block;color:var(--mute);font-size:13px;margin-bottom:6px}
+.am-route p{display:flex;flex-wrap:wrap;gap:6px;margin:0;max-width:none}
+.am-route p a{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--ink);text-decoration:none;background:var(--bg)}
+.am-route p a:hover{border-color:var(--ink)}
+.am-route p a::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid var(--line2)}
+.am-route p a.seen::before{background:var(--hot);border-color:var(--hot)}
 .lnext{border-top:1px solid var(--line)}
 @media(max-width:600px){.eq{white-space:normal}}
 .lnext h2{margin-bottom:6px}.lnext>.wrap>p{color:var(--mute)}
@@ -150,6 +167,7 @@ h3 a{text-decoration-thickness:1px}
 <main id="main">
 <header class="band lhead">
  <div class="wrap">
+  <div class="lh-main">
   <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-1">Stage 1 · Math foundations</a></li><li aria-current="page">Lesson 1</li></ol>
   <h1>Vectors and the dot product</h1>
   <p class="lede">Start from zero. Sections 1 to 6 build everything from plain numbers: what a vector is, arrows you already know, adding them, their length and the dot product, worked by hand. Then the drag lab, the formulas, real-world meaning and search. Quick checks along the way and a quiz at the end.</p>
@@ -159,6 +177,8 @@ h3 a{text-decoration-thickness:1px}
   <p class="small" id="keyterms"><b>Key terms:</b> <a href="../../glossary/#scalar">Scalar</a> · <a href="../../glossary/#vector">Vector</a> · <a href="../../glossary/#component">Component</a> · <a href="../../glossary/#dot-product">Dot product</a> · <a href="../../glossary/#norm">Norm (length)</a> · <a href="../../glossary/#cosine-similarity">Cosine similarity</a> · <a href="../../glossary/#projection">Projection</a> · <a href="../../glossary/#embedding">Embedding</a> · <a href="../../glossary/#semantic-search">Semantic search</a> · <a href="../../glossary/#rag">RAG (retrieval-augmented generation)</a> &nbsp;|&nbsp; <a href="cheatsheet/"><b>One-page cheat sheet</b></a></p>
 
 
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route through this lesson</h2><span class="am-pill hot" id="am-route-count">16 sections</span></div><ol><li><span class="rt-n">1</span><div><b>Build it by hand</b><small>Plain numbers, no formulas yet</small><p><a href="#zero">1 Number or arrow</a><a href="#arrows">2 Everyday arrows</a><a href="#lists">3 Lists as vectors</a><a href="#add">4 Adding</a><a href="#length">5 Length</a><a href="#dotintro">6 Dot product by hand</a></p></div></li><li><span class="rt-n">2</span><div><b>See it move</b><small>Drag, watch, step through</small><p><a href="#labsec">7 Drag lab</a><a href="#formulas">8 Formulas</a><a href="#steps">Step-through</a></p></div></li><li><span class="rt-n">3</span><div><b>Use it</b><small>Where the numbers matter</small><p><a href="#meaning">Real-world meaning</a><a href="#magnitude">Cosine or magnitude</a><a href="#nd">More dimensions</a><a href="#search">Mini search</a><a href="#returns">Where it returns</a></p></div></li><li><span class="rt-n">4</span><div><b>Prove it</b><small>Check yourself, then code it</small><p><a href="#quiz">Quiz</a><a href="#code">Code it</a></p></div></li></ol></aside>
  </div>
 </header>
 <nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#zero">1 Number or arrow</a></li><li><a href="#arrows">2 Everyday arrows</a></li><li><a href="#lists">3 Lists as vectors</a></li><li><a href="#add">4 Adding</a></li><li><a href="#length">5 Length</a></li><li><a href="#dotintro">6 Dot product by hand</a></li><li><a href="#labsec">Drag lab</a></li><li><a href="#formulas">Formulas</a></li><li><a href="#steps">Step-through</a></li><li><a href="#meaning">Real-world meaning</a></li><li><a href="#magnitude">Cosine or magnitude</a></li><li><a href="#nd">More dimensions</a></li><li><a href="#search">Mini search</a></li><li><a href="#returns">Where it returns</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Code it</a></li></ol></nav>

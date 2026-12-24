@@ -27,7 +27,8 @@ function lesson(){
  const links=[...document.querySelectorAll('.am-toc a[href^="#"]')];
  const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
  const data=load();data.seen=data.seen||{};const seen=new Set(data.seen[id]||[]);
- const mark=()=>links.forEach(a=>a.classList.toggle('seen',seen.has(a.getAttribute('href').slice(1))));mark();
+ const route=[...document.querySelectorAll('.am-route a[href^="#"]')],cnt=document.getElementById('am-route-count');
+ const mark=()=>{[...links,...route].forEach(a=>a.classList.toggle('seen',seen.has(a.getAttribute('href').slice(1))));if(cnt)cnt.textContent=seen.size?seen.size+' of '+secs.length+' read':secs.length+' sections'};mark();
  let cur=null,t=0;
  const store=()=>{const d=load();d.seen=d.seen||{};d.seen[id]=[...seen];
   const a=cur&&links.find(l=>l.getAttribute('href')==='#'+cur.id);

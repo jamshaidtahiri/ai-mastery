@@ -8,15 +8,24 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/site.css?v=5">
+<link rel="stylesheet" href="../../../assets/site.css?v=6">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../../../assets/site.js?v=5"></script>
+<script defer src="../../../assets/site.js?v=6"></script>
 <style>
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
 h1{margin:0 0 12px}
 main.wrap{padding-top:clamp(24px,4vw,44px)}
 .lede{color:var(--sl);max-width:66ch;font-size:17px;margin:0 0 18px}
 
+.keyf{margin:0 0 18px;padding:clamp(18px,3vw,28px);border-radius:20px;background:radial-gradient(700px 280px at 100% 0%,var(--hot-soft),transparent 70%),var(--bg2);border:1px solid var(--line)}
+.kf-k{margin:0 0 12px;color:var(--mute);font-size:14px}
+.kf-eq{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 14px}
+.kf-eq .p{display:flex;flex-direction:column;gap:10px;min-width:0}
+.kf-eq .m{font:600 clamp(30px,5.5vw,48px)/1 var(--f-mono);letter-spacing:-.02em;padding-bottom:10px;border-bottom:4px solid}
+.p1 .m{color:var(--hot);border-color:var(--hot)}.p2 .m{color:var(--ink);border-color:var(--ink)}.p3 .m{color:var(--acc);border-color:var(--acc)}
+.kf-eq .l{font-size:14px;color:var(--mute);max-width:22ch;line-height:1.4}.kf-eq .l b{display:block;color:var(--ink);font-size:14.5px}
+.kf-eq .op{font:600 clamp(26px,4.5vw,40px)/1 var(--f-mono);color:var(--mute);padding-top:2px}
+@media(max-width:560px){.kf-eq{flex-direction:column;gap:6px}.kf-eq .op{padding-left:4px}}
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);font:600 15px var(--f-body);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none}
 .btn:hover{border-color:var(--ink)}
@@ -30,7 +39,7 @@ table{border-collapse:collapse;width:100%;font-size:14.5px}td{padding:5px 6px;bo
 td.eq{font-size:14px}
 pre{margin:0;font-size:13px;line-height:1.55;background:var(--bg2);padding:12px 14px;border-radius:var(--r);overflow-x:auto}
 .wide{grid-column:1/-1}
-@media print{:root{color-scheme:light}body{font-size:12px;background:#fff;color:#000}h1,h2{font-family:Georgia,serif}.am-crumbs{display:none}.top,.am-top{display:none}h1{margin-top:0;font-size:24px}.grid{grid-template-columns:1fr 1fr;gap:8px}.box{padding:8px 10px;background:#fff}.lede{font-size:12px}a{text-decoration:none}}
+@media print{.keyf{display:none}:root{color-scheme:light}body{font-size:12px;background:#fff;color:#000}h1,h2{font-family:Georgia,serif}.am-crumbs{display:none}.top,.am-top{display:none}h1{margin-top:0;font-size:24px}.grid{grid-template-columns:1fr 1fr;gap:8px}.box{padding:8px 10px;background:#fff}.lede{font-size:12px}a{text-decoration:none}}
 </style>
 </head>
 <body>
@@ -41,6 +50,16 @@ pre{margin:0;font-size:13px;line-height:1.55;background:var(--bg2);padding:12px 
 <h1>Lesson 1 cheat sheet</h1>
 <p class="lede">Vectors from zero, the dot product, cosine similarity and magnitude on one page, for a quick look before the next lesson or a paper. Prints on one sheet.</p>
 <div class="top"><button class="btn p" onclick="window.print()">Print or save as PDF</button><a class="btn" href="../">Open the full lesson</a><a class="btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-01-vectors.ipynb">Notebook in Colab</a><a class="btn" href="../../../glossary/">Glossary</a></div>
+<section class="keyf" aria-label="The one formula to remember">
+ <p class="kf-k">The one line to remember</p>
+ <div class="kf-eq" role="img" aria-label="a dot b equals the length of a times the length of b times cos theta">
+  <div class="p p1"><span class="m">a · b</span><span class="l"><b>The dot product</b>one number: how much the two act together</span></div>
+  <div class="op">=</div>
+  <div class="p p2"><span class="m">|a| |b|</span><span class="l"><b>The two lengths</b>magnitude: how much there is</span></div>
+  <div class="op">×</div>
+  <div class="p p3"><span class="m">cos θ</span><span class="l"><b>The direction match</b>cosine: what kind, from −1 to +1</span></div>
+ </div>
+</section>
 <div class="grid">
  <section class="box wide"><h2>The big idea</h2><p>A <a href="../../../glossary/#vector">vector</a> is a list of numbers, an arrow with a direction and a length. The <a href="../../../glossary/#dot-product">dot product</a> measures how much two vectors act along each other; <a href="../../../glossary/#cosine-similarity">cosine similarity</a> keeps only whether they point the same way. Search, neurons and attention are all built on it.</p></section>
  <section class="box wide"><h2>Start from zero</h2><table>

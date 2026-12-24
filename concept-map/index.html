@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=5">
+<link rel="stylesheet" href="../assets/site.css?v=6">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../assets/site.js?v=5"></script>
+<script defer src="../assets/site.js?v=6"></script>
 <style>
 a{color:inherit}
 .scroll{overflow-x:auto}
@@ -19,6 +19,16 @@ header{padding:clamp(28px,5vw,56px) 0 22px}
 header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
 h1{margin:0 0 12px}
 header p{margin:0;color:var(--sl);max-width:62ch}
+.ring{margin:0;width:min(100%,300px);justify-self:end;text-align:center}
+.ring svg{display:block;width:100%;height:auto}
+.ring .sg{fill:none;stroke:var(--bg3);stroke-width:20}
+.ring .sg.cur{stroke:var(--hot-soft)}
+.ring .dn{fill:none;stroke:var(--hot);stroke-width:20}
+.ring .sn{font:600 11px var(--f-body);fill:var(--mute)}
+.ring .big{font:600 34px var(--f-head);fill:var(--ink)}.ring .sm{font:13px var(--f-body);fill:var(--mute)}
+.ring figcaption{font-size:14px;color:var(--mute);margin-top:4px}.ring figcaption a{color:var(--acc)}
+.maphint{display:none;font-size:13.5px;color:var(--mute);margin:0 0 8px}
+@media(max-width:820px){.maphint{display:block}.ring{justify-self:center;max-width:260px}}
 .kf{background:var(--bg);border:1px solid var(--line);box-shadow:var(--sh);padding:16px 20px;border-radius:14px;min-width:230px}
 .kf b{display:block;font:600 38px/1.05 var(--f-head);color:var(--hot)}
 .kf span{font-size:14px}
@@ -90,7 +100,8 @@ ol.thread{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:
 <h1>The concept map</h1>
 <p>85 topics across 13 stages, joined by what each one needs first. Click any node to see what it is and what it unlocks. The red path is the thread that runs from Lesson 1 to your own offline agentic RAG system.</p>
 </div>
-<div class="kf"><b>2 of 85</b><span>topics done in <a href="../lessons/01-vectors/">Lesson 1</a>. Next: matrices.</span></div>
+<figure class="ring"><svg viewBox="-10 -10 240 240" role="img" aria-label="Course progress: 2 of 85 topics done. Each arc is one of the 13 stages, sized by its number of topics."><path class="sg cur" d="M111.7 22.0A88 88 0 0 1 152.1 32.7"><title>Stage 1 · Math foundations: 2 of 7 topics done</title></path><path class="dn" d="M111.7 22.0A88 88 0 0 1 123.7 23.1"/><path class="sg " d="M155.0 34.4A88 88 0 0 1 181.2 58.2"><title>Stage 2 · Classical ML and probabilistic models: 0 of 6 topics done</title></path><path class="sg " d="M183.1 61.0A88 88 0 0 1 195.1 87.4"><title>Stage 3 · Search and classical planning: 0 of 5 topics done</title></path><path class="sg " d="M195.9 90.7A88 88 0 0 1 197.5 119.7"><title>Stage 4 · Neural networks and PyTorch: 0 of 5 topics done</title></path><path class="sg " d="M197.0 123.0A88 88 0 0 1 181.2 161.7"><title>Stage 5 · Vision, sequences and speech: 0 of 7 topics done</title></path><path class="sg " d="M179.2 164.4A88 88 0 0 1 140.3 192.6"><title>Stage 6 · Transformers, LLMs and LLM engineering: 0 of 8 topics done</title></path><path class="sg " d="M137.1 193.7A88 88 0 0 1 108.4 198.0"><title>Stage 7 · Reinforcement learning: 0 of 5 topics done</title></path><path class="sg " d="M105.1 197.9A88 88 0 0 1 70.8 188.8"><title>Stage 8 · Robotics and control: 0 of 6 topics done</title></path><path class="sg " d="M67.8 187.2A88 88 0 0 1 30.5 147.8"><title>Stage 9 · Knowledge representation and retrieval: 0 of 9 topics done</title></path><path class="sg " d="M29.1 144.7A88 88 0 0 1 22.0 110.1"><title>Stage 10 · Single agents: 0 of 6 topics done</title></path><path class="sg " d="M22.1 106.7A88 88 0 0 1 30.5 72.3"><title>Stage 11 · Multi-agent systems and frameworks: 0 of 6 topics done</title></path><path class="sg " d="M32.0 69.3A88 88 0 0 1 70.7 31.3"><title>Stage 12 · Edge and secure deployment: 0 of 9 topics done</title></path><path class="sg " d="M73.8 29.8A88 88 0 0 1 108.3 22.0"><title>Stage 13 · Build agentRAG: 0 of 6 topics done</title></path><text class="sn" x="137.1" y="11.5" text-anchor="middle">1</text><text class="sn" x="181.4" y="35.7" text-anchor="middle">2</text><text class="sn" x="206.6" y="70.3" text-anchor="middle">3</text><text class="sn" x="215.8" y="108.1" text-anchor="middle">4</text><text class="sn" x="208.1" y="154.1" text-anchor="middle">5</text><text class="sn" x="172.3" y="199.8" text-anchor="middle">6</text><text class="sn" x="125.6" y="218.8" text-anchor="middle">7</text><text class="sn" x="82.9" y="216.5" text-anchor="middle">8</text><text class="sn" x="33.0" y="186.8" text-anchor="middle">9</text><text class="sn" x="6.2" y="135.4" text-anchor="middle">10</text><text class="sn" x="7.0" y="88.8" text-anchor="middle">11</text><text class="sn" x="35.7" y="38.4" text-anchor="middle">12</text><text class="sn" x="86.7" y="10.6" text-anchor="middle">13</text><text class="big" x="110" y="112" text-anchor="middle">2 of 85</text><text class="sm" x="110" y="136" text-anchor="middle">topics done</text></svg>
+<figcaption>Each arc is a stage, sized by its topics. Stage 1 is under way; <a href="../lessons/01-vectors/">Lesson 1</a> is done and matrices come next.</figcaption></figure>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -102,6 +113,7 @@ ol.thread{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:
 <span class="lg"><i class="sw n"></i>next</span>
 <span class="lg"><i class="sw"></i>to come</span>
 </div>
+<p class="maphint">Swipe sideways to see the whole map, and tap any topic.</p>
 <div class="scroll mapbox"><svg id="map" viewBox="0 0 1300 1540" role="img" aria-label="Concept map of 85 AI topics in 13 stages, with arrows from each topic to the topics that build on it. A highlighted path runs from the dot product through the neuron, attention, the transformer, embeddings, retrieval and the agent loop to agentRAG."></svg></div>
 </div>
 <aside id="panel" aria-live="polite"></aside>
