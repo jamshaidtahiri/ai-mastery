@@ -182,3 +182,4 @@ pre{background:var(--bg2)!important;border-color:var(--panel-line)}
  .stp{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
  .wrap{max-width:1180px}
 }
+@media(min-width:640px){.qo{grid-template-columns:repeat(2,minmax(0,1fr))}}
