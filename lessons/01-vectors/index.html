@@ -180,6 +180,44 @@ h3 a{text-decoration-thickness:1px}
 .gf[open]>summary{margin-bottom:14px}
 .nbacts{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:620px){.cosbox{grid-template-columns:minmax(0,1fr)}.costab{width:100%}.costab th,.costab td{padding:6px 4px}}
+/* ---- night lab layer (Dec 2026 redesign): glass panels, wide labs, clearer focus on the path ---- */
+.plane{background:color-mix(in srgb,var(--bg2) 70%,transparent)}
+.band{border-top:1px solid color-mix(in srgb,var(--panel-line) 60%,transparent)}
+.lhead{background:transparent;border-bottom:1px solid var(--panel-line);padding-top:clamp(36px,5vw,72px)}
+.lhead h1{font-size:clamp(40px,4.6vw,72px);margin-bottom:18px}
+.lhead .lede{font-size:clamp(17px,1.25vw,20px);color:var(--mute)}
+.lmeta,.kicker{font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;color:var(--acc)}
+.band>.wrap>h2{font-size:clamp(28px,2.4vw,40px);letter-spacing:-.03em}
+p{font-size:17px;line-height:1.72}
+.fig,.fig2{background:var(--panel);border:1px solid var(--panel-line);border-radius:16px;box-shadow:var(--glow)}
+.am-route,.quiz,.keybox,.stepper,.res div,.note,.ex>div,.steps div,.cards>div,.cart{background:var(--panel)!important;border-color:var(--panel-line)}
+.am-route,.quiz{box-shadow:var(--glow);border-radius:18px}
+.stepper{border:1px solid var(--panel-line);border-radius:18px;padding:18px 20px;margin:18px 0;box-shadow:var(--glow)}
+.res div{border:1px solid var(--panel-line);border-radius:12px}
+.res b,.res .num{color:var(--ink)}
+.stctl button.pri,.qr{background:var(--grad);border:0;color:var(--on-acc)}
+button{border-color:var(--panel-line);background:color-mix(in srgb,var(--bg2) 70%,transparent)}
+button:hover{border-color:var(--acc)}
+button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:var(--on-acc);box-shadow:0 4px 18px color-mix(in srgb,var(--acc) 30%,transparent)}
+.qo button{background:color-mix(in srgb,var(--bg2) 60%,transparent);border-color:var(--panel-line)}
+.qo button:not(:disabled):not(.ok):not(.no):hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.rt-n{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-family:var(--f-mono)}
+.am-route li:not(:last-child)::before{border-left-color:var(--acc)}
+.am-route li.done .rt-n{background:var(--grad);color:var(--on-acc)}
+.am-route p a.seen::before,.rt-c{background:none}
+.am-route p a.seen::before{background:var(--acc);border-color:var(--acc)}.rt-c{color:var(--acc)}
+.eq{background:var(--panel)!important;border-left-color:var(--acc);box-shadow:inset 0 0 0 1px var(--panel-line)}
+input[type=range]{accent-color:var(--acc)}
+.edge{border-left-color:var(--hot)}
+.note{border-left-color:var(--acc)}
+th{color:var(--mute)}
+pre{background:var(--bg2)!important;border-color:var(--panel-line)}
+/* on wide screens labs and step-throughs get the room: drawing beside its controls, taller */
+@media(min-width:1200px){
+ .lab2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+ .stp{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .wrap{max-width:1180px}
+}
 </style>
 </head>
 <body data-lesson="01-vectors" data-title="Lesson 1 · Vectors and the dot product">
