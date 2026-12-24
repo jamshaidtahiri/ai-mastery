@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 35 · Local inference · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=22">
+<link rel="stylesheet" href="../../assets/lesson.css?v=22">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=22"></script>
+</head>
+<body data-lesson="35-local-inference" data-title="Lesson 35 · Local inference">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-35-local-inference.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-6">Stage 6 · Transformers, LLMs and LLM engineering</a></li><li aria-current="page">Lesson 35</li></ol>
+  <h1>Local inference: llama.cpp, GGUF and the KV cache</h1>
+  <p class="lede">Run a model the way real deployments do. You will put Lesson 32’s model into llama.cpp as a GGUF file, open that file byte by byte, store its weights in 8 and 4 bits, time the key-value cache, and work out what limits speed on a small machine.</p>
+  <p class="lmeta">Stage 6 · Lesson 35 · about 50 minutes · needs Lessons 23 and 32</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-35-local-inference.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why gguf blocks"><span class="rt-n">1</span><div><a href="#why">The idea</a><small>Sections 1–3 · running locally, the GGUF file, block formats</small><span class="rt-c"></span></div></li><li data-secs="ours lab kv"><span class="rt-n">2</span><div><a href="#ours">The evidence</a><small>Sections 4–6 · five file types, the lab, the key-value cache</small><span class="rt-c"></span></div></li><li data-secs="real edge"><span class="rt-n">3</span><div><a href="#real">Real machines</a><small>Sections 7–8 · real models and what decides speed</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="35" data-stage="6" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why run it yourself</a></li><li><a href="#gguf">2 The GGUF file</a></li><li><a href="#blocks">3 Block formats</a></li><li><a href="#ours">4 Measured</a></li><li><a href="#lab">5 GGUF and cache lab</a></li><li><a href="#kv">6 The KV cache</a></li><li><a href="#real">7 Real open models</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Running a model on your own machine</h2>
+
+  <p>Everything so far ran in Python or in this page’s JavaScript. Real deployments use an <b>inference runtime</b>: a program built only to run a trained model fast on the hardware in front of it. On laptops, desktops and small boards the open-source favourite is <b>llama.cpp</b> (MIT licence), written in C and C++, CPU first, with GPU support when there is one.</p>
+  <p>Running locally means the text never leaves the machine, there is nothing to pay per word, and it works with no network at all. The price is that you choose the file, the precision and the memory yourself, which is what this lesson is about.</p>
+  <p>A runtime does four jobs: read the model file, run the layers with fast arithmetic, keep the keys and values it has already worked out, and pick the next token. This lesson runs Lesson 32’s own model in llama.cpp, through its Python binding <code>llama-cpp-python</code> (version 0.3.38 from PyPI, MIT licence), so every number below is measured, not quoted.</p>
+
+ </div>
+</section>
+<section class="band" id="gguf">
+ <div class="wrap">
+  <h2>2 · GGUF: one file that holds everything</h2>
+
+  <p>llama.cpp reads models in <a href="../../glossary/#gguf">GGUF</a> files. One file carries the weights and everything needed to use them: the architecture, the sizes, the tokenizer and how each tensor is stored. Nothing else has to travel with it, which is exactly what an offline machine wants.</p>
+  <h3>Worked example: our model as GGUF</h3>
+  <p>Lesson 32’s block is the Llama block (RMSNorm, RoPE, SwiGLU, no biases), so we only renamed the tensors and wrote it as a Llama-type file. llama.cpp then wrote “No, my lord, I will stay the court of the course.” from “ROMEO:”, character for character what PyTorch writes. The GGUF specification lays the file out in five parts:</p>
+  <ol>
+   <li><b>Header:</b> the four letters <code>GGUF</code>, the version (3), the number of tensors (38) and of metadata entries (21).</li>
+   <li><b>Metadata:</b> named values such as <code>general.architecture = llama</code>, <code>llama.block_count = 4</code> and the list of 65 tokens.</li>
+   <li><b>Tensor table:</b> for each tensor, its name, shape, storage type and where its bytes start.</li>
+   <li><b>Padding</b> up to a multiple of 32 bytes: our header and table take 4,263 bytes, so the weights start at byte 4,288.</li>
+   <li><b>The weights,</b> one tensor after another.</li>
+  </ol>
+  <p>Because the table says where each tensor sits, llama.cpp can map the file straight into memory and read only what it needs, instead of copying it all first.</p>
+
+ </div>
+</section>
+<section class="band plane" id="blocks">
+ <div class="wrap">
+  <h2>3 · How GGUF stores weights in 8 and 4 bits</h2>
+
+  <p>Lesson 23 rounded weights to a few bits with one scale per row. GGUF’s common formats give a scale to every <b>block of 32 weights</b>, so one large weight only spoils the precision of its own block.</p>
+  <h3>Worked example: Q8_0 and Q4_0, read from our files</h3>
+  <ul>
+   <li><b>Q8_0:</b> the scale is the block’s largest size divided by 127, stored as a 16-bit number (2 bytes), then 32 whole numbers from −127 to 127, one byte each. 2 + 32 = 34 bytes for 32 weights: 34 × 8 ÷ 32 = <b>8.5 bits a weight</b>. A weight is scale × number.</li>
+   <li><b>Q4_0:</b> a 16-bit scale, then 32 numbers of 4 bits, two to a byte: 2 + 16 = 18 bytes, <b>4.5 bits a weight</b>. A weight is scale × (number − 8), so the 16 levels run from −8 to 7 times the scale.</li>
+  </ul>
+  <p>For the first block of our first query matrix, the largest weight is 0.3084 in size, so the Q8_0 scale is 0.3084 ÷ 127 = 0.00243. Decoded back, Q8_0 weights differ from the originals by 0.5% on average and Q4_0 by 8.4%.</p>
+  <h3>Block size has to fit the rows</h3>
+  <p>Blocks run along each row, so a row must divide into whole blocks. llama.cpp’s own quantiser told us so: our feed-forward “down” matrices have rows of 344 numbers, not a multiple of 32, so it kept them in 16-bit (F16). The better K-quant formats, such as Q4_K, use super-blocks of 256; our rows of 128 do not fit, so it fell back to Q5_0 (5.5 bits). Real models choose widths such as 1,024 and 3,072, which divide by 256.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="ours">
+ <div class="wrap">
+  <h2>4 · Our model in five file types</h2>
+
+  <p>We quantised the F32 file with llama.cpp’s own quantiser and ran each result on the course machine (four cores of an Intel Xeon at 2.10 GHz). The loss is the cross-entropy on 20 fixed windows of unseen Shakespeare, each predicting 127 characters, so it is not the same figure as Lesson 32’s random batches.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>file type</th><th>file size</th><th>bits a weight, overall</th><th>loss on unseen text</th><th>ms per new character</th></tr></thead><tbody><tr><td>F32, the original</td><td class="num">3.20 MB</td><td class="num">32.0</td><td class="num">1.4477</td><td class="num">0.28 to 0.33</td></tr><tr><td>F16</td><td class="num">1.61 MB</td><td class="num">16.1</td><td class="num">1.4477</td><td class="num">0.27 to 0.31</td></tr><tr><td>Q8_0</td><td class="num">1.02 MB</td><td class="num">10.2</td><td class="num">1.4479</td><td class="num">0.27 to 0.34</td></tr><tr><td>Q4_0</td><td class="num">0.72 MB</td><td class="num">7.2</td><td class="num">1.4479</td><td class="num">0.24 to 0.28</td></tr><tr><td>Q4_K_M, asked for</td><td class="num">0.80 MB</td><td class="num">8.0</td><td class="num">1.4503</td><td class="num">0.31 to 0.42</td></tr></tbody></table></div>
+  <p class="small">Five timing runs each. “Bits a weight” divides the whole file, metadata included, by the 800,000 weights.</p>
+  <ul>
+   <li><b>Size fell 4.5 times</b> from F32 to Q4_0, from 3.20 MB to 0.72 MB. It is not the full 7 times, because the F16 down matrices and the norms stay large.</li>
+   <li><b>The loss hardly moved:</b> 1.4477 in F32 and 1.4479 in Q4_0. Q4_0’s greedy text changed after 32 characters, “countenance” instead of “court of the course”: same quality, a different path.</li>
+   <li><b>Speed did not change</b> on a model this small: every type wrote a character in about 0.25 to 0.42 ms. Section 8 explains why that changes for real models.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>5 · Try it: open a GGUF file, then time the cache</h2>
+
+  <p>Two of the course’s GGUF files sit beside this page. The reader below follows the specification byte by byte in JavaScript, like llama.cpp does when it loads a file.</p>
+  <div class="btns" id="gfile" role="group" aria-label="File"><button data-f="charlm-q8_0.gguf" aria-pressed="true">Q8_0 file</button><button data-f="charlm-q4_0.gguf" aria-pressed="false">Q4_0 file</button></div>
+  <div class="res" id="gres" aria-live="polite"></div>
+  <pre id="gout" style="white-space:pre;overflow-x:auto;min-height:12em;font:12px/1.5 var(--f-mono)">Loading…</pre>
+  <h3>The key-value cache, timed in your browser</h3>
+  <p>Lesson 32’s model writes 40 characters twice: once keeping its keys and values, once throwing them away and reading the whole text again before every character. The text comes out the same; the time does not.</p>
+  <p class="btns"><button type="button" class="am-btn pri" id="kgo" disabled>Loading the model…</button></p>
+  <div class="res" id="kres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Compare the two files’ tensor tables: which tensors are not Q4_0 in the Q4_0 file, and why?</li>
+   <li>Press the timing button twice; the first run also warms up the browser.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="kv">
+ <div class="wrap">
+  <h2>6 · The key-value cache</h2>
+
+  <p>Attention (Lesson 28) compares the newest query with the keys of every earlier position and mixes their values. The keys and values of earlier positions never change, so a runtime keeps them: the <a href="../../glossary/#kv-cache">key-value cache</a>. Each new character then runs the model for one position only.</p>
+  <div class="stepper" id="kvsteps"><h3>Worked example: writing three characters with the cache</h3><p>The model has read “ROMEO:” and writes on. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 320" role="img" aria-label="Step-through of the key-value cache: the prompt is read once in a batch, its keys and values are kept, and each new character adds one key and value and reads all the kept ones"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <h3>What it saves</h3>
+  <p>Without the cache, writing 100 characters after a 20-character prompt pushes 20 + 21 + … + 119 = 6,950 positions through the model; with it, 120. llama.cpp on the course machine:</p>
+  <ul>
+   <li><b>With the cache:</b> 24.5 to 29.4 ms for the 100 characters.</li>
+   <li><b>Without it:</b> 368 to 383 ms, about 14 times as long, though 58 times as many positions. Re-reading is done in batches, which is far cheaper per position than one at a time.</li>
+   <li><b>Reading against writing:</b> a 120-character prompt took 5.6 to 6.0 ms in one batch, about 0.05 ms a character; writing took about 0.28 ms a character. That is why a long prompt appears quickly and the answer arrives one token at a time.</li>
+  </ul>
+  <h3>What it costs</h3>
+  <p>The cache holds a key and a value per position, per layer, per key-value head. For our model llama.cpp reported 0.50 MiB for 256 positions in 16-bit, which is 2 × 4 layers × 128 numbers × 2 bytes per position. It can store the cache in Q8_0 too: 0.27 MiB, and the loss went from 1.4477 to 1.4478. For Qwen3-0.6B the cache is 112 KiB a token in 16-bit, 3.5 GiB at its full 32,768 tokens: on a small machine, the window you allow decides the memory as much as the weights do.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="real">
+ <div class="wrap">
+  <h2>7 · Real open models on this machine</h2>
+
+  <div class="note"><p><b>Measurements of real open models will be added here.</b> This machine cannot download model files yet. Once it can, this section gets the same table as section 4 for Qwen3-0.6B in GGUF: size, loss, prompt speed and writing speed in F16, Q8_0 and Q4_K_M.</p></div>
+  <p>Until then, here is what the numbers above predict, worked out rather than measured. Writing one token reads every weight once, so a machine cannot write faster than its memory can deliver the whole model. The course machine copied memory at 17.7 to 22.0 GB/s in four runs.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>Qwen3-0.6B stored as</th><th>weights to read per token</th><th>most tokens a second, at 20 GB/s</th></tr></thead><tbody>
+   <tr><td>F16, 16 bits</td><td class="num">about 1.19 GB</td><td class="num">about 17</td></tr>
+   <tr><td>Q8_0, 8.5 bits</td><td class="num">about 0.63 GB</td><td class="num">about 32</td></tr>
+   <tr><td>Q4_0, 4.5 bits</td><td class="num">about 0.34 GB</td><td class="num">about 60</td></tr>
+  </tbody></table></div>
+  <p class="small">596 million weights, counted from the model’s configuration in Lesson 34. Real speeds come in below these limits.</p>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: what decides speed on a small machine</h2>
+
+  <ul>
+   <li><b>Memory speed, for writing.</b> Each new token reads the whole model, so tokens a second are at most memory speed ÷ model size. Halving the bits roughly doubles that limit, which is why 4-bit files are the norm on laptops and boards. Our 3 MB model fits in the processor’s own caches (8 MiB of level-2 cache on this machine), so this limit never showed up in section 4.</li>
+   <li><b>Arithmetic, for reading.</b> A prompt is read in batches, where many positions share each weight once it has been loaded, so reading is limited by how fast the processor multiplies.</li>
+   <li><b>The window, for memory.</b> Weights plus the cache for the longest text you allow. Set the context no longer than the job needs.</li>
+   <li><b>Your board will differ.</b> These figures come from one cloud machine with four cores. A Raspberry Pi or a Jetson has different memory speed and arithmetic, so measure there with the notebook’s timing cell before you plan around a number.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where local inference is used</h2>
+
+  <div class="cards">
+   <div class="card"><h3>Private assistants</h3><p>A company runs an open model on its own server so that contracts, patient notes or source code never leave the building.</p></div>
+   <div class="card"><h3>Laptops in the field</h3><p>An engineer on a site with no signal asks a 4-bit model about a manual stored on the same laptop.</p></div>
+   <div class="card"><h3>Air-gapped systems</h3><p>Secure networks with no internet link carry one checked GGUF file across, and nothing else is needed to run it.</p></div>
+   <div class="card"><h3>Robots and drones</h3><p>A small board runs a small model next to its sensors, so a command is understood even when the radio link drops.</p></div>
+  </div>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Why the bits add up the way they do</h2></summary>
+  <p>Our Q4_0 file holds 24 matrices in Q4_0 at 4.5 bits, the token table in Q8_0 at 8.5 bits, four down matrices in F16 at 16 bits and nine norm vectors in F32 at 32 bits, plus 4,288 bytes of header, metadata and padding, and a few bytes more that start each tensor on a 32-byte boundary: 715,616 bytes on disk in all. On a real model, almost all the bytes are the big matrices, so the file size is very close to weights × bits ÷ 8.</p>
+</details></div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now take a GGUF file apart. The notebook reads the header, metadata and tensor table with nothing but Python’s struct module, decodes Q8_0 and Q4_0 blocks by hand, counts what the key-value cache saves and costs, and, with llama.cpp installed, times the cache for real.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-35-local-inference.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-35-local-inference.ipynb">Open in Colab</a></p>
+  <p class="small">Sections 1 to 4 and 6 run in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. Section 5 runs llama.cpp itself and needs <code>pip install llama-cpp-python</code>, so run it in Colab or on your own computer. The two GGUF files sit in <code>data/</code>; Colab fetches them once. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-35-local-inference.ipynb"><code>lesson-35-local-inference.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-35-local-inference.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-35-local-inference.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 36: the transformer reads images too. Cut a picture into patches, treat each patch as a token, and train a small Vision Transformer. See where this lesson leads on the <a href="../../concept-map/#localinf">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-aie">Huyen, AI Engineering</a>, chapter 9, Inference Optimization. The file format: the <a href="https://github.com/ggml-org/ggml/blob/master/docs/gguf.md">GGUF specification</a> in the ggml repository. The runtime: <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT licence) and its Python binding <a href="https://pypi.org/project/llama-cpp-python/">llama-cpp-python</a> (MIT licence).</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#gguf">GGUF</a> · <a href="../../glossary/#kv-cache">key-value cache</a> · <a href="../../glossary/#block-quantisation">block quantisation</a> · <a href="../../glossary/#quantisation">quantisation</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 35 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../34-lora/"><small>Before this</small><b>Lesson 34 · LoRA and QLoRA</b><span>Fine-tune a model cheaply.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 36 · Vision Transformer</b><span>Attention for images.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 6, Lesson 35</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-35-local-inference.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=22"></script>
+<script>
+AM.quiz({"q1": [["A Q8_0 block stores 32 weights in 34 bytes. How many bits is that per weight?", ["8 bits", "34 bits", "10.6 bits", "8.5 bits"], 3, "34 bytes are 272 bits; 272 ÷ 32 = 8.5. The extra half bit is the block’s 16-bit scale, shared by 32 weights.", ["The 16-bit scale adds half a bit to every weight.", "That is the block’s size in bytes, not bits per weight.", "That divides by 26 instead of 32.", null]], ["Why did llama.cpp keep our 344-wide down matrices in 16-bit when we asked for Q4_0?", ["16-bit is always more accurate", "344 does not divide into blocks of 32", "Down matrices are never quantised", "The file would have been too large otherwise"], 1, "Blocks run along each row; 344 = 10 × 32 + 24 leaves a part-block, so the quantiser fell back to F16.", ["Accuracy was not the reason; the shape was.", null, "Real models quantise them; their widths divide by 32.", "Keeping 16-bit made the file larger, not smaller."]]], "q2": [["What does the key-value cache keep?", ["The keys and values of earlier positions", "The weights of the model in memory", "The text the model wrote last time, ready to show again", "The probabilities of every token"], 0, "Earlier positions’ keys and values never change, so they are kept and each new token is computed once.", [null, "The weights are loaded anyway; the cache is extra.", "It keeps numbers from inside the layers, not text.", "Probabilities are recomputed for each new token."]], ["Without the cache, llama.cpp read 58 times as many positions but took only about 14 times as long. Why?", ["The cache was never really switched off during that run", "The model skips positions it has seen", "Re-reading runs in batches, which is cheaper per position", "The timer was wrong"], 2, "A batch shares each loaded weight across many positions, so a position costs far less than when written one at a time.", ["The text came out the same, and the time rose 14 times.", "Without the cache every position goes through again.", null, "Five runs agreed."]]], "final": [["What does a GGUF file hold besides the weights?", ["Nothing else at all", "A copy of llama.cpp itself", "The training data the model learned from", "The architecture, the sizes and the tokenizer"], 3, "Metadata in the file names the architecture, its sizes and the token list, so the file alone is enough to run the model.", ["Our file has 21 metadata entries.", "The runtime is a separate program.", "Training data is not stored in the model file.", null]], ["Why does GGUF pad the start of the weights to a multiple of 32 bytes?", ["To make the file look larger", "So tensors start at aligned addresses for fast reading", "To store the scales of each block", "Because the tokenizer needs exactly 32 bytes"], 1, "Aligned data can be mapped straight into memory and read efficiently; the default alignment is 32.", ["Padding is a few bytes at most.", null, "Scales sit inside each block.", "The tokenizer is in the metadata."]], ["A Q4_0 weight is stored as the number 3 with block scale 0.02. What is the weight?", ["−0.10", "0.06", "0.10", "−0.06"], 0, "Q4_0 subtracts 8 first: 0.02 × (3 − 8) = −0.10.", [null, "That forgets to subtract 8.", "The sign is negative: 3 − 8 = −5.", "That uses 3 − 5, not 3 − 8."]], ["In our measurements, what did Q4_0 change most compared with F32?", ["The loss on unseen text, by a lot", "The speed per character", "The file size", "The text written for every prompt"], 2, "The file fell from 3.20 MB to 0.72 MB; the loss and the speed barely changed.", ["It went from 1.4477 to 1.4479.", "Every type took about 0.25 to 0.42 ms a character.", null, "The greedy text changed only after 32 characters."]], ["Why does a long prompt appear quickly while the answer arrives slowly?", ["Reading a prompt is batched; writing is one token at a time", "The prompt is cached in advance", "Answers are written by a larger and slower model", "The answer is checked by a grammar"], 0, "A batch of prompt positions shares each weight read; each new token needs a full pass of its own.", [null, "Nothing is cached before the prompt arrives.", "The same model reads and writes.", "Grammars add little time (Lesson 33)."]], ["A machine moves 20 GB/s and a model’s weights are 0.5 GB. At most about how many tokens a second can it write?", ["10", "1,000", "100", "40"], 3, "Each token reads every weight once: 20 ÷ 0.5 = 40 tokens a second at most.", ["That divides by 2 GB.", "Far beyond what the memory can deliver.", "That would need 5 times the memory speed.", null]], ["What did storing the cache in Q8_0 do for our model?", ["Doubled the loss", "Nearly halved the cache memory with no real change in loss", "Made the weights themselves smaller, like a Q4_0 file does", "Stopped the model from running"], 1, "0.50 MiB became 0.27 MiB; the loss moved from 1.4477 to 1.4478.", ["The loss changed in the fourth decimal place.", null, "The cache type does not touch the weights.", "It ran and wrote the same text."]], ["You plan to run a model on a Raspberry Pi. What should you do with this lesson’s speed figures?", ["Use them as they are", "Halve them for safety, since boards are slower than clouds", "Measure on the Pi itself before planning", "Ignore memory speed"], 2, "Speeds depend on the machine’s memory and arithmetic; these came from one cloud machine.", ["They came from a different machine.", "A guess is no better than a measurement.", null, "Memory speed is the main limit for writing."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const KS=[['Read the prompt','“ROMEO:\n” goes through the model in one batch: 7 positions at once.','7 positions, one pass'],
+ ['Keep keys and values','Each layer keeps the 7 keys and 7 values it computed.','cache: 7 positions'],
+ ['Write “N”','Only the newest position runs: its query meets the 7 kept keys, and it adds its own key and value.','1 position, reads 7 kept'],
+ ['Write “o”','Again one position: its query meets 8 kept keys.','cache: 9 positions'],
+ ['Write “,”','One more position, 9 kept keys read. Without the cache this step would push all 10 positions through again.','1 position, reads 9 kept'],
+ ['The bill','Three characters: 7 + 1 + 1 + 1 = 10 positions with the cache, against 7 + 8 + 9 + 10 = 34 without.','10 vs 34 positions']];
+function kbox(x,y,w,t,on,dim){return `<rect x="${x}" y="${y}" width="${w}" height="26" rx="4" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:${on?'var(--hot)':'var(--line)'};opacity:${dim?0.35:1}"/><text x="${x+w/2}" y="${y+17}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--ink);opacity:${dim?0.35:1}">${t}</text>`}
+function drawKV(st){let h='';const ch=['R','O','M','E','O',':','↵','N','o',','],n=st<1?7:Math.min(10,7+Math.max(0,st-1));
+ h+=`<text x="10" y="22" style="font:12px var(--f-body);fill:var(--mute)">positions</text>`;
+ for(let i=0;i<10;i++){const shown=i<n,cur=(st===0&&i<7)||(st>=2&&st<=4&&i===st+5);h+=kbox(10+i*40,30,34,ch[i],cur,!shown)}
+ h+=`<text x="10" y="92" style="font:12px var(--f-body);fill:var(--mute)">kept keys and values (each layer)</text>`;
+ const kept=st===0?0:Math.min(10,st<2?7:6+st);for(let i=0;i<10;i++)h+=kbox(10+i*40,100,34,'k,v',st>=1&&i<kept&&i===kept-1&&st>=2,i>=kept);
+ if(st>=2&&st<=4){const q=st+5;h+=`<text x="${10+q*40+17}" y="160" text-anchor="middle" style="font:700 12px var(--f-body);fill:var(--hot)">query</text>`;for(let i=0;i<q;i++)h+=`<line x1="${10+q*40+17}" y1="148" x2="${10+i*40+17}" y2="128" style="stroke:var(--hot);stroke-width:1;opacity:.5"/>`}
+ if(st===5)h+=`<text x="10" y="200" style="font:600 14px var(--f-body);fill:var(--ink)">with the cache: 10 positions · without: 34</text>`;
+ return h}
+AM.stepper('kvsteps',{steps:KS,draw:drawKV});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+// Read a GGUF file's header, metadata and tensor table (the layout of the GGUF spec, version 3)
+const GGUF={};
+GGUF.TYPES={0:['F32',1,4],1:['F16',1,2],2:['Q4_0',32,18],6:['Q5_0',32,22],8:['Q8_0',32,34],12:['Q4_K',256,144],14:['Q6_K',256,210]};
+GGUF.read=function(buf){const dv=new DataView(buf);let p=0;const td=new TextDecoder();
+ const u32=()=>{const v=dv.getUint32(p,true);p+=4;return v},u64=()=>{const v=Number(dv.getBigUint64(p,true));p+=8;return v};
+ const str=()=>{const n=u64(),s=td.decode(new Uint8Array(buf,p,n));p+=n;return s};
+ const val=t=>{switch(t){case 0:return dv.getUint8(p++);case 1:return dv.getInt8(p++);case 2:p+=2;return dv.getUint16(p-2,true);case 3:p+=2;return dv.getInt16(p-2,true);
+  case 4:return u32();case 5:p+=4;return dv.getInt32(p-4,true);case 6:p+=4;return dv.getFloat32(p-4,true);case 7:return !!dv.getUint8(p++);case 8:return str();
+  case 9:{const at=u32(),n=u64(),a=[];for(let i=0;i<n;i++)a.push(val(at));return a}case 10:return u64();case 11:p+=8;return Number(dv.getBigInt64(p-8,true));case 12:p+=8;return dv.getFloat64(p-8,true)}throw new Error('type '+t)};
+ const magic=td.decode(new Uint8Array(buf,0,4));p=4;const version=u32(),nt=u64(),nkv=u64(),kv=[];
+ for(let i=0;i<nkv;i++){const k=str(),t=u32();kv.push([k,t,val(t)])}
+ const tensors=[];for(let i=0;i<nt;i++){const name=str(),nd=u32(),dims=[];for(let j=0;j<nd;j++)dims.push(u64());const type=u32(),off=u64();
+  const n=dims.reduce((a,b)=>a*b,1),T=GGUF.TYPES[type]||['type '+type,1,0];tensors.push({name,dims,type:T[0],n,bytes:n/T[1]*T[2],off})}
+ const al=(kv.find(x=>x[0]==='general.alignment')||[0,0,32])[2],data=Math.ceil(p/al)*al;
+ return {magic,version,nt,nkv,kv,tensors,headerBytes:p,dataStart:data,total:buf.byteLength}};
+if(typeof module!=='undefined')module.exports=GGUF;
+
+// Tiny character model in plain JavaScript: pre-norm RMSNorm, RoPE, SwiGLU, tied embedding, with a key-value cache.
+const CLM={};
+CLM.load=async function(url){
+ const buf=await (await fetch(url)).arrayBuffer(),dv=new DataView(buf);
+ const hl=dv.getUint32(4,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,hl))),base=8+hl,W={};
+ for(const t of H.tensors){const n=t.shape.reduce((a,b)=>a*b,1);
+  if(t.f!==undefined){W[t.name]=new Float32Array(buf.slice(base+t.f,base+t.f+4*n));continue}
+  const q=new Int8Array(buf,base+t.q,n),s=new Float32Array(buf.slice(base+t.s,base+t.s+4*t.shape[0])),w=new Float32Array(n),c=t.shape[1];
+  for(let r=0;r<t.shape[0];r++){const sc=s[r];for(let j=0;j<c;j++)w[r*c+j]=q[r*c+j]*sc}W[t.name]=w}
+ const m={cfg:H.cfg,chars:H.chars,W,bytes:buf.byteLength};m.stoi={};[...H.chars].forEach((c,i)=>m.stoi[c]=i);
+ const hd=H.cfg.d/H.cfg.h;m.inv=new Float32Array(hd/2);for(let i=0;i<hd/2;i++)m.inv[i]=Math.pow(10000,-2*i/hd);
+ CLM.reset(m);return m};
+CLM.reset=function(m){const {d,layers,ctx}=m.cfg;m.K=[];m.V=[];for(let l=0;l<layers;l++){m.K.push(new Float32Array(ctx*d));m.V.push(new Float32Array(ctx*d))}m.pos=0};
+function mv(W,x,rows,cols,out){for(let r=0;r<rows;r++){let s=0;const o=r*cols;for(let j=0;j<cols;j++)s+=W[o+j]*x[j];out[r]=s}return out}
+function rms(x,w){let s=0;for(const v of x)s+=v*v;const k=1/Math.sqrt(s/x.length+1e-5),o=new Float32Array(x.length);for(let i=0;i<x.length;i++)o[i]=x[i]*k*w[i];return o}
+function ropeAt(v,p,m){const hd=m.cfg.d/m.cfg.h;for(let h=0;h<m.cfg.h;h++)for(let i=0;i<hd/2;i++){const a=p*m.inv[i],c=Math.cos(a),s=Math.sin(a),j=h*hd+2*i,x1=v[j],x2=v[j+1];v[j]=x1*c-x2*s;v[j+1]=x1*s+x2*c}}
+// feed one token at the next position; returns the logits for the token after it
+CLM.step=function(m,tok){const {d,h,ff,layers}=m.cfg,W=m.W,p=m.pos,hd=d/h;let x=W['emb.weight'].slice(tok*d,tok*d+d);
+ const q=new Float32Array(d),k=new Float32Array(d),v=new Float32Array(d),y=new Float32Array(d),t=new Float32Array(d),g=new Float32Array(ff),u=new Float32Array(ff),sc=new Float32Array(p+1);
+ for(let l=0;l<layers;l++){const P='blocks.'+l+'.';let a=rms(x,W[P+'n1.w']);
+  mv(W[P+'q.weight'],a,d,d,q);mv(W[P+'k.weight'],a,d,d,k);mv(W[P+'v.weight'],a,d,d,v);ropeAt(q,p,m);ropeAt(k,p,m);
+  m.K[l].set(k,p*d);m.V[l].set(v,p*d);
+  for(let hh=0;hh<h;hh++){const o=hh*hd;let mx=-1e30;
+   for(let s=0;s<=p;s++){let z=0;for(let j=0;j<hd;j++)z+=q[o+j]*m.K[l][s*d+o+j];z/=Math.sqrt(hd);sc[s]=z;if(z>mx)mx=z}
+   let tot=0;for(let s=0;s<=p;s++){sc[s]=Math.exp(sc[s]-mx);tot+=sc[s]}
+   for(let j=0;j<hd;j++){let acc=0;for(let s=0;s<=p;s++)acc+=sc[s]*m.V[l][s*d+o+j];y[o+j]=acc/tot}}
+  mv(W[P+'o.weight'],y,d,d,t);for(let i=0;i<d;i++)x[i]+=t[i];
+  const b=rms(x,W[P+'n2.w']);mv(W[P+'gate.weight'],b,ff,d,g);mv(W[P+'up.weight'],b,ff,d,u);
+  for(let i=0;i<ff;i++)g[i]=g[i]/(1+Math.exp(-g[i]))*u[i];mv(W[P+'down.weight'],g,d,ff,t);for(let i=0;i<d;i++)x[i]+=t[i]}
+ const z=rms(x,W['norm.w']),V=m.chars.length,lg=new Float32Array(V);mv(W['emb.weight'],z,V,d,lg);m.pos++;return lg};
+// run a whole prompt through (keeping at most the last ctx-32 characters), return the last logits
+CLM.prime=function(m,text){CLM.reset(m);const ids=[...text].map(c=>m.stoi[c]).filter(i=>i!==undefined).slice(-(m.cfg.ctx-32));let lg=null;for(const i of ids)lg=CLM.step(m,i);return {lg,used:ids.length}};
+if(typeof module!=='undefined')module.exports=CLM;
+
+function fmtv(v){if(Array.isArray(v))return '['+v.slice(0,6).map(x=>typeof x==='string'?JSON.stringify(x):(typeof x==='number'&&!Number.isInteger(x)?x.toFixed(2):x)).join(', ')+(v.length>6?', … '+v.length+' in all':'')+']';if(typeof v==='number'&&!Number.isInteger(v))return v.toPrecision(6);return JSON.stringify(v)}
+async function show(f){$('gout').textContent='Loading '+f+'…';try{const b=await (await fetch(f)).arrayBuffer(),r=GGUF.read(b);
+ const hex=[...new Uint8Array(b,0,24)].map(x=>x.toString(16).padStart(2,'0')).join(' ');
+ let s=`first 24 bytes: ${hex}\n  "GGUF" | version ${r.version} | ${r.nt} tensors | ${r.nkv} metadata entries\n\nmetadata\n`;
+ for(const [k,t,v] of r.kv)s+=`  ${k.padEnd(40)} ${fmtv(v)}\n`;
+ s+=`\nheader, metadata and table end at byte ${r.headerBytes.toLocaleString('en')}; weights start at byte ${r.dataStart.toLocaleString('en')}\n\ntensors\n`;
+ for(const t of r.tensors)s+=`  ${t.name.padEnd(24)} ${('['+t.dims.join(', ')+']').padEnd(12)} ${t.type.padEnd(5)} ${String(t.bytes).padStart(7)} bytes  ${(8*t.bytes/t.n).toFixed(1).padStart(4)} bits each\n`;
+ $('gout').textContent=s;const cnt={};r.tensors.forEach(t=>cnt[t.type]=(cnt[t.type]||0)+1);
+ const sum=r.tensors.reduce((a,t)=>a+t.bytes,0);
+ $('gres').innerHTML=`<div><span>File size</span><b class="num">${r.total.toLocaleString('en')} B</b></div><div><span>Weights</span><b class="num">${sum.toLocaleString('en')} B</b></div><div><span>Tensor types</span><b class="num">${Object.entries(cnt).map(([k,v])=>v+' '+k).join(', ')}</b></div>`}
+ catch(e){$('gout').textContent='The file could not be read ('+(e&&e.message||e)+'). Reload the page to try again.'}}
+document.querySelectorAll('#gfile button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#gfile button').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.f)});
+show('charlm-q8_0.gguf');
+let LM=null;const P="ROMEO:\nWhat light through yonder";
+function am(lg){let b=0;for(let j=1;j<lg.length;j++)if(lg[j]>lg[b])b=j;return b}
+$('kgo').onclick=async()=>{if(!LM)return;$('kgo').disabled=true;$('kres').innerHTML='<div><span>Timing</span><b class="num">…</b></div>';await new Promise(r=>setTimeout(r,30));
+ let t=performance.now(),lg=CLM.prime(LM,P).lg,a='';for(let i=0;i<40;i++){const k=am(lg);a+=LM.chars[k];lg=CLM.step(LM,k)}const on=performance.now()-t;
+ await new Promise(r=>setTimeout(r,0));t=performance.now();let b='';for(let i=0;i<40;i++){b+=LM.chars[am(CLM.prime(LM,P+b).lg)]}const off=performance.now()-t;
+ $('kres').innerHTML=`<div><span>With the cache</span><b class="num">${on.toFixed(0)} ms</b></div><div><span>Without it</span><b class="num">${off.toFixed(0)} ms</b></div><div><span>Same text</span><b class="num">${a===b?'yes':'no'} · ${(off/on).toFixed(0)}×</b></div>`;$('kgo').disabled=false};
+CLM.load('../32-llm/charlm.bin').then(m=>{LM=m;$('kgo').disabled=false;$('kgo').textContent='Time 40 characters'}).catch(e=>{$('kgo').textContent='The model did not load'});
+
+}
+</script>
+</body>
+</html>

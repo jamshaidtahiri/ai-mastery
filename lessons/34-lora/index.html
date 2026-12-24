@@ -149,7 +149,7 @@ The rear right prop is bent; swap it for a new one.</code></pre>
  <div class="wrap">
   <h2>7 · QLoRA: the same adapter on a 4-bit base</h2>
 
-  <p>With LoRA the frozen base still takes most of the memory. <a href="../../glossary/#qlora">QLoRA</a> stores that frozen base in 4 bits per weight (Lesson 28’s <a href="../../glossary/#quantisation">quantisation</a>) and trains a LoRA adapter on top in full precision. The gradients flow through the 4-bit weights into the adapter; the base is never updated, so its rounding never builds up.</p>
+  <p>With LoRA the frozen base still takes most of the memory. <a href="../../glossary/#qlora">QLoRA</a> stores that frozen base in 4 bits per weight (Lesson 23’s <a href="../../glossary/#quantisation">quantisation</a>) and trains a LoRA adapter on top in full precision. The gradients flow through the 4-bit weights into the adapter; the base is never updated, so its rounding never builds up.</p>
   <h3>Worked example: one group of four in 4 bits</h3>
   <p>4 bits give 16 whole numbers, −8 to 7. Take the weights 0.7, −0.35, 0.1, 0 sharing one scale: the largest size, 0.7, divided by 7, so the scale is 0.1. Divide each by 0.1 and round: 7, −3.5 → −4, 1, 0. Multiply back: 0.7, −0.4, 0.1, 0. Only −0.35 moved, by half a step. Real schemes give each group of weights its own scale; ours uses groups of 32.</p>
   <ul>
@@ -232,7 +232,7 @@ jupyter lab lesson-34-lora.ipynb</code></pre></details>
   <div class="am-pager">
    <a href="cheatsheet/"><small>Revise</small><b>Lesson 34 cheat sheet</b><span>Everything on one printable page.</span></a>
    <a href="../33-llm-engineering/"><small>Before this</small><b>Lesson 33 · LLM engineering</b><span>Prompts, structured output, tool calls.</span></a>
-   <div aria-disabled="true"><small>Coming next</small><b>Lesson 35 · Local inference</b><span>llama.cpp, GGUF and the KV cache.</span></div>
+   <a href="../35-local-inference/"><small>Next lesson</small><b>Lesson 35 · Local inference</b><span>llama.cpp, GGUF and the KV cache.</span></a>
   </div>
  </div>
 </section>

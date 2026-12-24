@@ -289,6 +289,21 @@
   ]
  },
  {
+  "id": "block-quantisation",
+  "name": "Block quantisation",
+  "also": "Q8_0, Q4_0, K-quants",
+  "defn": "Storing weights in a few bits with one scale for each small block of them, usually 32, so a single large weight only coarsens its own block. Bits per weight = 8 × bytes per block ÷ weights per block.",
+  "phys": "Q8_0 keeps 32 weights in 34 bytes (8.5 bits each); Q4_0 in 18 bytes (4.5 bits). The course model’s Q4_0 weights sit within about 8% of the originals.",
+  "first": [
+   "../lessons/35-local-inference/#blocks",
+   "Lesson 35 · 3 Block formats"
+  ],
+  "rel": [
+   "quantisation",
+   "gguf"
+  ]
+ },
+ {
   "id": "bounding-box",
   "name": "Bounding box",
   "also": "box, bbox",
@@ -1240,6 +1255,21 @@
   ]
  },
  {
+  "id": "gguf",
+  "name": "GGUF",
+  "also": "GGUF file",
+  "defn": "The single-file model format read by llama.cpp: a header, named metadata (architecture, sizes, tokenizer), a table of tensors with their storage types and positions, padding to an aligned boundary, then the weights.",
+  "phys": "The course’s Q4_0 file holds 38 tensors and 21 metadata entries in 715,616 bytes; its weights start at byte 4,288.",
+  "first": [
+   "../lessons/35-local-inference/#gguf",
+   "Lesson 35 · 2 The GGUF file"
+  ],
+  "rel": [
+   "block-quantisation",
+   "kv-cache"
+  ]
+ },
+ {
   "id": "gradient",
   "name": "Gradient",
   "also": "∇f, grad f",
@@ -1556,6 +1586,21 @@
   "rel": [
    "cross-entropy",
    "entropy"
+  ]
+ },
+ {
+  "id": "kv-cache",
+  "name": "Key-value cache",
+  "also": "KV cache",
+  "defn": "The keys and values of earlier positions, kept by a runtime so that each new token runs the model for one position only and reads the kept ones in attention.",
+  "phys": "In llama.cpp, the course model wrote 100 characters in 24 to 29 ms with the cache and 368 to 383 ms without it. Qwen3-0.6B keeps 112 KiB per token in 16-bit.",
+  "first": [
+   "../lessons/35-local-inference/#kv",
+   "Lesson 35 · 6 The KV cache"
+  ],
+  "rel": [
+   "attention",
+   "gguf"
   ]
  },
  {

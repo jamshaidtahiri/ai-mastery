@@ -117,7 +117,7 @@ S.append(dict(id="forget", toc="Forgetting", h2="Forgetting, and two ways to avo
 '''))
 
 S.append(dict(id="qlora", toc="QLoRA", h2="QLoRA: the same adapter on a 4-bit base", body=f'''
-  <p>With LoRA the frozen base still takes most of the memory. <a href="{G}qlora">QLoRA</a> stores that frozen base in 4 bits per weight (Lesson 28’s <a href="{G}quantisation">quantisation</a>) and trains a LoRA adapter on top in full precision. The gradients flow through the 4-bit weights into the adapter; the base is never updated, so its rounding never builds up.</p>
+  <p>With LoRA the frozen base still takes most of the memory. <a href="{G}qlora">QLoRA</a> stores that frozen base in 4 bits per weight (Lesson 23’s <a href="{G}quantisation">quantisation</a>) and trains a LoRA adapter on top in full precision. The gradients flow through the 4-bit weights into the adapter; the base is never updated, so its rounding never builds up.</p>
   <h3>Worked example: one group of four in 4 bits</h3>
   <p>4 bits give 16 whole numbers, −8 to 7. Take the weights 0.7, −0.35, 0.1, 0 sharing one scale: the largest size, 0.7, divided by 7, so the scale is 0.1. Divide each by 0.1 and round: 7, −3.5 → −4, 1, 0. Multiply back: 0.7, −0.4, 0.1, 0. Only −0.35 moved, by half a step. Real schemes give each group of weights its own scale; ours uses groups of 32.</p>
   <ul>

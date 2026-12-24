@@ -240,6 +240,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/06-information/#surprise">Lesson 6 · 1 Surprise</a></p>
  <div class="rel"><a class="chip" href="#surprise">Surprise</a> <a class="chip" href="#nat">Nat</a></div>
 </article>
+<article class="term" id="block-quantisation" data-text="block quantisation q8_0, q4_0, k-quants storing weights in a few bits with one scale for each small block of them, usually 32, so a single large weight only coarsens its own block. bits per weight = 8 × bytes per block ÷ weights per block. q8_0 keeps 32 weights in 34 bytes (8.5 bits each); q4_0 in 18 bytes (4.5 bits). the course model’s q4_0 weights sit within about 8% of the originals.">
+ <h2><a href="#block-quantisation">Block quantisation</a></h2>
+ <p class="also">Also called: Q8_0, Q4_0, K-quants</p>
+ <p>Storing weights in a few bits with one scale for each small block of them, usually 32, so a single large weight only coarsens its own block. Bits per weight = 8 × bytes per block ÷ weights per block.</p>
+ <p class="phys"><b>What it means in the real world:</b> Q8_0 keeps 32 weights in 34 bytes (8.5 bits each); Q4_0 in 18 bytes (4.5 bits). The course model’s Q4_0 weights sit within about 8% of the originals.</p>
+ <p class="meta">First seen in <a href="../lessons/35-local-inference/#blocks">Lesson 35 · 3 Block formats</a></p>
+ <div class="rel"><a class="chip" href="#quantisation">Quantisation</a> <a class="chip" href="#gguf">GGUF</a></div>
+</article>
 <article class="term" id="bounding-box" data-text="bounding box box, bbox the smallest upright rectangle round an object, given by two corners (x₀, y₀) and (x₁, y₁), or by a centre, width and height. a large digit fills a 16 × 16 box in a 32 × 32 scene.">
  <h2><a href="#bounding-box">Bounding box</a></h2>
  <p class="also">Also called: box, bbox</p>
@@ -736,6 +744,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#exam">Lesson 9 · 1 The exam problem</a></p>
  <div class="rel"><a class="chip" href="#overfitting">Overfitting</a> <a class="chip" href="#test-set">Test set</a></div>
 </article>
+<article class="term" id="gguf" data-text="gguf gguf file the single-file model format read by llama.cpp: a header, named metadata (architecture, sizes, tokenizer), a table of tensors with their storage types and positions, padding to an aligned boundary, then the weights. the course’s q4_0 file holds 38 tensors and 21 metadata entries in 715,616 bytes; its weights start at byte 4,288.">
+ <h2><a href="#gguf">GGUF</a></h2>
+ <p class="also">Also called: GGUF file</p>
+ <p>The single-file model format read by llama.cpp: a header, named metadata (architecture, sizes, tokenizer), a table of tensors with their storage types and positions, padding to an aligned boundary, then the weights.</p>
+ <p class="phys"><b>What it means in the real world:</b> The course’s Q4_0 file holds 38 tensors and 21 metadata entries in 715,616 bytes; its weights start at byte 4,288.</p>
+ <p class="meta">First seen in <a href="../lessons/35-local-inference/#gguf">Lesson 35 · 2 The GGUF file</a></p>
+ <div class="rel"><a class="chip" href="#block-quantisation">Block quantisation</a> <a class="chip" href="#kv-cache">Key-value cache</a></div>
+</article>
 <article class="term" id="gradient" data-text="gradient ∇f, grad f the vector of all partial derivatives. it points in the steepest uphill direction, and its length is how steep. on a hill map, the steepest climb, crossing contour lines at right angles. water flows along −∇f; a model learns by stepping along −∇ of its error.">
  <h2><a href="#gradient">Gradient</a></h2>
  <p class="also">Also called: ∇f, grad f</p>
@@ -887,6 +903,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Asking the five past flights with the most similar wind and temperature whether to fly.</p>
  <p class="meta">First seen in <a href="../lessons/11-clustering-pca-knn/#knn">Lesson 11 · 4 Nearest neighbours</a></p>
  <div class="rel"><a class="chip" href="#norm">Norm (length)</a> <a class="chip" href="#semantic-search">Semantic search</a></div>
+</article>
+<article class="term" id="kv-cache" data-text="key-value cache kv cache the keys and values of earlier positions, kept by a runtime so that each new token runs the model for one position only and reads the kept ones in attention. in llama.cpp, the course model wrote 100 characters in 24 to 29 ms with the cache and 368 to 383 ms without it. qwen3-0.6b keeps 112 kib per token in 16-bit.">
+ <h2><a href="#kv-cache">Key-value cache</a></h2>
+ <p class="also">Also called: KV cache</p>
+ <p>The keys and values of earlier positions, kept by a runtime so that each new token runs the model for one position only and reads the kept ones in attention.</p>
+ <p class="phys"><b>What it means in the real world:</b> In llama.cpp, the course model wrote 100 characters in 24 to 29 ms with the cache and 368 to 383 ms without it. Qwen3-0.6B keeps 112 KiB per token in 16-bit.</p>
+ <p class="meta">First seen in <a href="../lessons/35-local-inference/#kv">Lesson 35 · 6 The KV cache</a></p>
+ <div class="rel"><a class="chip" href="#attention">Attention</a> <a class="chip" href="#gguf">GGUF</a></div>
 </article>
 <article class="term" id="keyword-spotting" data-text="keyword spotting wake-word detection, kws recognising a small, fixed set of spoken words or commands, usually with a small model that listens all the time on the device itself. a 30,058-parameter cnn reads one second of audio in about 1 ms on a laptop processor.">
  <h2><a href="#keyword-spotting">Keyword spotting</a></h2>
