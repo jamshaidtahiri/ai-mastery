@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 27 · RNNs and LSTMs · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="27-rnn-lstm" data-title="Lesson 27 · RNNs and LSTMs">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-5">Stage 5 · Vision, sequences and speech</a></li><li aria-current="page">Lesson 27</li></ol>
+  <h1>RNNs and LSTMs: networks with memory</h1>
+  <p class="lede">Signals that arrive one step at a time need a network that remembers. You will run a recurrent network by hand, watch its memory fade in a lab, see why slopes vanish through time, step through an LSTM’s gates, measure both networks on a memory test of growing gaps, and time them as streaming models.</p>
+  <p class="lmeta">Stage 5 · Lesson 27 · about 50 minutes · needs Lesson 22</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#seq">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#seq">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-27-rnn-lstm.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="seq rnn"><span class="rt-n">1</span><div><a href="#seq">The idea</a><small>Sections 1–2 · sequences, and an RNN by hand</small><span class="rt-c"></span></div></li><li data-secs="lab vanish"><span class="rt-n">2</span><div><a href="#lab">Memory</a><small>Sections 3–4 · the memory lab, and why slopes vanish through time</small><span class="rt-c"></span></div></li><li data-secs="lstm memory edge"><span class="rt-n">3</span><div><a href="#lstm">The LSTM</a><small>Sections 5–7 · gates, the measured memory test, the edge corner</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#seq">1 Order matters</a></li><li><a href="#rnn">2 The RNN</a></li><li><a href="#lab">3 The memory lab</a></li><li><a href="#vanish">4 Vanishing in time</a></li><li><a href="#lstm">5 The LSTM</a></li><li><a href="#memory">6 Measured</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="seq">
+ <div class="wrap">
+  <h2>1 · Sequences: when order matters</h2>
+
+  <p>Many signals come one step at a time: a vibration sensor sampling a motor, audio frames from a microphone, the words of a sentence, the positions of a drone. What matters is not only each value but its order and what came before. The networks so far take a fixed-size input all at once. A <a href="../../glossary/#recurrent-neural-network">recurrent neural network</a>, RNN, reads one step at a time and carries a memory forward.</p>
+  <div class="ex">
+   <div><h3>Fixed size</h3><p>An MLP needs exactly 64 inputs. A sentence or a recording can be any length.</p></div>
+   <div><h3>Order</h3><p>“dog bites man” and “man bites dog” have the same words. Order is the meaning.</p></div>
+   <div><h3>Streaming</h3><p>A keyword detector must answer as the audio arrives, without waiting for the end.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band" id="rnn">
+ <div class="wrap">
+  <h2>2 · An RNN carries a memory forward</h2>
+
+  <p>At each step the RNN mixes the new input x<sub>t</sub> with its memory from the step before, the <a href="../../glossary/#hidden-state">hidden state</a> h<sub>t−1</sub>, and squashes the result:</p>
+  <p class="eqn">h<sub>t</sub> = tanh(W h<sub>t−1</sub> + U x<sub>t</sub> + b)</p>
+  <p>The same W, U and b are used at every step, just as a convolution uses the same filter at every position. So one small network handles a sequence of any length, and its memory, h, has a fixed size however long the stream runs.</p>
+  <h3>Worked example: a one-number RNN</h3>
+  <ul class="work">
+   <li>Weights: w = 0.5 on the memory, u = 1 on the input, no bias. Inputs: 1, then 0, then 0.</li>
+   <li>Step 1: h₁ = tanh(0.5 × 0 + 1 × 1) = tanh(1) = <b>0.762</b>.</li>
+   <li>Step 2: h₂ = tanh(0.5 × 0.762 + 0) = tanh(0.381) = <b>0.363</b>.</li>
+   <li>Step 3: h₃ = tanh(0.5 × 0.363) = <b>0.180</b>. The memory of the first input fades each step.</li>
+  </ul>
+  <p>To train it, unroll the loop: step 1, step 2, step 3 become three copies of the same layer in a row, and backpropagation (Lesson 20) runs back through them. This is called <a href="../../glossary/#backpropagation-through-time">backpropagation through time</a>. Each copy adds its slopes into the same shared weights.</p>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>3 · Try it: how long does a memory last?</h2>
+
+  <p>One input of 1 arrives at step 1, then nothing. The chart shows, on a scale where each line is ten times smaller, how much a change at step 1 still moves the memory at each later step: the slope that backpropagation must carry back. Red is the one-number RNN with recurrent weight w. Blue is an LSTM’s cell memory with forget gate f (section 5), which simply multiplies by f each step.</p>
+  <div class="ctl"><label for="mew">RNN weight w</label><input id="mew" type="range" min="0.1" max="1.5" step="0.05" value="0.5"><output id="mewo">0.5</output></div>
+  <div class="ctl"><label for="mef">LSTM forget gate f</label><input id="mef" type="range" min="0.5" max="1" step="0.01" value="0.95"><output id="mefo">0.95</output></div>
+  <svg id="me" class="fig2" viewBox="0 0 520 220" role="img" aria-label="Slope from step 1 to each later step, on a log scale, for an RNN and an LSTM cell"></svg>
+  <div class="res" id="meres" aria-live="polite"></div>
+  <p>With w = 0.5 the RNN’s slope falls below 1% of its start by step 8. Push w up towards 1 and the memory lasts longer, but past 1 the hidden state saturates near ±1, where tanh is flat, and the slope collapses again: the RNN has a narrow band of good weights, and a trained network with many units rarely stays in it. The LSTM’s memory multiplies by f alone, with no squashing: with f = 0.95 it keeps 1% of the slope for 90 steps, and the network can learn to set f close to 1 for exactly the things worth keeping.</p>
+ </div>
+</section>
+<section class="band" id="vanish">
+ <div class="wrap">
+  <h2>4 · Why plain RNNs forget: slopes vanish through time</h2>
+
+  <p>The slope from step 3 back to the input at step 1 is a product, one factor per step, by the chain rule of Lesson 3:</p>
+  <ul class="work">
+   <li>∂h₃/∂x₁ = u × (1 − h₁²) × w × (1 − h₂²) × w × (1 − h₃²)</li>
+   <li>= 1 × 0.420 × 0.5 × 0.868 × 0.5 × 0.968 = <b>0.088</b>.</li>
+  </ul>
+  <p>Every step multiplies by w × tanh’s slope, both usually below 1, so over 20 or 40 steps the product is vanishingly small: the <a href="../../glossary/#vanishing-gradient">vanishing gradient</a> of Lesson 20, now through time instead of depth. Measured at the start of training on this lesson’s memory test, the slope reaching the first step, relative to the last step:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>gap</th><th>5</th><th>10</th><th>20</th><th>40</th></tr></thead><tbody>
+   <tr><td>RNN</td><td>0.071</td><td>0.0033</td><td>0.00001</td><td>0.0000000002</td></tr>
+   <tr><td>LSTM</td><td>0.34</td><td>0.15</td><td>0.033</td><td>0.0013</td></tr>
+  </tbody></table></div>
+  <p>The opposite can happen too: if the factors are above 1 the slope explodes, and one bad batch throws the weights far off. The standard guard is <a href="../../glossary/#gradient-clipping">gradient clipping</a>: if the slopes’ overall size exceeds a limit, here 1.0, scale them down to it.</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band plane" id="lstm">
+ <div class="wrap">
+  <h2>5 · The LSTM: a memory with gates</h2>
+
+  <p>The <a href="../../glossary/#lstm">long short-term memory</a> network, LSTM, adds a second memory, the cell state c, and three <a href="../../glossary/#gate">gates</a>. Each gate is a sigmoid layer, so it outputs numbers between 0 (closed) and 1 (open), computed from the input and the previous hidden state:</p>
+  <ul class="work">
+   <li><b>Forget gate</b> f: how much of the old cell memory to keep.</li>
+   <li><b>Input gate</b> i, with a candidate g = tanh(…): how much new information to write.</li>
+   <li><b>Output gate</b> o: how much of the memory to show as the hidden state.</li>
+   <li>c<sub>t</sub> = f × c<sub>t−1</sub> + i × g, and h<sub>t</sub> = o × tanh(c<sub>t</sub>).</li>
+  </ul>
+  <div class="stepper" id="lstmsteps"><h3>Worked example: one LSTM step</h3><p>One number of memory. The cell memory from before is c = 0.8. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 230" role="img" aria-label="Step-through of an LSTM cell: forget, input and output gates updating the cell memory"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>The key is the first term, f × c<sub>t−1</sub>: the memory passes from step to step by a multiplication and an addition, with no squashing in between. When the network learns f ≈ 1 for something worth keeping, the slope flows back almost unchanged, which is exactly what the lab showed. The price is four layers instead of one: with 64 memory units, the recurrent layer has 18,944 parameters against the plain RNN’s 4,736.</p>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band" id="memory">
+ <div class="wrap">
+  <h2>6 · The memory test, measured</h2>
+
+  <p>The test: a sequence starts with one of 10 digits, followed by noise symbols, and at the end the network must say which digit came first. The gap is the sequence length. Both networks have 64 memory units and train the same way (Adam, learning rate 0.001, batches of 64 new random sequences, gradient clipping at 1.0) on the course machine; 10% is guessing.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>gap</th><th>RNN</th><th>LSTM</th></tr></thead><tbody>
+   <tr><td>10</td><td>100%, within 250 steps</td><td>100%, within 250 steps</td></tr>
+   <tr><td>20, three seeds</td><td>solved after 1,500 and 3,000 steps; one seed not in 4,000</td><td>solved within 500 steps every time</td></tr>
+   <tr><td>30</td><td>10% after 4,000 steps: nothing learned</td><td>80 to 90% after 4,000 steps</td></tr>
+   <tr><td>40</td><td>not run</td><td>about 20% after 8,000 steps</td></tr>
+  </tbody></table></div>
+  <p>The LSTM learns longer gaps, faster and far more reliably. But it is not unlimited: at a gap of 40 it too is stuck, because a slope of 0.0013 is a weak signal to learn from. That is the problem the next lesson solves differently. Attention lets the last step look straight back at the first, with no chain of steps in between.</p>
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: memory that does not grow</h2>
+
+  <div class="note edge">
+  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), five separate runs, 1 thread, 64 memory units; the times spread because the machine is shared:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th></th><th>RNN</th><th>LSTM</th></tr></thead><tbody>
+   <tr><td>one step, as data arrives</td><td>8.5 to 12 µs</td><td>15.5 to 22 µs</td></tr>
+   <tr><td>a 40-step sequence at once</td><td>0.15 to 0.26 ms</td><td>0.13 to 0.20 ms</td></tr>
+   <tr><td>a 400-step sequence at once</td><td>1.2 to 2.1 ms</td><td>0.68 to 1.05 ms</td></tr>
+   <tr><td>memory carried between steps</td><td>64 numbers</td><td>128 numbers (h and c)</td></tr>
+  </tbody></table></div>
+  <p>This is why recurrent networks suit small devices that listen all day: the memory is a fixed 64 or 128 numbers whether the stream has run for a second or a week, and each new sample costs a few microseconds. Time grows only in proportion to the length. One surprise: for whole sequences PyTorch’s LSTM was faster than its plain RNN, because the library has a specially tuned routine for it. How a layer is implemented can matter more than its textbook cost, so measure. Times on a microcontroller will differ; run the notebook’s timing cell there.</p>
+  </div>
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where recurrent networks still run</h2>
+
+  <div class="ex">
+   <div><h3>Keyword spotting</h3><p>“Hey device” detectors on microcontrollers listen with small recurrent or convolutional networks, at a few milliwatts.</p></div>
+   <div><h3>Machines and sensors</h3><p>Predicting a bearing failure or a battery’s remaining charge from a stream of readings, on the device itself.</p></div>
+   <div><h3>Handwriting and gestures</h3><p>Pen strokes and accelerometer traces are sequences; LSTMs read them on phones and watches.</p></div>
+   <div><h3>Before transformers</h3><p>Until about 2017, machine translation and speech recognition were built from LSTMs. New recurrent designs, such as state-space models, are bringing the idea back for long inputs.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band plane" id="gru">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>GRUs and bidirectional RNNs</h2></summary>
+  <p>The gated recurrent unit, GRU, merges the LSTM’s forget and input gates into one update gate and drops the separate cell state: three layers instead of four, often about as good. A bidirectional RNN runs one RNN forwards and another backwards over the sequence and joins their hidden states, so every step knows both what came before and what comes after. That helps for tagging a finished sentence, and is impossible for live streams, where the future has not arrived yet.</p></details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook runs the one-number RNN and its slope by hand, checks it against PyTorch, works one LSTM step, builds the memory test, measures how slopes vanish at the start of training, trains the RNN and the LSTM on gaps of 10, 20, 30 and 40, and times both as streaming models.</p>
+  <p class="nbacts"><a class="am-btn pri" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-27-rnn-lstm.ipynb">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/jamshaidtahiri/ai-mastery/main/notebooks/lesson-27-rnn-lstm.ipynb" download>Download the notebook</a></p>
+  <p class="small">This notebook needs PyTorch, so it runs in Colab or on your own computer, not in the in-browser lab. It needs no internet once PyTorch is installed. All the training runs together take about four minutes on a laptop processor. For a CPU-only PyTorch, which is much smaller, add <code>--index-url https://download.pytorch.org/whl/cpu</code> when you install torch. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-27-rnn-lstm.ipynb"><code>lesson-27-rnn-lstm.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install torch numpy matplotlib jupyterlab
+jupyter lab lesson-27-rnn-lstm.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download torch numpy matplotlib jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels torch numpy matplotlib jupyterlab
+jupyter lab lesson-27-rnn-lstm.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 28: attention, which lets every step look straight back at every other step and weigh what matters, the idea that transformers are built on. See where this lesson leads on the <a href="../../concept-map/#rnn">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-slp3">Jurafsky & Martin, Speech and Language Processing</a>, chapter 14, RNNs and LSTMs (simple recurrent networks, training through time, the LSTM, stacked and bidirectional RNNs). Free; read it after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#recurrent-neural-network">recurrent neural network</a> · <a href="../../glossary/#hidden-state">hidden state</a> · <a href="../../glossary/#backpropagation-through-time">backpropagation through time</a> · <a href="../../glossary/#lstm">LSTM</a> · <a href="../../glossary/#gate">gate</a> · <a href="../../glossary/#gradient-clipping">gradient clipping</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 27 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../26-segmentation/"><small>Before this</small><b>Lesson 26 · Segmentation</b><span>A label for every pixel.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 28 · Attention from scratch</b><span>Look back directly.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 5, Lesson 27</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["A one-number RNN has w = 0.5, u = 1, h₀ = 0. Inputs 1, then 0. What is h₂?", ["0.363", "0.762", "0.5", "0"], 0, "tanh(0.5 × 0.762) = tanh(0.381).", [null, "That is h₁.", "That forgets the tanh.", "The memory has not gone yet."]], ["Why can one RNN read sequences of any length?", ["It pads them", "It reads them all at once", "It has one layer per step", "The same weights are used at every step"], 3, "Like a filter slid along time.", ["No padding is needed.", "It reads one step at a time.", "The steps share one layer.", null]]], "q2": [["The slope from step 40 back to step 1 is a product of 40 factors, each about 0.5. Roughly how big is it?", ["20", "10⁻¹²", "0.5", "0"], 1, "0.5⁴⁰ ≈ 9 × 10⁻¹³.", ["Factors multiply, they do not add.", null, "That is one factor.", "Tiny, but not exactly zero."]], ["What does gradient clipping do?", ["Removes small slopes", "Stops training", "Scales the slopes down when their overall size exceeds a limit", "Rounds the weights"], 2, "A guard against exploding slopes.", ["Small slopes are kept.", "Training continues.", null, "Weights are not rounded."]]], "q3": [["In an LSTM, f = 0.881, old c = 0.8, i = 0.5, g = 0.762. What is the new c?", ["0.705", "1.085", "0.381", "1.562"], 1, "0.881 × 0.8 + 0.5 × 0.762 = 0.705 + 0.381.", ["That is only the kept part.", null, "That is only the new part.", "That adds 0.8 and 0.762."]], ["Why do LSTM slopes survive longer than a plain RNN’s?", ["They have more layers", "They use ReLU", "The cell memory passes on by f × c with no squashing, so with f near 1 the slope flows back almost unchanged", "They train longer"], 2, "The additive memory path is the whole trick.", ["More layers would make it worse.", "Gates use sigmoid and tanh.", null, "Both trained the same number of steps."]]], "final": [["What is the hidden state of an RNN?", ["Its weights", "The output layer", "The last input", "Its memory: a fixed-size vector carried from step to step"], 3, "h is updated at every step.", ["Weights stay fixed while reading.", "The output is read from it.", "It mixes all the inputs so far.", null]], ["What is backpropagation through time?", ["A faster optimiser", "Backpropagation on the RNN unrolled into one copy per step, with shared weights", "Training on older data", "Skipping steps"], 1, "Slopes from every step add into the same weights.", ["It is not an optimiser.", null, "It is about steps, not dates.", "Every step is included."]], ["On the memory test with a gap of 20, what happened over three seeds?", ["The LSTM solved it within 500 steps each time; the RNN was slow and failed once", "Both failed", "The RNN won", "Both solved it at once"], 0, "Gates make long memories learnable and reliable.", [null, "The LSTM solved it.", "The RNN never beat the LSTM.", "The RNN took 1,500 steps or more."]], ["At a gap of 40, the LSTM was stuck near 20% after 8,000 steps. What does that show?", ["A bug", "It needed ReLU", "LSTMs push the limit further but do not remove it", "Gaps above 30 are impossible"], 2, "Its slope to step 1 was still only 0.0013 at the start.", ["The same code solved shorter gaps.", "Gates use sigmoid by design.", null, "Attention handles them, next lesson."]], ["What does the forget gate decide?", ["How much of the old cell memory to keep", "The learning rate", "Which input to read", "When to stop"], 0, "c = f × c_old + i × g.", [null, "That is the optimiser’s.", "That is closer to the input gate.", "Sequences end when the input ends."]], ["How many parameters does an LSTM layer have compared with a plain RNN of the same size?", ["The same", "About twice", "About four times", "Ten times"], 2, "Four layers: three gates and the candidate. 18,944 against 4,736 here.", ["The gates add weights.", "It has four sets, not two.", null, "Far fewer than that."]], ["Why do RNNs suit a device that listens all day?", ["They need no training", "Their memory stays a fixed size and each new sample costs microseconds", "They are always the most accurate", "They need internet"], 1, "64 or 128 numbers, however long the stream.", ["They are trained first.", null, "Not always.", "They run offline."]], ["PyTorch’s LSTM ran a 400-step sequence faster than its plain RNN. Why?", ["LSTMs do less work", "It skipped steps", "The RNN used 4 threads", "The library has a specially tuned routine for LSTMs"], 3, "Implementation can matter more than textbook cost.", ["They do about four times the arithmetic.", "Every step was computed.", "Both ran on 1 thread.", null]]]});
+</script>
+<script>
+{
+
+function draw(st){const box=(x,y,w,h,t,v,on)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:${on?'var(--hot)':'var(--line)'}"/><text x="${x+w/2}" y="${y+16}" text-anchor="middle" style="font:600 11px var(--f-body);fill:var(--mute)">${t}</text><text x="${x+w/2}" y="${y+34}" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--ink)">${v}</text>`;
+ let h='';const V=[['old c','0.8',0],['forget f','σ(2) = 0.881',1],['input i','σ(0) = 0.5',2],['candidate g','tanh(1) = 0.762',2],['kept','0.881 × 0.8 = 0.705',3],['written','0.5 × 0.762 = 0.381',3],['new c','0.705 + 0.381 = 1.085',4],['output o','σ(1) = 0.731',5],['new h','0.731 × tanh(1.085) = 0.581',5]];
+ const P=[[10,90],[10,20],[150,20],[290,20],[80,90],[220,90],[150,160],[290,160],[10,160]],W=[110,130,130,140,130,130,130,140,130];
+ V.forEach(([t,v,s],k)=>{if(s<=st)h+=box(P[k][0],P[k][1],W[k],44,t,v,s===st)});
+ return h}
+const SS=[['The old memory','The cell memory carried from the last step.','c = 0.8'],
+ ['Forget gate','A sigmoid of its pre-activation, 2.','f = 0.881: keep most of the memory'],
+ ['Input gate and candidate','The input gate is half open; the candidate is what could be written.','i = 0.5, g = 0.762'],
+ ['Keep and write','Multiply the old memory by f; multiply the candidate by i.','kept 0.705, written 0.381'],
+ ['New cell memory','Add them: no squashing on this path.','<mark>c = 1.085</mark>'],
+ ['Output','The output gate decides how much of tanh(c) to show.','<mark>h = 0.581</mark>, passed to the next step and the output layer']];
+AM.stepper('lstmsteps',{steps:SS,draw});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+function rnnSlopes(w,T){let h=0;const hs=[];for(let t=1;t<=T;t++){h=Math.tanh(w*h+(t===1?1:0));hs.push(h)}const g=[];let p=1-hs[0]*hs[0];g.push(p);for(let t=2;t<=T;t++){p*=w*(1-hs[t-1]*hs[t-1]);g.push(p)}return g}
+function draw(){const w=+$('mew').value,f=+$('mef').value;$('mewo').textContent=w.toFixed(2);$('mefo').textContent=f.toFixed(2);
+ const T=30,r=rnnSlopes(w,T).map(v=>Math.abs(v)/Math.abs(rnnSlopes(w,T)[0])),l=[...Array(T)].map((_,k)=>Math.pow(f,k));
+ const x0=56,y0=16,W=440,H=170,X=t=>x0+(t-1)*W/(T-1),Y=v=>y0+Math.min(H,Math.max(0,-Math.log10(Math.max(v,1e-12))/6*H));
+ let h='';[0,1,2,3,4,5,6].forEach(k=>{const y=y0+k*H/6;h+=`<line x1="${x0}" y1="${y}" x2="${x0+W}" y2="${y}" style="stroke:var(--line);stroke-width:${k?0.6:1.2}"/><text x="${x0-6}" y="${y+4}" text-anchor="end" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${k?'10⁻'+'⁰¹²³⁴⁵⁶'[k]:'1'}</text>`});
+ h+=`<line x1="${x0}" y1="${Y(0.01)}" x2="${x0+W}" y2="${Y(0.01)}" style="stroke:var(--mute);stroke-dasharray:4 4"/><text x="${x0+W}" y="${Y(0.01)-4}" text-anchor="end" style="font:500 10.5px var(--f-body);fill:var(--mute)">1% of the start</text>`;
+ [1,10,20,30].forEach(t=>h+=`<text x="${X(t)}" y="${y0+H+16}" text-anchor="middle" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${t}</text>`);
+ h+=`<text x="${x0+W}" y="${y0+H+30}" text-anchor="end" style="font:500 10.5px var(--f-body);fill:var(--mute)">step</text>`;
+ h+=`<path d="${r.map((v,k)=>(k?'L':'M')+X(k+1).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" style="fill:none;stroke:var(--hot);stroke-width:2.6"/>`;
+ h+=`<path d="${l.map((v,k)=>(k?'L':'M')+X(k+1).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" style="fill:none;stroke:var(--acc);stroke-width:2.6"/>`;
+ $('me').innerHTML=h;
+ const kr=r.findIndex(v=>v<0.01),kl=f<1?Math.floor(Math.log(0.01)/Math.log(f))+2:null;
+ $('meres').innerHTML=`<div><span>RNN: slope below 1% from step</span><b class="num">${kr<0?'beyond step 30':kr+1}</b></div><div><span>LSTM cell: slope below 1% from step</span><b class="num">${kl===null?'never (f = 1)':kl.toLocaleString('en')}</b></div><div><span>RNN memory h at step 30</span><b class="num">${(()=>{let h=0;for(let t=1;t<=30;t++)h=Math.tanh(w*h+(t===1?1:0));return h.toFixed(3)})()}</b></div>`}
+['mew','mef'].forEach(id=>$(id).oninput=draw);draw();
+
+}
+</script>
+</body>
+</html>

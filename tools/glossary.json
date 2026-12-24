@@ -93,6 +93,21 @@
   ]
  },
  {
+  "id": "anchor-box",
+  "name": "Anchor box",
+  "also": "anchor, prior box",
+  "defn": "A box of set size and shape attached to each grid cell; the detector predicts small corrections to it instead of a box from scratch. Several anchors per cell let one cell hold more than one object.",
+  "phys": "Tall anchors suit people, wide ones suit cars.",
+  "first": [
+   "../lessons/25-detection/#anchors",
+   "Lesson 25 · Anchors and beyond"
+  ],
+  "rel": [
+   "object-detection",
+   "bounding-box"
+  ]
+ },
+ {
   "id": "angle",
   "name": "Angle between vectors",
   "also": "θ",
@@ -150,6 +165,21 @@
    "chain-rule",
    "computation-graph",
    "gradient-descent"
+  ]
+ },
+ {
+  "id": "backpropagation-through-time",
+  "name": "Backpropagation through time",
+  "also": "BPTT",
+  "defn": "Training a recurrent network by unrolling it into one copy per step and running backpropagation through all of them; the slopes from every step add into the shared weights.",
+  "phys": "The slope from step 3 back to step 1 is a product of six factors: 0.088.",
+  "first": [
+   "../lessons/27-rnn-lstm/#rnn",
+   "Lesson 27 · 2 The RNN"
+  ],
+  "rel": [
+   "backpropagation",
+   "vanishing-gradient"
   ]
  },
  {
@@ -240,6 +270,21 @@
   "rel": [
    "surprise",
    "nat"
+  ]
+ },
+ {
+  "id": "bounding-box",
+  "name": "Bounding box",
+  "also": "box, bbox",
+  "defn": "The smallest upright rectangle round an object, given by two corners (x₀, y₀) and (x₁, y₁), or by a centre, width and height.",
+  "phys": "A large digit fills a 16 × 16 box in a 32 × 32 scene.",
+  "first": [
+   "../lessons/25-detection/#what",
+   "Lesson 25 · 1 What and where"
+  ],
+  "rel": [
+   "object-detection",
+   "iou"
   ]
  },
  {
@@ -456,6 +501,54 @@
   ]
  },
  {
+  "id": "conv-filter",
+  "name": "Filter (convolution)",
+  "also": "kernel, convolution kernel",
+  "defn": "The small grid of learned weights, such as 3 × 3, that a convolution slides over its input. Each filter produces one feature map.",
+  "phys": "The first layer of the digit CNN learned 8 filters, several of them edge detectors at different angles.",
+  "first": [
+   "../lessons/24-cnn/#conv",
+   "Lesson 24 · 2 Convolution"
+  ],
+  "rel": [
+   "convolution",
+   "feature-map"
+  ]
+ },
+ {
+  "id": "convolution",
+  "name": "Convolution",
+  "also": "conv layer, cross-correlation",
+  "defn": "Sliding a small filter over a grid and, at each position, taking the dot product of the filter with the patch under it. Deep-learning libraries do not flip the filter, so strictly it is cross-correlation.",
+  "phys": "A filter of −1, 0, 1 rows outputs 3 at the left edge of a bright bar and −3 at its right edge.",
+  "first": [
+   "../lessons/24-cnn/#conv",
+   "Lesson 24 · 2 Convolution"
+  ],
+  "rel": [
+   "conv-filter",
+   "feature-map",
+   "weight-sharing",
+   "dot-product"
+  ]
+ },
+ {
+  "id": "convolutional-network",
+  "name": "Convolutional network",
+  "also": "CNN, ConvNet",
+  "defn": "A neural network whose main layers are convolutions: small filters slid over a grid such as a picture or a spectrogram, usually with pooling between them and a few linear layers at the end.",
+  "phys": "1,898 parameters read the digits at 98.3%, better than an MLP with 4,810.",
+  "first": [
+   "../lessons/24-cnn/#grid",
+   "Lesson 24 · 1 A picture is a grid"
+  ],
+  "rel": [
+   "convolution",
+   "pooling",
+   "feature-map"
+  ]
+ },
+ {
   "id": "cosine-distance",
   "name": "Cosine distance",
   "also": "1 − cosine",
@@ -512,6 +605,21 @@
   ],
   "rel": [
    "validation-set"
+  ]
+ },
+ {
+  "id": "data-augmentation",
+  "name": "Data augmentation",
+  "also": "augmentation",
+  "defn": "Training on randomly changed copies of the examples, such as shifted, flipped, rotated or noisier pictures, so the model learns to ignore changes that do not alter the answer.",
+  "phys": "Trained on digits shifted by a pixel, the CNN kept 93% on shifted test digits instead of 65%.",
+  "first": [
+   "../lessons/24-cnn/#cnn",
+   "Lesson 24 · 5 A CNN on the digits"
+  ],
+  "rel": [
+   "overfitting",
+   "generalisation"
   ]
  },
  {
@@ -729,6 +837,21 @@
   ]
  },
  {
+  "id": "encoder-decoder",
+  "name": "Encoder-decoder",
+  "also": "encoder, decoder",
+  "defn": "A network in two halves: the encoder compresses the input into a small, meaningful representation; the decoder expands it back into the output, such as a full-size mask or a sentence.",
+  "phys": "32 × 32 shrinks to 8 × 8, where each value has seen most of the scene, then grows back to 32 × 32.",
+  "first": [
+   "../lessons/26-segmentation/#unet",
+   "Lesson 26 · 4 Encoder and decoder"
+  ],
+  "rel": [
+   "transposed-convolution",
+   "skip-connection"
+  ]
+ },
+ {
   "id": "ensemble",
   "name": "Ensemble",
   "also": "model averaging, committee",
@@ -848,6 +971,21 @@
   ]
  },
  {
+  "id": "feature-map",
+  "name": "Feature map",
+  "also": "activation map, channel",
+  "defn": "The grid of a filter’s answers at every position of its input: large where the input looks like the filter.",
+  "phys": "A vertical-edge filter on a digit lights up the left side of every stroke.",
+  "first": [
+   "../lessons/24-cnn/#conv",
+   "Lesson 24 · 2 Convolution"
+  ],
+  "rel": [
+   "conv-filter",
+   "convolution"
+  ]
+ },
+ {
   "id": "feature-scaling",
   "name": "Feature scaling",
   "also": "centring, standardising, normalising",
@@ -938,6 +1076,21 @@
   ]
  },
  {
+  "id": "gate",
+  "name": "Gate",
+  "also": "gating",
+  "defn": "A sigmoid layer whose outputs, between 0 and 1, multiply another signal: 0 blocks it, 1 lets it through. LSTMs and GRUs use gates to decide what to keep, write and show.",
+  "phys": "A forget gate of 0.881 keeps 88% of the cell memory for the next step.",
+  "first": [
+   "../lessons/27-rnn-lstm/#lstm",
+   "Lesson 27 · 5 The LSTM"
+  ],
+  "rel": [
+   "lstm",
+   "sigmoid"
+  ]
+ },
+ {
   "id": "generalisation",
   "name": "Generalisation",
   "also": "generalization, out-of-sample performance",
@@ -982,6 +1135,20 @@
    "ensemble",
    "residual",
    "learning-rate"
+  ]
+ },
+ {
+  "id": "gradient-clipping",
+  "name": "Gradient clipping",
+  "also": "clip grad norm",
+  "defn": "Scaling the slopes down whenever their overall size exceeds a limit, so one unlucky batch cannot throw the weights far off. Standard for recurrent networks and transformers.",
+  "phys": "Every training step in the memory test clipped the slopes to an overall size of 1.0.",
+  "first": [
+   "../lessons/27-rnn-lstm/#vanish",
+   "Lesson 27 · 4 Vanishing in time"
+  ],
+  "rel": [
+   "vanishing-gradient"
   ]
  },
  {
@@ -1046,6 +1213,20 @@
    "transition-matrix",
    "emission-probability",
    "bayesian-network"
+  ]
+ },
+ {
+  "id": "hidden-state",
+  "name": "Hidden state",
+  "also": "state, memory vector",
+  "defn": "The fixed-size vector a recurrent network carries from one step to the next: its memory of everything read so far.",
+  "phys": "64 numbers whether the stream has run for a second or a week.",
+  "first": [
+   "../lessons/27-rnn-lstm/#rnn",
+   "Lesson 27 · 2 The RNN"
+  ],
+  "rel": [
+   "recurrent-neural-network"
   ]
  },
  {
@@ -1150,6 +1331,21 @@
   "rel": [
    "identity-matrix",
    "matrix"
+  ]
+ },
+ {
+  "id": "iou",
+  "name": "IoU (intersection over union)",
+  "also": "Jaccard index",
+  "defn": "The area two shapes share divided by the area either covers. 1 means identical, 0 means no overlap. In detection a box usually counts as right when its IoU with a true box of the same class is at least 0.5.",
+  "phys": "Two 8 × 8 boxes overlapping in 24 square pixels: 24 ÷ 104 = 0.23.",
+  "first": [
+   "../lessons/25-detection/#iou",
+   "Lesson 25 · 2 Measuring a box"
+  ],
+  "rel": [
+   "bounding-box",
+   "non-maximum-suppression"
   ]
  },
  {
@@ -1292,6 +1488,22 @@
   ]
  },
  {
+  "id": "lstm",
+  "name": "LSTM",
+  "also": "long short-term memory",
+  "defn": "A recurrent network with a separate cell memory and three gates (forget, input, output). The memory passes between steps by c = f × c + i × g, with no squashing, so slopes survive over longer gaps.",
+  "phys": "On a memory test with a gap of 20 it learned within 500 steps, where a plain RNN took 1,500 or more, or failed.",
+  "first": [
+   "../lessons/27-rnn-lstm/#lstm",
+   "Lesson 27 · 5 The LSTM"
+  ],
+  "rel": [
+   "gate",
+   "recurrent-neural-network",
+   "vanishing-gradient"
+  ]
+ },
+ {
   "id": "markov-property",
   "name": "Markov property",
   "also": "memorylessness",
@@ -1366,6 +1578,37 @@
   "rel": [
    "ucb",
    "minimax"
+  ]
+ },
+ {
+  "id": "mean-average-precision",
+  "name": "Mean average precision",
+  "also": "mAP, mAP@0.5",
+  "defn": "The usual single score for a detector: for each class, the area under its precision–recall curve as the score threshold is swept; then the mean over classes. Often reported at IoU 0.5 and averaged over stricter limits.",
+  "phys": "The digit detector scores 0.889 at IoU 0.5.",
+  "first": [
+   "../lessons/25-detection/#score",
+   "Lesson 25 · 6 Scoring a detector"
+  ],
+  "rel": [
+   "precision",
+   "recall",
+   "object-detection"
+  ]
+ },
+ {
+  "id": "mean-iou",
+  "name": "Mean IoU",
+  "also": "mIoU, Jaccard, Dice (a close relative)",
+  "defn": "For each class, the pixels where both masks give that class divided by the pixels where either does; then the mean over classes. Unlike pixel accuracy, it is not fooled by a large background.",
+  "phys": "Answering “background” everywhere: 69.8% of pixels right, but mIoU 0.17.",
+  "first": [
+   "../lessons/26-segmentation/#score",
+   "Lesson 26 · 2 Scoring a mask"
+  ],
+  "rel": [
+   "iou",
+   "semantic-segmentation"
   ]
  },
  {
@@ -1476,6 +1719,21 @@
   ]
  },
  {
+  "id": "non-maximum-suppression",
+  "name": "Non-maximum suppression",
+  "also": "NMS",
+  "defn": "Removing duplicate detections: keep the highest-scoring box, drop other boxes of the same class that overlap it by more than an IoU limit, and repeat.",
+  "phys": "Three boxes on one object become one; a box on a separate object survives.",
+  "first": [
+   "../lessons/25-detection/#nms",
+   "Lesson 25 · 4 Removing duplicates"
+  ],
+  "rel": [
+   "iou",
+   "object-detection"
+  ]
+ },
+ {
   "id": "norm",
   "name": "Norm (length)",
   "also": "magnitude, Euclidean norm, L2 norm, |a|",
@@ -1523,6 +1781,22 @@
   ]
  },
  {
+  "id": "object-detection",
+  "name": "Object detection",
+  "also": "detection, detector",
+  "defn": "Finding every object of interest in a picture and giving, for each, its class, a bounding box and a confidence score.",
+  "phys": "A small detector found 1,043 of 1,190 handwritten digits in 600 test scenes with 104 false alarms.",
+  "first": [
+   "../lessons/25-detection/#what",
+   "Lesson 25 · 1 What and where"
+  ],
+  "rel": [
+   "bounding-box",
+   "iou",
+   "non-maximum-suppression"
+  ]
+ },
+ {
   "id": "odds",
   "name": "Odds and log-odds",
   "also": "logit",
@@ -1566,6 +1840,20 @@
   "rel": [
    "r-squared",
    "linear-regression"
+  ]
+ },
+ {
+  "id": "padding",
+  "name": "Padding",
+  "also": "zero padding, same padding",
+  "defn": "Extra values, usually zeros, added round the edge of an input so a filter can sit over the border pixels. With a 3 × 3 filter, padding 1 keeps the output the same size as the input.",
+  "phys": "(8 + 2 − 3) ÷ 1 + 1 = 8: the 8 × 8 digit stays 8 × 8.",
+  "first": [
+   "../lessons/24-cnn/#sizes",
+   "Lesson 24 · 4 Sizes and pooling"
+  ],
+  "rel": [
+   "convolution"
   ]
  },
  {
@@ -1642,6 +1930,21 @@
   ],
   "rel": [
    "cross-entropy"
+  ]
+ },
+ {
+  "id": "pooling",
+  "name": "Pooling",
+  "also": "max pooling, average pooling, downsampling",
+  "defn": "Shrinking a feature map by summarising each small block, usually by its largest value (max pooling). It makes later layers cheaper and adds a little tolerance to small shifts.",
+  "phys": "2 × 2 max pooling turns 8 maps of 8 × 8 into 8 maps of 4 × 4.",
+  "first": [
+   "../lessons/24-cnn/#sizes",
+   "Lesson 24 · 4 Sizes and pooling"
+  ],
+  "rel": [
+   "convolution",
+   "receptive-field"
   ]
  },
  {
@@ -1812,6 +2115,37 @@
   ]
  },
  {
+  "id": "receptive-field",
+  "name": "Receptive field",
+  "also": "field of view",
+  "defn": "The patch of the original input that one unit deep in a network can see. It grows with every convolution and pooling layer.",
+  "phys": "In the digit CNN a layer-2 output sees all 8 × 8 pixels: early layers see edges, later ones whole strokes.",
+  "first": [
+   "../lessons/24-cnn/#sizes",
+   "Lesson 24 · 4 Sizes and pooling"
+  ],
+  "rel": [
+   "pooling",
+   "convolution"
+  ]
+ },
+ {
+  "id": "recurrent-neural-network",
+  "name": "Recurrent neural network",
+  "also": "RNN, recurrent layer",
+  "defn": "A network that reads a sequence one step at a time, combining each input with a hidden state carried from the step before, using the same weights at every step.",
+  "phys": "A one-number RNN with weight 0.5 remembers an input as 0.762, then 0.363, then 0.180.",
+  "first": [
+   "../lessons/27-rnn-lstm/#rnn",
+   "Lesson 27 · 2 The RNN"
+  ],
+  "rel": [
+   "hidden-state",
+   "lstm",
+   "backpropagation-through-time"
+  ]
+ },
+ {
   "id": "regularisation",
   "name": "Regularisation",
   "also": "regularization, weight penalty, ridge, L2",
@@ -1962,6 +2296,22 @@
   ]
  },
  {
+  "id": "semantic-segmentation",
+  "name": "Semantic segmentation",
+  "also": "segmentation, pixel labelling",
+  "defn": "Giving every pixel of a picture a class, so the output is a mask the same size as the input. Objects of the same class that touch merge into one region.",
+  "phys": "A sprayer camera marks each pixel crop or weed and sprays only the weeds.",
+  "first": [
+   "../lessons/26-segmentation/#pixels",
+   "Lesson 26 · 1 A label per pixel"
+  ],
+  "rel": [
+   "mean-iou",
+   "encoder-decoder",
+   "object-detection"
+  ]
+ },
+ {
   "id": "shape",
   "name": "Shape",
   "also": "dimensions of a matrix, size",
@@ -1990,6 +2340,20 @@
    "logistic-regression",
    "odds",
    "neuron"
+  ]
+ },
+ {
+  "id": "skip-connection",
+  "name": "Skip connection",
+  "also": "shortcut, residual connection (when added rather than joined)",
+  "defn": "A path that carries a layer’s output past later layers to be joined or added further on. In a U-Net it brings full-detail encoder maps to the decoder; in residual networks and transformers it adds a layer’s input to its output.",
+  "phys": "Skips lifted the U-Net’s accuracy on boundary pixels from 86.0% to 91.5%.",
+  "first": [
+   "../lessons/26-segmentation/#unet",
+   "Lesson 26 · 4 Encoder and decoder"
+  ],
+  "rel": [
+   "encoder-decoder"
   ]
  },
  {
@@ -2205,6 +2569,21 @@
   ]
  },
  {
+  "id": "transposed-convolution",
+  "name": "Transposed convolution",
+  "also": "up-convolution, deconvolution (a misnomer)",
+  "defn": "A learned way to grow a feature map: each input value is spread over a block of output positions, weighted by the filter. With a 2 × 2 filter and stride 2 it doubles each side.",
+  "phys": "8 × 8 becomes 16 × 16 in the U-Net’s decoder.",
+  "first": [
+   "../lessons/26-segmentation/#unet",
+   "Lesson 26 · 4 Encoder and decoder"
+  ],
+  "rel": [
+   "encoder-decoder",
+   "convolution"
+  ]
+ },
+ {
   "id": "ucb",
   "name": "UCB",
   "also": "upper confidence bound, UCT score",
@@ -2387,6 +2766,20 @@
   "rel": [
    "layer",
    "bias"
+  ]
+ },
+ {
+  "id": "weight-sharing",
+  "name": "Weight sharing",
+  "also": "tied weights",
+  "defn": "Using the same weights at many positions, as a convolution does with its filter. It cuts the number of parameters and lets a pattern learned in one place be found everywhere.",
+  "phys": "9 weights produce all 9 outputs of the worked example.",
+  "first": [
+   "../lessons/24-cnn/#conv",
+   "Lesson 24 · 2 Convolution"
+  ],
+  "rel": [
+   "convolution"
   ]
  },
  {
