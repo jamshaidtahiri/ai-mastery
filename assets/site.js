@@ -23,7 +23,7 @@ function menu(){
 
 function lesson(){
  const b=document.body,id=b.dataset.lesson;if(!id)return;
- const title=b.dataset.title||document.title,page=rel(location.href.split('#')[0]);
+ const title=b.dataset.title||document.title,page=rel(location.href.split(/[?#]/)[0]);
  const links=[...document.querySelectorAll('.am-toc a[href^="#"]')];
  const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
  const data=load();data.seen=data.seen||{};const seen=new Set(data.seen[id]||[]);

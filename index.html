@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="assets/site.js?v=3"></script>
+<script defer src="assets/site.js?v=4"></script>
 <meta name="description" content="A thirteen-stage AI course from math fundamentals to an offline agentic RAG system, with interactive lessons and runnable notebooks. Open tools only.">
 <style>
 .hero{padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,48px);border-bottom:1px solid var(--line);background:
  radial-gradient(1200px 500px at 85% 10%,var(--acc-soft),transparent 60%),var(--bg)}
-.hero .am-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .am-wrap:not(.figwrap){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{margin:14px 0 16px;font-size:clamp(38px,5.6vw,64px);line-height:1.02}
 .lede{margin:0 0 24px;color:var(--mute);font-size:clamp(16.5px,1.5vw,18.5px);max-width:58ch}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
@@ -108,7 +108,7 @@
 <text class="th" x="128" y="384">θ</text>
 <circle class="o" cx="60" cy="400" r="5"/>
 <text class="la" x="402" y="408">a</text>
-<text class="lb" x="160" y="300">b</text>
+<text class="lb" x="122" y="316" text-anchor="end">b</text>
 <path class="lead" d="M150 406V436H186"/>
 <text class="pl" x="194" y="441">the shadow of b on a</text>
 <text class="ps" x="194" y="461">its length × |a| is the dot product</text>
@@ -116,7 +116,7 @@
 <text class="pl" x="244" y="262">you start here</text>
 </svg></figure>
 </div>
-<div class="am-wrap"><div class="figs">
+<div class="am-wrap figwrap"><div class="figs">
 <div><b>2 of 85</b><span>topics done</span><div class="meter" aria-hidden="true"><i style="width:2.4%"></i></div></div>
 <div><b>Stage 1</b><span>Math foundations, in progress</span></div>
 <div><b>1 lesson</b><span>live, with quizzes and a notebook</span></div>
