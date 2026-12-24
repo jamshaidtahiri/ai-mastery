@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 6 project · An offline chat program with a fixed answer form · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="stage-6-fixed-form-chat" data-title="Stage 6 project · An offline chat program with a fixed answer form">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-6-fixed-form-chat.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-6">Stage 6 · Transformers, LLMs and LLM engineering</a></li><li aria-current="page">Stage 6 project</li></ol>
+  <h1>An offline chat program with a fixed answer form</h1>
+  <p class="lede">A small open model that runs on your machine and always answers in a fixed form your code can check: a checker first, character masks for every field, a measured comparison with free sampling, and the same form as a llama.cpp grammar.</p>
+  <p class="lmeta">Stage 6 · Stage 6 project · about 90 minutes · after Stage 6 · optional, no marks</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#brief">Start the project</a><a class="am-btn" id="am-restart" hidden href="#brief">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-6-fixed-form-chat.ipynb">notebook</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">5 sections</span></div><ol>
+<li data-secs="brief"><span class="rt-n">1</span><div><a href="#brief">The brief</a><small>What you build and what it reuses</small><span class="rt-c"></span></div></li><li data-secs="steps code"><span class="rt-n">2</span><div><a href="#steps">Build it</a><small>Six steps, in the notebook</small><span class="rt-c"></span></div></li><li data-secs="done real further"><span class="rt-n">3</span><div><a href="#done">Check it</a><small>Done when, the result, and a real model</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#brief">1 The brief</a></li><li><a href="#steps">2 The steps</a></li><li><a href="#done">3 Done when</a></li><li><a href="#real">4 A real model</a></li><li><a href="#further">5 Take it further</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="brief">
+ <div class="wrap">
+  <h2>1 · What you will build</h2>
+
+  <p>A chat program that runs on your own machine and always answers in a fixed form that your code can check. You type a line; it answers as a character from a play, in three fields: who speaks, one line of speech, and a mood picked from a list. Every reply parses into a Python dictionary, every time.</p>
+  <p>The model is the course’s own: <a href="../../lessons/32-llm/">Lesson 32</a>’s small character-level transformer, 800 kB of int8 weights that run in NumPy anywhere, even in your browser. It writes Shakespeare-like nonsense, which is the point: a weak model makes it obvious that the form comes from your code, not from the model being clever. The method is <a href="../../lessons/33-llm-engineering/">Lesson 33</a>’s character mask, extended to a whole form. The last step writes the same form as a llama.cpp grammar, so you can hold a real open model to it.</p>
+  <ul>
+   <li><b>Time:</b> an hour or two. Optional, with no marks.</li>
+   <li><b>Uses:</b> the transformer and sampling (Lesson 32), structured output and checkers (Lesson 33), llama.cpp (<a href="../../lessons/35-local-inference/">Lesson 35</a>).</li>
+   <li><b>Runs:</b> in your browser, in Colab or offline. NumPy only; the model file comes with the course. The optional last part needs llama-cpp-python and a model file of your own.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>2 · The steps</h2>
+
+  <ol>
+   <li><b>The checker first:</b> a function that turns a reply into a dictionary, or rejects it.</li>
+   <li><b>The speech line:</b> which characters may come next, so the line ends with . ! or ? between 10 and 80 characters.</li>
+   <li><b>A choice from a list:</b> the next characters allowed when the answer must be one of “calm”, “angry” or “merry”.</li>
+   <li><b>Hold the model to the form:</b> set the score of every character the form forbids to minus infinity, then sample.</li>
+   <li><b>Measure it:</b> ten user lines, free and held; how many replies pass, and how much of the model’s probability the mask threw away.</li>
+   <li><b>The same form for a real model:</b> a GBNF grammar for llama.cpp, checked by its parser.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="done">
+ <div class="wrap">
+  <h2>3 · You are done when</h2>
+
+  <ul>
+   <li>Every held reply passes your checker and becomes a dictionary.</li>
+   <li>You can say how often free sampling passes, and why.</li>
+   <li>You have a grammar file that llama.cpp accepts for the same form.</li>
+  </ul>
+  <h3>What the reference solution got</h3>
+  <p>Free sampling passed the checker for none of the ten replies: the model wrote speeches in the mood field and forgot to end lines. Held to the form, all ten passed, in about 0.4 seconds each on the course machine, for example, to “Who goes there?”: “MAMILLIUS: / ’Tis time consettled by my villain; master hath all perforces. / MOOD: angry”. On average the mask took away 11.3% of the model’s probability at each character, the characters it wanted but the form forbade.</p>
+  <p>Look at the moods, though. The model picks one because the form makes it, not because it understood anything, and a tiny model picks badly. A fixed form makes a reply checkable, never correct; checking that the content is right is the subject of Stages 9 and 13.</p>
+
+ </div>
+</section>
+<section class="band" id="real">
+ <div class="wrap">
+  <h2>4 · The same form with a real open model</h2>
+
+  <p>llama.cpp does the same masking with grammars written in GBNF, its own grammar format. Its documentation describes passing them to <code>llama-cli</code> with <code>--grammar</code> or <code>--grammar-file</code>, to <code>llama-server</code> in the <code>grammar</code> field of a request, and a JSON schema with <code>--json</code> (or <code>-j</code>), or in the server’s <code>json_schema</code> field; a schema only constrains the output and is not put into the prompt, so describe the form in the prompt too. Step 6 writes the grammar and checks that llama-cpp-python’s parser accepts it.</p>
+  <p>The notebook’s last cell shows how to use it with any instruction-tuned GGUF model you have, through llama-cpp-python’s <code>grammar=</code> argument. That cell was not run for this page: it needs a real model file, and the course machine has none. The course’s own character model cannot be used there, because its file has no tokenizer that llama.cpp’s grammar engine understands.</p>
+
+ </div>
+</section>
+<section class="band plane" id="further">
+ <div class="wrap">
+  <h2>5 · Take it further</h2>
+
+  <ul>
+   <li>Add a field “REPLY TO: ” that must copy a word from the user’s line. How would the mask know the allowed words?</li>
+   <li>Measure the time cost of the mask: free and held replies per second.</li>
+   <li>Run step 6’s grammar with a real open model and count how often its mood matches the line it wrote.</li>
+  </ul>
+
+ </div>
+</section>
+
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Six steps from a checker to a grammar for a real model. Each has a check that says what went wrong, and a folded answer.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=project-stage-6-fixed-form-chat.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-6-fixed-form-chat.ipynb">Open in Colab</a></p>
+  <p class="small">Runs in your browser with nothing installed; the first start downloads Python, so give it a minute. The ten replies in step 5 take a minute or two there. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-6-fixed-form-chat.ipynb"><code>project-stage-6-fixed-form-chat.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy
+jupyter lab project-stage-6-fixed-form-chat.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy
+jupyter lab project-stage-6-fixed-form-chat.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>On to Stage 7, where a model learns from the results of its own actions. See where this project leads on the <a href="../../concept-map/#llmeng">concept map</a>.</p>
+  <p class="small"><b>Uses:</b> <a href="../../lessons/32-llm/">Lesson 32</a>, <a href="../../lessons/33-llm-engineering/">Lesson 33</a> and <a href="../../lessons/35-local-inference/">Lesson 35</a>. llama.cpp grammars: <a href="https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md">grammars/README.md</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this project:</b> <a href="../../glossary/#constrained-decoding">constrained decoding</a> · <a href="../../glossary/#gguf">GGUF</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/38-diffusion/"><small>Before this</small><b>Lesson 38 · Diffusion</b><span>The last lesson of Stage 6.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 39 · Markov decision processes</b><span>Stage 7 starts here.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 6, project</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-6-fixed-form-chat.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"final": []});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>
