@@ -1,0 +1,73 @@
+{
+ "free": {
+  "n": 300,
+  "valid": 248,
+  "known": 222,
+  "secs": 17.386120080947876,
+  "examples": [
+   "KING LEWIS XI:",
+   "KING RICHARD IV:",
+   "LUCIO:",
+   "BRUTUS:",
+   "PAULINA:",
+   "ROMEO:",
+   "Nurse:",
+   "CORIOLANUS:",
+   "PETER:",
+   "HENRY BOLINGBROKE:",
+   "YORK:",
+   "MARCIUS:"
+  ],
+  "invalid": [
+   "Nurse:",
+   "First Gentleman:",
+   "Clown:",
+   "Second Keeper:",
+   "KING RICHARD III have been fro",
+   "GrORGE:",
+   "Nurse:",
+   "Messenger:"
+  ],
+  "madeup": [
+   "KING RICHARD IV:",
+   "FRIARD:",
+   "LORD NNE:",
+   "PULINA:",
+   "BICKINGHAM:",
+   "KING GEDWARD IV:",
+   "OMPRDINA:",
+   "TLARENCE:"
+  ]
+ },
+ "constrained": {
+  "n": 300,
+  "valid": 300,
+  "known": 268,
+  "secs": 18.493844032287598,
+  "examples": [
+   "KING LEWIS XI:",
+   "KING RICHARD IV:",
+   "LUCIO:",
+   "BRUTUS:",
+   "PAULINA:",
+   "ROMEO:",
+   "NORFOLK:",
+   "SICINIUS:",
+   "PETER:",
+   "HENRY BOLINGBROKE:",
+   "YORK:",
+   "MARCIUS:"
+  ],
+  "invalid": [],
+  "madeup": [
+   "KING RICHARD IV:",
+   "SIR STEPHEN:",
+   "BICKINGHAM:",
+   "LORD FITZWUREY:",
+   "TYBALTHASAR:",
+   "ABRSHOP OF VINCENTIO:",
+   "KING RICHTTER:",
+   "FRIAR LAUREL:"
+  ]
+ }
+}

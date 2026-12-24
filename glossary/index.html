@@ -296,6 +296,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#chain">Lesson 3 · 4 Chain rule</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a> <a class="chip" href="#gradient">Gradient</a></div>
 </article>
+<article class="term" id="chat-template" data-text="chat template prompt template, chat format the exact layout, with special tokens and role names, in which a chat model’s conversations were written during fine-tuning. messages must be turned into this layout before the model reads them. qwen3 wraps each message as &lt;|im_start|&gt;role, a new line, the text and &lt;|im_end|&gt;, and ends with &lt;|im_start|&gt;assistant to give the model its turn.">
+ <h2><a href="#chat-template">Chat template</a></h2>
+ <p class="also">Also called: prompt template, chat format</p>
+ <p>The exact layout, with special tokens and role names, in which a chat model’s conversations were written during fine-tuning. Messages must be turned into this layout before the model reads them.</p>
+ <p class="phys"><b>What it means in the real world:</b> Qwen3 wraps each message as &lt;|im_start|&gt;role, a new line, the text and &lt;|im_end|&gt;, and ends with &lt;|im_start|&gt;assistant to give the model its turn.</p>
+ <p class="meta">First seen in <a href="../lessons/33-llm-engineering/#chat">Lesson 33 · 2 Chat format</a></p>
+ <div class="rel"><a class="chip" href="#language-model">Language model</a> <a class="chip" href="#tool-call">Tool call</a></div>
+</article>
 <article class="term" id="checkpoint" data-text="checkpoint saved weights a saved copy of a model’s parameters, usually taken whenever the validation score improves, so the best version can be restored later. the digit reader’s best epoch saved to a file of about 21 kb.">
  <h2><a href="#checkpoint">Checkpoint</a></h2>
  <p class="also">Also called: saved weights</p>
@@ -367,6 +375,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> For the factory tester: 19 caught, 49 false alarms, 1 missed, 931 correctly passed.</p>
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#accuracy">Lesson 9 · 5 Accuracy can lie</a></p>
  <div class="rel"><a class="chip" href="#precision">Precision</a> <a class="chip" href="#recall">Recall</a> <a class="chip" href="#accuracy">Accuracy</a></div>
+</article>
+<article class="term" id="constrained-decoding" data-text="constrained decoding grammar-constrained generation, structured output setting to zero, at every step, the probability of each token that would break a required format, such as a json schema or a grammar, so the model can only produce valid output. lesson 32’s model wrote speaker names in the right format 248 times in 300 freely and 300 times in 300 when held to it, but still invented some names.">
+ <h2><a href="#constrained-decoding">Constrained decoding</a></h2>
+ <p class="also">Also called: grammar-constrained generation, structured output</p>
+ <p>Setting to zero, at every step, the probability of each token that would break a required format, such as a JSON schema or a grammar, so the model can only produce valid output.</p>
+ <p class="phys"><b>What it means in the real world:</b> Lesson 32’s model wrote speaker names in the right format 248 times in 300 freely and 300 times in 300 when held to it, but still invented some names.</p>
+ <p class="meta">First seen in <a href="../lessons/33-llm-engineering/#structured">Lesson 33 · 4 Structured output</a></p>
+ <div class="rel"><a class="chip" href="#temperature">Temperature</a> <a class="chip" href="#logit">Logit</a></div>
 </article>
 <article class="term" id="constraint-satisfaction" data-text="constraint satisfaction problem csp a problem given as variables, a domain of possible values for each, and constraints on which combinations are allowed. a solution gives every variable a value that breaks no constraint. seven drones, three radio channels, and close neighbours must not share one.">
  <h2><a href="#constraint-satisfaction">Constraint satisfaction problem</a></h2>
@@ -1631,6 +1647,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> With the lesson’s five BPE merges, “singing” is two tokens: sing + ing.</p>
  <p class="meta">First seen in <a href="../lessons/32-llm/#tokens">Lesson 32 · 2 Tokens</a></p>
  <div class="rel"><a class="chip" href="#bpe">Byte-pair encoding</a> <a class="chip" href="#language-model">Language model</a></div>
+</article>
+<article class="term" id="tool-call" data-text="tool call function calling a structured request written by a model, naming a tool from a list it was given and the arguments to pass; the program checks it, runs the tool and returns the result to the model as data. qwen3 writes {&quot;name&quot;: &quot;get_battery&quot;, &quot;arguments&quot;: {&quot;drone_id&quot;: &quot;d7&quot;}} inside &lt;tool_call&gt; tags; the program replies inside &lt;tool_response&gt; tags.">
+ <h2><a href="#tool-call">Tool call</a></h2>
+ <p class="also">Also called: function calling</p>
+ <p>A structured request written by a model, naming a tool from a list it was given and the arguments to pass; the program checks it, runs the tool and returns the result to the model as data.</p>
+ <p class="phys"><b>What it means in the real world:</b> Qwen3 writes {"name": "get_battery", "arguments": {"drone_id": "D7"}} inside &lt;tool_call&gt; tags; the program replies inside &lt;tool_response&gt; tags.</p>
+ <p class="meta">First seen in <a href="../lessons/33-llm-engineering/#tools">Lesson 33 · 6 Tool calls</a></p>
+ <div class="rel"><a class="chip" href="#chat-template">Chat template</a> <a class="chip" href="#constrained-decoding">Constrained decoding</a></div>
 </article>
 <article class="term" id="top-k" data-text="top-k k nearest neighbours (in search) keep only the k highest-scoring results after ranking. how much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model&#x27;s context.">
  <h2><a href="#top-k">Top-k</a></h2>

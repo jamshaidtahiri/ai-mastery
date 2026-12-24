@@ -393,6 +393,21 @@
   ]
  },
  {
+  "id": "chat-template",
+  "name": "Chat template",
+  "also": "prompt template, chat format",
+  "defn": "The exact layout, with special tokens and role names, in which a chat model’s conversations were written during fine-tuning. Messages must be turned into this layout before the model reads them.",
+  "phys": "Qwen3 wraps each message as <|im_start|>role, a new line, the text and <|im_end|>, and ends with <|im_start|>assistant to give the model its turn.",
+  "first": [
+   "../lessons/33-llm-engineering/#chat",
+   "Lesson 33 · 2 Chat format"
+  ],
+  "rel": [
+   "language-model",
+   "tool-call"
+  ]
+ },
+ {
   "id": "checkpoint",
   "name": "Checkpoint",
   "also": "saved weights",
@@ -526,6 +541,21 @@
    "precision",
    "recall",
    "accuracy"
+  ]
+ },
+ {
+  "id": "constrained-decoding",
+  "name": "Constrained decoding",
+  "also": "grammar-constrained generation, structured output",
+  "defn": "Setting to zero, at every step, the probability of each token that would break a required format, such as a JSON schema or a grammar, so the model can only produce valid output.",
+  "phys": "Lesson 32’s model wrote speaker names in the right format 248 times in 300 freely and 300 times in 300 when held to it, but still invented some names.",
+  "first": [
+   "../lessons/33-llm-engineering/#structured",
+   "Lesson 33 · 4 Structured output"
+  ],
+  "rel": [
+   "temperature",
+   "logit"
   ]
  },
  {
@@ -2921,6 +2951,21 @@
   "rel": [
    "bpe",
    "language-model"
+  ]
+ },
+ {
+  "id": "tool-call",
+  "name": "Tool call",
+  "also": "function calling",
+  "defn": "A structured request written by a model, naming a tool from a list it was given and the arguments to pass; the program checks it, runs the tool and returns the result to the model as data.",
+  "phys": "Qwen3 writes {\"name\": \"get_battery\", \"arguments\": {\"drone_id\": \"D7\"}} inside <tool_call> tags; the program replies inside <tool_response> tags.",
+  "first": [
+   "../lessons/33-llm-engineering/#tools",
+   "Lesson 33 · 6 Tool calls"
+  ],
+  "rel": [
+   "chat-template",
+   "constrained-decoding"
   ]
  },
  {

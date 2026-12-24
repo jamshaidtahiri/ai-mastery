@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 32 of 87 lessons live.
+Progress: 33 of 87 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -68,7 +68,7 @@ Progress: 32 of 87 lessons live.
 |---|---|---|---|---|---|---|
 | 31 | [The transformer block](https://jamshaidtahiri.github.io/ai-mastery/lessons/31-transformer/) | Transformer | Lesson 28 | Raschka ch 4; SLP3 ch 7 | edge paper: Attention Is All You Need | live |
 | 32 | [LLMs: tokens, pretraining and sampling](https://jamshaidtahiri.github.io/ai-mastery/lessons/32-llm/) | LLMs | Lesson 31 | Raschka ch 1, 2 and 5; SLP3 ch 2 | edge | live |
-| 33 | LLM engineering: prompts, structured output, tool calls | LLM engineering | Lesson 32 | Huyen, AI Engineering ch 2 and 5; Infante ch 2 | edge | planned |
+| 33 | [LLM engineering: prompts, structured output, tool calls](https://jamshaidtahiri.github.io/ai-mastery/lessons/33-llm-engineering/) | LLM engineering | Lesson 32 | Huyen, AI Engineering ch 2 and 5; Infante ch 2 | edge | live |
 | 34 | Fine-tuning with LoRA and QLoRA | LoRA fine-tuning | Lesson 32 | Raschka ch 6, 7 and Appendix E; LLM Engineer's Handbook ch 5 | edge | planned |
 | 35 | Local inference: llama.cpp, GGUF and the KV cache | Local inference | Lessons 23 and 32 | Huyen, AI Engineering ch 9 | edge | planned |
 | 36 | Vision Transformer | ViT | Lessons 24 and 31 | the ViT paper (An Image is Worth 16x16 Words), sections 3 and 4 | edge | planned |
