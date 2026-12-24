@@ -235,3 +235,6 @@ TERMS = [
  dict(id="ucb", name="UCB", also="upper confidence bound, UCT score", defn="A score for choosing which option to try next: its average reward plus a bonus that is large for options tried few times. It balances exploiting good options and exploring uncertain ones.",
       phys="A move that won 3 of 4 scores 1.90 and is tried before one that won 6 of 10 (1.33).", first=(F + "#mcts", "Lesson 18 · 6 Monte Carlo tree search"), rel=["mcts"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l18_yt.py"))

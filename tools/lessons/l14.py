@@ -255,3 +255,6 @@ TERMS = [
  dict(id="branching-factor", name="Branching factor", also="b", defn="The number of actions available in a typical state. Searching d steps deep reaches about b to the power d states, which is why search gets hard quickly.",
       phys="With 10 moves a turn, looking 10 turns ahead means about 10 billion states.", first=(F + "#compare", "Lesson 14 · 7 Which one when"), rel=["state-space", "breadth-first-search"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l14_yt.py"))

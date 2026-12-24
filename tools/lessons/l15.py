@@ -216,3 +216,6 @@ TERMS = [
  dict(id="relaxed-problem", name="Relaxed problem", also="relaxation", defn="An easier version of a problem with a rule removed. Its exact solution cost is an admissible heuristic for the real problem.",
       phys="Let 8-puzzle tiles slide over each other and you get the Manhattan distance heuristic.", first=(F + "#design", "Lesson 15 · 5 Inventing heuristics"), rel=["heuristic", "admissible-heuristic"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l15_yt.py"))

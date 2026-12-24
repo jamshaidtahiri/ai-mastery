@@ -248,3 +248,6 @@ TERMS = [
  dict(id="arc-consistency", name="Arc consistency", also="constraint propagation, AC-3", defn="A constraint between X and Y is arc consistent when every value left for X has some value left for Y that satisfies it. AC-3 removes unsupported values until every constraint is arc consistent.",
       phys="Fix A = 1 and E = 2, and the rules alone decide the other five drones.", first=(F + "#propagate", "Lesson 16 · 4 Propagation"), rel=["forward-checking", "constraint-satisfaction"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l16_yt.py"))

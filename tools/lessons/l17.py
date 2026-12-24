@@ -256,3 +256,6 @@ TERMS = [
  dict(id="htn", name="Hierarchical task network", also="HTN planning", defn="Planning by breaking tasks into subtasks with given methods (recipes) until only primitive actions remain.",
       phys="deliver(med, clinic) becomes go to the med, pick it, go to the clinic, drop it.", first=(F + "#htn", "Lesson 17 · 7 Task networks"), rel=["classical-planning", "strips"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l17_yt.py"))
