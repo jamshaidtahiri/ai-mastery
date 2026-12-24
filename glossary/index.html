@@ -328,6 +328,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/22-training-loop/#valid">Lesson 22 · 5 Validation and checkpoints</a></p>
  <div class="rel"><a class="chip" href="#early-stopping">Early stopping</a> <a class="chip" href="#validation-set">Validation set</a></div>
 </article>
+<article class="term" id="class-token" data-text="class token [cls] token an extra learned token placed in front of the sequence; it belongs to no input part, gathers information through attention, and its final state is used for the answer. in the course’s vit the answer comes from the class token alone after two blocks.">
+ <h2><a href="#class-token">Class token</a></h2>
+ <p class="also">Also called: [CLS] token</p>
+ <p>An extra learned token placed in front of the sequence; it belongs to no input part, gathers information through attention, and its final state is used for the answer.</p>
+ <p class="phys"><b>What it means in the real world:</b> In the course’s ViT the answer comes from the class token alone after two blocks.</p>
+ <p class="meta">First seen in <a href="../lessons/36-vit/#arch">Lesson 36 · 2 How a ViT reads</a></p>
+ <div class="rel"><a class="chip" href="#vit">Vision Transformer</a> <a class="chip" href="#attention">Attention</a></div>
+</article>
 <article class="term" id="classical-planning" data-text="classical planning automated planning, ai planning finding a sequence of actions that turns a start state into one where all goal facts are true, in a world that is fully known and changes only by the agent’s actions. a drone working out pick, fly, drop, fly back, pick, fly, drop to deliver two parcels.">
  <h2><a href="#classical-planning">Classical planning</a></h2>
  <p class="also">Also called: automated planning, AI planning</p>
@@ -848,6 +856,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/05-probability/#combine">Lesson 5 · 2 And, or</a></p>
  <div class="rel"><a class="chip" href="#probability">Probability</a></div>
 </article>
+<article class="term" id="inductive-bias" data-text="inductive bias built-in assumptions the assumptions a model’s design makes about its data before it learns anything, such as a cnn’s idea that nearby pixels belong together and that a pattern means the same anywhere. with 107 training digits, the cnn’s assumptions were worth about 16 points over the vit; with 1,078, about 2.">
+ <h2><a href="#inductive-bias">Inductive bias</a></h2>
+ <p class="also">Also called: built-in assumptions</p>
+ <p>The assumptions a model’s design makes about its data before it learns anything, such as a CNN’s idea that nearby pixels belong together and that a pattern means the same anywhere.</p>
+ <p class="phys"><b>What it means in the real world:</b> With 107 training digits, the CNN’s assumptions were worth about 16 points over the ViT; with 1,078, about 2.</p>
+ <p class="meta">First seen in <a href="../lessons/36-vit/#ours">Lesson 36 · 3 ViT against CNN</a></p>
+ <div class="rel"><a class="chip" href="#vit">Vision Transformer</a> <a class="chip" href="#convolution">Convolution</a></div>
+</article>
 <article class="term" id="inertia" data-text="inertia within-cluster sum of squares the total squared distance from each point to the centre of its cluster. k-means lowers it every round. 337 with one cluster for the pump, 28.5 with three.">
  <h2><a href="#inertia">Inertia</a></h2>
  <p class="also">Also called: within-cluster sum of squares</p>
@@ -1247,6 +1263,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> How a heating bill changes with the thermostat setting while the hours stay the same; how a score changes when one weight moves.</p>
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#partial">Lesson 3 · 5 Many inputs</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a> <a class="chip" href="#gradient">Gradient</a></div>
+</article>
+<article class="term" id="patch-embedding" data-text="patch embedding patchify, patch projection cutting a picture into square patches, flattening each one, and turning it into a vector of the model’s width with one shared linear projection. a 224 × 224 picture in 16 × 16 patches gives 196 patch tokens.">
+ <h2><a href="#patch-embedding">Patch embedding</a></h2>
+ <p class="also">Also called: patchify, patch projection</p>
+ <p>Cutting a picture into square patches, flattening each one, and turning it into a vector of the model’s width with one shared linear projection.</p>
+ <p class="phys"><b>What it means in the real world:</b> A 224 × 224 picture in 16 × 16 patches gives 196 patch tokens.</p>
+ <p class="meta">First seen in <a href="../lessons/36-vit/#arch">Lesson 36 · 2 How a ViT reads</a></p>
+ <div class="rel"><a class="chip" href="#vit">Vision Transformer</a></div>
 </article>
 <article class="term" id="pddl" data-text="pddl planning domain definition language the standard text language for planning problems: a domain file with types, predicates and actions, and a problem file with objects, start facts and goal. two short files that any open planner can read offline to plan the drone’s deliveries.">
  <h2><a href="#pddl">PDDL</a></h2>
@@ -1855,6 +1879,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Two pushes acting together, like an engine and the wind, or two walks one after the other.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#add">Lesson 1 · 4 Adding</a></p>
  <div class="rel"><a class="chip" href="#resultant">Resultant</a> <a class="chip" href="#scaling">Scaling</a></div>
+</article>
+<article class="term" id="vit" data-text="vision transformer vit a transformer that reads a picture as a sequence of patch tokens, with a learned class token and position vectors, and gives its answer from the class token. the course’s vit reads an 8 × 8 digit as 16 patches of 2 × 2 pixels plus a class token; with 1,078 training digits it got 96% right, with 107 only 73 to 81%.">
+ <h2><a href="#vit">Vision Transformer</a></h2>
+ <p class="also">Also called: ViT</p>
+ <p>A transformer that reads a picture as a sequence of patch tokens, with a learned class token and position vectors, and gives its answer from the class token.</p>
+ <p class="phys"><b>What it means in the real world:</b> The course’s ViT reads an 8 × 8 digit as 16 patches of 2 × 2 pixels plus a class token; with 1,078 training digits it got 96% right, with 107 only 73 to 81%.</p>
+ <p class="meta">First seen in <a href="../lessons/36-vit/#arch">Lesson 36 · 2 How a ViT reads</a></p>
+ <div class="rel"><a class="chip" href="#patch-embedding">Patch embedding</a> <a class="chip" href="#class-token">Class token</a> <a class="chip" href="#transformer-block">Transformer block</a></div>
 </article>
 <article class="term" id="viterbi" data-text="viterbi algorithm most likely path, dynamic programming decoding finding the single most likely sequence of hidden states by keeping, at each step, only the best path ending in each state. calm, windy, windy, windy, windy, windy for the six readings, the same as trying all 64 paths.">
  <h2><a href="#viterbi">Viterbi algorithm</a></h2>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 36 · Vision Transformer · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=22">
+<link rel="stylesheet" href="../../assets/lesson.css?v=22">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=22"></script>
+</head>
+<body data-lesson="36-vit" data-title="Lesson 36 · Vision Transformer">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-36-vit.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-6">Stage 6 · Transformers, LLMs and LLM engineering</a></li><li aria-current="page">Lesson 36</li></ol>
+  <h1>Vision Transformer</h1>
+  <p class="lede">Read a picture as a sequence of words. You will cut digits into patches, run them through Lesson 31’s transformer, race a small ViT against Lesson 24’s CNN as the training set grows, and see in your browser which patches the model looks at.</p>
+  <p class="lmeta">Stage 6 · Lesson 36 · about 45 minutes · needs Lessons 24 and 31</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-36-vit.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">7 sections</span></div><ol>
+<li data-secs="why arch"><span class="rt-n">1</span><div><a href="#why">The idea</a><small>Sections 1–2 · images as words, how a ViT reads</small><span class="rt-c"></span></div></li><li data-secs="ours lab attn"><span class="rt-n">2</span><div><a href="#ours">The evidence</a><small>Sections 3–5 · ViT against CNN, the lab, attention maps</small><span class="rt-c"></span></div></li><li data-secs="edge meaning quiz code"><span class="rt-n">3</span><div><a href="#edge">Use it and prove it</a><small>Sections 6–7, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="36" data-stage="6" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Images as words</a></li><li><a href="#arch">2 How a ViT reads</a></li><li><a href="#ours">3 ViT against CNN</a></li><li><a href="#lab">4 Attention lab</a></li><li><a href="#attn">5 What attention shows</a></li><li><a href="#edge">6 Edge corner</a></li><li><a href="#meaning">7 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · An image is a sequence of patches</h2>
+
+  <p>Lesson 24’s CNN looked at a picture through small sliding windows, and it was built to: a 3 × 3 filter only ever sees neighbouring pixels, and the same filter is used everywhere. Those are assumptions about images, built into the design. They help, because they are mostly true.</p>
+  <p>In 2020 Dosovitskiy and colleagues asked whether those assumptions are needed at all. Their <a href="../../glossary/#vit">Vision Transformer</a> (ViT) cuts a picture into square <b>patches</b>, treats each patch like a word, and hands the sequence to the transformer of Lesson 31, almost unchanged. Their paper’s title says it: “An Image is Worth 16x16 Words”.</p>
+  <p>Think of a jigsaw puzzle laid out in rows. A CNN studies each piece’s edges against its neighbours. A ViT reads all the pieces at once, each knowing only its own picture and its place number, and works out for itself which pieces belong together.</p>
+
+ </div>
+</section>
+<section class="band" id="arch">
+ <div class="wrap">
+  <h2>2 · How a ViT reads a picture</h2>
+
+  <h3>Worked example: 16 tokens from one digit</h3>
+  <p>Take an 8 × 8 digit. Cut it into a 4 × 4 grid of patches, each 2 × 2 pixels. Each patch becomes a row of 4 numbers, read left to right, top to bottom, so the picture is now a sequence of 16 short vectors, like 16 words.</p>
+  <ol>
+   <li><b>Project:</b> one shared weight matrix turns each patch’s 4 numbers into 32, the model’s width. This is the ViT’s only “look at pixels” step.</li>
+   <li><b>Add a class token:</b> a 17th vector, learned, put at the front. It belongs to no patch; its job is to collect what the whole picture says.</li>
+   <li><b>Add positions:</b> attention ignores order (Lesson 31), so each of the 17 slots adds its own learned position vector. Without it, a shuffled picture would look the same.</li>
+   <li><b>Transformer blocks:</b> the same pre-norm blocks as Lesson 31. Every patch can attend to every other patch, near or far, from the first layer.</li>
+   <li><b>Read the answer</b> from the class token alone: a final norm and one linear layer give 10 scores, one per digit.</li>
+  </ol>
+  <div class="stepper" id="vitsteps"><h3>Worked example: one 8 × 8 digit through the ViT</h3><p>The course’s ViT on the first test 0. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 320" role="img" aria-label="Step-through of a Vision Transformer: cut into 16 patches, flatten, project to 32 numbers, add a class token and positions, transformer blocks, read the class token"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>The paper’s standard picture is 224 × 224 pixels in 16 × 16 patches: 14 × 14 = 196 patches plus the class token, 197 tokens. Halve the patch size and the tokens grow four times, and attention, which compares every pair, about sixteen times.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="ours">
+ <div class="wrap">
+  <h2>3 · Our experiment: ViT against CNN on the same digits</h2>
+
+  <p>We trained a small ViT, 2 × 2 patches, width 32, 4 heads and 2 blocks, 18,218 weights, on the 1,797 digits of Lesson 24 with the same split, beside Lesson 24’s CNN (1,898 weights) and its plain network (4,810 weights). Then we trained all three again on smaller slices of the training set, three times each with different seeds. The table gives right answers on the 360 test digits.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>training digits</th><th>CNN</th><th>plain network</th><th>ViT</th></tr></thead><tbody><tr><td class="num">107</td><td class="num">90 to 94%</td><td class="num">88 to 93%</td><td class="num">73 to 81%</td></tr><tr><td class="num">269</td><td class="num">94 to 96%</td><td class="num">93 to 95%</td><td class="num">86 to 91%</td></tr><tr><td class="num">539</td><td class="num">96 to 98%</td><td class="num">96 to 97%</td><td class="num">93 to 94%</td></tr><tr><td class="num">1,078</td><td class="num">98 to 99%</td><td class="num">97 to 98%</td><td class="num">96%</td></tr></tbody></table></div>
+  <p class="small">Course machine, 300 passes over the data each, keeping the step that did best on the validation digits. Three seeds per cell: the range is the lowest and highest of the three.</p>
+  <ul>
+   <li><b>With 107 digits the ViT is far behind:</b> about 16 points below the CNN on average. It has to learn from scratch what the CNN was given: that neighbouring pixels matter together and that a stroke means the same anywhere.</li>
+   <li><b>The gap closes as data grows:</b> about 3 points at 539 digits and 2 at 1,078.</li>
+   <li><b>That is the paper’s finding in small.</b> On mid-sized data the ViT came out a few points below strong CNNs; with 14 million to 303 million pictures it won. In the paper’s words, “large scale training trumps inductive bias”.</li>
+  </ul>
+  <p>Shifting the training digits by a pixel at random, a standard trick from Lesson 24, did not help any of the three here: an 8 × 8 digit loses too much at its edges when moved.</p>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>4 · Try it: see where the ViT looks</h2>
+
+  <p>The trained ViT runs in your browser. Pick a test digit, or draw your own by clicking and dragging on the grid (click a lit square to clear it). Red shows how much the class token attends to each 2 × 2 patch in the last layer, averaged over the four heads.</p>
+  <div class="btns" id="vpick" role="group" aria-label="Test digits"></div>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+   <svg id="vgrid" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="8 by 8 digit with attention shading" style="touch-action:none;cursor:crosshair"></svg>
+   <svg id="vbars" viewBox="0 0 300 240" width="300" height="240" role="img" aria-label="probability for each digit"></svg>
+  </div>
+  <p class="btns"><button type="button" class="am-btn" id="vclear">Clear the grid</button></p>
+  <div class="res" id="vres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Pick the digits the model gets wrong (marked ✗). Where was it looking?</li>
+   <li>Draw a 1 as a single vertical stroke, then move it one column left. Does the answer change?</li>
+   <li>Draw half a 0. When does it stop being a 0?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="attn">
+ <div class="wrap">
+  <h2>5 · What the attention map tells you, and what it does not</h2>
+
+  <p>An attention map is the easiest window into a ViT, and the easiest to over-read. It shows where the class token took information from in one layer, not why the answer is right, and earlier layers may have already moved that information between patches. Treat it as a hint about what the model used, then test the hint: cover those patches and see whether the answer changes.</p>
+  <p>The paper also looked at the learned <b>position</b> vectors. In its large models, neighbouring patches ended up with similar position vectors, and rows and columns showed up, so the model had learned the picture’s 2D layout from 1D numbering. Ours, trained on 1,078 digits, had not: the cosine similarity (Lesson 1) of neighbouring positions averages -0.014, the same as for patches four or more steps apart (0.010). Another sign of the same story: structure the CNN is given, the ViT must learn, and it needs data to do so.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>6 · Edge corner: ViTs on small devices</h2>
+
+  <ul>
+   <li><b>Weights against work:</b> our ViT has about ten times the CNN’s weights (18,218 against 1,898). Its cost per picture grows with the square of the number of patches, so bigger patches are the first lever on a small device.</li>
+   <li><b>Measured:</b> the lab’s plain JavaScript runs one digit in about 1.9 ms in Node.js 22 on the course machine; the notebook’s NumPy version takes about 1 to 2 ms. A board will be slower: time it there.</li>
+   <li><b>Few pictures, small device:</b> with little data, a small CNN is still the safer choice, as our first row shows. ViTs pay off when they start from weights pretrained on many images, which is how they are almost always used.</li>
+   <li><b>Lesson 37 builds on this:</b> vision-language models put a ViT in front of a language model, turning a picture into tokens the language model can read.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>7 · Where Vision Transformers are used</h2>
+
+  <div class="cards">
+   <div class="card"><h3>Image understanding at scale</h3><p>Pretrained ViTs are a standard starting point for classifying, searching and grouping large photo collections.</p></div>
+   <div class="card"><h3>Reading documents</h3><p>The image side of many document and vision-language models is a ViT that turns a page into patch tokens.</p></div>
+   <div class="card"><h3>Medical and satellite images</h3><p>A pretrained ViT is fine-tuned on a few thousand labelled scans or tiles, the setting where pretraining matters most.</p></div>
+   <div class="card"><h3>Drones and robots</h3><p>Small ViT variants, or a CNN front end with attention on top, run on boards next to the camera.</p></div>
+  </div>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Bigger patches: fewer tokens, coarser view</h2></summary>
+  <p>With 4 × 4 patches our digits become only 4 tokens of 16 numbers. The ViT then has fewer pairs to compare and the same 18,218 weights, and on the full training set it scored 97% against 96% for 2 × 2 patches, one run each. The real choice on large pictures is the same trade: smaller patches see finer detail but cost far more attention.</p>
+</details></div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself. The notebook cuts digits into patches, runs the course’s trained ViT in plain NumPy and draws its attention, counts tokens for real picture sizes, checks what the position vectors learned, and, with PyTorch, repeats the data-size race.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-36-vit.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-36-vit.ipynb">Open in Colab</a></p>
+  <p class="small">Sections 1 to 4 and 6 run in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. Section 5 trains a ViT and a CNN and needs PyTorch, so run it in Colab or on your own computer. The trained ViT sits in <code>data/</code>; Colab fetches it once. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-36-vit.ipynb"><code>lesson-36-vit.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-36-vit.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-36-vit.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 37: put a vision encoder in front of a language model, so a model can read a page or describe a picture, and build a small text reader of our own. See where this lesson leads on the <a href="../../concept-map/#vit">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> The paper: Dosovitskiy and others, <a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words</a> (2020), sections 3 and 4: the model, then the experiments and the look inside the trained model. Lesson 31’s block and Lesson 24’s CNN are the two halves of the comparison.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#vit">Vision Transformer</a> · <a href="../../glossary/#patch-embedding">patch embedding</a> · <a href="../../glossary/#class-token">class token</a> · <a href="../../glossary/#inductive-bias">inductive bias</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 36 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../35-local-inference/"><small>Before this</small><b>Lesson 35 · Local inference</b><span>llama.cpp, GGUF and the KV cache.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 37 · Vision-language models</b><span>Pictures and pages into words.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 6, Lesson 36</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-36-vit.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=22"></script>
+<script>
+AM.quiz({"q1": [["A 32 × 32 picture is cut into 8 × 8 patches. How many tokens does the ViT read?", ["17", "16", "1,024", "64"], 0, "32 ÷ 8 = 4 patches a side, 4 × 4 = 16 patches, plus the class token: 17.", [null, "That forgets the class token.", "That counts pixels, not patches.", "That is the pixels in one patch."]], ["What is the class token for?", ["It holds the first patch’s pixels", "It marks where the picture ends", "It tells the model which label it should be learning", "It collects what the whole picture says"], 3, "It belongs to no patch; after the blocks, the answer is read from it alone.", ["The first patch has its own token.", "Pictures need no end marker.", "The label is never an input.", null]]], "q2": [["The class token pays most attention to two patches. What can you safely say?", ["The model is certainly right", "Those patches fed the answer most in that layer", "The other patches were ignored entirely by every layer", "The model understands the digit"], 1, "Attention shows where information came from in one layer; test the hint by covering those patches.", ["Attention says nothing about being right.", null, "Earlier layers may have mixed their information in.", "That is far more than one map can show."]], ["Our ViT’s neighbouring positions are no more alike than distant ones. Why, most likely?", ["Position vectors cannot learn layout", "The patches were cut at the wrong size for 8 × 8 digits", "Too few training pictures to learn it", "Attention ignores position vectors"], 2, "The paper’s large models learned layout from millions of pictures; ours saw 1,078.", ["The paper shows they can.", "Patch size does not stop it.", null, "Positions are added to the tokens attention reads."]]], "final": [["What is the ViT’s only step that looks at raw pixels?", ["The attention between patches in the very first block", "The shared projection of each flattened patch", "The final linear layer", "The position vectors"], 1, "One matrix turns each patch’s pixels into the model’s width; everything after works on those vectors.", ["Attention works on projected tokens.", null, "That reads the class token.", "Positions are learned, not read from pixels."]], ["Why does a ViT need position vectors?", ["To make the model larger", "To store the colour and brightness of each patch, which the pixels cannot carry", "Attention ignores order, so a shuffled picture would look the same", "Because patches overlap"], 2, "Without positions, the set of patches has no layout; attention treats them as a bag.", ["Size is not the point.", "Colour is in the patch itself.", null, "ViT patches do not overlap."]], ["With 107 training digits, how did our ViT compare with the CNN?", ["Far behind, by about 18 points", "About the same, within a point or two either way", "Far ahead", "It could not train at all"], 0, "CNN 90 to 94%, ViT 73 to 81% over three seeds.", [null, "The gap was large at this size.", "The CNN won clearly.", "It trained, just less well."]], ["What does “less inductive bias” mean for a ViT?", ["It is less accurate everywhere", "It cannot see local detail", "It has fewer weights than a CNN of the same accuracy", "Fewer assumptions about images are built in"], 3, "Nothing in its design says nearby pixels belong together; it must learn that from data.", ["With enough data it wins.", "It can learn local detail, with data.", "Ours has ten times the CNN’s weights.", null]], ["A 224 × 224 picture in 16 × 16 patches gives 197 tokens. With 8 × 8 patches, about how much more attention work?", ["Twice as much", "Four times as much", "Sixteen times as much", "The same"], 2, "785 tokens instead of 197: four times the tokens, and attention compares every pair, so about sixteen times.", ["Tokens alone grow four times.", "That is the token count, not the pairs.", null, "More tokens always cost more."]], ["When does a ViT beat a CNN, according to the paper?", ["When trained on very large datasets", "Always, on any data", "Only on tiny pictures such as 8 × 8 digits", "Never, on classification"], 0, "With 14 million to 303 million pictures the picture changed in the ViT’s favour.", [null, "On mid-sized data it fell a few points behind.", "The paper used 224 × 224 and larger.", "It reported excellent classification results."]], ["Shifting the training digits by one pixel did not help here. Why?", ["Shifts always hurt transformers", "An 8 × 8 digit loses too much at its edges", "The shift was applied to the test set", "The model ignores pixels near the edge"], 1, "On such small pictures a one-pixel move can cut off part of a stroke.", ["Shifts often help on larger pictures.", null, "Only training digits were shifted.", "Edge pixels are used like any other."]], ["You must classify parts on a small board with 500 labelled photos and no pretrained model. What is the safer first choice?", ["A large ViT trained from scratch", "No model: 500 photos are never enough", "A ViT with 1 × 1 patches", "A small CNN"], 3, "With few pictures, the CNN’s built-in assumptions help most, as our first table row shows.", ["Too little data for that.", "Our CNN did well with 539 digits.", "That makes thousands of tokens and still learns little.", null]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const VS=[['The digit','An 8 × 8 test digit: 64 brightness values from 0 to 1.','64 pixels'],
+ ['Cut into patches','A 4 × 4 grid of 2 × 2 patches. Each patch is flattened to 4 numbers, left to right, top to bottom.','16 patches × 4 numbers'],
+ ['Project','One shared matrix turns each patch’s 4 numbers into 32.','16 tokens × 32'],
+ ['Class token','A learned 17th token goes in front. It belongs to no patch.','17 tokens × 32'],
+ ['Positions','Each slot adds its own learned position vector, so order is known.','tokens + positions'],
+ ['Two blocks','Every token attends to every other token, then a small network: Lesson 31’s block, twice.','17 × 17 attention, twice'],
+ ['Answer','The class token goes through a norm and one linear layer: 10 scores, one per digit.','10 scores → softmax']];
+const VD=[0,0,4,14,16,4,0,0,0,0,12,8,9,12,0,0,0,2,11,0,0,12,3,0,0,4,7,0,0,5,8,0,0,6,4,0,0,4,8,0,0,4,9,0,0,6,8,0,0,0,14,9,6,15,2,0,0,0,4,16,15,5,0,0];
+function drawVit(st){let h='';const c=18,x0=10,y0=40;
+ for(let r=0;r<8;r++)for(let q=0;q<8;q++){const v=VD[r*8+q]/16,gx=st>=1?Math.floor(q/2)*4:0,gy=st>=1?Math.floor(r/2)*4:0;
+  h+=`<rect x="${x0+q*c+gx}" y="${y0+r*c+gy}" width="${c-1}" height="${c-1}" style="fill:var(--ink);opacity:${0.08+0.85*v}"/>`}
+ if(st>=2){const tx=230;for(let i=0;i<(st>=3?17:16);i++){const isC=st>=3&&i===0,y=y0+i*13;
+   h+=`<rect x="${tx}" y="${y}" width="${st>=4?110:90}" height="10" rx="2" style="fill:${isC?'var(--hot)':'var(--bg2)'};stroke:var(--line)"/>`;
+   if(st>=4)h+=`<rect x="${tx+92}" y="${y}" width="18" height="10" rx="2" style="fill:var(--hot-soft);stroke:var(--line)"/>`}
+  h+=`<text x="${tx}" y="${y0-8}" style="font:12px var(--f-body);fill:var(--mute)">${st>=3?'17':'16'} tokens × 32${st>=4?' + position':''}</text>`}
+ if(st>=5)h+=`<text x="230" y="290" style="font:600 12px var(--f-body);fill:var(--ink)">${st===5?'blocks: every token sees every token':'answer: read the class token'}</text>`;
+ if(st===6)h+=`<text x="230" y="306" style="font:600 12px var(--f-body);fill:var(--hot)">→ 0, 99.96% sure</text>`;
+ return h}
+AM.stepper('vitsteps',{steps:VS,draw:drawVit});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+// A tiny Vision Transformer in plain JavaScript: 2 x 2 patches of an 8 x 8 digit, a class token, learned positions,
+// pre-norm encoder blocks (as PyTorch's TransformerEncoderLayer with norm_first), a head on the class token.
+const VIT={};
+VIT.erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x))};
+VIT.gelu=x=>0.5*x*(1+VIT.erf(x/Math.SQRT2));
+function ln(x,w,b){const n=x.length;let m=0;for(const v of x)m+=v;m/=n;let s=0;for(const v of x)s+=(v-m)*(v-m);const k=1/Math.sqrt(s/n+1e-5);return x.map((v,i)=>(v-m)*k*w[i]+b[i])}
+function lin(W,b,x,o,i){const y=new Float64Array(o);for(let r=0;r<o;r++){let s=b?b[r]:0;for(let j=0;j<i;j++)s+=W[r*i+j]*x[j];y[r]=s}return y}
+// img: 64 numbers 0..1, row by row. Returns {probs, attn (last layer, class token -> 16 patches, heads averaged)}
+VIT.run=function(M,img){const {d,heads,layers,mlp,patch}=M.cfg,g=8/patch,n=g*g,hd=d/heads;let T=[];
+ T.push(Float64Array.from(M.cls));
+ for(let pr=0;pr<g;pr++)for(let pc=0;pc<g;pc++){const v=[];for(let a=0;a<patch;a++)for(let b=0;b<patch;b++)v.push(img[(pr*patch+a)*8+pc*patch+b]);T.push(lin(M.proj_w,M.proj_b,v,d,patch*patch))}
+ T=T.map((t,i)=>t.map((v,j)=>v+M.pos[i*d+j]));let attn=null;
+ for(let l=0;l<layers;l++){const L=M.L[l],A=T.map(t=>ln(t,L.n1w,L.n1b)),QKV=A.map(a=>lin(L.inw,L.inb,a,3*d,d)),O=[];
+  const at=new Float64Array(n+1);
+  for(let i=0;i<=n;i++){const y=new Float64Array(d);
+   for(let h=0;h<heads;h++){const sc=[];let mx=-1e30;
+    for(let j=0;j<=n;j++){let z=0;for(let k=0;k<hd;k++)z+=QKV[i][h*hd+k]*QKV[j][d+h*hd+k];z/=Math.sqrt(hd);sc.push(z);if(z>mx)mx=z}
+    let s=0;for(let j=0;j<=n;j++){sc[j]=Math.exp(sc[j]-mx);s+=sc[j]}
+    for(let j=0;j<=n;j++){const p=sc[j]/s;if(i===0)at[j]+=p/heads;for(let k=0;k<hd;k++)y[h*hd+k]+=p*QKV[j][2*d+h*hd+k]}}
+   O.push(lin(L.outw,L.outb,y,d,d))}
+  if(l===layers-1)attn=Array.from(at.slice(1));
+  T=T.map((t,i)=>t.map((v,j)=>v+O[i][j]));
+  T=T.map(t=>{const b=ln(t,L.n2w,L.n2b),h=lin(L.l1w,L.l1b,b,mlp,d).map(VIT.gelu),o=lin(L.l2w,L.l2b,h,d,mlp);return t.map((v,j)=>v+o[j])})}
+ const z=lin(M.head_w,M.head_b,ln(T[0],M.nw,M.nb),10,d),mx=Math.max(...z),e=z.map(v=>Math.exp(v-mx)),s=e.reduce((a,b)=>a+b,0);
+ return {probs:e.map(v=>v/s),attn}};
+if(typeof module!=='undefined')module.exports=VIT;
+
+let M=null,img=new Array(64).fill(0),drawing=false,paint=1;
+function render(){if(!M)return;const r=VIT.run(M,img),mx=Math.max(...r.attn),c=30;let h='';
+ for(let i=0;i<64;i++){const y=Math.floor(i/8),x=i%8,pi=Math.floor(y/2)*4+Math.floor(x/2),a=r.attn[pi]/mx;
+  h+=`<rect x="${x*c}" y="${y*c}" width="${c}" height="${c}" style="fill:var(--bg2)"/><rect x="${x*c}" y="${y*c}" width="${c}" height="${c}" style="fill:var(--hot);opacity:${(0.55*a).toFixed(3)}"/>`;
+  h+=`<rect x="${x*c+4}" y="${y*c+4}" width="${c-8}" height="${c-8}" rx="3" style="fill:var(--ink);opacity:${(img[i]*0.9).toFixed(3)}"/>`}
+ for(let k=1;k<4;k++)h+=`<line x1="${k*60}" y1="0" x2="${k*60}" y2="240" style="stroke:var(--line)"/><line x1="0" y1="${k*60}" x2="240" y2="${k*60}" style="stroke:var(--line)"/>`;
+ $('vgrid').innerHTML=h;const best=r.probs.indexOf(Math.max(...r.probs));let b='';
+ r.probs.forEach((p,d)=>{b+=`<text x="4" y="${d*23+17}" style="font:600 13px var(--f-mono);fill:var(--ink)">${d}</text><rect x="22" y="${d*23+4}" width="${Math.max(1,p*260)}" height="16" rx="3" style="fill:${d===best?'var(--hot)':'var(--mute)'};opacity:${d===best?1:0.5}"/><text x="${28+p*260}" y="${d*23+17}" style="font:12px var(--f-body);fill:var(--mute)">${p>0.005?(100*p).toFixed(0)+'%':''}</text>`});
+ $('vbars').innerHTML=b;const self=1-r.attn.reduce((a,v)=>a+v,0);
+ $('vres').innerHTML=`<div><span>The ViT says</span><b class="num">${best}, ${(100*r.probs[best]).toFixed(0)}%</b></div><div><span>Patch it looks at most</span><b class="num">row ${Math.floor(r.attn.indexOf(mx)/4)+1}, column ${r.attn.indexOf(mx)%4+1}</b></div><div><span>Attention to itself</span><b class="num">${(100*self).toFixed(0)}%</b></div>`}
+function cell(e){const s=$('vgrid').getBoundingClientRect(),x=Math.floor((e.clientX-s.left)/s.width*8),y=Math.floor((e.clientY-s.top)/s.height*8);return (x>=0&&x<8&&y>=0&&y<8)?y*8+x:-1}
+$('vgrid').addEventListener('pointerdown',e=>{const i=cell(e);if(i<0)return;drawing=true;paint=img[i]>0.5?0:1;img[i]=paint;render();$('vgrid').setPointerCapture(e.pointerId)});
+$('vgrid').addEventListener('pointermove',e=>{if(!drawing)return;const i=cell(e);if(i>=0&&img[i]!==paint){img[i]=paint;render()}});
+$('vgrid').addEventListener('pointerup',()=>drawing=false);
+$('vclear').onclick=()=>{img=new Array(64).fill(0);render()};
+fetch('vit-digits.json').then(r=>{if(!r.ok)throw new Error('status '+r.status);return r.json()}).then(m=>{M=m;
+ const box=$('vpick');m.test.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t.label+(t.pred!==t.label?' ✗':'');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','test digit '+t.label+(t.pred!==t.label?', the model gets it wrong':''));
+  b.onclick=()=>{img=t.img.map(v=>v/16);box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};box.appendChild(b)});
+ box.firstChild.click()}).catch(e=>{$('vres').textContent='The model could not be loaded ('+(e&&e.message||e)+'). Reload the page to try again.'});
+
+}
+</script>
+</body>
+</html>

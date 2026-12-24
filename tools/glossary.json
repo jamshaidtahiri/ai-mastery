@@ -453,6 +453,21 @@
   ]
  },
  {
+  "id": "class-token",
+  "name": "Class token",
+  "also": "[CLS] token",
+  "defn": "An extra learned token placed in front of the sequence; it belongs to no input part, gathers information through attention, and its final state is used for the answer.",
+  "phys": "In the course’s ViT the answer comes from the class token alone after two blocks.",
+  "first": [
+   "../lessons/36-vit/#arch",
+   "Lesson 36 · 2 How a ViT reads"
+  ],
+  "rel": [
+   "vit",
+   "attention"
+  ]
+ },
+ {
   "id": "classical-planning",
   "name": "Classical planning",
   "also": "automated planning, AI planning",
@@ -1453,6 +1468,21 @@
   ]
  },
  {
+  "id": "inductive-bias",
+  "name": "Inductive bias",
+  "also": "built-in assumptions",
+  "defn": "The assumptions a model’s design makes about its data before it learns anything, such as a CNN’s idea that nearby pixels belong together and that a pattern means the same anywhere.",
+  "phys": "With 107 training digits, the CNN’s assumptions were worth about 16 points over the ViT; with 1,078, about 2.",
+  "first": [
+   "../lessons/36-vit/#ours",
+   "Lesson 36 · 3 ViT against CNN"
+  ],
+  "rel": [
+   "vit",
+   "convolution"
+  ]
+ },
+ {
   "id": "inertia",
   "name": "Inertia",
   "also": "within-cluster sum of squares",
@@ -2228,6 +2258,20 @@
   "rel": [
    "derivative",
    "gradient"
+  ]
+ },
+ {
+  "id": "patch-embedding",
+  "name": "Patch embedding",
+  "also": "patchify, patch projection",
+  "defn": "Cutting a picture into square patches, flattening each one, and turning it into a vector of the model’s width with one shared linear projection.",
+  "phys": "A 224 × 224 picture in 16 × 16 patches gives 196 patch tokens.",
+  "first": [
+   "../lessons/36-vit/#arch",
+   "Lesson 36 · 2 How a ViT reads"
+  ],
+  "rel": [
+   "vit"
   ]
  },
  {
@@ -3350,6 +3394,22 @@
   "rel": [
    "resultant",
    "scaling"
+  ]
+ },
+ {
+  "id": "vit",
+  "name": "Vision Transformer",
+  "also": "ViT",
+  "defn": "A transformer that reads a picture as a sequence of patch tokens, with a learned class token and position vectors, and gives its answer from the class token.",
+  "phys": "The course’s ViT reads an 8 × 8 digit as 16 patches of 2 × 2 pixels plus a class token; with 1,078 training digits it got 96% right, with 107 only 73 to 81%.",
+  "first": [
+   "../lessons/36-vit/#arch",
+   "Lesson 36 · 2 How a ViT reads"
+  ],
+  "rel": [
+   "patch-embedding",
+   "class-token",
+   "transformer-block"
   ]
  },
  {
