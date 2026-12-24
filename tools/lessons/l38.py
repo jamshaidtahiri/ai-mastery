@@ -30,8 +30,8 @@ S.append(dict(id="forward", toc="Adding noise", h2="Spoiling a picture, step by 
   <p class="eq">x<sub>t</sub> = √ᾱ<sub>t</sub> · x₀ + √(1 − ᾱ<sub>t</sub>) · ε</p>
   <p>where ε is fresh random noise and ᾱ<sub>t</sub> is the product of all the (1 − β) up to step t. The two weights are the share of picture left and the share of noise added. Worked out for the paper’s schedule:</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>step t</th><th>1</th><th>50</th><th>100</th><th>250</th><th>500</th><th>750</th><th>1,000</th></tr></thead><tbody>
-   <tr><td>picture kept, √ᾱ</td>{"".join(f'<td class="num">{K[t][0]}</td>' for t in ("1","50","100","250","500","750","1000"))}</tr>
-   <tr><td>noise added, √(1 − ᾱ)</td>{"".join(f'<td class="num">{K[t][1]}</td>' for t in ("1","50","100","250","500","750","1000"))}</tr>
+   <tr><td>picture kept, √ᾱ</td>{"".join(f'<td class="num">{K[t][0]:.3f}</td>' for t in ("1","50","100","250","500","750","1000"))}</tr>
+   <tr><td>noise added, √(1 − ᾱ)</td>{"".join(f'<td class="num">{K[t][1]:.3f}</td>' for t in ("1","50","100","250","500","750","1000"))}</tr>
   </tbody></table></div>
   <p>Check one column yourself: at step 250, 0.724² + 0.690² = 0.524 + 0.476 = 1. The two squares always add to 1, so the picture fades while the noise grows and the overall size of the numbers stays the same. By step 1,000 less than 1% of the picture is left: it is static.</p>
 '''))
@@ -77,8 +77,8 @@ S.append(dict(id="lab", toc="Making lab", h2="Try it: watch a digit appear", bod
   <div class="btns" id="rpick" role="group" aria-label="Digit to make"></div>
   <p class="btns"><button type="button" class="am-btn" id="ragain">Same digit, new static</button></p>
   <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
-   <figure style="margin:0"><svg id="rgrid" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="The picture at the current step"></svg><figcaption class="note">the picture at step <span id="rstep" class="num">1000</span></figcaption></figure>
-   <figure style="margin:0"><svg id="rguess" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="The model's guess of the finished digit"></svg><figcaption class="note">the model’s guess of the finished digit</figcaption></figure>
+   <figure style="margin:0"><svg id="rgrid" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="The picture at the current step"></svg><figcaption style="font-size:13px;color:var(--mute);margin-top:4px">the picture at step <span id="rstep" class="num">1000</span></figcaption></figure>
+   <figure style="margin:0"><svg id="rguess" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="The model's guess of the finished digit"></svg><figcaption style="font-size:13px;color:var(--mute);margin-top:4px">the model’s guess of the finished digit</figcaption></figure>
   </div>
   <div class="res" id="rres" aria-live="polite"></div>
   <ol class="try">
@@ -169,15 +169,15 @@ function fwd(){if(!REAL)return;const t=+$('ft').value;$('fto').textContent=t;con
  const ab=t===0?1:DDPM.abar[t-1],a=Math.sqrt(ab),b=Math.sqrt(1-ab);grid('fgrid',x0.map((v,i)=>a*v+b*fnoise[i]));
  $('fres').innerHTML=`<div><span>Picture kept, √ᾱ</span><b class="num">${a.toFixed(3)}</b></div><div><span>Noise added, √(1 − ᾱ)</span><b class="num">${b.toFixed(3)}</b></div><div><span>Squares add to</span><b class="num">${(a*a+b*b).toFixed(3)}</b></div>`}
 function make(){if(!M)return;const my=++running,rng=DDPM.rng(seed*1000+rc);let x=new Float32Array(64).map(()=>DDPM.randn(rng)),t=999;const t0=performance.now();
- $('rres').textContent='Making a '+rc+'…';
+ $('rres').textContent=(rc===8?'Making an ':'Making a ')+rc+'…';
  function chunk(){if(my!==running)return;for(let k=0;k<25&&t>=0;k++,t--){const e=DDPM.eps(M,x,t,rc),kk=DDPM.beta[t]/Math.sqrt(1-DDPM.abar[t]),ia=1/Math.sqrt(DDPM.alpha[t]),sb=Math.sqrt(DDPM.beta[t]);
    const g=x.map((v,i)=>(v-Math.sqrt(1-DDPM.abar[t])*e[i])/Math.sqrt(DDPM.abar[t]));
    for(let i=0;i<64;i++){x[i]=(x[i]-kk*e[i])*ia;if(t>0)x[i]+=sb*DDPM.randn(rng)}
    if(k===24||t===0){grid('rgrid',x);grid('rguess',g);$('rstep').textContent=Math.max(t,0)}}
-  if(t>=0)requestAnimationFrame(chunk);else $('rres').innerHTML=`<div><span>Made</span><b class="num">a ${rc}</b></div><div><span>Network calls</span><b class="num">1,000</b></div><div><span>Time in your browser</span><b class="num">${Math.round(performance.now()-t0)} ms, with drawing</b></div>`}
+  if(t>=0)requestAnimationFrame(chunk);else $('rres').innerHTML=`<div><span>Made</span><b class="num">${rc===8?'an':'a'} ${rc}</b></div><div><span>Network calls</span><b class="num">1,000</b></div><div><span>Time in your browser</span><b class="num">${Math.round(performance.now()-t0)} ms, with drawing</b></div>`}
  chunk()}
 $('ft').oninput=fwd;$('ragain').onclick=()=>{seed++;make()};
-for(let d=0;d<10;d++){const b=document.createElement('button');b.type='button';b.textContent='Make a '+d;b.setAttribute('aria-pressed',d===rc);b.onclick=()=>{rc=d;seed=1;$('rpick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));make()};$('rpick').appendChild(b)}
+for(let d=0;d<10;d++){const b=document.createElement('button');b.type='button';b.textContent=(d===8?'Make an ':'Make a ')+d;b.setAttribute('aria-pressed',d===rc);b.onclick=()=>{rc=d;seed=1;$('rpick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));make()};$('rpick').appendChild(b)}
 Promise.all([DDPM.load('ddpm-digits.bin'),fetch('diffusion-digits.json').then(r=>{if(!r.ok)throw new Error('status '+r.status);return r.json()})]).then(([m,d])=>{M=m;REAL=d.digits;
  REAL.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent='Real '+i;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{fi=i;fnoise=null;$('fpick').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fwd()};$('fpick').appendChild(b)});
  fwd();make()}).catch(e=>{$('rres').textContent='The model could not be loaded ('+(e&&e.message||e)+'). Reload the page to try again.'});
