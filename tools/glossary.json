@@ -32,6 +32,22 @@
   ]
  },
  {
+  "id": "activation-function",
+  "name": "Activation function",
+  "also": "activation, non-linearity",
+  "defn": "The bend a neuron applies to its weighted sum, such as the sigmoid, tanh, ReLU or GELU. Without it, any stack of layers is equivalent to a single straight-line rule.",
+  "phys": "The rule a committee applies to its vote total: a sharp yes or no (step), a confidence (sigmoid), or “only if positive” (ReLU).",
+  "first": [
+   "../lessons/19-neuron/#neuron",
+   "Lesson 19 · 1 One neuron"
+  ],
+  "rel": [
+   "neuron",
+   "relu",
+   "sigmoid"
+  ]
+ },
+ {
   "id": "adam",
   "name": "Adam",
   "also": "adaptive moment estimation",
@@ -106,6 +122,37 @@
   ]
  },
  {
+  "id": "autograd",
+  "name": "Autograd",
+  "also": "automatic differentiation",
+  "defn": "A framework feature that records the operations of the forward pass and then computes the slope of the loss for every marked tensor by running backpropagation automatically.",
+  "phys": "PyTorch gives w.grad = −0.159 for Lesson 20’s neuron, the value worked out by hand.",
+  "first": [
+   "../lessons/21-pytorch/#autograd",
+   "Lesson 21 · 4 Autograd"
+  ],
+  "rel": [
+   "backpropagation",
+   "computation-graph"
+  ]
+ },
+ {
+  "id": "backpropagation",
+  "name": "Backpropagation",
+  "also": "backprop, reverse-mode differentiation",
+  "defn": "The method that computes the slope of the loss for every weight by applying the chain rule from the loss back towards the inputs, reusing each intermediate result. It costs about as much as one forward pass.",
+  "phys": "Blame assignment: the output’s error is passed back, and each weight gets its share, error at its neuron × its input.",
+  "first": [
+   "../lessons/20-backprop/#question",
+   "Lesson 20 · 1 Which way to move"
+  ],
+  "rel": [
+   "chain-rule",
+   "computation-graph",
+   "gradient-descent"
+  ]
+ },
+ {
   "id": "backtracking",
   "name": "Backtracking",
   "also": "backtracking search",
@@ -149,6 +196,20 @@
    "conditional-probability-table",
    "inference",
    "bayes-rule"
+  ]
+ },
+ {
+  "id": "bfloat16",
+  "name": "bfloat16",
+  "also": "brain float, bf16",
+  "defn": "A 16-bit float format with float32’s 8 exponent bits and only 7 mantissa bits: the full range of float32 with less precision. The usual format for training large models on recent hardware.",
+  "phys": "70,000 becomes 70,144: rough, but never infinity.",
+  "first": [
+   "../lessons/23-number-formats/#formats",
+   "Lesson 23 · 2 Three float formats"
+  ],
+  "rel": [
+   "floating-point"
   ]
  },
  {
@@ -213,6 +274,21 @@
   ]
  },
  {
+  "id": "broadcasting",
+  "name": "Broadcasting",
+  "also": "broadcast",
+  "defn": "The rule that lets tensors of different shapes be combined: shapes are lined up from the right, and each pair of sizes must be equal or one of them 1, which is stretched to match.",
+  "phys": "Adding one bias vector of 128 to all 64 images’ rows at once.",
+  "first": [
+   "../lessons/21-pytorch/#shapes",
+   "Lesson 21 · 3 The shape lab"
+  ],
+  "rel": [
+   "tensor",
+   "shape"
+  ]
+ },
+ {
   "id": "chain-rule",
   "name": "Chain rule",
   "also": "dy/dx = dy/du · du/dx",
@@ -225,6 +301,21 @@
   "rel": [
    "derivative",
    "gradient"
+  ]
+ },
+ {
+  "id": "checkpoint",
+  "name": "Checkpoint",
+  "also": "saved weights",
+  "defn": "A saved copy of a model’s parameters, usually taken whenever the validation score improves, so the best version can be restored later.",
+  "phys": "The digit reader’s best epoch saved to a file of about 21 KB.",
+  "first": [
+   "../lessons/22-training-loop/#valid",
+   "Lesson 22 · 5 Validation and checkpoints"
+  ],
+  "rel": [
+   "early-stopping",
+   "validation-set"
   ]
  },
  {
@@ -285,6 +376,21 @@
   "rel": [
    "vector",
    "dimension"
+  ]
+ },
+ {
+  "id": "computation-graph",
+  "name": "Computation graph",
+  "also": "compute graph",
+  "defn": "A calculation written as a chain of small operations, each with its inputs and output. The forward pass evaluates it left to right; backpropagation walks it right to left.",
+  "phys": "x and w go into ×, then + b, then σ, then the loss: five small steps, each with an easy local slope.",
+  "first": [
+   "../lessons/20-backprop/#graph",
+   "Lesson 20 · 2 A computation graph"
+  ],
+  "rel": [
+   "backpropagation",
+   "chain-rule"
   ]
  },
  {
@@ -546,6 +652,22 @@
   ]
  },
  {
+  "id": "early-stopping",
+  "name": "Early stopping",
+  "also": "stopping on validation",
+  "defn": "Stopping training when the validation score has not improved for a set number of epochs, and keeping the checkpoint from the best epoch. It guards against overfitting at no extra cost.",
+  "phys": "Validation loss was lowest at epoch 24 and then crept up while training loss kept falling.",
+  "first": [
+   "../lessons/22-training-loop/#valid",
+   "Lesson 22 · 5 Validation and checkpoints"
+  ],
+  "rel": [
+   "overfitting",
+   "checkpoint",
+   "validation-set"
+  ]
+ },
+ {
   "id": "eigenvector",
   "name": "Eigenvector",
   "also": "principal direction, eigenvalue",
@@ -756,6 +878,21 @@
   ]
  },
  {
+  "id": "floating-point",
+  "name": "Floating point",
+  "also": "float, float32, float16",
+  "defn": "A way of storing real numbers in bits as a sign, an exponent and a mantissa, like scientific notation. The exponent bits set the range; the mantissa bits set the precision.",
+  "phys": "float32 stores 0.1 as 0.10000000149…; float16 cannot hold 70,000 at all.",
+  "first": [
+   "../lessons/23-number-formats/#bits",
+   "Lesson 23 · 1 Numbers as bits"
+  ],
+  "rel": [
+   "bfloat16",
+   "quantisation"
+  ]
+ },
+ {
   "id": "forward-algorithm",
   "name": "Forward algorithm",
   "also": "forward pass, recursive Bayesian filter",
@@ -877,6 +1014,21 @@
    "a-star",
    "admissible-heuristic",
    "relaxed-problem"
+  ]
+ },
+ {
+  "id": "hidden-layer",
+  "name": "Hidden layer",
+  "also": "hidden units",
+  "defn": "A layer of neurons between a network’s inputs and its outputs. Its outputs are new features learned from the data, not given by anyone.",
+  "phys": "Two hidden neurons turn (x₁, x₂) into “at least one is on” and “both are on”, which makes XOR easy.",
+  "first": [
+   "../lessons/19-neuron/#why",
+   "Lesson 19 · 4 Why bends matter"
+  ],
+  "rel": [
+   "layer",
+   "neuron"
   ]
  },
  {
@@ -1277,6 +1429,22 @@
   ]
  },
  {
+  "id": "multilayer-perceptron",
+  "name": "Multilayer perceptron",
+  "also": "MLP, feed-forward network, fully connected network",
+  "defn": "A network of linear layers with activations between them, every neuron connected to every input of its layer.",
+  "phys": "64 pixels → 64 ReLU neurons → 10 digit scores: 4,810 parameters.",
+  "first": [
+   "../lessons/22-training-loop/#model",
+   "Lesson 22 · 2 Model and loss"
+  ],
+  "rel": [
+   "layer",
+   "hidden-layer",
+   "neuron"
+  ]
+ },
+ {
   "id": "nat",
   "name": "Nat",
   "also": "natural unit of information",
@@ -1370,6 +1538,22 @@
   ]
  },
  {
+  "id": "optimiser",
+  "name": "Optimiser",
+  "also": "optimizer",
+  "defn": "The rule that turns the slopes into changes of the parameters, such as plain SGD (learning rate × slope) or Adam (a step size for each parameter from running averages).",
+  "phys": "SGD with learning rate 0.001 barely moved in 30 epochs; Adam reached 97% at both of its usual settings.",
+  "first": [
+   "../lessons/22-training-loop/#loop",
+   "Lesson 22 · 3 The loop"
+  ],
+  "rel": [
+   "gradient-descent",
+   "adam",
+   "learning-rate"
+  ]
+ },
+ {
   "id": "overfitting",
   "name": "Overfitting",
   "also": "memorising, high variance",
@@ -1382,6 +1566,22 @@
   "rel": [
    "r-squared",
    "linear-regression"
+  ]
+ },
+ {
+  "id": "parameter",
+  "name": "Parameter",
+  "also": "learnable parameter, trainable weight",
+  "defn": "A number the model learns from data: every weight and every bias. The parameter count sets how much memory the model needs.",
+  "phys": "784 → 128 → 10 has 101,770 parameters, about 0.4 MB in 32-bit floats.",
+  "first": [
+   "../lessons/19-neuron/#layer",
+   "Lesson 19 · 5 A layer is a matrix"
+  ],
+  "rel": [
+   "weight",
+   "bias",
+   "layer"
   ]
  },
  {
@@ -1506,6 +1706,36 @@
   ]
  },
  {
+  "id": "pytorch",
+  "name": "PyTorch",
+  "also": "torch",
+  "defn": "An open-source framework for neural networks: tensors that live on a CPU or GPU, automatic slopes (autograd), and ready layers. Most open-weight models are published for it.",
+  "phys": "Lesson 20’s hand-written backward pass in one line, loss.backward(), running offline on a plain CPU.",
+  "first": [
+   "../lessons/21-pytorch/#why",
+   "Lesson 21 · 1 Why PyTorch"
+  ],
+  "rel": [
+   "tensor",
+   "autograd"
+  ]
+ },
+ {
+  "id": "quantisation",
+  "name": "Quantisation",
+  "also": "quantization, int8, low-bit inference",
+  "defn": "Storing a model’s numbers with fewer bits, usually as small whole numbers with a scale: q = round(w ÷ s), w ≈ q × s. It cuts memory and can speed up arithmetic, at some cost in accuracy.",
+  "phys": "The digit reader keeps its accuracy at 8 and 6 bits, loses some at 4 with one scale, and breaks at 2.",
+  "first": [
+   "../lessons/23-number-formats/#quant",
+   "Lesson 23 · 3 Quantisation"
+  ],
+  "rel": [
+   "scale-factor",
+   "floating-point"
+  ]
+ },
+ {
   "id": "r-squared",
   "name": "R²",
   "also": "coefficient of determination, R squared",
@@ -1612,6 +1842,21 @@
   ]
  },
  {
+  "id": "relu",
+  "name": "ReLU",
+  "also": "rectified linear unit, max(0, z)",
+  "defn": "The activation max(0, z): zero for negative totals, the total itself for positive ones. Its slope is 1 for every positive input, and it costs one comparison.",
+  "phys": "A valve that passes pressure one way and blocks it the other.",
+  "first": [
+   "../lessons/19-neuron/#activations",
+   "Lesson 19 · 2 Activation functions"
+  ],
+  "rel": [
+   "activation-function",
+   "neuron"
+  ]
+ },
+ {
   "id": "residual",
   "name": "Residual",
   "also": "error, miss",
@@ -1669,6 +1914,20 @@
   "rel": [
    "vector",
    "norm"
+  ]
+ },
+ {
+  "id": "scale-factor",
+  "name": "Scale (quantisation)",
+  "also": "scale factor, step size, per-channel scale",
+  "defn": "The number that converts between stored whole numbers and real values in quantisation. One scale can be shared by a whole layer, or each row, channel or small group of weights can have its own.",
+  "phys": "One large weight of 2.975 sets a step of 0.425 at 4 bits, and a row of small weights all round to 0.",
+  "first": [
+   "../lessons/23-number-formats/#quant",
+   "Lesson 23 · 3 Quantisation"
+  ],
+  "rel": [
+   "quantisation"
   ]
  },
  {
@@ -1838,6 +2097,22 @@
   ]
  },
  {
+  "id": "tensor",
+  "name": "Tensor",
+  "also": "n-dimensional array",
+  "defn": "A block of numbers with a shape and a number type, such as a batch of images (64, 1, 28, 28) in 32-bit floats. In PyTorch it can also carry slopes and live on a GPU.",
+  "phys": "A stack of 64 grey photos, each 28 rows of 28 pixel brightnesses.",
+  "first": [
+   "../lessons/21-pytorch/#tensors",
+   "Lesson 21 · 2 Tensors and shapes"
+  ],
+  "rel": [
+   "shape",
+   "matrix",
+   "vector"
+  ]
+ },
+ {
   "id": "test-set",
   "name": "Test set",
   "also": "held-out test data",
@@ -1865,6 +2140,23 @@
   "rel": [
    "semantic-search",
    "rag"
+  ]
+ },
+ {
+  "id": "training-loop",
+  "name": "Training loop",
+  "also": "train loop",
+  "defn": "The repeated cycle that trains a network: for each mini-batch, forward pass, loss, clear old slopes, backward pass, optimiser step; usually with a validation check after each epoch.",
+  "phys": "Five lines run 1,020 times turn a digit reader that guesses at random into one that is right 97% of the time.",
+  "first": [
+   "../lessons/22-training-loop/#loop",
+   "Lesson 22 · 3 The loop"
+  ],
+  "rel": [
+   "optimiser",
+   "epoch",
+   "mini-batch",
+   "backpropagation"
   ]
  },
  {
@@ -2001,6 +2293,22 @@
    "training-set",
    "test-set",
    "cross-validation"
+  ]
+ },
+ {
+  "id": "vanishing-gradient",
+  "name": "Vanishing gradient",
+  "also": "vanishing gradients",
+  "defn": "Slopes that shrink as they pass back through many layers, because each layer multiplies them by a small number, so the early layers barely learn.",
+  "phys": "Ten sigmoid layers can shrink the blame to a millionth: 0.25¹⁰ ≈ 9.5 × 10⁻⁷.",
+  "first": [
+   "../lessons/20-backprop/#vanish",
+   "Lesson 20 · 5 Vanishing slopes"
+  ],
+  "rel": [
+   "backpropagation",
+   "relu",
+   "sigmoid"
   ]
  },
  {

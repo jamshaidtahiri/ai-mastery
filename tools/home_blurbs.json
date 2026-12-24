@@ -16,5 +16,10 @@
  "15": "A guess of the distance left gives search a direction: greedy goes wrong, A* stays right, and relaxed puzzles give estimates that cut 19,498 states to 238.",
  "16": "Seven drones, three radio channels: backtracking, forward checking that cuts 95 tries to 7, and propagation that solves it with no guessing; Sudoku too.",
  "17": "A delivery drone described as facts and actions: planning as search, the PDDL files any planner reads, relaxed estimates and top-down task networks.",
- "18": "Planning against an opponent: minimax, alpha-beta solving tic-tac-toe in 18,297 positions instead of 549,946, and Monte Carlo tree search with UCB."
+ "18": "Planning against an opponent: minimax, alpha-beta solving tic-tac-toe in 18,297 positions instead of 549,946, and Monte Carlo tree search with UCB.",
+ "19": "One neuron by hand, the four common activations and their slopes, XOR from two hidden neurons, counting parameters, and what a layer costs on a CPU.",
+ "20": "The chain rule run backwards: one neuron by hand, the three layer rules, XOR trained in the browser, vanishing slopes and gradient checks.",
+ "21": "PyTorch offline on a CPU: tensor shapes and the two shape rules, autograd matching Lesson 20, modules, safe loading, and when NumPy is faster.",
+ "22": "A digit reader trained end to end on bundled data: the five-line loop, seven real runs, checkpoints, early stopping and one honest test.",
+ "23": "float32, float16 and bfloat16, int8 with a scale, the digit reader rounded down to 2 bits, and measured int8 savings in memory and time."
 }

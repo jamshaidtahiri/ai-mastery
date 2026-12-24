@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 20 · Backpropagation by hand · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="20-backprop" data-title="Lesson 20 · Backpropagation by hand">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-20-backprop.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-4">Stage 4 · Neural networks and PyTorch</a></li><li aria-current="page">Lesson 20</li></ol>
+  <h1>Backpropagation by hand</h1>
+  <p class="lede">How does a network with a hundred thousand weights know which way to move each one? You will run the chain rule backwards through one neuron by hand, see the same rule work on whole layers, train XOR in the browser, check slopes numerically, and measure what learning costs compared with answering.</p>
+  <p class="lmeta">Stage 4 · Lesson 20 · about 50 minutes · needs Lessons 3 and 19</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#question">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#question">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-20-backprop.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">7 sections</span></div><ol>
+<li data-secs="question graph layers"><span class="rt-n">1</span><div><a href="#question">The idea</a><small>Sections 1–3 · which way to move, a graph, whole layers</small><span class="rt-c"></span></div></li><li data-secs="lab"><span class="rt-n">2</span><div><a href="#lab">Train it</a><small>Section 4 · the XOR training lab</small><span class="rt-c"></span></div></li><li data-secs="vanish edge"><span class="rt-n">3</span><div><a href="#vanish">Pitfalls and cost</a><small>Sections 5–6 · vanishing slopes, checking, the edge corner</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 7, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#question">1 Which way to move</a></li><li><a href="#graph">2 A computation graph</a></li><li><a href="#layers">3 Through whole layers</a></li><li><a href="#lab">4 The training lab</a></li><li><a href="#vanish">5 Vanishing slopes</a></li><li><a href="#edge">6 Edge corner</a></li><li><a href="#meaning">7 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="question">
+ <div class="wrap">
+  <h2>1 · The question: which way should each weight move?</h2>
+
+  <p>Lesson 4 trained a model by <a href="../../glossary/#gradient-descent">gradient descent</a>: find the slope of the loss for each weight, then step each weight a little downhill. A network with 100,000 weights needs 100,000 slopes, at every step.</p>
+  <p>The obvious way is to nudge one weight, run the network again and see how the loss changes. That costs two runs of the whole network <b>per weight</b>: 200,000 runs for one step. <a href="../../glossary/#backpropagation">Backpropagation</a> gets every slope in one backward sweep that costs about as much as one forward run. It is nothing more than the <a href="../../glossary/#chain-rule">chain rule</a> of Lesson 3, applied in a clever order: from the loss back towards the inputs, reusing each result on the way.</p>
+  <p><b>Physical meaning.</b> Backpropagation is blame assignment. The error at the output is passed back through the network, and every weight receives its share: how much the loss would change if that weight changed a little.</p>
+ </div>
+</section>
+<section class="band" id="graph">
+ <div class="wrap">
+  <h2>2 · Forward, then backward, through a graph</h2>
+
+  <p>Write the calculation as a chain of small steps, a <a href="../../glossary/#computation-graph">computation graph</a>. One neuron with input x = 1.5, weight w = 0.8, bias b = −0.2, a sigmoid, and a squared-error loss against the target t = 1:</p>
+  <div class="eq">z = w x + b &nbsp;→&nbsp; y = σ(z) &nbsp;→&nbsp; L = (y − t)²</div>
+  <p>The <b>forward</b> pass works left to right: z = 1.2 − 0.2 = 1.0, y = σ(1.0) = 0.731, L = (0.731 − 1)² = 0.0723. The <b>backward</b> pass works right to left. Each step multiplies the slope that arrives by its own local slope, which is the chain rule:</p>
+  <ul class="work">
+   <li>Loss: dL/dy = 2(y − t) = 2 × (−0.269) = <b>−0.538</b></li>
+   <li>Sigmoid: its local slope is y(1 − y) = 0.197, so dL/dz = −0.538 × 0.197 = <b>−0.106</b></li>
+   <li>Bias: z = wx + b changes one for one with b, so dL/db = <b>−0.106</b></li>
+   <li>Weight: z changes by x = 1.5 for each unit of w, so dL/dw = −0.106 × 1.5 = <b>−0.159</b></li>
+  </ul>
+  <div class="stepper" id="bpsteps"><h3>Worked example: one neuron, forward then backward</h3><p>Blue numbers are the forward pass; red numbers are slopes of the loss, passed backwards. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 250" role="img" aria-label="Step-through of the forward and backward pass through one sigmoid neuron with a squared-error loss"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>Both slopes are negative: increasing w and b lowers the loss. One step with learning rate 1 moves w to 0.959 and b to −0.094, and the loss drops from 0.0723 to 0.0428. Notice what dL/dw is made of: the error that arrived at the neuron, times the input that fed the weight. A weight whose input was 0 gets no blame at all.</p>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band plane" id="layers">
+ <div class="wrap">
+  <h2>3 · Through whole layers at once</h2>
+
+  <p>A layer is h = f(Wx + b) for a whole matrix W. The same three rules hold, written with vectors. Call δ the vector of slopes dL/dz arriving at the layer’s neurons:</p>
+  <div class="ex">
+   <div><h3>Weights</h3><p>dL/dW = δ xᵀ: each weight’s slope is the error at its neuron times its input. One outer product gives them all.</p></div>
+   <div><h3>Biases</h3><p>dL/db = δ, the error at each neuron.</p></div>
+   <div><h3>Pass it down</h3><p>dL/dx = Wᵀ δ, then times the slope of the activation below. The same weights that carried the signal forward carry the blame back.</p></div>
+  </div>
+  <p>So the backward pass is matrix products of the same sizes as the forward pass. That is why it costs about the same, and why the same fast matrix code serves both. One more saving: with a sigmoid output and the cross-entropy loss of Lesson 8, the slope at the output is simply <b>y − t</b>, the prediction minus the target. The XOR lab below uses exactly that.</p>
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>4 · Try it: train XOR from a guess</h2>
+
+  <p>A network with two hidden tanh neurons and one sigmoid output starts from fixed weights that get only two of the four XOR corners right. Each training step runs the forward pass on all four corners, backpropagates, and moves every weight downhill. The map shows the network’s answer everywhere in the square; blue means 1, red means 0.</p>
+  <div class="lab2">
+   <div><svg id="bx" class="fig2" viewBox="0 0 300 300" role="img" aria-label="The network's output over the unit square and the four XOR corners" style="max-width:330px"></svg></div>
+   <div>
+    <div class="btns" id="bxlr" role="group" aria-label="Learning rate"></div>
+    <div class="btns" id="bxinit" role="group" aria-label="Starting weights"></div>
+    <div class="res" id="bxres" aria-live="polite"></div>
+    <div class="btns"><button id="bx1">1 step</button><button id="bx100" class="pri">100 steps</button><button id="bxreset">Start again</button></div>
+   </div>
+  </div>
+  <p>With learning rate 1, about 100 steps get all four corners right. With 0.1 the same progress takes about ten times as long; with 10 the steps are too big and the loss jumps around. Then choose the identical start, where both hidden neurons begin with the same weights. They receive the same blame, change in the same way, and stay twins for ever, so the network can never use its second neuron and is stuck at three of four. That is why real networks start from small <b>random</b> weights.</p>
+ </div>
+</section>
+<section class="band plane" id="vanish">
+ <div class="wrap">
+  <h2>5 · When slopes vanish, and how to check them</h2>
+
+  <p>Each layer multiplies the passing slope by its activation’s slope. The sigmoid’s slope is at most 0.25, so through ten sigmoid layers the blame reaching the first layer is at most 0.25<sup>10</sup> ≈ <b>0.000001</b> of what left the output. The early layers barely learn. This <a href="../../glossary/#vanishing-gradient">vanishing gradient</a> held deep networks back until the 2010s. The cures you will meet: ReLU, whose slope is 1 when active; careful starting weights; normalisation layers; and the shortcut (residual) connections of Stage 5 and 6, which give the blame a path with no multiplications at all.</p>
+  <h3>Gradient checking</h3>
+  <p>A slip in hand-written backprop gives wrong slopes, and the network still trains, just badly. The check is the slow way from section 1: nudge each weight by a tiny h both ways and compute (L(w + h) − L(w − h)) ÷ 2h. For the neuron above that gives −0.1586312784 for w, against −0.1586312784 from backprop; the notebook checks every weight of the XOR network the same way. Frameworks compute slopes automatically (Lesson 21), but this check is how you test any new piece you write yourself.</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>6 · Edge corner: learning costs more than answering</h2>
+
+  <div class="note edge">
+  <p><b>Measured.</b> On the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, NumPy 2.5.3), for the 784 → 128 → 10 network of Lesson 19 and a batch of 64 inputs, median of hundreds of runs, three separate runs:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>what</th><th>time</th></tr></thead><tbody>
+   <tr><td>forward pass only (answering)</td><td>125 to 147 µs</td></tr>
+   <tr><td>forward and backward (one training step, before the update)</td><td>250 to 283 µs, about twice as long</td></tr>
+  </tbody></table></div>
+  <p>Memory grows more. Answering can throw each layer’s output away once the next layer has it. Learning must keep every layer’s inputs and totals until the backward pass reaches them: here 1,050 numbers per example, 268,800 bytes for a batch of 64, plus a gradient for every one of the 101,770 parameters. For a large model the stored activations, not the weights, often decide whether training fits in memory at all. That is why models are almost always trained on big machines and only run on small boards; when a device must learn, it usually updates only the last layer. A small board will give other times, so time it there with the notebook.</p>
+  </div>
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>7 · Where backpropagation runs</h2>
+
+  <div class="ex">
+   <div><h3>Every trained network</h3><p>Image recognisers, speech models and language models are all trained with this backward pass, repeated billions of times.</p></div>
+   <div><h3>Automatic differentiation</h3><p>PyTorch, JAX and TensorFlow build the graph as your code runs and do the backward pass for you. Lesson 21 checks that PyTorch gets exactly this lesson’s numbers.</p></div>
+   <div><h3>Beyond networks</h3><p>The same reverse sweep tunes physics simulators, robot trajectories and control gains: anything written as a chain of differentiable steps.</p></div>
+   <div><h3>Fine-tuning on a device</h3><p>Phones and robots that adapt to their user usually update only a small last layer or a small add-on (LoRA, Stage 6), because the memory for full backprop is not there.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band" id="reverse">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Why backwards and not forwards?</h2></summary>
+  <p>The chain rule can be applied in either order. Forwards, you carry “how does everything change if this one input changes” through the graph: one sweep per input. Backwards, you carry “how does this one output change if anything changes”: one sweep per output. A network has a hundred thousand weights and one loss, so backwards wins by a factor of a hundred thousand. When a function has few inputs and many outputs, forward mode is the cheaper one; frameworks offer both.</p></details></div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook does the one-neuron example forward and backward, checks it numerically, writes backprop for the XOR network with matrices, checks every slope, trains it at four learning rates and from the identical start, and times forward against backward on your machine.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-20-backprop.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-20-backprop.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-20-backprop.ipynb"><code>lesson-20-backprop.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-20-backprop.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-20-backprop.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 21: PyTorch, which builds the computation graph as your code runs and does this backward pass for you, on a CPU or a GPU. See where this lesson leads on the <a href="../../concept-map/#backprop">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-slp3">Jurafsky &amp; Martin, Speech and Language Processing</a>, chapter 6, Neural Networks, the sections on training: loss functions, computing the gradient, and computation graphs with backward differentiation. Free; read it after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#backpropagation">backpropagation</a> · <a href="../../glossary/#computation-graph">computation graph</a> · <a href="../../glossary/#chain-rule">chain rule</a> · <a href="../../glossary/#vanishing-gradient">vanishing gradient</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 20 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../19-neuron/"><small>Before this</small><b>Lesson 19 · The neuron and its activations</b><span>A weighted vote, then a bend.</span></a>
+   <a href="../21-pytorch/"><small>Next lesson</small><b>Lesson 21 · PyTorch</b><span>Tensors, autograd and modules.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 4, Lesson 20</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-20-backprop.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["In the worked example, dL/dz = −0.106 and x = 1.5. What is dL/dw?", ["−0.106", "−0.538", "1.5", "−0.159"], 3, "dL/dw = dL/dz × x.", ["That is dL/db.", "That is dL/dy.", "That is the input.", null]], ["A weight’s input was 0 for an example. Its slope from that example is…", ["the same as the bias’s slope", "0", "very large", "negative"], 1, "dL/dw = error × input, and the input is 0.", ["The bias has input 1, the weight 0.", null, "It is exactly 0.", "It is exactly 0."]]], "q2": [["Through ten sigmoid layers the slope reaching the first layer is at most about…", ["0.000001", "2.5", "0.25", "1"], 0, "0.25¹⁰ ≈ 9.5 × 10⁻⁷.", [null, "Slopes shrink, they do not grow here.", "That is one layer.", "That is ReLU when active."]], ["Gradient checking compares backprop’s slope with…", ["the loss", "the learning rate", "(L(w + h) − L(w − h)) ÷ 2h for a tiny h", "another training run"], 2, "The slow nudge method, used only to test.", ["The loss is not a slope.", "That is the step size.", null, "Training does not check slopes."]]], "final": [["What does backpropagation compute?", ["The loss", "The slope of the loss for every weight, in one backward sweep", "The best learning rate", "The network’s output"], 1, "The chain rule run from the loss back to the inputs.", ["The forward pass gives the loss.", null, "It does not choose the step size.", "The forward pass gives the output."]], ["Why is backprop much cheaper than nudging each weight?", ["It skips some weights", "It uses a smaller network", "It reuses each intermediate slope, so one backward sweep gives all of them", "It is not cheaper"], 2, "About the cost of one forward pass, instead of two per weight.", ["Every weight gets its slope.", "Same network.", null, "For 100,000 weights it is far cheaper."]], ["For a sigmoid neuron with y = 0.731, the local slope dy/dz is…", ["0.197", "0.731", "0.269", "0.25"], 0, "y(1 − y) = 0.731 × 0.269.", [null, "That is y itself.", "That is 1 − y.", "That is the largest the slope can be, at y = 0.5."]], ["With a sigmoid output and cross-entropy loss, the slope at the output total is…", ["t", "y(1 − y)", "(y − t)²", "y − t"], 3, "The two cancel neatly, as in Lesson 8.", ["The target alone says nothing.", "That is the sigmoid’s slope alone.", "That is a squared-error loss, not a slope.", null]], ["For a layer, how is the blame passed to the layer below?", ["dL/dx = W δ", "dL/dx = Wᵀ δ, then times the activation’s slope", "It is not passed", "dL/dx = δ"], 1, "The weights carry the blame back the way the signal came.", ["That needs the transpose.", null, "Otherwise lower layers could not learn.", "That ignores the weights."]], ["Two hidden neurons start with identical weights. What happens?", ["They learn different features", "One of them dies at once", "Training is faster", "They get identical updates and stay identical"], 3, "Same weights, same blame, same change, for ever.", ["Nothing tells them apart.", "Both keep changing, in step.", "It is stuck, not faster.", null]], ["In the lab, learning rate 10 makes the loss jump around. Why?", ["The steps overshoot the valley floor", "The slopes are wrong", "Ten is too few steps", "tanh cannot learn XOR"], 0, "Too large a step crosses the minimum, as in Lesson 4.", [null, "The slopes are right; the step is too big.", "It is the size, not the number.", "It learns XOR at 1."]], ["On the course machine, a training step of the 784 → 128 → 10 network took about twice as long as answering. What else does training need?", ["Nothing else", "A GPU", "Memory for every layer’s stored activations and a gradient per parameter", "Internet access"], 2, "Here 268,800 bytes of activations for 64 examples, plus 101,770 gradients.", ["Memory is the bigger cost.", "It ran on a CPU.", null, "It runs offline."]]]});
+</script>
+<script>
+{
+
+const N={x:[34,60,'x'],w:[34,180,'w'],m:[130,120,'×'],b:[200,200,'b'],a:[220,120,'+'],s:[310,120,'σ'],L:[400,120,'loss']};
+const E=[['x','m'],['w','m'],['m','a'],['b','a'],['a','s'],['s','L']];
+function node(k,on){const [x,y,t]=N[k];const sq=(k==='x'||k==='w'||k==='b');
+ return sq?`<rect x="${x-22}" y="${y-16}" width="44" height="32" rx="8" style="fill:var(--bg2);stroke:${on?'var(--ink)':'var(--line)'}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:700 14px var(--f-mono);fill:var(--ink)">${t}</text>`
+ :`<circle cx="${x}" cy="${y}" r="20" style="fill:var(--bg2);stroke:${on?'var(--ink)':'var(--line)'};stroke-width:${on?2:1}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:700 ${t.length>2?11:15}px var(--f-body);fill:var(--ink)">${t}</text>`}
+function lab(x,y,t,c,anchor){return `<text x="${x}" y="${y}" text-anchor="${anchor||'middle'}" style="font:700 12px var(--f-mono);fill:${c}">${t}</text>`}
+const FW={x:'1.5',w:'0.8',b:'−0.2',m:'1.2',a:'z = 1.0',s:'y = 0.731',L:'L = 0.0723'};
+const BW={L:'1',s:'−0.538',a:'−0.106',m:'−0.106',b:'−0.106',w:'−0.159',x:''};
+const FPOS={x:[34,36],w:[34,156],b:[200,176],m:[130,92],a:[220,92],s:[310,92],L:[400,92]};
+const BPOS={L:[400,160],s:[310,160],a:[220,160],m:[130,160],b:[244,212],w:[34,222]};
+function draw(st){const s=SS[st];let h='';
+ E.forEach(([p,q])=>{const [x1,y1]=N[p],[x2,y2]=N[q];h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--line);stroke-width:2"/>`});
+ Object.keys(N).forEach(k=>h+=node(k,s.on.includes(k)));
+ s.f.forEach(k=>{const [x,y]=FPOS[k];h+=lab(x,y,FW[k],'var(--acc)')});
+ s.g.forEach(k=>{const [x,y]=BPOS[k];h+=lab(x,y,(k==='b'||k==='w')?'∂L = '+BW[k]:BW[k],'var(--hot)',k==='b'?'start':'middle')});
+ h+=lab(10,240,'blue: forward values · red: slope of the loss','var(--mute)','start');
+ return h}
+const SS=[
+ {t:'The graph',d:'Inputs and parameters on the left, the loss on the right. Target t = 1.',e:'z = w x + b → y = σ(z) → L = (y − t)²',on:[],f:['x','w','b'],g:[]},
+ {t:'Forward: z',d:'Multiply, then add the bias: 0.8 × 1.5 − 0.2.',e:'z = <mark>1.0</mark>',on:['m','a'],f:['x','w','b','m','a'],g:[]},
+ {t:'Forward: y and L',d:'Sigmoid, then the squared error against t = 1.',e:'y = σ(1) = 0.731 · L = (0.731 − 1)² = <mark>0.0723</mark>',on:['s','L'],f:['x','w','b','m','a','s','L'],g:[]},
+ {t:'Back: dL/dy',d:'Start at the loss with slope 1. The square’s slope is 2(y − t).',e:'dL/dy = 2 × (0.731 − 1) = <mark>−0.538</mark>',on:['L','s'],f:['x','w','b','m','a','s','L'],g:['L','s']},
+ {t:'Back: dL/dz',d:'Multiply by the sigmoid’s local slope y(1 − y) = 0.197.',e:'dL/dz = −0.538 × 0.197 = <mark>−0.106</mark>',on:['a'],f:['x','w','b','m','a','s','L'],g:['L','s','a']},
+ {t:'Back: b and w',d:'The + passes the slope on unchanged; the × multiplies it by the other input, x = 1.5.',e:'dL/db = −0.106 · dL/dw = −0.106 × 1.5 = <mark>−0.159</mark>',on:['b','w','m'],f:['x','w','b','m','a','s','L'],g:['L','s','a','m','b','w']},
+ {t:'Step downhill',d:'Learning rate 1: subtract each slope from its parameter.',e:'w = 0.959 · b = −0.094 · new loss <mark>0.0428</mark>',on:['w','b'],f:['x','w','b','m','a','s','L'],g:['L','s','a','m','b','w']},
+];
+AM.stepper('bpsteps',{steps:SS.map(s=>[s.t,s.d,s.e]),draw});
+
+}
+</script>
+<script>
+{
+
+const XX=[[0,0],[1,0],[0,1],[1,1]],TT=[0,1,1,0];
+const INITS={rand:{W1:[[0.6,-0.5],[-0.4,0.7]],b1:[0.1,0.2],w2:[0.5,0.4],b2:0},same:{W1:[[0.3,0.3],[0.3,0.3]],b1:[0,0],w2:[0.3,0.3],b2:0}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sgm=z=>1/(1+Math.exp(-z));
+function fwd(n,x){const h=[0,1].map(j=>Math.tanh(n.W1[j][0]*x[0]+n.W1[j][1]*x[1]+n.b1[j]));const y=sgm(h[0]*n.w2[0]+h[1]*n.w2[1]+n.b2);return [h,y]}
+function loss(n){let L=0,ok=0;for(let i=0;i<4;i++){const y=fwd(n,XX[i])[1];L+=-(TT[i]*Math.log(y)+(1-TT[i])*Math.log(1-y));if((y>0.5)===(TT[i]===1))ok++}return [L/4,ok]}
+function step(n,lr){const gW1=[[0,0],[0,0]],gb1=[0,0],gw2=[0,0];let gb2=0;
+ for(let i=0;i<4;i++){const x=XX[i],[h,y]=fwd(n,x),d2=(y-TT[i])/4;
+  for(let j=0;j<2;j++){gw2[j]+=h[j]*d2;const d1=d2*n.w2[j]*(1-h[j]*h[j]);gW1[j][0]+=d1*x[0];gW1[j][1]+=d1*x[1];gb1[j]+=d1}gb2+=d2}
+ for(let j=0;j<2;j++){n.W1[j][0]-=lr*gW1[j][0];n.W1[j][1]-=lr*gW1[j][1];n.b1[j]-=lr*gb1[j];n.w2[j]-=lr*gw2[j]}n.b2-=lr*gb2}
+
+const $=id=>document.getElementById(id);let lr=1,init='rand',net=clone(INITS[init]),steps=0;
+const LRS=[0.1,1,5,10];
+$('bxlr').innerHTML='<span class="small" style="align-self:center">Learning rate</span>'+LRS.map(v=>`<button data-v="${v}" aria-pressed="${v===lr}">${v}</button>`).join('');
+$('bxinit').innerHTML='<span class="small" style="align-self:center">Start</span><button data-v="rand" aria-pressed="true">Different weights</button><button data-v="same" aria-pressed="false">Identical start</button>';
+const reset=()=>{net=clone(INITS[init]);steps=0;draw()};
+$('bxlr').querySelectorAll('button').forEach(b=>b.onclick=()=>{lr=+b.dataset.v;$('bxlr').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));reset()});
+$('bxinit').querySelectorAll('button').forEach(b=>b.onclick=()=>{init=b.dataset.v;$('bxinit').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));reset()});
+const P=v=>30+v*240;
+function draw(){let h='';const n=24;
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=-0.1+(i+0.5)*1.2/n,y=-0.1+(j+0.5)*1.2/n,v=fwd(net,[x,y])[1];
+  h+=`<rect x="${P(x-0.6/n)-0.2}" y="${P(1-(y+0.6/n))-0.2}" width="${240*1.2/n+0.6}" height="${240*1.2/n+0.6}" style="fill:${v>0.5?'var(--acc)':'var(--hot)'};opacity:${(0.1+Math.abs(v-0.5)*0.7).toFixed(2)}"/>`}
+ XX.forEach((x,i)=>{const y=fwd(net,x)[1],ok=(y>0.5)===(TT[i]===1);
+  h+=`<circle cx="${P(x[0])}" cy="${P(1-x[1])}" r="13" style="fill:${TT[i]?'var(--acc)':'var(--hot)'};stroke:${ok?'var(--bg)':'var(--ink)'};stroke-width:${ok?2:4}"/><text x="${P(x[0])}" y="${P(1-x[1])+4}" text-anchor="middle" style="font:700 11px var(--f-mono);fill:#fff">${y.toFixed(2)}</text>`});
+ $('bx').innerHTML=h;const [L,ok]=loss(net);
+ $('bxres').innerHTML=`<div><span>Steps</span><b class="big">${steps}</b></div><div><span>Loss</span><b class="num">${L.toFixed(4)}</b></div><div><span>Corners right</span><b class="num">${ok} of 4</b></div>`}
+const run=k=>{for(let i=0;i<k;i++)step(net,lr);steps+=k;draw()};
+$('bx1').onclick=()=>run(1);$('bx100').onclick=()=>run(100);$('bxreset').onclick=reset;draw();
+
+}
+</script>
+</body>
+</html>

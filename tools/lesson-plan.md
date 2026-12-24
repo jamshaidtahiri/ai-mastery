@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 18 of 85 lessons live.
+Progress: 23 of 85 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -44,11 +44,11 @@ Progress: 18 of 85 lessons live.
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 19 | The neuron and its activations | Neuron & activations | Lessons 1, 2 and 8 | SLP3 ch 6, Neural Networks | edge | planned |
-| 20 | Backpropagation by hand | Backprop | Lessons 3 and 19 | SLP3 ch 6 (computation graphs and backprop) | edge | planned |
-| 21 | PyTorch: tensors, autograd and modules | PyTorch | Lesson 20 | Raschka, Build an LLM from Scratch, Appendix A | edge | planned |
-| 22 | The training loop: an MLP end to end | Training loop (MLP) | Lesson 21 | Raschka Appendix A; Appendix D optional | edge | planned |
-| 23 | Number formats and a first look at quantisation | Number formats & quant primer | Lesson 22 | Gholami et al., quantisation survey, section III; Huyen, AI Engineering ch 9 | edge | planned |
+| 19 | [The neuron and its activations](https://jamshaidtahiri.github.io/ai-mastery/lessons/19-neuron/) | Neuron & activations | Lessons 1, 2 and 8 | SLP3 ch 6, Neural Networks | edge | live |
+| 20 | [Backpropagation by hand](https://jamshaidtahiri.github.io/ai-mastery/lessons/20-backprop/) | Backprop | Lessons 3 and 19 | SLP3 ch 6 (computation graphs and backprop) | edge | live |
+| 21 | [PyTorch: tensors, autograd and modules](https://jamshaidtahiri.github.io/ai-mastery/lessons/21-pytorch/) | PyTorch | Lesson 20 | Raschka, Build an LLM from Scratch, Appendix A | edge | live |
+| 22 | [The training loop: an MLP end to end](https://jamshaidtahiri.github.io/ai-mastery/lessons/22-training-loop/) | Training loop (MLP) | Lesson 21 | Raschka Appendix A; Appendix D optional | edge | live |
+| 23 | [Number formats and a first look at quantisation](https://jamshaidtahiri.github.io/ai-mastery/lessons/23-number-formats/) | Number formats & quant primer | Lesson 22 | Gholami et al., quantisation survey, section III; Huyen, AI Engineering ch 9 | edge | live |
 
 ## Stage 5 · Vision, sequences and speech
 

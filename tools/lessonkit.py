@@ -14,7 +14,8 @@ MENU = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 1
 
 
 def lab_link(P, nb):
-    return f"{P}lab/notebooks/index.html?path={nb}"
+    # nb=None: a lesson whose notebook needs PyTorch, which the in-browser lab cannot run; link to the lab's file list
+    return f"{P}lab/notebooks/index.html?path={nb}" if nb else f"{P}lab/tree/index.html"
 
 
 def colab(nb):
@@ -105,8 +106,10 @@ def lesson_page(L):
             f'  {quizbox("final")}\n </div>\n</section>')
     pipl = L.get("pip", "jupyterlab numpy matplotlib ipywidgets")
     code = (f'<section class="{ccls}" id="code">\n <div class="wrap">\n  <h2>Code it in the notebook</h2>\n  <p>{L["nb_intro"]}</p>\n'
-            f'  <p class="nbacts"><a class="am-btn pri" href="{lab_link(P, nb)}">Run it in your browser</a><a class="am-btn" href="{colab(nb)}">Open in Colab</a></p>\n'
-            f'  <p class="small">{L.get("nb_note", "The browser version needs nothing installed; the first start downloads Python, so give it a minute.")} The file is <a href="https://github.com/{REPO}/blob/main/notebooks/{nb}"><code>{nb}</code></a>.</p>\n'
+            + (f'  <p class="nbacts"><a class="am-btn pri" href="{lab_link(P, nb)}">Run it in your browser</a><a class="am-btn" href="{colab(nb)}">Open in Colab</a></p>\n'
+               if L.get("browser", True) else
+               f'  <p class="nbacts"><a class="am-btn pri" href="{colab(nb)}">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/{REPO}/main/notebooks/{nb}" download>Download the notebook</a></p>\n')
+            + f'  <p class="small">{L.get("nb_note", "The browser version needs nothing installed; the first start downloads Python, so give it a minute.")} The file is <a href="https://github.com/{REPO}/blob/main/notebooks/{nb}"><code>{nb}</code></a>.</p>\n'
             + fold("Optional", "Run it on your own computer, or fully offline",
                    f'<p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div>'
                    f'<pre><code id="c1">pip install {pipl}\njupyter lab {nb}</code></pre>'
@@ -140,10 +143,10 @@ def lesson_page(L):
     quizjs = json.dumps(L["quiz"], ensure_ascii=False)
     page = (head(P, f'Lesson {L["num"]} · {L["short"]}', L.get("css", ""))
             + f'<body data-lesson="{L["slug"]}" data-title="Lesson {L["num"]} · {html.escape(L["short"])}">\n'
-            + topbar(P, "Lessons", nb) + '\n\n<main id="main">\n' + header + '\n'
+            + topbar(P, "Lessons", nb if L.get("browser", True) else None) + '\n\n<main id="main">\n' + header + '\n'
             + f'<nav class="am-toc" aria-label="Sections in this lesson"><ol>{toc}</ol></nav>\n\n'
             + "\n".join(body) + "\n" + quiz + "\n" + code + "\n" + nexts + "\n</main>\n"
-            + footer(P, f'From the dot product to Agentic AI · Stage {L["stage"]}, Lesson {L["num"]}', nb)
+            + footer(P, f'From the dot product to Agentic AI · Stage {L["stage"]}, Lesson {L["num"]}', nb if L.get("browser", True) else None)
             + f'\n<script src="{P}assets/lesson.js?v={VER}"></script>\n<script>\nAM.quiz({quizjs});\n</script>\n'
             + "".join(f'<script>\n{{\n{js}\n}}\n</script>\n' for js in L.get("js", []))
             + '</body>\n</html>\n')
@@ -161,13 +164,13 @@ def cheat_page(L, C, css):
         for i, p in enumerate(C["key"], 1))
     boxes = "\n".join(f'<section class="box{" wide" if b.get("wide") else ""}"><h2>{b["h"]}</h2>{b["body"]}</section>' for b in C["boxes"])
     return (head(P, f'Lesson {L["num"]} cheat sheet · {L["short"]}', css, lesson_css=False)
-            + f'<body>\n' + topbar(P, "Lessons", nb).replace('<i class="am-read" aria-hidden="true"></i>', '') + '\n'
+            + f'<body>\n' + topbar(P, "Lessons", nb if L.get("browser", True) else None).replace('<i class="am-read" aria-hidden="true"></i>', '') + '\n'
             + f'<main class="wrap" id="main">\n<ol class="am-crumbs" aria-label="You are here"><li><a href="{P}">Home</a></li><li><a href="{P}#stage-{L["stage"]}">Stage {L["stage"]}</a></li><li><a href="../">Lesson {L["num"]}</a></li><li aria-current="page">Cheat sheet</li></ol>\n'
             + f'<h1>Lesson {L["num"]} cheat sheet</h1>\n<p class="lede">{C["lede"]}</p>\n'
             + f'<div class="top"><button class="btn p" onclick="window.print()">Print or save as PDF</button><a class="btn" href="../">Open the full lesson</a><a class="btn" href="{colab(nb)}">Notebook in Colab</a><a class="btn" href="{P}glossary/">Glossary</a></div>\n'
             + f'<section class="keyf" aria-label="The one formula to remember">\n <p class="kf-k">The one line to remember</p>\n <div class="kf-eq" role="img" aria-label="{C["key_aria"]}">{kf}</div>\n</section>\n'
             + f'<div class="grid">\n{boxes}\n</div>\n</main>\n'
-            + footer(P, f'Lesson {L["num"]} cheat sheet · From the dot product to Agentic AI', nb) + '\n</body>\n</html>\n')
+            + footer(P, f'Lesson {L["num"]} cheat sheet · From the dot product to Agentic AI', nb if L.get("browser", True) else None) + '\n</body>\n</html>\n')
 
 
 # ---------------- notebooks ----------------
@@ -216,7 +219,7 @@ def notebook(L, cells):
            f'The [concept map]({SITE}concept-map/) shows where this lesson leads.\n\n{L["nb_top"]}')
     setup_md = ('## 0. Setup\n\nColab and a local Jupyter already have what this notebook needs. In JupyterLite (Python running inside the browser) '
                 'the next cell installs the widget package first; elsewhere it does nothing.')
-    allc = [("md", top), ("md", setup_md), ("code", L.get("nb_setup", SETUP))] + cells
+    allc = [("md", top), ("md", L.get("nb_setup_md", setup_md)), ("code", L.get("nb_setup", SETUP))] + cells
     quiz = [[q[0], q[1], q[2], q[3], q[4]] for q in L["quiz"]["final"]]
     qtxt = "[\n" + ",\n".join("    " + repr(_plain(q)) for q in quiz) + ",\n]"
     allc += [("md", "## Quiz\n\nThe same questions as the lesson page. A wrong answer tells you where the thinking slipped. In a plain Python console without widgets, the questions print with the answers at the bottom."),

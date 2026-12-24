@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 22 · The training loop · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="22-training-loop" data-title="Lesson 22 · The training loop">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-4">Stage 4 · Neural networks and PyTorch</a></li><li aria-current="page">Lesson 22</li></ol>
+  <h1>The training loop: an MLP end to end</h1>
+  <p class="lede">Train a real network the way every PyTorch project does: data split three ways, a model, a loss that starts where it should, the five-line loop, validation every epoch, checkpoints, early stopping and one honest test. You will read handwritten digits offline on a plain CPU and compare seven real training runs.</p>
+  <p class="lmeta">Stage 4 · Lesson 22 · about 50 minutes · needs Lesson 21</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#data">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#data">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-22-training-loop.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="data model"><span class="rt-n">1</span><div><a href="#data">The setup</a><small>Sections 1–2 · the data, the model and the first loss</small><span class="rt-c"></span></div></li><li data-secs="loop lab"><span class="rt-n">2</span><div><a href="#loop">The loop</a><small>Sections 3–4 · five lines, and seven real runs</small><span class="rt-c"></span></div></li><li data-secs="valid optim edge"><span class="rt-n">3</span><div><a href="#valid">Do it properly</a><small>Sections 5–7 · validation and checkpoints, optimisers, the edge corner</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#data">1 The data</a></li><li><a href="#model">2 Model and loss</a></li><li><a href="#loop">3 The loop</a></li><li><a href="#lab">4 The training lab</a></li><li><a href="#valid">5 Validation and checkpoints</a></li><li><a href="#optim">6 SGD and Adam</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="data">
+ <div class="wrap">
+  <h2>1 · The task: read handwritten digits</h2>
+
+  <p>Time to train a real network, start to finish, in the way every PyTorch project does it. The task: read handwritten digits from tiny 8 × 8 pictures. The 1,797 pictures come with the scikit-learn library itself, so nothing is downloaded and the whole lesson runs offline.</p>
+  <p>Each picture is 64 brightness values from 0 to 16; dividing by 16 puts them between 0 and 1. As in Lesson 9, the pictures are split three ways, keeping the same share of each digit in every part:</p>
+  <div class="ex">
+   <div><h3>Training: 1,078</h3><p>The network learns from these.</p></div>
+   <div><h3>Validation: 359</h3><p>Used to choose settings and the best moment to stop.</p></div>
+   <div><h3>Test: 360</h3><p>Looked at once, at the very end, for an honest score.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band" id="model">
+ <div class="wrap">
+  <h2>2 · The model and the loss at the start</h2>
+
+  <p>The model is a small <a href="../../glossary/#multilayer-perceptron">multilayer perceptron</a>: 64 inputs, a hidden layer of 64 ReLU neurons, and 10 outputs, one per digit. It has 64 × 64 + 64 + 64 × 10 + 10 = <b>4,810</b> parameters. The ten outputs are raw scores; the <a href="../../glossary/#softmax">softmax</a> of Lesson 8 turns them into probabilities, and the loss is the <a href="../../glossary/#cross-entropy">cross-entropy</a>: minus the log of the probability given to the right digit.</p>
+  <h3>Worked example: what should the first loss be?</h3>
+  <p>Before training, the small random weights make the network guess each digit with about equal chance, 1 in 10. The loss is then −ln(0.1) = ln 10 = <b>2.303</b>. The first batch really scores 2.342, with the right digit getting 0.097 on average. A first loss far from ln 10 is the earliest sign of a bug, such as forgotten scaling or the wrong labels, and it costs one line to check.</p>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band plane" id="loop">
+ <div class="wrap">
+  <h2>3 · The loop: five lines, a thousand times</h2>
+
+  <p>Every <a href="../../glossary/#training-loop">training loop</a> has the same heart. For each <a href="../../glossary/#mini-batch">mini-batch</a> of examples:</p>
+  <pre><code>logits = model(xb)                    # 1 forward
+loss = F.cross_entropy(logits, yb)    # 2 loss
+opt.zero_grad()                       # 3 clear old slopes (Lesson 21)
+loss.backward()                       # 4 backpropagation (Lesson 20)
+opt.step()                            # 5 move every weight downhill</code></pre>
+  <div class="stepper" id="loopsteps"><h3>Worked example: one training step</h3><p>The first batch of 32 pictures, SGD with learning rate 1. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 230" role="img" aria-label="Step-through of the five lines of a training step with the numbers of the first batch"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>The <a href="../../glossary/#optimiser">optimiser</a> in line 5 is gradient descent from Lesson 4, applied to all 4,810 parameters at once. One pass through all 1,078 training pictures, 34 batches of 32 (the last one smaller), is an <a href="../../glossary/#epoch">epoch</a>. Thirty epochs are 1,020 steps. The batches are shuffled each epoch, so every step sees a different mix of digits.</p>
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>4 · Try it: seven real training runs</h2>
+
+  <p>These curves were recorded from real runs of this lesson’s notebook on the course machine: same data, same starting weights, only the optimiser and its learning rate changed. Pick a run. The left chart shows the loss on the training set (solid) and on the validation set (dashed); the right chart shows validation accuracy, epoch by epoch.</p>
+  <div class="btns" id="trrun" role="group" aria-label="Training run"></div>
+  <svg id="tr" class="fig2" viewBox="0 0 520 230" role="img" aria-label="Loss and validation accuracy for 30 epochs of the chosen run"></svg>
+  <div class="res" id="trres" aria-live="polite"></div>
+  <p>With SGD, 0.001 barely moves in 30 epochs and 0.01 is still climbing. 0.1 and 1 both reach about 97 to 98%. At 5 the steps are so large that the network falls into a state where it guesses one digit for everything, and stays at 10%. Adam reaches a good score at both its usual settings, which is why it is the common first choice. Also look at SGD 1: the training loss keeps falling, but the validation loss is lowest at epoch 24 and then creeps up. The network has started to learn its training pictures by heart.</p>
+ </div>
+</section>
+<section class="band plane" id="valid">
+ <div class="wrap">
+  <h2>5 · Keep the best, then test once</h2>
+
+  <p>After each epoch the loop measures the validation set, without training: <code>model.eval()</code> and <code>torch.no_grad()</code>, so no slopes are recorded and layers that behave differently in training (dropout, later) switch to their answering mode. Whenever validation accuracy beats its best so far, save a <a href="../../glossary/#checkpoint">checkpoint</a>: a copy of the weights. When it has not improved for a while, stop. That is <a href="../../glossary/#early-stopping">early stopping</a>, the cheapest guard against overfitting.</p>
+  <h3>Worked example: choosing, then testing</h3>
+  <ul class="work">
+   <li>Best validation accuracy of the seven runs: SGD with learning rate 1, <b>98.3%</b> at epoch 28 (Adam 0.01 reached 98.1% at epoch 22).</li>
+   <li>Load that checkpoint and score the 360 test pictures, once: <b>96.9%</b>.</li>
+  </ul>
+  <p>The test score is lower, and that is expected. We picked the run and the epoch because they did well on validation, so validation is a little flattering; the test set took no part in any choice. With 359 validation pictures one picture is 0.28 percentage points, so differences of a point or less between runs are mostly luck (Lesson 9).</p>
+  <p>Early stopping has its own setting, the patience: how many epochs without improvement to wait. With a patience of 5, the SGD 1 run stops after 20 epochs and keeps epoch 15, at 98.1%, a little below the 98.3% that waiting until epoch 28 found. Waiting longer costs time; stopping sooner risks missing a later best.</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band" id="optim">
+ <div class="wrap">
+  <h2>6 · Optimisers: SGD and Adam</h2>
+
+  <p>Plain SGD moves every weight by learning rate × slope. <a href="../../glossary/#adam">Adam</a> (Lesson 4’s go-further) keeps two running averages per parameter, of its slope and of its squared slope, and gives each parameter its own step size: weights with small, steady slopes get relatively larger steps. That makes it far less sensitive to the learning rate, as the lab showed. Its price is memory: two extra numbers for every parameter, so during training Adam holds the weights, their slopes and two averages, four numbers per parameter instead of SGD’s two.</p>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: train big, run small</h2>
+
+  <div class="note edge">
+  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), four separate runs:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>what</th><th>result</th></tr></thead><tbody>
+   <tr><td>30 epochs of training (1,020 steps)</td><td>0.44 to 0.53 s, the same with 1 or 4 threads</td></tr>
+   <tr><td>reading one digit</td><td>12 to 14 µs</td></tr>
+   <tr><td>reading all 360 test digits at once</td><td>51 to 56 µs</td></tr>
+   <tr><td>saved weights (state_dict file)</td><td>21,459 bytes</td></tr>
+  </tbody></table></div>
+  <p>This network is so small that extra threads do not help even in training: each batch is too little work to share out. A model this size trains in under a second on any laptop and its file fits easily in a microcontroller’s flash memory. For real models the pattern is the same but stretched: train on the biggest machine available, then copy only the weights to the small device, which only answers. During training Adam needs four numbers per parameter, here about 77 KB; at answering time only the 4,810 weights remain. Times on a Raspberry Pi or a microcontroller will differ, so run the notebook’s timing cell there.</p>
+  </div>
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where this loop runs</h2>
+
+  <div class="ex">
+   <div><h3>Everything that learns</h3><p>Image models, speech models and language models all train with these five lines; the model and the data loader change, the loop does not.</p></div>
+   <div><h3>Mail and forms</h3><p>Reading handwritten digits on envelopes and cheques was one of the first commercial uses of neural networks, in the 1990s.</p></div>
+   <div><h3>Sensors on small boards</h3><p>A network of this size classifies a few seconds of accelerometer or vibration data on a microcontroller: a fall, a gesture, a failing bearing.</p></div>
+   <div><h3>Fine-tuning</h3><p>Adapting an open model to your own documents (Stage 6) is this same loop, run on a pretrained model with a smaller learning rate.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band plane" id="repro">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Getting the same result twice</h2></summary>
+  <p>Random numbers appear in three places: the starting weights, the shuffling of batches, and the data split. Fixing all three seeds (<code>torch.manual_seed(0)</code>, a seeded <code>torch.Generator</code> for the data loader, and <code>random_state=0</code> for the split) gave identical curves on the course machine run after run. On another processor or another PyTorch version, the order in which numbers are added can differ, and float rounding then shifts results in the last digits; Colab may show 96.7% where this page says 96.9%. For a decision, run several seeds and look at the spread, not one run.</p></details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook loads and splits the digits, builds the model, checks the first loss against ln 10, writes the full loop with validation, checkpoints and early stopping, compares SGD and Adam, tests the chosen model once, looks at its mistakes, and times training and answering on your machine.</p>
+  <p class="nbacts"><a class="am-btn pri" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-22-training-loop.ipynb">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/jamshaidtahiri/ai-mastery/main/notebooks/lesson-22-training-loop.ipynb" download>Download the notebook</a></p>
+  <p class="small">This notebook needs PyTorch and scikit-learn, so it runs in Colab or on your own computer, not in the in-browser lab. It needs no internet once they are installed: the digits ship inside scikit-learn. For a CPU-only PyTorch, which is much smaller, add <code>--index-url https://download.pytorch.org/whl/cpu</code> when you install torch. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-22-training-loop.ipynb"><code>lesson-22-training-loop.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install torch scikit-learn numpy matplotlib jupyterlab
+jupyter lab lesson-22-training-loop.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download torch scikit-learn numpy matplotlib jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels torch scikit-learn numpy matplotlib jupyterlab
+jupyter lab lesson-22-training-loop.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 23: how these weights are stored as bits, and what happens to the digit reader’s accuracy, size and speed when each weight gets 8 bits instead of 32. See where this lesson leads on the <a href="../../concept-map/#mlp">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-raschka">Raschka, Build a Large Language Model (From Scratch)</a>, Appendix A, sections A.6 to A.9 (data loaders, a typical training loop, saving and loading, GPUs), and Appendix D (learning-rate warm-up, cosine decay, gradient clipping) as an optional extra. Read them after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#training-loop">training loop</a> · <a href="../../glossary/#multilayer-perceptron">multilayer perceptron</a> · <a href="../../glossary/#optimiser">optimiser</a> · <a href="../../glossary/#checkpoint">checkpoint</a> · <a href="../../glossary/#early-stopping">early stopping</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 22 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../21-pytorch/"><small>Before this</small><b>Lesson 21 · PyTorch</b><span>Tensors, autograd and modules.</span></a>
+   <a href="../23-number-formats/"><small>Next lesson</small><b>Lesson 23 · Number formats and quantisation</b><span>Fewer bits per weight.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 4, Lesson 22</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["A new 10-class network gives a first loss of 2.30. What does that suggest?", ["A bug", "The learning rate is too high", "It has already learned", "It is guessing evenly, as expected: ln 10 ≈ 2.30"], 3, "Untrained, each class gets about 1 in 10.", ["That is exactly the healthy start.", "Nothing has been trained yet.", "Learning would push it below 2.30.", null]], ["How many parameters does 64 → 64 → 10 have?", ["138", "4,736", "4,810", "640"], 2, "64 × 64 + 64 + 64 × 10 + 10.", ["That adds the sizes.", "That leaves out the biases.", null, "That is only the second layer’s weights."]]], "q2": [["Why is the test score measured only once, at the end?", ["Any choice made by looking at it would make it flattering, like validation", "It is slow", "PyTorch allows it once", "It has the fewest pictures"], 0, "The test set must take no part in any decision.", [null, "It takes microseconds.", "There is no such rule.", "The validation set is about the same size."]], ["Validation loss is lowest at epoch 24 and then rises while training loss keeps falling. This is…", ["underfitting", "the start of overfitting; stop at or near epoch 24", "a bug", "a learning-rate warm-up"], 1, "Early stopping keeps the checkpoint from the best epoch.", ["Training loss is still falling fast.", null, "It is the normal course of training.", "Nothing changed the learning rate."]]], "q3": [["How much memory does Adam need during training, per parameter, counting the weight itself?", ["4 numbers", "2 numbers", "1 number", "10 numbers"], 0, "The weight, its slope, and two running averages.", [null, "That is plain SGD: weight and slope.", "That is answering only.", "Far too many."]], ["In the lab, why did SGD with learning rate 5 stay at 10% accuracy?", ["Too few epochs", "The data was wrong", "Adam was needed", "The steps were so large that the network fell into guessing one digit for everything"], 3, "10% is one digit out of ten.", ["Other rates got far in the same 30 epochs.", "The same data trained well in other runs.", "SGD works at 0.1 and 1.", null]]], "final": [["What are the five lines of a training step, in order?", ["backward, forward, step, loss, zero_grad", "step, forward, loss, backward, zero_grad", "forward, loss, zero_grad, backward, step", "loss, forward, step, backward, zero_grad"], 2, "Predict, score, clear, find slopes, move.", ["The forward pass must come before backward.", "Stepping first uses old slopes.", null, "The loss needs the forward pass first."]], ["What is an epoch?", ["One training step", "One validation check", "One batch", "One pass through all the training examples"], 3, "Here 34 batches of up to 32 pictures.", ["A step uses one batch.", "Validation usually runs once per epoch.", "An epoch has many batches.", null]], ["Why call model.eval() and torch.no_grad() when measuring validation?", ["To answer without recording slopes, with every layer in answering mode", "To train faster", "To change the learning rate", "To shuffle the data"], 0, "Validation must not change the model.", [null, "It does not train at all.", "The rate is unchanged.", "Shuffling is for training batches."]], ["The run with the best validation score got 98.3% there and 96.9% on test. Why lower?", ["The test set is wrong", "We chose it for its validation score, so validation flatters it", "Testing uses fewer layers", "The model forgot"], 1, "Choosing by a score makes that score optimistic.", ["It is a fair sample.", null, "It is the same model.", "The weights did not change."]], ["Which learning rate learned least in 30 epochs of SGD?", ["1", "0.1", "0.001", "Adam 0.001"], 2, "Validation accuracy only reached 25%.", ["That reached about 98%.", "That reached about 97%.", null, "That reached about 97%."]], ["What does early stopping keep?", ["The weights from the epoch with the best validation score", "The last weights", "The first weights", "An average of all epochs"], 0, "A checkpoint saved whenever validation improves.", [null, "Those may already be overfitting.", "Those are untrained.", "That is a different technique."]], ["Why did 4 threads not speed up training on the course machine?", ["Threads are broken", "The data was on disk", "PyTorch uses one thread", "Each batch is too little work to share out"], 3, "Tiny models gain little from parallel work.", ["They help with bigger batches (Lesson 21).", "The data was in memory.", "It used four.", null]], ["Why can this lesson run on an air-gapped machine?", ["It needs no data", "The digits ship inside scikit-learn and PyTorch needs no network", "It uses Colab", "It downloads once"], 1, "Nothing is fetched at run time.", ["It uses 1,797 pictures.", null, "Colab is optional.", "Nothing is downloaded at all."]]]});
+</script>
+<script>
+{
+
+const LINES=[['logits = model(xb)','forward: 32 pictures → 32 × 10 scores'],['loss = F.cross_entropy(logits, yb)','loss 2.342 (ln 10 = 2.303)'],['opt.zero_grad()','clear any old slopes'],['loss.backward()','slopes for all 4,810 parameters'],['opt.step()','w ← w − 1 × slope']];
+function draw(st){let h='';LINES.forEach(([c,n],i)=>{const y=22+i*40,on=i===st-1,done=i<st-1;
+ h+=`<rect x="6" y="${y-16}" width="428" height="32" rx="7" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:${on?'var(--hot)':'var(--line)'}"/>`;
+ h+=`<text x="16" y="${y+4}" style="font:600 12.5px var(--f-mono);fill:${on||done||st===6?'var(--ink)':'var(--mute)'}">${i+1}  ${c}</text>`;
+ if(on||done||st===6)h+=`<text x="428" y="${y+4}" text-anchor="end" style="font:500 11px var(--f-body);fill:var(--mute)">${n}</text>`});
+ if(st===6)h+=`<text x="220" y="226" text-anchor="middle" style="font:700 13px var(--f-body);fill:var(--hot)">same batch again: loss 2.342 → 2.195</text>`;
+ return h}
+const SS=[['The batch','32 shuffled pictures and their digits, e.g. 3, 1, 1, 7, 8, …','xb: (32, 64) · yb: (32,)'],
+ ['1 Forward','The model turns each picture into 10 scores.','logits: (32, 10)'],
+ ['2 Loss','Untrained, the right digit gets 0.097 on average.','loss = <mark>2.342</mark>, close to ln 10 = 2.303'],
+ ['3 Clear','Slopes add up in PyTorch, so clear them first.','every p.grad = None'],
+ ['4 Backward','Autograd fills a slope for every weight and bias.','4,810 slopes, overall size 0.45'],
+ ['5 Step','SGD moves each parameter against its slope.','<mark>same batch now scores 2.195</mark>; 1,019 more steps to go']];
+AM.stepper('loopsteps',{steps:SS,draw});
+
+}
+</script>
+<script>
+{
+const RUNS={"sgd0.001": [[2.3132, 0.09471, 2.3143], [2.311, 0.09471, 2.3122], [2.3087, 0.09471, 2.31], [2.3065, 0.09471, 2.3079], [2.3043, 0.09749, 2.3058], [2.3021, 0.09749, 2.3036], [2.2999, 0.09749, 2.3015], [2.2977, 0.10306, 2.2993], [2.2955, 0.11142, 2.2972], [2.2933, 0.11978, 2.2951], [2.2911, 0.12256, 2.293], [2.2889, 0.13092, 2.2908], [2.2868, 0.1337, 2.2887], [2.2846, 0.13928, 2.2866], [2.2824, 0.14763, 2.2845], [2.2802, 0.15042, 2.2823], [2.2781, 0.15599, 2.2802], [2.2759, 0.16713, 2.2781], [2.2738, 0.1727, 2.276], [2.2716, 0.18106, 2.2739], [2.2695, 0.18942, 2.2718], [2.2674, 0.20056, 2.2697], [2.2652, 0.20334, 2.2677], [2.2631, 0.2117, 2.2656], [2.261, 0.22006, 2.2635], [2.2589, 0.22563, 2.2615], [2.2568, 0.22841, 2.2594], [2.2548, 0.23398, 2.2574], [2.2527, 0.23677, 2.2554], [2.2506, 0.24234, 2.2533], [2.2485, 0.25348, 2.2513]], "sgd0.01": [[2.3132, 0.09471, 2.3143], [2.2912, 0.12256, 2.2931], [2.2695, 0.1922, 2.2719], [2.2485, 0.25348, 2.2513], [2.2276, 0.34262, 2.2308], [2.2064, 0.43175, 2.21], [2.1841, 0.51253, 2.1882], [2.1601, 0.58496, 2.1648], [2.1343, 0.64067, 2.1395], [2.1058, 0.68802, 2.1116], [2.0746, 0.72702, 2.0812], [2.0412, 0.73538, 2.0483], [2.0057, 0.74373, 2.0135], [1.9677, 0.75766, 1.9762], [1.9272, 0.76323, 1.9364], [1.884, 0.77437, 1.8939], [1.8382, 0.77994, 1.8489], [1.79, 0.77994, 1.8015], [1.7397, 0.78552, 1.7522], [1.6874, 0.7883, 1.7008], [1.6334, 0.7883, 1.6479], [1.5781, 0.79944, 1.594], [1.5222, 0.79944, 1.5391], [1.466, 0.80223, 1.4842], [1.4103, 0.8078, 1.4298], [1.3552, 0.81058, 1.376], [1.3011, 0.81337, 1.323], [1.2485, 0.82173, 1.2718], [1.1974, 0.82451, 1.2218], [1.1484, 0.82451, 1.174], [1.1015, 0.83565, 1.1279]], "sgd0.1": [[2.3132, 0.09471, 2.3143], [2.0822, 0.65738, 2.0886], [1.6517, 0.79387, 1.6655], [1.134, 0.81058, 1.1601], [0.7799, 0.8273, 0.8137], [0.5918, 0.88022, 0.6201], [0.4644, 0.88301, 0.496], [0.3803, 0.91365, 0.4122], [0.3402, 0.90808, 0.3749], [0.2857, 0.92201, 0.3148], [0.2579, 0.9415, 0.2824], [0.236, 0.94986, 0.2573], [0.2157, 0.94429, 0.2369], [0.2014, 0.95543, 0.225], [0.1871, 0.95543, 0.2067], [0.1786, 0.95543, 0.1989], [0.1715, 0.96379, 0.1922], [0.158, 0.95822, 0.1863], [0.1507, 0.96379, 0.1766], [0.1461, 0.96936, 0.1605], [0.1362, 0.97214, 0.1569], [0.1348, 0.95265, 0.1604], [0.1332, 0.97493, 0.1528], [0.123, 0.96379, 0.1511], [0.1248, 0.96379, 0.1464], [0.1167, 0.961, 0.15], [0.1127, 0.96657, 0.1432], [0.111, 0.96379, 0.1396], [0.1069, 0.96657, 0.1387], [0.1029, 0.961, 0.1367], [0.098, 0.96936, 0.1346]], "sgd1": [[2.3132, 0.09471, 2.3143], [2.0531, 0.27019, 2.0548], [1.6008, 0.39833, 1.6382], [1.1537, 0.57382, 1.1398], [0.3159, 0.88301, 0.3252], [0.3229, 0.85794, 0.3831], [0.1454, 0.91922, 0.2341], [0.0961, 0.94986, 0.1632], [0.2996, 0.85515, 0.3895], [0.0641, 0.961, 0.122], [0.0658, 0.95265, 0.1467], [0.0469, 0.96936, 0.1032], [0.0537, 0.97493, 0.0995], [0.0305, 0.97493, 0.0946], [0.0319, 0.97772, 0.0811], [0.0225, 0.9805, 0.0905], [0.0376, 0.96379, 0.1126], [0.0283, 0.961, 0.1211], [0.0534, 0.95265, 0.1776], [0.023, 0.97493, 0.0995], [0.0165, 0.97214, 0.0862], [0.029, 0.95822, 0.1046], [0.0253, 0.97214, 0.0834], [0.0082, 0.97772, 0.0767], [0.0082, 0.9805, 0.075], [0.0226, 0.96936, 0.1138], [0.0068, 0.9805, 0.0757], [0.0085, 0.97772, 0.0927], [0.0064, 0.98329, 0.084], [0.0053, 0.97772, 0.0866], [0.0048, 0.98329, 0.0811]], "sgd5": [[2.3132, 0.09471, 2.3143], [2.4023, 0.10028, 2.4006], [2.3268, 0.10028, 2.3258], [2.3942, 0.10028, 2.3935], [2.362, 0.10028, 2.3626], [2.4449, 0.09749, 2.4451], [2.3749, 0.10028, 2.3757], [2.318, 0.10028, 2.3182], [2.3766, 0.10028, 2.3755], [2.361, 0.10028, 2.363], [2.336, 0.10028, 2.3357], [2.3785, 0.10028, 2.3761], [2.3526, 0.09749, 2.3532], [2.3239, 0.10028, 2.3244], [2.3857, 0.10028, 2.3863], [2.3351, 0.10028, 2.336], [2.3232, 0.10028, 2.323], [2.3705, 0.10028, 2.3694], [2.3475, 0.10028, 2.3475], [2.375, 0.09749, 2.3721], [2.3328, 0.10028, 2.3319], [2.3675, 0.10028, 2.3671], [2.3988, 0.10028, 2.3969], [2.3617, 0.10028, 2.3612], [2.3874, 0.10028, 2.3871], [2.4375, 0.10028, 2.4394], [2.3484, 0.10028, 2.3464], [2.3519, 0.10028, 2.3522], [2.397, 0.10028, 2.3983], [2.3328, 0.10028, 2.3333], [2.4338, 0.10028, 2.4344]], "adam0.001": [[2.3132, 0.09471, 2.3143], [2.0871, 0.69916, 2.0917], [1.7597, 0.78552, 1.7708], [1.3719, 0.8273, 1.3903], [1.0333, 0.85237, 1.0579], [0.7932, 0.86072, 0.8209], [0.6345, 0.87465, 0.6672], [0.5227, 0.89694, 0.5543], [0.4435, 0.90529, 0.4775], [0.3911, 0.90529, 0.4225], [0.3424, 0.92201, 0.3757], [0.3078, 0.93036, 0.3399], [0.2786, 0.93036, 0.3086], [0.257, 0.93593, 0.2904], [0.2356, 0.93593, 0.2647], [0.2192, 0.93872, 0.2514], [0.2048, 0.94986, 0.2355], [0.1915, 0.95265, 0.2238], [0.1805, 0.95822, 0.2116], [0.1714, 0.95822, 0.2048], [0.1619, 0.95822, 0.194], [0.1544, 0.961, 0.1861], [0.1474, 0.96379, 0.179], [0.1419, 0.961, 0.1758], [0.1353, 0.95822, 0.171], [0.1329, 0.96379, 0.1649], [0.1244, 0.961, 0.1609], [0.1196, 0.96657, 0.1549], [0.1168, 0.96936, 0.149], [0.112, 0.96657, 0.1527], [0.1085, 0.97214, 0.1487]], "adam0.01": [[2.3132, 0.09471, 2.3143], [0.4592, 0.88301, 0.4967], [0.2196, 0.92201, 0.2441], [0.1386, 0.96379, 0.1842], [0.1223, 0.93315, 0.1979], [0.0906, 0.94986, 0.1448], [0.0708, 0.95543, 0.138], [0.0676, 0.97493, 0.1064], [0.0504, 0.96936, 0.1039], [0.0499, 0.95265, 0.124], [0.0402, 0.96657, 0.0933], [0.0474, 0.961, 0.1276], [0.0288, 0.961, 0.1034], [0.0235, 0.96936, 0.0913], [0.0272, 0.96657, 0.0935], [0.0163, 0.97493, 0.0785], [0.0184, 0.96936, 0.0998], [0.0164, 0.97493, 0.0838], [0.0146, 0.961, 0.093], [0.0094, 0.97772, 0.0674], [0.0133, 0.96936, 0.0842], [0.0094, 0.97493, 0.0681], [0.0067, 0.9805, 0.0621], [0.0059, 0.9805, 0.0605], [0.0054, 0.97772, 0.0628], [0.0046, 0.9805, 0.0653], [0.0048, 0.9805, 0.0623], [0.0037, 0.97772, 0.0624], [0.0034, 0.97772, 0.0629], [0.0033, 0.97772, 0.0674], [0.0031, 0.97772, 0.0718]]};
+
+const NAMES={'sgd0.001':'SGD 0.001','sgd0.01':'SGD 0.01','sgd0.1':'SGD 0.1','sgd1':'SGD 1','sgd5':'SGD 5','adam0.001':'Adam 0.001','adam0.01':'Adam 0.01'};
+const $=id=>document.getElementById(id);let cur='sgd1';
+$('trrun').innerHTML=Object.keys(NAMES).map(k=>`<button data-k="${k}" aria-pressed="${k===cur}">${NAMES[k]}</button>`).join('');
+$('trrun').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;$('trrun').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+function panel(x0,title,ymax,ticks,series){const W=210,H=150,y0=40,X=e=>x0+e*W/30,Y=v=>y0+H-Math.min(v,ymax)/ymax*H;let h='';
+ h+=`<text x="${x0}" y="24" style="font:700 13px var(--f-body);fill:var(--ink)">${title}</text>`;
+ ticks.forEach(t=>{h+=`<line x1="${x0}" y1="${Y(t)}" x2="${x0+W}" y2="${Y(t)}" style="stroke:var(--line);stroke-width:${t?0.6:1.4}"/><text x="${x0-6}" y="${Y(t)+4}" text-anchor="end" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${t}</text>`});
+ [0,10,20,30].forEach(e=>h+=`<text x="${X(e)}" y="${y0+H+16}" text-anchor="middle" style="font:500 10.5px var(--f-mono);fill:var(--mute)">${e}</text>`);
+ h+=`<text x="${x0+W}" y="${y0+H+30}" text-anchor="end" style="font:500 10.5px var(--f-body);fill:var(--mute)">epoch</text>`;
+ series.forEach(([vals,col,dash])=>{h+=`<path d="${vals.map((v,e)=>(e?'L':'M')+X(e).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" style="fill:none;stroke:${col};stroke-width:2.5;${dash?'stroke-dasharray:6 4':''}"/>`});
+ return h}
+function draw(){const R=RUNS[cur];const tl=R.map(r=>r[0]),va=R.map(r=>r[1]),vl=R.map(r=>r[2]);
+ let h=panel(34,'Loss (solid: training, dashed: validation)',2.5,[0,0.5,1,1.5,2,2.5],[[tl,'var(--hot)',0],[vl,'var(--acc)',1]]);
+ h+=panel(300,'Validation accuracy',1,[0,0.25,0.5,0.75,1],[[va,'var(--acc)',0]]);
+ $('tr').innerHTML=h;
+ let be=0;va.forEach((v,e)=>{if(v>va[be])be=e});let ml=0;vl.forEach((v,e)=>{if(v<vl[ml])ml=e});
+ $('trres').innerHTML=`<div><span>After 30 epochs: training loss</span><b class="num">${tl[30].toFixed(4)}</b></div><div><span>Validation accuracy</span><b class="num">${(va[30]*100).toFixed(1)}%</b></div><div><span>Best validation accuracy</span><b class="num">${(va[be]*100).toFixed(1)}% at epoch ${be}</b></div><div><span>Lowest validation loss</span><b class="num">${vl[ml].toFixed(3)} at epoch ${ml}</b></div>`}
+draw();
+
+}
+</script>
+</body>
+</html>

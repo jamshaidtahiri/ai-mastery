@@ -59,7 +59,7 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
 </section>
 <div class="find">
  <input id="q" type="search" placeholder="Filter terms, e.g. cosine, length, search" aria-label="Filter glossary terms">
- <nav class="az" aria-label="Jump to letter"><a href="#L-A">A</a><a href="#L-B">B</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-F">F</a><a href="#L-G">G</a><a href="#L-H">H</a><a href="#L-I">I</a><a href="#L-K">K</a><a href="#L-L">L</a><a href="#L-M">M</a><a href="#L-N">N</a><a href="#L-O">O</a><a href="#L-P">P</a><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a></nav>
+ <nav class="az" aria-label="Jump to letter"><a href="#L-A">A</a><a href="#L-B">B</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-F">F</a><a href="#L-G">G</a><a href="#L-H">H</a><a href="#L-I">I</a><a href="#L-K">K</a><a href="#L-L">L</a><a href="#L-M">M</a><a href="#L-N">N</a><a href="#L-O">O</a><a href="#L-P">P</a><a href="#L-Q">Q</a><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a></nav>
  <span class="count" id="count" aria-live="polite"></span>
 </div>
 <div class="list" id="list">
@@ -77,6 +77,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> An “always fine” tester is 98% accurate on boards that are 2% faulty, and catches nothing.</p>
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#accuracy">Lesson 9 · 5 Accuracy can lie</a></p>
  <div class="rel"><a class="chip" href="#confusion-matrix">Confusion matrix</a> <a class="chip" href="#precision">Precision</a> <a class="chip" href="#recall">Recall</a></div>
+</article>
+<article class="term" id="activation-function" data-text="activation function activation, non-linearity the bend a neuron applies to its weighted sum, such as the sigmoid, tanh, relu or gelu. without it, any stack of layers is equivalent to a single straight-line rule. the rule a committee applies to its vote total: a sharp yes or no (step), a confidence (sigmoid), or “only if positive” (relu).">
+ <h2><a href="#activation-function">Activation function</a></h2>
+ <p class="also">Also called: activation, non-linearity</p>
+ <p>The bend a neuron applies to its weighted sum, such as the sigmoid, tanh, ReLU or GELU. Without it, any stack of layers is equivalent to a single straight-line rule.</p>
+ <p class="phys"><b>What it means in the real world:</b> The rule a committee applies to its vote total: a sharp yes or no (step), a confidence (sigmoid), or “only if positive” (ReLU).</p>
+ <p class="meta">First seen in <a href="../lessons/19-neuron/#neuron">Lesson 19 · 1 One neuron</a></p>
+ <div class="rel"><a class="chip" href="#neuron">Neuron</a> <a class="chip" href="#relu">ReLU</a> <a class="chip" href="#sigmoid">Sigmoid</a></div>
 </article>
 <article class="term" id="adam" data-text="adam adaptive moment estimation an optimiser that combines momentum with a separate step size for each weight, scaled by how big that weight’s gradients usually are. the default way modern networks are trained. it keeps two extra numbers per weight, which costs memory.">
  <h2><a href="#adam">Adam</a></h2>
@@ -118,6 +126,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/16-constraints/#propagate">Lesson 16 · 4 Propagation</a></p>
  <div class="rel"><a class="chip" href="#forward-checking">Forward checking</a> <a class="chip" href="#constraint-satisfaction">Constraint satisfaction problem</a></div>
 </article>
+<article class="term" id="autograd" data-text="autograd automatic differentiation a framework feature that records the operations of the forward pass and then computes the slope of the loss for every marked tensor by running backpropagation automatically. pytorch gives w.grad = −0.159 for lesson 20’s neuron, the value worked out by hand.">
+ <h2><a href="#autograd">Autograd</a></h2>
+ <p class="also">Also called: automatic differentiation</p>
+ <p>A framework feature that records the operations of the forward pass and then computes the slope of the loss for every marked tensor by running backpropagation automatically.</p>
+ <p class="phys"><b>What it means in the real world:</b> PyTorch gives w.grad = −0.159 for Lesson 20’s neuron, the value worked out by hand.</p>
+ <p class="meta">First seen in <a href="../lessons/21-pytorch/#autograd">Lesson 21 · 4 Autograd</a></p>
+ <div class="rel"><a class="chip" href="#backpropagation">Backpropagation</a> <a class="chip" href="#computation-graph">Computation graph</a></div>
+</article>
+<article class="term" id="backpropagation" data-text="backpropagation backprop, reverse-mode differentiation the method that computes the slope of the loss for every weight by applying the chain rule from the loss back towards the inputs, reusing each intermediate result. it costs about as much as one forward pass. blame assignment: the output’s error is passed back, and each weight gets its share, error at its neuron × its input.">
+ <h2><a href="#backpropagation">Backpropagation</a></h2>
+ <p class="also">Also called: backprop, reverse-mode differentiation</p>
+ <p>The method that computes the slope of the loss for every weight by applying the chain rule from the loss back towards the inputs, reusing each intermediate result. It costs about as much as one forward pass.</p>
+ <p class="phys"><b>What it means in the real world:</b> Blame assignment: the output’s error is passed back, and each weight gets its share, error at its neuron × its input.</p>
+ <p class="meta">First seen in <a href="../lessons/20-backprop/#question">Lesson 20 · 1 Which way to move</a></p>
+ <div class="rel"><a class="chip" href="#chain-rule">Chain rule</a> <a class="chip" href="#computation-graph">Computation graph</a> <a class="chip" href="#gradient-descent">Gradient descent</a></div>
+</article>
 <article class="term" id="backtracking" data-text="backtracking backtracking search depth-first search for a csp: assign one variable at a time, check the constraints, and undo the last choice when no value fits. give drone after drone a channel, and step back when one has nothing left.">
  <h2><a href="#backtracking">Backtracking</a></h2>
  <p class="also">Also called: backtracking search</p>
@@ -141,6 +165,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Why a beep from a 95%-accurate tester means only a 28% chance of a fault when faults are rare: false alarms on the many good boards outnumber true ones.</p>
  <p class="meta">First seen in <a href="../lessons/05-probability/#bayes">Lesson 5 · 4 Bayes’ rule</a></p>
  <div class="rel"><a class="chip" href="#conditional-probability">Conditional probability</a></div>
+</article>
+<article class="term" id="bfloat16" data-text="bfloat16 brain float, bf16 a 16-bit float format with float32’s 8 exponent bits and only 7 mantissa bits: the full range of float32 with less precision. the usual format for training large models on recent hardware. 70,000 becomes 70,144: rough, but never infinity.">
+ <h2><a href="#bfloat16">bfloat16</a></h2>
+ <p class="also">Also called: brain float, bf16</p>
+ <p>A 16-bit float format with float32’s 8 exponent bits and only 7 mantissa bits: the full range of float32 with less precision. The usual format for training large models on recent hardware.</p>
+ <p class="phys"><b>What it means in the real world:</b> 70,000 becomes 70,144: rough, but never infinity.</p>
+ <p class="meta">First seen in <a href="../lessons/23-number-formats/#formats">Lesson 23 · 2 Three float formats</a></p>
+ <div class="rel"><a class="chip" href="#floating-point">Floating point</a></div>
 </article>
 <article class="term" id="bias" data-text="bias offset, intercept a number added to each output after the matrix multiply: y = wx + b. it shifts the output up or down whatever the input. a baseline level, like a warning score that sits below zero until the readings are clearly high.">
  <h2><a href="#bias">Bias</a></h2>
@@ -174,6 +206,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/14-state-space-search/#bfs">Lesson 14 · 3 Breadth-first</a></p>
  <div class="rel"><a class="chip" href="#depth-first-search">Depth-first search</a> <a class="chip" href="#uniform-cost-search">Uniform-cost search</a> <a class="chip" href="#frontier">Frontier</a></div>
 </article>
+<article class="term" id="broadcasting" data-text="broadcasting broadcast the rule that lets tensors of different shapes be combined: shapes are lined up from the right, and each pair of sizes must be equal or one of them 1, which is stretched to match. adding one bias vector of 128 to all 64 images’ rows at once.">
+ <h2><a href="#broadcasting">Broadcasting</a></h2>
+ <p class="also">Also called: broadcast</p>
+ <p>The rule that lets tensors of different shapes be combined: shapes are lined up from the right, and each pair of sizes must be equal or one of them 1, which is stretched to match.</p>
+ <p class="phys"><b>What it means in the real world:</b> Adding one bias vector of 128 to all 64 images’ rows at once.</p>
+ <p class="meta">First seen in <a href="../lessons/21-pytorch/#shapes">Lesson 21 · 3 The shape lab</a></p>
+ <div class="rel"><a class="chip" href="#tensor">Tensor</a> <a class="chip" href="#shape">Shape</a></div>
+</article>
 <article class="term" id="chain-rule" data-text="chain rule dy/dx = dy/du · du/dx when one change feeds the next, the rates multiply: the rate of y with respect to x is the outside rate times the inside rate. gears in a row; litres per km times rupees per litre. run backwards through a network, it is backpropagation.">
  <h2><a href="#chain-rule">Chain rule</a></h2>
  <p class="also">Also called: dy/dx = dy/du · du/dx</p>
@@ -181,6 +221,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Gears in a row; litres per km times rupees per litre. Run backwards through a network, it is backpropagation.</p>
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#chain">Lesson 3 · 4 Chain rule</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a> <a class="chip" href="#gradient">Gradient</a></div>
+</article>
+<article class="term" id="checkpoint" data-text="checkpoint saved weights a saved copy of a model’s parameters, usually taken whenever the validation score improves, so the best version can be restored later. the digit reader’s best epoch saved to a file of about 21 kb.">
+ <h2><a href="#checkpoint">Checkpoint</a></h2>
+ <p class="also">Also called: saved weights</p>
+ <p>A saved copy of a model’s parameters, usually taken whenever the validation score improves, so the best version can be restored later.</p>
+ <p class="phys"><b>What it means in the real world:</b> The digit reader’s best epoch saved to a file of about 21 KB.</p>
+ <p class="meta">First seen in <a href="../lessons/22-training-loop/#valid">Lesson 22 · 5 Validation and checkpoints</a></p>
+ <div class="rel"><a class="chip" href="#early-stopping">Early stopping</a> <a class="chip" href="#validation-set">Validation set</a></div>
 </article>
 <article class="term" id="classical-planning" data-text="classical planning automated planning, ai planning finding a sequence of actions that turns a start state into one where all goal facts are true, in a world that is fully known and changes only by the agent’s actions. a drone working out pick, fly, drop, fly back, pick, fly, drop to deliver two parcels.">
  <h2><a href="#classical-planning">Classical planning</a></h2>
@@ -213,6 +261,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> How far an arrow goes along each direction: across and up for a walk, flour, sugar and rice for a shopping list, one test point each for a PCB's voltage readings.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#lists">Lesson 1 · 3 Lists of numbers</a></p>
  <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#dimension">Dimension</a></div>
+</article>
+<article class="term" id="computation-graph" data-text="computation graph compute graph a calculation written as a chain of small operations, each with its inputs and output. the forward pass evaluates it left to right; backpropagation walks it right to left. x and w go into ×, then + b, then σ, then the loss: five small steps, each with an easy local slope.">
+ <h2><a href="#computation-graph">Computation graph</a></h2>
+ <p class="also">Also called: compute graph</p>
+ <p>A calculation written as a chain of small operations, each with its inputs and output. The forward pass evaluates it left to right; backpropagation walks it right to left.</p>
+ <p class="phys"><b>What it means in the real world:</b> x and w go into ×, then + b, then σ, then the loss: five small steps, each with an easy local slope.</p>
+ <p class="meta">First seen in <a href="../lessons/20-backprop/#graph">Lesson 20 · 2 A computation graph</a></p>
+ <div class="rel"><a class="chip" href="#backpropagation">Backpropagation</a> <a class="chip" href="#chain-rule">Chain rule</a></div>
 </article>
 <article class="term" id="conditional-probability" data-text="conditional probability p(a | b), a given b the chance of a looking only at the cases where b happened: p(a | b) = p(a and b) ÷ p(b). among boards that raised an alarm, how many are faulty. not the same as how many faulty boards raise an alarm.">
  <h2><a href="#conditional-probability">Conditional probability</a></h2>
@@ -342,6 +398,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/01-vectors/#dotintro">Lesson 1 · 6 Dot product by hand</a></p>
  <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a> <a class="chip" href="#projection">Projection</a> <a class="chip" href="#work">Work (physics)</a></div>
 </article>
+<article class="term" id="early-stopping" data-text="early stopping stopping on validation stopping training when the validation score has not improved for a set number of epochs, and keeping the checkpoint from the best epoch. it guards against overfitting at no extra cost. validation loss was lowest at epoch 24 and then crept up while training loss kept falling.">
+ <h2><a href="#early-stopping">Early stopping</a></h2>
+ <p class="also">Also called: stopping on validation</p>
+ <p>Stopping training when the validation score has not improved for a set number of epochs, and keeping the checkpoint from the best epoch. It guards against overfitting at no extra cost.</p>
+ <p class="phys"><b>What it means in the real world:</b> Validation loss was lowest at epoch 24 and then crept up while training loss kept falling.</p>
+ <p class="meta">First seen in <a href="../lessons/22-training-loop/#valid">Lesson 22 · 5 Validation and checkpoints</a></p>
+ <div class="rel"><a class="chip" href="#overfitting">Overfitting</a> <a class="chip" href="#checkpoint">Checkpoint</a> <a class="chip" href="#validation-set">Validation set</a></div>
+</article>
 <article class="term" id="eigenvector" data-text="eigenvector principal direction, eigenvalue a direction that a matrix only stretches, without turning: c v = λ v. for a covariance matrix, the eigenvectors are pca’s directions and the eigenvalues λ their variances. (0.711, 0.703) for the thermometers, with variance 19.40.">
  <h2><a href="#eigenvector">Eigenvector</a></h2>
  <p class="also">Also called: principal direction, eigenvalue</p>
@@ -454,6 +518,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/13-hmm/#hmm">Lesson 13 · 3 Adding clues</a></p>
  <div class="rel"><a class="chip" href="#forward-algorithm">Forward algorithm</a> <a class="chip" href="#bayes-rule">Bayes’ rule</a></div>
 </article>
+<article class="term" id="floating-point" data-text="floating point float, float32, float16 a way of storing real numbers in bits as a sign, an exponent and a mantissa, like scientific notation. the exponent bits set the range; the mantissa bits set the precision. float32 stores 0.1 as 0.10000000149…; float16 cannot hold 70,000 at all.">
+ <h2><a href="#floating-point">Floating point</a></h2>
+ <p class="also">Also called: float, float32, float16</p>
+ <p>A way of storing real numbers in bits as a sign, an exponent and a mantissa, like scientific notation. The exponent bits set the range; the mantissa bits set the precision.</p>
+ <p class="phys"><b>What it means in the real world:</b> float32 stores 0.1 as 0.10000000149…; float16 cannot hold 70,000 at all.</p>
+ <p class="meta">First seen in <a href="../lessons/23-number-formats/#bits">Lesson 23 · 1 Numbers as bits</a></p>
+ <div class="rel"><a class="chip" href="#bfloat16">bfloat16</a> <a class="chip" href="#quantisation">Quantisation</a></div>
+</article>
 <article class="term" id="forward-algorithm" data-text="forward algorithm forward pass, recursive bayesian filter filtering by pushing the belief forward with the transitions, weighing it by the new observation’s chance, and rescaling, one step at a time. minute 2: predict windy 0.3, weigh by a high reading, rescale to windy 0.6.">
  <h2><a href="#forward-algorithm">Forward algorithm</a></h2>
  <p class="also">Also called: forward pass, recursive Bayesian filter</p>
@@ -517,6 +589,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Straight-line flying time to the Clinic at top speed; rows plus columns to the goal on a grid.</p>
  <p class="meta">First seen in <a href="../lessons/15-a-star/#direction">Lesson 15 · 1 A sense of direction</a></p>
  <div class="rel"><a class="chip" href="#a-star">A*</a> <a class="chip" href="#admissible-heuristic">Admissible heuristic</a> <a class="chip" href="#relaxed-problem">Relaxed problem</a></div>
+</article>
+<article class="term" id="hidden-layer" data-text="hidden layer hidden units a layer of neurons between a network’s inputs and its outputs. its outputs are new features learned from the data, not given by anyone. two hidden neurons turn (x₁, x₂) into “at least one is on” and “both are on”, which makes xor easy.">
+ <h2><a href="#hidden-layer">Hidden layer</a></h2>
+ <p class="also">Also called: hidden units</p>
+ <p>A layer of neurons between a network’s inputs and its outputs. Its outputs are new features learned from the data, not given by anyone.</p>
+ <p class="phys"><b>What it means in the real world:</b> Two hidden neurons turn (x₁, x₂) into “at least one is on” and “both are on”, which makes XOR easy.</p>
+ <p class="meta">First seen in <a href="../lessons/19-neuron/#why">Lesson 19 · 4 Why bends matter</a></p>
+ <div class="rel"><a class="chip" href="#layer">Layer</a> <a class="chip" href="#neuron">Neuron</a></div>
 </article>
 <article class="term" id="hidden-markov-model" data-text="hidden markov model hmm a model of a hidden state that changes over time by fixed transition chances and produces observations by emission chances. a bayesian network repeated at each time step. calm or windy at altitude, seen only through the drone’s battery draw each minute.">
  <h2><a href="#hidden-markov-model">Hidden Markov model</a></h2>
@@ -726,6 +806,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/18-game-search-mcts/#mcts">Lesson 18 · 6 Monte Carlo tree search</a></p>
  <div class="rel"><a class="chip" href="#ucb">UCB</a> <a class="chip" href="#minimax">Minimax</a></div>
 </article>
+<article class="term" id="multilayer-perceptron" data-text="multilayer perceptron mlp, feed-forward network, fully connected network a network of linear layers with activations between them, every neuron connected to every input of its layer. 64 pixels → 64 relu neurons → 10 digit scores: 4,810 parameters.">
+ <h2><a href="#multilayer-perceptron">Multilayer perceptron</a></h2>
+ <p class="also">Also called: MLP, feed-forward network, fully connected network</p>
+ <p>A network of linear layers with activations between them, every neuron connected to every input of its layer.</p>
+ <p class="phys"><b>What it means in the real world:</b> 64 pixels → 64 ReLU neurons → 10 digit scores: 4,810 parameters.</p>
+ <p class="meta">First seen in <a href="../lessons/22-training-loop/#model">Lesson 22 · 2 Model and loss</a></p>
+ <div class="rel"><a class="chip" href="#layer">Layer</a> <a class="chip" href="#hidden-layer">Hidden layer</a> <a class="chip" href="#neuron">Neuron</a></div>
+</article>
 <article class="term" id="nat" data-text="nat natural unit of information the unit of information with the natural log ln. 1 nat ≈ 1.443 bits. the unit pytorch losses are reported in.">
  <h2><a href="#nat">Nat</a></h2>
  <p class="also">Also called: natural unit of information</p>
@@ -774,6 +862,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#neuron">Lesson 8 · 3 One neuron</a></p>
  <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#logistic-regression">Logistic regression</a></div>
 </article>
+<article class="term" id="optimiser" data-text="optimiser optimizer the rule that turns the slopes into changes of the parameters, such as plain sgd (learning rate × slope) or adam (a step size for each parameter from running averages). sgd with learning rate 0.001 barely moved in 30 epochs; adam reached 97% at both of its usual settings.">
+ <h2><a href="#optimiser">Optimiser</a></h2>
+ <p class="also">Also called: optimizer</p>
+ <p>The rule that turns the slopes into changes of the parameters, such as plain SGD (learning rate × slope) or Adam (a step size for each parameter from running averages).</p>
+ <p class="phys"><b>What it means in the real world:</b> SGD with learning rate 0.001 barely moved in 30 epochs; Adam reached 97% at both of its usual settings.</p>
+ <p class="meta">First seen in <a href="../lessons/22-training-loop/#loop">Lesson 22 · 3 The loop</a></p>
+ <div class="rel"><a class="chip" href="#gradient-descent">Gradient descent</a> <a class="chip" href="#adam">Adam</a> <a class="chip" href="#learning-rate">Learning rate</a></div>
+</article>
 <article class="term" id="overfitting" data-text="overfitting memorising, high variance when a model fits its training examples, noise included, so closely that it predicts badly on new ones. a curve through all five receipts that says a 6 km trip costs 510 rupees.">
  <h2><a href="#overfitting">Overfitting</a></h2>
  <p class="also">Also called: memorising, high variance</p>
@@ -781,6 +877,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> A curve through all five receipts that says a 6 km trip costs 510 rupees.</p>
  <p class="meta">First seen in <a href="../lessons/07-linear-regression/#curves">Lesson 7 · 7 Curves and overfitting</a></p>
  <div class="rel"><a class="chip" href="#r-squared">R²</a> <a class="chip" href="#linear-regression">Linear regression</a></div>
+</article>
+<article class="term" id="parameter" data-text="parameter learnable parameter, trainable weight a number the model learns from data: every weight and every bias. the parameter count sets how much memory the model needs. 784 → 128 → 10 has 101,770 parameters, about 0.4 mb in 32-bit floats.">
+ <h2><a href="#parameter">Parameter</a></h2>
+ <p class="also">Also called: learnable parameter, trainable weight</p>
+ <p>A number the model learns from data: every weight and every bias. The parameter count sets how much memory the model needs.</p>
+ <p class="phys"><b>What it means in the real world:</b> 784 → 128 → 10 has 101,770 parameters, about 0.4 MB in 32-bit floats.</p>
+ <p class="meta">First seen in <a href="../lessons/19-neuron/#layer">Lesson 19 · 5 A layer is a matrix</a></p>
+ <div class="rel"><a class="chip" href="#weight">Weight</a> <a class="chip" href="#bias">Bias</a> <a class="chip" href="#layer">Layer</a></div>
 </article>
 <article class="term" id="partial-derivative" data-text="partial derivative ∂f/∂x the rate of change of a many-input function when one input moves and the others are held still. how a heating bill changes with the thermostat setting while the hours stay the same; how a score changes when one weight moves.">
  <h2><a href="#partial-derivative">Partial derivative</a></h2>
@@ -854,6 +958,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/01-vectors/#length">Lesson 1 · 5 Length</a></p>
  <div class="rel"><a class="chip" href="#norm">Norm (length)</a> <a class="chip" href="#resultant">Resultant</a></div>
 </article>
+<article class="term" id="pytorch" data-text="pytorch torch an open-source framework for neural networks: tensors that live on a cpu or gpu, automatic slopes (autograd), and ready layers. most open-weight models are published for it. lesson 20’s hand-written backward pass in one line, loss.backward(), running offline on a plain cpu.">
+ <h2><a href="#pytorch">PyTorch</a></h2>
+ <p class="also">Also called: torch</p>
+ <p>An open-source framework for neural networks: tensors that live on a CPU or GPU, automatic slopes (autograd), and ready layers. Most open-weight models are published for it.</p>
+ <p class="phys"><b>What it means in the real world:</b> Lesson 20’s hand-written backward pass in one line, loss.backward(), running offline on a plain CPU.</p>
+ <p class="meta">First seen in <a href="../lessons/21-pytorch/#why">Lesson 21 · 1 Why PyTorch</a></p>
+ <div class="rel"><a class="chip" href="#tensor">Tensor</a> <a class="chip" href="#autograd">Autograd</a></div>
+</article>
+<article class="term" id="quantisation" data-text="quantisation quantization, int8, low-bit inference storing a model’s numbers with fewer bits, usually as small whole numbers with a scale: q = round(w ÷ s), w ≈ q × s. it cuts memory and can speed up arithmetic, at some cost in accuracy. the digit reader keeps its accuracy at 8 and 6 bits, loses some at 4 with one scale, and breaks at 2.">
+ <h2><a href="#quantisation">Quantisation</a></h2>
+ <p class="also">Also called: quantization, int8, low-bit inference</p>
+ <p>Storing a model’s numbers with fewer bits, usually as small whole numbers with a scale: q = round(w ÷ s), w ≈ q × s. It cuts memory and can speed up arithmetic, at some cost in accuracy.</p>
+ <p class="phys"><b>What it means in the real world:</b> The digit reader keeps its accuracy at 8 and 6 bits, loses some at 4 with one scale, and breaks at 2.</p>
+ <p class="meta">First seen in <a href="../lessons/23-number-formats/#quant">Lesson 23 · 3 Quantisation</a></p>
+ <div class="rel"><a class="chip" href="#scale-factor">Scale (quantisation)</a> <a class="chip" href="#floating-point">Floating point</a></div>
+</article>
 <article class="term" id="rag" data-text="rag (retrieval-augmented generation) retrieval + generation a system that first retrieves relevant chunks (by cosine similarity of embeddings) and then has a language model answer using them. like an engineer who looks up the right manual pages before answering. stage 9 builds the retrieval side; stage 13 builds the full offline agentrag.">
  <h2><a href="#rag">RAG (retrieval-augmented generation)</a></h2>
  <p class="also">Also called: retrieval + generation</p>
@@ -902,6 +1022,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/15-a-star/#design">Lesson 15 · 5 Inventing heuristics</a></p>
  <div class="rel"><a class="chip" href="#heuristic">Heuristic</a> <a class="chip" href="#admissible-heuristic">Admissible heuristic</a></div>
 </article>
+<article class="term" id="relu" data-text="relu rectified linear unit, max(0, z) the activation max(0, z): zero for negative totals, the total itself for positive ones. its slope is 1 for every positive input, and it costs one comparison. a valve that passes pressure one way and blocks it the other.">
+ <h2><a href="#relu">ReLU</a></h2>
+ <p class="also">Also called: rectified linear unit, max(0, z)</p>
+ <p>The activation max(0, z): zero for negative totals, the total itself for positive ones. Its slope is 1 for every positive input, and it costs one comparison.</p>
+ <p class="phys"><b>What it means in the real world:</b> A valve that passes pressure one way and blocks it the other.</p>
+ <p class="meta">First seen in <a href="../lessons/19-neuron/#activations">Lesson 19 · 2 Activation functions</a></p>
+ <div class="rel"><a class="chip" href="#activation-function">Activation function</a> <a class="chip" href="#neuron">Neuron</a></div>
+</article>
 <article class="term" id="residual" data-text="residual error, miss actual value minus the model’s prediction for one example. paid 200 rupees, the line said 180: the residual is 20 rupees, the vertical gap on the plot.">
  <h2><a href="#residual">Residual</a></h2>
  <p class="also">Also called: error, miss</p>
@@ -941,6 +1069,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> 5 kg of flour, 30 °C, 12 volts. One number tells the whole story; compare a vector, which also needs a direction.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#zero">Lesson 1 · 1 Number or arrow</a></p>
  <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#norm">Norm (length)</a></div>
+</article>
+<article class="term" id="scale-factor" data-text="scale (quantisation) scale factor, step size, per-channel scale the number that converts between stored whole numbers and real values in quantisation. one scale can be shared by a whole layer, or each row, channel or small group of weights can have its own. one large weight of 2.975 sets a step of 0.425 at 4 bits, and a row of small weights all round to 0.">
+ <h2><a href="#scale-factor">Scale (quantisation)</a></h2>
+ <p class="also">Also called: scale factor, step size, per-channel scale</p>
+ <p>The number that converts between stored whole numbers and real values in quantisation. One scale can be shared by a whole layer, or each row, channel or small group of weights can have its own.</p>
+ <p class="phys"><b>What it means in the real world:</b> One large weight of 2.975 sets a step of 0.425 at 4 bits, and a row of small weights all round to 0.</p>
+ <p class="meta">First seen in <a href="../lessons/23-number-formats/#quant">Lesson 23 · 3 Quantisation</a></p>
+ <div class="rel"><a class="chip" href="#quantisation">Quantisation</a></div>
 </article>
 <article class="term" id="scaling" data-text="scaling scalar multiplication multiply every component by the same number: 2 × (1, 3) = (2, 6). same direction, a different length; a minus sign flips it. ordering the same recipe twice over, or riding at double the speed in the same direction.">
  <h2><a href="#scaling">Scaling</a></h2>
@@ -1030,6 +1166,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#zoom">Lesson 3 · 2 Zoom in</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a></div>
 </article>
+<article class="term" id="tensor" data-text="tensor n-dimensional array a block of numbers with a shape and a number type, such as a batch of images (64, 1, 28, 28) in 32-bit floats. in pytorch it can also carry slopes and live on a gpu. a stack of 64 grey photos, each 28 rows of 28 pixel brightnesses.">
+ <h2><a href="#tensor">Tensor</a></h2>
+ <p class="also">Also called: n-dimensional array</p>
+ <p>A block of numbers with a shape and a number type, such as a batch of images (64, 1, 28, 28) in 32-bit floats. In PyTorch it can also carry slopes and live on a GPU.</p>
+ <p class="phys"><b>What it means in the real world:</b> A stack of 64 grey photos, each 28 rows of 28 pixel brightnesses.</p>
+ <p class="meta">First seen in <a href="../lessons/21-pytorch/#tensors">Lesson 21 · 2 Tensors and shapes</a></p>
+ <div class="rel"><a class="chip" href="#shape">Shape</a> <a class="chip" href="#matrix">Matrix</a> <a class="chip" href="#vector">Vector</a></div>
+</article>
 <article class="term" id="test-set" data-text="test set held-out test data examples locked away until the end and used once to report how good the final model is. the real exam in a sealed envelope.">
  <h2><a href="#test-set">Test set</a></h2>
  <p class="also">Also called: held-out test data</p>
@@ -1045,6 +1189,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> How much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model's context.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · 11 Mini search</a></p>
  <div class="rel"><a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
+</article>
+<article class="term" id="training-loop" data-text="training loop train loop the repeated cycle that trains a network: for each mini-batch, forward pass, loss, clear old slopes, backward pass, optimiser step; usually with a validation check after each epoch. five lines run 1,020 times turn a digit reader that guesses at random into one that is right 97% of the time.">
+ <h2><a href="#training-loop">Training loop</a></h2>
+ <p class="also">Also called: train loop</p>
+ <p>The repeated cycle that trains a network: for each mini-batch, forward pass, loss, clear old slopes, backward pass, optimiser step; usually with a validation check after each epoch.</p>
+ <p class="phys"><b>What it means in the real world:</b> Five lines run 1,020 times turn a digit reader that guesses at random into one that is right 97% of the time.</p>
+ <p class="meta">First seen in <a href="../lessons/22-training-loop/#loop">Lesson 22 · 3 The loop</a></p>
+ <div class="rel"><a class="chip" href="#optimiser">Optimiser</a> <a class="chip" href="#epoch">Epoch</a> <a class="chip" href="#mini-batch">Mini-batch</a> <a class="chip" href="#backpropagation">Backpropagation</a></div>
 </article>
 <article class="term" id="training-set" data-text="training set train split the examples a model learns its weights from. homework: you learn from it, so you cannot use it to check yourself.">
  <h2><a href="#training-set">Training set</a></h2>
@@ -1117,6 +1269,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Mock exams you use to decide how to study.</p>
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#split">Lesson 9 · 2 Three piles</a></p>
  <div class="rel"><a class="chip" href="#training-set">Training set</a> <a class="chip" href="#test-set">Test set</a> <a class="chip" href="#cross-validation">Cross-validation</a></div>
+</article>
+<article class="term" id="vanishing-gradient" data-text="vanishing gradient vanishing gradients slopes that shrink as they pass back through many layers, because each layer multiplies them by a small number, so the early layers barely learn. ten sigmoid layers can shrink the blame to a millionth: 0.25¹⁰ ≈ 9.5 × 10⁻⁷.">
+ <h2><a href="#vanishing-gradient">Vanishing gradient</a></h2>
+ <p class="also">Also called: vanishing gradients</p>
+ <p>Slopes that shrink as they pass back through many layers, because each layer multiplies them by a small number, so the early layers barely learn.</p>
+ <p class="phys"><b>What it means in the real world:</b> Ten sigmoid layers can shrink the blame to a millionth: 0.25¹⁰ ≈ 9.5 × 10⁻⁷.</p>
+ <p class="meta">First seen in <a href="../lessons/20-backprop/#vanish">Lesson 20 · 5 Vanishing slopes</a></p>
+ <div class="rel"><a class="chip" href="#backpropagation">Backpropagation</a> <a class="chip" href="#relu">ReLU</a> <a class="chip" href="#sigmoid">Sigmoid</a></div>
 </article>
 <article class="term" id="variance" data-text="variance and standard deviation var, σ², sigma, spread variance is the expected squared distance from the mean; the standard deviation σ is its square root, in the original units. a sensor’s noise level: σ = 0.01 v is a quiet sensor, σ = 0.2 v a noisy one.">
  <h2><a href="#variance">Variance and standard deviation</a></h2>

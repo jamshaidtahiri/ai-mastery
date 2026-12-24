@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 21 · PyTorch · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="21-pytorch" data-title="Lesson 21 · PyTorch">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-4">Stage 4 · Neural networks and PyTorch</a></li><li aria-current="page">Lesson 21</li></ol>
+  <h1>PyTorch: tensors, autograd and modules</h1>
+  <p class="lede">The framework behind most open models, used offline on a plain CPU. You will read and predict tensor shapes, let autograd reproduce Lesson 20’s slopes, build and save a network as a module, load model files safely, and measure when the framework is faster than plain arrays and when it is not.</p>
+  <p class="lmeta">Stage 4 · Lesson 21 · about 45 minutes · needs Lesson 20</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-21-pytorch.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">7 sections</span></div><ol>
+<li data-secs="why tensors"><span class="rt-n">1</span><div><a href="#why">The idea</a><small>Sections 1–2 · why a framework, tensors and shapes</small><span class="rt-c"></span></div></li><li data-secs="shapes"><span class="rt-n">2</span><div><a href="#shapes">Shapes</a><small>Section 3 · the two shape rules and the shape lab</small><span class="rt-c"></span></div></li><li data-secs="autograd modules edge"><span class="rt-n">3</span><div><a href="#autograd">Learn and store</a><small>Sections 4–6 · autograd, modules and saving, the edge corner</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 7, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why PyTorch</a></li><li><a href="#tensors">2 Tensors and shapes</a></li><li><a href="#shapes">3 The shape lab</a></li><li><a href="#autograd">4 Autograd</a></li><li><a href="#modules">5 Modules and saving</a></li><li><a href="#edge">6 Edge corner</a></li><li><a href="#meaning">7 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Why a framework, and why this one</h2>
+
+  <p>Lessons 19 and 20 built a network and its backward pass by hand. That was worth doing once. For a real model with dozens of layer types it would be weeks of work and a source of bugs. <a href="../../glossary/#pytorch">PyTorch</a> is the open-source framework most research and most open-weight models use. It gives you three things:</p>
+  <div class="ex">
+   <div><h3>Tensors</h3><p>Arrays like NumPy’s, which can live on a CPU or a GPU, with the same code.</p></div>
+   <div><h3>Autograd</h3><p>It records every operation as your code runs, then does Lesson 20’s backward pass for you.</p></div>
+   <div><h3>Modules</h3><p>Ready layers (linear, convolution, attention) and a standard way to save and load their weights.</p></div>
+  </div>
+  <p>Everything in this lesson runs on an ordinary CPU with no internet, once PyTorch is installed. That matters for this course: the same code later runs on an air-gapped workstation or a small board. The in-browser lab cannot run PyTorch, so this lesson’s notebook is for Colab or your own computer.</p>
+ </div>
+</section>
+<section class="band" id="tensors">
+ <div class="wrap">
+  <h2>2 · Tensors: arrays with a shape and a type</h2>
+
+  <p>A <a href="../../glossary/#tensor">tensor</a> is a block of numbers with a <a href="../../glossary/#shape">shape</a>: a list of how many entries lie along each direction. A single number has shape (), a vector of 784 numbers (784,), a matrix (64, 784). Most numbers in a network are 32-bit floats, PyTorch’s default type, 4 bytes each.</p>
+  <h3>Worked example: a batch of images</h3>
+  <ul class="work">
+   <li>64 grey images of 28 × 28 pixels, one colour channel: shape <b>(64, 1, 28, 28)</b></li>
+   <li>A linear layer wants one row of numbers per image: flatten everything after the first direction, 1 × 28 × 28 = 784, giving <b>(64, 784)</b>. No numbers move; only the shape is read differently.</li>
+   <li>Memory: 64 × 784 numbers × 4 bytes = <b>200,704 bytes</b></li>
+  </ul>
+  <p>By habit, the first direction is the <b>batch</b>: the examples processed together. Lesson 19 showed why: batching reuses each weight many times while it sits in fast memory.</p>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band plane" id="shapes">
+ <div class="wrap">
+  <h2>3 · Try it: the two shape rules</h2>
+
+  <p>Almost every PyTorch error a beginner meets is a shape error. Two rules cover most of them.</p>
+  <div class="ex">
+   <div><h3>Matrix product A @ B</h3><p>The last size of A must equal the second-to-last size of B. (64, 784) @ (784, 128) gives (64, 128): every image times every neuron’s weights. Any sizes in front are batch sizes and follow the next rule.</p></div>
+   <div><h3>Broadcasting A + B</h3><p>Line the shapes up from the right. Each pair of sizes must be equal, or one of them 1, which is stretched to match. (64, 128) + (128,) adds the same bias to every image’s row; (3, 1) + (1, 4) gives (3, 4).</p></div>
+  </div>
+  <div class="lab2">
+   <div>
+    <div class="ctl"><label for="shA">Shape of A</label><input id="shA" type="text" value="64, 784" inputmode="numeric" autocomplete="off" spellcheck="false"></div>
+    <div class="btns" id="shop" role="group" aria-label="Operation"></div>
+    <div class="ctl"><label for="shB">Shape of B</label><input id="shB" type="text" value="784, 128" inputmode="numeric" autocomplete="off" spellcheck="false"></div>
+    <div class="btns" id="shpre" role="group" aria-label="Examples"></div>
+   </div>
+   <div><div class="res" id="shres" aria-live="polite"></div><p class="small" id="shwhy"></p></div>
+  </div>
+  <p>Try the examples. (64, 128) + (64,) fails, though 64 appears in both: broadcasting compares from the <b>right</b>, so it pairs 128 with 64. The fix is a shape of (64, 1), which says “one number per image”. When a shape error appears, write the shapes down and apply these two rules, as here.</p>
+ </div>
+</section>
+<section class="band" id="autograd">
+ <div class="wrap">
+  <h2>4 · Autograd: the backward pass for free</h2>
+
+  <p>Mark the tensors you want slopes for with <code>requires_grad=True</code>. As the forward pass runs, PyTorch records each operation in a <a href="../../glossary/#computation-graph">computation graph</a>. Calling <code>.backward()</code> on the loss walks it backwards, exactly as in Lesson 20, and puts each slope in that tensor’s <code>.grad</code>. This is <a href="../../glossary/#autograd">autograd</a>.</p>
+  <h3>Worked example: Lesson 20’s neuron again</h3>
+  <pre><code>x = torch.tensor(1.5)
+w = torch.tensor(0.8, requires_grad=True)
+b = torch.tensor(-0.2, requires_grad=True)
+loss = (torch.sigmoid(w * x + b) - 1) ** 2
+loss.backward()
+print(w.grad, b.grad)        # tensor(-0.1586) tensor(-0.1058)</code></pre>
+  <p>The same −0.159 and −0.106 we worked out by hand. One trap: slopes <b>add up</b>. Run the forward and backward pass a second time without clearing, and w.grad becomes −0.317, twice the true slope. That is useful for some tricks, and a classic bug otherwise; every training loop clears the slopes before each backward pass (Lesson 22).</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band plane" id="modules">
+ <div class="wrap">
+  <h2>5 · Modules: layers that hold their own weights</h2>
+
+  <p><code>nn.Linear(784, 128)</code> is Lesson 19’s layer, h = Wx + b, packaged with its weights. It stores W as (128, 784), one row per neuron, and starts it with small random numbers. Stack layers with <code>nn.Sequential</code>:</p>
+  <pre><code>model = nn.Sequential(nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10))
+sum(p.numel() for p in model.parameters())     # 101770</code></pre>
+  <p>The 101,770 <a href="../../glossary/#parameter">parameters</a> we counted by hand. <code>model.state_dict()</code> is a named list of them, and <code>torch.save</code> writes it to a file of about 409 KB: the 407,080 bytes of numbers plus about 2 KB of names and layout (the exact count shifts by a few bytes with the file name, which is stored inside).</p>
+  <h3>Load only what you trust</h3>
+  <p>A .pt file is a zip archive holding Python’s pickle format, and pickle can carry code that runs when the file is opened. Always load with <code>torch.load(path, weights_only=True)</code>, which accepts tensors and refuses anything that would run code. For model files from outside, prefer the open <b>safetensors</b> format, which holds only numbers. On an air-gapped system this is part of the supply-chain checks of Stage 12: a model file is software, and it is checked like software.</p>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>6 · Edge corner: when the framework costs time</h2>
+
+  <div class="note edge">
+  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU, NumPy 2.5.3), the 784 → 128 → 10 network, median time per call, three separate runs:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th></th><th>1 input</th><th>64 inputs</th></tr></thead><tbody>
+   <tr><td>PyTorch, 1 thread</td><td>15 µs</td><td>140 to 142 µs</td></tr>
+   <tr><td>PyTorch, 4 threads</td><td>16 to 17 µs</td><td>73 to 80 µs</td></tr>
+   <tr><td>NumPy, same maths</td><td>9 to 11 µs</td><td>108 to 144 µs</td></tr>
+  </tbody></table></div>
+  <p>For one input at a time, plain NumPy is faster here: PyTorch spends a few microseconds per operation deciding what to do, and the maths is too small to hide that. More threads do not help a single input either. With a batch of 64, PyTorch’s four threads pay off and it is the fastest. The lesson for small devices: a framework’s overhead matters most for small models called one input at a time, such as a controller running every few milliseconds, and there an export to a lean runtime (Stage 12) or plain arrays can win. A small board will give different numbers, and the ranking can change, so run the notebook’s timing cell there before deciding.</p>
+  </div>
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>7 · Where PyTorch runs</h2>
+
+  <div class="ex">
+   <div><h3>Open-weight models</h3><p>Llama, Mistral, Qwen and most other open models are published as PyTorch or safetensors weights, and their reference code is PyTorch.</p></div>
+   <div><h3>Research to deployment</h3><p>Models are trained in PyTorch and often exported (ONNX, ExecuTorch, llama.cpp formats) for small devices; Stage 12 does this.</p></div>
+   <div><h3>Robotics</h3><p>Learned controllers and perception models for ROS 2 robots and drones are usually trained in PyTorch, in simulation, then deployed.</p></div>
+   <div><h3>Offline work</h3><p>Nothing in PyTorch needs the internet. Install it once from saved wheels and it runs on an isolated machine.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band" id="devices">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>The same code on a GPU</h2></summary>
+  <p>Every tensor lives on a device. <code>model.to("cuda")</code> and <code>x.to("cuda")</code> move them to an NVIDIA GPU; on a Mac it is <code>"mps"</code>. The rest of the code does not change. Both tensors in an operation must be on the same device, or PyTorch stops with an error, the third common error after shapes and dtypes. For small networks like this lesson’s, copying data to a GPU can cost more than the GPU saves; GPUs pay off for big matrices and big batches.</p></details></div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook builds and reshapes tensors, tries both shape rules and the errors they give, reproduces the Lesson 20 slopes with autograd, shows slopes adding up, builds the 784 → 128 → 10 model, saves and safely loads it, and times PyTorch against NumPy on your machine.</p>
+  <p class="nbacts"><a class="am-btn pri" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-21-pytorch.ipynb">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/jamshaidtahiri/ai-mastery/main/notebooks/lesson-21-pytorch.ipynb" download>Download the notebook</a></p>
+  <p class="small">This notebook needs PyTorch, so it runs in Colab or on your own computer, not in the in-browser lab. It needs no internet once PyTorch is installed. For a CPU-only install, which is much smaller, add <code>--index-url https://download.pytorch.org/whl/cpu</code> to the pip commands below. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-21-pytorch.ipynb"><code>lesson-21-pytorch.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install torch numpy matplotlib jupyterlab
+jupyter lab lesson-21-pytorch.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download torch numpy matplotlib jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels torch numpy matplotlib jupyterlab
+jupyter lab lesson-21-pytorch.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 22: the training loop, where these pieces train a real digit reader end to end, with batches, an optimiser, validation and checkpoints. See where this lesson leads on the <a href="../../concept-map/#pytorch">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-raschka">Raschka, Build a Large Language Model (From Scratch)</a>, Appendix A, Introduction to PyTorch (tensors, autograd, a multilayer network, the training loop, and running on a GPU). Read it after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#pytorch">PyTorch</a> · <a href="../../glossary/#tensor">tensor</a> · <a href="../../glossary/#shape">shape</a> · <a href="../../glossary/#broadcasting">broadcasting</a> · <a href="../../glossary/#autograd">autograd</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 21 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../20-backprop/"><small>Before this</small><b>Lesson 20 · Backpropagation by hand</b><span>The chain rule, backwards.</span></a>
+   <a href="../22-training-loop/"><small>Next lesson</small><b>Lesson 22 · The training loop</b><span>An MLP trained end to end.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 4, Lesson 21</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["A batch of 32 colour images of 64 × 64 pixels (3 channels) has shape…", ["(3, 32, 64, 64)", "(64, 64, 32)", "(32, 4096)", "(32, 3, 64, 64)"], 3, "Batch first, then channels, then height and width.", ["The batch comes first by habit.", "That drops the channels and puts the batch last.", "That is one channel flattened.", null]], ["Flattening (64, 1, 28, 28) to (64, 784)…", ["moves the pixels around", "loses the colour", "only changes how the same numbers are read", "needs a copy of every image"], 2, "1 × 28 × 28 = 784 numbers per image, in the same order.", ["The order stays the same.", "There was one channel to begin with.", null, "A view of the same memory is enough."]]], "q2": [["After loss.backward(), where is the slope of the loss for w?", ["in w.grad", "in loss.grad", "in w itself", "nowhere; it must be computed by hand"], 0, "Each tensor with requires_grad gets its slope in .grad.", [null, "The loss is where the backward pass starts.", "w keeps its value.", "Autograd computes it."]], ["You run forward and backward twice without clearing. w.grad is…", ["the true slope", "twice the true slope", "zero", "an error"], 1, "Slopes add up: −0.159 + −0.159 = −0.317.", ["The second call adds to the first.", null, "Nothing clears it.", "PyTorch allows it."]]], "q3": [["How is the weight of nn.Linear(784, 128) stored?", ["(784, 128)", "(784,)", "(128,)", "(128, 784), one row per neuron"], 3, "W has one row per output neuron, as in h = Wx + b.", ["That is the transpose.", "That is one input.", "That is the bias.", null]], ["Why load model files with weights_only=True?", ["A .pt file is pickle, which can run code when loaded; this refuses anything but tensors", "It is faster", "It uses less memory", "It is required for CPUs"], 0, "A model file from outside is untrusted software until checked.", [null, "Speed is not the point.", "Memory is the same.", "Any device can load either way."]]], "final": [["Which three things does PyTorch add to NumPy-style arrays?", ["Plotting, files and statistics", "Only speed", "Devices (CPU or GPU), automatic slopes, and ready layers", "A web interface"], 2, "Tensors on any device, autograd, and modules.", ["NumPy and matplotlib cover those.", "It is often slower for tiny inputs.", null, "It has none."]], ["(64, 784) @ (784, 128) gives…", ["(64, 128)", "(784, 784)", "(128, 64)", "an error"], 0, "Inner sizes 784 match; the outer ones remain.", [null, "That needs other shapes.", "That would be the transpose.", "The inner sizes match."]], ["(3, 1) + (1, 4) gives…", ["(4, 3)", "(3, 4)", "(3, 1)", "an error"], 1, "Each size-1 direction stretches to match.", ["Shapes line up from the right.", null, "The 4 stretches the 1.", "Sizes of 1 always match."]], ["Why does (64, 128) + (64,) fail?", ["64 is too big", "Vectors cannot be added to matrices", "Addition needs equal shapes always", "Broadcasting compares from the right, so it pairs 128 with 64"], 3, "Use (64, 1) for one number per row.", ["Size is not the problem.", "(128,) works fine.", "Broadcasting allows unequal shapes.", null]], ["What does loss.backward() do?", ["Undoes the last step", "Walks the recorded graph backwards and fills each .grad", "Updates the weights", "Prints the loss"], 1, "Lesson 20’s backward pass, done for you.", ["Nothing is undone.", null, "The optimiser updates them (Lesson 22).", "It prints nothing."]], ["The 784 → 128 → 10 model saved with torch.save is about…", ["4 KB", "101,770 bytes", "40 MB", "400 KB"], 3, "About 409 KB: 101,770 floats × 4 bytes plus names.", ["Far too small.", "That is the count of numbers, not bytes.", "A hundred times too big.", null]], ["On the course machine, for one input at a time, NumPy took 9 to 11 µs and PyTorch 15 to 17 µs. Why?", ["PyTorch does more maths", "NumPy uses the GPU", "PyTorch’s per-operation overhead is large next to such a small calculation", "PyTorch used one thread"], 2, "Overhead matters for tiny models called one input at a time.", ["The maths is the same.", "Neither used a GPU.", null, "Four threads did not help either."]], ["A colleague sends model.pt from an unknown source. Best first step?", ["Load it with weights_only=True, or ask for safetensors, and check where it came from", "torch.load it and test", "Rename it", "Open it in a text editor"], 0, "Treat model files as software from outside.", [null, "A plain load can run code inside it.", "The name changes nothing.", "It is a zip archive, not text."]]]});
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);let op='@';
+const parse=s=>{s=s.trim().replace(/^\(|\)$/g,'');if(!s)return [];const p=s.split(/[ ,x×]+/).filter(Boolean).map(Number);return p.every(n=>Number.isInteger(n)&&n>0)?p:null};
+const fmt=a=>'('+a.join(', ')+(a.length===1?',':'')+')';
+function bcast(a,b){const n=Math.max(a.length,b.length),out=[];for(let i=1;i<=n;i++){const x=a[a.length-i]??1,y=b[b.length-i]??1;
+ if(x!==y&&x!==1&&y!==1)return {err:`from the right, direction ${i}: ${x} and ${y} are different and neither is 1`};out.unshift(Math.max(x,y))}return {shape:out}}
+function matmul(a,b){if(!a.length||!b.length)return {err:'both need at least one direction'};
+ let A=a.slice(),B=b.slice(),dropA=false,dropB=false;if(A.length===1){A=[1,A[0]];dropA=true}if(B.length===1){B=[B[0],1];dropB=true}
+ const k1=A[A.length-1],k2=B[B.length-2];if(k1!==k2)return {err:`inner sizes differ: A’s last size is ${k1}, B’s ${B.length===2&&!dropB?'first':'second-to-last'} size is ${k2}`};
+ const bb=bcast(A.slice(0,-2),B.slice(0,-2));if(bb.err)return {err:'batch sizes: '+bb.err};
+ let out=bb.shape.concat([A[A.length-2],B[B.length-1]]);if(dropB)out.splice(out.length-1,1);if(dropA)out.splice(out.length-(dropB?1:2),1);return {shape:out}}
+const PRE=[['64, 784','@','784, 128'],['64, 128','+','128'],['3, 1','+','1, 4'],['64, 128','+','64'],['64, 784','@','128, 784'],['8, 64, 784','@','784, 128']];
+$('shop').innerHTML='<span class="small" style="align-self:center">Operation</span><button data-o="@" aria-pressed="true">A @ B</button><button data-o="+" aria-pressed="false">A + B</button>';
+const setop=o=>{op=o;$('shop').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c.dataset.o===o))};
+$('shop').querySelectorAll('button').forEach(b=>b.onclick=()=>{setop(b.dataset.o);draw()});
+$('shpre').innerHTML='<span class="small" style="align-self:center;width:100%">Examples</span>'+PRE.map((p,i)=>`<button data-i="${i}">${fmt(parse(p[0]))} ${p[1]} ${fmt(parse(p[2]))}</button>`).join('');
+$('shpre').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=PRE[+b.dataset.i];$('shA').value=p[0];$('shB').value=p[2];setop(p[1]);draw()});
+function draw(){const a=parse($('shA').value),b=parse($('shB').value);let r,why='';
+ if(!a||!b){$('shres').innerHTML='<div><span>Result</span><b class="num">type whole numbers, e.g. 64, 784</b></div>';$('shwhy').textContent='';return}
+ r=op==='@'?matmul(a,b):bcast(a,b);
+ if(r.err){$('shres').innerHTML=`<div><span>A ${op} B</span><b class="num" style="color:var(--hot)">error</b></div>`;why='PyTorch would stop: '+r.err+'.'}
+ else{const n=r.shape.reduce((s,v)=>s*v,1);$('shres').innerHTML=`<div><span>A ${op} B has shape</span><b class="num">${fmt(r.shape)}</b></div><div><span>Numbers in the result</span><b class="num">${n.toLocaleString('en')}</b></div>`;
+  why=op==='@'?'Inner sizes match; the outer sizes and any batch sizes remain.':'Lined up from the right, each pair is equal or has a 1, which stretches.'}
+ $('shwhy').textContent=why}
+['shA','shB'].forEach(i=>$(i).oninput=draw);draw();
+
+}
+</script>
+</body>
+</html>
