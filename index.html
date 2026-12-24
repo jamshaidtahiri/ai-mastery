@@ -4,75 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>From the dot product to Agentic AI</title>
-<meta name="description" content="A thirteen-stage AI course from math fundamentals to an offline agentic RAG system, with interactive lessons and runnable notebooks. Open tools only.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="assets/site.js"></script>
+<meta name="description" content="A thirteen-stage AI course from math fundamentals to an offline agentic RAG system, with interactive lessons and runnable notebooks. Open tools only.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--sl:light-dark(#56616d,#9ea9b4);--card:light-dark(#f6f7f9,#161c22);--line:light-dark(#e3e7eb,#262e37);--y:#ffd84a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit;text-underline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
-.hero{padding:44px 0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-h1{font-size:clamp(34px,5.5vw,56px);line-height:1.04;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
-.hero p{margin:0;color:var(--sl);max-width:64ch;font-size:17px}
-.kf{background:var(--y);color:#101418;padding:16px 20px;border-radius:6px;min-width:220px}
-.kf b{display:block;font-size:38px;line-height:1;font-weight:800}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
-.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--ink);font-weight:700;text-decoration:none}
-.cta a.p{background:var(--ink);color:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding:8px 0 40px}
-.stage{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
-.stage.active{border-color:var(--ink)}
+.hero{padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,48px);border-bottom:1px solid var(--line);background:
+ radial-gradient(1200px 500px at 85% 10%,var(--acc-soft),transparent 60%),var(--bg)}
+.hero .am-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{margin:14px 0 16px;font-size:clamp(38px,5.6vw,64px);line-height:1.02}
+.lede{margin:0 0 24px;color:var(--mute);font-size:clamp(16.5px,1.5vw,18.5px);max-width:58ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.plate{display:block;width:100%;height:auto}
+.plate .gd{fill:var(--line2);opacity:.55}
+.plate .route{fill:none;stroke:var(--hot);stroke-width:2.2;stroke-dasharray:2 7;stroke-linecap:round}
+.plate .dt{fill:var(--bg);stroke:var(--hot);stroke-width:2.2}.plate .dt.big{fill:var(--hot)}
+.plate .shadow{stroke:var(--hot);stroke-width:12;stroke-linecap:round;opacity:.9}
+.plate .va{stroke:var(--ink);stroke-width:4.5;fill:none}.plate .ka{fill:var(--ink)}
+.plate .vb{stroke:var(--acc);stroke-width:4.5;fill:none}.plate .kb{fill:var(--acc)}
+.plate .drop{stroke:var(--mute);stroke-width:1.6;stroke-dasharray:5 5}
+.plate .arc{fill:none;stroke:var(--mute);stroke-width:1.6}.plate .o{fill:var(--ink)}
+.plate .lead{fill:none;stroke:var(--mute);stroke-width:1.2}
+.plate text{font-family:var(--f-body)}
+.plate .la,.plate .lb,.plate .th{font:italic 600 26px var(--f-head);fill:var(--ink)}.plate .lb{fill:var(--acc)}.plate .th{font-size:22px;fill:var(--mute)}
+.plate .pl{font-size:16px;font-weight:600;fill:var(--ink)}.plate .ps{font-size:14px;fill:var(--mute)}
+.plate .fx rect{fill:var(--bg);stroke:var(--line2)}.plate .fx text{font:600 20px var(--f-mono);fill:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(24px,4vw,44px)}
+.figs div{padding:16px 18px 4px 0}
+.figs div+div{padding-left:18px;border-left:1px solid var(--line)}
+.figs b{display:block;font:600 clamp(26px,3vw,34px)/1.1 var(--f-head);letter-spacing:-.01em}
+.figs span{color:var(--mute);font-size:14px}
+.meter{height:6px;border-radius:3px;background:var(--bg3);margin-top:10px;overflow:hidden}.meter i{display:block;height:100%;background:var(--hot);border-radius:3px}
+.sec{padding-block:clamp(32px,5vw,64px)}
+.sec h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 8px}
+.sec>.am-wrap>p{color:var(--mute);margin:0 0 24px;max-width:66ch}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.how div{padding:18px;border-radius:var(--r);background:var(--bg2)}
+.how h3{font-size:16.5px;margin:0 0 6px}
+.how p{margin:0;color:var(--mute);font-size:15px}
+.stagesec{background:var(--bg2);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.stage{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;scroll-margin-top:90px;transition:border-color .15s,box-shadow .15s}
+.stage:hover{border-color:var(--line2)}
+.stage.active{border-color:var(--hot);box-shadow:0 0 0 3px var(--hot-soft)}
+.stage:target{box-shadow:0 0 0 3px var(--acc-soft);border-color:var(--acc)}
 .stage header{display:flex;gap:14px;align-items:flex-start}
-.num{flex:none;width:38px;height:38px;border-radius:6px;display:grid;place-items:center;font-weight:800;background:var(--ink);color:var(--bg)}
-.stage.active .num{background:var(--y);color:#101418}
-.stage h2{font-size:19px;margin:0;line-height:1.25}
-.meta{margin:2px 0 0;color:var(--sl);font-size:14px}
-.bar{height:6px;background:var(--line);border-radius:3px;margin:14px 0 12px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--y)}
-.lessons{list-style:none;margin:0 0 12px;padding:0}
-.lessons li{padding:10px 12px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
-.lessons a{font-weight:600}
-.lessons a.cs{font-weight:500;font-size:13px;margin-left:6px;color:var(--sl)}
-.lessons span{display:block;color:var(--sl);font-size:14px;margin-top:2px}
-.soon{color:var(--sl);font-size:14px;margin:0 0 12px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--sl)}
-.chip.done{border-color:var(--ink);color:var(--ink);font-weight:700}
-.chip.next{border:1.5px dashed var(--ink);color:var(--ink)}
-.chip:hover{border-color:var(--ink);color:var(--ink)}
-.rd{font-size:14px;color:var(--sl);margin:0 0 12px}.rd a{font-weight:700;color:var(--ink)}
-h3{font-size:20px;margin:0 0 8px}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:0 0 48px}
-.how div{border-top:3px solid var(--y);padding-top:12px}
-.how p{margin:0;color:var(--sl)}
-footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--sl);font-size:14px}
-@media (max-width:720px){.hero{grid-template-columns:1fr}}
+.num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 17px var(--f-head);background:var(--bg3);color:var(--mute)}
+.stage.active .num{background:var(--hot);color:var(--on-hot)}
+.stage h2{font-size:20px;margin:2px 0 4px;line-height:1.25}
+.meta{margin:0;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.bar{height:5px;background:var(--bg3);border-radius:3px;margin:16px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hot);border-radius:3px}
+.lessons{list-style:none;margin:0 0 14px;padding:0}
+.lessons li{position:relative;padding:12px 14px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line)}
+.lessons li:hover{border-color:var(--ink)}
+.lessons a{font-weight:650;color:var(--ink);text-decoration:none}
+.lessons li>a:first-child::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.lessons a.cs{position:relative;z-index:1;font-weight:600;font-size:13px;margin-left:6px;color:var(--acc);text-decoration:underline}
+.lessons b{font-weight:650}
+.lessons span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.soon{color:var(--mute);font-size:14px;margin:0 0 12px;font-style:italic}
+.rd{font-size:14px;color:var(--mute);margin:0 0 14px}.rd a{font-weight:650;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chip{display:inline-flex;align-items:center;gap:5px;min-height:30px;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--mute);background:var(--bg)}
+.chip.done{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.chip.done::before{content:"";width:9px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translateY(-1px)}
+.chip.next{border:1.5px dashed var(--hot);color:var(--hot);font-weight:600}
+.chip:hover{border-color:var(--ink);color:var(--ink)}.chip.done:hover{color:var(--bg)}
+.am-continue{margin-top:4px;max-width:520px}
+@media (max-width:900px){.hero .am-wrap{grid-template-columns:minmax(0,1fr)}.plate{max-width:560px;margin:0 auto}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
-<nav class="am-top" aria-label="Course"><a class="am-brand" href="">From the dot product to Agentic AI</a><div class="am-links"><a href="" aria-current=page>Home</a><a href="concept-map/">Concept map</a><a href="lessons/01-vectors/">Lesson 1 · Vectors</a><a href="sources/">Sources</a><a href="glossary/">Glossary</a><a href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></div></nav>
-<main class="wrap">
-<section class="hero">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="./"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="./" aria-current="page">Home</a><a href="#stages">Lessons</a><a href="concept-map/">Concept map</a><a href="glossary/">Glossary</a><a href="sources/">Sources</a><a href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a class="am-gh" href="https://github.com/jamshaidtahiri/ai-mastery"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>GitHub</a></div></nav>
+<main id="main">
+<section class="hero"><div class="am-wrap">
 <div>
+<span class="am-pill hot">13 stages · 85 topics · open tools, fully offline</span>
 <h1>From the dot product to Agentic AI</h1>
-<p>Thirteen stages, from vectors and gradients through search and planning, vision, speech, transformers, image generation, reinforcement learning, robotics and control, knowledge graphs and retrieval, single agents and multi-agent systems, secure edge deployment, to an agentic RAG system you build and run fully offline. Open-weight models and open-source tools only.</p>
-<div class="cta"><a class="p" href="lessons/01-vectors/">Start Lesson 1</a><a href="concept-map/">Open the concept map</a><a href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a></div>
+<p class="lede">Thirteen stages, from vectors and gradients through search and planning, vision, speech, transformers, image generation, reinforcement learning, robotics and control, knowledge graphs and retrieval, single agents and multi-agent systems, secure edge deployment, to an agentic RAG system you build and run fully offline. Open-weight models and open-source tools only.</p>
+<div class="cta"><a class="am-btn pri" id="am-start" href="lessons/01-vectors/">Start Lesson 1</a><a class="am-btn" href="concept-map/">Open the concept map</a><a class="am-btn" href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a></div>
+<a class="am-continue" id="am-continue" hidden href="lessons/01-vectors/"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20"/></svg><span><small>Continue where you left off · <span data-k="pct">0%</span> read</small><b data-k="title">Lesson 1</b><small data-k="sec"></small></span><span class="go">Resume</span></a>
 </div>
-<div class="kf"><b>2 of 85</b>topics done. Next: matrices.</div>
+<figure style="margin:0"><svg class="plate" viewBox="0 0 600 470" role="img" aria-labelledby="plt pld">
+<title id="plt">The dot product, and where it leads</title>
+<desc id="pld">Two arrows a and b start from one point. The red segment is the shadow of b on a, which is what the dot product measures. From the tip of b a dotted route climbs through the stages of the course: neuron, attention, retrieval, agents, and finally agentRAG.</desc>
+<defs><pattern id="pg" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.3" class="gd"/></pattern>
+<marker id="ha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ka"/></marker>
+<marker id="hb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="kb"/></marker></defs>
+<rect x="0" y="0" width="600" height="470" fill="url(#pg)"/>
+<path class="route" d="M330 150C360 60 470 250 548 64"/>
+<circle class="dt" cx="341.6" cy="130.4" r="5.5"/><circle class="dt" cx="363.4" cy="124.5" r="5.5"/><circle class="dt" cx="385.6" cy="130.1" r="5.5"/><text class="pl" x="385.6" y="114.1" text-anchor="middle">neuron</text><circle class="dt" cx="407.1" cy="138.2" r="5.5"/><text class="pl" x="407.1" y="168.2" text-anchor="middle">attention</text><circle class="dt" cx="429.1" cy="145.4" r="5.5"/><circle class="dt" cx="452.0" cy="149.2" r="5.5"/><circle class="dt" cx="474.8" cy="147.0" r="5.5"/><circle class="dt" cx="495.7" cy="137.5" r="5.5"/><text class="pl" x="495.7" y="121.5" text-anchor="middle">retrieval</text><circle class="dt" cx="513.0" cy="122.5" r="5.5"/><text class="pl" x="513.0" y="152.5" text-anchor="middle">agents</text><circle class="dt" cx="526.9" cy="104.6" r="5.5"/><circle class="dt" cx="538.5" cy="84.6" r="5.5"/><circle class="dt big" cx="548.0" cy="64.0" r="9"/><text class="pl" x="532.0" y="69.0" text-anchor="end">agentRAG</text><text class="ps" x="532.0" y="87.0" text-anchor="end">stage 13</text>
+<path class="drop" d="M330 158V378"/>
+<path class="shadow" d="M90 380H330"/>
+<path class="va" d="M90 380H478" marker-end="url(#ha)"/>
+<path class="vb" d="M90 380L324 158" marker-end="url(#hb)"/>
+<path class="arc" d="M150 380A60 60 0 0 0 133.6 338.7"/>
+<text class="th" x="160" y="364">θ</text>
+<circle class="o" cx="90" cy="380" r="5"/>
+<text class="la" x="488" y="386">a</text>
+<text class="lb" x="296" y="146">b</text>
+<path class="lead" d="M210 384V420H250"/>
+<text class="pl" x="258" y="425">the shadow of b on a</text>
+<text class="ps" x="258" y="445">its length × |a| is the dot product</text>
+<g class="fx"><rect x="24" y="28" width="232" height="58" rx="10"/><text x="40" y="65">a · b = |a| |b| cos θ</text></g>
+<text class="pl" x="352" y="160">you start here</text>
+</svg></figure>
+</div>
+<div class="am-wrap"><div class="figs">
+<div><b>2 of 85</b><span>topics done</span><div class="meter" aria-hidden="true"><i style="width:2.4%"></i></div></div>
+<div><b>Stage 1</b><span>Math foundations, in progress</span></div>
+<div><b>1 lesson</b><span>live, with quizzes and a notebook</span></div>
+<div><b>Next</b><span>Lesson 2 · matrices</span></div>
+</div></div>
 </section>
 
-<section class="how">
+<section class="sec"><div class="am-wrap">
+<h2>Every lesson comes as a set</h2>
+<p>Read it, play with it, run it, revise it. Each part links to the others.</p>
+<div class="how">
 <div><h3>Lesson pages</h3><p>Each lesson is an interactive page: drag, slide and watch the maths change live.</p></div>
 <div><h3>Notebooks</h3><p>Every lesson has a notebook with slider labs. Open it in Colab, in the in-browser lab, or locally on an air-gapped machine.</p></div>
 <div><h3>Glossary and cheat sheets</h3><p>Every term in one <a href="glossary/">linked glossary</a>, and a one-page cheat sheet per lesson for quick revision.</p></div>
 <div><h3>Sources</h3><p>Twelve core books and papers, <a href="sources/">mapped chapter by chapter</a> to each stage, with the open-tools swap for each.</p></div>
 <div><h3>Concept map</h3><p>All 85 topics and how they depend on each other, with the thread that runs from the dot product to agentRAG.</p></div>
-</section>
+</div>
+</div></section>
 
-<section class="grid" aria-label="The thirteen stages">
+<section class="sec stagesec" id="stages" aria-labelledby="stages-h"><div class="am-wrap">
+<h2 id="stages-h">The thirteen stages</h2>
+<p>Each stage builds on the one before. The red ring marks where you are; topic chips open the concept map.</p>
+<div class="grid">
 <article class="stage active" id="stage-1">
- <header><span class="num">1</span><div><h2>Math foundations</h2><p class="meta">2 of 7 topics done</p></div></header>
+ <header><span class="num">1</span><div><h2>Math foundations</h2><p class="meta"><span class="am-pill hot">In progress</span> 2 of 7 topics done</p></div></header>
  <div class="bar" aria-hidden="true"><i style="width:29%"></i></div>
  <ul class="lessons"><li><a href="lessons/01-vectors/"><b>Lesson 01:</b> Vectors and the dot product</a> <a class="cs" href="lessons/01-vectors/cheatsheet/">cheat sheet</a><span>Starts from zero: numbers vs arrows, adding arrows, length by Pythagoras and the dot product by hand, then cosine, magnitude and search. Quick checks and a quiz.</span></li></ul>
  <p class="rd"><a href="sources/#stage-1">Reading:</a> Deisenroth, Faisal &amp; Ong, Mathematics for ML; MacKay, Information Theory; Jurafsky &amp; Martin, SLP3</p>
@@ -162,8 +231,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--sl);font
  <p class="rd"><a href="sources/#stage-13">Reading:</a> Huyen, AI Engineering; Labonne &amp; Iusztin, LLM Engineer&#x27;s Handbook; Huyen, Designing ML Systems; Infante, AI Agents and Applications; Self-RAG; CRAG</p>
  <div class="chips"><a class="chip " href="concept-map/#synthesis">Synthesis &amp; citations</a><a class="chip " href="concept-map/#validation">Validation</a><a class="chip " href="concept-map/#evaluation">Evaluation</a><a class="chip " href="concept-map/#agentrag">agentRAG</a><a class="chip " href="concept-map/#backend">Backend, API, UI, auth</a><a class="chip " href="concept-map/#observ">Observability</a></div>
 </article>
-</section>
+</div>
+</div></section>
 </main>
-<footer><div class="wrap">From the dot product to Agentic AI · <a href="https://github.com/jamshaidtahiri/ai-mastery">Source on GitHub</a> · plain HTML, CSS and JavaScript, no build step.</div></footer>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · open-weight models and open-source tools only · plain HTML, CSS and JavaScript, no build step</span><nav aria-label="Footer"><a href="./">Home</a><a href="concept-map/">Concept map</a><a href="glossary/">Glossary</a><a href="sources/">Sources</a><a href="lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
 </body>
 </html>

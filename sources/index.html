@@ -4,43 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sources and reading plan · From the dot product to Agentic AI</title>
-<meta name="description" content="The core books, papers and free open sources behind the course From the dot product to Agentic AI, mapped chapter by chapter to the thirteen stages, with the open-tools swap for each.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../assets/site.js"></script>
+<meta name="description" content="The core books, papers and free open sources behind the course From the dot product to Agentic AI, mapped chapter by chapter to the thirteen stages, with the open-tools swap for each.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--sl:light-dark(#56616d,#9ea9b4);--card:light-dark(#f6f7f9,#161c22);--line:light-dark(#e3e7eb,#262e37);--y:#ffd84a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:40px 0 10px;font-weight:800}
-.lead{color:var(--sl);max-width:68ch;margin:0 0 14px;font-size:17px}
-.rule{border-left:4px solid var(--y);padding:10px 14px;background:var(--card);border-radius:0 6px 6px 0;margin:0 0 18px;max-width:72ch}
+h1{margin:clamp(28px,5vw,56px) 0 12px}
+.lead{color:var(--mute);max-width:66ch;margin:0 0 18px;font-size:clamp(16.5px,1.5vw,18.5px)}
+.rule{padding:14px 18px;background:var(--hot-soft);border-radius:var(--r);margin:0 0 22px;max-width:72ch}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
-.jump a{display:grid;place-items:center;min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:6px;font-weight:700;text-decoration:none}
+.jump a{display:grid;place-items:center;min-width:42px;min-height:42px;border:1px solid var(--line);border-radius:999px;font-weight:600;text-decoration:none;color:var(--ink)}
 .jump a:hover{border-color:var(--ink)}
 h2.sec{font-size:24px;margin:34px 0 12px}
-.st{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin:0 0 14px;scroll-margin-top:70px}
+.st{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 14px;scroll-margin-top:90px}
+.st:target{border-color:var(--hot);box-shadow:0 0 0 3px var(--hot-soft)}
 .st header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.num{flex:none;width:36px;height:36px;border-radius:6px;display:grid;place-items:center;font-weight:800;background:var(--ink);color:var(--bg)}
-.st h2{font-size:19px;margin:0;flex:1}
+.num{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 16px var(--f-head);background:var(--bg3);color:var(--ink)}
+.st h2{font-size:21px;margin:0;flex:1}
 .back{font-size:13px;color:var(--sl)}
 .note{color:var(--sl);margin:10px 0 0;font-size:15px}
 .reads{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.reads li{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 12px}
+.reads li{background:var(--bg2);border-radius:var(--r);padding:11px 14px}
 .reads .src{font-size:13px;color:var(--sl);margin-right:4px}
 .reads span{display:block;color:var(--sl);font-size:14px;margin-top:2px}
 .pw{margin:12px 0 4px;font-size:15px}
 .pwl{margin:0;padding-left:20px;font-size:15px}
-.sc{border-top:1px solid var(--line);padding:14px 0;scroll-margin-top:70px}
+.sc{border-top:1px solid var(--line);padding:16px 0;scroll-margin-top:90px}
 .sc h3{font-size:17px;margin:0 0 4px}
 .by{color:var(--sl);font-size:14px;margin:0 0 6px}
 .sw{margin:0;font-size:15px;max-width:76ch}
-footer{border-top:1px solid var(--line);padding:22px 0 36px;margin-top:30px;color:var(--sl);font-size:14px}
 </style>
 </head>
 <body>
-<nav class="am-top" aria-label="Course"><a class="am-brand" href="../">From the dot product to Agentic AI</a><div class="am-links"><a href="../">Home</a><a href="../concept-map/">Concept map</a><a href="../lessons/01-vectors/">Lesson 1 · Vectors</a><a href="../sources/" aria-current=page>Sources</a><a href="../glossary/">Glossary</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></div></nav>
-<main class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../">Home</a><a href="../#stages">Lessons</a><a href="../concept-map/">Concept map</a><a href="../glossary/">Glossary</a><a href="../sources/" aria-current="page">Sources</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a class="am-gh" href="https://github.com/jamshaidtahiri/ai-mastery"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>GitHub</a></div></nav>
+<main class="wrap" id="main">
 <h1>Sources and reading plan</h1>
 <p class="lead">The twelve core books and papers the course draws on, plus free open sources for the topics they leave out, matched chapter by chapter to each of the thirteen stages. Every lesson explains the ideas in its own words and names the chapter or paper section to read beside it.</p>
 <p class="rule"><b>Open and offline only.</b> Where a book's examples call a paid API or a cloud service, the course swaps in open-weight models and open-source tools that run on your own machine. Each source's swap is listed at the bottom of this page.</p>
@@ -223,6 +226,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;margin-top:30px;colo
  <p class="sw"><b>Offline, open-tools version:</b> The design behind open-weight Stable Diffusion models, run locally and quantised for edge GPUs.</p>
 </article>
 </main>
-<footer><div class="wrap">From the dot product to Agentic AI · reading plan updated Dec 23 2026 · <a href="https://github.com/jamshaidtahiri/ai-mastery">Source on GitHub</a></div></footer>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · reading plan updated Dec 23 2026</span><nav aria-label="Footer"><a href="../">Home</a><a href="../concept-map/">Concept map</a><a href="../glossary/">Glossary</a><a href="../sources/">Sources</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
 </body>
 </html>

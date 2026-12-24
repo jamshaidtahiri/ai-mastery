@@ -34,7 +34,9 @@ lessons/01-vectors/cheatsheet/ one-page printable summary of the lesson
 glossary/index.html           every term in the course, linkable by #term-id
 sources/index.html            the 12 core books and papers plus free open extras, mapped chapter by chapter to each stage
 notebooks/                    one Jupyter notebook per lesson, with ipywidgets slider labs
-assets/site.css               the shared top bar used by every page
+assets/site.css               the design system: tokens, type, top bar, buttons, section bar, footer
+assets/site.js                menu, reading progress, section tracking, "continue where you left off"
+assets/fonts/                 Inter and Literata, self-hosted (SIL Open Font License), so pages work offline
 jupyterlite/requirements.txt  packages for the in-browser notebook lab
 .github/workflows/pages.yml   builds the lab and deploys the site to GitHub Pages
 ```
@@ -61,13 +63,23 @@ Every lesson carries these standing parts:
 - **Paper walk-through, from stage 6 on:** each key paper gets a walk-through page and a re-implementation notebook (stage 6: Attention Is All You Need, DDPM; stage 9: ColBERTv2, PLAID, GraphRAG; stage 10: Self-RAG, CRAG). See `sources/`.
 - **Readings:** the lesson names the chapter or paper section to read beside it, from the stage's list on `sources/`. Where a book uses a paid API or cloud service, the lesson uses an open-weight model or open-source tool instead.
 
-1. Add the page as `lessons/NN-slug/index.html`, including a real-world meaning section with everyday examples (and an interactive example where it fits). Link `../../assets/site.css` in the head and copy the `<nav class="am-top">` top bar from an existing lesson, adding the new lesson to the bar on every page.
+1. Add the page as `lessons/NN-slug/index.html`, including a real-world meaning section with everyday examples (and an interactive example where it fits). Start from Lesson 1's page and keep its shared parts, which come from the design system (see below): the top bar, the lesson header (breadcrumbs, pills, action buttons, key-term chips), the section bar, the "What next" pager and the footer. The top bar's **Lessons** link points to the home page's stage list, so you no longer edit the bar on every page.
 2. Add the notebook as `notebooks/lesson-NN-slug.ipynb`, with a runnable real-world examples section. Keep widget cells free of saved widget state so GitHub renders the file, and put the Colab badge in the first cell.
 3. On the lesson page, link the notebook three ways: the GitHub file, the Colab badge, and `../../lab/notebooks/index.html?path=lesson-NN-slug.ipynb`.
 4. In `concept-map/index.html`, mark the lesson's topics done in the `N` array (`"done"` plus the relative lesson link) and move `"next"` along.
-5. On `index.html`, add the lesson and its cheat sheet under its stage card and update the topic counts. Add the new terms to `glossary/index.html`.
+5. On `index.html`, add the lesson and its cheat sheet under its stage card (an `<li>` in its `.lessons` list), move the `active` class and the "In progress" pill to the current stage, and update the topic counts and the figures row under the hero. Add the new terms to `glossary/index.html`.
 6. Push to `main`. The workflow redeploys the site and rebuilds the lab.
 7. Keep the permanent copies in step: put the notebook in the lesson's Google Drive folder (AI Learning > Lesson NN) so it opens in Colab, and add a lesson sub-page under the course's hub page in Notion (From the dot product to Agentic AI) linking the lesson page, cheat sheet, notebook (repo, Colab, Drive) and readings.
+
+## Design system
+
+Every page links `assets/site.css` first, then keeps only its own layout rules in a short `<style>` block that uses the shared tokens. Change a token once and every page follows, in light and dark.
+
+- **Tokens:** `--bg`, `--bg2`, `--bg3` (ground and surfaces), `--ink`, `--mute`, `--line`, `--line2`; `--acc` prussian blue for things you can act on and for vector **b**; `--hot` carmine for your path, progress and highlights (the shadow, the thread on the concept map); `--ok` and `--bad` for quiz feedback. Each one has a light and a dark value through `light-dark()`, and `data-theme="light"` or `"dark"` on `<html>` forces one.
+- **Type:** Literata for headings, Inter for text, the system monospace for maths and code. Body 16.5px.
+- **Components:** `.am-top` top bar (turns into a Menu button under 1020px), `.am-crumbs` breadcrumbs, `.am-btn` (`.pri`, `.hot`), `.am-pill` (`.hot`, `.acc`, `.ok`), `.am-continue` resume card, `.am-toc` sticky section bar, `.am-pager` next steps, `.am-foot` footer.
+- **Learner path:** a lesson page sets `<body data-lesson="NN-slug" data-title="Lesson N · Title">`, lists its sections in `<nav class="am-toc">` (one `<li><a href="#section-id">` per section) and adds `<i class="am-read">` to the top bar. `site.js` then highlights the current section, marks the ones already read with a red dot, draws the reading progress line, offers "Pick up where you stopped" and feeds the "Continue where you left off" card on the home page. Progress stays in the browser's local storage; nothing is sent anywhere.
+- **Accessibility:** a skip link on every page, visible focus rings, 44px touch targets, reduced motion respected, text contrast checked in both themes.
 
 ## GitHub Pages setup (once)
 

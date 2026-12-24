@@ -4,37 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Glossary · From the dot product to Agentic AI</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../assets/site.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--sl:light-dark(#56616d,#9ea9b4);--card:light-dark(#f6f7f9,#161c22);--line:light-dark(#e3e7eb,#262e37);--y:#ffd84a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit;text-underline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:36px 0 10px;font-weight:800;letter-spacing:-.01em}
+.wrap{max-width:980px;margin:0 auto;padding:0 var(--gut)}
+h1{margin:clamp(28px,5vw,56px) 0 12px}
 .lede{color:var(--sl);max-width:66ch;font-size:17px;margin:0 0 18px}
-code,.eq{font-family:ui-monospace,"SF Mono",Consolas,monospace}
 
-.find{position:sticky;top:44px;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.find input{flex:1 1 260px;font:16px system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px}
-.find input:focus-visible{outline:3px solid var(--y);outline-offset:1px}
-.az{display:flex;flex-wrap:wrap;gap:4px}.az a{padding:4px 8px;border-radius:4px;text-decoration:none;font-weight:700;font-size:14px;color:var(--sl)}.az a:hover{color:var(--ink);background:var(--card)}
+.find{position:sticky;top:var(--top-h);z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.find input{flex:1 1 260px;font:16px var(--f-body);padding:10px 16px 10px 42px;border:1px solid var(--line2);border-radius:999px;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Ccircle cx=%278.5%27 cy=%278.5%27 r=%275.5%27 fill=%27none%27 stroke=%27%23808893%27 stroke-width=%272%27/%3E%3Cpath d=%27M13 13l4 4%27 stroke=%27%23808893%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") no-repeat 14px 50%/18px;color:var(--ink);min-height:46px}
+.find input:focus-visible{outline:3px solid var(--acc);outline-offset:1px;background-color:var(--bg)}
+.az{display:flex;flex-wrap:wrap;gap:4px}.az a{display:inline-grid;place-items:center;min-width:32px;min-height:32px;padding:0 6px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:var(--sl)}.az a:hover{color:var(--ink);background:var(--card)}
 .count{color:var(--sl);font-size:14px}
 .list{display:grid;gap:14px;padding:18px 0 48px}
-.term{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;scroll-margin-top:120px}
-.term:target{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--y)}
-.term h2{font-size:20px;margin:0 0 2px}.term h2 a{text-decoration:none}
+.term{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 22px;scroll-margin-top:140px}
+.term:target{border-color:var(--hot);box-shadow:0 0 0 3px var(--hot-soft)}
+.term h2{font-size:22px;margin:0 0 2px}.term h2 a{text-decoration:none;color:var(--ink)}
 .term p{margin:6px 0}.also{color:var(--sl);font-size:14px}
-.phys{border-left:3px solid var(--y);padding-left:10px}
+.phys{background:var(--bg2);border-radius:var(--r);padding:10px 14px}
 .meta{font-size:14px;color:var(--sl)}
 .rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--sl)}.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;min-height:32px;font-size:13px;padding:0 11px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--mute)}.chip:hover{border-color:var(--acc);color:var(--acc)}
 .empty{color:var(--sl)}
 </style>
 </head>
 <body>
-<nav class="am-top" aria-label="Course"><a class="am-brand" href="../">From the dot product to Agentic AI</a><div class="am-links"><a href="../">Home</a><a href="../concept-map/">Concept map</a><a href="../lessons/01-vectors/">Lesson 1 · Vectors</a><a href="../sources/">Sources</a><a href="../glossary/" aria-current=page>Glossary</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></div></nav>
-<main class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../">Home</a><a href="../#stages">Lessons</a><a href="../concept-map/">Concept map</a><a href="../glossary/" aria-current="page">Glossary</a><a href="../sources/">Sources</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a class="am-gh" href="https://github.com/jamshaidtahiri/ai-mastery"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>GitHub</a></div></nav>
+<main class="wrap" id="main">
 <h1>Glossary</h1>
 <p class="lede">Every term the course introduces, with a plain definition, what it means in the real world, and the lesson where it first appears. It grows with each lesson. Link to a term with <code>glossary/#term-id</code>.</p>
 <div class="find">
@@ -206,6 +208,7 @@ code,.eq{font-family:ui-monospace,"SF Mono",Consolas,monospace}
 </div>
 <p class="empty" id="empty" hidden>No term matches. Try a shorter word.</p>
 </main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · glossary, grows with every lesson</span><nav aria-label="Footer"><a href="../">Home</a><a href="../concept-map/">Concept map</a><a href="../glossary/">Glossary</a><a href="../sources/">Sources</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
 <script>
 {
 const terms=[...document.querySelectorAll('.term')], q=document.getElementById('q'), count=document.getElementById('count'), empty=document.getElementById('empty');
