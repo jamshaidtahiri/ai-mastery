@@ -312,6 +312,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#chain">Lesson 3 · 4 Chain rule</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a> <a class="chip" href="#gradient">Gradient</a></div>
 </article>
+<article class="term" id="cer" data-text="character error rate cer the fewest single-character insertions, deletions and swaps that turn the readings into the true texts, divided by the number of true characters. the course’s reader has a cer of 0.55% on clean labels, about one fix in 180 characters; above 100% means it writes more wrong characters than the label has.">
+ <h2><a href="#cer">Character error rate</a></h2>
+ <p class="also">Also called: CER</p>
+ <p>The fewest single-character insertions, deletions and swaps that turn the readings into the true texts, divided by the number of true characters.</p>
+ <p class="phys"><b>What it means in the real world:</b> The course’s reader has a CER of 0.55% on clean labels, about one fix in 180 characters; above 100% means it writes more wrong characters than the label has.</p>
+ <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#ours">Lesson 37 · 3 Our reader</a></p>
+ <div class="rel"><a class="chip" href="#ocr">OCR</a></div>
+</article>
 <article class="term" id="chat-template" data-text="chat template prompt template, chat format the exact layout, with special tokens and role names, in which a chat model’s conversations were written during fine-tuning. messages must be turned into this layout before the model reads them. qwen3 wraps each message as &lt;|im_start|&gt;role, a new line, the text and &lt;|im_end|&gt;, and ends with &lt;|im_start|&gt;assistant to give the model its turn.">
  <h2><a href="#chat-template">Chat template</a></h2>
  <p class="also">Also called: prompt template, chat format</p>
@@ -543,6 +551,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Each dimension is one property you measure. Beyond 3 you can no longer draw it, but the maths does not change.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#lists">Lesson 1 · 3 Lists of numbers</a></p>
  <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#embedding">Embedding</a></div>
+</article>
+<article class="term" id="distribution-shift" data-text="distribution shift dataset shift, domain shift when the data a model meets in use differs from the data it was trained on, so its tested accuracy no longer holds. a font the reader never saw cut its exact readings from 96% to 52%.">
+ <h2><a href="#distribution-shift">Distribution shift</a></h2>
+ <p class="also">Also called: dataset shift, domain shift</p>
+ <p>When the data a model meets in use differs from the data it was trained on, so its tested accuracy no longer holds.</p>
+ <p class="phys"><b>What it means in the real world:</b> A font the reader never saw cut its exact readings from 96% to 52%.</p>
+ <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#fails">Lesson 37 · 5 Where it fails</a></p>
+ <div class="rel"><a class="chip" href="#hallucination">Hallucination</a></div>
 </article>
 <article class="term" id="dot-product" data-text="dot product inner product, scalar product, a·b multiply matching entries and add them up: a·b = a₁b₁ + … + aₙbₙ = |a| |b| cos θ. how much of one thing acts along the other, scaled by both sizes. positive: they help each other; zero: no effect along each other; negative: they work against each other. work = force · displacement; a shop bill = quantities · prices.">
  <h2><a href="#dot-product">Dot product</a></h2>
@@ -799,6 +815,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Qwen3-0.6B: 16 query heads share 8 key-value heads, so it keeps 112 KiB per token instead of 224 KiB.</p>
  <p class="meta">First seen in <a href="../lessons/31-transformer/#now">Lesson 31 · 6 Then and now</a></p>
  <div class="rel"><a class="chip" href="#multi-head-attention">Multi-head attention</a> <a class="chip" href="#transformer-block">Transformer block</a></div>
+</article>
+<article class="term" id="hallucination" data-text="hallucination confabulation a model output that sounds right but is not supported by the input, such as text read from a picture that has none. shown a picture of pure noise, the course’s noise-trained reader writes labels such as arm-0356.">
+ <h2><a href="#hallucination">Hallucination</a></h2>
+ <p class="also">Also called: confabulation</p>
+ <p>A model output that sounds right but is not supported by the input, such as text read from a picture that has none.</p>
+ <p class="phys"><b>What it means in the real world:</b> Shown a picture of pure noise, the course’s noise-trained reader writes labels such as ARM-0356.</p>
+ <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#fails">Lesson 37 · 5 Where it fails</a></p>
+ <div class="rel"><a class="chip" href="#vlm">Vision-language model</a> <a class="chip" href="#distribution-shift">Distribution shift</a></div>
 </article>
 <article class="term" id="heuristic" data-text="heuristic h(n), estimate of cost to go a quick estimate of the cost still to go from a state to the goal, used to steer a search towards the goal. straight-line flying time to the clinic at top speed; rows plus columns to the goal on a grid.">
  <h2><a href="#heuristic">Heuristic</a></h2>
@@ -1216,6 +1240,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/25-detection/#what">Lesson 25 · 1 What and where</a></p>
  <div class="rel"><a class="chip" href="#bounding-box">Bounding box</a> <a class="chip" href="#iou">IoU (intersection over union)</a> <a class="chip" href="#non-maximum-suppression">Non-maximum suppression</a></div>
 </article>
+<article class="term" id="ocr" data-text="ocr optical character recognition reading the text in a picture and writing it out as characters. reading motor 2207 off a photo of a motor label, or a scanned manual page into searchable text.">
+ <h2><a href="#ocr">OCR</a></h2>
+ <p class="also">Also called: optical character recognition</p>
+ <p>Reading the text in a picture and writing it out as characters.</p>
+ <p class="phys"><b>What it means in the real world:</b> Reading MOTOR 2207 off a photo of a motor label, or a scanned manual page into searchable text.</p>
+ <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#why">Lesson 37 · 1 Giving a language model eyes</a></p>
+ <div class="rel"><a class="chip" href="#vlm">Vision-language model</a> <a class="chip" href="#cer">Character error rate</a></div>
+</article>
 <article class="term" id="odds" data-text="odds and log-odds logit odds are p ÷ (1 − p); log-odds are their natural log. logistic regression’s score is the log-odds. p = 0.75 is odds of 3 to 1; each extra mm/s of vibration multiplies the odds of failure by about 3.9.">
  <h2><a href="#odds">Odds and log-odds</a></h2>
  <p class="also">Also called: logit</p>
@@ -1320,6 +1352,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#pr">Lesson 9 · 6 Precision and recall</a></p>
  <div class="rel"><a class="chip" href="#recall">Recall</a> <a class="chip" href="#f1-score">F1 score</a> <a class="chip" href="#confusion-matrix">Confusion matrix</a></div>
 </article>
+<article class="term" id="prefix-mask" data-text="prefix mask prefix-lm mask an attention mask in which the first tokens (the prefix, such as a picture) all see each other and are seen by everything after them, while the rest stays causal. in the course’s reader, the 64 picture tokens see each other and never the text; each character sees the whole picture and the characters before it.">
+ <h2><a href="#prefix-mask">Prefix mask</a></h2>
+ <p class="also">Also called: prefix-LM mask</p>
+ <p>An attention mask in which the first tokens (the prefix, such as a picture) all see each other and are seen by everything after them, while the rest stays causal.</p>
+ <p class="phys"><b>What it means in the real world:</b> In the course’s reader, the 64 picture tokens see each other and never the text; each character sees the whole picture and the characters before it.</p>
+ <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#arch">Lesson 37 · 2 How a VLM is put together</a></p>
+ <div class="rel"><a class="chip" href="#causal-mask">Causal mask</a> <a class="chip" href="#vlm">Vision-language model</a></div>
+</article>
 <article class="term" id="pca" data-text="principal component analysis pca finding the directions in which data spreads the most, so it can be described by fewer numbers along the top few. two thermometers reduced to one number, keeping 98% of their spread.">
  <h2><a href="#pca">Principal component analysis</a></h2>
  <p class="also">Also called: PCA</p>
@@ -1351,6 +1391,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The shadow b casts on a's line. When you pull a trolley with a rope at an angle, the projection of your pull on the ground is the part that moves it.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · 7 The angle</a></p>
  <div class="rel"><a class="chip" href="#dot-product">Dot product</a> <a class="chip" href="#work">Work (physics)</a></div>
+</article>
+<article class="term" id="projector" data-text="projector vision-language connector, adapter the layer that maps the vision encoder’s features to vectors of the language model’s width, so picture features can be read like word embeddings. in llava it is a single trainable matrix; in the course’s reader, one linear layer from 128 to 96 numbers.">
+ <h2><a href="#projector">Projector</a></h2>
+ <p class="also">Also called: vision-language connector, adapter</p>
+ <p>The layer that maps the vision encoder’s features to vectors of the language model’s width, so picture features can be read like word embeddings.</p>
+ <p class="phys"><b>What it means in the real world:</b> In LLaVA it is a single trainable matrix; in the course’s reader, one linear layer from 128 to 96 numbers.</p>
+ <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#arch">Lesson 37 · 2 How a VLM is put together</a></p>
+ <div class="rel"><a class="chip" href="#vlm">Vision-language model</a></div>
 </article>
 <article class="term" id="pythagoras" data-text="pythagoras&#x27; theorem right-triangle rule in a right-angled triangle, across² + up² = long side². it gives the length of an arrow: |(3, 4)| = √(9 + 16) = 5. why 40 km/h forward plus 30 km/h sideways is 50 km/h, not 70. the same rule, with more squares, gives the length of any list of numbers.">
  <h2><a href="#pythagoras">Pythagoras' theorem</a></h2>
@@ -1887,6 +1935,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The course’s ViT reads an 8 × 8 digit as 16 patches of 2 × 2 pixels plus a class token; with 1,078 training digits it got 96% right, with 107 only 73 to 81%.</p>
  <p class="meta">First seen in <a href="../lessons/36-vit/#arch">Lesson 36 · 2 How a ViT reads</a></p>
  <div class="rel"><a class="chip" href="#patch-embedding">Patch embedding</a> <a class="chip" href="#class-token">Class token</a> <a class="chip" href="#transformer-block">Transformer block</a></div>
+</article>
+<article class="term" id="vlm" data-text="vision-language model vlm, multimodal model a model that turns a picture into tokens with a vision encoder and a projector, then lets a language model read them before the text and write an answer. the course’s reader is a tiny vlm: 64 picture tokens, 3 blocks, 257,322 weights; it reads 96.3% of its test labels exactly.">
+ <h2><a href="#vlm">Vision-language model</a></h2>
+ <p class="also">Also called: VLM, multimodal model</p>
+ <p>A model that turns a picture into tokens with a vision encoder and a projector, then lets a language model read them before the text and write an answer.</p>
+ <p class="phys"><b>What it means in the real world:</b> The course’s reader is a tiny VLM: 64 picture tokens, 3 blocks, 257,322 weights; it reads 96.3% of its test labels exactly.</p>
+ <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#arch">Lesson 37 · 2 How a VLM is put together</a></p>
+ <div class="rel"><a class="chip" href="#vit">Vision Transformer</a> <a class="chip" href="#projector">Projector</a> <a class="chip" href="#prefix-mask">Prefix mask</a></div>
 </article>
 <article class="term" id="viterbi" data-text="viterbi algorithm most likely path, dynamic programming decoding finding the single most likely sequence of hidden states by keeping, at each step, only the best path ending in each state. calm, windy, windy, windy, windy, windy for the six readings, the same as trying all 64 paths.">
  <h2><a href="#viterbi">Viterbi algorithm</a></h2>

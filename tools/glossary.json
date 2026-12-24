@@ -408,6 +408,20 @@
   ]
  },
  {
+  "id": "cer",
+  "name": "Character error rate",
+  "also": "CER",
+  "defn": "The fewest single-character insertions, deletions and swaps that turn the readings into the true texts, divided by the number of true characters.",
+  "phys": "The course’s reader has a CER of 0.55% on clean labels, about one fix in 180 characters; above 100% means it writes more wrong characters than the label has.",
+  "first": [
+   "../lessons/37-vision-language-ocr/#ours",
+   "Lesson 37 · 3 Our reader"
+  ],
+  "rel": [
+   "ocr"
+  ]
+ },
+ {
   "id": "chain-rule",
   "name": "Chain rule",
   "also": "dy/dx = dy/du · du/dx",
@@ -893,6 +907,20 @@
   ]
  },
  {
+  "id": "distribution-shift",
+  "name": "Distribution shift",
+  "also": "dataset shift, domain shift",
+  "defn": "When the data a model meets in use differs from the data it was trained on, so its tested accuracy no longer holds.",
+  "phys": "A font the reader never saw cut its exact readings from 96% to 52%.",
+  "first": [
+   "../lessons/37-vision-language-ocr/#fails",
+   "Lesson 37 · 5 Where it fails"
+  ],
+  "rel": [
+   "hallucination"
+  ]
+ },
+ {
   "id": "dot-product",
   "name": "Dot product",
   "also": "inner product, scalar product, a·b",
@@ -1359,6 +1387,21 @@
   "rel": [
    "multi-head-attention",
    "transformer-block"
+  ]
+ },
+ {
+  "id": "hallucination",
+  "name": "Hallucination",
+  "also": "confabulation",
+  "defn": "A model output that sounds right but is not supported by the input, such as text read from a picture that has none.",
+  "phys": "Shown a picture of pure noise, the course’s noise-trained reader writes labels such as ARM-0356.",
+  "first": [
+   "../lessons/37-vision-language-ocr/#fails",
+   "Lesson 37 · 5 Where it fails"
+  ],
+  "rel": [
+   "vlm",
+   "distribution-shift"
   ]
  },
  {
@@ -2170,6 +2213,21 @@
   ]
  },
  {
+  "id": "ocr",
+  "name": "OCR",
+  "also": "optical character recognition",
+  "defn": "Reading the text in a picture and writing it out as characters.",
+  "phys": "Reading MOTOR 2207 off a photo of a motor label, or a scanned manual page into searchable text.",
+  "first": [
+   "../lessons/37-vision-language-ocr/#why",
+   "Lesson 37 · 1 Giving a language model eyes"
+  ],
+  "rel": [
+   "vlm",
+   "cer"
+  ]
+ },
+ {
   "id": "odds",
   "name": "Odds and log-odds",
   "also": "logit",
@@ -2380,6 +2438,21 @@
   ]
  },
  {
+  "id": "prefix-mask",
+  "name": "Prefix mask",
+  "also": "prefix-LM mask",
+  "defn": "An attention mask in which the first tokens (the prefix, such as a picture) all see each other and are seen by everything after them, while the rest stays causal.",
+  "phys": "In the course’s reader, the 64 picture tokens see each other and never the text; each character sees the whole picture and the characters before it.",
+  "first": [
+   "../lessons/37-vision-language-ocr/#arch",
+   "Lesson 37 · 2 How a VLM is put together"
+  ],
+  "rel": [
+   "causal-mask",
+   "vlm"
+  ]
+ },
+ {
   "id": "probability",
   "name": "Probability",
   "also": "chance, P(A)",
@@ -2407,6 +2480,20 @@
   "rel": [
    "dot-product",
    "work"
+  ]
+ },
+ {
+  "id": "projector",
+  "name": "Projector",
+  "also": "vision-language connector, adapter",
+  "defn": "The layer that maps the vision encoder’s features to vectors of the language model’s width, so picture features can be read like word embeddings.",
+  "phys": "In LLaVA it is a single trainable matrix; in the course’s reader, one linear layer from 128 to 96 numbers.",
+  "first": [
+   "../lessons/37-vision-language-ocr/#arch",
+   "Lesson 37 · 2 How a VLM is put together"
+  ],
+  "rel": [
+   "vlm"
   ]
  },
  {
@@ -3425,6 +3512,22 @@
   "rel": [
    "forward-algorithm",
    "hidden-markov-model"
+  ]
+ },
+ {
+  "id": "vlm",
+  "name": "Vision-language model",
+  "also": "VLM, multimodal model",
+  "defn": "A model that turns a picture into tokens with a vision encoder and a projector, then lets a language model read them before the text and write an answer.",
+  "phys": "The course’s reader is a tiny VLM: 64 picture tokens, 3 blocks, 257,322 weights; it reads 96.3% of its test labels exactly.",
+  "first": [
+   "../lessons/37-vision-language-ocr/#arch",
+   "Lesson 37 · 2 How a VLM is put together"
+  ],
+  "rel": [
+   "vit",
+   "projector",
+   "prefix-mask"
   ]
  },
  {

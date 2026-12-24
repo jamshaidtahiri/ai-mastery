@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 37 · Vision-language models · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=22">
+<link rel="stylesheet" href="../../assets/lesson.css?v=22">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=22"></script>
+</head>
+<body data-lesson="37-vision-language-ocr" data-title="Lesson 37 · Vision-language models">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-37-vision-language-ocr.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-6">Stage 6 · Transformers, LLMs and LLM engineering</a></li><li aria-current="page">Lesson 37</li></ol>
+  <h1>Vision-language models and document OCR</h1>
+  <p class="lede">Put eyes in front of a language model. You will see how a VLM turns a picture into tokens, train a tiny one that reads drone part labels, watch where it looks in your browser, break it with a new font and noise, and fix it.</p>
+  <p class="lmeta">Stage 6 · Lesson 37 · about 50 minutes · needs Lessons 32 and 36</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-37-vision-language-ocr.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why arch"><span class="rt-n">1</span><div><a href="#why">The idea</a><small>Sections 1–2 · pictures into words, how a VLM is built</small><span class="rt-c"></span></div></li><li data-secs="ours lab fails"><span class="rt-n">2</span><div><a href="#ours">The evidence</a><small>Sections 3–5 · our reader, the lab, where it fails</small><span class="rt-c"></span></div></li><li data-secs="real edge meaning quiz code"><span class="rt-n">3</span><div><a href="#real">Use it and prove it</a><small>Sections 6–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="37" data-stage="6" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Pictures into words</a></li><li><a href="#arch">2 How a VLM reads</a></li><li><a href="#ours">3 Our reader</a></li><li><a href="#lab">4 Reading lab</a></li><li><a href="#fails">5 Where it fails</a></li><li><a href="#real">6 Real open models</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Giving a language model eyes</h2>
+
+  <p>A language model reads tokens. A picture is not tokens, but Lesson 36 showed how to make it so: cut it into patches and turn each patch into a vector. A <a href="../../glossary/#vlm">vision-language model</a> (VLM) does exactly that, then hands those picture tokens to a language model as if they were the first words of the prompt. The language model then writes about what it “sees”: a caption, an answer, or the text printed in the picture.</p>
+  <p>Reading the text in a picture is <a href="../../glossary/#ocr">OCR</a>, optical character recognition. It is the most useful thing a small VLM can do on the edge: a part label on a motor, a serial number on a battery, a page of a maintenance manual before it goes into a search index (Lesson 51).</p>
+  <p>Think of a mechanic reading a worn label on a motor. Their eyes pass the picture to their brain, and their brain, which knows the part names, writes down the words. When the label is clear they read it letter by letter; when it is smudged they guess from what part names usually look like, and sometimes they guess wrong. Our model behaves the same way, and section 5 measures it.</p>
+
+ </div>
+</section>
+<section class="band" id="arch">
+ <div class="wrap">
+  <h2>2 · How a VLM is put together</h2>
+
+  <p>Every VLM has three parts. The open LLaVA model of 2023 is the clearest example, and its paper names them plainly:</p>
+  <ol>
+   <li><b>A vision encoder</b> turns the picture into a grid of feature vectors. LLaVA uses a pretrained <a href="../36-vit/">Vision Transformer</a> (CLIP ViT-L/14) and keeps it frozen.</li>
+   <li><b>A <a href="../../glossary/#projector">projector</a></b> turns each feature vector into a vector of the language model’s width, so it looks like a word embedding. In LLaVA this is a single trainable matrix, “a simple linear layer”.</li>
+   <li><b>A language model</b> reads the picture tokens first, then the text, and writes the answer one token at a time, as in Lesson 32.</li>
+  </ol>
+  <p>LLaVA trained in two stages: first only the projector, so the picture tokens start to mean something to the language model, then the projector and the language model together on question-and-answer examples. The expensive parts were reused, not trained from zero.</p>
+  <div class="stepper" id="vlmsteps"><h3>Worked example: one label through the reader</h3><p>The course’s reader on the practice picture BATT 018. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 560 320" role="img" aria-label="Step-through of the reader: picture, CNN features, 64 picture tokens, positions, then the language side writes B, A, T, T, space, 0, 1, 8 and stops"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <h3>The prefix mask</h3>
+  <p>Lesson 32’s language model used a causal mask: each token sees only the tokens before it. A VLM changes one thing. The picture tokens all see each other, because a picture has no reading order, and every text token sees the whole picture. Only the text stays causal. This is a <a href="../../glossary/#prefix-mask">prefix mask</a>: the picture is a prefix that is read whole, then the text follows it one token at a time.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="ours">
+ <div class="wrap">
+  <h2>3 · Our experiment: a tiny reader for part labels</h2>
+
+  <p>No real VLM could be downloaded on the course machine, so we built one small enough to train in half an hour and to run in your browser. The data is the course’s own: 32 × 128 pixel strips with a drone part label (MOTOR 2207, BATT-018) or a random code of 4 to 9 letters and digits (WN4L0C6), drawn in five open fonts at random sizes and places. 40,000 pictures for training, 1,000 others for testing.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>part</th><th>ours</th><th>LLaVA</th></tr></thead><tbody>
+   <tr><td>vision encoder</td><td>two small convolution layers (Lesson 24), trained with the rest</td><td>CLIP ViT-L/14, frozen</td></tr>
+   <tr><td>picture tokens</td><td>64 (4 rows × 16 columns, each an 8 × 8 pixel area)</td><td>one per patch</td></tr>
+   <tr><td>projector</td><td>one linear layer, 128 → 96</td><td>one linear layer</td></tr>
+   <tr><td>language model</td><td>3 blocks, width 96, 4 heads, 40 characters</td><td>Vicuna</td></tr>
+   <tr><td>weights</td><td class="num">257,322</td><td>billions</td></tr>
+  </tbody></table></div>
+  <p>We first tried the plain ViT front end of Lesson 36: a linear projection of 8 × 8 patches. After 4,000 training steps it still got 66% of characters wrong and not one label right. With the two convolution layers in front, the same 4,000 steps got that down to 31%. With only 40,000 small pictures, the CNN’s built-in assumptions help, just as Lesson 36 found.</p>
+  <p>Then the long run: 16,000 steps, 27 minutes on four processor cores. On the 1,000 test pictures the reader gets <b>96.3%</b> of labels exactly right, with a <a href="../../glossary/#cer">character error rate</a> (CER) of 0.55%: the number of single-character fixes needed, divided by the number of characters.</p>
+  <p>The language side helps where it can. Part labels, which follow a pattern it has learned, are read exactly 99.4% of the time; random codes, where no letter can be guessed from the others, 93.2%. The mistakes it does make are the ones a person makes: W read as V, a 6 read as S.</p>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>4 · Try it: watch the reader look</h2>
+
+  <p>The trained reader runs in your browser, about half a megabyte of weights. Pick a practice picture (✗ marks the three it gets wrong), add noise, or type your own label. Then click a character in the reading to see where the reader looked while writing it.</p>
+  <div class="btns" id="opick" role="group" aria-label="Practice pictures"></div>
+  <div class="ctl"><label for="otext">Your own label</label><input type="text" id="otext" value="MOTOR 2207" maxlength="12" spellcheck="false" style="min-width:0;font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-transform:uppercase"><button type="button" class="am-btn" id="odraw">Draw it</button></div>
+  <div class="ctl"><label for="onoise">Noise</label><input type="range" id="onoise" min="0" max="0.3" step="0.05" value="0"><output id="onoiseo" class="num">0</output></div>
+  <div class="btns" role="group" aria-label="Which reader"><button type="button" class="am-btn" id="omclean" aria-pressed="true">Reader trained on clean pictures</button><button type="button" class="am-btn" id="omnoise" aria-pressed="false">Reader trained with noise</button><button type="button" class="am-btn" id="ojunk">A picture of pure noise</button></div>
+  <canvas id="ocv" width="512" height="128" style="width:100%;max-width:512px;border-radius:8px;border:1px solid var(--line);image-rendering:pixelated" role="img" aria-label="The picture being read, with the reader's attention in red"></canvas>
+  <div id="ochars" class="btns" role="group" aria-label="Characters of the reading: pick one to see where the reader looked"></div>
+  <div class="res" id="ores" aria-live="polite"></div>
+  <ol class="try">
+   <li>Pick the ✗ pictures. Click the wrong character: was the reader looking at the right place?</li>
+   <li>Raise the noise to 0.1 with the clean-trained reader, then switch to the one trained with noise.</li>
+   <li>Press “A picture of pure noise” with each reader. Both write something. Which warning tells you not to trust it?</li>
+   <li>Type a label and draw it. Your browser’s font is new to the reader, so expect more mistakes than on the practice pictures.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="fails">
+ <div class="wrap">
+  <h2>5 · Where the reader fails, and two fixes</h2>
+
+  <p>A model only knows the pictures it was trained on. We tested three kinds of picture it had never seen:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>test pictures</th><th>clean-trained: exact</th><th>CER</th><th>noise-trained: exact</th><th>CER</th></tr></thead><tbody>
+   <tr><td>same fonts, clean</td><td class="num">96.3%</td><td class="num">0.5%</td><td class="num">94.7%</td><td class="num">0.9%</td></tr>
+   <tr><td>a new font (FreeSerif)</td><td class="num">51.5%</td><td class="num">12.0%</td><td class="num">43.5%</td><td class="num">14.5%</td></tr>
+   <tr><td>noise of strength 0.1</td><td class="num">0.8%</td><td class="num">48%</td><td class="num">89.3%</td><td class="num">2.0%</td></tr>
+   <tr><td>noise of strength 0.2</td><td class="num">0.0%</td><td class="num">157%</td><td class="num">67.0%</td><td class="num">8.0%</td></tr>
+  </tbody></table></div>
+  <p>A new font costs the clean-trained reader almost half its exact readings. Noise is worse: at 0.1 it reads almost nothing right, and the CER passes 100% at 0.2 because it writes long strings of wrong characters, more edits than the label has letters. That is <a href="../../glossary/#distribution-shift">distribution shift</a>: the test pictures no longer look like the training pictures.</p>
+  <h3>Fix 1: train on what you will meet</h3>
+  <p>We trained the reader for 14 more minutes with noise added to half of each batch. At noise 0.1 it now reads 89% exactly instead of 0.8%. The price was small: clean pictures fell from 96.3% to 94.7%. The new font did not improve, because noise was not its problem; it needs pictures in more fonts.</p>
+  <h3>Fix 2: know when not to trust it</h3>
+  <p>On a picture of pure noise, the clean-trained reader writes things like <code>9S98A8A8A8A8A</code>. The noise-trained one writes something worse, because it looks real: <code>ARM-0356</code>, <code>GPS 666</code>. It never learned to say “there is no text here”. Large VLMs do the same when they describe things that are not in the picture; it is called <a href="../../glossary/#hallucination">hallucination</a>.</p>
+  <p>A cheap guard is the model’s own confidence. Each character comes with a probability. If any character of a reading is below 0.7, send it to a person. On the noise-trained reader this rule flagged all 200 pure-noise pictures we tried, 60% of its wrong readings of clean labels, and only 3% of its right ones. It cannot catch a confident mistake, so for anything that matters, check the reading against something else: a list of known part numbers, or a checksum on a serial number.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="real">
+ <div class="wrap">
+  <h2>6 · Real open models: what goes here</h2>
+
+  <div class="note"><p><b>Measurements of real open models will be added here.</b> The course machine could not download model weights when this lesson was written, so this section names the tools and what we will measure, and holds no figures for them yet. Everything else on this page was measured on the course’s own reader.</p></div>
+  <p>Two families of open tools read text from pictures:</p>
+  <ul>
+   <li><b>Classic OCR engines.</b> <a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a> (Apache-2.0) has used an LSTM line reader since version 4. It is small, fast, runs on a CPU and has no language model to make things up, but it expects clean printed text laid out in lines.</li>
+   <li><b>Small open-weight VLMs.</b> The LLaVA recipe of this page, built with an open vision encoder and an open language model. They can read messy labels and answer questions about a page, but they need far more memory, and they can hallucinate.</li>
+  </ul>
+  <p>When weights can be downloaded, this section will report, on the same test pictures and on the course machine: exact readings and CER on clean, new-font and noisy labels; what each writes on a blank and a pure-noise picture; time per label; and memory, at full precision and quantised as in <a href="../23-number-formats/">Lesson 23</a>. Until then, the notebook’s last section shows how to adapt our own reader to a new font.</p>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: reading on a small device</h2>
+
+  <ul>
+   <li><b>Measured, size:</b> 257,322 weights, 0.52 MB stored as 16-bit numbers. Rounding to 16 bits changed none of the 1,000 test readings.</li>
+   <li><b>Measured, speed:</b> the lab’s plain JavaScript reads one label in about 76 ms in Node.js 22 on the course machine (it recomputes the text side for every character); the notebook’s NumPy version about 30 ms. A small board will be slower: time it there.</li>
+   <li><b>Picture tokens cost context:</b> a 224 × 224 picture in 14 × 14 patches is 16 × 16 = 256 picture tokens before the question starts; 448 × 448 is 1,024. On a small device, picture size is the first thing to choose. Crop to the label before reading it.</li>
+   <li><b>The picture is read once:</b> picture tokens never look at the text, so their keys and values can be computed once and kept, like the KV cache of <a href="../35-local-inference/">Lesson 35</a>. Only the text side runs for each new character.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where reading machines are used</h2>
+
+  <ul>
+   <li><b>Stores and workshops:</b> reading part numbers and serial labels into a stock list, with a check against the known parts list before anything is changed.</li>
+   <li><b>Documents into search:</b> scanned manuals and forms become text, then chunks in a retrieval index; Stage 9 builds that pipeline. Here OCR mistakes become search mistakes, so the error rate matters.</li>
+   <li><b>Field devices:</b> a phone or a small board reads a meter, a number plate or a sign without sending the picture anywhere.</li>
+   <li><b>Accessibility:</b> reading printed text aloud for someone who cannot see it.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="further">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Why part labels are read better than codes</h2></summary>
+  <p>On part labels the reader is wrong in 0.6% of cases; on random codes in 6.8%. Both are drawn the same way, so the difference is the language side. After “MOT” the only label word it knows is MOTOR, so the next two letters are nearly free; in a random code every letter must be seen. This is the same language model that, on pure noise, invents labels that look real. Its knowledge of what text usually says is a help on clear pictures and a danger on unclear ones.</p>
+</details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself. The notebook runs the course’s reader in plain NumPy, draws where it looks for each character, builds the prefix mask, measures the character error rate, adds a confidence guard, and, with PyTorch, adapts the reader to a font it has never seen.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-37-vision-language-ocr.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-37-vision-language-ocr.ipynb">Open in Colab</a></p>
+  <p class="small">Sections 1 to 5 run in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. Section 6 fine-tunes the reader with PyTorch, so run it in Colab or on your own computer. The two trained readers and the practice pictures sit in <code>data/</code>; Colab fetches them once. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-37-vision-language-ocr.ipynb"><code>lesson-37-vision-language-ocr.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-37-vision-language-ocr.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-37-vision-language-ocr.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 38: run the arrow the other way. Instead of reading a picture, make one, by learning to remove noise step by step. See where this lesson leads on the <a href="../../concept-map/#vlm">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> The paper: Liu and others, <a href="https://arxiv.org/abs/2304.08485">Visual Instruction Tuning</a> (2023), the LLaVA paper: section 4 (the architecture and the two training stages) is short and clear. For classic OCR, the <a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a> project’s own documentation.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#vlm">vision-language model</a> · <a href="../../glossary/#projector">projector</a> · <a href="../../glossary/#prefix-mask">prefix mask</a> · <a href="../../glossary/#ocr">OCR</a> · <a href="../../glossary/#cer">character error rate</a> · <a href="../../glossary/#hallucination">hallucination</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 37 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../36-vit/"><small>Before this</small><b>Lesson 36 · Vision Transformer</b><span>Pictures as sequences of patches.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 38 · Diffusion</b><span>Making pictures from noise.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 6, Lesson 37</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-37-vision-language-ocr.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=22"></script>
+<script>
+AM.quiz({"q1": [["In LLaVA, which part was trained in the first stage?", ["Only the projector", "The vision encoder", "The whole model, end to end", "Only the language model"], 0, "Stage 1 trains only the matrix W, so picture tokens start to make sense to the frozen language model.", [null, "It stays frozen throughout.", "That would mean retraining the costly parts.", "The language model joins in stage 2."]], ["In a prefix mask, what may a picture token look at?", ["Only the picture tokens before it", "The whole picture and all the text after it", "The whole picture, but no text", "Nothing but itself"], 2, "A picture has no reading order, so its tokens see each other; they never see the text.", ["That would force a reading order on the picture.", "Then the picture would depend on the answer being written.", null, "Then the picture tokens could not combine information."]]], "q2": [["The noise-trained reader writes “ARM-0356” for a picture of pure noise. What is this?", ["A correct reading", "A rounding error from 16-bit weights", "A training bug", "A hallucination"], 3, "It writes plausible text that is not in the picture, as large VLMs sometimes do.", ["There is no text in the picture.", "The 16-bit weights changed no reading.", "It is how such a model behaves.", null]], ["Which change fixed the noisy pictures best?", ["A bigger confidence threshold", "Training with noise added", "Rounding the weights to 16 bits", "Training for longer on clean pictures"], 1, "At noise 0.1: 0.8% exact before, 89% after.", ["That flags readings, it does not fix them.", null, "That changed nothing.", "The clean run was already long."]]], "final": [["What does the projector in a VLM do?", ["It shrinks the picture to fewer pixels", "It turns the text answer back into a picture", "It decides which part of the picture to crop before the model reads it at all", "It turns picture features into vectors of the language model’s width"], 3, "Picture features and word embeddings have different sizes and meanings; the projector maps one to the other.", ["The encoder sees the whole picture.", "VLMs write text, not pictures.", "Cropping happens before the model, if at all.", null]], ["A 336 × 336 picture is cut into 14 × 14 patches. How many picture tokens?", ["24", "1,024", "576", "196"], 2, "336 ÷ 14 = 24 a side, and 24 × 24 = 576.", ["That is one side only.", "That is a 448 × 448 picture.", null, "That is 196 = 14 × 14, a 196-pixel picture."]], ["Our reader’s CER is 0.55%. What does that mean?", ["About one character fix per 180 characters", "0.55% of labels are wrong", "It is 99.45% sure of every single character it reads", "It reads 0.55 labels a second"], 0, "Character error rate: edits needed divided by characters; 1 ÷ 0.0055 is about 180.", [null, "That is the exact-match rate, a different number.", "Confidence is a separate thing.", "It is a rate of errors, not speed."]], ["Why can the CER be more than 100%?", ["A bug in how it was counted", "The reader can write more wrong characters than the label has", "The test labels were empty", "Noise adds extra characters to the true label, so the label gets longer"], 1, "Every extra wrong character is another edit, so a long wrong reading of a short label costs more than its length.", ["It is how edit distance works.", null, "All labels had 4 to 10 characters.", "The true labels are unchanged."]], ["Why were part labels read better than random codes?", ["They were drawn in larger letters", "There were more of them in the test", "The language side knows the label words", "Codes use letters that the reader never saw in training"], 2, "After “MOT” only MOTOR fits; in a random code every letter must be seen.", ["Both were drawn the same way.", "There were about 500 of each.", null, "Codes use the same 40 characters."]], ["A new font cut exact readings almost in half. What is the right fix?", ["Add noise to the training pictures", "Use a bigger language side", "Lower the confidence threshold", "Train on pictures in more fonts"], 3, "The problem is the new letter shapes; the reader must see more of them. The notebook’s last section does this.", ["Noise training left the new font no better.", "The language side cannot see shapes it never learned.", "That hides mistakes, it does not fix them.", null]], ["Every character of a reading is above 0.99 confidence. What can you safely say?", ["The model saw nothing unusual, but it can still be wrong", "The reading is right", "The picture is clean", "The reading came from a part label"], 0, "Confidence catches many mistakes, not all; check important readings against a known list.", [null, "Confident mistakes happen.", "Confidence says nothing direct about the picture.", "Codes can be read with high confidence too."]], ["On a small board, what saves the most work for a VLM?", ["A longer text answer", "A smaller or cropped picture", "More attention heads", "A bigger vocabulary"], 1, "Picture tokens grow with the square of the side; fewer tokens mean less work for every layer.", ["Longer answers cost more.", null, "More heads cost more.", "A bigger vocabulary costs more."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const OS=[['The picture','A 32 × 128 strip, one brightness value per pixel.','32 × 128 = 4,096 numbers'],
+ ['CNN features','Two 3 × 3 convolutions, each followed by 2 × 2 pooling: 32 feature maps of 8 × 32.','32 maps × 8 × 32'],
+ ['64 picture tokens','Each 2 × 2 cell of the maps, 128 numbers, goes through the projector to 96 numbers: 4 rows × 16 columns.','64 tokens × 96'],
+ ['Positions','Each picture token adds its own learned position, so the model knows left from right.','tokens + positions'],
+ ['Start writing','A start token follows the picture. The blocks run with the prefix mask; the last token’s output gives a probability for each of 40 characters.','first character: B'],
+ ['One character at a time','The written character is added and the model runs again. Each new character looks at a different place in the picture.','B → A → T → T'],
+ ['Stop','After 8 characters the most likely next token is the end token, so the reader stops.','BATT 018']];
+function drawOcr(st){let h='';const x0=20,y0=30,cw=4,txt='BATT 018',shown=st<4?0:st===4?1:st===5?4:8;
+ h+=`<rect x="${x0}" y="${y0}" width="512" height="128" rx="6" style="fill:var(--bg2);stroke:var(--line)"/>`;
+ h+=`<text x="${x0+70}" y="${y0+86}" style="font:600 56px var(--f-body);fill:var(--ink);opacity:${st>=1?0.35:0.95}">BATT 018</text>`;
+ if(st>=1){for(let r=0;r<4;r++)for(let q=0;q<16;q++){h+=`<rect x="${x0+q*32}" y="${y0+r*32}" width="32" height="32" style="fill:none;stroke:var(--line)"/>`}}
+ if(st>=2){for(let r=0;r<4;r++)for(let q=0;q<16;q++){const lit=(r===1||r===2)&&q>=2&&q<=13;h+=`<circle cx="${x0+q*32+16}" cy="${y0+r*32+16}" r="${lit?6:4}" style="fill:${lit?'var(--hot)':'var(--mute)'};opacity:${lit?0.7:0.35}"/>`}}
+ if(st===3)h+=`<text x="${x0}" y="${y0+150}" style="font:12px var(--f-body);fill:var(--mute)">each token knows its row and column</text>`;
+ if(st>=4){const look=[3,4,5,6,8,9,10,11];const k=Math.min(shown,8)-1;if(k>=0&&st<6){const q=look[k];h+=`<rect x="${x0+q*32-16}" y="${y0+24}" width="64" height="80" rx="6" style="fill:var(--hot);opacity:0.25"/>`}
+  for(let i=0;i<8;i++){const on=i<shown;h+=`<rect x="${x0+i*44}" y="${y0+180}" width="38" height="44" rx="6" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:var(--line)"/>`;if(on)h+=`<text x="${x0+i*44+19}" y="${y0+210}" text-anchor="middle" style="font:600 20px var(--f-mono);fill:var(--ink)">${txt[i]===' '?'␣':txt[i]}</text>`}
+  if(st===6)h+=`<text x="${x0+8*44+6}" y="${y0+210}" style="font:600 14px var(--f-body);fill:var(--hot)">end</text>`}
+ return h}
+AM.stepper('vlmsteps',{steps:OS,draw:drawOcr});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+// A tiny vision-language model in plain JavaScript: a small CNN turns a 32 x 128 picture into 64 picture tokens,
+// and a 3-block transformer writes the text one character at a time, seeing the whole picture first (prefix).
+const VLM={};
+VLM.load=async function(url){const buf=await (await fetch(url)).arrayBuffer(),dv=new DataView(buf),hl=dv.getUint32(4,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,hl))),base=8+hl,W={};
+ for(const t of H.tensors){const n=t.shape.reduce((a,b)=>a*b,1);
+  if(H.dtype==='f16'){const h=new Uint16Array(buf.slice(base+t.off,base+t.off+2*n)),f=new Float32Array(n);for(let i=0;i<n;i++)f[i]=VLM.half(h[i]);W[t.name]=f}
+  else W[t.name]=new Float32Array(buf.slice(base+t.off,base+t.off+4*n))}
+ return {W,cfg:H.cfg,chars:H.chars,bytes:buf.byteLength}};
+VLM.half=function(h){const s=h&0x8000?-1:1,e=(h>>10)&31,m=h&1023;return e===0?s*m*Math.pow(2,-24):e===31?(m?NaN:s*Infinity):s*(1+m/1024)*Math.pow(2,e-15)};
+const gelu=x=>0.5*x*(1+VLM_erf(x/Math.SQRT2));
+function VLM_erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x))}
+function lnorm(x,w,b){const n=x.length;let m=0;for(const v of x)m+=v;m/=n;let s=0;for(const v of x)s+=(v-m)*(v-m);const k=1/Math.sqrt(s/n+1e-5),o=new Float32Array(n);for(let i=0;i<n;i++)o[i]=(x[i]-m)*k*w[i]+b[i];return o}
+function linear(W,b,x,o,i){const y=new Float32Array(o);for(let r=0;r<o;r++){let s=b[r];const off=r*i;for(let j=0;j<i;j++)s+=W[off+j]*x[j];y[r]=s}return y}
+function conv(inp,C,Hh,Ww,w,b,O){const out=new Float32Array(O*Hh*Ww);for(let o=0;o<O;o++)for(let y=0;y<Hh;y++)for(let x=0;x<Ww;x++){let s=b[o];
+ for(let c=0;c<C;c++)for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=Hh)continue;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx<0||xx>=Ww)continue;s+=w[((o*C+c)*3+dy+1)*3+dx+1]*inp[(c*Hh+yy)*Ww+xx]}}
+ out[(o*Hh+y)*Ww+x]=s>0?s:0}return out}
+function pool(inp,C,Hh,Ww){const h=Hh/2,w=Ww/2,o=new Float32Array(C*h*w);for(let c=0;c<C;c++)for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=-1e30;for(let a=0;a<2;a++)for(let b=0;b<2;b++)m=Math.max(m,inp[(c*Hh+2*y+a)*Ww+2*x+b]);o[(c*h+y)*w+x]=m}return o}
+// picture: Float32Array(32*128), values 0..1. Returns picture tokens (64 x d).
+VLM.see=function(M,pic){const W=M.W,d=M.cfg.d;let f=pool(conv(pic,1,32,128,W['c1.weight'],W['c1.bias'],16),16,32,128);f=pool(conv(f,16,16,64,W['c2.weight'],W['c2.bias'],32),32,16,64);
+ const toks=[];for(let r=0;r<4;r++)for(let q=0;q<16;q++){const v=new Float32Array(128);for(let ch=0;ch<32;ch++)for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++)v[ch*4+dy*2+dx]=f[(ch*8+r*2+dy)*32+q*2+dx];
+  const t=linear(W['col.weight'],W['col.bias'],v,d,128),p=r*16+q;for(let j=0;j<d;j++)t[j]+=W['ppos'][p*d+j];toks.push(t)}return toks};
+function attend(q,K,V,h,hd,n){const d=h*hd,y=new Float32Array(d),att=new Float32Array(n);
+ for(let hh=0;hh<h;hh++){const sc=new Float32Array(n);let mx=-1e30;for(let j=0;j<n;j++){let z=0;for(let k=0;k<hd;k++)z+=q[hh*hd+k]*K[j][hh*hd+k];z/=Math.sqrt(hd);sc[j]=z;if(z>mx)mx=z}
+  let s=0;for(let j=0;j<n;j++){sc[j]=Math.exp(sc[j]-mx);s+=sc[j]}for(let j=0;j<n;j++){const p=sc[j]/s;att[j]+=p/h;for(let k=0;k<hd;k++)y[hh*hd+k]+=p*V[j][hh*hd+k]}}return {y,att}}
+function block(M,l,X,Kp,Vp){const W=M.W,{d,h}=M.cfg,hd=d/h,P='blocks.'+l+'.',ff=M.cfg.ff;
+ const qkv=X.map(x=>linear(W[P+'qkv.weight'],W[P+'qkv.bias'],lnorm(x,W[P+'n1.weight'],W[P+'n1.bias']),3*d,d));
+ const K=qkv.map(v=>v.slice(d,2*d)),V=qkv.map(v=>v.slice(2*d)),out=[],atts=[];
+ for(let i=0;i<X.length;i++){const KK=Kp?Kp.concat(K.slice(0,i+1)):K,VV=Vp?Vp.concat(V.slice(0,i+1)):V;const r=attend(qkv[i].slice(0,d),KK,VV,h,hd,KK.length);atts.push(r.att);
+  const o=linear(W[P+'o.weight'],W[P+'o.bias'],r.y,d,d),x=X[i].map((v,j)=>v+o[j]),f=linear(W[P+'f1.weight'],W[P+'f1.bias'],lnorm(x,W[P+'n2.weight'],W[P+'n2.bias']),ff,d).map(gelu),g=linear(W[P+'f2.weight'],W[P+'f2.bias'],f,d,ff);out.push(x.map((v,j)=>v+g[j]))}
+ return {out,K,V,atts}}
+// Read the text in a picture; returns {text, attn: per character, the last block's attention to the 64 picture tokens}
+VLM.read=function(M,pic){const W=M.W,{d,layers}=M.cfg,NP=64,chars=M.chars,BOS=chars.length,EOS=chars.length+1;
+ let Xp=VLM.see(M,pic);const PK=[],PV=[];
+ for(let l=0;l<layers;l++){const r=block(M,l,Xp,null,null);PK.push(r.K);PV.push(r.V);Xp=r.out}   // picture tokens see only the picture: computed once
+ const toks=[BOS];let text='';const attn=[],probs=[];
+ for(let step=0;step<=12;step++){let X=toks.map((t,i)=>{const e=W['emb.weight'].slice(t*d,t*d+d);for(let j=0;j<d;j++)e[j]+=W['tpos'][i*d+j];return e});let last=null;
+  for(let l=0;l<layers;l++){const r=block(M,l,X,PK[l],PV[l]);X=r.out;last=r.atts[r.atts.length-1]}
+  const z=linear(W['head.weight'],W['head.bias'],lnorm(X[X.length-1],W['norm.weight'],W['norm.bias']),chars.length+2,d);let b=0;for(let j=1;j<z.length;j++)if(z[j]>z[b])b=j;let se=0;for(const v of z)se+=Math.exp(v-z[b]);
+  if(b===EOS||b===BOS)break;text+=chars[b];probs.push(1/se);attn.push(Array.from(last.slice(0,NP)));toks.push(b)}
+ return {text,attn,probs}};
+if(typeof module!=='undefined')module.exports=VLM;
+
+const PICK=[0,3,9,12,14,19,23,29,32,34,35,36],WRONG=new Set([14,34,35]);
+let M={},which='clean',D=null,base=null,pic=null,res=null,sel=0,seed=1;
+function rng(s){return()=>{s+=0x6D2B79F5;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function withNoise(src){const s=+$('onoise').value;if(!s)return src.slice();const r=rng(seed),o=new Float32Array(4096);for(let i=0;i<4096;i++)o[i]=Math.min(1,Math.max(0,src[i]+s*gauss(r)));return o}
+async function reader(){if(!M[which]){$('ores').textContent='Loading the reader…';M[which]=await VLM.load('reader-'+which+'.bin')}return M[which]}
+function paint(){const cv=$('ocv'),g=cv.getContext('2d'),im=g.createImageData(128,32);for(let i=0;i<4096;i++){const v=Math.round(pic[i]*255);im.data.set([v,v,v,255],i*4)}
+ const tmp=document.createElement('canvas');tmp.width=128;tmp.height=32;tmp.getContext('2d').putImageData(im,0,0);g.imageSmoothingEnabled=false;g.drawImage(tmp,0,0,512,128);
+ if(res&&res.attn[sel]){const a=res.attn[sel],mx=Math.max(...a);g.fillStyle='rgb(230,60,60)';for(let k=0;k<64;k++){g.globalAlpha=0.6*a[k]/mx;g.fillRect((k%16)*32,Math.floor(k/16)*32,32,32)}g.globalAlpha=1}}
+function chips(){const box=$('ochars');box.innerHTML='';if(!res)return;[...res.text].forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='am-btn';b.textContent=(c===' '?'␣':c)+' '+Math.round(100*res.probs[i])+'%';
+  b.setAttribute('aria-pressed',i===sel);b.setAttribute('aria-label','character '+(i+1)+', '+(c===' '?'space':c)+', '+Math.round(100*res.probs[i])+' percent sure');if(res.probs[i]<0.7)b.style.borderColor='var(--hot)';b.onclick=()=>{sel=i;chips();paint()};box.appendChild(b)})}
+async function run(){if(!base)return;const m=await reader();pic=withNoise(base);res=VLM.read(m,pic);sel=0;chips();paint();
+ const low=res.probs.length?Math.min(...res.probs):0,flag=!res.probs.length||low<0.7;
+ $('ores').innerHTML=`<div><span>The reader writes</span><b class="num">${res.text?res.text.replace(/ /g,'␣'):'(nothing)'}</b></div><div><span>Lowest character confidence</span><b class="num">${res.probs.length?(100*low).toFixed(0)+'%':'none'}</b></div><div><span>Verdict</span><b>${flag?'check this reading':'looks trustworthy'}</b></div>`}
+function useBase(b){base=b;seed++;run()}
+function drawText(){const t=$('otext').value.toUpperCase().replace(/[^ \-./0-9A-Z]/g,'').slice(0,12);$('otext').value=t;const c=document.createElement('canvas');c.width=128;c.height=32;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,128,32);
+ let size=18;g.font=size+'px sans-serif';let w=g.measureText(t).width;if(w>124){size=Math.max(10,Math.floor(size*124/w));g.font=size+'px sans-serif';w=g.measureText(t).width}
+ g.fillStyle='rgb(230,230,230)';g.textBaseline='top';g.fillText(t,Math.max(1,(128-w)/2),(32-size)/2);const d=g.getImageData(0,0,128,32).data,o=new Float32Array(4096);for(let i=0;i<4096;i++)o[i]=d[i*4]/255;
+ document.querySelectorAll('#opick button').forEach(x=>x.setAttribute('aria-pressed','false'));useBase(o)}
+$('odraw').onclick=drawText;$('otext').addEventListener('keydown',e=>{if(e.key==='Enter')drawText()});
+$('onoise').oninput=()=>{$('onoiseo').textContent=$('onoise').value;run()};
+$('omclean').onclick=()=>{which='clean';$('omclean').setAttribute('aria-pressed','true');$('omnoise').setAttribute('aria-pressed','false');run()};
+$('omnoise').onclick=()=>{which='noise';$('omnoise').setAttribute('aria-pressed','true');$('omclean').setAttribute('aria-pressed','false');run()};
+$('ojunk').onclick=()=>{const r=rng(seed*7+3),o=new Float32Array(4096);for(let i=0;i<4096;i++)o[i]=Math.min(1,Math.max(0,0.2+0.25*gauss(r)));document.querySelectorAll('#opick button').forEach(x=>x.setAttribute('aria-pressed','false'));useBase(o)};
+fetch('ocr-lab-pics.json').then(r=>{if(!r.ok)throw new Error('status '+r.status);return r.json()}).then(async d=>{D=d;const box=$('opick');
+ PICK.forEach(i=>{const b=document.createElement('button');b.type='button';b.textContent=d.texts[i]+(WRONG.has(i)?' ✗':'');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','practice picture '+d.texts[i]+(WRONG.has(i)?', the reader gets it wrong':''));
+  b.onclick=()=>{const raw=atob(d.pics[i]),o=new Float32Array(4096);for(let k=0;k<4096;k++)o[k]=raw.charCodeAt(k)/255;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));useBase(o)};box.appendChild(b)});
+ box.firstChild.click()}).catch(e=>{$('ores').textContent='The reader could not be loaded ('+(e&&e.message||e)+'). Reload the page to try again.'});
+
+}
+</script>
+</body>
+</html>
