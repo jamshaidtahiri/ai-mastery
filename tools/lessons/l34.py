@@ -86,11 +86,11 @@ The rear right prop is bent; swap it for a new one.</code></pre>
    <li><b>Where you put it matters:</b> rank 8 on only q and v, the paper’s usual choice, trained 16,384 numbers but learned less ({act("qv8")}) than rank 2 on every matrix.</li>
    <li><b>Every method forgot Shakespeare.</b> The loss on the plays rose from {f3(R["base"]["shake"])} to between {f3(min(R[k]["after_shake"] for k in dict(ROWS).values()))} and {f3(max(R[k]["after_shake"] for k in dict(ROWS).values()))}. Section 6 is about that.</li>
   </ul>
-  <p>The page’s lab uses the rank-4 adapter: 39,040 numbers in a 158 KB file. It learned the rules, but it is not careful: asked about one part, it named that same part in only {R["partcopy"][0]} of {R["partcopy"][1]} answers, often switching to another. A tiny model trained for 300 steps learns the form and the facts before it learns to listen.</p>
+  <p>The page’s lab uses the rank-4 adapter: 39,040 numbers, about 5% of the model, in a 158 KB file. It learned the rules, but it is not careful: asked about one part, it named that same part in only {R["partcopy"][0]} of {R["partcopy"][1]} answers, often switching to another. A tiny model trained for 300 steps learns the form and the facts before it learns to listen.</p>
 '''))
 
 S.append(dict(id="lab", toc="Adapter lab", h2="Try it: turn the adapter up and down", body='''
-  <p>Lesson 32’s model and the rank-4 adapter, both in your browser. The strength multiplies the adapter’s change: 0 is the original model, 1 is the trained adapter. Changing it re-merges every adapted matrix, W = W₀ + strength · (α / r) · BA, then the model writes greedily.</p>
+  <p>Lesson 32’s model and the rank-4 adapter (about 5% of the model’s size), both in your browser. The strength multiplies the adapter’s change: 0 is the original model, 1 is the trained adapter. Changing it re-merges every adapted matrix, W = W₀ + strength · (α / r) · BA, then the model writes greedily.</p>
   <div class="btns" id="lprompt" role="group" aria-label="Prompt"><button data-p="0" aria-pressed="true">Drone question</button><button data-p="1" aria-pressed="false">Another part</button><button data-p="2" aria-pressed="false">Shakespeare: ROMEO</button></div>
   <div class="btns" id="lstr" role="group" aria-label="Adapter strength"><button data-s="0" aria-pressed="false">0</button><button data-s="0.25" aria-pressed="false">0.25</button><button data-s="0.5" aria-pressed="false">0.5</button><button data-s="0.75" aria-pressed="false">0.75</button><button data-s="1" aria-pressed="true">1</button></div>
   <p class="btns"><button type="button" class="am-btn pri" id="lgo" disabled>Loading the model…</button></p>
@@ -249,7 +249,7 @@ LABJS = LABJS.replace("@@CLM@@", open(os.path.join(HERE, "l32_clm.js")).read()).
 LESSON = dict(
     num=34, slug="34-lora", stage=6, stage_name="Transformers, LLMs and LLM engineering", concept="lora",
     title="Fine-tuning with LoRA and QLoRA", short="LoRA and QLoRA",
-    lede="Teach a trained model a new job by training a tiny add-on instead of the whole model. You will build a big table from a few numbers, watch Lesson 32’s Shakespeare model learn to talk like a drone mechanic while training about 2% of its weights, see it forget and fix that, and shrink the frozen base to 4 bits.",
+    lede="Teach a trained model a new job by training a tiny add-on instead of the whole model. You will build a big table from a few numbers, watch Lesson 32’s Shakespeare model learn to talk like a drone mechanic with a rank-2 adapter of about 2% of its weights, see it forget and fix that, and shrink the frozen base to 4 bits.",
     minutes=50, needs="needs Lesson 32",
     sections=S, route=ROUTE, quiz=QUIZ, js=[STEPSJS, LABJS],
     notebook="lesson-34-lora.ipynb",
@@ -267,7 +267,7 @@ CHEAT = dict(
     key_aria="LoRA: y equals W0 x plus alpha over r times B A x; numbers trained r times in plus out per matrix",
     key=[(None, "y = W₀x + (α / r)·BAx", "LoRA layer", "W₀ frozen, B starts at 0"), ("cost", "r × (in + out) per matrix", "Adapter size", "vs in × out")],
     boxes=[
-     dict(wide=True, h="The big idea", body='<p>Freeze the model; learn a low-rank change BA for each weight. <a href="../../../glossary/#lora">LoRA</a> trains about 1% to 2% of the numbers, can be merged for full speed or switched off to get the original back. <a href="../../../glossary/#qlora">QLoRA</a> keeps the frozen base in 4 bits.</p>'),
+     dict(wide=True, h="The big idea", body='<p>Freeze the model; learn a low-rank change BA for each weight. <a href="../../../glossary/#lora">LoRA</a> trains a small share of the numbers (2.4% at rank 2 on the course model, under 1% at rank 8 on Qwen3-0.6B), can be merged for full speed or switched off to get the original back. <a href="../../../glossary/#qlora">QLoRA</a> keeps the frozen base in 4 bits.</p>'),
      dict(h="Measured (300 steps)", body=f'<table><tr><td>full, 800,000</td><td class="eq">{act("full")}</td></tr><tr><td>rank 1, 9,760</td><td class="eq">{act("r1")}</td></tr><tr><td>rank 2, 19,520</td><td class="eq">{act("r2")}</td></tr><tr><td>QLoRA rank 8</td><td class="eq">{act("q4r8")}</td></tr></table><p class="small">Right actions on the drone task.</p>'),
      dict(h="Forgetting", body=f'<table><tr><td>Shakespeare loss before</td><td class="eq">{f3(R["base"]["shake"])}</td></tr><tr><td>after, drone only</td><td class="eq">{f3(R["r4"]["after_shake"])}</td></tr><tr><td>after, a quarter old text</td><td class="eq">{f3(R["r4mix"]["after_shake"])}</td></tr><tr><td>adapter switched off</td><td class="eq">{f3(R["base"]["shake"])}</td></tr></table>'),
      dict(h="Qwen3-0.6B, counted", body='<table><tr><td>weights</td><td class="eq">596 M</td></tr><tr><td>rank-8 LoRA, all matrices</td><td class="eq">5.0 M</td></tr><tr><td>gradients + AdamW, full</td><td class="eq">7.2 GB</td></tr><tr><td>gradients + AdamW, LoRA</td><td class="eq">61 MB</td></tr></table>'),

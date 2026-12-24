@@ -25,7 +25,7 @@
   <div class="lh-main">
   <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-6">Stage 6 · Transformers, LLMs and LLM engineering</a></li><li aria-current="page">Lesson 34</li></ol>
   <h1>Fine-tuning with LoRA and QLoRA</h1>
-  <p class="lede">Teach a trained model a new job by training a tiny add-on instead of the whole model. You will build a big table from a few numbers, watch Lesson 32’s Shakespeare model learn to talk like a drone mechanic while training about 2% of its weights, see it forget and fix that, and shrink the frozen base to 4 bits.</p>
+  <p class="lede">Teach a trained model a new job by training a tiny add-on instead of the whole model. You will build a big table from a few numbers, watch Lesson 32’s Shakespeare model learn to talk like a drone mechanic with a rank-2 adapter of about 2% of its weights, see it forget and fix that, and shrink the frozen base to 4 bits.</p>
   <p class="lmeta">Stage 6 · Lesson 34 · about 50 minutes · needs Lesson 32</p>
   <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
   <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-34-lora.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
@@ -106,7 +106,7 @@ The rear right prop is bent; swap it for a new one.</code></pre>
    <li><b>Where you put it matters:</b> rank 8 on only q and v, the paper’s usual choice, trained 16,384 numbers but learned less (58 of 64) than rank 2 on every matrix.</li>
    <li><b>Every method forgot Shakespeare.</b> The loss on the plays rose from 1.52 to between 2.75 and 3.32. Section 6 is about that.</li>
   </ul>
-  <p>The page’s lab uses the rank-4 adapter: 39,040 numbers in a 158 KB file. It learned the rules, but it is not careful: asked about one part, it named that same part in only 25 of 48 answers, often switching to another. A tiny model trained for 300 steps learns the form and the facts before it learns to listen.</p>
+  <p>The page’s lab uses the rank-4 adapter: 39,040 numbers, about 5% of the model, in a 158 KB file. It learned the rules, but it is not careful: asked about one part, it named that same part in only 25 of 48 answers, often switching to another. A tiny model trained for 300 steps learns the form and the facts before it learns to listen.</p>
 
  </div>
 </section>
@@ -114,7 +114,7 @@ The rear right prop is bent; swap it for a new one.</code></pre>
  <div class="wrap">
   <h2>5 · Try it: turn the adapter up and down</h2>
 
-  <p>Lesson 32’s model and the rank-4 adapter, both in your browser. The strength multiplies the adapter’s change: 0 is the original model, 1 is the trained adapter. Changing it re-merges every adapted matrix, W = W₀ + strength · (α / r) · BA, then the model writes greedily.</p>
+  <p>Lesson 32’s model and the rank-4 adapter (about 5% of the model’s size), both in your browser. The strength multiplies the adapter’s change: 0 is the original model, 1 is the trained adapter. Changing it re-merges every adapted matrix, W = W₀ + strength · (α / r) · BA, then the model writes greedily.</p>
   <div class="btns" id="lprompt" role="group" aria-label="Prompt"><button data-p="0" aria-pressed="true">Drone question</button><button data-p="1" aria-pressed="false">Another part</button><button data-p="2" aria-pressed="false">Shakespeare: ROMEO</button></div>
   <div class="btns" id="lstr" role="group" aria-label="Adapter strength"><button data-s="0" aria-pressed="false">0</button><button data-s="0.25" aria-pressed="false">0.25</button><button data-s="0.5" aria-pressed="false">0.5</button><button data-s="0.75" aria-pressed="false">0.75</button><button data-s="1" aria-pressed="true">1</button></div>
   <p class="btns"><button type="button" class="am-btn pri" id="lgo" disabled>Loading the model…</button></p>

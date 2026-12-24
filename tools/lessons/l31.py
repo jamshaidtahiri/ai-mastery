@@ -150,7 +150,7 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: what a block costs 
    <tr><td>one new position</td><td>17 to 25 ms</td><td>about 0.5 to 0.7 s, worked out from one block</td></tr>
    <tr><td>128 positions at once</td><td>65 to 92 ms, 0.51 to 0.72 ms each</td><td></td></tr>
   </tbody></table></div>
-  <p>The arithmetic per position is the same in both rows, yet one position alone took about 30 times as long as each of 128 together.</p>
+  <p>The arithmetic per position is the same in both rows, yet one position alone took about 34 times as long as each of 128 together (17 ÷ 0.51 and 25 ÷ 0.72 both come to 33 to 35).</p>
   <p>For one position the machine spends its time fetching all 60 MiB of weights from memory; for 128 it fetches them once and reuses them. So when a model writes word by word, its speed on a small device is set mostly by memory speed and the size of its weights, which is why 4-bit weights (Lesson 23, and Lesson 74 in depth) make it faster, not only smaller.</p>
   <p>These times leave out attention over earlier words, which Lesson 28 measured, and real runtimes such as llama.cpp are much faster than plain NumPy; Lesson 35 measures one. Run the notebook’s timing cell on your own machine.</p>
   {MODELS}
