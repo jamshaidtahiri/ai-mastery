@@ -7,7 +7,7 @@ import html, json, re
 
 SITE = "https://jamshaidtahiri.github.io/ai-mastery/"
 REPO = "jamshaidtahiri/ai-mastery"
-VER = "14"   # asset cache version; bump with sed across *.html when site.css/site.js/lesson.* change
+VER = "15"   # asset cache version; bump with sed across *.html when site.css/site.js/lesson.* change
 
 LOGO = '''<svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg>'''
 MENU = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
@@ -148,10 +148,15 @@ def lesson_page(L):
     page = (head(P, f'{"Paper" if paper else "Lesson " + str(L["num"])} · {L["short"]}', L.get("css", ""))
             + f'<body data-lesson="{L["slug"]}" data-title="{"Paper" if paper else "Lesson " + str(L["num"])} · {html.escape(L["short"])}">\n'
             + topbar(P, "Lessons", nb if L.get("browser", True) else None) + '\n\n<main id="main">\n' + header + '\n'
+            + (f'<section class="band rv-band" aria-label="Warm-up">\n <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span>'
+               f'<h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary>'
+               f'<p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p>'
+               f'<div class="quiz" data-quiz="review-live" id="am-review" data-num="{L["num"]}" data-stage="{L["stage"]}" data-src="{P}assets/review.json"></div></details></div>\n</section>\n'
+               if not paper and L["num"] > 1 else '')
             + f'<nav class="am-toc" aria-label="Sections in this lesson"><ol>{toc}</ol></nav>\n\n'
             + "\n".join(body) + "\n" + quiz + "\n" + code + "\n" + nexts + "\n</main>\n"
             + footer(P, f'From the dot product to Agentic AI · Stage {L["stage"]}, ' + ('paper walk-through' if paper else f'Lesson {L["num"]}'), nb if L.get("browser", True) else None)
-            + f'\n<script src="{P}assets/lesson.js?v={VER}"></script>\n<script>\nAM.quiz({quizjs});\n</script>\n'
+            + f'\n<script src="{P}assets/lesson.js?v={VER}"></script>\n<script>\nAM.quiz({quizjs});\nAM.review(document.getElementById("am-review"));\n</script>\n'
             + "".join(f'<script>\n{{\n{js}\n}}\n</script>\n' for js in L.get("js", []))
             + '</body>\n</html>\n')
     return page
@@ -192,19 +197,20 @@ QUIZ_CELL = '''# Run this cell, then click an answer under each question.
 QUIZ = {quiz}
 
 try:
-    import ipywidgets as widgets
+    import html, ipywidgets as widgets
     from IPython.display import display
     def show_quiz():
         boxes = []
         for i, (q, opts, right, why, hints) in enumerate(QUIZ):
             out = widgets.HTML()
-            btns = [widgets.Button(description=f"{{'ABCD'[j]}}. {{o}}"[:60], layout=widgets.Layout(width="auto")) for j, o in enumerate(opts)]
+            btns = [widgets.Button(description="ABCD"[j], layout=widgets.Layout(width="44px")) for j in range(len(opts))]
             for j, b in enumerate(btns):
                 def on(b, i=i, j=j, out=out):
                     q, opts, right, why, hints = QUIZ[i]
-                    out.value = ("<b style='color:#17703a'>Right.</b> " + why) if j == right else ("<b style='color:#a8191f'>Not quite.</b> " + (hints[j] or "") + " Try another.")
+                    out.value = ("<b style='color:#17703a'>Right.</b> " + html.escape(why)) if j == right else ("<b style='color:#a8191f'>Not quite.</b> " + html.escape(hints[j] or "") + " Try another.")
                 b.on_click(on)
-            boxes.append(widgets.VBox([widgets.HTML(f"<b>{{i + 1}}. {{q}}</b>"), widgets.VBox(btns), out]))
+            rows = [widgets.HBox([b, widgets.HTML(html.escape(o), layout=widgets.Layout(width="auto"))]) for b, o in zip(btns, opts)]   # the whole option, wrapped
+            boxes.append(widgets.VBox([widgets.HTML(f"<b>{{i + 1}}. {{html.escape(q)}}</b>"), widgets.VBox(rows), out]))
         display(widgets.VBox(boxes))
     show_quiz()
 except ImportError:
@@ -258,3 +264,15 @@ def models_table(keys, intro=True):
             'None of them was run on the course machine.</p>' if intro else '')
     return (lead + '<div class="scroll-x"><table class="wtab"><thead><tr><th>model</th><th>licence</th><th>facts</th><th>file size</th><th>checked</th></tr></thead><tbody>'
             + rows + '</tbody></table></div>')
+
+
+def your_turn(n, title, task, stub, check, answer):
+    """Cells for one 'Your turn' exercise in a notebook: the task, a cell to complete, a check that explains
+    what went wrong in plain words, and a folded answer. No marks and no score.
+    `check` should print a line that starts with 'Right' or 'Not yet'."""
+    return [
+        ("md", f"### Your turn {n}: {title}\n\n{task}\n\nFill in the lines marked `...`, run the cell, then run the check below it."),
+        ("code", stub),
+        ("code", "# Check (run after the cell above)\n" + check),
+        ("md", "<details><summary>Show one answer</summary>\n\n```python\n" + answer + "\n```\n\nIf yours differs but the check says Right, it is right too.\n</details>"),
+    ]

@@ -7,17 +7,27 @@
   const L = 'ABCDE';
   AM.fmt = (x, d = 2) => { const s = (+x).toFixed(d); return /^-0\.?0*$/.test(s) ? s.slice(1) : s.replace('-', '−'); };
 
+  const PK = 'am.progress.v1';
+  const prog = () => { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { return {}; } };
+  const keep = d => { try { localStorage.setItem(PK, JSON.stringify(d)); } catch (e) {} };
+
   AM.quiz = function (Q) {
     document.querySelectorAll('.quiz').forEach(box => {
       const qs = Q[box.dataset.quiz]; if (!qs) return;
-      const done = new Map();
-      const title = box.dataset.quiz === 'final' ? '' : '<h3 class="qt">Quick check</h3>';
+      render(box, qs, box.dataset.quiz === 'final' ? 'final' : box.dataset.quiz === 'review' ? 'review' : 'check');
+    });
+  };
+
+  // kind: 'final' saves the score and each question's first try; 'check' saves each first try; 'review' saves nothing
+  function render(box, qs, kind) {
+      const done = new Map(), lesson = document.body.dataset.lesson;
+      const title = kind === 'check' ? '<h3 class="qt">Quick check</h3>' : '';
       box.innerHTML = title + qs.map((q, i) => `<fieldset class="qq" data-i="${i}"><legend>${i + 1}. ${q[0]}</legend><div class="qo">${q[1].map((o, j) => `<button type="button" data-j="${j}"><span>${L[j]}</span> ${o}</button>`).join('')}</div><p class="qf" aria-live="polite"></p></fieldset>`).join('') + '<p class="qs"></p><button type="button" class="qr">Try again</button>';
       const score = box.querySelector('.qs'), reset = box.querySelector('.qr');
       function upd() {
         const n = [...done.values()].filter(Boolean).length;
-        if (box.dataset.quiz === 'final' && done.size === qs.length) {
-          try { const K = 'am.progress.v1', d = JSON.parse(localStorage.getItem(K)) || {}; d.quiz = d.quiz || {}; d.quiz[document.body.dataset.lesson] = { right: n, total: qs.length, t: Date.now() }; localStorage.setItem(K, JSON.stringify(d)); } catch (e) {}
+        if (kind === 'final' && done.size === qs.length) {
+          const d = prog(); d.quiz = d.quiz || {}; d.quiz[lesson] = { right: n, total: qs.length, t: Date.now() }; keep(d);
         }
         score.textContent = done.size ? `${n} of ${qs.length} right on the first try` + (done.size < qs.length ? ` (${qs.length - done.size} left)` : '') : '';
         reset.hidden = !done.size;
@@ -26,7 +36,10 @@
         const i = +fs.dataset.i, q = qs[i], fb = fs.querySelector('.qf');
         fs.querySelectorAll('button').forEach(bt => bt.onclick = () => {
           const j = +bt.dataset.j, ok = j === q[2];
-          if (!done.has(i)) done.set(i, ok);
+          if (!done.has(i)) {
+            done.set(i, ok);
+            if (kind !== 'review') { const d = prog(); d.qs = d.qs || {}; d.qs[lesson] = d.qs[lesson] || {}; d.qs[lesson][(kind === 'final' ? 'f' : box.dataset.quiz) + i] = ok ? 1 : 0; keep(d); }
+          }
           bt.classList.add(ok ? 'ok' : 'no');
           if (ok) fs.querySelectorAll('button').forEach(b => b.disabled = true);
           fb.className = 'qf ' + (ok ? 'ok' : 'no');
@@ -36,7 +49,34 @@
       });
       reset.onclick = () => { done.clear(); box.querySelectorAll('.qq button').forEach(b => { b.disabled = false; b.classList.remove('ok', 'no'); }); box.querySelectorAll('.qf').forEach(p => { p.textContent = ''; p.className = 'qf'; }); upd(); };
       upd();
-    });
+  }
+
+  // Warm-up: three questions from earlier lessons (the last lesson, the last stage, further back),
+  // taking first the ones this browser got wrong on the first try. Questions come from assets/review.json.
+  AM.review = async function (box) {
+    if (!box) return;
+    const num = +box.dataset.num, stage = +box.dataset.stage;
+    let bank; try { bank = await (await fetch(box.dataset.src)).json(); } catch (e) { box.closest('section').hidden = true; return; }
+    const d = prog(), seen = d.qs || {};
+    const earlier = Object.keys(bank).map(Number).filter(n => n < num).sort((a, b) => a - b);
+    if (!earlier.length) { box.closest('section').hidden = true; return; }
+    const pickQ = n => {
+      const L = bank[n], s = seen[L.slug] || {}, idx = L.qs.map((_, i) => i);
+      const wrong = idx.filter(i => s['f' + i] === 0), fresh = idx.filter(i => !('f' + i in s));
+      const pool = wrong.length ? wrong : fresh.length ? fresh : idx;
+      const i = pool[Math.floor(Math.random() * pool.length)];
+      const q = L.qs[i];
+      return [`<span class="rv-from">Lesson ${n} · ${L.short}</span>${q[0]}`, q[1], q[2], q[3], q[4]];
+    };
+    const any = a => a[Math.floor(Math.random() * a.length)];
+    const last = num - 1, lastStage = earlier.filter(n => bank[n].stage === stage - 1 && n !== last),
+          back = earlier.filter(n => n !== last && bank[n].stage < stage - 1), chosen = [];
+    if (earlier.includes(last)) chosen.push(last);
+    if (lastStage.length) chosen.push(any(lastStage));
+    if (back.length) chosen.push(any(back));
+    for (const n of earlier.slice().reverse()) { if (chosen.length >= 3) break; if (!chosen.includes(n)) chosen.push(n); }
+    box.closest('section').querySelector('.rv-n').textContent = chosen.length;
+    render(box, chosen.map(pickQ), 'review');
   };
 
   AM.stepper = function (id, o) {

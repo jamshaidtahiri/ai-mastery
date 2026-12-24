@@ -78,3 +78,31 @@ def check(quiz):
         if len(q) > 4 and q[4] is not None and q[4][q[2]] is not None:
             probs.append(f"the right option has a wrong-answer reason: {q[0][:50]}")
     return probs
+
+
+def _vis(s):
+    import re, html as _h
+    return len(_h.unescape(re.sub(r"<[^>]+>", "", s)).strip())
+
+def longest_right(qs):
+    """How many questions give themselves away because the right option is strictly the longest."""
+    n = 0
+    for q in qs:
+        lens = [_vis(o) for o in q[1]]
+        r = lens[q[2]]
+        if all(r > l for j, l in enumerate(lens) if j != q[2]):
+            n += 1
+    return n
+
+def length_check(quiz):
+    """Lesson quiz: the right option may be strictly the longest in at most 3 of 8 questions (37.5%).
+    Quick checks across the page: the same share at most."""
+    probs = []
+    groups = ([("final", quiz.get("final", [])), ("quick checks", [q for k in quiz if k != "final" for q in quiz[k]])]
+              if isinstance(quiz, dict) else [("quiz", quiz)])
+    for name, qs in groups:
+        if not qs: continue
+        k = longest_right(qs)
+        if k > len(qs) * 3 / 8:
+            probs.append(f"{name}: the right option is strictly the longest in {k} of {len(qs)} (at most {int(len(qs) * 3 / 8)})")
+    return probs

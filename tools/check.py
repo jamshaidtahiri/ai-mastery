@@ -40,7 +40,7 @@ for p in pages:
 # and the right option never carries a wrong-answer reason (tools/answers.py)
 import json as _json, ast as _ast, glob as _glob, sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from answers import check as _spread
+from answers import check as _spread, length_check as _length
 def _l1_quiz(s):
     i = s.index('{', s.index('const Q ='))
     js = 'const Q=' + s[i:s.index('\n  };', i) + 4] + ';process.stdout.write(JSON.stringify(Q))'
@@ -51,6 +51,8 @@ for p in sorted(_glob.glob(R + 'lessons/*/index.html') + _glob.glob(R + 'papers/
     Q = _json.loads(m.group(1)) if m else (_l1_quiz(s) if 'const Q =' in s else None)
     for prob in (_spread(Q) if Q else ['no quiz found']):
         print('ANSWER SPREAD', p[len(R):], prob)
+    for prob in (_length(Q) if Q else []):
+        print('LONGEST OPTION', p[len(R):], prob)
 for p in sorted(_glob.glob(R + 'notebooks/*.ipynb')):
     for c in _json.load(open(p))['cells']:
         src = ''.join(c['source'])
@@ -61,7 +63,9 @@ for p in sorted(_glob.glob(R + 'notebooks/*.ipynb')):
         if 'HINTS' in vals: qs = [q[:4] + [h] for q, h in zip(qs, vals['HINTS'])]
         for prob in _spread(qs):
             print('ANSWER SPREAD', p[len(R):], prob)
-print('answer spread checked')
+        for prob in _length(qs):
+            print('LONGEST OPTION', p[len(R):], prob)
+print('answer spread and option length checked')
 
 # ---- CSS variables: every var(--x) used in a page must be defined in the shared CSS (an unknown one silently breaks the whole rule)
 import glob as _g, re as _re, os as _os

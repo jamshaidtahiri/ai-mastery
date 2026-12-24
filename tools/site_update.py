@@ -116,3 +116,4 @@ if len(sys.argv) > 1:
     md = subprocess.check_output([sys.executable, os.path.join(HERE, "plan_md.py")]).decode()
     open(sys.argv[1], "w").write(md)
 print(f"site: {nl} lessons live, {ndone} of {tot} topics done; next: {upcoming[0] if upcoming else 'none'}")
+import subprocess as _sp; _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "review_bank.py")], check=True)

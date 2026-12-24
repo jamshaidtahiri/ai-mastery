@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=14">
-<link rel="stylesheet" href="../../assets/lesson.css?v=14">
+<link rel="stylesheet" href="../../assets/site.css?v=15">
+<link rel="stylesheet" href="../../assets/lesson.css?v=15">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../../assets/site.js?v=14"></script>
+<script defer src="../../assets/site.js?v=15"></script>
 </head>
 <body data-lesson="29-speech-recognition" data-title="Lesson 29 · Speech recognition offline">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +33,9 @@
 </ol></aside>
  </div>
 </header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="29" data-stage="5" data-src="../../assets/review.json"></div></details></div>
+</section>
 <nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#sound">1 Sound as numbers</a></li><li><a href="#spectro">2 Spectrograms</a></li><li><a href="#mel">3 Mel and log</a></li><li><a href="#lab">4 The spectrogram lab</a></li><li><a href="#model">5 A spoken-digit reader</a></li><li><a href="#ctc">6 From words to sentences</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
 
 <section class="band plane" id="sound">
@@ -174,9 +177,10 @@ jupyter lab lesson-29-speech-recognition.ipynb</code></pre></details>
 </section>
 </main>
 <footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 5, Lesson 29</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
-<script src="../../assets/lesson.js?v=14"></script>
+<script src="../../assets/lesson.js?v=15"></script>
 <script>
 AM.quiz({"q1": [["A 256-point transform at 8,000 samples per second. How far apart are the frequency bins?", ["8 Hz", "1,000 Hz", "256 Hz", "31.25 Hz"], 3, "8,000 ÷ 256.", ["That is far too fine for 256 points.", "That is the tone in the example.", "That is the number of samples.", null]], ["At 8,000 samples per second, what is the highest pitch a recording can hold?", ["4,000 Hz", "8,000 Hz", "16,000 Hz", "800 Hz"], 0, "Half the sample rate.", [null, "You need at least two samples per wave.", "That would need 32,000 samples a second.", "It holds much more than that."]]], "q2": [["The network scored 98.3% on the official test set but 38% to 89% on a held-out speaker. Why?", ["The test set was wrong", "With only five training voices it learned those people, not the digits in general", "It needed more epochs", "Speakers mumble"], 1, "Test on people who were not in training.", ["It is the official split.", null, "The best epoch was kept.", "The recordings are clear."]], ["What helped most with new voices, according to the measurements?", ["Masking and shifting: a clear gain", "A bigger learning rate", "Nothing tried here helped on average; more speakers is the real cure", "Longer clips"], 2, "Augmentation rescued one voice and hurt others.", ["The mean went from 71.5% to 70.0%.", "Not tried, and not the problem.", null, "Almost all clips already fit."]]], "q3": [["What does CTC turn “hel–lo” into?", ["helo", "hell", "hel–lo", "hello"], 3, "Merge repeats, then drop blanks; the blank keeps the two l’s apart.", ["That is what “hello” without a blank gives.", "The o is kept.", "Blanks are removed.", null]], ["Why does CTC need a blank symbol?", ["For silence only", "To save memory", "To separate genuine double letters and to fill frames between symbols", "For punctuation"], 2, "Without it, “ll” would merge into “l”.", ["It does more than mark silence.", "It adds a symbol.", null, "It is not punctuation."]]], "final": [["What does a spectrogram show?", ["Loudness only", "Which pitches are present, moment by moment", "The words", "The speaker’s name"], 1, "Time across, frequency up, brightness for energy.", ["It splits loudness by pitch.", null, "A model must read the words from it.", "That would need another model."]], ["Why use mel bands instead of even frequency bins?", ["They are faster", "They are required by PyTorch", "They remove noise", "People hear pitch on a stretched scale, so low frequencies need finer bands"], 3, "0–500 Hz gets as many mel as 2,000–4,000 Hz.", ["Speed is a side effect.", "PyTorch does not care.", "Noise stays.", null]], ["Why take the log of each band’s energy?", ["Loudness is heard in ratios, and the log keeps quiet and loud sounds on a usable scale", "To make numbers positive", "To round them", "It is not needed"], 0, "Like decibels.", [null, "Logs of small energies are negative.", "Nothing is rounded.", "Without it, loud vowels drown everything."]], ["Which test number should you report for a speech product?", ["The training accuracy", "The official split only", "Accuracy on speakers who were not in training", "The best single speaker"], 2, "New users are new voices.", ["That flatters the most.", "It hides the new-voice gap.", null, "That hides the worst case."]], ["Over 4 frames, how many CTC paths collapse to “ab”?", ["2", "15", "4", "5"], 1, "Every placement of repeats and blanks counts.", ["Far more than that.", null, "More than that.", "That is over 3 frames."]], ["One second of audio took about 1 ms on the course machine. What does that allow?", ["Nothing", "Perfect accuracy", "Always-on listening with plenty of spare time, even on much slower hardware", "No training"], 2, "About a thousand times faster than speech.", ["It allows a lot.", "Speed does not fix new voices.", null, "It still needs training."]], ["About how much memory would the 30,058 weights need in int8?", ["300 bytes", "123 KB", "3 MB", "30 KB"], 3, "One byte per weight.", ["Far too little.", "That is the float32 file.", "Far too much.", null]], ["What licence does the Free Spoken Digit Dataset use?", ["CC BY-SA 4.0: credit it, and share what you make from it under the same terms", "No licence", "All rights reserved", "MIT"], 0, "Open, with attribution and share-alike.", [null, "It has one.", "It is open.", "MIT is a software licence."]]]});
+AM.review(document.getElementById("am-review"));
 </script>
 <script>
 {

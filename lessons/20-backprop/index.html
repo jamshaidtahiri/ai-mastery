@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=14">
-<link rel="stylesheet" href="../../assets/lesson.css?v=14">
+<link rel="stylesheet" href="../../assets/site.css?v=15">
+<link rel="stylesheet" href="../../assets/lesson.css?v=15">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../../assets/site.js?v=14"></script>
+<script defer src="../../assets/site.js?v=15"></script>
 </head>
 <body data-lesson="20-backprop" data-title="Lesson 20 · Backpropagation by hand">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +33,9 @@
 </ol></aside>
  </div>
 </header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="20" data-stage="4" data-src="../../assets/review.json"></div></details></div>
+</section>
 <nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#question">1 Which way to move</a></li><li><a href="#graph">2 A computation graph</a></li><li><a href="#layers">3 Through whole layers</a></li><li><a href="#lab">4 The training lab</a></li><li><a href="#vanish">5 Vanishing slopes</a></li><li><a href="#edge">6 Edge corner</a></li><li><a href="#meaning">7 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
 
 <section class="band plane" id="question">
@@ -165,9 +168,10 @@ jupyter lab lesson-20-backprop.ipynb</code></pre></details>
 </section>
 </main>
 <footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 4, Lesson 20</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-20-backprop.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
-<script src="../../assets/lesson.js?v=14"></script>
+<script src="../../assets/lesson.js?v=15"></script>
 <script>
 AM.quiz({"q1": [["In the worked example, dL/dz = −0.106 and x = 1.5. What is dL/dw?", ["−0.106", "−0.538", "1.5", "−0.159"], 3, "dL/dw = dL/dz × x.", ["That is dL/db.", "That is dL/dy.", "That is the input.", null]], ["A weight’s input was 0 for an example. Its slope from that example is…", ["the same as the bias’s slope", "0", "very large", "negative"], 1, "dL/dw = error × input, and the input is 0.", ["The bias has input 1, the weight 0.", null, "It is exactly 0.", "It is exactly 0."]]], "q2": [["Through ten sigmoid layers the slope reaching the first layer is at most about…", ["0.000001", "2.5", "0.25", "1"], 0, "0.25¹⁰ ≈ 9.5 × 10⁻⁷.", [null, "Slopes shrink, they do not grow here.", "That is one layer.", "That is ReLU when active."]], ["Gradient checking compares backprop’s slope with…", ["the loss", "the learning rate", "(L(w + h) − L(w − h)) ÷ 2h for a tiny h", "another training run"], 2, "The slow nudge method, used only to test.", ["The loss is not a slope.", "That is the step size.", null, "Training does not check slopes."]]], "final": [["What does backpropagation compute?", ["The loss", "The slope of the loss for every weight, in one backward sweep", "The best learning rate", "The network’s output"], 1, "The chain rule run from the loss back to the inputs.", ["The forward pass gives the loss.", null, "It does not choose the step size.", "The forward pass gives the output."]], ["Why is backprop much cheaper than nudging each weight?", ["It skips some weights", "It uses a smaller network", "It reuses each intermediate slope, so one backward sweep gives all of them", "It is not cheaper"], 2, "About the cost of one forward pass, instead of two per weight.", ["Every weight gets its slope.", "Same network.", null, "For 100,000 weights it is far cheaper."]], ["For a sigmoid neuron with y = 0.731, the local slope dy/dz is…", ["0.197", "0.731", "0.269", "0.25"], 0, "y(1 − y) = 0.731 × 0.269.", [null, "That is y itself.", "That is 1 − y.", "That is the largest the slope can be, at y = 0.5."]], ["With a sigmoid output and cross-entropy loss, the slope at the output total is…", ["t", "y(1 − y)", "(y − t)²", "y − t"], 3, "The two cancel neatly, as in Lesson 8.", ["The target alone says nothing.", "That is the sigmoid’s slope alone.", "That is a squared-error loss, not a slope.", null]], ["For a layer, how is the blame passed to the layer below?", ["dL/dx = W δ", "dL/dx = Wᵀ δ, then times the activation’s slope", "It is not passed", "dL/dx = δ"], 1, "The weights carry the blame back the way the signal came.", ["That needs the transpose.", null, "Otherwise lower layers could not learn.", "That ignores the weights."]], ["Two hidden neurons start with identical weights. What happens?", ["They learn different features", "One of them dies at once", "Training is faster", "They get identical updates and stay identical"], 3, "Same weights, same blame, same change, for ever.", ["Nothing tells them apart.", "Both keep changing, in step.", "It is stuck, not faster.", null]], ["In the lab, learning rate 10 makes the loss jump around. Why?", ["The steps overshoot the valley floor", "The slopes are wrong", "Ten is too few steps", "tanh cannot learn XOR"], 0, "Too large a step crosses the minimum, as in Lesson 4.", [null, "The slopes are right; the step is too big.", "It is the size, not the number.", "It learns XOR at 1."]], ["On the course machine, a training step of the 784 → 128 → 10 network took about twice as long as answering. What else does training need?", ["Nothing else", "A GPU", "Memory for every layer’s stored activations and a gradient per parameter", "Internet access"], 2, "Here 268,800 bytes of activations for 64 examples, plus 101,770 gradients.", ["Memory is the bigger cost.", "It ran on a CPU.", null, "It runs offline."]]]});
+AM.review(document.getElementById("am-review"));
 </script>
 <script>
 {

@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=14">
-<link rel="stylesheet" href="../../assets/lesson.css?v=14">
+<link rel="stylesheet" href="../../assets/site.css?v=15">
+<link rel="stylesheet" href="../../assets/lesson.css?v=15">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../../assets/site.js?v=14"></script>
+<script defer src="../../assets/site.js?v=15"></script>
 </head>
 <body data-lesson="03-derivatives" data-title="Lesson 3 · Derivatives">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +33,9 @@
 </ol></aside>
  </div>
 </header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="3" data-stage="1" data-src="../../assets/review.json"></div></details></div>
+</section>
 <nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#rate">1 Rate of change</a></li><li><a href="#zoom">2 Zoom in</a></li><li><a href="#rules">3 Shortcut rules</a></li><li><a href="#chain">4 Chain rule</a></li><li><a href="#partial">5 Many inputs</a></li><li><a href="#gradient">6 The gradient</a></li><li><a href="#meaning">7 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
 
 <section class="band plane" id="rate">
@@ -165,9 +168,10 @@ jupyter lab lesson-03-derivatives.ipynb</code></pre></details>
 </section>
 </main>
 <footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 1, Lesson 3</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-03-derivatives.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
-<script src="../../assets/lesson.js?v=14"></script>
+<script src="../../assets/lesson.js?v=15"></script>
 <script>
 AM.quiz({"q1": [["A tank fills from 20 L to 50 L in 6 minutes at a steady rate. What is the slope?", ["30 L", "5 L per minute", "6 minutes", "8.3 L per minute"], 1, "Rise ÷ run = (50 − 20) ÷ 6 = 30 ÷ 6 = 5 L per minute.", ["30 L is the rise. Divide it by the run, 6 minutes.", null, "6 minutes is the run. Slope is rise ÷ run.", "That divides 50 by 6. Use the change, 50 − 20 = 30."]], ["A road drops 3 m over 60 m. Its slope is…", ["−0.05", "+0.05", "−20", "0"], 0, "−3 ÷ 60 = −0.05: negative because it goes down.", [null, "It goes down, so the sign is negative.", "That is 60 ÷ 3, upside down. Slope is rise ÷ run.", "Zero would be a flat road."]]], "q2": [["What is the derivative of x³?", ["3x", "3", "x²", "3x²"], 3, "Power rule: bring the 3 down, lower the power by 1: 3x².", ["Lower the power by 1, from 3 to 2: 3x².", "That forgets the x. The power drops by one, it does not vanish.", "Bring the 3 down in front as well: 3x².", null]], ["f(x) = 3x² + 2x. What is f′(2)?", ["12", "16", "14", "8"], 2, "f′(x) = 6x + 2, so f′(2) = 12 + 2 = 14.", ["That forgets the + 2 from the 2x term.", "That is f(2) = 12 + 4. The question asks for the slope, f′(2) = 6×2 + 2.", null, "8 is the slope at x = 1, not x = 2."]]], "q3": [["Gear A turns B 3 times as fast, and B turns C 4 times as fast. C turns how many times as fast as A?", ["7", "12", "4/3", "1"], 1, "Rates along a chain multiply: 3 × 4 = 12.", ["Rates in a chain multiply, they do not add.", null, "That divides. Each gear speeds the next up, so multiply.", "The gears change the speed at each step."]], ["y = u² and u = 2x + 1. At x = 1 (so u = 3), what is dy/dx?", ["6", "2", "9", "12"], 3, "dy/du = 2u = 6 and du/dx = 2; multiply: 12.", ["6 is only dy/du. Multiply by du/dx = 2.", "2 is only du/dx. Multiply by dy/du = 6.", "9 is the value of y, not how fast it changes.", null]]], "final": [["What does the derivative f′(x) tell you?", ["The value of f at x", "How fast f changes at x", "The area under f", "Where f is zero"], 1, "It is the slope at that point: the rate of change right there.", ["That is f(x) itself.", null, "Areas are a different tool (integrals). The derivative is a slope.", "Zeros are where f(x) = 0, not where it changes."]], ["For f(x) = x², the slope across a step from 3 to 3.1 is 6.1. What is the exact slope at 3?", ["6.1", "3", "9", "6"], 3, "As the step shrinks the slopes go 7, 6.1, 6.01, … → 6 = 2 × 3.", ["That is across a step of 0.1. Shrink the step: it approaches 6.", "Power rule: 2x, so 2 × 3 = 6.", "9 is f(3), the height, not the slope.", null]], ["The derivative of 5x² is…", ["10x", "5x", "2x", "10"], 0, "Constant times power rule: 5 × 2x = 10x.", [null, "Bring the power 2 down too: 5 × 2x.", "The 5 stays in front: 5 × 2x = 10x.", "That forgets the x."]], ["y = (3x + 2)². Using the chain rule, dy/dx is…", ["2(3x + 2)", "3(3x + 2)²", "6(3x + 2)", "9x"], 2, "Outside 2u times inside 3: 2(3x + 2) × 3 = 6(3x + 2).", ["That forgets to multiply by the inside rate, 3.", "That keeps the square. The outside rate of u² is 2u.", null, "That only differentiates part of it. Use outside rate × inside rate."]], ["f(x, y) = x² + 3y. What is ∂f/∂y?", ["3", "2x", "2x + 3", "x²"], 0, "Hold x still: only 3y changes, at rate 3.", [null, "That is ∂f/∂x.", "That adds both partials. ∂f/∂y holds x still.", "x² does not change when only y moves."]], ["The gradient ∇f at a point is…", ["a single number", "an arrow pointing downhill", "an arrow pointing steepest uphill", "the lowest point"], 2, "A vector of partial derivatives that points steepest uphill; its length is the steepness.", ["It has one number per input, so it is a vector.", "Downhill is −∇f, the opposite way.", null, "The lowest point is where the gradient is zero."]], ["For a score s = w₁t + w₂v + b, what is ∂s/∂w₁?", ["w₁", "1", "b", "t"], 3, "Only w₁t changes when w₁ moves, at rate t: the matching input.", ["The weight’s own value does not matter for its rate; the input it multiplies does.", "That would be ∂s/∂b.", "The bias does not change with w₁.", null]], ["Why do neural networks need the chain rule?", ["To multiply matrices", "Because they are long chains of steps, and the error must be traced back to every weight", "To make numbers smaller", "To pick the learning rate"], 1, "Backpropagation is the chain rule applied backwards through the network.", ["Matrix multiply is Lesson 2. The chain rule traces changes through the steps.", null, "It is about rates through a chain, not sizes.", "The learning rate is chosen separately (Lesson 4)."]]]});
+AM.review(document.getElementById("am-review"));
 </script>
 <script>
 {
