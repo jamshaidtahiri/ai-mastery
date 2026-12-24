@@ -247,3 +247,6 @@ TERMS = [
  dict(id="perplexity", name="Perplexity", also="PPL", defn="e to the cross-entropy loss in nats (or 2 to the loss in bits): the number of equally likely choices the model is as unsure as.",
       phys="An LLM with a loss of 2 nats per token is about as unsure as choosing among 7 tokens.", first=(F + "#meaning", "Lesson 6 · 8 Real world"), rel=["cross-entropy"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l06_yt.py"))

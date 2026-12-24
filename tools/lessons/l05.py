@@ -284,3 +284,6 @@ TERMS = [
  dict(id="normal-distribution", name="Normal distribution", also="Gaussian, bell curve", defn="The bell-shaped distribution set by a mean μ and a standard deviation σ. About 68% of values fall within 1σ and 95% within 2σ.",
       phys="What many small independent nudges add up to: thermal noise, measurement error, heights in a crowd.", first=(F + "#gaussian", "Lesson 5 · 7 The bell curve"), rel=["variance", "distribution"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l05_yt.py"))

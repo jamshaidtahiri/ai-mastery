@@ -277,3 +277,27 @@ def your_turn(n, title, task, stub, check, answer):
         ("code", "# Check (run after the cell above)\n" + check),
         ("md", "<details><summary>Show one answer</summary>\n\n```python\n" + answer + "\n```\n\nIf yours differs but the check says Right, it is right too.\n</details>"),
     ]
+
+
+def add_your_turns(notebook, path):
+    """Insert the 'Your turn' exercises listed in `path` (a file defining YT = [(after, title, task, stub, check, answer), ...],
+    where `after` is the index in `notebook` of the cell each exercise follows) and number them in page order."""
+    import os
+    if not os.path.exists(path): return notebook
+    env = {}; exec(open(path).read(), env)
+    nb = list(notebook)
+    for n, item in sorted(enumerate(sorted(env["YT"], key=lambda t: t[0])), key=lambda x: -x[1][0]):
+        after, title, task, stub, check, answer = item
+        nb[after + 1:after + 1] = your_turn(n + 1, title, task, _guard(stub), check, answer)
+    return nb
+
+
+def _guard(stub):
+    """Wrap the demo lines at the end of a stub (after its last blank line) so the unfinished cell prints a hint instead of an error."""
+    lines = stub.rstrip("\n").split("\n")
+    if "" not in lines: return stub
+    k = len(lines) - 1 - lines[::-1].index("")
+    tail = lines[k + 1:]
+    if not tail or any(l.startswith((" ", "\t", "def ", "class ", "try:", "@")) for l in tail): return stub
+    return "\n".join(lines[:k + 1] + ["try:"] + ["    " + l for l in tail] +
+                     ["except (TypeError, ValueError, IndexError, AttributeError):", "    print(\"Fill in the ... above, then run this cell again.\")"])

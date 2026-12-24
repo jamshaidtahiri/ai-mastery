@@ -260,3 +260,6 @@ TERMS = [
  dict(id="adam", name="Adam", also="adaptive moment estimation", defn="An optimiser that combines momentum with a separate step size for each weight, scaled by how big that weight’s gradients usually are.",
       phys="The default way modern networks are trained. It keeps two extra numbers per weight, which costs memory.", first=(F + "#meaning", "Lesson 4 · 7 Real world"), rel=["momentum", "gradient-descent"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l04_yt.py"))

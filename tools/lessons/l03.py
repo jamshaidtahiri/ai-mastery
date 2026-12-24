@@ -256,3 +256,6 @@ TERMS = [
  dict(id="gradient", name="Gradient", also="∇f, grad f", defn="The vector of all partial derivatives. It points in the steepest uphill direction, and its length is how steep.",
       phys="On a hill map, the steepest climb, crossing contour lines at right angles. Water flows along −∇f; a model learns by stepping along −∇ of its error.", first=(F + "#gradient", "Lesson 3 · 6 The gradient"), rel=["partial-derivative", "vector", "chain-rule"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l03_yt.py"))

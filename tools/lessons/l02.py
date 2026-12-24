@@ -319,3 +319,6 @@ TERMS = [
  dict(id="inverse", name="Inverse", also="A⁻¹, matrix inverse", defn="The matrix that undoes A, so A⁻¹A = I. Only some square matrices have one; a matrix that squashes the plane onto a line does not.",
       phys="Working backwards from totals to prices, as in solving 2 pencils + 1 eraser = 50 and 1 pencil + 3 erasers = 50.", first=(F + "#solve", "Lesson 2 · Solving equations"), rel=["identity-matrix", "matrix"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l02_yt.py"))
