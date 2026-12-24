@@ -59,7 +59,7 @@ S.append(dict(id="ours", toc="Our model", h2="Our experiment: making handwritten
   <p>Is what it makes any good? We asked two questions.</p>
   <ul>
    <li><b>Does it look like the digit asked for?</b> A separate digit reader, trained on real digits and right on about 98% of real test digits, read 500 generated digits (50 of each): it agreed with about 97% of them, in two runs with two different readers. The weakest were 9s and 1s.</li>
-   <li><b>Is it new, or a copy?</b> For each generated digit we found the closest training digit. The median distance was {R["nn_gen"]:.2f}; for real test digits, which the model never saw, it is {R["nn_test"]:.2f}. Not one generated digit was a near-copy. The model has learned what digits look like, not memorised the training set.</li>
+   <li><b>Is it new, or a copy?</b> For each generated digit we found the closest training digit. The median distance was {R["nn_gen"]:.2f}; for real test digits, which the model never saw, it is {R["nn_test"]:.2f}. Not one generated digit was a near-copy, which we define as closer than 1.0 to some training digit (straight-line distance over the 64 pixels, each from −1 to 1); no real test digit comes that close either. The model has learned what digits look like, not memorised the training set.</li>
   </ul>
   <p>One weakness shows up when you measure: digits of the same kind vary less among themselves than real ones do (an average spread of {R["nb"]["eps"]["spread"]:.2f} against {R["nb"]["real"]["spread"]:.2f}). The model plays safe. The <a href="{P38}">paper walk-through</a> tests the paper’s choice of predicting the noise against predicting the clean digit directly, and finds a trade-off between variety and copying.</p>
 '''))
@@ -91,7 +91,7 @@ S.append(dict(id="lab", toc="Making lab", h2="Try it: watch a digit appear", bod
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the cost of a thousand steps", body=f'''
   <ul>
    <li><b>Measured, size:</b> {R["weights"]:,} weights, {R["weights"] * 4 / 1e6:.2f} MB as 32-bit numbers.</li>
-   <li><b>Measured, time:</b> one digit takes 1,000 calls of the network, about 188 million multiply-adds. The lab’s plain JavaScript makes one in about {R["js_ms"]} ms in Node.js 22 on the course machine; NumPy in the notebook takes about the same for one digit, and makes ten at once in about half a second, because they share each step. A small board will be slower: time it there.</li>
+   <li><b>Measured, time:</b> one digit takes 1,000 calls of the network. Each call does about 188,000 multiply-adds (the four weight matrices; the 832 biases and the label table add no multiplications), so a digit costs about 188 million. The lab’s plain JavaScript makes one in about {R["js_ms"]} ms in Node.js 22 on the course machine; NumPy in the notebook takes about the same for one digit, and makes ten at once in about half a second, because they share each step. A small board will be slower: time it there.</li>
    <li><b>Steps × network:</b> the cost is the number of steps times the cost of one network call. A classifier answers in one call; a diffusion model needs a thousand. Methods that sample in far fewer steps exist; this lesson does not test them.</li>
    <li><b>Make the picture smaller:</b> latent diffusion (Rombach and others, 2021) runs the steps on a small compressed version of the picture made by a pretrained autoencoder, then decodes it once at the end. Every step gets cheaper. It is how the open image generators of today fit on ordinary hardware.</li>
   </ul>

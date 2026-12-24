@@ -25,7 +25,7 @@ bpw = lambda k: f"{8 * FL[k]['bytes'] / 800_000:.1f}"
 on_ms = [1000 * x for x in R["cache_on_s"]]; off_ms = [1000 * x for x in R["cache_off_s"]]
 bw = R["copy_GBps"][1:]
 
-ROWS = [("F32, the original", "f32"), ("F16", "f16"), ("Q8_0", "q8_0"), ("Q4_0", "q4_0"), ("Q4_K_M, asked for", "q4_k_m")]
+ROWS = [("F32, the original", "f32"), ("F16", "f16"), ("Q8_0", "q8_0"), ("Q4_0", "q4_0"), ("Q4_K_M asked for; got Q5_0, F16 and Q8_0", "q4_k_m")]
 TABLE = "".join(f'<tr><td>{lab}</td><td class="num">{mb(FL[k]["bytes"])}</td><td class="num">{bpw(k)}</td><td class="num">{FL[k]["loss"]:.4f}</td><td class="num">{rng(FL[k]["tg_ms"])}</td></tr>' for lab, k in ROWS)
 
 S = []
@@ -65,11 +65,11 @@ S.append(dict(id="blocks", toc="Block formats", h2="How GGUF stores weights in 8
 S.append(dict(id="ours", toc="Measured", h2="Our model in five file types", body=f'''
   <p>We quantised the F32 file with llama.cpp’s own quantiser and ran each result on the course machine (four cores of an Intel Xeon at 2.10 GHz). The loss is the cross-entropy on 20 fixed windows of unseen Shakespeare, each predicting 127 characters, so it is not the same figure as Lesson 32’s random batches.</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>file type</th><th>file size</th><th>bits a weight, overall</th><th>loss on unseen text</th><th>ms per new character</th></tr></thead><tbody>{TABLE}</tbody></table></div>
-  <p class="small">Five timing runs each. “Bits a weight” divides the whole file, metadata included, by the 800,000 weights.</p>
+  <p class="small">Five timing runs each. Asked for Q4_K_M, llama.cpp’s quantiser wrote no 4-bit K blocks at all: our 128-wide rows fell back to Q5_0 (582,000 weights), the 344-wide down matrices to F16 (176,000), and the embedding table and two value matrices went to Q8_0. “Bits a weight” divides the whole file, metadata included, by the 800,000 weights.</p>
   <ul>
-   <li><b>Size fell 4.5 times</b> from F32 to Q4_0, from {mb(FL["f32"]["bytes"])} to {mb(FL["q4_0"]["bytes"])}. It is not the full 7 times, because the F16 down matrices and the norms stay large.</li>
+   <li><b>Size fell {FL["f32"]["bytes"] / FL["q4_0"]["bytes"]:.2f} times</b> from F32 to Q4_0, from {FL["f32"]["bytes"]:,} to {FL["q4_0"]["bytes"]:,} bytes. It is not the full 7 times, because the F16 down matrices and the norms stay large.</li>
    <li><b>The loss hardly moved:</b> {FL["f32"]["loss"]:.4f} in F32 and {FL["q4_0"]["loss"]:.4f} in Q4_0. Q4_0’s greedy text changed after 32 characters, “countenance” instead of “court of the course”: same quality, a different path.</li>
-   <li><b>Speed did not change</b> on a model this small: every type wrote a character in about 0.25 to 0.42 ms. Section 8 explains why that changes for real models.</li>
+   <li><b>Speed did not change</b> on a model this small: every type wrote a character in {rng([v for k in FL for v in FL[k]["tg_ms"]])} ms. Section 8 explains why that changes for real models.</li>
   </ul>
 '''))
 
@@ -166,7 +166,7 @@ QUIZ = {
   ["A Q4_0 weight is stored as the number 3 with block scale 0.02. What is the weight?", ["0.06", "−0.10", "0.10", "−0.06"], 1, "Q4_0 subtracts 8 first: 0.02 × (3 − 8) = −0.10.",
    ["That forgets to subtract 8.", None, "The sign is negative: 3 − 8 = −5.", "That uses 3 − 5, not 3 − 8."]],
   ["In our measurements, what did Q4_0 change most compared with F32?", ["The loss on unseen text, by a lot", "The file size", "The speed per character", "The text written for every prompt"], 1, f"The file fell from {mb(FL['f32']['bytes'])} to {mb(FL['q4_0']['bytes'])}; the loss and the speed barely changed.",
-   [f"It went from {FL['f32']['loss']:.4f} to {FL['q4_0']['loss']:.4f}.", None, "Every type took about 0.25 to 0.42 ms a character.", "The greedy text changed only after 32 characters."]],
+   [f"It went from {FL['f32']['loss']:.4f} to {FL['q4_0']['loss']:.4f}.", None, f"Every type took {rng([v for k in FL for v in FL[k]['tg_ms']])} ms a character.", "The greedy text changed only after 32 characters."]],
   ["Why does a long prompt appear quickly while the answer arrives slowly?", ["The prompt is cached in advance", "Reading a prompt is batched; writing is one token at a time", "Answers are written by a larger and slower model", "The answer is checked by a grammar"], 1, "A batch of prompt positions shares each weight read; each new token needs a full pass of its own.",
    ["Nothing is cached before the prompt arrives.", None, "The same model reads and writes.", "Grammars add little time (Lesson 33)."]],
   ["A machine moves 20 GB/s and a model’s weights are 0.5 GB. At most about how many tokens a second can it write?", ["10", "40", "100", "1,000"], 1, "Each token reads every weight once: 20 ÷ 0.5 = 40 tokens a second at most.",
@@ -231,7 +231,7 @@ LESSON = dict(
     minutes=50, needs="needs Lessons 23 and 32",
     sections=S, route=ROUTE, quiz=QUIZ, js=[STEPSJS, LABJS],
     notebook="lesson-35-local-inference.ipynb",
-    nb_note="Sections 1 to 4 and 6 run in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. Section 5 runs llama.cpp itself and needs <code>pip install llama-cpp-python</code>, so run it in Colab or on your own computer. The two GGUF files sit in <code>data/</code>; Colab fetches them once.",
+    nb_note="Notebook sections 1 to 4 and 6 (its own numbering, not the page’s) run in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. Notebook section 5 runs llama.cpp itself and needs <code>pip install llama-cpp-python</code>, so run it in Colab or on your own computer. The two GGUF files sit in <code>data/</code>; Colab fetches them once.",
     nb_intro="Now take a GGUF file apart. The notebook reads the header, metadata and tensor table with nothing but Python’s struct module, decodes Q8_0 and Q4_0 blocks by hand, counts what the key-value cache saves and costs, and, with llama.cpp installed, times the cache for real.",
     keyterms=[("gguf", "GGUF"), ("kv-cache", "key-value cache"), ("block-quantisation", "block quantisation"), ("quantisation", "quantisation")],
     prev=("Lesson 34 · LoRA and QLoRA", "Fine-tune a model cheaply.", "../34-lora/"),

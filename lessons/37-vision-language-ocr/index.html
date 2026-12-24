@@ -81,7 +81,7 @@
    <tr><td>weights</td><td class="num">257,322</td><td>billions</td></tr>
   </tbody></table></div>
   <p>We first tried the plain ViT front end of Lesson 36: a linear projection of 8 × 8 patches. After 4,000 training steps it still got 66% of characters wrong and not one label right. With the two convolution layers in front, the same 4,000 steps got that down to 31%. With only 40,000 small pictures, the CNN’s built-in assumptions help, just as Lesson 36 found.</p>
-  <p>Then the long run: 16,000 steps, 27 minutes on four processor cores. On the 1,000 test pictures the reader gets <b>96.3%</b> of labels exactly right, with a <a href="../../glossary/#cer">character error rate</a> (CER) of 0.55%: the number of single-character fixes needed, divided by the number of characters.</p>
+  <p>Then the long run: 16,000 steps, 27 minutes on four processor cores. On the 1,000 test pictures the reader gets <b>96.3%</b> of labels exactly right, with a <a href="../../glossary/#cer">character error rate</a> (CER) of 0.55% (shown rounded to 0.5% in the table of section 5): the number of single-character fixes needed, divided by the number of characters.</p>
   <p>The language side helps where it can. Part labels, which follow a pattern it has learned, are read exactly 99.4% of the time; random codes, where no letter can be guessed from the others, 93.2%. The mistakes it does make are the ones a person makes: W read as V, a 6 read as S.</p>
 
  </div>
@@ -138,7 +138,7 @@
    <li><b>Classic OCR engines.</b> <a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a> (Apache-2.0) has used an LSTM line reader since version 4. It is small, fast, runs on a CPU and has no language model to make things up, but it expects clean printed text laid out in lines.</li>
    <li><b>Small open-weight VLMs.</b> The LLaVA recipe of this page, built with an open vision encoder and an open language model. They can read messy labels and answer questions about a page, but they need far more memory, and they can hallucinate.</li>
   </ul>
-  <p>When weights can be downloaded, this section will report, on the same test pictures and on the course machine: exact readings and CER on clean, new-font and noisy labels; what each writes on a blank and a pure-noise picture; time per label; and memory, at full precision and quantised as in <a href="../23-number-formats/">Lesson 23</a>. Until then, the notebook’s last section shows how to adapt our own reader to a new font.</p>
+  <p>When weights can be downloaded, this section will report, on the same test pictures and on the course machine: exact readings and CER on clean, new-font and noisy labels; what each writes on a blank and a pure-noise picture; time per label; and memory, at full precision and quantised as in <a href="../23-number-formats/">Lesson 23</a>. Until then, the notebook’s section 5, “Adapt the reader to a new font”, shows how to adapt our own reader: 300 steps on a font it had never seen took it from 82% to 93% exact, while the old practice pictures fell from 95% to 85%.</p>
 
  </div>
 </section>
@@ -200,7 +200,7 @@ jupyter lab lesson-37-vision-language-ocr.ipynb</code></pre></details>
   <div class="am-pager">
    <a href="cheatsheet/"><small>Revise</small><b>Lesson 37 cheat sheet</b><span>Everything on one printable page.</span></a>
    <a href="../36-vit/"><small>Before this</small><b>Lesson 36 · Vision Transformer</b><span>Pictures as sequences of patches.</span></a>
-   <div aria-disabled="true"><small>Coming next</small><b>Lesson 38 · Diffusion</b><span>Making pictures from noise.</span></div>
+   <a href="../38-diffusion/"><small>Next lesson</small><b>Lesson 38 · Diffusion</b><span>Making pictures from noise.</span></a>
   </div>
  </div>
 </section>

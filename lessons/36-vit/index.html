@@ -110,7 +110,7 @@
   <h2>5 · What the attention map tells you, and what it does not</h2>
 
   <p>An attention map is the easiest window into a ViT, and the easiest to over-read. It shows where the class token took information from in one layer, not why the answer is right, and earlier layers may have already moved that information between patches. Treat it as a hint about what the model used, then test the hint: cover those patches and see whether the answer changes.</p>
-  <p>The paper also looked at the learned <b>position</b> vectors. In its large models, neighbouring patches ended up with similar position vectors, and rows and columns showed up, so the model had learned the picture’s 2D layout from 1D numbering. Ours, trained on 1,078 digits, had not: the cosine similarity (Lesson 1) of neighbouring positions averages -0.014, the same as for patches four or more steps apart (0.010). Another sign of the same story: structure the CNN is given, the ViT must learn, and it needs data to do so.</p>
+  <p>The paper also looked at the learned <b>position</b> vectors. In its large models, neighbouring patches ended up with similar position vectors, and rows and columns showed up, so the model had learned the picture’s 2D layout from 1D numbering. Ours, trained on 1,078 digits, had not: the cosine similarity (Lesson 1) of neighbouring positions averages -0.014, and for patches four or more steps apart 0.010: both close to zero, so nearness made no difference. Another sign of the same story: structure the CNN is given, the ViT must learn, and it needs data to do so.</p>
   <div class="quiz" data-quiz="q2"></div>
 
  </div>
@@ -173,7 +173,7 @@ jupyter lab lesson-36-vit.ipynb</code></pre></details>
   <div class="am-pager">
    <a href="cheatsheet/"><small>Revise</small><b>Lesson 36 cheat sheet</b><span>Everything on one printable page.</span></a>
    <a href="../35-local-inference/"><small>Before this</small><b>Lesson 35 · Local inference</b><span>llama.cpp, GGUF and the KV cache.</span></a>
-   <div aria-disabled="true"><small>Coming next</small><b>Lesson 37 · Vision-language models</b><span>Pictures and pages into words.</span></div>
+   <a href="../37-vision-language-ocr/"><small>Next lesson</small><b>Lesson 37 · Vision-language models</b><span>Pictures and pages into words.</span></a>
   </div>
  </div>
 </section>

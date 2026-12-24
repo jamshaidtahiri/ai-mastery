@@ -55,7 +55,7 @@ S.append(dict(id="ours", toc="Our reader", h2="Our experiment: a tiny reader for
    <tr><td>weights</td><td class="num">{R["weights"]:,}</td><td>billions</td></tr>
   </tbody></table></div>
   <p>We first tried the plain ViT front end of Lesson 36: a linear projection of 8 × 8 patches. After 4,000 training steps it still got {pc(R["patch4k"]["cer"])} of characters wrong and not one label right. With the two convolution layers in front, the same 4,000 steps got that down to {pc(R["cnn4k"]["cer"])}. With only 40,000 small pictures, the CNN’s built-in assumptions help, just as Lesson 36 found.</p>
-  <p>Then the long run: 16,000 steps, {R["train_seconds"] // 60} minutes on four processor cores. On the 1,000 test pictures the reader gets <b>{pc(C["same"]["exact"], 1)}</b> of labels exactly right, with a <a href="{G}cer">character error rate</a> (CER) of {pc(C["same"]["cer"], 2)}: the number of single-character fixes needed, divided by the number of characters.</p>
+  <p>Then the long run: 16,000 steps, {R["train_seconds"] // 60} minutes on four processor cores. On the 1,000 test pictures the reader gets <b>{pc(C["same"]["exact"], 1)}</b> of labels exactly right, with a <a href="{G}cer">character error rate</a> (CER) of {pc(C["same"]["cer"], 2)} (shown rounded to {pc(C["same"]["cer"], 1)} in the table of section 5): the number of single-character fixes needed, divided by the number of characters.</p>
   <p>The language side helps where it can. Part labels, which follow a pattern it has learned, are read exactly {pc(C["labels"]["exact"], 1)} of the time; random codes, where no letter can be guessed from the others, {pc(C["codes"]["exact"], 1)}. The mistakes it does make are the ones a person makes: W read as V, a 6 read as S.</p>
 '''))
 
@@ -100,7 +100,7 @@ S.append(dict(id="real", toc="Real open models", h2="Real open models: what goes
    <li><b>Classic OCR engines.</b> <a href="https://github.com/tesseract-ocr/tesseract">Tesseract</a> (Apache-2.0) has used an LSTM line reader since version 4. It is small, fast, runs on a CPU and has no language model to make things up, but it expects clean printed text laid out in lines.</li>
    <li><b>Small open-weight VLMs.</b> The LLaVA recipe of this page, built with an open vision encoder and an open language model. They can read messy labels and answer questions about a page, but they need far more memory, and they can hallucinate.</li>
   </ul>
-  <p>When weights can be downloaded, this section will report, on the same test pictures and on the course machine: exact readings and CER on clean, new-font and noisy labels; what each writes on a blank and a pure-noise picture; time per label; and memory, at full precision and quantised as in <a href="{L23}">Lesson 23</a>. Until then, the notebook’s last section shows how to adapt our own reader to a new font.</p>
+  <p>When weights can be downloaded, this section will report, on the same test pictures and on the course machine: exact readings and CER on clean, new-font and noisy labels; what each writes on a blank and a pure-noise picture; time per label; and memory, at full precision and quantised as in <a href="{L23}">Lesson 23</a>. Until then, the notebook’s section 5, “Adapt the reader to a new font”, shows how to adapt our own reader: 300 steps on a font it had never seen took it from 82% to 93% exact, while the old practice pictures fell from 95% to 85%.</p>
 '''))
 
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: reading on a small device", body=f'''
