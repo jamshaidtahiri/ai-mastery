@@ -141,7 +141,7 @@
   "name": "Attention",
   "also": "attention mechanism",
   "defn": "A soft look-up: score each stored key against a query by dot product, turn the scores into weights with softmax, and return the weighted average of the stored values. It connects any two positions directly.",
-  "phys": "A query (2, 0) splits its attention 0.468, 0.063, 0.468 over three keys and returns (7.03, 2.97).",
+  "phys": "A query (2, 0) splits its attention 0.468, 0.063, 0.468 over three keys and returns (7.02, 2.98).",
   "first": [
    "../lessons/28-attention/#why",
    "Lesson 28 · 1 Why attention"

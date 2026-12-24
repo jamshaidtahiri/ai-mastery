@@ -163,4 +163,5 @@ Notebooks already in Drive that were corrected later in the repo. The list is pu
 
 | Lessons | Changed | What changed | Your answer |
 |---|---|---|---|
-| 28 | Dec 24 | causal self-attention example now divides scores by the square root of d, as the formula says (step 3 keeps 0.503, not 0.576) | not asked yet |
+| 28 | Dec 24 | causal self-attention example now divides scores by the square root of d, as the formula says (step 3 keeps 0.503, not 0.576), the worked example’s output reads (7.02, 2.98), and a note on the browser clock | not asked yet |
+| 30 | Dec 24 | a note that the browser clock counts in 0.1 ms steps | not asked yet |
