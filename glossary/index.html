@@ -7,12 +7,12 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=18">
+<link rel="stylesheet" href="../assets/site.css?v=19">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script defer src="../assets/site.js?v=18"></script>
+<script defer src="../assets/site.js?v=19"></script>
 <style>
 .wrap{max-width:980px;margin:0 auto;padding:0 var(--gut)}
 h1{margin:clamp(28px,5vw,56px) 0 12px}
@@ -42,6 +42,27 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
 .rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{display:inline-flex;align-items:center;min-height:32px;font-size:13px;padding:0 11px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--mute)}.chip:hover{border-color:var(--acc);color:var(--acc)}
 .empty{color:var(--sl)}
+/* night lab layer */
+h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.025em;font-size:clamp(40px,5vw,64px)}
+.fc{background:radial-gradient(600px 260px at 100% 0%,var(--acc-soft),transparent 70%),var(--panel);border-color:var(--panel-line)}
+.fc-card,.term{background:var(--panel);border-color:var(--panel-line)}
+.find{background:var(--bg)}
+.term:hover{border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
+.term h2 a:hover{color:var(--acc)}
+@media (min-width:1200px){
+ main.wrap{max-width:1480px;display:grid;grid-template-columns:360px minmax(0,1fr);column-gap:36px;align-items:start}
+ main.wrap>h1,main.wrap>.lede{grid-column:1/-1}
+ .gside{grid-column:1;position:sticky;top:calc(var(--top-h) + 18px);max-height:calc(100vh - var(--top-h) - 36px);overflow:auto;padding:0 4px 18px 0;scrollbar-width:thin}
+ .gside .fc{margin-bottom:16px}
+ .gside .fc-card{min-height:150px}
+ .gside .fc-term{font-size:32px}
+ .gside .find{position:static;border:0;padding:0;background:none}
+ .list,.empty{grid-column:2}
+ .list{display:block;columns:2;column-gap:16px;padding-top:0}
+ .term{break-inside:avoid;margin:0 0 16px}
+ .list>[id^="L-"]{display:block;scroll-margin-top:calc(var(--top-h) + 16px)}
+}
+@media print{h1{color:#000;background:none}.gside .fc{display:none}}
 </style>
 </head>
 <body>
@@ -50,6 +71,7 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
 <main class="wrap" id="main">
 <h1>Glossary</h1>
 <p class="lede">Every term the course introduces, with a plain definition, what it means in the real world, and the lesson where it first appears. It grows with each lesson. Type a word below to find it, or practise with the cards.</p>
+<div class="gside">
 <section class="fc" id="practise" aria-labelledby="fc-h" hidden>
  <div class="fc-head"><h2 id="fc-h">Practise the terms</h2><span class="am-pill hot" id="fc-n"></span></div>
  <div class="fc-card" id="fc-card" aria-live="polite">
@@ -63,6 +85,7 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <input id="q" type="search" placeholder="Filter terms, e.g. cosine, length, search" aria-label="Filter glossary terms">
  <nav class="az" aria-label="Jump to letter"><a href="#L-A">A</a><a href="#L-B">B</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-F">F</a><a href="#L-G">G</a><a href="#L-H">H</a><a href="#L-I">I</a><a href="#L-K">K</a><a href="#L-L">L</a><a href="#L-M">M</a><a href="#L-N">N</a><a href="#L-O">O</a><a href="#L-P">P</a><a href="#L-Q">Q</a><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a></nav>
  <span class="count" id="count" aria-live="polite"></span>
+</div>
 </div>
 <div class="list" id="list">
 <article class="term" id="a-star" data-text="a* a-star search best-first search that takes the state with the lowest f = g + h off the frontier: cost so far plus estimated cost still to go. with an admissible heuristic it returns a cheapest path. the 9-minute drone route found without ever looking beyond the market.">

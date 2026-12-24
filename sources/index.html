@@ -7,12 +7,12 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=18">
+<link rel="stylesheet" href="../assets/site.css?v=19">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script defer src="../assets/site.js?v=18"></script>
+<script defer src="../assets/site.js?v=19"></script>
 <meta name="description" content="The core books, papers and free open sources behind the course From the dot product to Agentic AI, mapped chapter by chapter to the thirteen stages, with the open-tools swap for each.">
 <style>
 .wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -32,12 +32,12 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
 .sp .a{display:none}
 .sp .st{font:700 10.5px var(--f-body);background:rgb(0 0 0/.22);border-radius:999px;padding:2px 5px;white-space:normal;text-align:center;line-height:1.15;max-width:46px;overflow:hidden}
 .sp.paper .st{max-width:32px;font-size:9.5px;white-space:normal;text-align:center;line-height:1.15;padding:2px 3px}
-.c0{background:#0b4f8a}.c1{background:#c1121f}.c2{background:#10131a}.c3{background:#3d6b4f}
-.c2{background:light-dark(#10131a,#2c3440)}
-.sp.paper{background:light-dark(#e9edf2,#2b333e);color:var(--ink);box-shadow:inset -4px 0 0 rgb(0 0 0/.08)}
+:root{--sp0:#0a4fd6;--sp1:#c4155c;--sp2:#6d3fe0;--sp3:#0f766e}
+.c0{background:var(--sp0)}.c1{background:var(--sp1)}.c2{background:var(--sp2)}.c3{background:var(--sp3)}
+.sp.paper{background:var(--bg3);color:var(--ink);box-shadow:inset -4px 0 0 rgb(0 0 0/.08)}
 .sp.paper .st{background:var(--bg)}
 .shelfnote{font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0}
-.shelfnote .li{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}.shelfnote .k{display:inline-block;width:10px;height:16px;border-radius:2px;background:#0b4f8a;margin-left:6px}.shelfnote .k.paper{background:light-dark(#e9edf2,#2b333e);border:1px solid var(--line2)}
+.shelfnote .li{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}.shelfnote .k{display:inline-block;width:10px;height:16px;border-radius:2px;background:var(--sp0);margin-left:6px}.shelfnote .k.paper{background:var(--bg3);border:1px solid var(--line2)}
 .sc:target{background:var(--hot-soft);border-radius:var(--r);padding-inline:14px}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
 .jump a{display:grid;place-items:center;min-width:42px;min-height:42px;border:1px solid var(--line);border-radius:999px;font-weight:600;text-decoration:none;color:var(--ink)}
@@ -62,6 +62,19 @@ h2.sec{font-size:24px;margin:34px 0 12px}
 .sw{margin:0;font-size:15px;max-width:76ch}
 .now{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--hot);border-radius:12px;padding:14px 18px;margin:0 0 18px;max-width:74ch}.now p{margin:0}.now-k{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--hot);margin-bottom:4px!important}
 @media (max-width:640px){.shelf{overflow:visible;padding:16px 12px 12px}.shelf .row{flex-wrap:wrap;min-width:0;border-bottom:0;row-gap:14px;padding:0}.sp{box-shadow:inset -6px 0 0 rgb(0 0 0/.14),0 6px 0 -1px var(--line2)}}
+/* night lab layer */
+h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.025em;font-size:clamp(40px,5vw,64px)}
+.shelf{background:var(--panel);border-color:var(--panel-line)}
+.st,.now{background:var(--panel);border-color:var(--panel-line)}
+.st:hover{border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
+.num{background:var(--grad);color:var(--on-acc)}
+@media (min-width:1200px){
+ main.wrap{max-width:1360px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}
+ main.wrap>*{grid-column:1/-1}
+ main.wrap>.st,main.wrap>.sc{grid-column:auto}
+ main.wrap>.sc{padding-inline:4px}
+}
+@media print{h1{color:#000;background:none}}
 </style>
 </head>
 <body>

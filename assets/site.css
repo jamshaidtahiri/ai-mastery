@@ -322,3 +322,8 @@ kbd{font:600 12px var(--f-mono);padding:2px 7px;border-radius:6px;border:1px sol
 }
 
 @media print{.am-side,.am-tools,.am-pal{display:none!important}.am-rise{opacity:1!important;transform:none!important}body::before{display:none}main,.am-foot{margin:0!important}}
+
+/* night lab: shared bits for page-local buttons and print */
+.btn.p{background:var(--grad);border-color:transparent;color:var(--on-acc);box-shadow:0 6px 24px color-mix(in srgb,var(--acc) 30%,transparent)}
+.btn.p:hover{filter:brightness(1.08)}
+@media print{:root,:root[data-theme]{color-scheme:light!important}.btn.p{background:#fff;color:#000;box-shadow:none;border-color:#000}}

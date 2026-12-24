@@ -121,7 +121,8 @@ function tools(){
  box.innerHTML=`<button type="button" class="am-search" aria-haspopup="dialog">${ICON.search}<span>Search lessons and words</span><kbd>/</kbd></button><button type="button" class="am-theme"></button>`;
  const brand=top.querySelector('.am-brand');brand.after(box);
  const tb=box.querySelector('.am-theme');
- const paint=()=>{const t=doc.dataset.theme||'dark';tb.innerHTML=t==='dark'?ICON.sun:ICON.moon;tb.setAttribute('aria-label',t==='dark'?'Switch to the light theme':'Switch to the dark theme');tb.title=tb.getAttribute('aria-label')};
+ try{const q=new URLSearchParams(location.search).get('theme');if(q==='light'||q==='dark')doc.dataset.theme=q}catch(e){}
+ const paint=()=>{const t=doc.dataset.theme||'dark';document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=t==='dark'?'#070a12':'#f7f9fc');tb.innerHTML=t==='dark'?ICON.sun:ICON.moon;tb.setAttribute('aria-label',t==='dark'?'Switch to the light theme':'Switch to the dark theme');tb.title=tb.getAttribute('aria-label')};
  tb.addEventListener('click',()=>{const t=(doc.dataset.theme||'dark')==='dark'?'light':'dark';doc.dataset.theme=t;try{localStorage.setItem('am.theme',t)}catch(e){}paint()});
  paint();
  box.querySelector('.am-search').addEventListener('click',palette);

@@ -7,12 +7,12 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=18">
+<link rel="stylesheet" href="../assets/site.css?v=19">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script defer src="../assets/site.js?v=18"></script>
+<script defer src="../assets/site.js?v=19"></script>
 <style>
 a{color:inherit}
 .scroll{overflow-x:auto}
@@ -100,6 +100,20 @@ ol.thread{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:
 .tlist button.done{border-color:var(--ink);font-weight:650}.tlist button.next{border-style:dashed}.tlist button.thr{background:var(--hot-soft);border-color:var(--hot)}
 .tlist button[aria-current]{background:var(--hot);color:var(--on-hot);border-color:var(--hot)}
 @media (max-width:760px){.tlist{display:block}.mapbox{display:none}.mapbox.on{display:block}.mapbox.on #map{min-width:1150px}}
+/* night lab layer */
+header h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.025em;font-size:clamp(40px,5vw,64px)}
+.mapbox,aside{background:var(--panel);border-color:var(--panel-line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+aside{box-shadow:var(--glow)}
+.tg[aria-pressed=true]{background:var(--grad);color:var(--on-acc);border-color:transparent}
+.go{background:var(--grad);color:var(--on-acc)}
+.ring .big{font-family:var(--f-mono);font-weight:600}
+@media (min-width:1200px){
+ .wrap{max-width:1640px}
+ main .wrap{grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+ header .wrap{grid-template-columns:minmax(0,1fr) 320px}
+ #map{min-width:0}
+}
+@media print{header h1{color:#000;background:none}}
 </style>
 </head>
 <body>
