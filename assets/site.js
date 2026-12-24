@@ -55,6 +55,9 @@ function lesson(){
 function home(){
  const c=document.getElementById('am-continue');if(!c)return;
  const d=load(),last=d.last;if(!last||!last.page)return;
+ /* open only the stage of the lesson last read (D5) */
+ const nm=u=>String(u).replace(/index\.html$/,'').replace(/\/$/,''),a=[...document.querySelectorAll('details.ls a')].find(x=>nm(x.getAttribute('href'))===nm(last.page));
+ if(a&&!location.hash){document.querySelectorAll('details.ls').forEach(x=>x.open=false);a.closest('details.ls').open=true}
  c.href=root.href+last.page+(last.sec?'#'+last.sec:'');
  c.querySelector('[data-k=title]').textContent=last.title;
  c.querySelector('[data-k=sec]').textContent=last.secTitle?'You were at: '+last.secTitle:'Pick up where you stopped';
@@ -69,10 +72,44 @@ function home(){
 /* open a folded part (details) when a link points into it */
 function folds(){
  const open=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const t=document.getElementById(h);if(!t)return;
-  const d=t.closest('details')||t.querySelector('details.gf');if(d&&!d.open){d.open=true;requestAnimationFrame(()=>t.scrollIntoView())}};
+  const d=t.closest('details')||t.querySelector('details.gf,details.ls');if(d&&!d.open){d.open=true;requestAnimationFrame(()=>t.scrollIntoView())}};
  addEventListener('hashchange',open);open();
 }
 
-const go=()=>{menu();folds();lesson();home()};
+/* offline use (D4): register the service worker, say on each page whether it is
+   saved on this device, and let the home page save a whole stage */
+const PAGES='am-pages';
+const pkey=u=>{const x=new URL(u,location.href);x.search='';x.hash='';if(x.pathname.endsWith('/index.html'))x.pathname=x.pathname.slice(0,-10);return x.href};
+function offline(){
+ if(!('serviceWorker' in navigator)||!('caches' in window)||location.protocol!=='https:'&&location.hostname!=='localhost')return;
+ navigator.serviceWorker.register(root.href+'sw.js').catch(()=>{});
+ const foot=document.querySelector('.am-foot .am-wrap');
+ if(foot&&!document.getElementById('am-off')){
+  const p=document.createElement('p');p.id='am-off';p.className='am-off';foot.appendChild(p);
+  const say=async()=>{const hit=await caches.open(PAGES).then(c=>c.match(pkey(location.href))).catch(()=>null);
+   p.textContent=hit?'Saved on this device: this page opens without internet.':'Not saved on this device yet.';
+   p.classList.toggle('ok',!!hit)};
+  say();
+  /* the first visit comes before the worker is running, so save this page directly */
+  navigator.serviceWorker.ready.then(async()=>{const c=await caches.open(PAGES),k=pkey(location.href);
+   if(navigator.onLine&&!(await c.match(k))){try{const r=await fetch(k);if(r.ok)await c.put(k,r)}catch(_){}}say()}).catch(()=>{});
+ }
+ if(!navigator.onLine){const b=document.createElement('div');b.className='am-offbar';b.setAttribute('role','status');b.textContent='You are offline. This is the copy saved on this device; the notebook lab, Colab and outside links need internet.';document.body.prepend(b)}
+ document.querySelectorAll('.am-savep').forEach(async box=>{
+  const det=box.closest('details.ls'),btn=box.querySelector('.am-save'),out=box.querySelector('.am-saved');box.hidden=false;
+  const urls=()=>[...new Set([...det.querySelectorAll('.lessons a')].map(a=>pkey(a.href)))];
+  const check=async()=>{const c=await caches.open(PAGES);let n=0;const us=urls();for(const u of us)if(await c.match(u))n++;return[n,us.length]};
+  const show=([n,t])=>{out.textContent=n===t?'All '+t+' pages of this stage are saved on this device.':n?n+' of '+t+' pages saved.':'';btn.textContent=n===t?'Save again (updates the copies)':'Save this stage for offline'};
+  show(await check());
+  btn.addEventListener('click',async()=>{
+   if(!navigator.onLine){out.textContent='Connect to the internet to save this stage.';return}
+   btn.disabled=true;const c=await caches.open(PAGES),us=urls();let n=0,bad=0;
+   for(const u of us){out.textContent='Saving '+(n+1)+' of '+us.length+'…';try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){await c.put(u,r);n++}else bad++}catch(_){bad++}}
+   btn.disabled=false;show(await check());if(bad)out.textContent+=' '+bad+' could not be saved; try again with a steady connection.';
+  });
+ });
+}
+
+const go=()=>{menu();folds();lesson();home();offline()};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();
 }

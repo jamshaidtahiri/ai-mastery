@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Concept map · From the dot product to Agentic AI</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=15">
+<link rel="stylesheet" href="../assets/site.css?v=16">
 <script>document.documentElement.classList.add("js")</script>
-<script defer src="../assets/site.js?v=15"></script>
+<script defer src="../assets/site.js?v=16"></script>
 <style>
 a{color:inherit}
 .scroll{overflow-x:auto}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
 header{padding:clamp(28px,5vw,56px) 0 22px}
-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:end}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:center}
 h1{margin:0 0 12px}
 header p{margin:0;color:var(--sl);max-width:62ch}
 .ring{margin:0;width:min(100%,300px);justify-self:end;text-align:center}
@@ -135,11 +137,6 @@ ol.thread{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:
 <ol class="thread" id="thread"></ol>
 </div></section>
 
-<section><div class="wrap">
-<h2>Progress by stage</h2>
-<p>Each bar fills as new lessons are added.</p>
-<div class="rows" id="rows"></div>
-</div></section>
 
 <footer class="am-foot"><div class="am-wrap"><span>Part of the course From the dot product to Agentic AI. Nodes with a link open their lesson; the map fills in as lessons are added.</span><nav aria-label="Footer"><a href="../">Home</a><a href="../concept-map/">Concept map</a><a href="../glossary/">Glossary</a><a href="../sources/">Sources</a><a href="../lab/notebooks/index.html?path=lesson-01-vectors.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
 
@@ -294,7 +291,7 @@ addEventListener('hashchange',fromHash);
 const tt=document.getElementById('tt');
 tt.addEventListener('click',()=>{const on=tt.getAttribute('aria-pressed')!=='true';tt.setAttribute('aria-pressed',on);tt.textContent=on?'Red thread on':'Red thread off';svg.classList.toggle('nothread',!on)});
 document.getElementById('thread').innerHTML=THREAD.map(([id,t])=>`<li class="step"><button data-go="${id}">${esc(name(id))}</button><p>${esc(t)}</p></li>`).join('');
-document.getElementById('rows').innerHTML=STAGES.map((s,i)=>{const ns=N.filter(n=>n[1]===i+1),dn=ns.filter(n=>n[4]==='done').length,first=ns.find(n=>TH.has(n[0]))||ns[0];return`<div class="row"><button data-go="${first[0]}">${i+1}. ${esc(s[2])}</button><div class="bar"><i style="width:${dn/ns.length*100}%"></i></div><small>${dn} of ${ns.length}</small></div>`}).join('');
+if(document.getElementById('rows'))document.getElementById('rows').innerHTML=STAGES.map((s,i)=>{const ns=N.filter(n=>n[1]===i+1),dn=ns.filter(n=>n[4]==='done').length,first=ns.find(n=>TH.has(n[0]))||ns[0];return`<div class="row"><button data-go="${first[0]}">${i+1}. ${esc(s[2])}</button><div class="bar"><i style="width:${dn/ns.length*100}%"></i></div><small>${dn} of ${ns.length}</small></div>`}).join('');
 addEventListener('claude:export',e=>e.detail.setRows('#map',Object.values(by).map(o=>({Stage:`${o.s}. ${STAGES[o.s-1][2]}`,Topic:name(o.id),Status:ST[o.st],'On the thread':TH.has(o.id)?'yes':'',Description:o.d,'Builds on':o.ins.map(name).join(', '),'Leads to':o.outs.map(name).join(', '),Link:o.href}))));
 fromHash();
 

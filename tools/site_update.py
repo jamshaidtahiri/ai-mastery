@@ -93,27 +93,25 @@ for s in range(1, 14):
     art = re.sub(r'<p class="meta">.*?</p>', f'<p class="meta">{meta}</p>', art, count=1, flags=re.S)
     lis = "".join(f'<li><a href="lessons/{l[1]}/"><b>Lesson {l[0]:02d}:</b> {html.escape(l[2])}</a> <a class="cs" href="lessons/{l[1]}/cheatsheet/">cheat sheet</a>'
                   f'<span>{blurbs.get(str(l[0]), "")}</span></li>' for l in ls)
+    art = re.sub(r'\n <details class="ls".*?</details>', "", art, flags=re.S)
     art = re.sub(r'\n <ul class="lessons">.*?</ul>', "", art, flags=re.S)
     if lis:
-        art = art.replace("</header>", f'</header>\n <ul class="lessons">{lis}</ul>', 1)
+        # D5: lesson lists fold to one line; stage 1 is open for a new learner, and
+        # assets/site.js opens the stage of the lesson the learner last read instead
+        art = art.replace("</header>", f'</header>\n <details class="ls" id="ls-{s}"{" open" if s == 1 else ""}><summary>{len(ls)} lesson{"s" if len(ls) != 1 else ""}</summary><ul class="lessons">{lis}</ul><p class="am-savep" hidden><button type="button" class="am-save" data-stage="{s}">Save this stage for offline</button> <span class="am-saved" aria-live="polite"></span></p></details>', 1)
     def chip(m):
         t = m.group(2)
         cls = "done" if t in done else "next" if t in nexts else ""
         return f'<a class="chip {cls}" href="concept-map/#{t}">'
     art = re.sub(r'<a class="chip ([a-z]*)" href="concept-map/#([a-z]+)">', chip, art)
     h = h[:i] + art + h[j:]
-if live:
-    last = live[-1]
-    h = re.sub(r'<div><b>Lesson \d+</b><span>ready now:.*?</span></div>',
-               f'<div><b>{nl} lesson{"s" if nl != 1 else ""}</b><span>ready now, up to {html.escape(lc(last[2]))}</span></div>', h, flags=re.S)
-    h = re.sub(r'<div><b>\d+ lessons?</b><span>ready now.*?</span></div>',
-               f'<div><b>{nl} lesson{"s" if nl != 1 else ""}</b><span>ready now, up to {html.escape(lc(last[2]))}</span></div>', h, flags=re.S)
-if upcoming:
-    h = re.sub(r'<div><b>Next</b><span>.*?</span></div>', f'<div><b>Next</b><span>Lesson {upcoming[0]} · {html.escape(lc(upcoming[2]))}</span></div>', h, flags=re.S)
+# D7: the facts row under the home heading was dropped, so nothing else to update here
 open(hp, "w").write(h)
 
 if len(sys.argv) > 1:
     md = subprocess.check_output([sys.executable, os.path.join(HERE, "plan_md.py")]).decode()
     open(sys.argv[1], "w").write(md)
 print(f"site: {nl} lessons live, {ndone} of {tot} topics done; next: {upcoming[0] if upcoming else 'none'}")
-import subprocess as _sp; _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "review_bank.py")], check=True)
+import subprocess as _sp
+for _t in ("review_bank.py", "pwa_head.py"):
+    _sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), _t)], check=True)

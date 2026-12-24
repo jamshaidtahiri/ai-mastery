@@ -200,3 +200,10 @@ a.am-continue:hover{border-color:var(--line2)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{.am-top,.am-toc,.am-foot,.skip,.am-continue,.am-pager{display:none!important}body{background:#fff;color:#000}}
 [hidden]{display:none!important}
+
+/* offline status (D4) */
+.am-off{flex-basis:100%;margin:0;font-size:13.5px;color:var(--mute)}.am-off.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px}
+.am-offbar{background:var(--ink);color:var(--bg);font-size:14px;padding:10px var(--gut);text-align:center}
+.am-savep{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;color:var(--mute)}
+.am-save{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:600 14px var(--f-body);cursor:pointer}
+.am-save:hover{border-color:var(--ink)}.am-save:disabled{opacity:.6;cursor:progress}
