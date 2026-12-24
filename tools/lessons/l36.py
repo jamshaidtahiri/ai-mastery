@@ -126,7 +126,7 @@ QUIZ = {
    ["Attention works on projected tokens.", None, "That reads the class token.", "Positions are learned, not read from pixels."]],
   ["Why does a ViT need position vectors?", ["To make the model larger", "Attention ignores order, so a shuffled picture would look the same", "To store the colour and brightness of each patch, which the pixels cannot carry", "Because patches overlap"], 1, "Without positions, the set of patches has no layout; attention treats them as a bag.",
    ["Size is not the point.", None, "Colour is in the patch itself.", "ViT patches do not overlap."]],
-  ["With 107 training digits, how did our ViT compare with the CNN?", ["About the same, within a point or two either way", "Far behind, by about 18 points", "Far ahead", "It could not train at all"], 1, f"CNN {pc(FR['cnn_0.1'])}, ViT {pc(FR['vit2_0.1'])} over three seeds.",
+  ["With 107 training digits, how did our ViT compare with the CNN?", ["About the same, within a point or two either way", f"Far behind, by about {gap(0.1):.0f} points", "Far ahead", "It could not train at all"], 1, f"CNN {pc(FR['cnn_0.1'])}, ViT {pc(FR['vit2_0.1'])} over three seeds.",
    ["The gap was large at this size.", None, "The CNN won clearly.", "It trained, just less well."]],
   ["What does “less inductive bias” mean for a ViT?", ["It is less accurate everywhere", "Fewer assumptions about images are built in", "It has fewer weights than a CNN of the same accuracy", "It cannot see local detail"], 1, "Nothing in its design says nearby pixels belong together; it must learn that from data.",
    ["With enough data it wins.", None, "Ours has ten times the CNN’s weights.", "It can learn local detail, with data."]],
