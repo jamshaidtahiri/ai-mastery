@@ -356,7 +356,8 @@ function one(){const p=drawBars(cur),i=pick(p),c=LM.chars[i];$('lout').textConte
 async function write(n){if(busy)return;busy=true;$('lwrite').disabled=true;for(let k=0;k<n;k++){one();if(k%8===7){drawBars(cur);await new Promise(r=>setTimeout(r,0))}}drawBars(cur);busy=false;$('lwrite').disabled=false}
 ['ltemp','ltopp'].forEach(id=>$(id).oninput=()=>{$(id+'o').textContent=(+$(id).value).toFixed(id==='ltopp'?2:1);if(cur)drawBars(cur)});
 $('lprompt').onchange=restart;$('lclear').onclick=restart;$('lstep').onclick=()=>{if(LM&&!busy){one();drawBars(cur)}};$('lwrite').onclick=()=>write(240);
-CLM.load('charlm.bin').then(m=>{LM=m;$('lwrite').disabled=false;$('lwrite').textContent='Write 240 characters';$('lstep').disabled=false;restart()}).catch(()=>{$('lwrite').textContent='The model did not load';});
+setTimeout(()=>{if(!LM&&!$('lres').textContent)$('lres').textContent='Still loading the 808 KB weight file…'},8000);
+CLM.load('charlm.bin').then(m=>{LM=m;$('lwrite').disabled=false;$('lwrite').textContent='Write 240 characters';$('lstep').disabled=false;restart()}).catch(e=>{$('lwrite').textContent='The model did not load';$('lres').textContent='The weight file could not be read ('+(e&&e.message||e)+'). Reload the page to try again.'});
 
 }
 </script>
