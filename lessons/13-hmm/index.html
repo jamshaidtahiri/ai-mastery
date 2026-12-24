@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 13 · Hidden Markov models · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="13-hmm" data-title="Lesson 13 · Hidden Markov models">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-13-hmm.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-2">Stage 2 · Classical machine learning and probabilistic models</a></li><li aria-current="page">Lesson 13</li></ol>
+  <h1>Hidden Markov models: filtering and Viterbi</h1>
+  <p class="lede">Is it windy up there? The drone cannot feel the wind, only its battery working harder. You will model a hidden state that changes minute by minute, track it live with predict-and-update, and find the single most likely story with Viterbi.</p>
+  <p class="lmeta">Stage 2 · Lesson 13 · about 45 minutes · needs Lesson 12</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#hidden">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#hidden">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-13-hmm.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">7 sections</span></div><ol>
+<li data-secs="hidden markov hmm"><span class="rt-n">1</span><div><a href="#hidden">The idea</a><small>Sections 1–3 · a hidden state, Markov chains, the full model</small><span class="rt-c"></span></div></li><li data-secs="filter lab"><span class="rt-n">2</span><div><a href="#filter">Track it</a><small>Sections 4–5 · filtering by hand, then the lab</small><span class="rt-c"></span></div></li><li data-secs="viterbi"><span class="rt-n">3</span><div><a href="#viterbi">Explain it</a><small>Section 6 · the single best path</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 7, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#hidden">1 A hidden state</a></li><li><a href="#markov">2 Markov chains</a></li><li><a href="#hmm">3 Adding clues</a></li><li><a href="#filter">4 Filtering</a></li><li><a href="#lab">5 The HMM lab</a></li><li><a href="#viterbi">6 The best path</a></li><li><a href="#meaning">7 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="hidden">
+ <div class="wrap">
+  <h2>1 · Something you cannot see, changing over time</h2>
+
+  <p>A drone hovers for a survey. Up at 60 metres the air is either <b>calm</b> or <b>windy</b>, and the drone has no wind sensor. What it can see, every minute, is how hard the battery is working: the draw is <b>normal</b> or <b>high</b>. Fighting wind makes high draw likely, but a quick climb can cause it on a calm minute too.</p>
+  <p>So the thing we care about is hidden, it changes over time, and we only get noisy clues. That is the job of a <a href="../../glossary/#hidden-markov-model">hidden Markov model</a> (HMM): a Bayesian network from <a href="../12-bayesian-networks/#graph">Lesson 12</a> repeated once per time step.</p>
+ </div>
+</section>
+<section class="band" id="markov">
+ <div class="wrap">
+  <h2>2 · First, the weather alone: a Markov chain</h2>
+
+  <p>Wind does not flip at random every minute; it tends to stay as it is. Write the chances of the next minute given this one as a <a href="../../glossary/#transition-matrix">transition matrix</a>:</p>
+  <div class="scroll-x"><table class="wtab" style="max-width:420px"><thead><tr><th>now ↓ · next →</th><th>calm</th><th>windy</th></tr></thead><tbody>
+   <tr><th>calm</th><td>0.8</td><td>0.2</td></tr><tr><th>windy</th><td>0.3</td><td>0.7</td></tr></tbody></table></div>
+  <p>Each row adds to 1. The model assumes the next minute depends only on this minute, not on how we got here. That assumption, “the present is all you need”, is the <a href="../../glossary/#markov-property">Markov property</a>. It is what keeps the maths small.</p>
+  <p>Run this chain for a long time and the share of windy minutes settles at 0.2 ÷ (0.2 + 0.3) = <b>0.4</b>, whatever it started at: the flow from calm to windy (0.6 × 0.2 = 0.12) then equals the flow back (0.4 × 0.3 = 0.12). We start the drone from that long-run mix: 0.6 calm, 0.4 windy.</p>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band plane" id="hmm">
+ <div class="wrap">
+  <h2>3 · Adding the clues: the full HMM</h2>
+
+  <p>Each minute’s hidden state produces a reading, with an <a href="../../glossary/#emission-probability">emission probability</a>:</p>
+  <div class="scroll-x"><table class="wtab" style="max-width:420px"><thead><tr><th>state ↓ · reading →</th><th>normal</th><th>high</th></tr></thead><tbody>
+   <tr><th>calm</th><td>0.8</td><td>0.2</td></tr><tr><th>windy</th><td>0.3</td><td>0.7</td></tr></tbody></table></div>
+  <p>Three tables are the whole model: the start chances, the transitions and the emissions. Drawn as a network, hidden states form a chain from left to right, and each one has an arrow down to its own reading. Three questions can then be answered:</p>
+  <div class="ex">
+   <div><h3><a href="../../glossary/#filtering">Filtering</a></h3><p>Given the readings so far, how likely is wind right now? Needed live, in flight.</p></div>
+   <div><h3>Smoothing</h3><p>After the flight, how likely was wind at minute 4, using the readings before and after it?</p></div>
+   <div><h3>Most likely path</h3><p>Which single sequence of calm and windy best explains all the readings? Found with the <a href="../../glossary/#viterbi">Viterbi algorithm</a>.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band" id="filter">
+ <div class="wrap">
+  <h2>4 · Filtering: predict, then update</h2>
+
+  <p>Filtering repeats two moves every minute. Predict: push the belief one step forward with the transition table. Update: weigh each state by how well it explains the new reading, which is <a href="../05-probability/#bayes">Bayes’ rule</a> again, then rescale. This loop is the <a href="../../glossary/#forward-algorithm">forward algorithm</a>.</p>
+  <div class="stepper" id="fwsteps"><h3>Worked example: filtering the first three minutes</h3><p>Readings so far: normal, high, high. Each minute: predict with the transitions, update with the reading (Bayes’ rule), rescale to add to 1. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 220" role="img" aria-label="Step-through of the forward algorithm for three minutes"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <h3>Now the same thing as a formula</h3>
+  <div class="eq">belief<sub>t</sub>(s) ∝ P(reading<sub>t</sub> | s) × Σ<sub>s′</sub> belief<sub>t−1</sub>(s′) × P(s | s′)</div>
+  <p>The sum is the prediction, the first factor is the update, and “∝” means rescale so the two chances add to 1. Each minute costs a handful of multiplications however long the flight has been: that is why the same loop runs on tiny flight controllers.</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>5 · Try it: change the readings</h2>
+
+  <p>Six minutes of battery readings. Tap a minute to switch its reading between normal and high. The bars show the chance of wind at each minute, filtered (using readings up to then) and smoothed (using all six). The dots along the bottom are the single most likely path.</p>
+  <div class="lab2">
+   <svg id="hm" class="fig2" viewBox="0 0 380 260" role="img" aria-label="Chance of wind for each of six minutes, filtered and smoothed, with the most likely path"></svg>
+   <div>
+    <div class="btns" id="hmbtn" role="group" aria-label="Battery reading each minute"></div>
+    <div class="res" id="hmres" aria-live="polite"></div>
+    <p class="small">Solid bars: filtered. Pale bars: smoothed. Dot row: Viterbi path (filled = windy).</p>
+   </div>
+  </div>
+  <p>With the starting readings, look at minute 4. Its reading is normal, and the filtered chance of wind drops to 0.35. But the most likely path says windy at minute 4. Not a contradiction: the windy minutes on both sides make a short calm gap less likely than one quiet windy minute, because calm and windy both tend to last. Smoothing agrees: using all six readings, the chance of wind at minute 4 is 0.55.</p>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band" id="viterbi">
+ <div class="wrap">
+  <h2>6 · The single best path: Viterbi</h2>
+
+  <p>There are 2⁶ = 64 possible calm-windy sequences for six minutes, and 2¹⁰⁰ for a hundred, far too many to try. Viterbi keeps, for each state at each minute, only the best path that ends there, and the score of that path:</p>
+  <div class="eq">best<sub>t</sub>(s) = P(reading<sub>t</sub> | s) × max<sub>s′</sub> [ best<sub>t−1</sub>(s′) × P(s | s′) ]</div>
+  <p>It is the forward algorithm with the sum replaced by a max, plus a note of which s′ won. At the end, follow those notes backwards. For our readings it gives calm, windy, windy, windy, windy, windy, the same answer as checking all 64 paths, in 6 × 4 steps instead of 64 × 6. Reusing the best partial answer like this is called dynamic programming; it returns in Stage 3 search and in the speech decoders of Stage 5.</p>
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>7 · Where HMMs and their cousins work every day</h2>
+
+  <div class="ex">
+   <div><h3>Speech recognition</h3><p>For decades, recognisers used HMMs: hidden sounds, seen through noisy audio frames, decoded with Viterbi. Modern ones use neural networks (Stage 5) but the same decoding idea remains.</p></div>
+   <div><h3>Tagging words</h3><p>Hidden part of speech (noun, verb), seen word: an HMM tagger with Viterbi, as in the reading beside this lesson.</p></div>
+   <div><h3>Tracking with GPS</h3><p>When the hidden state is a position that varies smoothly, the same predict-update loop with bell curves is the Kalman filter, the heart of drone navigation in Stage 8.</p></div>
+   <div><h3>Machine health</h3><p>Hidden wear states (fine, worn, failing) seen through vibration readings: filtering gives a live chance of “worn”.</p></div>
+   <div><h3>Gene and protein analysis</h3><p>Hidden regions of a DNA sequence, seen as letters: profile HMMs find genes and related proteins.</p></div>
+  </div>
+  <p>When the tables are unknown, an algorithm called Baum–Welch learns them from the readings alone, by alternating between smoothing and re-counting, much as k-means alternates between assigning and moving in Lesson 11.</p>
+ </div>
+</section>
+<section class="band" id="cost">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Why the forward algorithm is fast</h2></summary>
+  <p>The chance of a set of readings is a sum over every hidden path: kⁿ paths for k states and n minutes. Adding them one by one is hopeless for long sequences. The forward algorithm notices that every path through state s at minute t shares the same past, so it adds those up once and carries one number per state forward. The cost becomes about n × k² multiplications: for 2 states and 100 minutes, 400 instead of 2¹⁰⁰ ≈ 10³⁰.</p>
+  <p>In practice the beliefs are rescaled every step, as in the lesson, or kept as logarithms, because a product of 100 small chances would round to zero on a computer.</p></details></div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook runs the wind chain to its long-run mix, filters the six readings step by step, smooths them with the forward-backward algorithm, finds the Viterbi path and checks it against all 64 paths, and simulates a long flight to see how well filtering tracks the real wind.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-13-hmm.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-13-hmm.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-13-hmm.ipynb"><code>lesson-13-hmm.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-13-hmm.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-13-hmm.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>This finishes Stage 2. Next, Stage 3 opens with Lesson 14: state-space search, how an agent finds a path from where it is to where it wants to be. See where this lesson leads on the <a href="../../concept-map/#hmm">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-slp3">Jurafsky &amp; Martin, Speech and Language Processing</a>, Appendix A, Hidden Markov Models (the forward algorithm and Viterbi, worked on words), and <a href="../../sources/#src-poole">Poole &amp; Mackworth</a>, chapter 9, section 9.6, Sequential Probability Models. Free; read them after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#hidden-markov-model">hidden Markov model</a> · <a href="../../glossary/#markov-property">Markov property</a> · <a href="../../glossary/#transition-matrix">transition matrix</a> · <a href="../../glossary/#emission-probability">emission probability</a> · <a href="../../glossary/#filtering">filtering</a> · <a href="../../glossary/#forward-algorithm">forward algorithm</a> · <a href="../../glossary/#viterbi">Viterbi algorithm</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 13 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../12-bayesian-networks/"><small>Before this</small><b>Lesson 12 · Bayesian networks</b><span>The network this lesson unrolls over time.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 14 · State-space search</b><span>Stage 3 begins: finding a path by searching.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 2, Lesson 13</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-13-hmm.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["In a transition matrix, each row adds up to…", ["0", "it varies", "the number of states", "1"], 3, "From any state, the next minute must be in some state.", ["Chances of all next states cannot sum to 0.", "Every row of chances adds to exactly 1.", "Rows are chances, not counts.", null]], ["Calm stays calm 0.8, windy stays windy 0.7. In the long run, the share of windy minutes is…", ["0.3", "0.4", "0.5", "0.7"], 1, "0.2 ÷ (0.2 + 0.3) = 0.4: flow in equals flow out.", ["That is the chance of windy turning calm.", null, "That would need equal switching chances.", "That is the chance of staying windy."]]], "q2": [["After minute 1 the belief is calm 0.8, windy 0.2. Predicting minute 2 gives windy…", ["0.2", "0.56", "0.3", "0.7"], 2, "0.8 × 0.2 + 0.2 × 0.7 = 0.16 + 0.14 = 0.3.", ["That ignores the chance of calm turning windy.", "That adds the wrong pair of products.", null, "That is the chance of staying windy, not the prediction."]], ["Prediction calm 0.7, windy 0.3, then the reading is high. Before rescaling, the weights are…", ["0.14 and 0.21", "0.56 and 0.09", "0.7 and 0.3", "0.2 and 0.7"], 0, "0.7 × 0.2 = 0.14 and 0.3 × 0.7 = 0.21, which rescale to 0.4 and 0.6.", [null, "That uses the chances of a normal reading.", "That skips the update with the reading.", "Those are the emission chances alone."]]], "q3": [["Filtering at minute 4 says wind 0.35, yet the Viterbi path says windy at minute 4. Why?", ["Viterbi is wrong", "Viterbi picks the best whole sequence, which also uses the later readings", "Filtering is wrong", "The readings were changed"], 1, "The best path weighs every minute together; filtering only sees up to minute 4.", ["It matches a brute-force check of all 64 paths.", null, "Filtering correctly uses only the past.", "Both use the same readings."]], ["Smoothing differs from filtering because it…", ["only works live", "ignores the transitions", "uses the readings after time t as well", "picks one path"], 2, "Smoothing looks back from the end of the flight.", ["Filtering is the live one.", "Both use the transitions.", null, "That is Viterbi."]]], "final": [["The Markov property says the next state depends on…", ["the whole past", "only the current state", "the readings", "nothing"], 1, "The present is all you need to predict the next step.", ["That is what the property removes.", null, "Readings depend on states, not the other way round.", "It depends on the current state."]], ["An HMM is defined by…", ["start chances, a transition table and an emission table", "a single weight vector", "a decision tree", "k cluster centres"], 0, "Those three tables are the whole model.", [null, "That is a linear model.", "That is Lesson 10.", "That is Lesson 11."]], ["Filtering answers…", ["the long-run share of states", "the best whole path", "the chance of each hidden state now, given readings so far", "the emission table"], 2, "Live tracking from past readings.", ["That is the chain’s long-run mix.", "That is Viterbi.", null, "That is given, not answered."]], ["Each forward-algorithm step is…", ["sort then search", "add all paths one by one", "pick the maximum and stop", "predict with transitions, update with the reading, rescale"], 3, "Predict, update (Bayes’ rule), normalise.", ["No sorting is involved.", "That is the slow way it avoids.", "Max belongs to Viterbi.", null]], ["Viterbi differs from the forward algorithm by…", ["using the test set", "using no transitions", "using a max instead of a sum, and remembering the winners", "ignoring the start chances"], 2, "Max keeps the best path; back-pointers recover it.", ["No train-test split here.", "Transitions are central to both.", null, "Start chances matter to both."]], ["For 2 states and 100 minutes, the forward algorithm needs about…", ["400 multiplications", "2¹⁰⁰ steps", "2 steps", "100² steps"], 0, "About n × k² = 100 × 4.", [null, "That is checking every path.", "Each minute needs a few steps.", "It grows with k², not n²."]], ["When the hidden state is a smoothly varying position with bell-curve noise, the HMM loop becomes…", ["k-means", "PCA", "a decision tree", "the Kalman filter"], 3, "Same predict-update loop, with Gaussians instead of tables (Stage 8).", ["k-means has no time.", "PCA has no time.", "Trees have no hidden state.", null]], ["A reading of “normal” at minute 4, between windy minutes, makes filtering drop to 0.35 but smoothing say 0.55. What changed?", ["Smoothing used a different model", "Smoothing also used minutes 5 and 6, which were high", "Nothing, they should match", "Smoothing ignores the reading"], 1, "Later high readings suggest the wind continued through minute 4.", ["Same three tables.", null, "They answer different questions.", "It uses every reading."]]]});
+</script>
+<script>
+{
+
+const S=[
+ ['Start','Before any reading: the long-run mix.','calm 0.6 · windy 0.4'],
+ ['Minute 1: normal','Update: weigh by the chance of a normal reading, 0.8 if calm, 0.3 if windy.','0.6 × 0.8 = 0.48 · 0.4 × 0.3 = 0.12 → rescale → <mark>calm 0.8 · windy 0.2</mark>'],
+ ['Minute 2: predict','Push the belief one minute forward with the transitions.','windy = 0.8 × 0.2 + 0.2 × 0.7 = <mark>0.3</mark> · calm 0.7'],
+ ['Minute 2: high','Update with a high reading, 0.2 if calm, 0.7 if windy.','0.7 × 0.2 = 0.14 · 0.3 × 0.7 = 0.21 → <mark>calm 0.4 · windy 0.6</mark>'],
+ ['Minute 3: predict','Forward again.','windy = 0.4 × 0.2 + 0.6 × 0.7 = <mark>0.5</mark>'],
+ ['Minute 3: high','Another high reading.','0.5 × 0.2 = 0.10 · 0.5 × 0.7 = 0.35 → <mark>windy 0.78</mark>'],
+];
+const W=[0.4,0.2,0.3,0.6,0.5,0.778],lab=['start','min 1','min 2 predicted','min 2','min 3 predicted','min 3'];
+function draw(st){
+ let h='';for(let i=0;i<=st;i++){const x=20+i*70,hgt=W[i]*150,pred=i===2||i===4;h+=`<rect x="${x}" y="${180-hgt}" width="44" height="${hgt}" rx="5" style="fill:var(--hot);opacity:${pred?0.35:(i===st?1:0.7)}"/><text x="${x+22}" y="${172-hgt}" text-anchor="middle" style="font:700 12px var(--f-mono);fill:var(--ink)">${W[i]}</text><text x="${x+22}" y="198" text-anchor="middle" class="mut" style="font-size:10px">${lab[i].split(' ').slice(0,2).join(' ')}</text>${pred?`<text x="${x+22}" y="210" text-anchor="middle" class="mut" style="font-size:10px">predicted</text>`:''}`}
+ h+=`<line x1="14" y1="180" x2="430" y2="180" class="gr"/><text x="14" y="16" class="mut" style="font-size:12px">chance of wind</text>`;
+ return h;
+}
+AM.stepper('fwsteps',{steps:S,draw});
+
+}
+</script>
+<script>
+{
+
+const A=[[0.8,0.2],[0.3,0.7]],E=[[0.8,0.2],[0.3,0.7]],P0=[0.6,0.4];
+function fwd(o){const out=[];let b=[P0[0]*E[0][o[0]],P0[1]*E[1][o[0]]];let z=b[0]+b[1];b=[b[0]/z,b[1]/z];out.push(b);
+ for(let t=1;t<o.length;t++){const p=[b[0]*A[0][0]+b[1]*A[1][0],b[0]*A[0][1]+b[1]*A[1][1]];let u=[p[0]*E[0][o[t]],p[1]*E[1][o[t]]];z=u[0]+u[1];b=[u[0]/z,u[1]/z];out.push(b)}return out}
+function smooth(o){const T=o.length,F=[],B=[];F[0]=[P0[0]*E[0][o[0]],P0[1]*E[1][o[0]]];
+ for(let t=1;t<T;t++)F[t]=[0,1].map(s=>(F[t-1][0]*A[0][s]+F[t-1][1]*A[1][s])*E[s][o[t]]);
+ B[T-1]=[1,1];for(let t=T-2;t>=0;t--)B[t]=[0,1].map(s=>A[s][0]*E[0][o[t+1]]*B[t+1][0]+A[s][1]*E[1][o[t+1]]*B[t+1][1]);
+ return F.map((f,t)=>{const a=f[0]*B[t][0],b=f[1]*B[t][1];return[a/(a+b),b/(a+b)]})}
+function vit(o){let d=[Math.log(P0[0]*E[0][o[0]]),Math.log(P0[1]*E[1][o[0]])];const bp=[];
+ for(let t=1;t<o.length;t++){const nb=[],nd=[];for(let s=0;s<2;s++){const c=[d[0]+Math.log(A[0][s]),d[1]+Math.log(A[1][s])];const k=c[1]>c[0]?1:0;nb.push(k);nd.push(c[k]+Math.log(E[s][o[t]]))}bp.push(nb);d=nd}
+ const path=[d[1]>d[0]?1:0];for(let t=bp.length-1;t>=0;t--)path.unshift(bp[t][path[0]]);return path}
+
+const $=id=>document.getElementById(id),svg=$('hm'),f=AM.fmt;
+let o=[0,1,1,0,1,1];
+function draw(){
+ $('hmbtn').innerHTML=o.map((v,t)=>`<button data-t="${t}" class="${v?'pri':''}" aria-label="Minute ${t+1} reading">${t+1}: ${v?'high':'normal'}</button>`).join('');
+ $('hmbtn').querySelectorAll('button').forEach(b=>b.onclick=()=>{o[+b.dataset.t]^=1;draw()});
+ const fl=fwd(o),sm=smooth(o),vp=vit(o);
+ let h=`<line x1="20" y1="190" x2="370" y2="190" class="gr"/><line x1="20" y1="${190-0.5*160}" x2="370" y2="${190-0.5*160}" class="gr" stroke-dasharray="4 4"/><text x="24" y="${186-0.5*160}" class="mut" style="font-size:10px">0.5</text>`;
+ o.forEach((v,t)=>{const x=40+t*56;
+  h+=`<rect x="${x}" y="${190-sm[t][1]*160}" width="34" height="${sm[t][1]*160}" rx="4" style="fill:var(--hot);opacity:.25"/>`;
+  h+=`<rect x="${x+8}" y="${190-fl[t][1]*160}" width="18" height="${fl[t][1]*160}" rx="3" style="fill:var(--hot)"/>`;
+  h+=`<text x="${x+17}" y="${184-Math.max(fl[t][1],sm[t][1])*160}" text-anchor="middle" style="font:600 10px var(--f-mono);fill:var(--ink)">${fl[t][1].toFixed(2)}</text>`;
+  h+=`<text x="${x+17}" y="206" text-anchor="middle" class="mut" style="font-size:10px">${v?'high':'norm.'}</text>`;
+  h+=`<circle cx="${x+17}" cy="232" r="8" style="fill:${vp[t]?'var(--acc)':'var(--bg)'};stroke:var(--acc);stroke-width:2"/>`});
+ h+=`<text x="20" y="14" class="mut" style="font-size:11px">chance of wind each minute</text><text x="20" y="252" class="mut" style="font-size:10px">best path</text>`;
+ svg.innerHTML=h;
+ $('hmres').innerHTML=`<div><span>Filtered wind now (minute 6)</span><b class="big">${f(fl[5][1],3)}</b></div><div><span>Best path</span><b class="num">${vp.map(s=>s?'W':'C').join(' ')}</b></div><div><span>Smoothed wind at minute 4</span><b class="num">${f(sm[3][1],3)}</b></div>`;
+}
+draw();
+
+}
+</script>
+</body>
+</html>

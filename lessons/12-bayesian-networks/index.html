@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 12 · Bayesian networks · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="12-bayesian-networks" data-title="Lesson 12 · Bayesian networks">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-12-bayesian-networks.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-2">Stage 2 · Classical machine learning and probabilistic models</a></li><li aria-current="page">Lesson 12</li></ol>
+  <h1>Bayesian networks: reasoning about causes</h1>
+  <p class="lede">The drone’s video feed just dropped. Was it the battery or interference? You will draw causes as arrows, multiply small tables to get the chance of any story, reason backwards from symptoms to causes, and watch one clue explain another away.</p>
+  <p class="lmeta">Stage 2 · Lesson 12 · about 45 minutes · needs Lesson 5</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#causes">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#causes">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-12-bayesian-networks.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="causes graph joint"><span class="rt-n">1</span><div><a href="#causes">The idea</a><small>Sections 1–3 · many causes, the graph, the chance of a story</small><span class="rt-c"></span></div></li><li data-secs="infer explain"><span class="rt-n">2</span><div><a href="#infer">Reason with it</a><small>Sections 4–5 · inference, then explaining away</small><span class="rt-c"></span></div></li><li data-secs="indep learn"><span class="rt-n">3</span><div><a href="#indep">Understand it</a><small>Sections 6–7 · who influences whom, where numbers come from</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#causes">1 Many causes</a></li><li><a href="#graph">2 The graph</a></li><li><a href="#joint">3 Chances of a whole story</a></li><li><a href="#infer">4 Reasoning backwards</a></li><li><a href="#explain">5 Explaining away</a></li><li><a href="#indep">6 Who influences whom</a></li><li><a href="#learn">7 Where numbers come from</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="causes">
+ <div class="wrap">
+  <h2>1 · When one effect has several possible causes</h2>
+
+  <p>Mid-flight, the drone’s video feed drops out. Was it the battery running low, or radio interference from a nearby tower? Lesson 5’s Bayes’ rule turned one question around. Real problems have several causes and several symptoms tangled together, and you want to reason about all of them at once.</p>
+  <p>The brute-force way is one big table with a probability for every combination. With 4 yes-or-no variables that is 2⁴ = 16 rows; with 30 it is over a billion. Nobody can fill that in, and no dataset is big enough to estimate it. We need structure.</p>
+ </div>
+</section>
+<section class="band" id="graph">
+ <div class="wrap">
+  <h2>2 · Draw the causes: a Bayesian network</h2>
+
+  <p>A <a href="../../glossary/#bayesian-network">Bayesian network</a> draws each variable as a node and an arrow from each direct cause to its effect. Our drone has four:</p>
+  <div class="ex">
+   <div><h3>B · low battery</h3><p>Happens on 10% of flights: P(B) = 0.1.</p></div>
+   <div><h3>I · radio interference</h3><p>Near towers on 20% of flights: P(I) = 0.2.</p></div>
+   <div><h3>F · feed drops (B → F ← I)</h3><p>Both causes: 0.95 · battery only: 0.7 · interference only: 0.6 · neither: 0.05.</p></div>
+   <div><h3>M · motor alarm (B → M)</h3><p>The flight controller warns when the battery sags: 0.9 if B, 0.05 if not.</p></div>
+  </div>
+  <svg class="fig2" viewBox="0 0 440 170" role="img" aria-label="Network: battery and interference point to feed drop; battery also points to motor alarm" style="max-width:520px">
+   <defs><marker id="bnA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+   <g style="font:600 14px var(--f-sans)"><circle cx="110" cy="40" r="26" style="fill:var(--bg2);stroke:var(--ink)"/><text x="110" y="45" text-anchor="middle" style="fill:var(--ink)">B</text>
+   <circle cx="330" cy="40" r="26" style="fill:var(--bg2);stroke:var(--ink)"/><text x="330" y="45" text-anchor="middle" style="fill:var(--ink)">I</text>
+   <circle cx="220" cy="130" r="26" style="fill:var(--bg2);stroke:var(--ink)"/><text x="220" y="135" text-anchor="middle" style="fill:var(--ink)">F</text>
+   <circle cx="50" cy="130" r="26" style="fill:var(--bg2);stroke:var(--ink)"/><text x="50" y="135" text-anchor="middle" style="fill:var(--ink)">M</text></g>
+   <g style="stroke:var(--ink);stroke-width:1.8" marker-end="url(#bnA)"><line x1="128" y1="59" x2="198" y2="114" marker-end="url(#bnA)"/><line x1="312" y1="59" x2="242" y2="114" marker-end="url(#bnA)"/><line x1="95" y1="62" x2="66" y2="106" marker-end="url(#bnA)"/></g>
+   <text x="220" y="166" text-anchor="middle" class="mut" style="font-size:11px">B low battery · I interference · F feed drops · M motor alarm</text>
+  </svg>
+  <p>Each node only needs a small table of its chance given its parents, a <a href="../../glossary/#conditional-probability-table">conditional probability table</a>. Here that is 1 + 1 + 4 + 2 = <b>8 numbers</b> instead of 15 for the full table. With 30 variables of at most 3 parents each, it is at most 240 numbers instead of a billion. The missing arrows carry the saving: no arrow from I to M says interference does not set off the motor alarm.</p>
+ </div>
+</section>
+<section class="band plane" id="joint">
+ <div class="wrap">
+  <h2>3 · The chance of a whole story</h2>
+
+  <p>The network gives the chance of any complete story by multiplying one number from each table, the chain rule following the arrows:</p>
+  <div class="eq">P(B, I, F, M) = P(B) × P(I) × P(F | B, I) × P(M | B)</div>
+  <p>Story: battery fine, interference present, feed drops, no motor alarm. That is 0.9 × 0.2 × 0.6 × 0.95 = <b>0.1026</b>. About one flight in ten goes exactly like that. The 16 stories add up to 1, as they must.</p>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band" id="infer">
+ <div class="wrap">
+  <h2>4 · Reasoning backwards: inference</h2>
+
+  <p><a href="../../glossary/#inference">Inference</a> means working out the chance of what you did not see from what you did. The simplest method is to add up the stories: keep every complete story that agrees with the evidence, add their chances, and see which share has the cause you are asking about.</p>
+  <div class="stepper" id="bnsteps"><h3>Worked example: the feed dropped. Was it the battery?</h3><p>Add up every story in which the feed drops, and see what share of them have a low battery. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 210" role="img" aria-label="Step-through of inference by enumeration"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>Before the drop, the battery was low on 10% of flights. After seeing the drop it is 34%, and interference rises from 20% to 58%. The evidence pushed both causes up, interference more, because it is twice as common to start with.</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band plane" id="explain">
+ <div class="wrap">
+  <h2>5 · Try it: explaining away</h2>
+
+  <p>Now the motor alarm also went off. Set what you have observed and watch the chances of the hidden causes:</p>
+  <div class="lab2">
+   <div id="bnlab" class="bnlab" style="display:grid;gap:10px"></div>
+   <div>
+    <div class="res" id="bnres" aria-live="polite"></div>
+    <p class="small" id="bnnote"></p>
+   </div>
+  </div>
+  <p>With the feed drop alone, interference was at 58%. Add the motor alarm and the battery jumps to 90%, and interference falls back to 30%: the battery already explains the drop, so there is less need for interference. This is <a href="../../glossary/#explaining-away">explaining away</a>. If instead there was no alarm, interference climbs to 72%. One clue about one cause changed our belief about a different cause, though the two causes have no arrow between them. Ordinary rules of thumb cannot do this; the network does it automatically.</p>
+ </div>
+</section>
+<section class="band" id="indep">
+ <div class="wrap">
+  <h2>6 · Reading the arrows: who can influence whom</h2>
+
+  <p>Three small patterns tell you when one variable can change your belief about another:</p>
+  <div class="ex">
+   <div><h3>Chain: A → B → C</h3><p>A affects C through B. Once you know B, A tells you nothing more about C. (Wind → battery drain → flight time.)</p></div>
+   <div><h3>Fork: F ← B → M</h3><p>A shared cause links its effects: the alarm makes a feed drop more likely. Once you know B, F and M say nothing about each other.</p></div>
+   <div><h3>Collider: B → F ← I</h3><p>Two causes of one effect are independent, until you see the effect. Then learning about one changes the other: explaining away.</p></div>
+  </div>
+  <p>These rules, called d-separation, let a program skip whole parts of a large network when answering a question.</p>
+ </div>
+</section>
+<section class="band plane" id="learn">
+ <div class="wrap">
+  <h2>7 · Where the numbers come from, and big networks</h2>
+
+  <p>The arrows usually come from people who know the system: which faults cause which symptoms. The numbers can come from counting logs. If 100 of 1,000 logged flights had a low battery, and the motor alarm went off on 90 of those, then P(M | B) ≈ 90 ÷ 100 = 0.9. When a combination never appears in the logs, add one to every count first, so no chance is ever exactly 0 (Laplace smoothing).</p>
+  <p>Adding up stories takes 2ⁿ steps, fine for 4 variables and hopeless for 50. Big networks use smarter exact methods that reuse partial sums, or <a href="../../glossary/#sampling">sampling</a>: simulate many flights by following the arrows with random numbers, keep those that match the evidence, and count. The notebook simulates 100,000 flights and gets P(B | F) ≈ 0.34, matching the exact 0.3425.</p>
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where Bayesian networks work every day</h2>
+
+  <div class="ex">
+   <div><h3>Fault diagnosis</h3><p>Aircraft, cars and power plants use networks of faults and symptoms: given the warning lights, which part most likely failed?</p></div>
+   <div><h3>Medicine</h3><p>Diseases cause symptoms and test results; a network turns observed results into the chance of each disease, as in the factory of Lesson 5 but with many tests at once.</p></div>
+   <div><h3>Spam filtering</h3><p>Naive Bayes, a classic spam filter, is the smallest network: one class node with an arrow to every word (see the fold below).</p></div>
+   <div><h3>Robots and sensors</h3><p>A robot’s position causes its sensor readings. Lesson 13 adds time to the network, and Stage 8 uses the same idea to fuse GPS and motion sensors.</p></div>
+   <div><h3>Agents that explain</h3><p>An agent that can say “the battery alarm makes interference unlikely” is easier to trust and check than one that cannot. Stage 10 returns to reasoning you can inspect.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band plane" id="naive">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Naive Bayes is a tiny Bayesian network</h2></summary>
+  <p>Put the class, spam or not, at the top, with an arrow to each word feature and no arrows between words. The network then says: given the class, the words are independent. That is the “naive” assumption. It is clearly false (“free” and “prize” go together), yet the classifier often works well, because it only has to rank spam above not-spam, not get the chances exactly right.</p>
+  <p>Inference is one multiplication per word: P(spam | words) ∝ P(spam) × Π P(word | spam). In practice the logs of these numbers are added, so that many tiny chances do not round to 0 on a computer.</p></details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook writes the drone network as small tables, lists all 16 stories, answers questions by adding up stories, shows explaining away, estimates a table from counts, and checks the answers by simulating 100,000 flights.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-12-bayesian-networks.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-12-bayesian-networks.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-12-bayesian-networks.ipynb"><code>lesson-12-bayesian-networks.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-12-bayesian-networks.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-12-bayesian-networks.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 13: hidden Markov models, a Bayesian network that unrolls over time to track a state you can only see through noisy readings. See where this lesson leads on the <a href="../../concept-map/#bayesnet">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-poole">Poole &amp; Mackworth, Artificial Intelligence: Foundations of Computational Agents</a>, chapter 9, sections 9.2 to 9.5 (independence, belief networks, exact inference) and 9.7 (stochastic simulation). Free; read it after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#bayesian-network">Bayesian network</a> · <a href="../../glossary/#conditional-probability-table">conditional probability table</a> · <a href="../../glossary/#inference">inference</a> · <a href="../../glossary/#explaining-away">explaining away</a> · <a href="../../glossary/#sampling">sampling</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 12 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../11-clustering-pca-knn/"><small>Before this</small><b>Lesson 11 · Clustering, PCA and k-NN</b><span>Structure without labels.</span></a>
+   <a href="../13-hmm/"><small>Next lesson</small><b>Lesson 13 · Hidden Markov models</b><span>Hidden states that change over time.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 2, Lesson 12</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-12-bayesian-networks.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["With 4 yes-or-no variables, the full table of every combination has how many rows?", ["16", "8", "4", "24"], 0, "2 × 2 × 2 × 2 = 16.", [null, "That is the number of free values in the network’s tables.", "Each variable doubles the rows, it does not add one.", "That is 4 × 6."]], ["P(B) = 0.1, P(no I) = 0.8, P(F | B, no I) = 0.7, P(M | B) = 0.9. The chance of “low battery, no interference, drop, alarm” is…", ["0.63", "2.5", "0.0504", "0.07"], 2, "0.1 × 0.8 × 0.7 × 0.9 = 0.0504.", ["That leaves out P(B) and P(no I).", "That adds the numbers; the chain rule multiplies.", null, "That leaves out P(no I) and P(M | B)."]]], "q2": [["P(B and F) = 0.075 and P(F) = 0.219. P(B | F) is…", ["0.0164", "0.342", "0.075", "0.219"], 1, "0.075 ÷ 0.219 ≈ 0.342.", ["That multiplies them.", null, "That is P(B and F), not given F.", "That is P(F)."]], ["Seeing the feed drop raised the chance of low battery from 0.1 to about…", ["0.1, it cannot change", "1", "0.9", "0.34"], 3, "The drop is evidence for both causes; the battery goes to 0.3425.", ["Evidence about an effect changes our belief about its causes.", "Interference could also explain the drop.", "That needs the motor alarm too.", null]]], "final": [["What does an arrow in a Bayesian network usually mean?", ["The two variables are equal", "The variables are independent", "Time order only", "A direct influence, often a cause, from parent to child"], 3, "Each node’s table gives its chance given its parents.", ["They can take different values.", "A missing arrow is what suggests independence.", "Time comes in Lesson 13; arrows here are influence.", null]], ["Why does a network need far fewer numbers than the full table?", ["Each node only needs a table given its parents, not every other variable", "It rounds them", "It ignores rare events", "It stores only yes answers"], 0, "8 numbers instead of 15 here; hundreds instead of billions for big networks.", [null, "No rounding happens.", "Rare events are kept.", "Each table covers yes and no."]], ["The chance of one complete story is…", ["the sum of the table entries", "the largest table entry", "the product of one entry from each node’s table", "always 1/16"], 2, "P(B) P(I) P(F | B, I) P(M | B).", ["Chances of joint events multiply.", "Every node takes part.", null, "Stories are not equally likely."]], ["After seeing the feed drop and the motor alarm, interference falls from 0.58 to 0.30. This is called…", ["overfitting", "explaining away", "a chain", "smoothing"], 1, "The battery explains the drop, so the other cause becomes less needed.", ["That is Lesson 9.", null, "This is a collider pattern, not a chain.", "Smoothing is about counts."]], ["In B → F ← I, before anything is observed, B and I are…", ["opposites", "always equal", "certain", "independent"], 3, "Two causes with no link between them are independent until their shared effect is seen.", ["Nothing forces them to be opposite.", "They can differ freely.", "Both are uncertain.", null]], ["In the fork F ← B → M, if B is known, F and M are…", ["still linked", "independent", "the same", "impossible"], 1, "Knowing the shared cause blocks the link between its effects.", ["The link ran only through B.", null, "They are different variables.", "Both can still happen."]], ["100 low-battery flights, 90 with the alarm. A counted estimate of P(M | B) is…", ["0.9", "0.09", "90", "0.1"], 0, "90 ÷ 100.", [null, "That divides by 1,000 flights.", "A probability cannot be 90.", "That is P(B)."]], ["Why use sampling for large networks?", ["It needs no network", "It is exact", "Adding up every story takes 2ⁿ steps, too many for big n", "It avoids probabilities"], 2, "Simulated flights give a close answer quickly; 100,000 give P(B | F) ≈ 0.34.", ["It follows the network’s arrows.", "It is approximate, though it gets close.", null, "It counts simulated outcomes, which are probabilities."]]]});
+</script>
+<script>
+{
+
+const S=[
+ ['The question','The feed dropped (F = yes). How likely is a low battery now?','want P(B | F)'],
+ ['Battery low','If the battery is low, the drop chance mixes over interference or not.','P(F | B) = 0.2 × 0.95 + 0.8 × 0.7 = <mark>0.75</mark>'],
+ ['Stories with B','Weight by how often the battery is low.','P(B and F) = 0.1 × 0.75 = <mark>0.075</mark>'],
+ ['Battery fine','The same with a good battery.','P(F | not B) = 0.2 × 0.6 + 0.8 × 0.05 = 0.16 → P(not B and F) = 0.9 × 0.16 = <mark>0.144</mark>'],
+ ['All drops','Add both kinds of story.','P(F) = 0.075 + 0.144 = <mark>0.219</mark>'],
+ ['Share','What share of the drop stories have a low battery?','P(B | F) = 0.075 ÷ 0.219 = <mark>0.342</mark> (up from 0.1)'],
+];
+function draw(st){
+ const W=380,x0=30;let h=`<rect x="${x0}" y="20" width="${W}" height="34" rx="6" style="fill:var(--bg2);stroke:var(--line2)"/><text x="${x0+W/2}" y="42" text-anchor="middle" class="mut" style="font-size:12px">all flights</text>`;
+ if(st>=2){const wB=W*0.1;h+=`<rect x="${x0}" y="20" width="${wB}" height="34" style="fill:var(--hot);opacity:.25"/><text x="${x0+wB/2}" y="72" text-anchor="middle" class="hot" style="font-size:11px">B 10%</text>`}
+ if(st>=1){h+=`<text x="${x0}" y="104" class="mut" style="font-size:12px">flights where the feed drops:</text>`}
+ if(st>=2){const s=W/0.219*0.075/1;h+=`<rect x="${x0}" y="114" width="${W*0.075/0.219}" height="40" style="fill:var(--hot);opacity:.85"/><text x="${x0+W*0.075/0.219/2}" y="139" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--bg)">0.075</text>`}
+ if(st>=3){h+=`<rect x="${x0+W*0.075/0.219}" y="114" width="${W*0.144/0.219}" height="40" style="fill:var(--acc);opacity:.7"/><text x="${x0+W*0.075/0.219+W*0.144/0.219/2}" y="139" text-anchor="middle" style="font:700 13px var(--f-mono);fill:var(--bg)">0.144</text>`}
+ if(st>=4)h+=`<text x="${x0+W}" y="176" text-anchor="end" class="mut" style="font-size:12px">total 0.219</text>`;
+ if(st>=5)h+=`<text x="${x0}" y="200" style="font:700 15px var(--f-mono)" class="hot">red share = 0.342</text>`;
+ return h;
+}
+AM.stepper('bnsteps',{steps:S,draw});
+
+}
+</script>
+<script>
+{
+
+const pB=0.1,pI=0.2,pF={'11':0.95,'10':0.7,'01':0.6,'00':0.05},pM={1:0.9,0:0.05};
+const J=(b,i,f,m)=>(b?pB:1-pB)*(i?pI:1-pI)*(f?pF[''+b+i]:1-pF[''+b+i])*(m?pM[b]:1-pM[b]);
+function post(ev){const out={B:0,I:0,F:0,M:0};let Z=0;
+ for(let b=0;b<2;b++)for(let i=0;i<2;i++)for(let f=0;f<2;f++)for(let m=0;m<2;m++){const v={B:b,I:i,F:f,M:m};if(Object.keys(ev).some(k=>ev[k]!==null&&v[k]!==ev[k]))continue;const p=J(b,i,f,m);Z+=p;for(const k in out)if(v[k])out[k]+=p}
+ for(const k in out)out[k]/=Z;return{out,Z}}
+
+const $=id=>document.getElementById(id),f=AM.fmt,box=$('bnlab');
+const N={B:'B · low battery',I:'I · interference',F:'F · feed drops',M:'M · motor alarm'};
+const ev={B:null,I:null,F:1,M:null};
+box.innerHTML=Object.keys(N).map(k=>`<div role="group" aria-label="${N[k]}"><div class="small" style="margin-bottom:4px"><b>${N[k]}</b></div><div class="btns">${[['?',null],['yes',1],['no',0]].map(([l,v])=>`<button data-k="${k}" data-v="${v}">${l==='?'?'not seen':l}</button>`).join('')}</div></div>`).join('');
+box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=b.dataset.v==='null'?null:+b.dataset.v;ev[b.dataset.k]=v;draw()});
+function draw(){
+ box.querySelectorAll('button').forEach(b=>{const v=b.dataset.v==='null'?null:+b.dataset.v;b.classList.toggle('pri',ev[b.dataset.k]===v)});
+ const {out,Z}=post(ev);
+ $('bnres').innerHTML=Object.keys(N).map(k=>{const p=ev[k]!==null?ev[k]:out[k];return `<div><span>${N[k]}${ev[k]!==null?' (seen)':''}</span><b class="num">${f(p*100,1)}%</b><i style="display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--hot) ${p*100}%,var(--bg3) ${p*100}%)"></i></div>`}).join('')+`<div><span>Chance of this evidence</span><b class="num">${f(Z,4)}</b></div>`;
+ $('bnnote').textContent=ev.F===1&&ev.M===1&&ev.B===null&&ev.I===null?'The alarm points to the battery, which explains the drop: interference falls.':ev.F===1&&ev.M===0&&ev.B===null&&ev.I===null?'No alarm: the battery is probably fine, so interference becomes the likely cause.':'';
+}
+draw();
+
+}
+</script>
+</body>
+</html>

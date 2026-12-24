@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 10 of 85 lessons live.
+Progress: 13 of 85 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -26,9 +26,9 @@ Progress: 10 of 85 lessons live.
 | 8 | [Logistic regression: one neuron that classifies](https://jamshaidtahiri.github.io/ai-mastery/lessons/08-logistic-regression/) | Linear & logistic reg. | Lessons 6 and 7 | SLP3 ch 4, Logistic Regression and Text Classification |  | live |
 | 9 | [Train, validate, test and the metrics that matter](https://jamshaidtahiri.github.io/ai-mastery/lessons/09-evaluation/) | Train, validate, metrics | Lesson 8 | SLP3 ch 4 (evaluation part); Huyen, Designing ML Systems ch 6 |  | live |
 | 10 | [Decision trees, random forests and boosting](https://jamshaidtahiri.github.io/ai-mastery/lessons/10-trees/) | Trees & ensembles | Lesson 9 | Huyen, Designing ML Systems ch 5 (features) and ch 6 |  | live |
-| 11 | Clustering, PCA and nearest neighbours | Clustering, PCA, k-NN | Lessons 2 and 9 | MML ch 10 (PCA) and ch 11 (mixture models) |  | planned |
-| 12 | Bayesian networks: reasoning about causes | Bayesian networks | Lesson 5 | Poole & Mackworth ch 9 (belief networks) |  | planned |
-| 13 | Hidden Markov models: filtering and Viterbi | HMMs & inference | Lesson 12 | SLP3 Appendix A; Poole & Mackworth ch 9 (HMMs) |  | planned |
+| 11 | [Clustering, PCA and nearest neighbours](https://jamshaidtahiri.github.io/ai-mastery/lessons/11-clustering-pca-knn/) | Clustering, PCA, k-NN | Lessons 2 and 9 | MML ch 10, sections 10.1 to 10.3 (PCA), and ch 11 (mixture models) |  | live |
+| 12 | [Bayesian networks: reasoning about causes](https://jamshaidtahiri.github.io/ai-mastery/lessons/12-bayesian-networks/) | Bayesian networks | Lesson 5 | Poole & Mackworth ch 9, sections 9.2 to 9.5 and 9.7 |  | live |
+| 13 | [Hidden Markov models: filtering and Viterbi](https://jamshaidtahiri.github.io/ai-mastery/lessons/13-hmm/) | HMMs & inference | Lesson 12 | SLP3 Appendix A; Poole & Mackworth ch 9, section 9.6 |  | live |
 
 ## Stage 3 · Search and classical planning
 

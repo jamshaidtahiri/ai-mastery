@@ -18,9 +18,9 @@ LESSONS = [
  (8, "08-logistic-regression", "Logistic regression: one neuron that classifies", 2, ["linreg"], "Lessons 6 and 7", "SLP3 ch 4, Logistic Regression and Text Classification", ""),
  (9, "09-evaluation", "Train, validate, test and the metrics that matter", 2, ["eval"], "Lesson 8", "SLP3 ch 4 (evaluation part); Huyen, Designing ML Systems ch 6", ""),
  (10, "10-trees", "Decision trees, random forests and boosting", 2, ["trees"], "Lesson 9", "Huyen, Designing ML Systems ch 5 (features) and ch 6", ""),
- (11, "11-clustering-pca-knn", "Clustering, PCA and nearest neighbours", 2, ["clustering"], "Lessons 2 and 9", "MML ch 10 (PCA) and ch 11 (mixture models)", ""),
- (12, "12-bayesian-networks", "Bayesian networks: reasoning about causes", 2, ["bayesnet"], "Lesson 5", "Poole & Mackworth ch 9 (belief networks)", ""),
- (13, "13-hmm", "Hidden Markov models: filtering and Viterbi", 2, ["hmm"], "Lesson 12", "SLP3 Appendix A; Poole & Mackworth ch 9 (HMMs)", ""),
+ (11, "11-clustering-pca-knn", "Clustering, PCA and nearest neighbours", 2, ["clustering"], "Lessons 2 and 9", "MML ch 10, sections 10.1 to 10.3 (PCA), and ch 11 (mixture models)", ""),
+ (12, "12-bayesian-networks", "Bayesian networks: reasoning about causes", 2, ["bayesnet"], "Lesson 5", "Poole & Mackworth ch 9, sections 9.2 to 9.5 and 9.7", ""),
+ (13, "13-hmm", "Hidden Markov models: filtering and Viterbi", 2, ["hmm"], "Lesson 12", "SLP3 Appendix A; Poole & Mackworth ch 9, section 9.6", ""),
  # ---- Stage 3 · Search and classical planning
  (14, "14-state-space-search", "State-space search: BFS, DFS and uniform cost", 3, ["search"], "school maths", "Poole & Mackworth ch 3", ""),
  (15, "15-a-star", "A* and heuristics", 3, ["astar"], "Lesson 14", "Poole & Mackworth ch 3 (heuristic search); LaValle ch 2", ""),
@@ -106,7 +106,7 @@ LESSONS = [
  (85, "85-agentrag", "agentRAG: the whole system", 13, ["agentrag"], "all of stage 13", "LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10", "edge sec"),
 ]
 
-STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live"}
+STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live", 11: "live", 12: "live", 13: "live"}
 
 STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic models", "Search and classical planning",
                "Neural networks and PyTorch", "Vision, sequences and speech", "Transformers, LLMs and LLM engineering",

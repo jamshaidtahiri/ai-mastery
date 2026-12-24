@@ -59,6 +59,22 @@
   ]
  },
  {
+  "id": "bayesian-network",
+  "name": "Bayesian network",
+  "also": "belief network, Bayes net, directed graphical model",
+  "defn": "A graph with a node for each variable and arrows from direct causes to effects, where each node has a table of its chances given its parents.",
+  "phys": "Low battery and interference pointing to a dropped video feed; low battery also pointing to the motor alarm.",
+  "first": [
+   "../lessons/12-bayesian-networks/#graph",
+   "Lesson 12 · 2 The graph"
+  ],
+  "rel": [
+   "conditional-probability-table",
+   "inference",
+   "bayes-rule"
+  ]
+ },
+ {
   "id": "bias",
   "name": "Bias",
   "also": "offset, intercept",
@@ -119,6 +135,20 @@
   ]
  },
  {
+  "id": "cluster",
+  "name": "Cluster",
+  "also": "group",
+  "defn": "A set of examples that are closer to each other than to the examples in other sets.",
+  "phys": "The pump’s idle readings around 1.35 mm/s and 30 °C.",
+  "first": [
+   "../lessons/11-clustering-pca-knn/#kmeans",
+   "Lesson 11 · 2 k-means"
+  ],
+  "rel": [
+   "k-means"
+  ]
+ },
+ {
   "id": "component",
   "name": "Component",
   "also": "coordinate, entry, element",
@@ -146,6 +176,21 @@
   "rel": [
    "bayes-rule",
    "probability"
+  ]
+ },
+ {
+  "id": "conditional-probability-table",
+  "name": "Conditional probability table",
+  "also": "CPT",
+  "defn": "The table of a node’s chances for each combination of its parents’ values.",
+  "phys": "Feed drops with chance 0.95 if both battery and interference are bad, 0.7 battery only, 0.6 interference only, 0.05 neither.",
+  "first": [
+   "../lessons/12-bayesian-networks/#graph",
+   "Lesson 12 · 2 The graph"
+  ],
+  "rel": [
+   "bayesian-network",
+   "conditional-probability"
   ]
  },
  {
@@ -330,6 +375,36 @@
   ]
  },
  {
+  "id": "eigenvector",
+  "name": "Eigenvector",
+  "also": "principal direction, eigenvalue",
+  "defn": "A direction that a matrix only stretches, without turning: C v = λ v. For a covariance matrix, the eigenvectors are PCA’s directions and the eigenvalues λ their variances.",
+  "phys": "(0.711, 0.703) for the thermometers, with variance 19.40.",
+  "first": [
+   "../lessons/11-clustering-pca-knn/#pca",
+   "Lesson 11 · 5 PCA"
+  ],
+  "rel": [
+   "pca",
+   "matrix"
+  ]
+ },
+ {
+  "id": "elbow-method",
+  "name": "Elbow method",
+  "also": "elbow",
+  "defn": "Choosing the number of clusters by plotting inertia against k and picking the point where the big drops stop.",
+  "phys": "Inertia 337, 110, 28.5, 25.7: the bend is at 3.",
+  "first": [
+   "../lessons/11-clustering-pca-knn/#pump",
+   "Lesson 11 · 3 The pump lab"
+  ],
+  "rel": [
+   "k-means",
+   "inertia"
+  ]
+ },
+ {
   "id": "embedding",
   "name": "Embedding",
   "also": "embedding vector, vector representation",
@@ -343,6 +418,21 @@
    "vector",
    "semantic-search",
    "dimension"
+  ]
+ },
+ {
+  "id": "emission-probability",
+  "name": "Emission probability",
+  "also": "observation model, likelihood",
+  "defn": "The chance of each observation given the hidden state.",
+  "phys": "High battery draw: 0.2 in calm air, 0.7 in wind.",
+  "first": [
+   "../lessons/13-hmm/#hmm",
+   "Lesson 13 · 3 Adding clues"
+  ],
+  "rel": [
+   "hidden-markov-model",
+   "conditional-probability"
   ]
  },
  {
@@ -405,6 +495,21 @@
   ]
  },
  {
+  "id": "explaining-away",
+  "name": "Explaining away",
+  "also": "intercausal reasoning, collider",
+  "defn": "When evidence for one cause of an effect makes another cause less likely, because the first already explains the effect.",
+  "phys": "The motor alarm points to the battery, so interference drops from 58% to 30% as the reason for the lost feed.",
+  "first": [
+   "../lessons/12-bayesian-networks/#explain",
+   "Lesson 12 · 5 Explaining away"
+  ],
+  "rel": [
+   "inference",
+   "bayesian-network"
+  ]
+ },
+ {
   "id": "f1-score",
   "name": "F1 score",
   "also": "F-measure, F1",
@@ -447,6 +552,36 @@
   "rel": [
    "gradient-descent",
    "feature"
+  ]
+ },
+ {
+  "id": "filtering",
+  "name": "Filtering",
+  "also": "state estimation, belief update",
+  "defn": "Working out the chance of each hidden state now, from the observations so far, by repeating predict and update.",
+  "phys": "After normal, high, high: 78% chance it is windy right now.",
+  "first": [
+   "../lessons/13-hmm/#hmm",
+   "Lesson 13 · 3 Adding clues"
+  ],
+  "rel": [
+   "forward-algorithm",
+   "bayes-rule"
+  ]
+ },
+ {
+  "id": "forward-algorithm",
+  "name": "Forward algorithm",
+  "also": "forward pass, recursive Bayesian filter",
+  "defn": "Filtering by pushing the belief forward with the transitions, weighing it by the new observation’s chance, and rescaling, one step at a time.",
+  "phys": "Minute 2: predict windy 0.3, weigh by a high reading, rescale to windy 0.6.",
+  "first": [
+   "../lessons/13-hmm/#filter",
+   "Lesson 13 · 4 Filtering"
+  ],
+  "rel": [
+   "filtering",
+   "viterbi"
   ]
  },
  {
@@ -513,6 +648,23 @@
   ]
  },
  {
+  "id": "hidden-markov-model",
+  "name": "Hidden Markov model",
+  "also": "HMM",
+  "defn": "A model of a hidden state that changes over time by fixed transition chances and produces observations by emission chances. A Bayesian network repeated at each time step.",
+  "phys": "Calm or windy at altitude, seen only through the drone’s battery draw each minute.",
+  "first": [
+   "../lessons/13-hmm/#hidden",
+   "Lesson 13 · 1 A hidden state"
+  ],
+  "rel": [
+   "markov-property",
+   "transition-matrix",
+   "emission-probability",
+   "bayesian-network"
+  ]
+ },
+ {
   "id": "identity-matrix",
   "name": "Identity matrix",
   "also": "I, unit matrix",
@@ -539,6 +691,36 @@
   ],
   "rel": [
    "probability"
+  ]
+ },
+ {
+  "id": "inertia",
+  "name": "Inertia",
+  "also": "within-cluster sum of squares",
+  "defn": "The total squared distance from each point to the centre of its cluster. k-means lowers it every round.",
+  "phys": "337 with one cluster for the pump, 28.5 with three.",
+  "first": [
+   "../lessons/11-clustering-pca-knn/#kmeans",
+   "Lesson 11 · 2 k-means"
+  ],
+  "rel": [
+   "k-means",
+   "elbow-method"
+  ]
+ },
+ {
+  "id": "inference",
+  "name": "Inference",
+  "also": "probabilistic inference, posterior",
+  "defn": "Working out the chances of variables you did not observe from the ones you did.",
+  "phys": "From “the feed dropped” to “34% chance the battery is low”.",
+  "first": [
+   "../lessons/12-bayesian-networks/#infer",
+   "Lesson 12 · 4 Reasoning backwards"
+  ],
+  "rel": [
+   "bayesian-network",
+   "bayes-rule"
   ]
  },
  {
@@ -569,6 +751,37 @@
   "rel": [
    "identity-matrix",
    "matrix"
+  ]
+ },
+ {
+  "id": "k-means",
+  "name": "k-means",
+  "also": "Lloyd’s algorithm",
+  "defn": "Clustering by repeating two steps: assign each point to its nearest centre, then move each centre to the average of its points.",
+  "phys": "Three centres settling on the pump’s idle, normal and overloaded modes.",
+  "first": [
+   "../lessons/11-clustering-pca-knn/#kmeans",
+   "Lesson 11 · 2 k-means"
+  ],
+  "rel": [
+   "cluster",
+   "inertia",
+   "elbow-method"
+  ]
+ },
+ {
+  "id": "k-nearest-neighbours",
+  "name": "k-nearest neighbours",
+  "also": "k-NN, kNN",
+  "defn": "Predicting for a new example from the answers of the k stored examples closest to it, by vote or average.",
+  "phys": "Asking the five past flights with the most similar wind and temperature whether to fly.",
+  "first": [
+   "../lessons/11-clustering-pca-knn/#knn",
+   "Lesson 11 · 4 Nearest neighbours"
+  ],
+  "rel": [
+   "norm",
+   "semantic-search"
   ]
  },
  {
@@ -677,6 +890,21 @@
   "rel": [
    "mean-squared-error",
    "gradient-descent"
+  ]
+ },
+ {
+  "id": "markov-property",
+  "name": "Markov property",
+  "also": "memorylessness",
+  "defn": "The next state depends only on the current state, not on how the system got there.",
+  "phys": "Whether the next minute is windy depends on whether this minute is windy, not on the last hour.",
+  "first": [
+   "../lessons/13-hmm/#markov",
+   "Lesson 13 · 2 Markov chains"
+  ],
+  "rel": [
+   "transition-matrix",
+   "hidden-markov-model"
   ]
  },
  {
@@ -894,6 +1122,22 @@
   ]
  },
  {
+  "id": "pca",
+  "name": "Principal component analysis",
+  "also": "PCA",
+  "defn": "Finding the directions in which data spreads the most, so it can be described by fewer numbers along the top few.",
+  "phys": "Two thermometers reduced to one number, keeping 98% of their spread.",
+  "first": [
+   "../lessons/11-clustering-pca-knn/#pca",
+   "Lesson 11 · 5 PCA"
+  ],
+  "rel": [
+   "projection",
+   "eigenvector",
+   "variance"
+  ]
+ },
+ {
   "id": "perplexity",
   "name": "Perplexity",
   "also": "PPL",
@@ -1090,6 +1334,21 @@
   ]
  },
  {
+  "id": "sampling",
+  "name": "Sampling",
+  "also": "Monte Carlo, stochastic simulation",
+  "defn": "Estimating chances by simulating many random cases from a model and counting how often something happens.",
+  "phys": "Simulating 100,000 flights and counting how many with a dropped feed had a low battery: about 34%.",
+  "first": [
+   "../lessons/12-bayesian-networks/#learn",
+   "Lesson 12 · 7 Where numbers come from"
+  ],
+  "rel": [
+   "inference",
+   "probability"
+  ]
+ },
+ {
   "id": "scalar",
   "name": "Scalar",
   "also": "plain number, quantity",
@@ -1197,6 +1456,20 @@
   ]
  },
  {
+  "id": "supervised-learning",
+  "name": "Supervised learning",
+  "also": "learning from labelled data",
+  "defn": "Learning from examples that come with the right answers, such as charges, or failed and not failed.",
+  "phys": "Every lesson from 7 to 10: receipts with prices, motors with outcomes, flights marked fine or not.",
+  "first": [
+   "../lessons/11-clustering-pca-knn/#nolabels",
+   "Lesson 11 · 1 No labels"
+  ],
+  "rel": [
+   "unsupervised-learning"
+  ]
+ },
+ {
   "id": "surprise",
   "name": "Surprise",
   "also": "information content, self-information",
@@ -1271,6 +1544,21 @@
   ]
  },
  {
+  "id": "transition-matrix",
+  "name": "Transition matrix",
+  "also": "transition probabilities",
+  "defn": "A table of the chances of moving from each state to each state in one step; each row adds to 1.",
+  "phys": "Calm stays calm 0.8 and turns windy 0.2; windy stays windy 0.7 and turns calm 0.3.",
+  "first": [
+   "../lessons/13-hmm/#markov",
+   "Lesson 13 · 2 Markov chains"
+  ],
+  "rel": [
+   "markov-property",
+   "matrix"
+  ]
+ },
+ {
   "id": "transpose",
   "name": "Transpose",
   "also": "Aᵀ, A transpose",
@@ -1312,6 +1600,22 @@
   "rel": [
    "norm",
    "cosine-similarity"
+  ]
+ },
+ {
+  "id": "unsupervised-learning",
+  "name": "Unsupervised learning",
+  "also": "learning from unlabelled data",
+  "defn": "Finding structure, such as groups or main directions, in examples that have no answers attached.",
+  "phys": "Finding a pump’s operating modes from months of readings nobody labelled.",
+  "first": [
+   "../lessons/11-clustering-pca-knn/#nolabels",
+   "Lesson 11 · 1 No labels"
+  ],
+  "rel": [
+   "supervised-learning",
+   "k-means",
+   "pca"
   ]
  },
  {
@@ -1376,6 +1680,21 @@
   "rel": [
    "resultant",
    "scaling"
+  ]
+ },
+ {
+  "id": "viterbi",
+  "name": "Viterbi algorithm",
+  "also": "most likely path, dynamic programming decoding",
+  "defn": "Finding the single most likely sequence of hidden states by keeping, at each step, only the best path ending in each state.",
+  "phys": "Calm, windy, windy, windy, windy, windy for the six readings, the same as trying all 64 paths.",
+  "first": [
+   "../lessons/13-hmm/#hmm",
+   "Lesson 13 · 3 Adding clues"
+  ],
+  "rel": [
+   "forward-algorithm",
+   "hidden-markov-model"
   ]
  },
  {
