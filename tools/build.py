@@ -17,7 +17,7 @@ for p in check(L["quiz"]):
     sys.exit("answer spread: " + p)
 for key in ("prev", "next"):   # link a neighbour only once its page exists; otherwise show "coming next"
     v = L.get(key)
-    if v and v[2] and not os.path.exists(os.path.join(ROOT, "lessons", L["slug"], v[2], "index.html")):
+    if v and v[2] and not os.path.exists(os.path.normpath(os.path.join(ROOT, "lessons", L["slug"], v[2], "index.html"))):
         L[key] = (v[0], v[1], None)
 out = os.path.join(ROOT, "lessons", L["slug"])
 os.makedirs(os.path.join(out, "cheatsheet"), exist_ok=True)

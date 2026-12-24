@@ -88,6 +88,21 @@
   ]
  },
  {
+  "id": "classification",
+  "name": "Classification",
+  "also": "classifier",
+  "defn": "Predicting a category, such as fail or not, spam or not, or cat, dog or bird, instead of a number.",
+  "phys": "Deciding whether a motor vibrating at 3.8 mm/s should be replaced.",
+  "first": [
+   "../lessons/08-logistic-regression/#classify",
+   "Lesson 8 · 1 Yes or no"
+  ],
+  "rel": [
+   "logistic-regression",
+   "softmax"
+  ]
+ },
+ {
   "id": "component",
   "name": "Component",
   "also": "coordinate, entry, element",
@@ -160,6 +175,21 @@
   "rel": [
    "entropy",
    "kl-divergence"
+  ]
+ },
+ {
+  "id": "decision-boundary",
+  "name": "Decision boundary",
+  "also": "threshold, cut-off",
+  "defn": "The set of inputs where a classifier switches its answer, for example where p = 0.5. For one neuron it is a point, line or flat plane.",
+  "phys": "3.25 mm/s: below it keep the motor, above it replace it.",
+  "first": [
+   "../lessons/08-logistic-regression/#boundary",
+   "Lesson 8 · 6 Deciding"
+  ],
+  "rel": [
+   "logistic-regression",
+   "classification"
   ]
  },
  {
@@ -285,6 +315,36 @@
   ]
  },
  {
+  "id": "feature",
+  "name": "Feature",
+  "also": "input variable, predictor, x",
+  "defn": "One measured input a model uses to make its prediction.",
+  "phys": "Distance in km for a delivery charge; temperature, vibration and current for a motor’s health.",
+  "first": [
+   "../lessons/07-linear-regression/#fit",
+   "Lesson 7 · 1 Predict a number"
+  ],
+  "rel": [
+   "linear-regression",
+   "feature-scaling"
+  ]
+ },
+ {
+  "id": "feature-scaling",
+  "name": "Feature scaling",
+  "also": "centring, standardising, normalising",
+  "defn": "Shifting and stretching each feature, often to mean 0 and spread 1, so that gradient descent sees a round bowl instead of a narrow valley.",
+  "phys": "Measuring distance from the average trip instead of from the shop: the same line is found in 50 steps instead of 1,000.",
+  "first": [
+   "../lessons/07-linear-regression/#gd",
+   "Lesson 7 · 4 By gradient descent"
+  ],
+  "rel": [
+   "gradient-descent",
+   "feature"
+  ]
+ },
+ {
   "id": "gradient",
   "name": "Gradient",
   "also": "∇f, grad f",
@@ -403,6 +463,54 @@
   ],
   "rel": [
    "gradient-descent"
+  ]
+ },
+ {
+  "id": "least-squares",
+  "name": "Least squares",
+  "also": "ordinary least squares, OLS",
+  "defn": "Choosing a model’s weights to make the sum of squared residuals as small as possible.",
+  "phys": "Drawing a square on every gap between the data and the line, and moving the line until their total area is smallest.",
+  "first": [
+   "../lessons/07-linear-regression/#residual",
+   "Lesson 7 · 2 Residuals"
+  ],
+  "rel": [
+   "residual",
+   "linear-regression",
+   "normal-equations"
+  ]
+ },
+ {
+  "id": "linear-regression",
+  "name": "Linear regression",
+  "also": "least-squares regression, line of best fit",
+  "defn": "Predicting a number as a weighted sum of features plus an intercept, with the weights chosen to make the mean squared error smallest.",
+  "phys": "A courier’s charge as 38 rupees per km plus a 72-rupee fee, fitted from five receipts.",
+  "first": [
+   "../lessons/07-linear-regression/#fit",
+   "Lesson 7 · 1 Predict a number"
+  ],
+  "rel": [
+   "residual",
+   "least-squares",
+   "mean-squared-error"
+  ]
+ },
+ {
+  "id": "logistic-regression",
+  "name": "Logistic regression",
+  "also": "logit model, log-linear classifier",
+  "defn": "A classifier that computes p = σ(w·x + b) and learns w and b by minimising cross-entropy.",
+  "phys": "For ten motors: w = 1.35 per mm/s, b = −4.40, so failure becomes likely above about 3.25 mm/s.",
+  "first": [
+   "../lessons/08-logistic-regression/#neuron",
+   "Lesson 8 · 3 One neuron"
+  ],
+  "rel": [
+   "sigmoid",
+   "cross-entropy",
+   "decision-boundary"
   ]
  },
  {
@@ -526,6 +634,23 @@
   ]
  },
  {
+  "id": "neuron",
+  "name": "Neuron",
+  "also": "unit, perceptron (older, with a hard step)",
+  "defn": "A weighted sum of inputs plus a bias, passed through a squashing or bending function. The building block of neural networks.",
+  "phys": "Vibration in, score out, sigmoid, chance of failure: logistic regression is one neuron.",
+  "first": [
+   "../lessons/08-logistic-regression/#neuron",
+   "Lesson 8 · 3 One neuron"
+  ],
+  "rel": [
+   "sigmoid",
+   "weight",
+   "bias",
+   "layer"
+  ]
+ },
+ {
   "id": "norm",
   "name": "Norm (length)",
   "also": "magnitude, Euclidean norm, L2 norm, |a|",
@@ -554,6 +679,52 @@
   "rel": [
    "variance",
    "distribution"
+  ]
+ },
+ {
+  "id": "normal-equations",
+  "name": "Normal equations",
+  "also": "XᵀX w = Xᵀy",
+  "defn": "The equations you get by setting the gradient of the squared error to zero; solving them gives the least-squares weights exactly.",
+  "phys": "For the deliveries, [55 15; 15 5] (w, b) = (3,170, 930), which gives w = 38 and b = 72.",
+  "first": [
+   "../lessons/07-linear-regression/#matrix",
+   "Lesson 7 · 5 Many features"
+  ],
+  "rel": [
+   "least-squares",
+   "transpose",
+   "inverse"
+  ]
+ },
+ {
+  "id": "odds",
+  "name": "Odds and log-odds",
+  "also": "logit",
+  "defn": "Odds are p ÷ (1 − p); log-odds are their natural log. Logistic regression’s score is the log-odds.",
+  "phys": "p = 0.75 is odds of 3 to 1; each extra mm/s of vibration multiplies the odds of failure by about 3.9.",
+  "first": [
+   "../lessons/08-logistic-regression/#neuron",
+   "Lesson 8 · 3 One neuron"
+  ],
+  "rel": [
+   "sigmoid",
+   "logistic-regression"
+  ]
+ },
+ {
+  "id": "overfitting",
+  "name": "Overfitting",
+  "also": "memorising, high variance",
+  "defn": "When a model fits its training examples, noise included, so closely that it predicts badly on new ones.",
+  "phys": "A curve through all five receipts that says a 6 km trip costs 510 rupees.",
+  "first": [
+   "../lessons/07-linear-regression/#curves",
+   "Lesson 7 · 7 Curves and overfitting"
+  ],
+  "rel": [
+   "r-squared",
+   "linear-regression"
   ]
  },
  {
@@ -631,6 +802,21 @@
   ]
  },
  {
+  "id": "r-squared",
+  "name": "R²",
+  "also": "coefficient of determination, R squared",
+  "defn": "1 minus the model’s squared error divided by the squared error of always guessing the average. 1 is perfect; 0 is no better than the average.",
+  "phys": "0.981 for the deliveries: distance explains about 98% of why charges differ.",
+  "first": [
+   "../lessons/07-linear-regression/#r2",
+   "Lesson 7 · 6 How good is it?"
+  ],
+  "rel": [
+   "linear-regression",
+   "residual"
+  ]
+ },
+ {
   "id": "rag",
   "name": "RAG (retrieval-augmented generation)",
   "also": "retrieval + generation",
@@ -659,6 +845,21 @@
   "rel": [
    "distribution",
    "expected-value"
+  ]
+ },
+ {
+  "id": "residual",
+  "name": "Residual",
+  "also": "error, miss",
+  "defn": "Actual value minus the model’s prediction for one example.",
+  "phys": "Paid 200 rupees, the line said 180: the residual is 20 rupees, the vertical gap on the plot.",
+  "first": [
+   "../lessons/07-linear-regression/#residual",
+   "Lesson 7 · 2 Residuals"
+  ],
+  "rel": [
+   "mean-squared-error",
+   "least-squares"
   ]
  },
  {
@@ -738,6 +939,22 @@
   ]
  },
  {
+  "id": "sigmoid",
+  "name": "Sigmoid",
+  "also": "logistic function, σ",
+  "defn": "σ(z) = 1 ÷ (1 + e^−z): squashes any number into the range 0 to 1, with σ(0) = 0.5.",
+  "phys": "A dimmer switch with soft ends: big changes in the middle, almost none near fully off or fully on.",
+  "first": [
+   "../lessons/08-logistic-regression/#sigmoid",
+   "Lesson 8 · 2 The sigmoid"
+  ],
+  "rel": [
+   "logistic-regression",
+   "odds",
+   "neuron"
+  ]
+ },
+ {
   "id": "slope",
   "name": "Slope",
   "also": "rate of change, gradient of a line",
@@ -749,6 +966,22 @@
   ],
   "rel": [
    "derivative"
+  ]
+ },
+ {
+  "id": "softmax",
+  "name": "Softmax",
+  "also": "normalised exponential",
+  "defn": "Turns a list of scores into chances that are positive and add to 1: e^zₖ ÷ Σ e^zⱼ.",
+  "phys": "Scores 2, 1, 0.1 for cat, dog, bird become 0.659, 0.242, 0.099. A language model uses it to choose its next token.",
+  "first": [
+   "../lessons/08-logistic-regression/#softmax",
+   "Lesson 8 · 7 Many classes"
+  ],
+  "rel": [
+   "sigmoid",
+   "cross-entropy",
+   "classification"
   ]
  },
  {

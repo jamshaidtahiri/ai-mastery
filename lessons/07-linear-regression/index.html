@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 7 · Linear regression · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="07-linear-regression" data-title="Lesson 7 · Linear regression">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-07-linear-regression.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-2">Stage 2 · Classical machine learning and probabilistic models</a></li><li aria-current="page">Lesson 7</li></ol>
+  <h1>Linear regression: fitting a line by minimising error</h1>
+  <p class="lede">What will a 6 km delivery cost? You will draw a line through real charges, measure its misses as squares, find the best line with five sums and again by walking downhill, and see a curve that fits perfectly and predicts nonsense.</p>
+  <p class="lmeta">Stage 2 · Lesson 7 · about 50 minutes · needs Lessons 2 and 4</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#fit">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#fit">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-07-linear-regression.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="fit residual"><span class="rt-n">1</span><div><a href="#fit">The idea</a><small>Sections 1–2 · a line through points, residuals and the loss</small><span class="rt-c"></span></div></li><li data-secs="exact gd matrix"><span class="rt-n">2</span><div><a href="#exact">Find the line</a><small>Sections 3–5 · five sums, gradient descent, matrices</small><span class="rt-c"></span></div></li><li data-secs="r2 curves"><span class="rt-n">3</span><div><a href="#r2">Judge it</a><small>Sections 6–7 · R², curves and overfitting</small><span class="rt-c"></span></div></li><li data-secs="meaning quiz code"><span class="rt-n">4</span><div><a href="#meaning">Use it and prove it</a><small>Section 8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#fit">1 Predict a number</a></li><li><a href="#residual">2 Residuals</a></li><li><a href="#exact">3 The exact answer</a></li><li><a href="#gd">4 By gradient descent</a></li><li><a href="#matrix">5 Many features</a></li><li><a href="#r2">6 How good is it?</a></li><li><a href="#curves">7 Curves and overfitting</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="fit">
+ <div class="wrap">
+  <h2>1 · Predicting a number from a number</h2>
+
+  <p>A courier in your town charges by distance. Your last five deliveries:</p>
+  <div class="scroll-x"><table class="wtab" style="max-width:520px"><thead><tr><th>distance (km)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>
+   <tr><th>charge (rupees)</th><td>110</td><td>140</td><td>200</td><td>220</td><td>260</td></tr></tbody></table></div>
+  <p>What will a 6 km delivery cost? The points almost sit on a straight line, so a good guess is a line: charge = w × distance + b. Two numbers describe it, and both mean something you could check at the counter:</p>
+  <div class="ex">
+   <div><h3>w, the slope</h3><p>Rupees per extra kilometre. If w = 38, each extra km adds 38 rupees.</p></div>
+   <div><h3>b, the intercept</h3><p>The charge at 0 km: a fixed booking fee. The line crosses the charge axis at b.</p></div>
+  </div>
+  <p>Finding the w and b that fit the data best is <a href="../../glossary/#linear-regression">linear regression</a>. “Regression” just means predicting a number (a charge, a temperature, a voltage) rather than a category. The thing you predict from, here distance, is called a <a href="../../glossary/#feature">feature</a>.</p>
+ </div>
+</section>
+<section class="band" id="residual">
+ <div class="wrap">
+  <h2>2 · How far off is a line? Residuals and the loss</h2>
+
+  <p>Try the line w = 40, b = 60. It predicts 100, 140, 180, 220, 260. Compare with what you paid:</p>
+  <div class="scroll-x"><table class="wtab" style="max-width:600px"><thead><tr><th>km</th><th>paid</th><th>line says</th><th>residual</th><th>residual²</th></tr></thead><tbody>
+   <tr><td>1</td><td>110</td><td>100</td><td>10</td><td>100</td></tr><tr><td>2</td><td>140</td><td>140</td><td>0</td><td>0</td></tr><tr><td>3</td><td>200</td><td>180</td><td>20</td><td>400</td></tr><tr><td>4</td><td>220</td><td>220</td><td>0</td><td>0</td></tr><tr><td>5</td><td>260</td><td>260</td><td>0</td><td>0</td></tr></tbody></table></div>
+  <p>The gap between what happened and what the line says is the <a href="../../glossary/#residual">residual</a>: actual − predicted. Square each one and average them, and you have the <a href="../../glossary/#mean-squared-error">mean squared error</a> from Lesson 4: (100 + 0 + 400 + 0 + 0) ÷ 5 = <b>100</b>. On the picture, each squared residual is a real square drawn on the gap. The best line makes their total area as small as possible, which is why this is called <a href="../../glossary/#least-squares">least squares</a>.</p>
+  <div class="lab2">
+   <svg id="r1" class="fig2" viewBox="0 0 380 300" role="img" aria-label="The five deliveries, your line, and a square on each gap"></svg>
+   <div>
+    <div class="ctl"><label for="rw">Slope w (rupees per km)</label><input id="rw" type="range" min="0" max="80" step="1" value="40"><output id="rwo">40</output></div>
+    <div class="ctl"><label for="rb">Intercept b (fixed fee)</label><input id="rb" type="range" min="0" max="160" step="1" value="60"><output id="rbo">60</output></div>
+    <div class="btns"><button id="rbest" class="am-btn pri">Show the best line</button><button id="rreset">Back to 40 and 60</button></div>
+    <div class="res" id="rres" aria-live="polite"></div>
+   </div>
+  </div>
+  <p>Move the sliders and watch the squares. You can get the mean squared error down to 56, but not below: no straight line passes through all five points.</p>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band plane" id="exact">
+ <div class="wrap">
+  <h2>3 · The best line in five sums</h2>
+
+  <p>For one feature there is a short recipe. Its idea: measure everything from the average point, then ask how distance and charge move together.</p>
+  <div class="stepper" id="lrsteps"><h3>Worked example: the best line by hand</h3><p>Five sums give the exact answer. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 230" role="img" aria-label="Step-through of the least-squares formulas on the delivery data"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <h3>Now the same thing as a formula</h3>
+  <div class="eq">w = Σ (x − x̄)(y − ȳ) ÷ Σ (x − x̄)² &nbsp;&nbsp;&nbsp; b = ȳ − w x̄</div>
+  <p>x̄ (say “x bar”) is the average distance and ȳ the average charge. The top sum is large and positive when long trips cost more than average and short trips cost less: the two move together. Dividing by the spread of the distances turns that into rupees per km.</p>
+  <div class="note"><p><b>Physical meaning:</b> the best line always passes through the average point (x̄, ȳ) = (3, 186). It is like a seesaw balanced on that point; the slope is set so that the squared gaps above and below cancel out as well as they can.</p></div>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band" id="gd">
+ <div class="wrap">
+  <h2>4 · The same answer by walking downhill</h2>
+
+  <p>The recipe works for straight lines, but most models in this course have no recipe. They learn by the method from Lesson 4. The loss L(w, b), the mean squared error, is a bowl over the (w, b) map, and its slopes are:</p>
+  <div class="eq">∂L/∂w = average of 2 × error × x &nbsp;&nbsp;&nbsp; ∂L/∂b = average of 2 × error</div>
+  <p>Start at w = 0, b = 0 (loss 37,540) and step with η = 0.05. After 1 step: (63.4, 18.6). After 10: (51.3, 23.9). After 100: (40.9, 61.6), loss 75.6. After 1,000 steps: (38.0, 72.0), loss 56, the same line the five sums gave.</p>
+  <p>Why so many steps? The bowl is a long, narrow valley, as in Lesson 4: w settles fast, but b creeps along the valley floor. Momentum or Adam would get there sooner, and so would measuring distance from its average, which makes the bowl round. That trick, called centring or <a href="../../glossary/#feature-scaling">feature scaling</a>, is used in almost every model.</p>
+ </div>
+</section>
+<section class="band plane" id="matrix">
+ <div class="wrap">
+  <h2>5 · Many features: the same thing with matrices</h2>
+
+  <p>Real charges depend on more than distance: weight, time of night, a hill. With features x₁, x₂, …, the prediction is a dot product plus the fee, ŷ = w₁x₁ + w₂x₂ + … + b. That is one row of the matrix-times-vector product from <a href="../02-matrices/#mxv">Lesson 2</a>, so the whole dataset is one line:</p>
+  <div class="eq">ŷ = X w</div>
+  <p>Each row of X is one delivery. The trick for b: add a column of 1s, so b becomes just one more weight. For our data X has rows (1, 1), (2, 1), (3, 1), (4, 1), (5, 1). Setting the gradient to zero gives the <a href="../../glossary/#normal-equations">normal equations</a>:</p>
+  <div class="eq">Xᵀ X w = Xᵀ y</div>
+  <p>Here XᵀX = [55 15; 15 5] and Xᵀy = (3,170, 930). Solving that 2×2 system, as in the fold at the end of Lesson 2, gives w = 38 and b = 72 once more. With 50 features it is a 51×51 system, which a laptop solves in a blink; with millions of features or examples, gradient descent wins again.</p>
+ </div>
+</section>
+<section class="band" id="r2">
+ <div class="wrap">
+  <h2>6 · How good is the fit? R²</h2>
+
+  <p>A loss of 56 rupees² is hard to judge alone. Compare it with the dumbest possible model: always predict the average charge, 186. Its squared gaps add up to 14,720. The line’s add up to only 280. So the line removes 1 − 280 ÷ 14,720 ≈ <b>0.981</b> of the variation:</p>
+  <div class="eq">R² = 1 − (sum of squared residuals) ÷ (sum of squared gaps from the average)</div>
+  <p>That number is <a href="../../glossary/#r-squared">R²</a>. 1 means a perfect fit, 0 means no better than the average. Here distance explains about 98% of why charges differ. The typical miss is about √56 ≈ 7.5 rupees.</p>
+  <p>And the 6 km delivery? 38 × 6 + 72 = <b>300 rupees</b>. That is a guess one step beyond the data, which is fairly safe for a straight line. Predicting a 50 km trip would be much riskier: the courier might charge differently for long trips, and five short deliveries cannot tell you that.</p>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band plane" id="curves">
+ <div class="wrap">
+  <h2>7 · Curves, and a warning about fitting too well</h2>
+
+  <p>“Linear” means linear in the weights, not that the picture must be straight. Add x² as a second feature and the same method fits a curve: ŷ = w₂x² + w₁x + b. Add x³ and x⁴ and you can bend it more. Try it:</p>
+  <div class="lab2">
+   <svg id="p1" class="fig2" viewBox="0 0 380 300" role="img" aria-label="The five deliveries with a fitted line or curve, extended to 6 km"></svg>
+   <div>
+    <div class="btns" role="group" aria-label="Shape of the model"><button data-deg="1" class="am-btn pri">Straight line</button><button data-deg="2">Gentle curve (x²)</button><button data-deg="4">Wiggly curve (up to x⁴)</button></div>
+    <div class="res" id="pres" aria-live="polite"></div>
+    <p class="small" id="pnote"></p>
+   </div>
+  </div>
+  <p>The wiggly curve has five numbers to set and only five points, so it passes through every point exactly: a training error of zero. But it says a 6 km trip costs 510 rupees and the booking fee is 310, which is nonsense. It has memorised the noise in five receipts instead of learning the price rule. That is <a href="../../glossary/#overfitting">overfitting</a>, and spotting it is the job of Lesson 9.</p>
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where linear regression works every day</h2>
+
+  <div class="ex">
+   <div><h3>Calibrating a sensor</h3><p>A temperature probe gives a voltage. Measure it at a few known temperatures, fit a line, and the slope and intercept turn every later reading into degrees. Most cheap sensors on a drone or a PCB are calibrated this way.</p></div>
+   <div><h3>Fuel and range</h3><p>Litres used against kilometres ridden: the slope is litres per km, and the line predicts how far the YBR can go on what is left in the tank.</p></div>
+   <div><h3>Battery on a small board</h3><p>Fit the battery voltage over the last minutes of flight or runtime and extend the line to the cut-off voltage: a simple time-remaining estimate that runs on any microcontroller.</p></div>
+   <div><h3>Trend lines</h3><p>The trendline button in a spreadsheet is least squares. So is “sales grew by about X per month”.</p></div>
+   <div><h3>The last layer of a network</h3><p>A neural network that predicts a number often ends in exactly this: a linear layer trained on mean squared error. Everything before it learns good features; this part is Lesson 7.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band plane" id="why">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Why squared errors, and not plain gaps?</h2></summary>
+  <p>Three reasons. First, squaring makes every gap positive, so misses above and below the line cannot cancel. Second, the squared loss is a smooth bowl with one bottom, so its slope is easy (Lesson 3) and the five-sum recipe exists. Third, a link to Lesson 5: if the noise around the true line follows a bell curve, the line with the least squared error is exactly the most likely line given the data.</p>
+  <p>The cost: one very wrong point, say a 1,000-rupee charge from a mistake on the bill, pulls the whole line toward it, because its square is huge. When data has such outliers, people use the absolute error |residual| instead, or remove the bad point first.</p></details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook computes residuals and the loss for any line, finds the best line with the five sums, with gradient descent and with the normal equations, checks it against scikit-learn, works out R², and fits curves of rising degree to see overfitting happen.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-07-linear-regression.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-07-linear-regression.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-07-linear-regression.ipynb"><code>lesson-07-linear-regression.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-07-linear-regression.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-07-linear-regression.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 8: logistic regression, the same idea bent through a sigmoid so the model answers yes or no, trained with the cross-entropy from Lesson 6. See where this lesson leads on the <a href="../../concept-map/#linreg">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-mml">Mathematics for Machine Learning</a>, chapter 9, sections 9.1 and 9.2 (problem formulation, parameter estimation and least squares). Free; read it after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#linear-regression">linear regression</a> · <a href="../../glossary/#feature">feature</a> · <a href="../../glossary/#residual">residual</a> · <a href="../../glossary/#least-squares">least squares</a> · <a href="../../glossary/#normal-equations">normal equations</a> · <a href="../../glossary/#feature-scaling">feature scaling</a> · <a href="../../glossary/#r-squared">R²</a> · <a href="../../glossary/#overfitting">overfitting</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 7 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../06-information/"><small>Before this</small><b>Lesson 6 · Information</b><span>The last maths lesson: entropy and cross-entropy.</span></a>
+   <a href="../08-logistic-regression/"><small>Next lesson</small><b>Lesson 8 · Logistic regression</b><span>One neuron that answers yes or no.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 2, Lesson 7</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-07-linear-regression.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["A delivery of 3 km cost 200 rupees; the line says 180. The residual is…", ["−20", "20", "380", "180"], 1, "Residual = actual − predicted = 200 − 180 = 20.", ["That is predicted − actual. The residual is actual − predicted.", null, "That adds them.", "That is the prediction itself."]], ["Residuals of a line are 10, 0, 20, 0, 0. Its mean squared error is…", ["6", "30", "500", "100"], 3, "Squares 100, 0, 400, 0, 0 add to 500; divided by 5 gives 100.", ["That averages the residuals without squaring.", "That adds the residuals.", "That is the sum of squares; divide by 5 for the mean.", null]]], "q2": [["The average distance is 3 km and the average charge 186 rupees. The best line passes through…", ["(3, 186)", "(0, 186)", "(3, 0)", "(186, 3)"], 0, "The least-squares line always goes through the average point (x̄, ȳ).", [null, "That is the average charge at 0 km; the line only passes the average at the average distance.", "The line does not pass through 0 rupees at 3 km.", "x comes first: distance, then charge."]], ["Σ(x − x̄)(y − ȳ) = 380 and Σ(x − x̄)² = 10. The slope w is…", ["3,800", "0.026", "38", "390"], 2, "w = 380 ÷ 10 = 38 rupees per km.", ["That multiplies; divide the top sum by the bottom sum.", "That divides the wrong way round.", null, "That adds them."]]], "q3": [["The line’s squared residuals add to 280; the “always guess the average” model’s add to 14,720. R² is about…", ["0.02", "0.98", "52.6", "280"], 1, "R² = 1 − 280 ÷ 14,720 ≈ 0.981.", ["That is 280 ÷ 14,720 alone; subtract it from 1.", null, "That divides the wrong way round.", "That is the sum of squared residuals itself."]], ["With w = 38 and b = 72, a 6 km delivery is predicted to cost…", ["228", "110", "300", "266"], 2, "38 × 6 + 72 = 228 + 72 = 300 rupees.", ["That leaves out the fixed fee b.", "That is the 1 km charge from the table.", null, "Check: 38 × 6 = 228, plus 72."]]], "final": [["What does linear regression predict?", ["A number, such as a charge or a temperature", "A category, such as cat or dog", "A probability for each class", "The order of a list"], 0, "Regression predicts a quantity; classification (Lesson 8) predicts a category.", [null, "That is classification, Lesson 8.", "That is what logistic regression gives, Lesson 8.", "That is ranking, Stage 9."]], ["In charge = w × distance + b, what does b mean physically?", ["Rupees per km", "The error of the line", "The average charge", "The charge at 0 km: a fixed fee"], 3, "At distance 0 the line gives b: the part of the charge that does not depend on distance.", ["That is w, the slope.", "The error is the residual, not a weight.", "The average charge is ȳ = 186; b is 72.", null]], ["Why are residuals squared before averaging?", ["To make the numbers smaller", "Because rupees must be positive", "So misses above and below cannot cancel, and big misses count more", "To make the line pass through 0"], 2, "Squares are never negative, and a miss twice as big costs four times as much.", ["Squares make big numbers bigger, not smaller.", "The sign of a residual is about direction, not money.", null, "Squaring has nothing to do with where the line crosses."]], ["For one feature, the least-squares slope is…", ["ȳ ÷ x̄", "Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)²", "Σ y ÷ Σ x", "ȳ − x̄"], 1, "How x and y move together, divided by how much x spreads: 380 ÷ 10 = 38.", ["186 ÷ 3 = 62, a line through the origin and the average point; it ignores the fee.", null, "930 ÷ 15 = 62 too, for the same reason.", "That mixes rupees and km."]], ["Gradient descent and the normal equations on the same data give…", ["the same best line", "different lines, both best", "a better line from gradient descent", "nothing, they cannot be compared"], 0, "Both minimise the same loss bowl, which has one bottom: (38, 72).", [null, "The squared-error bowl has one lowest point.", "Gradient descent at best reaches the same bottom.", "They answer the same question: the w and b with the least loss."]], ["In ŷ = X w, how is the intercept b usually handled?", ["It is ignored", "A column of 1s is added to X, so b becomes one more weight", "It is added after training", "It is always zero"], 1, "With a 1 in every row, that column’s weight is added to every prediction: that is b.", ["Without b the line must pass through 0, which fits the fee badly.", null, "It is learned together with the other weights.", "Here b = 72; forcing 0 would fit worse."]], ["R² = 0 means the model is…", ["perfect", "always wrong by 0", "no better than always guessing the average", "overfitting"], 2, "R² compares the model’s squared errors with those of the plain average; 0 means no improvement.", ["Perfect is R² = 1.", "A zero error would give R² = 1.", null, "An overfit model can show R² near 1 on its own training data."]], ["A curve passes exactly through all five training points but predicts 510 rupees for 6 km. What is wrong?", ["Nothing, zero error is best", "The data has an error", "It needs more features", "It is overfitting: it memorised noise, so new predictions are wild"], 3, "Zero training error with silly predictions is the mark of overfitting (Lesson 9).", ["Zero training error is not the goal; good predictions on new data are.", "The receipts are fine; the model is too flexible for five points.", "More features would make the wiggling worse.", null]]]});
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),svg=$('r1'),f=AM.fmt;
+const x=[1,2,3,4,5],y=[110,140,200,220,260];
+const X=v=>40+v*55,Y=v=>270-v*0.8;
+const mse=(w,b)=>x.reduce((s,xi,i)=>s+(w*xi+b-y[i])**2,0)/5;
+function draw(){
+ const w=+$('rw').value,b=+$('rb').value;$('rwo').textContent=w;$('rbo').textContent=b;
+ let h='';[0,100,200,300].forEach(v=>h+=`<line x1="35" y1="${Y(v)}" x2="370" y2="${Y(v)}" class="gr"/><text x="30" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
+ [0,1,2,3,4,5,6].forEach(v=>h+=`<text x="${X(v)}" y="290" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
+ h+=`<text x="372" y="290" text-anchor="end" class="mut" style="font-size:11px">km</text><text x="40" y="14" class="mut" style="font-size:11px">rupees</text>`;
+ x.forEach((xi,i)=>{const p=w*xi+b,r=y[i]-p,s=Math.abs(Y(y[i])-Y(p));const left=r>0?X(xi):X(xi)-s;
+  if(s>0.5)h+=`<rect x="${left}" y="${Math.min(Y(y[i]),Y(p))}" width="${s}" height="${s}" style="fill:var(--hot);opacity:.16;stroke:var(--hot);stroke-width:1"/>`;
+  h+=`<line x1="${X(xi)}" y1="${Y(y[i])}" x2="${X(xi)}" y2="${Y(p)}" class="hot" stroke-width="1.5"/>`});
+ h+=`<line x1="${X(0)}" y1="${Y(b)}" x2="${X(6)}" y2="${Y(w*6+b)}" class="acc" stroke-width="3"/>`;
+ x.forEach((xi,i)=>h+=`<circle cx="${X(xi)}" cy="${Y(y[i])}" r="5" class="fink"/>`);
+ svg.innerHTML=h;
+ const m=mse(w,b);
+ $('rres').innerHTML=`<div><span>Mean squared error</span><b class="big">${f(m,1)}</b></div><div><span>Best possible</span><b class="num">56, at w = 38, b = 72</b></div><div><span>Your line at 6 km</span><b class="num">${f(w*6+b,0)} rupees</b></div>`;
+}
+['rw','rb'].forEach(i=>$(i).addEventListener('input',draw));
+$('rbest').onclick=()=>{$('rw').value=38;$('rb').value=72;draw()};$('rreset').onclick=()=>{$('rw').value=40;$('rb').value=60;draw()};
+draw();
+
+}
+</script>
+<script>
+{
+
+const x=[1,2,3,4,5],y=[110,140,200,220,260],dx=[-2,-1,0,1,2],dy=[-76,-46,14,34,74];
+const S=[
+ ['The data','Five deliveries: distance x and charge y.','x = 1, 2, 3, 4, 5 &nbsp; y = 110, 140, 200, 220, 260'],
+ ['Averages','Add each list and divide by 5.','x̄ = 15 ÷ 5 = <mark>3</mark> &nbsp; ȳ = 930 ÷ 5 = <mark>186</mark>'],
+ ['Gaps from the average','Subtract the average from every value.','x − x̄ = −2, −1, 0, 1, 2 &nbsp; y − ȳ = −76, −46, 14, 34, 74'],
+ ['Move together','Multiply the two gaps for each delivery and add.','152 + 46 + 0 + 34 + 148 = <mark>380</mark>'],
+ ['Spread of x','Square the distance gaps and add.','4 + 1 + 0 + 1 + 4 = <mark>10</mark>'],
+ ['Slope','Divide: rupees per km.','w = 380 ÷ 10 = <mark>38</mark>'],
+ ['Intercept','The line passes through (3, 186), so the fee is what is left at 0 km.','b = 186 − 38 × 3 = <mark>72</mark>'],
+];
+const X=v=>40+v*62,Y=v=>205-v*0.62;
+function draw(st){
+ let h='';[0,100,200,300].forEach(v=>h+=`<line x1="35" y1="${Y(v)}" x2="420" y2="${Y(v)}" class="gr"/><text x="30" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
+ [1,2,3,4,5].forEach(v=>h+=`<text x="${X(v)}" y="222" text-anchor="middle" class="mut" style="font-size:11px">${v} km</text>`);
+ if(st>=1){h+=`<line x1="${X(3)}" y1="${Y(0)}" x2="${X(3)}" y2="${Y(320)}" class="hot" stroke-dasharray="4 4" opacity=".6"/><line x1="35" y1="${Y(186)}" x2="420" y2="${Y(186)}" class="hot" stroke-dasharray="4 4" opacity=".6"/><circle cx="${X(3)}" cy="${Y(186)}" r="6" class="fhot"/><text x="${X(3)+8}" y="${Y(186)-8}" class="hot" style="font-size:12px">(3, 186)</text>`}
+ if(st>=2&&st<=4)x.forEach((xi,i)=>{h+=`<rect x="${Math.min(X(xi),X(3))}" y="${Math.min(Y(y[i]),Y(186))}" width="${Math.abs(X(xi)-X(3))}" height="${Math.abs(Y(y[i])-Y(186))}" style="fill:${dx[i]*dy[i]>0?'var(--acc)':'var(--hot)'};opacity:${st===3?0.18:0.07}"/>`});
+ if(st>=5){const w=38;h+=`<line x1="${X(0.4)}" y1="${Y(w*0.4+72)}" x2="${X(6.1)}" y2="${Y(w*6.1+72)}" class="acc" stroke-width="3"/>`}
+ x.forEach((xi,i)=>h+=`<circle cx="${X(xi)}" cy="${Y(y[i])}" r="5" class="fink"/>`);
+ return h;
+}
+AM.stepper('lrsteps',{steps:S,draw});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),svg=$('p1'),f=AM.fmt;
+const x=[1,2,3,4,5],y=[110,140,200,220,260];
+// least-squares coefficients, highest power first (recomputed with numpy.polyfit in the notebook)
+const C={1:[38,72],2:[-1.4285714,46.5714286,62],4:[5.4166667,-65.8333333,274.5833333,-414.1666667,310]};
+const P=(c,v)=>c.reduce((s,a)=>s*v+a,0);
+const X=v=>40+v*52,Y=v=>270-v*0.44;
+let deg=1;
+function draw(){
+ const c=C[deg];let h='';
+ [0,200,400,600].forEach(v=>h+=`<line x1="35" y1="${Y(v)}" x2="370" y2="${Y(v)}" class="gr"/><text x="30" y="${Y(v)+4}" text-anchor="end" class="mut" style="font-size:11px">${v}</text>`);
+ [0,1,2,3,4,5,6].forEach(v=>h+=`<text x="${X(v)}" y="290" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
+ h+=`<text x="372" y="290" text-anchor="end" class="mut" style="font-size:11px">km</text><rect x="${X(5.15)}" y="20" width="${X(6.2)-X(5.15)}" height="250" style="fill:var(--hot);opacity:.07"/><text x="${X(5.7)}" y="34" text-anchor="middle" class="hot" style="font-size:11px">new trip</text>`;
+ let d='';for(let v=0;v<=6.2;v+=0.05)d+=(d?'L':'M')+X(v).toFixed(1)+' '+Y(P(c,v)).toFixed(1);
+ h+=`<path d="${d}" fill="none" class="acc" stroke-width="3"/>`;
+ x.forEach((xi,i)=>h+=`<circle cx="${X(xi)}" cy="${Y(y[i])}" r="5" class="fink"/>`);
+ h+=`<circle cx="${X(6)}" cy="${Y(P(c,6))}" r="6" class="fhot"/>`;
+ svg.innerHTML=h;
+ const sse=x.reduce((s,xi,i)=>s+(P(c,xi)-y[i])**2,0);
+ $('pres').innerHTML=`<div><span>Training error (sum of squares)</span><b class="big">${f(sse<1e-6?0:sse,1)}</b></div><div><span>Predicted fee at 0 km</span><b class="num">${f(P(c,0),0)} rupees</b></div><div><span>Predicted 6 km trip</span><b class="num">${f(P(c,6),0)} rupees</b></div>`;
+ $('pnote').textContent=deg===1?'Two numbers, a sensible fee and a sensible 6 km price.':deg===2?'Three numbers: slightly lower error, still sensible.':'Five numbers for five points: zero training error, and nonsense outside the data.';
+ svg.parentElement.querySelectorAll('[data-deg]').forEach(b=>b.classList.toggle('pri',+b.dataset.deg===deg));
+}
+document.querySelectorAll('#curves [data-deg]').forEach(b=>b.onclick=()=>{deg=+b.dataset.deg;draw()});
+draw();
+
+}
+</script>
+</body>
+</html>

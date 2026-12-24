@@ -59,7 +59,7 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
 </section>
 <div class="find">
  <input id="q" type="search" placeholder="Filter terms, e.g. cosine, length, search" aria-label="Filter glossary terms">
- <nav class="az" aria-label="Jump to letter"><a href="#L-A">A</a><a href="#L-B">B</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-G">G</a><a href="#L-I">I</a><a href="#L-K">K</a><a href="#L-L">L</a><a href="#L-M">M</a><a href="#L-N">N</a><a href="#L-P">P</a><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a></nav>
+ <nav class="az" aria-label="Jump to letter"><a href="#L-A">A</a><a href="#L-B">B</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-F">F</a><a href="#L-G">G</a><a href="#L-I">I</a><a href="#L-K">K</a><a href="#L-L">L</a><a href="#L-M">M</a><a href="#L-N">N</a><a href="#L-O">O</a><a href="#L-P">P</a><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a></nav>
  <span class="count" id="count" aria-live="polite"></span>
 </div>
 <div class="list" id="list">
@@ -111,6 +111,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#chain">Lesson 3 · 4 Chain rule</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a> <a class="chip" href="#gradient">Gradient</a></div>
 </article>
+<article class="term" id="classification" data-text="classification classifier predicting a category, such as fail or not, spam or not, or cat, dog or bird, instead of a number. deciding whether a motor vibrating at 3.8 mm/s should be replaced.">
+ <h2><a href="#classification">Classification</a></h2>
+ <p class="also">Also called: classifier</p>
+ <p>Predicting a category, such as fail or not, spam or not, or cat, dog or bird, instead of a number.</p>
+ <p class="phys"><b>What it means in the real world:</b> Deciding whether a motor vibrating at 3.8 mm/s should be replaced.</p>
+ <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#classify">Lesson 8 · 1 Yes or no</a></p>
+ <div class="rel"><a class="chip" href="#logistic-regression">Logistic regression</a> <a class="chip" href="#softmax">Softmax</a></div>
+</article>
 <article class="term" id="component" data-text="component coordinate, entry, element one of the numbers inside a vector. the arrow (3, 4) has an x component of 3 and a y component of 4. how far an arrow goes along each direction: across and up for a walk, flour, sugar and rice for a shopping list, one test point each for a pcb&#x27;s voltage readings.">
  <h2><a href="#component">Component</a></h2>
  <p class="also">Also called: coordinate, entry, element</p>
@@ -150,6 +158,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> The loss that trains classifiers and language models: it punishes putting little probability on the right answer, and being sure and wrong hardest.</p>
  <p class="meta">First seen in <a href="../lessons/06-information/#cross">Lesson 6 · 5 Cross-entropy</a></p>
  <div class="rel"><a class="chip" href="#entropy">Entropy</a> <a class="chip" href="#kl-divergence">KL divergence</a></div>
+</article>
+<article class="term" id="decision-boundary" data-text="decision boundary threshold, cut-off the set of inputs where a classifier switches its answer, for example where p = 0.5. for one neuron it is a point, line or flat plane. 3.25 mm/s: below it keep the motor, above it replace it.">
+ <h2><a href="#decision-boundary">Decision boundary</a></h2>
+ <p class="also">Also called: threshold, cut-off</p>
+ <p>The set of inputs where a classifier switches its answer, for example where p = 0.5. For one neuron it is a point, line or flat plane.</p>
+ <p class="phys"><b>What it means in the real world:</b> 3.25 mm/s: below it keep the motor, above it replace it.</p>
+ <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#boundary">Lesson 8 · 6 Deciding</a></p>
+ <div class="rel"><a class="chip" href="#logistic-regression">Logistic regression</a> <a class="chip" href="#classification">Classification</a></div>
 </article>
 <article class="term" id="derivative" data-text="derivative f′(x), df/dx, rate of change at a point the slope of a curve at one point: the limit of (f(x + h) − f(x)) ÷ h as the step h shrinks to zero. for x², it is 2x. the rate right now: the speedometer reading as the derivative of distance, a thermometer’s trend.">
  <h2><a href="#derivative">Derivative</a></h2>
@@ -206,6 +222,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Where repeated readings cluster.</p>
  <p class="meta">First seen in <a href="../lessons/05-probability/#mean">Lesson 5 · 6 Mean and spread</a></p>
  <div class="rel"><a class="chip" href="#variance">Variance and standard deviation</a> <a class="chip" href="#random-variable">Random variable</a></div>
+</article>
+<article class="term" id="feature" data-text="feature input variable, predictor, x one measured input a model uses to make its prediction. distance in km for a delivery charge; temperature, vibration and current for a motor’s health.">
+ <h2><a href="#feature">Feature</a></h2>
+ <p class="also">Also called: input variable, predictor, x</p>
+ <p>One measured input a model uses to make its prediction.</p>
+ <p class="phys"><b>What it means in the real world:</b> Distance in km for a delivery charge; temperature, vibration and current for a motor’s health.</p>
+ <p class="meta">First seen in <a href="../lessons/07-linear-regression/#fit">Lesson 7 · 1 Predict a number</a></p>
+ <div class="rel"><a class="chip" href="#linear-regression">Linear regression</a> <a class="chip" href="#feature-scaling">Feature scaling</a></div>
+</article>
+<article class="term" id="feature-scaling" data-text="feature scaling centring, standardising, normalising shifting and stretching each feature, often to mean 0 and spread 1, so that gradient descent sees a round bowl instead of a narrow valley. measuring distance from the average trip instead of from the shop: the same line is found in 50 steps instead of 1,000.">
+ <h2><a href="#feature-scaling">Feature scaling</a></h2>
+ <p class="also">Also called: centring, standardising, normalising</p>
+ <p>Shifting and stretching each feature, often to mean 0 and spread 1, so that gradient descent sees a round bowl instead of a narrow valley.</p>
+ <p class="phys"><b>What it means in the real world:</b> Measuring distance from the average trip instead of from the shop: the same line is found in 50 steps instead of 1,000.</p>
+ <p class="meta">First seen in <a href="../lessons/07-linear-regression/#gd">Lesson 7 · 4 By gradient descent</a></p>
+ <div class="rel"><a class="chip" href="#gradient-descent">Gradient descent</a> <a class="chip" href="#feature">Feature</a></div>
 </article>
 <article class="term" id="gradient" data-text="gradient ∇f, grad f the vector of all partial derivatives. it points in the steepest uphill direction, and its length is how steep. on a hill map, the steepest climb, crossing contour lines at right angles. water flows along −∇f; a model learns by stepping along −∇ of its error.">
  <h2><a href="#gradient">Gradient</a></h2>
@@ -271,6 +303,30 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#step">Lesson 4 · 3 One step</a></p>
  <div class="rel"><a class="chip" href="#gradient-descent">Gradient descent</a></div>
 </article>
+<article class="term" id="least-squares" data-text="least squares ordinary least squares, ols choosing a model’s weights to make the sum of squared residuals as small as possible. drawing a square on every gap between the data and the line, and moving the line until their total area is smallest.">
+ <h2><a href="#least-squares">Least squares</a></h2>
+ <p class="also">Also called: ordinary least squares, OLS</p>
+ <p>Choosing a model’s weights to make the sum of squared residuals as small as possible.</p>
+ <p class="phys"><b>What it means in the real world:</b> Drawing a square on every gap between the data and the line, and moving the line until their total area is smallest.</p>
+ <p class="meta">First seen in <a href="../lessons/07-linear-regression/#residual">Lesson 7 · 2 Residuals</a></p>
+ <div class="rel"><a class="chip" href="#residual">Residual</a> <a class="chip" href="#linear-regression">Linear regression</a> <a class="chip" href="#normal-equations">Normal equations</a></div>
+</article>
+<article class="term" id="linear-regression" data-text="linear regression least-squares regression, line of best fit predicting a number as a weighted sum of features plus an intercept, with the weights chosen to make the mean squared error smallest. a courier’s charge as 38 rupees per km plus a 72-rupee fee, fitted from five receipts.">
+ <h2><a href="#linear-regression">Linear regression</a></h2>
+ <p class="also">Also called: least-squares regression, line of best fit</p>
+ <p>Predicting a number as a weighted sum of features plus an intercept, with the weights chosen to make the mean squared error smallest.</p>
+ <p class="phys"><b>What it means in the real world:</b> A courier’s charge as 38 rupees per km plus a 72-rupee fee, fitted from five receipts.</p>
+ <p class="meta">First seen in <a href="../lessons/07-linear-regression/#fit">Lesson 7 · 1 Predict a number</a></p>
+ <div class="rel"><a class="chip" href="#residual">Residual</a> <a class="chip" href="#least-squares">Least squares</a> <a class="chip" href="#mean-squared-error">Mean squared error</a></div>
+</article>
+<article class="term" id="logistic-regression" data-text="logistic regression logit model, log-linear classifier a classifier that computes p = σ(w·x + b) and learns w and b by minimising cross-entropy. for ten motors: w = 1.35 per mm/s, b = −4.40, so failure becomes likely above about 3.25 mm/s.">
+ <h2><a href="#logistic-regression">Logistic regression</a></h2>
+ <p class="also">Also called: logit model, log-linear classifier</p>
+ <p>A classifier that computes p = σ(w·x + b) and learns w and b by minimising cross-entropy.</p>
+ <p class="phys"><b>What it means in the real world:</b> For ten motors: w = 1.35 per mm/s, b = −4.40, so failure becomes likely above about 3.25 mm/s.</p>
+ <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#neuron">Lesson 8 · 3 One neuron</a></p>
+ <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#cross-entropy">Cross-entropy</a> <a class="chip" href="#decision-boundary">Decision boundary</a></div>
+</article>
 <article class="term" id="loss" data-text="loss loss function, cost, error one number that says how wrong a model is on a set of examples. training tries to make it small. the height of the hill in the fog: lower is better. for rice prices, the average squared error in rupees².">
  <h2><a href="#loss">Loss</a></h2>
  <p class="also">Also called: loss function, cost, error</p>
@@ -335,6 +391,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/06-information/#loss">Lesson 6 · 6 As a loss</a></p>
  <div class="rel"><a class="chip" href="#bit">Bit</a></div>
 </article>
+<article class="term" id="neuron" data-text="neuron unit, perceptron (older, with a hard step) a weighted sum of inputs plus a bias, passed through a squashing or bending function. the building block of neural networks. vibration in, score out, sigmoid, chance of failure: logistic regression is one neuron.">
+ <h2><a href="#neuron">Neuron</a></h2>
+ <p class="also">Also called: unit, perceptron (older, with a hard step)</p>
+ <p>A weighted sum of inputs plus a bias, passed through a squashing or bending function. The building block of neural networks.</p>
+ <p class="phys"><b>What it means in the real world:</b> Vibration in, score out, sigmoid, chance of failure: logistic regression is one neuron.</p>
+ <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#neuron">Lesson 8 · 3 One neuron</a></p>
+ <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#weight">Weight</a> <a class="chip" href="#bias">Bias</a> <a class="chip" href="#layer">Layer</a></div>
+</article>
 <article class="term" id="norm" data-text="norm (length) magnitude, euclidean norm, l2 norm, |a| the length of a vector: |a| = √(a·a), the square root of the sum of squares. how big the thing is regardless of direction: the strength of a force, the speed in a velocity, how many films someone watched in total.">
  <h2><a href="#norm">Norm (length)</a></h2>
  <p class="also">Also called: magnitude, Euclidean norm, L2 norm, |a|</p>
@@ -350,6 +414,30 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> What many small independent nudges add up to: thermal noise, measurement error, heights in a crowd.</p>
  <p class="meta">First seen in <a href="../lessons/05-probability/#gaussian">Lesson 5 · 7 The bell curve</a></p>
  <div class="rel"><a class="chip" href="#variance">Variance and standard deviation</a> <a class="chip" href="#distribution">Probability distribution</a></div>
+</article>
+<article class="term" id="normal-equations" data-text="normal equations xᵀx w = xᵀy the equations you get by setting the gradient of the squared error to zero; solving them gives the least-squares weights exactly. for the deliveries, [55 15; 15 5] (w, b) = (3,170, 930), which gives w = 38 and b = 72.">
+ <h2><a href="#normal-equations">Normal equations</a></h2>
+ <p class="also">Also called: XᵀX w = Xᵀy</p>
+ <p>The equations you get by setting the gradient of the squared error to zero; solving them gives the least-squares weights exactly.</p>
+ <p class="phys"><b>What it means in the real world:</b> For the deliveries, [55 15; 15 5] (w, b) = (3,170, 930), which gives w = 38 and b = 72.</p>
+ <p class="meta">First seen in <a href="../lessons/07-linear-regression/#matrix">Lesson 7 · 5 Many features</a></p>
+ <div class="rel"><a class="chip" href="#least-squares">Least squares</a> <a class="chip" href="#transpose">Transpose</a> <a class="chip" href="#inverse">Inverse</a></div>
+</article>
+<article class="term" id="odds" data-text="odds and log-odds logit odds are p ÷ (1 − p); log-odds are their natural log. logistic regression’s score is the log-odds. p = 0.75 is odds of 3 to 1; each extra mm/s of vibration multiplies the odds of failure by about 3.9.">
+ <h2><a href="#odds">Odds and log-odds</a></h2>
+ <p class="also">Also called: logit</p>
+ <p>Odds are p ÷ (1 − p); log-odds are their natural log. Logistic regression’s score is the log-odds.</p>
+ <p class="phys"><b>What it means in the real world:</b> p = 0.75 is odds of 3 to 1; each extra mm/s of vibration multiplies the odds of failure by about 3.9.</p>
+ <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#neuron">Lesson 8 · 3 One neuron</a></p>
+ <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#logistic-regression">Logistic regression</a></div>
+</article>
+<article class="term" id="overfitting" data-text="overfitting memorising, high variance when a model fits its training examples, noise included, so closely that it predicts badly on new ones. a curve through all five receipts that says a 6 km trip costs 510 rupees.">
+ <h2><a href="#overfitting">Overfitting</a></h2>
+ <p class="also">Also called: memorising, high variance</p>
+ <p>When a model fits its training examples, noise included, so closely that it predicts badly on new ones.</p>
+ <p class="phys"><b>What it means in the real world:</b> A curve through all five receipts that says a 6 km trip costs 510 rupees.</p>
+ <p class="meta">First seen in <a href="../lessons/07-linear-regression/#curves">Lesson 7 · 7 Curves and overfitting</a></p>
+ <div class="rel"><a class="chip" href="#r-squared">R²</a> <a class="chip" href="#linear-regression">Linear regression</a></div>
 </article>
 <article class="term" id="partial-derivative" data-text="partial derivative ∂f/∂x the rate of change of a many-input function when one input moves and the others are held still. how a heating bill changes with the thermostat setting while the hours stay the same; how a score changes when one weight moves.">
  <h2><a href="#partial-derivative">Partial derivative</a></h2>
@@ -415,6 +503,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/05-probability/#distribution">Lesson 5 · 5 Distributions</a></p>
  <div class="rel"><a class="chip" href="#distribution">Probability distribution</a> <a class="chip" href="#expected-value">Expected value</a></div>
 </article>
+<article class="term" id="residual" data-text="residual error, miss actual value minus the model’s prediction for one example. paid 200 rupees, the line said 180: the residual is 20 rupees, the vertical gap on the plot.">
+ <h2><a href="#residual">Residual</a></h2>
+ <p class="also">Also called: error, miss</p>
+ <p>Actual value minus the model’s prediction for one example.</p>
+ <p class="phys"><b>What it means in the real world:</b> Paid 200 rupees, the line said 180: the residual is 20 rupees, the vertical gap on the plot.</p>
+ <p class="meta">First seen in <a href="../lessons/07-linear-regression/#residual">Lesson 7 · 2 Residuals</a></p>
+ <div class="rel"><a class="chip" href="#mean-squared-error">Mean squared error</a> <a class="chip" href="#least-squares">Least squares</a></div>
+</article>
 <article class="term" id="resultant" data-text="resultant sum of vectors, net vector the single arrow you get by adding arrows tip to tail; it goes from the very start to the final tip. where your motorbike really goes when the engine pushes forward and a crosswind pushes sideways: 40 km/h forward and 30 km/h sideways give 50 km/h.">
  <h2><a href="#resultant">Resultant</a></h2>
  <p class="also">Also called: sum of vectors, net vector</p>
@@ -422,6 +518,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Where your motorbike really goes when the engine pushes forward and a crosswind pushes sideways: 40 km/h forward and 30 km/h sideways give 50 km/h.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#arrows">Lesson 1 · 2 Everyday arrows</a></p>
  <div class="rel"><a class="chip" href="#vector-addition">Vector addition</a> <a class="chip" href="#vector">Vector</a></div>
+</article>
+<article class="term" id="r-squared" data-text="r² coefficient of determination, r squared 1 minus the model’s squared error divided by the squared error of always guessing the average. 1 is perfect; 0 is no better than the average. 0.981 for the deliveries: distance explains about 98% of why charges differ.">
+ <h2><a href="#r-squared">R²</a></h2>
+ <p class="also">Also called: coefficient of determination, R squared</p>
+ <p>1 minus the model’s squared error divided by the squared error of always guessing the average. 1 is perfect; 0 is no better than the average.</p>
+ <p class="phys"><b>What it means in the real world:</b> 0.981 for the deliveries: distance explains about 98% of why charges differ.</p>
+ <p class="meta">First seen in <a href="../lessons/07-linear-regression/#r2">Lesson 7 · 6 How good is it?</a></p>
+ <div class="rel"><a class="chip" href="#linear-regression">Linear regression</a> <a class="chip" href="#residual">Residual</a></div>
 </article>
 <article class="term" id="scalar" data-text="scalar plain number, quantity a single number that says only how much, with no direction. 5 kg of flour, 30 °c, 12 volts. one number tells the whole story; compare a vector, which also needs a direction.">
  <h2><a href="#scalar">Scalar</a></h2>
@@ -455,6 +559,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/02-matrices/#table">Lesson 2 · 1 A table</a></p>
  <div class="rel"><a class="chip" href="#matrix">Matrix</a> <a class="chip" href="#matrix-multiplication">Matrix × matrix</a></div>
 </article>
+<article class="term" id="sigmoid" data-text="sigmoid logistic function, σ σ(z) = 1 ÷ (1 + e^−z): squashes any number into the range 0 to 1, with σ(0) = 0.5. a dimmer switch with soft ends: big changes in the middle, almost none near fully off or fully on.">
+ <h2><a href="#sigmoid">Sigmoid</a></h2>
+ <p class="also">Also called: logistic function, σ</p>
+ <p>σ(z) = 1 ÷ (1 + e^−z): squashes any number into the range 0 to 1, with σ(0) = 0.5.</p>
+ <p class="phys"><b>What it means in the real world:</b> A dimmer switch with soft ends: big changes in the middle, almost none near fully off or fully on.</p>
+ <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#sigmoid">Lesson 8 · 2 The sigmoid</a></p>
+ <div class="rel"><a class="chip" href="#logistic-regression">Logistic regression</a> <a class="chip" href="#odds">Odds and log-odds</a> <a class="chip" href="#neuron">Neuron</a></div>
+</article>
 <article class="term" id="slope" data-text="slope rate of change, gradient of a line rise ÷ run: how much the output changes for each unit the input changes. positive goes up, zero is flat, negative goes down. a speed in km/h, a road’s steepness, litres per minute filling a tank.">
  <h2><a href="#slope">Slope</a></h2>
  <p class="also">Also called: rate of change, gradient of a line</p>
@@ -462,6 +574,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> A speed in km/h, a road’s steepness, litres per minute filling a tank.</p>
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#rate">Lesson 3 · 1 Rate of change</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a></div>
+</article>
+<article class="term" id="softmax" data-text="softmax normalised exponential turns a list of scores into chances that are positive and add to 1: e^zₖ ÷ σ e^zⱼ. scores 2, 1, 0.1 for cat, dog, bird become 0.659, 0.242, 0.099. a language model uses it to choose its next token.">
+ <h2><a href="#softmax">Softmax</a></h2>
+ <p class="also">Also called: normalised exponential</p>
+ <p>Turns a list of scores into chances that are positive and add to 1: e^zₖ ÷ Σ e^zⱼ.</p>
+ <p class="phys"><b>What it means in the real world:</b> Scores 2, 1, 0.1 for cat, dog, bird become 0.659, 0.242, 0.099. A language model uses it to choose its next token.</p>
+ <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#softmax">Lesson 8 · 7 Many classes</a></p>
+ <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#cross-entropy">Cross-entropy</a> <a class="chip" href="#classification">Classification</a></div>
 </article>
 <article class="term" id="surprise" data-text="surprise information content, self-information how much you learn when an event of chance p happens: −log₂ p bits. halving the chance adds one bit; a certain event carries 0 bits. “it snowed in karachi” carries far more information than “the sun rose”.">
  <h2><a href="#surprise">Surprise</a></h2>

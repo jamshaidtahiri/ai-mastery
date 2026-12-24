@@ -14,7 +14,7 @@ LESSONS = [
  (5, "05-probability", "Probability, distributions and Bayes’ rule", 1, ["prob"], "school maths", "MML ch 6, sections 6.1 to 6.5", ""),
  (6, "06-information", "Information: entropy, cross-entropy and KL divergence", 1, ["info"], "Lesson 5", "MacKay, Information Theory, ch 2 (and ch 8 optional)", ""),
  # ---- Stage 2 · Classical ML and probabilistic models
- (7, "07-linear-regression", "Linear regression: fitting a line by minimising error", 2, ["linreg"], "Lessons 2 and 4", "MML ch 9 (linear regression)", ""),
+ (7, "07-linear-regression", "Linear regression: fitting a line by minimising error", 2, ["linreg"], "Lessons 2 and 4", "MML ch 9, sections 9.1 to 9.2 (least squares)", ""),
  (8, "08-logistic-regression", "Logistic regression: one neuron that classifies", 2, ["linreg"], "Lessons 6 and 7", "SLP3 ch 4, Logistic Regression and Text Classification", ""),
  (9, "09-evaluation", "Train, validate, test and the metrics that matter", 2, ["eval"], "Lesson 8", "SLP3 ch 4 (evaluation part); Huyen, Designing ML Systems ch 6", ""),
  (10, "10-trees", "Decision trees, random forests and boosting", 2, ["trees"], "Lesson 9", "Huyen, Designing ML Systems ch 5 (features) and ch 6", ""),
@@ -106,7 +106,7 @@ LESSONS = [
  (85, "85-agentrag", "agentRAG: the whole system", 13, ["agentrag"], "all of stage 13", "LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10", "edge sec"),
 ]
 
-STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live"}
+STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live"}
 
 STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic models", "Search and classical planning",
                "Neural networks and PyTorch", "Vision, sequences and speech", "Transformers, LLMs and LLM engineering",

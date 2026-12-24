@@ -4,5 +4,7 @@
  "3": "Slopes by zooming in, three shortcut rules, the chain rule forward and backward, partial derivatives and the gradient arrow on a hill map.",
  "4": "One downhill step by hand on rice prices, a learning-rate lab from too slow to blowing up, momentum, mini-batches and Adam.",
  "5": "Chances as fractions, and/or, the 1,000-board factory and Bayes’ rule, dice distributions, mean, spread and the bell curve.",
- "6": "Surprise in bits, entropy and the shortest code, cross-entropy as the classifier loss, KL divergence and perplexity."
+ "6": "Surprise in bits, entropy and the shortest code, cross-entropy as the classifier loss, KL divergence and perplexity.",
+ "7": "Five deliveries and a straight line: residuals as squares, the best line from five sums, gradient descent and matrices, R², and a curve that overfits.",
+ "8": "Will a motor fail? The sigmoid, one neuron, cross-entropy, training an S-curve on ten motors, thresholds and softmax."
 }

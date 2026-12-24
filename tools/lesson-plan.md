@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 6 of 85 lessons live.
+Progress: 8 of 85 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -22,8 +22,8 @@ Progress: 6 of 85 lessons live.
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 7 | Linear regression: fitting a line by minimising error | Linear & logistic reg. | Lessons 2 and 4 | MML ch 9 (linear regression) |  | planned |
-| 8 | Logistic regression: one neuron that classifies | Linear & logistic reg. | Lessons 6 and 7 | SLP3 ch 4, Logistic Regression and Text Classification |  | planned |
+| 7 | [Linear regression: fitting a line by minimising error](https://jamshaidtahiri.github.io/ai-mastery/lessons/07-linear-regression/) | Linear & logistic reg. | Lessons 2 and 4 | MML ch 9, sections 9.1 to 9.2 (least squares) |  | live |
+| 8 | [Logistic regression: one neuron that classifies](https://jamshaidtahiri.github.io/ai-mastery/lessons/08-logistic-regression/) | Linear & logistic reg. | Lessons 6 and 7 | SLP3 ch 4, Logistic Regression and Text Classification |  | live |
 | 9 | Train, validate, test and the metrics that matter | Train, validate, metrics | Lesson 8 | SLP3 ch 4 (evaluation part); Huyen, Designing ML Systems ch 6 |  | planned |
 | 10 | Decision trees, random forests and boosting | Trees & ensembles | Lesson 9 | Huyen, Designing ML Systems ch 5 (features) and ch 6 |  | planned |
 | 11 | Clustering, PCA and nearest neighbours | Clustering, PCA, k-NN | Lessons 2 and 9 | MML ch 10 (PCA) and ch 11 (mixture models) |  | planned |
