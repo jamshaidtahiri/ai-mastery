@@ -101,7 +101,7 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the price is n²", 
 
 S.append(dict(id="meaning", toc="Real world", h2="Where attention works", body='''
   <div class="ex">
-   <div><h3>Language models</h3><p>Every open language model, from tiny ones on a phone to the largest, is layers of self-attention (Stage 6).</p></div>
+   <div><h3>Language models</h3><p>Most language models are built around self-attention, and many of the newest open ones mix it with cheaper layers that keep a running summary (Lesson 31).</p></div>
    <div><h3>Translation</h3><p>Attention was first used to let a translator look back at the right source word while writing each target word.</p></div>
    <div><h3>Speech and vision</h3><p>Open speech recognisers such as Whisper attend over audio frames; vision transformers attend over image patches (Lessons 29 and 36).</p></div>
    <div><h3>Retrieval</h3><p>Scoring documents against a question by dot product, then blending the best, is attention at the scale of a library (Stage 9).</p></div>
