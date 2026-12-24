@@ -211,7 +211,7 @@ function panel(x0,title,ymax,ticks,series){const W=210,H=150,y0=40,X=e=>x0+e*W/3
  series.forEach(([vals,col,dash])=>{h+=`<path d="${vals.map((v,e)=>(e?'L':'M')+X(e).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" style="fill:none;stroke:${col};stroke-width:2.5;${dash?'stroke-dasharray:6 4':''}"/>`});
  return h}
 function draw(){const R=RUNS[cur];const tl=R.map(r=>r[0]),va=R.map(r=>r[1]),vl=R.map(r=>r[2]);
- let h=panel(34,'Loss (solid: training, dashed: validation)',2.5,[0,0.5,1,1.5,2,2.5],[[tl,'var(--hot)',0],[vl,'var(--acc)',1]]);
+ let h=panel(34,'Loss',2.5,[0,0.5,1,1.5,2,2.5],[[tl,'var(--hot)',0],[vl,'var(--acc)',1]]);
  h+=panel(300,'Validation accuracy',1,[0,0.25,0.5,0.75,1],[[va,'var(--acc)',0]]);
  $('tr').innerHTML=h;
  let be=0;va.forEach((v,e)=>{if(v>va[be])be=e});let ml=0;vl.forEach((v,e)=>{if(v<vl[ml])ml=e});
