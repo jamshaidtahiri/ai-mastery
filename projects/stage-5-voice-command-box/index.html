@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 5 project · An offline voice command box · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="stage-5-voice-command-box" data-title="Stage 5 project · An offline voice command box">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-5">Stage 5 · Vision, sequences and speech</a></li><li aria-current="page">Stage 5 project</li></ol>
+  <h1>An offline voice command box</h1>
+  <p class="lede">Recognise five spoken commands, ignore every other word, and answer each command out loud, with no internet. Then test it on a voice it has never heard, and fix it by enrolling that voice.</p>
+  <p class="lmeta">Stage 5 · Stage 5 project · about 120 minutes · after Stage 5 · optional, no marks</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#brief">Start the project</a><a class="am-btn" id="am-restart" hidden href="#brief">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-5-voice-command-box.ipynb">notebook</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="brief"><span class="rt-n">1</span><div><a href="#brief">The brief</a><small>What you build and what it reuses</small><span class="rt-c"></span></div></li><li data-secs="steps code"><span class="rt-n">2</span><div><a href="#steps">Build it</a><small>Six steps, in the notebook</small><span class="rt-c"></span></div></li><li data-secs="done further"><span class="rt-n">3</span><div><a href="#done">Check it</a><small>Done when, and the reference result</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#brief">1 The brief</a></li><li><a href="#steps">2 The steps</a></li><li><a href="#done">3 Done when</a></li><li><a href="#further">4 Take it further</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="brief">
+ <div class="wrap">
+  <h2>1 · What you will build</h2>
+
+  <p>A small box that listens for five spoken commands and answers each one out loud, with no internet: “one” turns the lights on, “two” off, “three” asks the time, “four” the battery level and “five” stops. Every other word must be ignored, which turns out to be the hard part.</p>
+  <p>You reuse Lesson 29’s keyword spotter, add a sixth answer for “not a command” and a confidence rule, find the words in a stream with an energy rule like <a href="../../lessons/30-text-to-speech/">Lesson 30</a>’s voice-activity detector, and speak the reply with eSpeak NG, an open speech synthesiser that runs on a Raspberry Pi. Then you test it the honest way, on a voice it has never heard, and fix it by enrolling that voice.</p>
+  <ul>
+   <li><b>Time:</b> about two hours. Optional, with no marks.</li>
+   <li><b>Uses:</b> spectrogram features and the CNN spotter (<a href="../../lessons/29-speech-recognition/">Lesson 29</a>), voice-activity detection and text-to-speech (<a href="../../lessons/30-text-to-speech/">Lesson 30</a>).</li>
+   <li><b>Runs:</b> in Colab or on your own computer, because training needs PyTorch. The first run downloads the Free Spoken Digit Dataset (about 16 MB, CC BY-SA 4.0); after that it works offline. Speaking needs eSpeak NG (GPL-3.0-or-later): <code>apt install espeak-ng</code> on Linux and Colab; without it the replies are printed.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>2 · The steps</h2>
+
+  <ol>
+   <li><b>Commands:</b> map the ten digits to six answers: five commands and “not a command”.</li>
+   <li><b>Train and test:</b> the dataset’s own split, recordings 0 to 4 of every speaker for testing.</li>
+   <li><b>Only act when sure:</b> a confidence rule that turns a doubtful command into “not a command”, measured at several thresholds.</li>
+   <li><b>A new voice:</b> train without one speaker and test on him, then add 20 of his recordings per word and test again.</li>
+   <li><b>Find the words:</b> an energy rule that cuts a stream of sound into the stretches where someone speaks.</li>
+   <li><b>Answer out loud:</b> a reply for each command, spoken offline, and the time from the end of a word to the start of the answer.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="done">
+ <div class="wrap">
+  <h2>3 · You are done when</h2>
+
+  <ul>
+   <li>The box acts on the commands in the test set and ignores the other words, and you know its numbers at your chosen threshold.</li>
+   <li>You have measured it on a voice it never trained on, before and after enrolling that voice.</li>
+   <li>A stream with four words in it gives four answers, spoken or printed, with the time each one took.</li>
+  </ul>
+  <h3>What the reference solution got</h3>
+  <p>On the dataset’s test recordings the six-way spotter was right 98.3% of the time. With the confidence rule at 0.5 it acted on 96.7% of the commands, never did the wrong thing and never acted on another word; raising the threshold to 0.9 made it more careful and cost commands (84.7%).</p>
+  <p>Then the honest test. Trained without the speaker george, it acted on only 10.7% of his commands, though it still almost never did the wrong thing: it heard a voice it did not know and stayed quiet. After adding 20 of his recordings per word to training, it acted on 92.0% of his other commands, with 0.7% wrong actions. That is why voice assistants ask you to say a few phrases when you set them up. In a stream of four words with quiet gaps, the energy rule found all four.</p>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap">
+  <h2>4 · Take it further</h2>
+
+  <ul>
+   <li>Record yourself saying the five digits ten times each (8,000 samples per second, mono), enrol your voice, and use your microphone.</li>
+   <li>Add a wake word: only listen for commands after “zero”. How much does that cut false accepts in a long stream?</li>
+   <li>Copy the model to a Raspberry Pi and time it there; add the times to a model card like the Stage 4 project’s.</li>
+  </ul>
+
+ </div>
+</section>
+
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Six steps from a keyword spotter to a box that answers out loud. Each has a check that says what went wrong, and a folded answer.</p>
+  <p class="nbacts"><a class="am-btn pri" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-5-voice-command-box.ipynb">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/jamshaidtahiri/ai-mastery/main/notebooks/project-stage-5-voice-command-box.ipynb" download>Download the notebook</a></p>
+  <p class="small">This notebook needs PyTorch, NumPy and SciPy, so it runs in Colab or on your own computer, not in the in-browser lab. Its first run downloads the Free Spoken Digit Dataset, about 16 MB, released under CC BY-SA 4.0. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-5-voice-command-box.ipynb"><code>project-stage-5-voice-command-box.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install torch numpy scipy jupyterlab
+jupyter lab project-stage-5-voice-command-box.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download torch numpy scipy jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels torch numpy scipy jupyterlab
+jupyter lab project-stage-5-voice-command-box.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>On to Stage 6, where one architecture, the transformer, reads text, pictures and sound. See where this project leads on the <a href="../../concept-map/#speech">concept map</a>.</p>
+  <p class="small"><b>Uses:</b> <a href="../../lessons/29-speech-recognition/">Lesson 29</a> and <a href="../../lessons/30-text-to-speech/">Lesson 30</a>. eSpeak NG: <a href="https://github.com/espeak-ng/espeak-ng">github.com/espeak-ng/espeak-ng</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this project:</b> <a href="../../glossary/#keyword-spotting">keyword spotting</a> · <a href="../../glossary/#voice-activity-detection">voice activity detection</a> · <a href="../../glossary/#text-to-speech">text-to-speech</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/30-text-to-speech/"><small>Before this</small><b>Lesson 30 · Text-to-speech</b><span>The last lesson of Stage 5.</span></a>
+   <a href="../../lessons/31-transformer/"><small>Next</small><b>Lesson 31 · The transformer block</b><span>Stage 6 starts here.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 5, project</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"final": []});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>
