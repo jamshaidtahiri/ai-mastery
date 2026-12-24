@@ -137,6 +137,22 @@
   ]
  },
  {
+  "id": "attention",
+  "name": "Attention",
+  "also": "attention mechanism",
+  "defn": "A soft look-up: score each stored key against a query by dot product, turn the scores into weights with softmax, and return the weighted average of the stored values. It connects any two positions directly.",
+  "phys": "A query (2, 0) splits its attention 0.468, 0.063, 0.468 over three keys and returns (7.03, 2.97).",
+  "first": [
+   "../lessons/28-attention/#why",
+   "Lesson 28 · 1 Why attention"
+  ],
+  "rel": [
+   "query-key-value",
+   "self-attention",
+   "softmax"
+  ]
+ },
+ {
   "id": "autograd",
   "name": "Autograd",
   "also": "automatic differentiation",
@@ -331,6 +347,20 @@
   "rel": [
    "tensor",
    "shape"
+  ]
+ },
+ {
+  "id": "causal-mask",
+  "name": "Causal mask",
+  "also": "look-ahead mask",
+  "defn": "Setting the attention scores for later positions to minus infinity before the softmax, so each step can only attend to itself and earlier steps. Needed for generating sequences one step at a time.",
+  "phys": "Step 2 of three gets weights 0.269, 0.731 and exactly 0 for step 3.",
+  "first": [
+   "../lessons/28-attention/#self",
+   "Lesson 28 · 5 Self-attention"
+  ],
+  "rel": [
+   "self-attention"
   ]
  },
  {
@@ -605,6 +635,21 @@
   ],
   "rel": [
    "validation-set"
+  ]
+ },
+ {
+  "id": "ctc",
+  "name": "CTC (connectionist temporal classification)",
+  "also": "CTC loss, CTC decoding",
+  "defn": "A way to train and read sequence outputs without knowing where each symbol starts: the network outputs one symbol or a blank per frame; repeats are merged and blanks dropped, and training adds up every path that collapses to the right answer.",
+  "phys": "“–ss–eev–enn–” collapses to “seven”; the blank in “hel–lo” keeps both l’s.",
+  "first": [
+   "../lessons/29-speech-recognition/#ctc",
+   "Lesson 29 · 6 From words to sentences"
+  ],
+  "rel": [
+   "recurrent-neural-network",
+   "attention"
   ]
  },
  {
@@ -1031,6 +1076,21 @@
   ]
  },
  {
+  "id": "formant",
+  "name": "Formant",
+  "also": "vocal-tract resonance, F1, F2",
+  "defn": "A resonance of the throat and mouth that makes harmonics near it louder. The first two formants largely decide which vowel is heard; moving the tongue and lips moves them.",
+  "phys": "“father” has formants near 730 and 1,090 Hz; “see” near 270 and 2,290 Hz.",
+  "first": [
+   "../lessons/30-text-to-speech/#source",
+   "Lesson 30 · 2 How voices work"
+  ],
+  "rel": [
+   "spectrogram",
+   "text-to-speech"
+  ]
+ },
+ {
   "id": "forward-algorithm",
   "name": "Forward algorithm",
   "also": "forward pass, recursive Bayesian filter",
@@ -1380,6 +1440,21 @@
   ]
  },
  {
+  "id": "keyword-spotting",
+  "name": "Keyword spotting",
+  "also": "wake-word detection, KWS",
+  "defn": "Recognising a small, fixed set of spoken words or commands, usually with a small model that listens all the time on the device itself.",
+  "phys": "A 30,058-parameter CNN reads one second of audio in about 1 ms on a laptop processor.",
+  "first": [
+   "../lessons/29-speech-recognition/#edge",
+   "Lesson 29 · 7 Edge corner"
+  ],
+  "rel": [
+   "mel-spectrogram",
+   "convolutional-network"
+  ]
+ },
+ {
   "id": "kl-divergence",
   "name": "KL divergence",
   "also": "Kullback–Leibler divergence, relative entropy, D(p ‖ q)",
@@ -1626,6 +1701,20 @@
   ]
  },
  {
+  "id": "mel-spectrogram",
+  "name": "Mel spectrogram",
+  "also": "log-mel features, filter bank features",
+  "defn": "A spectrogram whose frequencies are grouped into bands on the mel scale, which follows how people hear pitch, with the log of each band’s energy taken.",
+  "phys": "40 mel bands by 80 frames of 10 ms: each spoken digit becomes a 40 × 80 picture.",
+  "first": [
+   "../lessons/29-speech-recognition/#mel",
+   "Lesson 29 · 3 Mel and log"
+  ],
+  "rel": [
+   "spectrogram"
+  ]
+ },
+ {
   "id": "mini-batch",
   "name": "Mini-batch",
   "also": "batch, stochastic gradient descent (SGD)",
@@ -1669,6 +1758,21 @@
   "rel": [
    "gradient-descent",
    "adam"
+  ]
+ },
+ {
+  "id": "multi-head-attention",
+  "name": "Multi-head attention",
+  "also": "attention heads",
+  "defn": "Several attention layers run side by side on slices of the width, each free to look for something different; their outputs are joined and mixed by one more matrix.",
+  "phys": "Width 64 with 4 heads: each head works in 16 numbers; 16,640 parameters for any number of heads.",
+  "first": [
+   "../lessons/28-attention/#heads",
+   "Lesson 28 · 6 Many heads"
+  ],
+  "rel": [
+   "self-attention",
+   "attention"
   ]
  },
  {
@@ -1933,6 +2037,20 @@
   ]
  },
  {
+  "id": "phoneme",
+  "name": "Phoneme",
+  "also": "speech sound, ARPAbet, IPA",
+  "defn": "One of the distinct sound units of a language. Spelling and sound differ, so TTS converts words to phonemes before predicting sound.",
+  "phys": "“turn” is four letters but three phonemes: T ER N.",
+  "first": [
+   "../lessons/30-text-to-speech/#pipeline",
+   "Lesson 30 · 1 From text to sound"
+  ],
+  "rel": [
+   "text-to-speech"
+  ]
+ },
+ {
   "id": "pooling",
   "name": "Pooling",
   "also": "max pooling, average pooling, downsampling",
@@ -2036,6 +2154,20 @@
   "rel": [
    "scale-factor",
    "floating-point"
+  ]
+ },
+ {
+  "id": "query-key-value",
+  "name": "Query, key, value",
+  "also": "Q, K, V",
+  "defn": "The three roles in attention. The query says what is wanted, each key says what its item is about, each value holds what the item returns. In self-attention each step makes all three with learned matrices.",
+  "phys": "Keys at the four compass points, values 10, 20, 30, 40: a query pointing north-east blends the north and east values.",
+  "first": [
+   "../lessons/28-attention/#qkv",
+   "Lesson 28 · 2 Query, key, value"
+  ],
+  "rel": [
+   "attention"
   ]
  },
  {
@@ -2221,6 +2353,20 @@
   ]
  },
  {
+  "id": "sample-rate",
+  "name": "Sample rate",
+  "also": "sampling rate, Hz, kHz",
+  "defn": "How many times per second a signal is measured. A recording can only hold pitches up to half its sample rate.",
+  "phys": "8,000 samples a second hold speech up to 4,000 Hz: a 0.42 s spoken digit is about 3,360 numbers.",
+  "first": [
+   "../lessons/29-speech-recognition/#sound",
+   "Lesson 29 · 1 Sound as numbers"
+  ],
+  "rel": [
+   "spectrogram"
+  ]
+ },
+ {
   "id": "sampling",
   "name": "Sampling",
   "also": "Monte Carlo, stochastic simulation",
@@ -2265,6 +2411,21 @@
   ]
  },
  {
+  "id": "scaled-dot-product-attention",
+  "name": "Scaled dot-product attention",
+  "also": "softmax(QKᵀ/√d)V",
+  "defn": "Attention with every score divided by √d, the square root of the key width, so scores keep the same size at any width and softmax does not saturate.",
+  "phys": "At width 512 the largest of 8 weights averaged 0.96 unscaled and 0.37 scaled.",
+  "first": [
+   "../lessons/28-attention/#scale",
+   "Lesson 28 · 4 Scaling"
+  ],
+  "rel": [
+   "attention",
+   "softmax"
+  ]
+ },
+ {
   "id": "scaling",
   "name": "Scaling",
   "also": "scalar multiplication",
@@ -2277,6 +2438,22 @@
   "rel": [
    "vector-addition",
    "unit-vector"
+  ]
+ },
+ {
+  "id": "self-attention",
+  "name": "Self-attention",
+  "also": "intra-attention",
+  "defn": "Attention in which the queries, keys and values all come from the same sequence, so every step can look at every other step.",
+  "phys": "softmax(Q Kᵀ ÷ √d) V: three matrix products and a softmax for the whole sequence.",
+  "first": [
+   "../lessons/28-attention/#self",
+   "Lesson 28 · 5 Self-attention"
+  ],
+  "rel": [
+   "attention",
+   "causal-mask",
+   "multi-head-attention"
   ]
  },
  {
@@ -2387,6 +2564,21 @@
   ]
  },
  {
+  "id": "spectrogram",
+  "name": "Spectrogram",
+  "also": "short-time Fourier transform, STFT",
+  "defn": "A picture of a sound: cut it into short overlapping windows, measure each window’s frequencies with the Fourier transform, and lay the windows side by side. Time runs across, pitch up, brightness is energy.",
+  "phys": "Vowels appear as a few bright horizontal bands; an “s” as a hiss across the top.",
+  "first": [
+   "../lessons/29-speech-recognition/#spectro",
+   "Lesson 29 · 2 Spectrograms"
+  ],
+  "rel": [
+   "sample-rate",
+   "mel-spectrogram"
+  ]
+ },
+ {
   "id": "state-space",
   "name": "State space",
   "also": "search space, state graph",
@@ -2489,6 +2681,22 @@
   "rel": [
    "validation-set",
    "data-leakage"
+  ]
+ },
+ {
+  "id": "text-to-speech",
+  "name": "Text-to-speech",
+  "also": "TTS, speech synthesis",
+  "defn": "Turning written text into spoken audio: normalise the text, convert words to phonemes, predict a spectrogram with an acoustic model, and make the wave with a vocoder.",
+  "phys": "“Turn left in 200 m” becomes “turn left in two hundred metres”, then T ER N · L EH F T …, then sound.",
+  "first": [
+   "../lessons/30-text-to-speech/#pipeline",
+   "Lesson 30 · 1 From text to sound"
+  ],
+  "rel": [
+   "phoneme",
+   "vocoder",
+   "mel-spectrogram"
   ]
  },
  {
@@ -2751,6 +2959,35 @@
   "rel": [
    "forward-algorithm",
    "hidden-markov-model"
+  ]
+ },
+ {
+  "id": "vocoder",
+  "name": "Vocoder",
+  "also": "neural vocoder, Griffin-Lim, HiFi-GAN",
+  "defn": "The step that turns a spectrogram back into an audio wave. A spectrogram keeps strengths but not phases, so the vocoder must rebuild them, by repeated estimation (Griffin-Lim) or with a trained network.",
+  "phys": "Griffin-Lim cut the spectral error from 0.60 to 0.10 in 100 rounds, at 0.16 to 0.28 s per second of audio on the course machine.",
+  "first": [
+   "../lessons/30-text-to-speech/#vocoder",
+   "Lesson 30 · 4 Picture to wave"
+  ],
+  "rel": [
+   "spectrogram",
+   "text-to-speech"
+  ]
+ },
+ {
+  "id": "voice-activity-detection",
+  "name": "Voice activity detection",
+  "also": "VAD, endpointing",
+  "defn": "Deciding, frame by frame, whether someone is speaking, and when they have finished. A hold time keeps short pauses from ending a turn, at the cost of waiting.",
+  "phys": "With a 500 ms hold, two words separated by a 300 ms pause became one utterance, decided 490 ms after the end.",
+  "first": [
+   "../lessons/30-text-to-speech/#loop",
+   "Lesson 30 · 5 The voice loop"
+  ],
+  "rel": [
+   "keyword-spotting"
   ]
  },
  {

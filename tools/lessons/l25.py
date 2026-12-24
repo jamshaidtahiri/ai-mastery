@@ -8,9 +8,9 @@ Of the 104 false alarms at 0.5, 80 have a good box but the wrong digit. Mean IoU
 Small digits: 86.1% found with the right digit (93.4% boxed); large: 91.2% (95.9% boxed).
 Worked IoU: (2,2)-(10,10) and (6,4)-(14,12): overlap 4 x 6 = 24, union 104, IoU 0.231.
 NMS example: A (20,20,60,60) 0.92, B (24,22,64,62) 0.81, D (80,30,110,60) 0.77, C (28,26,68,64) 0.58; IoU(A,B)=0.747, IoU(A,C)=0.535, IoU(A,D)=0.
-Edge corner, course machine (cloud VM, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 CPU), five runs: file 248,261 bytes;
-one picture 32 x 32: 0.36-0.51 ms (1 thread), 0.25-0.32 ms (4); 128 x 128: 3.9-5.3 / 1.7-2.1 ms; 320 x 320: 23-30 / 7.8-9.4 ms;
-600 test scenes at once: 152-217 / 54-70 ms."""
+Edge corner, course machine (cloud VM, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 CPU), six runs: file 248,261 bytes;
+one picture 32 x 32: 0.36-0.51 ms (1 thread), 0.24-0.32 ms (4); 128 x 128: 3.9-5.3 / 1.5-2.1 ms; 320 x 320: 23-30 / 7.7-9.4 ms;
+600 test scenes at once: 146-217 / 44-70 ms."""
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from lessonkit import stepper_html, quizbox
@@ -87,12 +87,12 @@ S.append(dict(id="score", toc="Scoring a detector", h2="Precision, recall and mA
 
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: cost grows with pixels", body='''
   <div class="note edge">
-  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), five separate runs. The detector is all convolutions, so it accepts pictures of any size; only the grid gets finer.</p>
+  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), six separate runs; the machine is shared, so times spread. The detector is all convolutions, so it accepts pictures of any size; only the grid gets finer.</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>picture</th><th>1 thread</th><th>4 threads</th></tr></thead><tbody>
-   <tr><td>32 × 32</td><td>0.36 to 0.51 ms</td><td>0.25 to 0.32 ms</td></tr>
-   <tr><td>128 × 128 (16 × the pixels)</td><td>3.9 to 5.3 ms</td><td>1.7 to 2.1 ms</td></tr>
-   <tr><td>320 × 320 (100 × the pixels)</td><td>23 to 30 ms</td><td>7.8 to 9.4 ms</td></tr>
-   <tr><td>600 scenes of 32 × 32 at once</td><td>152 to 217 ms</td><td>54 to 70 ms</td></tr>
+   <tr><td>32 × 32</td><td>0.36 to 0.51 ms</td><td>0.24 to 0.32 ms</td></tr>
+   <tr><td>128 × 128 (16 × the pixels)</td><td>3.9 to 5.3 ms</td><td>1.5 to 2.1 ms</td></tr>
+   <tr><td>320 × 320 (100 × the pixels)</td><td>23 to 30 ms</td><td>7.7 to 9.4 ms</td></tr>
+   <tr><td>600 scenes of 32 × 32 at once</td><td>146 to 217 ms</td><td>44 to 70 ms</td></tr>
   </tbody></table></div>
   <p>The file is 248 KB for 61,199 parameters. Time grows roughly with the number of pixels, so input size is the first dial on a small device. A camera at 30 frames a second leaves 33 ms per frame: at 320 × 320 this small network fits on one core of this machine with little room to spare, and real detectors are far larger. On boards, people shrink the input, run detection on every second or third frame and track boxes in between, and use int8 on a neural accelerator. Measure your own board with the notebook’s timing cell before choosing.</p>
   </div>'''))

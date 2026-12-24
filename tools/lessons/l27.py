@@ -7,8 +7,8 @@ Gap 10: both 100% by the first check, 250 steps. Gap 20 (seed 0/1/2): LSTM solve
 Gap 30, 4,000 steps: RNN stays at chance (10%), LSTM 80-90%. Gap 40, LSTM 8,000 steps: about 20%.
 Slope reaching the first step relative to the last, at the start of training (256 sequences): gap 5 RNN 7.1e-2 LSTM 3.4e-1; 10: 3.3e-3 / 1.5e-1; 20: 1.0e-5 / 3.3e-2; 40: 1.8e-10 / 1.3e-3.
 Parameters: recurrent layer RNN 4,736, LSTM 18,944 (whole model 5,546 and 19,754).
-Edge corner, course machine (cloud VM, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 CPU), five runs, 1 thread, hidden 64:
-one step RNNCell 8.5-12 us, LSTMCell 15.5-22 us; a 40-step sequence nn.RNN 0.15-0.26 ms, nn.LSTM 0.13-0.20 ms; 400 steps 1.2-2.1 ms and 0.68-1.05 ms."""
+Edge corner, course machine (cloud VM, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 CPU), six runs, 1 thread, hidden 64:
+one step RNNCell 8.4-12 us, LSTMCell 15-22 us; a 40-step sequence nn.RNN 0.14-0.26 ms, nn.LSTM 0.11-0.20 ms; 400 steps 1.2-2.1 ms and 0.67-1.05 ms."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from lessonkit import stepper_html, quizbox
@@ -86,11 +86,11 @@ S.append(dict(id="memory", toc="Measured", h2="The memory test, measured", body=
 
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: memory that does not grow", body='''
   <div class="note edge">
-  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), five separate runs, 1 thread, 64 memory units; the times spread because the machine is shared:</p>
+  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), six separate runs, 1 thread, 64 memory units; the times spread because the machine is shared:</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th></th><th>RNN</th><th>LSTM</th></tr></thead><tbody>
-   <tr><td>one step, as data arrives</td><td>8.5 to 12 µs</td><td>15.5 to 22 µs</td></tr>
-   <tr><td>a 40-step sequence at once</td><td>0.15 to 0.26 ms</td><td>0.13 to 0.20 ms</td></tr>
-   <tr><td>a 400-step sequence at once</td><td>1.2 to 2.1 ms</td><td>0.68 to 1.05 ms</td></tr>
+   <tr><td>one step, as data arrives</td><td>8 to 12 µs</td><td>15 to 22 µs</td></tr>
+   <tr><td>a 40-step sequence at once</td><td>0.14 to 0.26 ms</td><td>0.11 to 0.20 ms</td></tr>
+   <tr><td>a 400-step sequence at once</td><td>1.2 to 2.1 ms</td><td>0.67 to 1.05 ms</td></tr>
    <tr><td>memory carried between steps</td><td>64 numbers</td><td>128 numbers (h and c)</td></tr>
   </tbody></table></div>
   <p>This is why recurrent networks suit small devices that listen all day: the memory is a fixed 64 or 128 numbers whether the stream has run for a second or a week, and each new sample costs a few microseconds. Time grows only in proportion to the length. One surprise: for whole sequences PyTorch’s LSTM was faster than its plain RNN, because the library has a specially tuned routine for it. How a layer is implemented can matter more than its textbook cost, so measure. Times on a microcontroller will differ; run the notebook’s timing cell there.</p>
@@ -220,7 +220,7 @@ CHEAT = dict(
      dict(wide=True, h="The big idea", body='<p>An <a href="../../../glossary/#recurrent-neural-network">RNN</a> reads one step at a time and carries a <a href="../../../glossary/#hidden-state">hidden state</a>. Slopes through time are products of many factors, so they vanish; the <a href="../../../glossary/#lstm">LSTM</a> adds a gated cell memory, c = f × c + i × g, that lets them flow.</p>'),
      dict(h="Worked numbers", body='<table><tr><td>RNN, w 0.5</td><td class="eq">h: 0.762, 0.363, 0.180</td></tr><tr><td>∂h₃/∂x₁</td><td class="eq">0.088</td></tr><tr><td>LSTM step</td><td class="eq">c = 0.705 + 0.381 = 1.085</td></tr><tr><td>LSTM output</td><td class="eq">h = 0.731 × 0.795 = 0.581</td></tr></table>'),
      dict(h="Memory test, 64 units", body='<table><tr><td>Gap 10</td><td class="eq">both 100%</td></tr><tr><td>Gap 20</td><td class="eq">LSTM ≤ 500 steps; RNN slow, failed once</td></tr><tr><td>Gap 30</td><td class="eq">RNN 10% · LSTM 80 to 90%</td></tr><tr><td>Gap 40</td><td class="eq">LSTM about 20%</td></tr></table>'),
-     dict(h="Edge corner (measured)", body='<ul><li>Course machine, Xeon 2.10 GHz, 1 thread: one step RNN 8.5 to 12 µs, LSTM 15.5 to 22 µs.</li><li>Memory: 64 or 128 numbers, however long the stream.</li><li>Small boards differ: measure yours.</li></ul>'),
+     dict(h="Edge corner (measured)", body='<ul><li>Course machine, Xeon 2.10 GHz, 1 thread: one step RNN 8 to 12 µs, LSTM 15 to 22 µs.</li><li>Memory: 64 or 128 numbers, however long the stream.</li><li>Small boards differ: measure yours.</li></ul>'),
      dict(h="Watch out", body='<ul><li>Clip gradients (here at 1.0).</li><li>LSTMs reach further, not forever.</li><li>Bidirectional needs the whole sequence.</li></ul>'),
      dict(wide=True, h="In code", body='<pre><code>emb = nn.Embedding(20, 8); lstm = nn.LSTM(8, 64, batch_first=True); out = nn.Linear(64, 10)\noutputs, (h, c) = lstm(emb(x))            # x: (batch, steps)\nlogits = out(outputs[:, -1])              # read the answer at the last step\nloss.backward(); nn.utils.clip_grad_norm_(params, 1.0); opt.step()</code></pre>'),
     ])

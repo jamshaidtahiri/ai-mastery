@@ -126,12 +126,12 @@
   <h2>7 · Edge corner: cost grows with pixels</h2>
 
   <div class="note edge">
-  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), five separate runs. The detector is all convolutions, so it accepts pictures of any size; only the grid gets finer.</p>
+  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), six separate runs; the machine is shared, so times spread. The detector is all convolutions, so it accepts pictures of any size; only the grid gets finer.</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>picture</th><th>1 thread</th><th>4 threads</th></tr></thead><tbody>
-   <tr><td>32 × 32</td><td>0.36 to 0.51 ms</td><td>0.25 to 0.32 ms</td></tr>
-   <tr><td>128 × 128 (16 × the pixels)</td><td>3.9 to 5.3 ms</td><td>1.7 to 2.1 ms</td></tr>
-   <tr><td>320 × 320 (100 × the pixels)</td><td>23 to 30 ms</td><td>7.8 to 9.4 ms</td></tr>
-   <tr><td>600 scenes of 32 × 32 at once</td><td>152 to 217 ms</td><td>54 to 70 ms</td></tr>
+   <tr><td>32 × 32</td><td>0.36 to 0.51 ms</td><td>0.24 to 0.32 ms</td></tr>
+   <tr><td>128 × 128 (16 × the pixels)</td><td>3.9 to 5.3 ms</td><td>1.5 to 2.1 ms</td></tr>
+   <tr><td>320 × 320 (100 × the pixels)</td><td>23 to 30 ms</td><td>7.7 to 9.4 ms</td></tr>
+   <tr><td>600 scenes of 32 × 32 at once</td><td>146 to 217 ms</td><td>44 to 70 ms</td></tr>
   </tbody></table></div>
   <p>The file is 248 KB for 61,199 parameters. Time grows roughly with the number of pixels, so input size is the first dial on a small device. A camera at 30 frames a second leaves 33 ms per frame: at 320 × 320 this small network fits on one core of this machine with little room to spare, and real detectors are far larger. On boards, people shrink the input, run detection on every second or third frame and track boxes in between, and use int8 on a neural accelerator. Measure your own board with the notebook’s timing cell before choosing.</p>
   </div>

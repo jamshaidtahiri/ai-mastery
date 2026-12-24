@@ -106,7 +106,7 @@ LESSONS = [
  (85, "85-agentrag", "agentRAG: the whole system", 13, ["agentrag"], "all of stage 13", "LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10", "edge sec"),
 ]
 
-STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live", 11: "live", 12: "live", 13: "live", 14: "live", 15: "live", 16: "live", 17: "live", 18: "live", 19: "live", 20: "live", 21: "live", 22: "live", 23: "live"}
+STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live", 11: "live", 12: "live", 13: "live", 14: "live", 15: "live", 16: "live", 17: "live", 18: "live", 19: "live", 20: "live", 21: "live", 22: "live", 23: "live", 24: "live", 25: "live", 26: "live", 27: "live", 28: "live", 29: "live", 30: "live"}
 
 STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic models", "Search and classical planning",
                "Neural networks and PyTorch", "Vision, sequences and speech", "Transformers, LLMs and LLM engineering",

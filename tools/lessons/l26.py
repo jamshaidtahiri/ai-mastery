@@ -7,9 +7,9 @@ encoder-decoder, no skips (105,284): 96.2%, 0.984/0.781/0.850/0.744, mIoU 0.840;
 U-Net with skips (116,804): 97.2%, 0.996/0.819/0.869/0.807, mIoU 0.873; boundary 91.5%, inside 98.4%.
 "All background": pixel accuracy 69.8%, mIoU 0.17.
 Worked example: 4 x 4 mask with a 2 x 2 square; prediction misses one square pixel and adds one: square IoU 3/5 = 0.6, background 11/13 = 0.846, mIoU 0.72, pixel accuracy 87.5%.
-Edge corner, course machine (cloud VM, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 CPU), four runs, 1 thread:
-one 32 x 32 scene: local 0.46-0.51 ms, encoder-decoder 1.2-1.4, U-Net 1.6-2.2; one 128 x 128: 4.4-7.3, 12-15, 14-21 ms;
-300 scenes: 148-187, 277-304, 331-416 ms (U-Net 4 threads 109-126 ms). U-Net file 474 KB."""
+Edge corner, course machine (cloud VM, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 CPU), five runs, 1 thread:
+one 32 x 32 scene: local 0.33-0.51 ms, encoder-decoder 1.2-1.4, U-Net 1.4-2.2; one 128 x 128: 4.1-7.3, 11.7-15, 13-21 ms;
+300 scenes: 127-187, 226-304, 280-416 ms (U-Net 4 threads 91-126 ms). U-Net file 474 KB."""
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from lessonkit import stepper_html, quizbox
@@ -75,13 +75,13 @@ S.append(dict(id="results", toc="Measured", h2="The three models, measured", bod
 
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: a full-size answer costs", body='''
   <div class="note edge">
-  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), four separate runs, 1 thread:</p>
+  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), five separate runs, 1 thread; the machine is shared, so times spread:</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>model</th><th>one 32 × 32 scene</th><th>one 128 × 128 picture</th><th>300 scenes at once</th></tr></thead><tbody>
-   <tr><td>local</td><td>0.46 to 0.51 ms</td><td>4.4 to 7.3 ms</td><td>148 to 187 ms</td></tr>
-   <tr><td>encoder-decoder</td><td>1.2 to 1.4 ms</td><td>12 to 15 ms</td><td>277 to 304 ms</td></tr>
-   <tr><td>U-Net</td><td>1.6 to 2.2 ms</td><td>14 to 21 ms</td><td>331 to 416 ms</td></tr>
+   <tr><td>local</td><td>0.33 to 0.51 ms</td><td>4.1 to 7.3 ms</td><td>127 to 187 ms</td></tr>
+   <tr><td>encoder-decoder</td><td>1.2 to 1.4 ms</td><td>12 to 15 ms</td><td>226 to 304 ms</td></tr>
+   <tr><td>U-Net</td><td>1.4 to 2.2 ms</td><td>13 to 21 ms</td><td>280 to 416 ms</td></tr>
   </tbody></table></div>
-  <p>With 4 threads the U-Net did the 300 scenes in 109 to 126 ms; its file is 474 KB. Even the 9,700-parameter local model is not cheap, because it keeps 32 channels at full size everywhere: segmentation pays for working at full resolution, and the decoder adds its work on top of the encoder’s. On a device, the usual moves are a smaller input, a light encoder borrowed from a phone classifier (MobileNet, Lesson 24), and a decoder that outputs at half or quarter size and is stretched back up. Measure your board with the notebook’s timing cell.</p>
+  <p>With 4 threads the U-Net did the 300 scenes in 91 to 126 ms; its file is 474 KB. Even the 9,700-parameter local model is not cheap, because it keeps 32 channels at full size everywhere: segmentation pays for working at full resolution, and the decoder adds its work on top of the encoder’s. On a device, the usual moves are a smaller input, a light encoder borrowed from a phone classifier (MobileNet, Lesson 24), and a decoder that outputs at half or quarter size and is stretched back up. Measure your board with the notebook’s timing cell.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where every pixel counts", body='''
@@ -220,7 +220,7 @@ CHEAT = dict(
      dict(wide=True, h="The big idea", body='<p><a href="../../../glossary/#semantic-segmentation">Segmentation</a> gives every pixel a class. The <a href="../../../glossary/#encoder-decoder">encoder</a> shrinks the picture to see whole objects; the decoder grows it back with <a href="../../../glossary/#transposed-convolution">transposed convolutions</a>; <a href="../../../glossary/#skip-connection">skips</a> bring back exact edges.</p>'),
      dict(h="Worked numbers", body='<table><tr><td>4 × 4 example</td><td class="eq">square 3/5 = 0.6 · mIoU 0.72</td></tr><tr><td>“All background”</td><td class="eq">pixels 69.8% · mIoU 0.17</td></tr><tr><td>U-Net sizes</td><td class="eq">32 → 16 → 8 → 16 → 32</td></tr></table>'),
      dict(h="Shape scenes, test set", body='<table><tr><td>Local 5 × 5</td><td class="eq">mIoU 0.49 · edges 78%</td></tr><tr><td>Encoder-decoder</td><td class="eq">mIoU 0.84 · edges 86%</td></tr><tr><td>U-Net</td><td class="eq">mIoU 0.87 · edges 91.5%</td></tr><tr><td>Inside pixels</td><td class="eq">88% → 98.3% → 98.4%</td></tr></table>'),
-     dict(h="Edge corner (measured)", body='<ul><li>Course machine, Xeon 2.10 GHz, 1 thread: U-Net 1.6 to 2.2 ms per 32 × 32 scene, 14 to 21 ms at 128 × 128.</li><li>Full-size maps cost: work grows with pixels.</li><li>Small boards differ: measure yours.</li></ul>'),
+     dict(h="Edge corner (measured)", body='<ul><li>Course machine, Xeon 2.10 GHz, 1 thread: U-Net 1.4 to 2.2 ms per 32 × 32 scene, 13 to 21 ms at 128 × 128.</li><li>Full-size maps cost: work grows with pixels.</li><li>Small boards differ: measure yours.</li></ul>'),
      dict(h="Watch out", body='<ul><li>Pixel accuracy hides missed small classes.</li><li>Context fixes insides; skips fix edges.</li><li>Semantic masks cannot count objects.</li></ul>'),
      dict(wide=True, h="In code", body='<pre><code>a = enc1(x); b = enc2(pool(a)); m = mid(pool(b))          # 32, 16, 8\nu = dec2(torch.cat([up2(m), b], 1))                        # back to 16, join skip\nu = dec1(torch.cat([up1(u), a], 1))                        # back to 32, join skip\nmask = head(u).argmax(1)                                   # a class per pixel\nloss = F.cross_entropy(head(u), true_mask)                 # cross-entropy per pixel</code></pre>'),
     ])

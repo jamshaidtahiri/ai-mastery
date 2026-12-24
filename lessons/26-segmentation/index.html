@@ -114,13 +114,13 @@
   <h2>7 · Edge corner: a full-size answer costs</h2>
 
   <div class="note edge">
-  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), four separate runs, 1 thread:</p>
+  <p><b>Measured</b> on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), five separate runs, 1 thread; the machine is shared, so times spread:</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>model</th><th>one 32 × 32 scene</th><th>one 128 × 128 picture</th><th>300 scenes at once</th></tr></thead><tbody>
-   <tr><td>local</td><td>0.46 to 0.51 ms</td><td>4.4 to 7.3 ms</td><td>148 to 187 ms</td></tr>
-   <tr><td>encoder-decoder</td><td>1.2 to 1.4 ms</td><td>12 to 15 ms</td><td>277 to 304 ms</td></tr>
-   <tr><td>U-Net</td><td>1.6 to 2.2 ms</td><td>14 to 21 ms</td><td>331 to 416 ms</td></tr>
+   <tr><td>local</td><td>0.33 to 0.51 ms</td><td>4.1 to 7.3 ms</td><td>127 to 187 ms</td></tr>
+   <tr><td>encoder-decoder</td><td>1.2 to 1.4 ms</td><td>12 to 15 ms</td><td>226 to 304 ms</td></tr>
+   <tr><td>U-Net</td><td>1.4 to 2.2 ms</td><td>13 to 21 ms</td><td>280 to 416 ms</td></tr>
   </tbody></table></div>
-  <p>With 4 threads the U-Net did the 300 scenes in 109 to 126 ms; its file is 474 KB. Even the 9,700-parameter local model is not cheap, because it keeps 32 channels at full size everywhere: segmentation pays for working at full resolution, and the decoder adds its work on top of the encoder’s. On a device, the usual moves are a smaller input, a light encoder borrowed from a phone classifier (MobileNet, Lesson 24), and a decoder that outputs at half or quarter size and is stretched back up. Measure your board with the notebook’s timing cell.</p>
+  <p>With 4 threads the U-Net did the 300 scenes in 91 to 126 ms; its file is 474 KB. Even the 9,700-parameter local model is not cheap, because it keeps 32 channels at full size everywhere: segmentation pays for working at full resolution, and the decoder adds its work on top of the encoder’s. On a device, the usual moves are a smaller input, a light encoder borrowed from a phone classifier (MobileNet, Lesson 24), and a decoder that outputs at half or quarter size and is stretched back up. Measure your board with the notebook’s timing cell.</p>
   </div>
  </div>
 </section>
@@ -167,7 +167,7 @@ jupyter lab lesson-26-segmentation.ipynb</code></pre></details>
   <div class="am-pager">
    <a href="cheatsheet/"><small>Revise</small><b>Lesson 26 cheat sheet</b><span>Everything on one printable page.</span></a>
    <a href="../25-detection/"><small>Before this</small><b>Lesson 25 · Object detection</b><span>What is where.</span></a>
-   <div aria-disabled="true"><small>Coming next</small><b>Lesson 27 · RNNs and LSTMs</b><span>Networks with memory.</span></div>
+   <a href="../27-rnn-lstm/"><small>Next lesson</small><b>Lesson 27 · RNNs and LSTMs</b><span>Networks with memory.</span></a>
   </div>
  </div>
 </section>

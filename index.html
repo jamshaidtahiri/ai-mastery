@@ -126,8 +126,8 @@
 <div class="am-wrap figwrap"><div class="figs">
 <div><b>School maths</b><span>is all you need to start</span></div>
 <div><b>About 45 min</b><span>per lesson, with quick checks</span></div>
-<div><b>23 lessons</b><span>ready now, up to number formats and a first look at quantisation</span></div>
-<div><b>Next</b><span>Lesson 24 · convolutional networks</span></div>
+<div><b>30 lessons</b><span>ready now, up to text-to-speech and an offline voice loop</span></div>
+<div><b>Next</b><span>Lesson 31 · the transformer block</span></div>
 </div></div>
 </section>
 
@@ -178,17 +178,18 @@
  </details>
 </article>
 <article class="stage active" id="stage-5">
- <header><span class="num">5</span><div><h2>Vision, sequences and speech</h2><p class="meta">7 topics · lessons to come</p></div></header>
+ <header><span class="num">5</span><div><h2>Vision, sequences and speech</h2><p class="meta"><span class="am-pill">Lessons ready</span> 7 of 7 topics have a lesson</p></div></header>
+ <ul class="lessons"><li><a href="lessons/24-cnn/"><b>Lesson 24:</b> Convolutional networks</a> <a class="cs" href="lessons/24-cnn/cheatsheet/">cheat sheet</a><span>Filters slid over a picture, edges found by hand and by learning, a small CNN against the MLP on normal and shifted digits, and fewer weights against more arithmetic.</span></li><li><a href="lessons/25-detection/"><b>Lesson 25:</b> Object detection</a> <a class="cs" href="lessons/25-detection/cheatsheet/">cheat sheet</a><span>Boxes and IoU, a CNN as a grid of answers, thresholds and non-maximum suppression, and a small detector trained offline on scenes of digits, with precision, recall and mAP.</span></li><li><a href="lessons/26-segmentation/"><b>Lesson 26:</b> Segmentation</a> <a class="cs" href="lessons/26-segmentation/cheatsheet/">cheat sheet</a><span>A class for every pixel, mean IoU against pixel accuracy, encoder-decoder and U-Net skip connections, and three models measured on edges, insides and speed.</span></li><li><a href="lessons/27-rnn-lstm/"><b>Lesson 27:</b> RNNs and LSTMs</a> <a class="cs" href="lessons/27-rnn-lstm/cheatsheet/">cheat sheet</a><span>A recurrent network by hand, memory that fades through time, an LSTM’s gates, a memory test of growing gaps, and fixed-size memory for streaming devices.</span></li><li><a href="lessons/28-attention/"><b>Lesson 28:</b> Attention from scratch</a> <a class="cs" href="lessons/28-attention/cheatsheet/">cheat sheet</a><span>Queries, keys and values as a soft look-up, why scores are divided by √d, causal self-attention and heads in NumPy, the memory test solved in one look, and the n² cost.</span></li><li><a href="lessons/29-speech-recognition/"><b>Lesson 29:</b> Speech recognition offline</a> <a class="cs" href="lessons/29-speech-recognition/cheatsheet/">cheat sheet</a><span>Spectrograms and mel bands by hand, a spoken-digit CNN trained offline on an open dataset, accuracy on voices it never heard, CTC decoding, and listening speed.</span></li><li><a href="lessons/30-text-to-speech/"><b>Lesson 30:</b> Text-to-speech and an offline voice loop</a> <a class="cs" href="lessons/30-text-to-speech/cheatsheet/">cheat sheet</a><span>Text to phonemes, vowels from a buzz and a filter, rebuilding sound from its picture, voice activity detection, and an offline listen-decide-speak loop with a time budget.</span></li></ul>
  <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-5">Reading:</a> Dive into Deep Learning, Computer Vision; Jurafsky &amp; Martin, SLP3; Raschka, LLM from Scratch</p>
- <div class="chips"><a class="chip " href="concept-map/#speech">Speech (ASR)</a><a class="chip " href="concept-map/#tts">Text-to-speech &amp; voice</a><a class="chip next" href="concept-map/#cnn">CNNs</a><a class="chip " href="concept-map/#detect">Object detection</a><a class="chip " href="concept-map/#segment">Segmentation</a><a class="chip " href="concept-map/#attention">Attention</a><a class="chip " href="concept-map/#rnn">RNNs &amp; LSTMs</a></div>
+ <div class="chips"><a class="chip done" href="concept-map/#speech">Speech (ASR)</a><a class="chip done" href="concept-map/#tts">Text-to-speech &amp; voice</a><a class="chip done" href="concept-map/#cnn">CNNs</a><a class="chip done" href="concept-map/#detect">Object detection</a><a class="chip done" href="concept-map/#segment">Segmentation</a><a class="chip done" href="concept-map/#attention">Attention</a><a class="chip done" href="concept-map/#rnn">RNNs &amp; LSTMs</a></div>
  </details>
 </article>
-<article class="stage" id="stage-6">
+<article class="stage active" id="stage-6">
  <header><span class="num">6</span><div><h2>Transformers, LLMs and LLM engineering</h2><p class="meta">8 topics · lessons to come</p></div></header>
  <details class="sd"><summary>Topics and reading</summary>
  <p class="rd"><a href="sources/#stage-6">Reading:</a> Raschka, LLM from Scratch; Jurafsky &amp; Martin, SLP3; Huyen, AI Engineering; Labonne &amp; Iusztin, LLM Engineer&#x27;s Handbook; Infante, AI Agents and Applications; Luo, Understanding Diffusion Models; DDPM; Latent Diffusion</p>
- <div class="chips"><a class="chip " href="concept-map/#vit">ViT</a><a class="chip " href="concept-map/#vlm">Vision-language &amp; doc OCR</a><a class="chip " href="concept-map/#diffusion">Diffusion &amp; image gen</a><a class="chip " href="concept-map/#transformer">Transformer</a><a class="chip " href="concept-map/#llm">LLMs</a><a class="chip " href="concept-map/#llmeng">LLM engineering</a><a class="chip " href="concept-map/#lora">LoRA fine-tuning</a><a class="chip " href="concept-map/#localinf">Local inference</a></div>
+ <div class="chips"><a class="chip " href="concept-map/#vit">ViT</a><a class="chip " href="concept-map/#vlm">Vision-language &amp; doc OCR</a><a class="chip " href="concept-map/#diffusion">Diffusion &amp; image gen</a><a class="chip next" href="concept-map/#transformer">Transformer</a><a class="chip " href="concept-map/#llm">LLMs</a><a class="chip " href="concept-map/#llmeng">LLM engineering</a><a class="chip " href="concept-map/#lora">LoRA fine-tuning</a><a class="chip " href="concept-map/#localinf">Local inference</a></div>
  </details>
 </article>
 <article class="stage" id="stage-7">

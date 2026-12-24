@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 23 of 85 lessons live.
+Progress: 30 of 85 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -54,13 +54,13 @@ Progress: 23 of 85 lessons live.
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 24 | Convolutional networks | CNNs | Lesson 22 | D2L, Computer Vision chapter (and its CNN chapters) | edge | planned |
-| 25 | Object detection | Object detection | Lesson 24 | D2L, Computer Vision: anchor boxes, object detection | edge | planned |
-| 26 | Segmentation | Segmentation | Lesson 24 | D2L, Computer Vision: semantic segmentation | edge | planned |
-| 27 | RNNs and LSTMs | RNNs & LSTMs | Lesson 22 | SLP3 ch 14 | edge | planned |
-| 28 | Attention from scratch | Attention | Lessons 1, 2 and 27 | Raschka ch 3 | edge | planned |
-| 29 | Speech recognition offline | Speech (ASR) | Lessons 24 and 27 | SLP3 ch 15 and 16 | edge | planned |
-| 30 | Text-to-speech and an offline voice loop | Text-to-speech & voice | Lesson 29 | SLP3 ch 17 | edge | planned |
+| 24 | [Convolutional networks](https://jamshaidtahiri.github.io/ai-mastery/lessons/24-cnn/) | CNNs | Lesson 22 | D2L, Computer Vision chapter (and its CNN chapters) | edge | live |
+| 25 | [Object detection](https://jamshaidtahiri.github.io/ai-mastery/lessons/25-detection/) | Object detection | Lesson 24 | D2L, Computer Vision: anchor boxes, object detection | edge | live |
+| 26 | [Segmentation](https://jamshaidtahiri.github.io/ai-mastery/lessons/26-segmentation/) | Segmentation | Lesson 24 | D2L, Computer Vision: semantic segmentation | edge | live |
+| 27 | [RNNs and LSTMs](https://jamshaidtahiri.github.io/ai-mastery/lessons/27-rnn-lstm/) | RNNs & LSTMs | Lesson 22 | SLP3 ch 14 | edge | live |
+| 28 | [Attention from scratch](https://jamshaidtahiri.github.io/ai-mastery/lessons/28-attention/) | Attention | Lessons 1, 2 and 27 | Raschka ch 3 | edge | live |
+| 29 | [Speech recognition offline](https://jamshaidtahiri.github.io/ai-mastery/lessons/29-speech-recognition/) | Speech (ASR) | Lessons 24 and 27 | SLP3 ch 15 and 16 | edge | live |
+| 30 | [Text-to-speech and an offline voice loop](https://jamshaidtahiri.github.io/ai-mastery/lessons/30-text-to-speech/) | Text-to-speech & voice | Lesson 29 | SLP3 ch 17 | edge | live |
 
 ## Stage 6 · Transformers, LLMs and LLM engineering
 

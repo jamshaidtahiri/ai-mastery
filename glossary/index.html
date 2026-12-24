@@ -134,6 +134,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/16-constraints/#propagate">Lesson 16 · 4 Propagation</a></p>
  <div class="rel"><a class="chip" href="#forward-checking">Forward checking</a> <a class="chip" href="#constraint-satisfaction">Constraint satisfaction problem</a></div>
 </article>
+<article class="term" id="attention" data-text="attention attention mechanism a soft look-up: score each stored key against a query by dot product, turn the scores into weights with softmax, and return the weighted average of the stored values. it connects any two positions directly. a query (2, 0) splits its attention 0.468, 0.063, 0.468 over three keys and returns (7.03, 2.97).">
+ <h2><a href="#attention">Attention</a></h2>
+ <p class="also">Also called: attention mechanism</p>
+ <p>A soft look-up: score each stored key against a query by dot product, turn the scores into weights with softmax, and return the weighted average of the stored values. It connects any two positions directly.</p>
+ <p class="phys"><b>What it means in the real world:</b> A query (2, 0) splits its attention 0.468, 0.063, 0.468 over three keys and returns (7.03, 2.97).</p>
+ <p class="meta">First seen in <a href="../lessons/28-attention/#why">Lesson 28 · 1 Why attention</a></p>
+ <div class="rel"><a class="chip" href="#query-key-value">Query, key, value</a> <a class="chip" href="#self-attention">Self-attention</a> <a class="chip" href="#softmax">Softmax</a></div>
+</article>
 <article class="term" id="autograd" data-text="autograd automatic differentiation a framework feature that records the operations of the forward pass and then computes the slope of the loss for every marked tensor by running backpropagation automatically. pytorch gives w.grad = −0.159 for lesson 20’s neuron, the value worked out by hand.">
  <h2><a href="#autograd">Autograd</a></h2>
  <p class="also">Also called: automatic differentiation</p>
@@ -237,6 +245,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Adding one bias vector of 128 to all 64 images’ rows at once.</p>
  <p class="meta">First seen in <a href="../lessons/21-pytorch/#shapes">Lesson 21 · 3 The shape lab</a></p>
  <div class="rel"><a class="chip" href="#tensor">Tensor</a> <a class="chip" href="#shape">Shape</a></div>
+</article>
+<article class="term" id="causal-mask" data-text="causal mask look-ahead mask setting the attention scores for later positions to minus infinity before the softmax, so each step can only attend to itself and earlier steps. needed for generating sequences one step at a time. step 2 of three gets weights 0.269, 0.731 and exactly 0 for step 3.">
+ <h2><a href="#causal-mask">Causal mask</a></h2>
+ <p class="also">Also called: look-ahead mask</p>
+ <p>Setting the attention scores for later positions to minus infinity before the softmax, so each step can only attend to itself and earlier steps. Needed for generating sequences one step at a time.</p>
+ <p class="phys"><b>What it means in the real world:</b> Step 2 of three gets weights 0.269, 0.731 and exactly 0 for step 3.</p>
+ <p class="meta">First seen in <a href="../lessons/28-attention/#self">Lesson 28 · 5 Self-attention</a></p>
+ <div class="rel"><a class="chip" href="#self-attention">Self-attention</a></div>
 </article>
 <article class="term" id="chain-rule" data-text="chain rule dy/dx = dy/du · du/dx when one change feeds the next, the rates multiply: the rate of y with respect to x is the outside rate times the inside rate. gears in a row; litres per km times rupees per litre. run backwards through a network, it is backpropagation.">
  <h2><a href="#chain-rule">Chain rule</a></h2>
@@ -373,6 +389,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Five mock exams, each made from a different fifth of the questions.</p>
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#fight">Lesson 9 · 4 Fighting overfitting</a></p>
  <div class="rel"><a class="chip" href="#validation-set">Validation set</a></div>
+</article>
+<article class="term" id="ctc" data-text="ctc (connectionist temporal classification) ctc loss, ctc decoding a way to train and read sequence outputs without knowing where each symbol starts: the network outputs one symbol or a blank per frame; repeats are merged and blanks dropped, and training adds up every path that collapses to the right answer. “–ss–eev–enn–” collapses to “seven”; the blank in “hel–lo” keeps both l’s.">
+ <h2><a href="#ctc">CTC (connectionist temporal classification)</a></h2>
+ <p class="also">Also called: CTC loss, CTC decoding</p>
+ <p>A way to train and read sequence outputs without knowing where each symbol starts: the network outputs one symbol or a blank per frame; repeats are merged and blanks dropped, and training adds up every path that collapses to the right answer.</p>
+ <p class="phys"><b>What it means in the real world:</b> “–ss–eev–enn–” collapses to “seven”; the blank in “hel–lo” keeps both l’s.</p>
+ <p class="meta">First seen in <a href="../lessons/29-speech-recognition/#ctc">Lesson 29 · 6 From words to sentences</a></p>
+ <div class="rel"><a class="chip" href="#recurrent-neural-network">Recurrent neural network</a> <a class="chip" href="#attention">Attention</a></div>
 </article>
 <article class="term" id="data-augmentation" data-text="data augmentation augmentation training on randomly changed copies of the examples, such as shifted, flipped, rotated or noisier pictures, so the model learns to ignore changes that do not alter the answer. trained on digits shifted by a pixel, the cnn kept 93% on shifted test digits instead of 65%.">
  <h2><a href="#data-augmentation">Data augmentation</a></h2>
@@ -598,6 +622,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/23-number-formats/#bits">Lesson 23 · 1 Numbers as bits</a></p>
  <div class="rel"><a class="chip" href="#bfloat16">bfloat16</a> <a class="chip" href="#quantisation">Quantisation</a></div>
 </article>
+<article class="term" id="formant" data-text="formant vocal-tract resonance, f1, f2 a resonance of the throat and mouth that makes harmonics near it louder. the first two formants largely decide which vowel is heard; moving the tongue and lips moves them. “father” has formants near 730 and 1,090 hz; “see” near 270 and 2,290 hz.">
+ <h2><a href="#formant">Formant</a></h2>
+ <p class="also">Also called: vocal-tract resonance, F1, F2</p>
+ <p>A resonance of the throat and mouth that makes harmonics near it louder. The first two formants largely decide which vowel is heard; moving the tongue and lips moves them.</p>
+ <p class="phys"><b>What it means in the real world:</b> “father” has formants near 730 and 1,090 Hz; “see” near 270 and 2,290 Hz.</p>
+ <p class="meta">First seen in <a href="../lessons/30-text-to-speech/#source">Lesson 30 · 2 How voices work</a></p>
+ <div class="rel"><a class="chip" href="#spectrogram">Spectrogram</a> <a class="chip" href="#text-to-speech">Text-to-speech</a></div>
+</article>
 <article class="term" id="forward-algorithm" data-text="forward algorithm forward pass, recursive bayesian filter filtering by pushing the belief forward with the transitions, weighing it by the new observation’s chance, and rescaling, one step at a time. minute 2: predict windy 0.3, weigh by a high reading, rescale to windy 0.6.">
  <h2><a href="#forward-algorithm">Forward algorithm</a></h2>
  <p class="also">Also called: forward pass, recursive Bayesian filter</p>
@@ -782,6 +814,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/11-clustering-pca-knn/#knn">Lesson 11 · 4 Nearest neighbours</a></p>
  <div class="rel"><a class="chip" href="#norm">Norm (length)</a> <a class="chip" href="#semantic-search">Semantic search</a></div>
 </article>
+<article class="term" id="keyword-spotting" data-text="keyword spotting wake-word detection, kws recognising a small, fixed set of spoken words or commands, usually with a small model that listens all the time on the device itself. a 30,058-parameter cnn reads one second of audio in about 1 ms on a laptop processor.">
+ <h2><a href="#keyword-spotting">Keyword spotting</a></h2>
+ <p class="also">Also called: wake-word detection, KWS</p>
+ <p>Recognising a small, fixed set of spoken words or commands, usually with a small model that listens all the time on the device itself.</p>
+ <p class="phys"><b>What it means in the real world:</b> A 30,058-parameter CNN reads one second of audio in about 1 ms on a laptop processor.</p>
+ <p class="meta">First seen in <a href="../lessons/29-speech-recognition/#edge">Lesson 29 · 7 Edge corner</a></p>
+ <div class="rel"><a class="chip" href="#mel-spectrogram">Mel spectrogram</a> <a class="chip" href="#convolutional-network">Convolutional network</a></div>
+</article>
 <article class="term" id="kl-divergence" data-text="kl divergence kullback–leibler divergence, relative entropy, d(p ‖ q) the extra cost of using q instead of the true p: h(p, q) − h(p) = σ p log(p/q). never negative, zero only if q = p, and not symmetric. how badly one set of chances stands in for another: used to keep a fine-tuned model close to its original and to distil a big model into a small one.">
  <h2><a href="#kl-divergence">KL divergence</a></h2>
  <p class="also">Also called: Kullback–Leibler divergence, relative entropy, D(p ‖ q)</p>
@@ -902,6 +942,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#loss">Lesson 4 · 2 The loss</a></p>
  <div class="rel"><a class="chip" href="#loss">Loss</a></div>
 </article>
+<article class="term" id="mel-spectrogram" data-text="mel spectrogram log-mel features, filter bank features a spectrogram whose frequencies are grouped into bands on the mel scale, which follows how people hear pitch, with the log of each band’s energy taken. 40 mel bands by 80 frames of 10 ms: each spoken digit becomes a 40 × 80 picture.">
+ <h2><a href="#mel-spectrogram">Mel spectrogram</a></h2>
+ <p class="also">Also called: log-mel features, filter bank features</p>
+ <p>A spectrogram whose frequencies are grouped into bands on the mel scale, which follows how people hear pitch, with the log of each band’s energy taken.</p>
+ <p class="phys"><b>What it means in the real world:</b> 40 mel bands by 80 frames of 10 ms: each spoken digit becomes a 40 × 80 picture.</p>
+ <p class="meta">First seen in <a href="../lessons/29-speech-recognition/#mel">Lesson 29 · 3 Mel and log</a></p>
+ <div class="rel"><a class="chip" href="#spectrogram">Spectrogram</a></div>
+</article>
 <article class="term" id="mini-batch" data-text="mini-batch batch, stochastic gradient descent (sgd) a small random subset of the training examples used to estimate the gradient for one step. tasting a spoonful instead of the whole pot: cheaper and close enough.">
  <h2><a href="#mini-batch">Mini-batch</a></h2>
  <p class="also">Also called: batch, stochastic gradient descent (SGD)</p>
@@ -933,6 +981,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> After 1,000 playouts, half of them went to the square that wins at once.</p>
  <p class="meta">First seen in <a href="../lessons/18-game-search-mcts/#mcts">Lesson 18 · 6 Monte Carlo tree search</a></p>
  <div class="rel"><a class="chip" href="#ucb">UCB</a> <a class="chip" href="#minimax">Minimax</a></div>
+</article>
+<article class="term" id="multi-head-attention" data-text="multi-head attention attention heads several attention layers run side by side on slices of the width, each free to look for something different; their outputs are joined and mixed by one more matrix. width 64 with 4 heads: each head works in 16 numbers; 16,640 parameters for any number of heads.">
+ <h2><a href="#multi-head-attention">Multi-head attention</a></h2>
+ <p class="also">Also called: attention heads</p>
+ <p>Several attention layers run side by side on slices of the width, each free to look for something different; their outputs are joined and mixed by one more matrix.</p>
+ <p class="phys"><b>What it means in the real world:</b> Width 64 with 4 heads: each head works in 16 numbers; 16,640 parameters for any number of heads.</p>
+ <p class="meta">First seen in <a href="../lessons/28-attention/#heads">Lesson 28 · 6 Many heads</a></p>
+ <div class="rel"><a class="chip" href="#self-attention">Self-attention</a> <a class="chip" href="#attention">Attention</a></div>
 </article>
 <article class="term" id="multilayer-perceptron" data-text="multilayer perceptron mlp, feed-forward network, fully connected network a network of linear layers with activations between them, every neuron connected to every input of its layer. 64 pixels → 64 relu neurons → 10 digit scores: 4,810 parameters.">
  <h2><a href="#multilayer-perceptron">Multilayer perceptron</a></h2>
@@ -1062,6 +1118,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/06-information/#meaning">Lesson 6 · 8 Real world</a></p>
  <div class="rel"><a class="chip" href="#cross-entropy">Cross-entropy</a></div>
 </article>
+<article class="term" id="phoneme" data-text="phoneme speech sound, arpabet, ipa one of the distinct sound units of a language. spelling and sound differ, so tts converts words to phonemes before predicting sound. “turn” is four letters but three phonemes: t er n.">
+ <h2><a href="#phoneme">Phoneme</a></h2>
+ <p class="also">Also called: speech sound, ARPAbet, IPA</p>
+ <p>One of the distinct sound units of a language. Spelling and sound differ, so TTS converts words to phonemes before predicting sound.</p>
+ <p class="phys"><b>What it means in the real world:</b> “turn” is four letters but three phonemes: T ER N.</p>
+ <p class="meta">First seen in <a href="../lessons/30-text-to-speech/#pipeline">Lesson 30 · 1 From text to sound</a></p>
+ <div class="rel"><a class="chip" href="#text-to-speech">Text-to-speech</a></div>
+</article>
 <article class="term" id="pooling" data-text="pooling max pooling, average pooling, downsampling shrinking a feature map by summarising each small block, usually by its largest value (max pooling). it makes later layers cheaper and adds a little tolerance to small shifts. 2 × 2 max pooling turns 8 maps of 8 × 8 into 8 maps of 4 × 4.">
  <h2><a href="#pooling">Pooling</a></h2>
  <p class="also">Also called: max pooling, average pooling, downsampling</p>
@@ -1133,6 +1197,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> The digit reader keeps its accuracy at 8 and 6 bits, loses some at 4 with one scale, and breaks at 2.</p>
  <p class="meta">First seen in <a href="../lessons/23-number-formats/#quant">Lesson 23 · 3 Quantisation</a></p>
  <div class="rel"><a class="chip" href="#scale-factor">Scale (quantisation)</a> <a class="chip" href="#floating-point">Floating point</a></div>
+</article>
+<article class="term" id="query-key-value" data-text="query, key, value q, k, v the three roles in attention. the query says what is wanted, each key says what its item is about, each value holds what the item returns. in self-attention each step makes all three with learned matrices. keys at the four compass points, values 10, 20, 30, 40: a query pointing north-east blends the north and east values.">
+ <h2><a href="#query-key-value">Query, key, value</a></h2>
+ <p class="also">Also called: Q, K, V</p>
+ <p>The three roles in attention. The query says what is wanted, each key says what its item is about, each value holds what the item returns. In self-attention each step makes all three with learned matrices.</p>
+ <p class="phys"><b>What it means in the real world:</b> Keys at the four compass points, values 10, 20, 30, 40: a query pointing north-east blends the north and east values.</p>
+ <p class="meta">First seen in <a href="../lessons/28-attention/#qkv">Lesson 28 · 2 Query, key, value</a></p>
+ <div class="rel"><a class="chip" href="#attention">Attention</a></div>
 </article>
 <article class="term" id="rag" data-text="rag (retrieval-augmented generation) retrieval + generation a system that first retrieves relevant chunks (by cosine similarity of embeddings) and then has a language model answer using them. like an engineer who looks up the right manual pages before answering. stage 9 builds the retrieval side; stage 13 builds the full offline agentrag.">
  <h2><a href="#rag">RAG (retrieval-augmented generation)</a></h2>
@@ -1230,6 +1302,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/07-linear-regression/#r2">Lesson 7 · 6 How good is it?</a></p>
  <div class="rel"><a class="chip" href="#linear-regression">Linear regression</a> <a class="chip" href="#residual">Residual</a></div>
 </article>
+<article class="term" id="sample-rate" data-text="sample rate sampling rate, hz, khz how many times per second a signal is measured. a recording can only hold pitches up to half its sample rate. 8,000 samples a second hold speech up to 4,000 hz: a 0.42 s spoken digit is about 3,360 numbers.">
+ <h2><a href="#sample-rate">Sample rate</a></h2>
+ <p class="also">Also called: sampling rate, Hz, kHz</p>
+ <p>How many times per second a signal is measured. A recording can only hold pitches up to half its sample rate.</p>
+ <p class="phys"><b>What it means in the real world:</b> 8,000 samples a second hold speech up to 4,000 Hz: a 0.42 s spoken digit is about 3,360 numbers.</p>
+ <p class="meta">First seen in <a href="../lessons/29-speech-recognition/#sound">Lesson 29 · 1 Sound as numbers</a></p>
+ <div class="rel"><a class="chip" href="#spectrogram">Spectrogram</a></div>
+</article>
 <article class="term" id="sampling" data-text="sampling monte carlo, stochastic simulation estimating chances by simulating many random cases from a model and counting how often something happens. simulating 100,000 flights and counting how many with a dropped feed had a low battery: about 34%.">
  <h2><a href="#sampling">Sampling</a></h2>
  <p class="also">Also called: Monte Carlo, stochastic simulation</p>
@@ -1254,6 +1334,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/23-number-formats/#quant">Lesson 23 · 3 Quantisation</a></p>
  <div class="rel"><a class="chip" href="#quantisation">Quantisation</a></div>
 </article>
+<article class="term" id="scaled-dot-product-attention" data-text="scaled dot-product attention softmax(qkᵀ/√d)v attention with every score divided by √d, the square root of the key width, so scores keep the same size at any width and softmax does not saturate. at width 512 the largest of 8 weights averaged 0.96 unscaled and 0.37 scaled.">
+ <h2><a href="#scaled-dot-product-attention">Scaled dot-product attention</a></h2>
+ <p class="also">Also called: softmax(QKᵀ/√d)V</p>
+ <p>Attention with every score divided by √d, the square root of the key width, so scores keep the same size at any width and softmax does not saturate.</p>
+ <p class="phys"><b>What it means in the real world:</b> At width 512 the largest of 8 weights averaged 0.96 unscaled and 0.37 scaled.</p>
+ <p class="meta">First seen in <a href="../lessons/28-attention/#scale">Lesson 28 · 4 Scaling</a></p>
+ <div class="rel"><a class="chip" href="#attention">Attention</a> <a class="chip" href="#softmax">Softmax</a></div>
+</article>
 <article class="term" id="scaling" data-text="scaling scalar multiplication multiply every component by the same number: 2 × (1, 3) = (2, 6). same direction, a different length; a minus sign flips it. ordering the same recipe twice over, or riding at double the speed in the same direction.">
  <h2><a href="#scaling">Scaling</a></h2>
  <p class="also">Also called: scalar multiplication</p>
@@ -1261,6 +1349,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Ordering the same recipe twice over, or riding at double the speed in the same direction.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#add">Lesson 1 · 4 Adding</a></p>
  <div class="rel"><a class="chip" href="#vector-addition">Vector addition</a> <a class="chip" href="#unit-vector">Unit vector</a></div>
+</article>
+<article class="term" id="self-attention" data-text="self-attention intra-attention attention in which the queries, keys and values all come from the same sequence, so every step can look at every other step. softmax(q kᵀ ÷ √d) v: three matrix products and a softmax for the whole sequence.">
+ <h2><a href="#self-attention">Self-attention</a></h2>
+ <p class="also">Also called: intra-attention</p>
+ <p>Attention in which the queries, keys and values all come from the same sequence, so every step can look at every other step.</p>
+ <p class="phys"><b>What it means in the real world:</b> softmax(Q Kᵀ ÷ √d) V: three matrix products and a softmax for the whole sequence.</p>
+ <p class="meta">First seen in <a href="../lessons/28-attention/#self">Lesson 28 · 5 Self-attention</a></p>
+ <div class="rel"><a class="chip" href="#attention">Attention</a> <a class="chip" href="#causal-mask">Causal mask</a> <a class="chip" href="#multi-head-attention">Multi-head attention</a></div>
 </article>
 <article class="term" id="semantic-search" data-text="semantic search vector search, similarity search, retrieval find the items whose embeddings have the highest cosine similarity to the query&#x27;s embedding, then keep the top k. searching by meaning rather than exact words: a question finds the right manual page even when it uses different words.">
  <h2><a href="#semantic-search">Semantic search</a></h2>
@@ -1318,6 +1414,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#softmax">Lesson 8 · 7 Many classes</a></p>
  <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#cross-entropy">Cross-entropy</a> <a class="chip" href="#classification">Classification</a></div>
 </article>
+<article class="term" id="spectrogram" data-text="spectrogram short-time fourier transform, stft a picture of a sound: cut it into short overlapping windows, measure each window’s frequencies with the fourier transform, and lay the windows side by side. time runs across, pitch up, brightness is energy. vowels appear as a few bright horizontal bands; an “s” as a hiss across the top.">
+ <h2><a href="#spectrogram">Spectrogram</a></h2>
+ <p class="also">Also called: short-time Fourier transform, STFT</p>
+ <p>A picture of a sound: cut it into short overlapping windows, measure each window’s frequencies with the Fourier transform, and lay the windows side by side. Time runs across, pitch up, brightness is energy.</p>
+ <p class="phys"><b>What it means in the real world:</b> Vowels appear as a few bright horizontal bands; an “s” as a hiss across the top.</p>
+ <p class="meta">First seen in <a href="../lessons/29-speech-recognition/#spectro">Lesson 29 · 2 Spectrograms</a></p>
+ <div class="rel"><a class="chip" href="#sample-rate">Sample rate</a> <a class="chip" href="#mel-spectrogram">Mel spectrogram</a></div>
+</article>
 <article class="term" id="state-space" data-text="state space search space, state graph all the states a problem can be in, joined by the actions that move between them. solving the problem means finding a path from the start state to a goal state. the 16 ways two jugs of 3 and 5 litres can be filled, or the places a drone can fly between.">
  <h2><a href="#state-space">State space</a></h2>
  <p class="also">Also called: search space, state graph</p>
@@ -1373,6 +1477,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> The real exam in a sealed envelope.</p>
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#split">Lesson 9 · 2 Three piles</a></p>
  <div class="rel"><a class="chip" href="#validation-set">Validation set</a> <a class="chip" href="#data-leakage">Data leakage</a></div>
+</article>
+<article class="term" id="text-to-speech" data-text="text-to-speech tts, speech synthesis turning written text into spoken audio: normalise the text, convert words to phonemes, predict a spectrogram with an acoustic model, and make the wave with a vocoder. “turn left in 200 m” becomes “turn left in two hundred metres”, then t er n · l eh f t …, then sound.">
+ <h2><a href="#text-to-speech">Text-to-speech</a></h2>
+ <p class="also">Also called: TTS, speech synthesis</p>
+ <p>Turning written text into spoken audio: normalise the text, convert words to phonemes, predict a spectrogram with an acoustic model, and make the wave with a vocoder.</p>
+ <p class="phys"><b>What it means in the real world:</b> “Turn left in 200 m” becomes “turn left in two hundred metres”, then T ER N · L EH F T …, then sound.</p>
+ <p class="meta">First seen in <a href="../lessons/30-text-to-speech/#pipeline">Lesson 30 · 1 From text to sound</a></p>
+ <div class="rel"><a class="chip" href="#phoneme">Phoneme</a> <a class="chip" href="#vocoder">Vocoder</a> <a class="chip" href="#mel-spectrogram">Mel spectrogram</a></div>
 </article>
 <article class="term" id="top-k" data-text="top-k k nearest neighbours (in search) keep only the k highest-scoring results after ranking. how much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model&#x27;s context.">
  <h2><a href="#top-k">Top-k</a></h2>
@@ -1509,6 +1621,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Calm, windy, windy, windy, windy, windy for the six readings, the same as trying all 64 paths.</p>
  <p class="meta">First seen in <a href="../lessons/13-hmm/#hmm">Lesson 13 · 3 Adding clues</a></p>
  <div class="rel"><a class="chip" href="#forward-algorithm">Forward algorithm</a> <a class="chip" href="#hidden-markov-model">Hidden Markov model</a></div>
+</article>
+<article class="term" id="vocoder" data-text="vocoder neural vocoder, griffin-lim, hifi-gan the step that turns a spectrogram back into an audio wave. a spectrogram keeps strengths but not phases, so the vocoder must rebuild them, by repeated estimation (griffin-lim) or with a trained network. griffin-lim cut the spectral error from 0.60 to 0.10 in 100 rounds, at 0.16 to 0.28 s per second of audio on the course machine.">
+ <h2><a href="#vocoder">Vocoder</a></h2>
+ <p class="also">Also called: neural vocoder, Griffin-Lim, HiFi-GAN</p>
+ <p>The step that turns a spectrogram back into an audio wave. A spectrogram keeps strengths but not phases, so the vocoder must rebuild them, by repeated estimation (Griffin-Lim) or with a trained network.</p>
+ <p class="phys"><b>What it means in the real world:</b> Griffin-Lim cut the spectral error from 0.60 to 0.10 in 100 rounds, at 0.16 to 0.28 s per second of audio on the course machine.</p>
+ <p class="meta">First seen in <a href="../lessons/30-text-to-speech/#vocoder">Lesson 30 · 4 Picture to wave</a></p>
+ <div class="rel"><a class="chip" href="#spectrogram">Spectrogram</a> <a class="chip" href="#text-to-speech">Text-to-speech</a></div>
+</article>
+<article class="term" id="voice-activity-detection" data-text="voice activity detection vad, endpointing deciding, frame by frame, whether someone is speaking, and when they have finished. a hold time keeps short pauses from ending a turn, at the cost of waiting. with a 500 ms hold, two words separated by a 300 ms pause became one utterance, decided 490 ms after the end.">
+ <h2><a href="#voice-activity-detection">Voice activity detection</a></h2>
+ <p class="also">Also called: VAD, endpointing</p>
+ <p>Deciding, frame by frame, whether someone is speaking, and when they have finished. A hold time keeps short pauses from ending a turn, at the cost of waiting.</p>
+ <p class="phys"><b>What it means in the real world:</b> With a 500 ms hold, two words separated by a 300 ms pause became one utterance, decided 490 ms after the end.</p>
+ <p class="meta">First seen in <a href="../lessons/30-text-to-speech/#loop">Lesson 30 · 5 The voice loop</a></p>
+ <div class="rel"><a class="chip" href="#keyword-spotting">Keyword spotting</a></div>
 </article>
 <article class="term" id="weight" data-text="weight parameter, coefficient a number in a layer&#x27;s matrix that says how much one input counts toward one output. a network learns its weights from examples. how strongly a reading pushes a warning score up or down; a zero weight means that reading is ignored for that score.">
  <h2><a href="#weight">Weight</a></h2>

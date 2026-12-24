@@ -21,5 +21,12 @@
  "20": "The chain rule run backwards: one neuron by hand, the three layer rules, XOR trained in the browser, vanishing slopes and gradient checks.",
  "21": "PyTorch offline on a CPU: tensor shapes and the two shape rules, autograd matching Lesson 20, modules, safe loading, and when NumPy is faster.",
  "22": "A digit reader trained end to end on bundled data: the five-line loop, seven real runs, checkpoints, early stopping and one honest test.",
- "23": "float32, float16 and bfloat16, int8 with a scale, the digit reader rounded down to 2 bits, and measured int8 savings in memory and time."
+ "23": "float32, float16 and bfloat16, int8 with a scale, the digit reader rounded down to 2 bits, and measured int8 savings in memory and time.",
+ "24": "Filters slid over a picture, edges found by hand and by learning, a small CNN against the MLP on normal and shifted digits, and fewer weights against more arithmetic.",
+ "25": "Boxes and IoU, a CNN as a grid of answers, thresholds and non-maximum suppression, and a small detector trained offline on scenes of digits, with precision, recall and mAP.",
+ "26": "A class for every pixel, mean IoU against pixel accuracy, encoder-decoder and U-Net skip connections, and three models measured on edges, insides and speed.",
+ "27": "A recurrent network by hand, memory that fades through time, an LSTM’s gates, a memory test of growing gaps, and fixed-size memory for streaming devices.",
+ "28": "Queries, keys and values as a soft look-up, why scores are divided by √d, causal self-attention and heads in NumPy, the memory test solved in one look, and the n² cost.",
+ "29": "Spectrograms and mel bands by hand, a spoken-digit CNN trained offline on an open dataset, accuracy on voices it never heard, CTC decoding, and listening speed.",
+ "30": "Text to phonemes, vowels from a buzz and a filter, rebuilding sound from its picture, voice activity detection, and an offline listen-decide-speak loop with a time budget."
 }
