@@ -10,6 +10,8 @@ def inline(s):
     s=re.sub(r'</?(i|em)>','*',s)
     s=re.sub(r'<code>(.*?)</code>',r'`\1`',s)
     s=re.sub(r'<br\s*/?>',' ',s)
+    s=re.sub(r'<sup>(.*?)</sup>',r'^\1',s)
+    s=re.sub(r'<sub>(.*?)</sub>',r'_\1',s)
     s=re.sub(r'<[^>]+>','',s)
     return html.unescape(s).strip()
 def block(h):

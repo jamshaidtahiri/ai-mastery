@@ -1,7 +1,7 @@
 """Writes the lesson plan as Markdown: python3 tools/plan_md.py > lesson-plan.md"""
 import re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
-from plan import LESSONS, STATUS, STAGE_NAMES
+from plan import LESSONS, STATUS, STAGE_NAMES, DRIVE_REFRESH
 SITE = "https://jamshaidtahiri.github.io/ai-mastery/"
 src = open(os.path.join(os.path.dirname(__file__), "..", "concept-map", "index.html")).read()
 topics = dict((m[0], m[2].replace("\\n", " ")) for m in re.findall(r'\["([^"]+)",(\d+),"([^"]+)"', src[src.index("const N=["):src.index("];", src.index("const N=["))]))
@@ -22,4 +22,12 @@ for s in range(1, 14):
         stt = STATUS.get(n, "planned")
         name = f"[{title}]({SITE}lessons/{slug}/)" if stt == "live" else title
         out.append(f"| {n} | {name} | {', '.join(topics[t] for t in tids)} | {needs} | {read} | {ex.replace('paper:', 'paper: ')} | {stt} |")
+out += ["", "## Drive copies waiting for a new upload", "",
+        "Notebooks already in Drive that were corrected later in the repo. The list is put to you once, as a batch, before new copies go up and the old ones go to Drive's bin.", ""]
+if DRIVE_REFRESH:
+    out += ["| Lessons | Changed | What changed | Your answer |", "|---|---|---|---|"]
+    for ls, when, what, ans in DRIVE_REFRESH:
+        out.append(f"| {', '.join(map(str, ls))} | {when} | {what} | {ans} |")
+else:
+    out.append("None.")
 print("\n".join(out))

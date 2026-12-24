@@ -177,7 +177,7 @@ function draw(){
  D.wind.forEach((w,i)=>{const tr=i<D.ntr,col=D.y[i]?'var(--acc)':'var(--hot)';h+=tr?`<circle cx="${X(w)}" cy="${Y(D.temp[i])}" r="3.6" style="fill:${col}"/>`:`<circle cx="${X(w)}" cy="${Y(D.temp[i])}" r="3.6" style="fill:var(--bg);stroke:${col};stroke-width:1.6"/>`});
  $('tm').innerHTML=h;
  $('tdres').innerHTML=`<div><span>Leaves (boxes)</span><b class="big">${L.leaves.length}</b></div><div><span>Training accuracy</span><b class="num">${f(L.tr*100,1)}%</b></div><div><span>Validation accuracy</span><b class="num">${f(L.va*100,1)}%</b></div>`;
- $('tdnote').textContent=d<=2?'Too few questions: the temperature limits are missing.':d<=3?'About right: wind and both temperature limits.':'Extra boxes chase single odd flights; validation accuracy drops.';
+ $('tdnote').textContent=d===1?'Too few questions: wind only, no temperature limits yet.':d===2?'Better: wind and the cold limit. The hot limit is still missing.':d<=3?'About right: wind and both temperature limits.':'Extra boxes chase single odd flights; validation accuracy drops.';
 }
 $('td').addEventListener('input',draw);draw();
 

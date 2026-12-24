@@ -1,16 +1,93 @@
 {
  "_about": "Where each lesson's permanent copies live. Drive parent: AI Learning 1_p_qE9th7DTKhSoaq7as6GXNPyaPzt8H. Notion hub: 43cf997bb0db81af9ac3ec44976a6425. Add a row when a lesson goes live.",
- "1": {"drive_folder": "1Q1eyFCoh_jKfewGWwkh1qKGE3PiX6dsG", "drive_notebook": "1wjpzMO27113DyYOF9Qxz1x8-_QoK769I", "notion": "43cf997bb0db8107898ecaa371ba92e3"},
- "2": {"drive_folder": "1TvRG9yrBtUQT6yCXfhYXyq-kAa8FG6zV", "drive_notebook": "1Smh6AzmswPiXMJzsweGhzNw5TR58-S-p", "notion": "440f997bb0db81cf9fd4c7190af2c569"},
- "3": {"drive_folder": "1XdjHc_cQdhDO4M8_k-yAXx-UVqru8dIp", "drive_notebook": "1NGcUqg0QjRhvyp7tCT9BcXYVRfdwJwEu", "notion": "440f997bb0db816fb68ac6fb60916013"},
- "4": {"drive_folder": "1Dk_lFqv6CZPTcFaYN4DzciYJwNMZkdZc", "drive_notebook": "1xHjUWYJzHNvPL6J9rBSARgzSoSGZM13Z", "notion": "440f997bb0db81f88ddbfe37767fee5d"},
- "5": {"drive_folder": "1jhQgnp0xYlCC7kJMmZxKhAoPeOh1xBKy", "drive_notebook": "13aKNoF748-gbADvBW2ccUJiGMHDgdH78", "notion": "440f997bb0db81f49c1fd6a3c86d7e27"},
- "6": {"drive_folder": "1XuFxyk4IvWRnz5G-WB5oEmm9VOCGyLHw", "drive_notebook": "1CUBRi6XWFkGYcppp4Ow9DVUIdqbrxy_R", "notion": "440f997bb0db81dba807d283b2b8918a"},
- "7": {"drive_folder": "18dYs4Mmy5COGoDTdBreLymjLyC24D9Gj", "drive_notebook": "1ma8K1hXW4dCC08Zwg0VarPmcSc6oMnND", "notion": "440f997bb0db8134a0bdd9637c498747"},
- "8": {"drive_folder": "11qrqvd2unvf_Ql5LyyHNa7RRp1Zvn_gU", "drive_notebook": "19ECtbxtxpLUfFb29-mN4JvHqaum3ZKVz", "notion": "440f997bb0db81c5a672e043a9f825b0"},
- "9": {"drive_folder": "1b0RiW3TjBrntoLu5K-UHiKyG5hrAum63", "drive_notebook": "11bgEUFSYgfDdzv2BQz7ezsr9Cq0USX-B", "notion": "440f997bb0db8199b6e2cef0ab371770"},
- "10": {"drive_folder": "1ZQFx2p3airI9rCge8mgCoRXFahJdzi27", "drive_notebook": "1Xrn_R4YL1ubwsjb2K2SkGxWrCU_OT2V4", "notion": "440f997bb0db81819d38d1edd23cedb1"},
- "11": {"drive_folder": "1ilUIxm1bhpjKxd1-L1FDfex_cibUQYMA", "drive_notebook": "1wMENVlBQRGTCMc2ScARSKFtLZCm1N7Ua", "notion": "440f997bb0db8142a78fca05ba784130"},
- "12": {"drive_folder": "1Gw9qxETkCh4sfT4bzFWwA4ZI2-rxkq2m", "drive_notebook": "1MlT-C8BzS1tDmkQXWe88GqWDRetqjU6x", "notion": "440f997bb0db81e49c0be8746ce6e727"},
- "13": {"drive_folder": "1v4ALHzHhuyCqDg40NLzXeakZFDUFNrZ2", "drive_notebook": "1IaJ6Cg1cNfUkeEvebRjtrjh_Z84rgSAZ", "notion": "440f997bb0db8188ba22f91d29c4fed1"}
+ "1": {
+  "drive_folder": "1Q1eyFCoh_jKfewGWwkh1qKGE3PiX6dsG",
+  "drive_notebook": "1wjpzMO27113DyYOF9Qxz1x8-_QoK769I",
+  "notion": "43cf997bb0db8107898ecaa371ba92e3"
+ },
+ "2": {
+  "drive_folder": "1TvRG9yrBtUQT6yCXfhYXyq-kAa8FG6zV",
+  "drive_notebook": "1Smh6AzmswPiXMJzsweGhzNw5TR58-S-p",
+  "notion": "440f997bb0db81cf9fd4c7190af2c569"
+ },
+ "3": {
+  "drive_folder": "1XdjHc_cQdhDO4M8_k-yAXx-UVqru8dIp",
+  "drive_notebook": "1NGcUqg0QjRhvyp7tCT9BcXYVRfdwJwEu",
+  "notion": "440f997bb0db816fb68ac6fb60916013"
+ },
+ "4": {
+  "drive_folder": "1Dk_lFqv6CZPTcFaYN4DzciYJwNMZkdZc",
+  "drive_notebook": "1xHjUWYJzHNvPL6J9rBSARgzSoSGZM13Z",
+  "notion": "440f997bb0db81f88ddbfe37767fee5d"
+ },
+ "5": {
+  "drive_folder": "1jhQgnp0xYlCC7kJMmZxKhAoPeOh1xBKy",
+  "drive_notebook": "13aKNoF748-gbADvBW2ccUJiGMHDgdH78",
+  "notion": "440f997bb0db81f49c1fd6a3c86d7e27"
+ },
+ "6": {
+  "drive_folder": "1XuFxyk4IvWRnz5G-WB5oEmm9VOCGyLHw",
+  "drive_notebook": "1CUBRi6XWFkGYcppp4Ow9DVUIdqbrxy_R",
+  "notion": "440f997bb0db81dba807d283b2b8918a"
+ },
+ "7": {
+  "drive_folder": "18dYs4Mmy5COGoDTdBreLymjLyC24D9Gj",
+  "drive_notebook": "1ma8K1hXW4dCC08Zwg0VarPmcSc6oMnND",
+  "notion": "440f997bb0db8134a0bdd9637c498747"
+ },
+ "8": {
+  "drive_folder": "11qrqvd2unvf_Ql5LyyHNa7RRp1Zvn_gU",
+  "drive_notebook": "19ECtbxtxpLUfFb29-mN4JvHqaum3ZKVz",
+  "notion": "440f997bb0db81c5a672e043a9f825b0"
+ },
+ "9": {
+  "drive_folder": "1b0RiW3TjBrntoLu5K-UHiKyG5hrAum63",
+  "drive_notebook": "11bgEUFSYgfDdzv2BQz7ezsr9Cq0USX-B",
+  "notion": "440f997bb0db8199b6e2cef0ab371770"
+ },
+ "10": {
+  "drive_folder": "1ZQFx2p3airI9rCge8mgCoRXFahJdzi27",
+  "drive_notebook": "1Xrn_R4YL1ubwsjb2K2SkGxWrCU_OT2V4",
+  "notion": "440f997bb0db81819d38d1edd23cedb1"
+ },
+ "11": {
+  "drive_folder": "1ilUIxm1bhpjKxd1-L1FDfex_cibUQYMA",
+  "drive_notebook": "1wMENVlBQRGTCMc2ScARSKFtLZCm1N7Ua",
+  "notion": "440f997bb0db8142a78fca05ba784130"
+ },
+ "12": {
+  "drive_folder": "1Gw9qxETkCh4sfT4bzFWwA4ZI2-rxkq2m",
+  "drive_notebook": "1MlT-C8BzS1tDmkQXWe88GqWDRetqjU6x",
+  "notion": "440f997bb0db81e49c0be8746ce6e727"
+ },
+ "13": {
+  "drive_folder": "1v4ALHzHhuyCqDg40NLzXeakZFDUFNrZ2",
+  "drive_notebook": "1IaJ6Cg1cNfUkeEvebRjtrjh_Z84rgSAZ",
+  "notion": "440f997bb0db8188ba22f91d29c4fed1"
+ },
+ "14": {
+  "drive_folder": "1Y5q5uJM41pe_I0CX0WU67jF9NddqZ5wv",
+  "drive_notebook": "19vYhhu9FfSSa20c08iPd_814U3LGseNB",
+  "notion": "440f997bb0db81d299dae4e4568ab1fd"
+ },
+ "15": {
+  "drive_folder": "1QWebZvzCaei1IJMPMmAEPojGt0G9gLB_",
+  "drive_notebook": "1YERm_DPKa854MC1_eJKAbfVOaYRRcmek",
+  "notion": "440f997bb0db81a8b8e8ebc7fb9d8d9e"
+ },
+ "16": {
+  "drive_folder": "1EvpEEdnCOkkoJMVKJ7YmaoR5NrU2UkpW",
+  "drive_notebook": "11OzvP2v2Uk8PrWZ0dh033myZOlHqZqfx",
+  "notion": "440f997bb0db81c39627df9ca3865c96"
+ },
+ "17": {
+  "drive_folder": "1Cii6K8xwVAqRasuZTj14OlquoNTrk3Ej",
+  "drive_notebook": "1DB_N4qFAdmEz17kq1kJK6rWdFi-YXUzx",
+  "notion": "440f997bb0db8158b17ef8bf8a494a72"
+ },
+ "18": {
+  "drive_folder": "1UGoaC5UTKYnJBB1GAqSzy6WNmw4LA4Kj",
+  "drive_notebook": "1PPeVxdaRqsJydB_QTyzSdtransD_UHqU",
+  "notion": "440f997bb0db815d8861f69a452264e2"
+ }
 }

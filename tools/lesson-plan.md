@@ -156,3 +156,11 @@ Progress: 18 of 85 lessons live.
 | 83 | Backend, API, UI and authentication | Backend, API, UI, auth | Lesson 76 | Huyen, Designing ML Systems ch 7 and 10 | edge sec | planned |
 | 84 | Observability without a cloud | Observability | Lessons 78 and 83 | Huyen, AI Engineering ch 10 | edge sec | planned |
 | 85 | agentRAG: the whole system | agentRAG | all of stage 13 | LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10 | edge sec | planned |
+
+## Drive copies waiting for a new upload
+
+Notebooks already in Drive that were corrected later in the repo. The list is put to you once, as a batch, before new copies go up and the old ones go to Drive's bin.
+
+| Lessons | Changed | What changed | Your answer |
+|---|---|---|---|
+| 1, 2, 3, 4, 5, 6 | Dec 24 | quiz answers re-ordered so the right ones spread over A to D; content unchanged | asked Dec 24, waiting for the answer |
