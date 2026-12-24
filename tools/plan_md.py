@@ -1,7 +1,7 @@
 """Writes the lesson plan as Markdown: python3 tools/plan_md.py > lesson-plan.md"""
 import re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
-from plan import LESSONS, STATUS, STAGE_NAMES, DRIVE_REFRESH, REVIEW_NOTES, REVIEW_STAGE_NOTES
+from plan import LESSONS, STATUS, STAGE_NAMES, DRIVE_REFRESH, REVIEW_NOTES, REVIEW_STAGE_NOTES, PROJECTS
 SITE = "https://jamshaidtahiri.github.io/ai-mastery/"
 src = open(os.path.join(os.path.dirname(__file__), "..", "concept-map", "index.html")).read()
 topics = dict((m[0], m[2].replace("\\n", " ")) for m in re.findall(r'\["([^"]+)",(\d+),"([^"]+)"', src[src.index("const N=["):src.index("];", src.index("const N=["))]))
@@ -22,6 +22,11 @@ for s in range(1, 14):
         stt = STATUS.get(n, "planned")
         name = f"[{title}]({SITE}lessons/{slug}/)" if stt == "live" else title
         out.append(f"| {n} | {name} | {', '.join(topics[t] for t in tids)} | {needs} | {read} | {ex.replace('paper:', 'paper: ')} | {stt} |")
+out += ["", "## Optional stage projects", "",
+        "One small build at the end of each stage, an hour or two, unmarked, that reuses the stage and feeds agentRAG. Built from Stage 6 on as each stage is written, then added to Stages 1 to 5. Stage 13 is itself the project.", "",
+        "| Stage | Project | What you build | Status |", "|---|---|---|---|"]
+for s_, (name, what) in sorted(PROJECTS.items()):
+    out.append(f"| {s_} | {name} | {what} | planned |")
 out += ["", "## Changes for planned lessons, from the course review", "",
         "From the Dec 24 review (review/modernise-plan.md, sections B5 and C). Figures and versions in the review are checked again at their source when each lesson is built.", ""]
 for n, note in sorted(REVIEW_NOTES.items()):

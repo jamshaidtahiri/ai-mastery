@@ -1,11 +1,11 @@
 # Lesson plan · From the dot product to Agentic AI
 
-85 lessons cover all 85 topics of the concept map. Built from `tools/plan.py`; regenerate with `python3 tools/plan_md.py`.
+87 lessons cover all 87 topics of the concept map. Built from `tools/plan.py`; regenerate with `python3 tools/plan_md.py`.
 
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 30 of 85 lessons live.
+Progress: 30 of 87 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -83,106 +83,129 @@ Progress: 30 of 85 lessons live.
 | 40 | Q-learning and DQN | Q-learning | Lessons 22 and 39 | Sutton & Barto ch 6 | edge | planned |
 | 41 | Policy gradients, actor-critic and PPO | Policy gradients | Lesson 40 | Sutton & Barto ch 13 | edge | planned |
 | 42 | RLHF and DPO: aligning an LLM | RLHF & DPO | Lessons 32 and 41 | SLP3 ch 8; LLM Engineer's Handbook ch 6 | edge | planned |
-| 43 | Multi-agent reinforcement learning | Multi-agent RL | Lessons 40 and 41 | Albrecht, Christianos & Schäfer, Multi-Agent RL, parts I and II | edge | planned |
+| 43 | Reasoning models: GRPO and distillation | Reasoning models | Lessons 41 and 42 | DeepSeekMath (Shao et al., 2024), the GRPO section; SLP3 ch 8 | edge | planned |
+| 44 | Multi-agent reinforcement learning | Multi-agent RL | Lessons 40 and 41 | Albrecht, Christianos & Schäfer, Multi-Agent RL, parts I and II | edge | planned |
 
 ## Stage 8 · Robotics and control
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 44 | Frames, rotations and kinematics | Frames & kinematics | Lessons 2 and 3 | Lynch & Park, Modern Robotics ch 2 to 6 | edge | planned |
-| 45 | Feedback control and PID | Feedback control (PID) | Lesson 44 | Åström & Murray ch 10 (and 6, 7) | edge | planned |
-| 46 | State estimation and the Kalman filter | State estimation & sensor fusion | Lessons 13 and 44 | Labbe, Kalman and Bayesian Filters in Python ch 1 to 8 | edge | planned |
-| 47 | Motion planning: grids, RRT and trajectories | Motion planning | Lessons 15 and 44 | LaValle ch 5; Modern Robotics ch 9 to 10 | edge | planned |
-| 48 | ROS 2, PX4 and simulation | ROS 2, PX4 & simulation | Lessons 45 to 47 | PX4 Autopilot User Guide (simulation, ROS 2) | edge | planned |
-| 49 | Learned control and sim-to-real | Learned control & sim-to-real | Lessons 41 and 48 | Modern Robotics ch 11; MARL book part II optional | edge | planned |
+| 45 | Frames, rotations and kinematics | Frames & kinematics | Lessons 2 and 3 | Lynch & Park, Modern Robotics ch 2 to 6 | edge | planned |
+| 46 | Feedback control and PID | Feedback control (PID) | Lesson 45 | Åström & Murray ch 10 (and 6, 7) | edge | planned |
+| 47 | State estimation and the Kalman filter | State estimation & sensor fusion | Lessons 13 and 45 | Labbe, Kalman and Bayesian Filters in Python ch 1 to 8 | edge | planned |
+| 48 | Motion planning: grids, RRT and trajectories | Motion planning | Lessons 15 and 45 | LaValle ch 5; Modern Robotics ch 9 to 10 | edge | planned |
+| 49 | ROS 2, PX4 and simulation | ROS 2, PX4 & simulation | Lessons 46 to 48 | PX4 Autopilot User Guide (simulation, ROS 2) | edge | planned |
+| 50 | Learned control and sim-to-real | Learned control & sim-to-real | Lessons 41 and 49 | Modern Robotics ch 11; MARL book part II optional | edge | planned |
 
 ## Stage 9 · Knowledge representation, ingestion and retrieval
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 50 | Ingestion and chunking | Ingestion & chunking | Lesson 37 | LLM Engineer's Handbook ch 3 and 4 | edge sec | planned |
-| 51 | Embeddings | Embeddings | Lessons 1 and 31 | SLP3 ch 5 and 11 | edge sec | planned |
-| 52 | Vector databases and indexes (HNSW, IVF) | Vector DB & indexing | Lessons 11 and 51 | Lin, Nogueira & Yates ch 5 | edge sec | planned |
-| 53 | Hybrid retrieval: BM25, dense and fusion | Retrieval (hybrid) | Lesson 52 | Lin, Nogueira & Yates ch 2; Huyen, AI Engineering ch 6 (RAG half) | edge sec | planned |
-| 54 | Query rewriting and reranking | Rewrite & rerank | Lesson 53 | Lin, Nogueira & Yates ch 3 and 4; ColBERTv2; PLAID | edge sec paper: ColBERTv2 paper: PLAID | planned |
-| 55 | Retrieval evaluation: recall@k, MRR, nDCG | Retrieval evaluation | Lessons 9 and 53 | Lin, Nogueira & Yates ch 2 | edge sec | planned |
-| 56 | Ontologies and graph queries | Ontologies & graph queries | Lesson 14 | Hogan et al., Knowledge Graphs ch 2 to 4; Poole & Mackworth ch 16 | edge sec | planned |
-| 57 | Information extraction and entity linking | Extraction & entity linking | Lessons 31 and 56 | SLP3 ch 18, 21 and 24 | edge sec | planned |
-| 58 | Knowledge graphs and GraphRAG | Knowledge graphs | Lessons 53 and 57 | Hogan et al. ch 6; GraphRAG paper | edge sec paper: GraphRAG | planned |
+| 51 | Ingestion and chunking | Ingestion & chunking | Lesson 37 | LLM Engineer's Handbook ch 3 and 4 | edge sec | planned |
+| 52 | Embeddings | Embeddings | Lessons 1 and 31 | SLP3 ch 5 and 11 | edge sec | planned |
+| 53 | Vector databases and indexes (HNSW, IVF) | Vector DB & indexing | Lessons 11 and 52 | Lin, Nogueira & Yates ch 5 | edge sec | planned |
+| 54 | Hybrid retrieval: BM25, dense and fusion | Retrieval (hybrid) | Lesson 53 | Lin, Nogueira & Yates ch 2; Huyen, AI Engineering ch 6 (RAG half) | edge sec | planned |
+| 55 | Query rewriting and reranking | Rewrite & rerank | Lesson 54 | Lin, Nogueira & Yates ch 3 and 4; ColBERTv2; PLAID | edge sec paper: ColBERTv2 paper: PLAID | planned |
+| 56 | Retrieval evaluation: recall@k, MRR, nDCG | Retrieval evaluation | Lessons 9 and 54 | Lin, Nogueira & Yates ch 2 | edge sec | planned |
+| 57 | Ontologies and graph queries | Ontologies & graph queries | Lesson 14 | Hogan et al., Knowledge Graphs ch 2 to 4; Poole & Mackworth ch 16 | edge sec | planned |
+| 58 | Information extraction and entity linking | Extraction & entity linking | Lessons 31 and 57 | SLP3 ch 18, 21 and 24 | edge sec | planned |
+| 59 | Knowledge graphs and GraphRAG | Knowledge graphs | Lessons 54 and 58 | Hogan et al. ch 6; GraphRAG paper | edge sec paper: GraphRAG | planned |
 
 ## Stage 10 · Single agents: loops, tools and memory
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 59 | The agent loop | Agent loop | Lessons 33 and 53 | Infante ch 11; Huyen, AI Engineering ch 6 (agents half) | edge sec | planned |
-| 60 | Tool use: schemas, validation, sandboxing | Tool use | Lesson 59 | Infante ch 11 | edge sec | planned |
-| 61 | Agent memory | Memory | Lessons 51 and 59 | Infante ch 14 | edge sec | planned |
-| 62 | Planning: ReAct and plan-and-execute | Planning | Lessons 17 and 59 | Huyen, AI Engineering ch 6 | edge sec | planned |
-| 63 | Reflection, Self-RAG and CRAG | Reflection | Lesson 62 | Self-RAG and CRAG papers | edge sec paper: Self-RAG paper: CRAG | planned |
-| 64 | Agent evaluation and traces | Agent evaluation | Lessons 9 and 59 | Huyen, AI Engineering ch 6 (agent evaluation) | edge sec | planned |
+| 60 | The agent loop | Agent loop | Lessons 33 and 54 | Infante ch 11; Huyen, AI Engineering ch 6 (agents half) | edge sec | planned |
+| 61 | Tool use: schemas, validation, sandboxing | Tool use | Lesson 60 | Infante ch 11 | edge sec | planned |
+| 62 | The agent harness: budgets, compaction and skills | Agent harness | Lessons 60 and 61 | Huyen, AI Engineering ch 6 (agents half); Infante ch 14 | edge sec | planned |
+| 63 | Agent memory | Memory | Lessons 52 and 60 | Infante ch 14 | edge sec | planned |
+| 64 | Planning: ReAct and plan-and-execute | Planning | Lessons 17 and 60 | Huyen, AI Engineering ch 6 | edge sec | planned |
+| 65 | Reflection, Self-RAG and CRAG | Reflection | Lesson 64 | Self-RAG and CRAG papers | edge sec paper: Self-RAG paper: CRAG | planned |
+| 66 | Agent evaluation and traces | Agent evaluation | Lessons 9 and 60 | Huyen, AI Engineering ch 6 (agent evaluation) | edge sec | planned |
 
 ## Stage 11 · Multi-agent systems and framework design
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 65 | State graphs, checkpoints and human approval | State graphs & HITL | Lesson 59 | Infante ch 5 | edge sec | planned |
-| 66 | Multi-agent patterns: supervisors and teams | Multi-agent patterns | Lesson 65 | Infante ch 12; Poole & Mackworth ch 14 | edge sec | planned |
-| 67 | Coordination and negotiation | Coordination & negotiation | Lessons 43 and 66 | Shoham & Leyton-Brown ch 1 to 5, 8, 9, 11 | edge sec | planned |
-| 68 | Agent protocols: MCP, A2A and your own messages | Agent protocols | Lessons 60 and 66 | Infante ch 13 | edge sec | planned |
-| 69 | Agent factories | Agent factories | Lesson 66 | LLM Engineer's Handbook ch 1 (pipelines pattern) | edge sec | planned |
-| 70 | Your own agent runtime | Your own agent runtime | Lessons 65 and 68 | Infante ch 5 and 12 (for comparison) | edge sec | planned |
+| 67 | State graphs, checkpoints and human approval | State graphs & HITL | Lesson 60 | Infante ch 5 | edge sec | planned |
+| 68 | Multi-agent patterns: supervisors and teams | Multi-agent patterns | Lesson 67 | Infante ch 12; Poole & Mackworth ch 14 | edge sec | planned |
+| 69 | Coordination and negotiation | Coordination & negotiation | Lessons 44 and 68 | Shoham & Leyton-Brown ch 1 to 5, 8, 9, 11 | edge sec | planned |
+| 70 | Agent protocols: MCP, A2A and your own messages | Agent protocols | Lessons 61 and 68 | Infante ch 13 | edge sec | planned |
+| 71 | Agent factories | Agent factories | Lesson 68 | LLM Engineer's Handbook ch 1 (pipelines pattern) | edge sec | planned |
+| 72 | Your own agent runtime | Your own agent runtime | Lessons 67 and 70 | Infante ch 5 and 12 (for comparison) | edge sec | planned |
 
 ## Stage 12 · Edge and secure deployment
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 71 | The LLM threat model | LLM threat model | Lesson 33 | OWASP Top 10 for LLM Applications; MITRE ATLAS | edge sec | planned |
-| 72 | Quantisation in depth: GGUF, GPTQ, AWQ | Quantization | Lessons 23 and 35 | Huyen, AI Engineering ch 9; quantisation survey | edge sec | planned |
-| 73 | Edge hardware budgets | Edge hardware | Lesson 72 | Huyen, Designing ML Systems ch 7 | edge sec | planned |
-| 74 | Air-gapped deployment | Air-gapped deploy | Lesson 73 | LLM Engineer's Handbook ch 10 and 11 | edge sec | planned |
-| 75 | Supply-chain integrity | Supply-chain integrity | Lesson 74 | SLSA levels and threats | edge sec | planned |
-| 76 | Hardening and access control | Hardening & access | Lesson 74 | NIST AI 600-1; Huyen, AI Engineering ch 10 | edge sec | planned |
-| 77 | Clearance-aware retrieval | Clearance-aware retrieval | Lessons 53 and 76 | OWASP LLM Top 10 (sensitive information disclosure) | edge sec | planned |
-| 78 | Auditing and tamper-evident logs | Auditing | Lesson 76 | NIST AI 600-1 | edge sec | planned |
-| 79 | Red-teaming your own system | Red-teaming | Lesson 71 | MITRE ATLAS; OWASP LLM Top 10 | edge sec | planned |
+| 73 | The LLM threat model | LLM threat model | Lesson 33 | OWASP Top 10 for LLM Applications; MITRE ATLAS | edge sec | planned |
+| 74 | Quantisation in depth: GGUF, GPTQ, AWQ | Quantization | Lessons 23 and 35 | Huyen, AI Engineering ch 9; quantisation survey | edge sec | planned |
+| 75 | Edge hardware budgets | Edge hardware | Lesson 74 | Huyen, Designing ML Systems ch 7 | edge sec | planned |
+| 76 | Air-gapped deployment | Air-gapped deploy | Lesson 75 | LLM Engineer's Handbook ch 10 and 11 | edge sec | planned |
+| 77 | Supply-chain integrity | Supply-chain integrity | Lesson 76 | SLSA levels and threats | edge sec | planned |
+| 78 | Hardening and access control | Hardening & access | Lesson 76 | NIST AI 600-1; Huyen, AI Engineering ch 10 | edge sec | planned |
+| 79 | Clearance-aware retrieval | Clearance-aware retrieval | Lessons 54 and 78 | OWASP LLM Top 10 (sensitive information disclosure) | edge sec | planned |
+| 80 | Auditing and tamper-evident logs | Auditing | Lesson 78 | NIST AI 600-1 | edge sec | planned |
+| 81 | Red-teaming your own system | Red-teaming | Lesson 73 | MITRE ATLAS; OWASP LLM Top 10 | edge sec | planned |
 
 ## Stage 13 · Build agentRAG end to end
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 80 | Grounded answers with citations | Synthesis & citations | Lessons 54 and 59 | Huyen, AI Engineering ch 6 | edge sec | planned |
-| 81 | Validation and refusing without evidence | Validation | Lessons 63 and 80 | Huyen, AI Engineering ch 4 | edge sec | planned |
-| 82 | Evaluating the whole system | Evaluation | Lessons 55, 64 and 81 | Huyen, AI Engineering ch 3, 4 and 8 | edge sec | planned |
-| 83 | Backend, API, UI and authentication | Backend, API, UI, auth | Lesson 76 | Huyen, Designing ML Systems ch 7 and 10 | edge sec | planned |
-| 84 | Observability without a cloud | Observability | Lessons 78 and 83 | Huyen, AI Engineering ch 10 | edge sec | planned |
-| 85 | agentRAG: the whole system | agentRAG | all of stage 13 | LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10 | edge sec | planned |
+| 82 | Grounded answers with citations | Synthesis & citations | Lessons 55 and 60 | Huyen, AI Engineering ch 6 | edge sec | planned |
+| 83 | Validation and refusing without evidence | Validation | Lessons 65 and 82 | Huyen, AI Engineering ch 4 | edge sec | planned |
+| 84 | Evaluating the whole system | Evaluation | Lessons 56, 66 and 83 | Huyen, AI Engineering ch 3, 4 and 8 | edge sec | planned |
+| 85 | Backend, API, UI and authentication | Backend, API, UI, auth | Lesson 78 | Huyen, Designing ML Systems ch 7 and 10 | edge sec | planned |
+| 86 | Observability without a cloud | Observability | Lessons 80 and 85 | Huyen, AI Engineering ch 10 | edge sec | planned |
+| 87 | agentRAG: the whole system | agentRAG | all of stage 13 | LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10 | edge sec | planned |
+
+## Optional stage projects
+
+One small build at the end of each stage, an hour or two, unmarked, that reuses the stage and feeds agentRAG. Built from Stage 6 on as each stage is written, then added to Stages 1 to 5. Stage 13 is itself the project.
+
+| Stage | Project | What you build | Status |
+|---|---|---|---|
+| 1 | A tiny search by hand | rank ten short notes against a question by the cosine of their word counts, in NumPy, and see which words decide the order | planned |
+| 2 | Sort your own messages | label 100 short messages of your own, train a logistic-regression classifier, and report precision and recall on ones it never saw | planned |
+| 3 | Plan a delivery round | an A* route over a small map, then a planner that orders three pickups for one drone | planned |
+| 4 | A digit reader on a tight budget | train a small network, store it in int8, and measure its size, speed and accuracy against the float version | planned |
+| 5 | An offline voice command box | recognise five spoken commands and answer each one out loud, with no internet | planned |
+| 6 | An offline chat program with a fixed answer form | a small open-weight model that runs on your machine and always answers in a fixed form your code can check | planned |
+| 7 | Teach a model with a reward you can check | a grid-world drone that learns to land with Q-learning, then a tiny reward-checked run on arithmetic | planned |
+| 8 | Hold a simulated drone at a height | a PID loop fed by a Kalman filter, tested in simulation with noisy sensors | planned |
+| 9 | Search over your own ten documents | chunk, embed and index ten of your own files, then measure recall at 5 on questions you write | planned |
+| 10 | An agent with three tools that stops when it should | a loop with a budget, three tools and a stop rule, run several times on the same tasks | planned |
+| 11 | Two agents that hand over work and survive a restart | a supervisor and a worker on your own runtime, stopped halfway and started again with nothing done twice | planned |
+| 12 | Pack the agent for an air-gapped machine | a signed model file, pinned packages, an offline install checklist and an audit log | planned |
 
 ## Changes for planned lessons, from the course review
 
 From the Dec 24 review (review/modernise-plan.md, sections B5 and C). Figures and versions in the review are checked again at their source when each lesson is built.
 
-- **Lesson 42, RLHF and DPO: aligning an LLM:** C3: retitle to RLHF, DPO and GRPO: aligning and reasoning. Short RLHF, DPO by hand, GRPO with a reward a program can check, a section on on-policy distillation; notebook: tiny GRPO run on arithmetic with Qwen3-0.6B and a rank-1 LoRA in Colab, saved results for no GPU.
-- **Lesson 49, Learned control and sim-to-real:** C13: short section on vision-language-action models for robots (SmolVLA named as the small one that runs on a processor; check the licence and size at source).
-- **Lesson 50, Ingestion and chunking:** C4: one-screen threat primer here, pointing to Lesson 71, since security corners start now.
-- **Lesson 53, Hybrid retrieval: BM25, dense and fusion:** C6: third retrieval route beside BM25 and embeddings: an agent searching with simple keyword tools; compare all three on the learner's own questions.
-- **Lesson 54, Query rewriting and reranking:** C6 and C7: keep ColBERTv2 and PLAID; add late interaction over page images (no OCR) with the storage sum per page, for manuals full of drawings and tables.
-- **Lesson 58, Knowledge graphs and GraphRAG:** C8: compare graph and plain retrieval on simple and multi-step questions, add up the cost of building the graph, finish with routing each question to one or the other.
-- **Lesson 59, The agent loop:** C2 and B5: teach the harness (step and token budgets, stop conditions, trimming tool results, compaction, a notes file that survives a restart, instructions loaded only when needed, Agent Skills); first agent flight recorder: recorded runs replayed step by step, with one branch point.
-- **Lesson 60, Tool use: schemas, validation, sandboxing:** C2, C4, C10, B5: harness continues; sandbox ladder (process, container, small VM; the smolagents local Python runner is not a sandbox); approvals show the raw command, never the agent's summary; flight recorder with an approval removed.
-- **Lesson 61, Agent memory:** C2: harness continues (compaction and notes across sessions).
-- **Lesson 62, Planning: ReAct and plan-and-execute:** B5: flight recorder replay.
-- **Lesson 63, Reflection, Self-RAG and CRAG:** C6: Self-RAG and CRAG taught as the papers that led to agentic search.
-- **Lesson 64, Agent evaluation and traces:** C9 and B5: run every task several times and report the spread; include tasks where the right action is no tool call; check the parser before blaming the model; flight recorder replay.
-- **Lesson 66, Multi-agent patterns: supervisors and teams:** C1 and B5: when not to use multi-agent: same 20 tasks, one agent against a small team at the same token budget; rule: split work that divides into independent parts, keep step-by-step work with one agent; flight recorder replay.
-- **Lesson 68, Agent protocols: MCP, A2A and your own messages:** C5: teach the current MCP and A2A versions, pinned, with one line on what older tutorials show; check Infante chapter 13 against the current MCP first.
-- **Lesson 70, Your own agent runtime:** C11: the lesson's test is stopping halfway and starting again: saved state after each step, no action done twice, approvals that wait; compare with LangGraph and Pydantic AI at the end.
-- **Lesson 71, The LLM threat model:** C4: the 2026 OWASP LLM list and the OWASP Top 10 for Agentic Applications, each of the ten mapped to the lesson whose security corner tries it; fixed controls first, filters only as an extra layer.
-- **Lesson 72, Quantisation in depth: GGUF, GPTQ, AWQ:** C13: shrink the KV cache beside the weights, measured at 8-bit and 4-bit in llama.cpp; check at build time whether TurboQuant is in llama.cpp (the review says it is not).
-- **Lesson 75, Supply-chain integrity:** C12: sign a model file and verify it offline, keep an AI bill of materials; signing proves integrity and origin, not safety; converted and merged weights count as new items.
-- **Lesson 76, Hardening and access control:** C10 and C13: sandbox ladder revisited; NIST control overlays for agents mentioned as coming, checked again when built.
-- **Lesson 79, Red-teaming your own system:** C4: security corner uses the 2026 lists.
-- **Lesson 82, Evaluating the whole system:** C13: judge bias, and the judge compared with 20 answers marked by hand.
-- **Lesson 84, Observability without a cloud:** C13: OpenTelemetry names for agent steps, pinned to the version current at build time.
+- **Lesson 42, RLHF and DPO: aligning an LLM:** C3, split by E1: short RLHF, then DPO by hand; GRPO and distillation move to Lesson 43.
+- **Lesson 43, Reasoning models: GRPO and distillation:** C3 (E1): GRPO with a reward a program can check, and a section on on-policy distillation; notebook: tiny GRPO run on arithmetic with Qwen3-0.6B and a rank-1 LoRA in Colab, saved results for no GPU.
+- **Lesson 50, Learned control and sim-to-real:** C13: short section on vision-language-action models for robots (SmolVLA named as the small one that runs on a processor; check the licence and size at source).
+- **Lesson 51, Ingestion and chunking:** C4: one-screen threat primer here, pointing to Lesson 73, since security corners start now.
+- **Lesson 54, Hybrid retrieval: BM25, dense and fusion:** C6: third retrieval route beside BM25 and embeddings: an agent searching with simple keyword tools; compare all three on the learner's own questions.
+- **Lesson 55, Query rewriting and reranking:** C6 and C7: keep ColBERTv2 and PLAID; add late interaction over page images (no OCR) with the storage sum per page, for manuals full of drawings and tables.
+- **Lesson 59, Knowledge graphs and GraphRAG:** C8: compare graph and plain retrieval on simple and multi-step questions, add up the cost of building the graph, finish with routing each question to one or the other.
+- **Lesson 60, The agent loop:** C2 and B5 (E1): the loop itself, with a step budget and stop conditions in brief (the full harness is Lesson 62); first agent flight recorder: recorded runs replayed step by step, with one branch point.
+- **Lesson 61, Tool use: schemas, validation, sandboxing:** C4, C10, B5: sandbox ladder (process, container, small VM; the smolagents local Python runner is not a sandbox); approvals show the raw command, never the agent's summary; flight recorder with an approval removed.
+- **Lesson 62, The agent harness: budgets, compaction and skills:** C2 (E1): the harness: step and token budgets, stop conditions, trimming tool results, compaction, a notes file that survives a restart, instructions loaded only when needed, Agent Skills; flight recorder replay.
+- **Lesson 63, Agent memory:** C2: compaction and notes across sessions, building on Lesson 62.
+- **Lesson 64, Planning: ReAct and plan-and-execute:** B5: flight recorder replay.
+- **Lesson 65, Reflection, Self-RAG and CRAG:** C6: Self-RAG and CRAG taught as the papers that led to agentic search.
+- **Lesson 66, Agent evaluation and traces:** C9 and B5: run every task several times and report the spread; include tasks where the right action is no tool call; check the parser before blaming the model; flight recorder replay.
+- **Lesson 68, Multi-agent patterns: supervisors and teams:** C1 and B5: when not to use multi-agent: same 20 tasks, one agent against a small team at the same token budget; rule: split work that divides into independent parts, keep step-by-step work with one agent; flight recorder replay.
+- **Lesson 70, Agent protocols: MCP, A2A and your own messages:** C5: teach the current MCP and A2A versions, pinned, with one line on what older tutorials show; check Infante chapter 13 against the current MCP first.
+- **Lesson 72, Your own agent runtime:** C11: the lesson's test is stopping halfway and starting again: saved state after each step, no action done twice, approvals that wait; compare with LangGraph and Pydantic AI at the end.
+- **Lesson 73, The LLM threat model:** C4: the 2026 OWASP LLM list and the OWASP Top 10 for Agentic Applications, each of the ten mapped to the lesson whose security corner tries it; fixed controls first, filters only as an extra layer.
+- **Lesson 74, Quantisation in depth: GGUF, GPTQ, AWQ:** C13: shrink the KV cache beside the weights, measured at 8-bit and 4-bit in llama.cpp; check at build time whether TurboQuant is in llama.cpp (the review says it is not).
+- **Lesson 77, Supply-chain integrity:** C12: sign a model file and verify it offline, keep an AI bill of materials; signing proves integrity and origin, not safety; converted and merged weights count as new items.
+- **Lesson 78, Hardening and access control:** C10 and C13: sandbox ladder revisited; NIST control overlays for agents mentioned as coming, checked again when built.
+- **Lesson 81, Red-teaming your own system:** C4: security corner uses the 2026 lists.
+- **Lesson 84, Evaluating the whole system:** C13: judge bias, and the judge compared with 20 answers marked by hand.
+- **Lesson 86, Observability without a cloud:** C13: OpenTelemetry names for agent steps, pinned to the version current at build time.
 - **Stage 10:** C13: the SLP3 agents chapter was still unwritten in the Aug 2026 draft; check again when building Stage 10 readings.
 - **Stage 12:** C4: replace the older OWASP list on the sources page with the 2026 edition and add the agentic list.
 
