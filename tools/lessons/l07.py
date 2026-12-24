@@ -289,3 +289,6 @@ TERMS = [
  dict(id="overfitting", name="Overfitting", also="memorising, high variance", defn="When a model fits its training examples, noise included, so closely that it predicts badly on new ones.",
       phys="A curve through all five receipts that says a 6 km trip costs 510 rupees.", first=(F + "#curves", "Lesson 7 · 7 Curves and overfitting"), rel=["r-squared", "linear-regression"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l07_yt.py"))

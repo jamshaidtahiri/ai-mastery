@@ -245,3 +245,6 @@ TERMS = [
  dict(id="gradient-boosting", name="Gradient boosting", also="boosted trees, GBM, XGBoost, LightGBM", defn="An ensemble built one small tree at a time, each trained on what the model so far still gets wrong and added in, scaled by a learning rate.",
       phys="Five delivery charges: start at the average, then three one-question trees cut the error from 2,944 to 262.", first=(F + "#boost", "Lesson 10 · 5 Boosting"), rel=["ensemble", "residual", "learning-rate"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l10_yt.py"))

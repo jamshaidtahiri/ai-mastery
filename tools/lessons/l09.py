@@ -307,3 +307,6 @@ TERMS = [
  dict(id="data-leakage", name="Data leakage", also="leakage, train-test contamination", defn="Any way information from the test data gets into training, making a model look better than it is.",
       phys="The same board photographed twice, one copy in training and one in the test.", first=(F + "#leak", "Lesson 9 · 8 Honest testing"), rel=["test-set"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l09_yt.py"))

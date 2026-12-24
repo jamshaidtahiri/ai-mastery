@@ -272,3 +272,6 @@ TERMS = [
  dict(id="softmax", name="Softmax", also="normalised exponential", defn="Turns a list of scores into chances that are positive and add to 1: e^zₖ ÷ Σ e^zⱼ.",
       phys="Scores 2, 1, 0.1 for cat, dog, bird become 0.659, 0.242, 0.099. A language model uses it to choose its next token.", first=(F + "#softmax", "Lesson 8 · 7 Many classes"), rel=["sigmoid", "cross-entropy", "classification"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l08_yt.py"))
