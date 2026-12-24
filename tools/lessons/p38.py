@@ -19,7 +19,7 @@ L38 = "../../lessons/38-diffusion/"
 S = []
 S.append(dict(id="problem", toc="The problem", h2="The problem in 2020", body=f'''
   <p>In 2020 the sharpest generated pictures came from GANs: two networks trained against each other, one making pictures and one spotting fakes. They worked, but training them was famously unstable. Diffusion models, an older idea inspired by physics (the paper says by nonequilibrium thermodynamics), were stable and principled but had not produced pictures anyone would mistake for good.</p>
-  <p>This paper, by Jonathan Ho, Ajay Jain and Pieter Abbeel at Berkeley, showed that they could. With a few careful choices, a diffusion model reached an Inception score of 9.46 and an FID of 3.17 on CIFAR-10, the small 32 × 32 picture set: numbers that matched or beat the GANs of the time. On 256 × 256 pictures of bedrooms and churches (LSUN), the authors report quality similar to ProgressiveGAN. Today’s open image generators descend from this paper.</p>
+  <p>This paper, by Jonathan Ho, Ajay Jain and Pieter Abbeel, showed that they could. With a few careful choices, a diffusion model reached an Inception score of 9.46 and an FID of 3.17 on CIFAR-10, the small 32 × 32 picture set, strong numbers at the time. On 256 × 256 pictures of bedrooms and churches (LSUN), the authors report quality similar to ProgressiveGAN. Today’s open image generators descend from this paper.</p>
   <h3>How to read it</h3>
   <p>Read the abstract, then section 2 (the forward and reverse processes), then section 3.2 and the two algorithm boxes, which are the heart of it and fit in a few lines. Section 4 has the results; the appendix has the details of the network. This page follows that order and leaves the long derivations to the paper.</p>
 '''))
