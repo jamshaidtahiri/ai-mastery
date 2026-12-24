@@ -1,0 +1,26 @@
+"""Build one lesson from its spec: python3 tools/build.py 02
+Writes lessons/<slug>/index.html, lessons/<slug>/cheatsheet/index.html and notebooks/<notebook>.
+Then run: python3 tools/glossary.py (terms), python3 tools/site_update.py (home, concept map, plan), python3 tools/check.py.
+"""
+import importlib, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import lessonkit as K
+
+n = sys.argv[1].zfill(2)
+spec = importlib.import_module(f"lessons.l{n}")
+L = spec.LESSON
+for key in ("prev", "next"):   # link a neighbour only once its page exists; otherwise show "coming next"
+    v = L.get(key)
+    if v and v[2] and not os.path.exists(os.path.join(ROOT, "lessons", L["slug"], v[2], "index.html")):
+        L[key] = (v[0], v[1], None)
+out = os.path.join(ROOT, "lessons", L["slug"])
+os.makedirs(os.path.join(out, "cheatsheet"), exist_ok=True)
+open(os.path.join(out, "index.html"), "w").write(K.lesson_page(L))
+c1 = open(os.path.join(ROOT, "lessons", "01-vectors", "cheatsheet", "index.html")).read()
+css = c1[c1.index("<style>") + 7:c1.index("</style>")].strip()
+open(os.path.join(out, "cheatsheet", "index.html"), "w").write(K.cheat_page(L, spec.CHEAT, css))
+L["nb_top"] = spec.NB_TOP
+open(os.path.join(ROOT, "notebooks", L["notebook"]), "w").write(K.notebook(L, spec.NOTEBOOK))
+print("built", L["slug"], "and", L["notebook"])

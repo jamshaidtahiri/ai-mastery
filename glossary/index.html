@@ -59,7 +59,7 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
 </section>
 <div class="find">
  <input id="q" type="search" placeholder="Filter terms, e.g. cosine, length, search" aria-label="Filter glossary terms">
- <nav class="az" aria-label="Jump to letter"><a href="#L-A">A</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-N">N</a><a href="#L-P">P</a><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a></nav>
+ <nav class="az" aria-label="Jump to letter"><a href="#L-A">A</a><a href="#L-B">B</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-I">I</a><a href="#L-L">L</a><a href="#L-M">M</a><a href="#L-N">N</a><a href="#L-P">P</a><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a></nav>
  <span class="count" id="count" aria-live="polite"></span>
 </div>
 <div class="list" id="list">
@@ -67,15 +67,23 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <h2><a href="#angle">Angle between vectors</a></h2>
  <p class="also">Also called: θ</p>
  <p>The angle θ between two arrows drawn from the same point; cos θ = a·b / (|a| |b|).</p>
- <p class="phys"><b>What it means in the real world:</b> How far apart two directions are: 0° same way, 90° unrelated, 180° opposite. The rope angle when pulling a trolley; the sun&#x27;s angle on a panel.</p>
+ <p class="phys"><b>What it means in the real world:</b> How far apart two directions are: 0° same way, 90° unrelated, 180° opposite. The rope angle when pulling a trolley; the sun's angle on a panel.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · 7 The angle</a></p>
  <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
+</article>
+<article class="term" id="bias" data-text="bias offset, intercept a number added to each output after the matrix multiply: y = wx + b. it shifts the output up or down whatever the input. a baseline level, like a warning score that sits below zero until the readings are clearly high.">
+ <h2><a href="#bias">Bias</a></h2>
+ <p class="also">Also called: offset, intercept</p>
+ <p>A number added to each output after the matrix multiply: y = Wx + b. It shifts the output up or down whatever the input.</p>
+ <p class="phys"><b>What it means in the real world:</b> A baseline level, like a warning score that sits below zero until the readings are clearly high.</p>
+ <p class="meta">First seen in <a href="../lessons/02-matrices/#layer">Lesson 2 · 4 A layer</a></p>
+ <div class="rel"><a class="chip" href="#weight">Weight</a> <a class="chip" href="#layer">Layer</a></div>
 </article>
 <article class="term" id="component" data-text="component coordinate, entry, element one of the numbers inside a vector. the arrow (3, 4) has an x component of 3 and a y component of 4. how far an arrow goes along each direction: across and up for a walk, flour, sugar and rice for a shopping list, one test point each for a pcb&#x27;s voltage readings.">
  <h2><a href="#component">Component</a></h2>
  <p class="also">Also called: coordinate, entry, element</p>
  <p>One of the numbers inside a vector. The arrow (3, 4) has an x component of 3 and a y component of 4.</p>
- <p class="phys"><b>What it means in the real world:</b> How far an arrow goes along each direction: across and up for a walk, flour, sugar and rice for a shopping list, one test point each for a PCB&#x27;s voltage readings.</p>
+ <p class="phys"><b>What it means in the real world:</b> How far an arrow goes along each direction: across and up for a walk, flour, sugar and rice for a shopping list, one test point each for a PCB's voltage readings.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#lists">Lesson 1 · 3 Lists of numbers</a></p>
  <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#dimension">Dimension</a></div>
 </article>
@@ -83,7 +91,7 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <h2><a href="#cosine-distance">Cosine distance</a></h2>
  <p class="also">Also called: 1 − cosine</p>
  <p>1 − cos θ. Zero for the same direction, 1 for unrelated, 2 for opposite. Many vector databases report this instead of the similarity.</p>
- <p class="phys"><b>What it means in the real world:</b> The same alignment idea turned into a &#x27;how far apart&#x27; number, so smaller means more alike.</p>
+ <p class="phys"><b>What it means in the real world:</b> The same alignment idea turned into a 'how far apart' number, so smaller means more alike.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/cheatsheet/">Lesson 1 · cheat sheet</a></p>
  <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
 </article>
@@ -115,9 +123,57 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <h2><a href="#embedding">Embedding</a></h2>
  <p class="also">Also called: embedding vector, vector representation</p>
  <p>A vector a model produces for a piece of text, an image or audio, so that similar meaning gives a high cosine similarity.</p>
- <p class="phys"><b>What it means in the real world:</b> A map position for meaning: &#x27;board resets when the motor starts&#x27; lands near manual sections about power and brown-outs. No single number has a readable meaning on its own.</p>
+ <p class="phys"><b>What it means in the real world:</b> A map position for meaning: 'board resets when the motor starts' lands near manual sections about power and brown-outs. No single number has a readable meaning on its own.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · 11 Mini search</a></p>
  <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#dimension">Dimension</a></div>
+</article>
+<article class="term" id="identity-matrix" data-text="identity matrix i, unit matrix the square matrix with 1s down the diagonal and 0s elsewhere. i x = x for every vector x. the “do nothing” move: no stretch, no turn. like multiplying a number by 1.">
+ <h2><a href="#identity-matrix">Identity matrix</a></h2>
+ <p class="also">Also called: I, unit matrix</p>
+ <p>The square matrix with 1s down the diagonal and 0s elsewhere. I x = x for every vector x.</p>
+ <p class="phys"><b>What it means in the real world:</b> The “do nothing” move: no stretch, no turn. Like multiplying a number by 1.</p>
+ <p class="meta">First seen in <a href="../lessons/02-matrices/#transpose">Lesson 2 · 7 Transpose, identity</a></p>
+ <div class="rel"><a class="chip" href="#matrix">Matrix</a> <a class="chip" href="#inverse">Inverse</a></div>
+</article>
+<article class="term" id="inverse" data-text="inverse a⁻¹, matrix inverse the matrix that undoes a, so a⁻¹a = i. only some square matrices have one; a matrix that squashes the plane onto a line does not. working backwards from totals to prices, as in solving 2 pencils + 1 eraser = 50 and 1 pencil + 3 erasers = 50.">
+ <h2><a href="#inverse">Inverse</a></h2>
+ <p class="also">Also called: A⁻¹, matrix inverse</p>
+ <p>The matrix that undoes A, so A⁻¹A = I. Only some square matrices have one; a matrix that squashes the plane onto a line does not.</p>
+ <p class="phys"><b>What it means in the real world:</b> Working backwards from totals to prices, as in solving 2 pencils + 1 eraser = 50 and 1 pencil + 3 erasers = 50.</p>
+ <p class="meta">First seen in <a href="../lessons/02-matrices/#solve">Lesson 2 · Solving equations</a></p>
+ <div class="rel"><a class="chip" href="#identity-matrix">Identity matrix</a> <a class="chip" href="#matrix">Matrix</a></div>
+</article>
+<article class="term" id="layer" data-text="layer linear layer, dense layer, fully connected layer one step of a neural network: y = wx + b, a matrix multiply plus a bias. with n inputs and m outputs, w is m×n. turning raw readings, pixels or word vectors into a few scores; deep networks stack many layers.">
+ <h2><a href="#layer">Layer</a></h2>
+ <p class="also">Also called: linear layer, dense layer, fully connected layer</p>
+ <p>One step of a neural network: y = Wx + b, a matrix multiply plus a bias. With n inputs and m outputs, W is m×n.</p>
+ <p class="phys"><b>What it means in the real world:</b> Turning raw readings, pixels or word vectors into a few scores; deep networks stack many layers.</p>
+ <p class="meta">First seen in <a href="../lessons/02-matrices/#layer">Lesson 2 · 4 A layer</a></p>
+ <div class="rel"><a class="chip" href="#weight">Weight</a> <a class="chip" href="#bias">Bias</a> <a class="chip" href="#matrix-vector-product">Matrix × vector</a></div>
+</article>
+<article class="term" id="matrix" data-text="matrix table of numbers, 2d array a grid of numbers in rows and columns, named by its shape (rows × columns). each row and each column is a vector. a record of how much each input counts toward each output: shop prices per item, a layer&#x27;s weights per reading, a photo&#x27;s brightness per pixel.">
+ <h2><a href="#matrix">Matrix</a></h2>
+ <p class="also">Also called: table of numbers, 2D array</p>
+ <p>A grid of numbers in rows and columns, named by its shape (rows × columns). Each row and each column is a vector.</p>
+ <p class="phys"><b>What it means in the real world:</b> A record of how much each input counts toward each output: shop prices per item, a layer's weights per reading, a photo's brightness per pixel.</p>
+ <p class="meta">First seen in <a href="../lessons/02-matrices/#table">Lesson 2 · 1 A table</a></p>
+ <div class="rel"><a class="chip" href="#shape">Shape</a> <a class="chip" href="#matrix-vector-product">Matrix × vector</a> <a class="chip" href="#vector">Vector</a></div>
+</article>
+<article class="term" id="matrix-multiplication" data-text="matrix × matrix matrix multiplication, matmul, ab entry (i, j) of ab is row i of a dotted with column j of b. (m×n)(n×p) gives m×p; the inner sizes must match. usually ab is not ba. running a whole batch of inputs through a layer at once, or chaining two moves such as a turn and a stretch, where the order changes the result.">
+ <h2><a href="#matrix-multiplication">Matrix × matrix</a></h2>
+ <p class="also">Also called: matrix multiplication, matmul, AB</p>
+ <p>Entry (i, j) of AB is row i of A dotted with column j of B. (m×n)(n×p) gives m×p; the inner sizes must match. Usually AB is not BA.</p>
+ <p class="phys"><b>What it means in the real world:</b> Running a whole batch of inputs through a layer at once, or chaining two moves such as a turn and a stretch, where the order changes the result.</p>
+ <p class="meta">First seen in <a href="../lessons/02-matrices/#mxm">Lesson 2 · 6 Matrix × matrix</a></p>
+ <div class="rel"><a class="chip" href="#matrix-vector-product">Matrix × vector</a> <a class="chip" href="#shape">Shape</a></div>
+</article>
+<article class="term" id="matrix-vector-product" data-text="matrix × vector matrix-vector product, ax one dot product per row: entry i of ax is row i of a dotted with x. a (m×n) matrix times n numbers gives m numbers. pricing a shopping list at every shop at once, or turning a set of sensor readings into several scores in one step.">
+ <h2><a href="#matrix-vector-product">Matrix × vector</a></h2>
+ <p class="also">Also called: matrix-vector product, Ax</p>
+ <p>One dot product per row: entry i of Ax is row i of A dotted with x. A (m×n) matrix times n numbers gives m numbers.</p>
+ <p class="phys"><b>What it means in the real world:</b> Pricing a shopping list at every shop at once, or turning a set of sensor readings into several scores in one step.</p>
+ <p class="meta">First seen in <a href="../lessons/02-matrices/#mxv">Lesson 2 · 3 Matrix × vector</a></p>
+ <div class="rel"><a class="chip" href="#dot-product">Dot product</a> <a class="chip" href="#matrix">Matrix</a> <a class="chip" href="#layer">Layer</a></div>
 </article>
 <article class="term" id="norm" data-text="norm (length) magnitude, euclidean norm, l2 norm, |a| the length of a vector: |a| = √(a·a), the square root of the sum of squares. how big the thing is regardless of direction: the strength of a force, the speed in a velocity, how many films someone watched in total.">
  <h2><a href="#norm">Norm (length)</a></h2>
@@ -130,13 +186,13 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
 <article class="term" id="projection" data-text="projection shadow, component along the part of b that lies along a&#x27;s line. its signed length is (a·b)/|a|; the projection vector is (a·b)/(a·a) · a. the shadow b casts on a&#x27;s line. when you pull a trolley with a rope at an angle, the projection of your pull on the ground is the part that moves it.">
  <h2><a href="#projection">Projection</a></h2>
  <p class="also">Also called: shadow, component along</p>
- <p>The part of b that lies along a&#x27;s line. Its signed length is (a·b)/|a|; the projection vector is (a·b)/(a·a) · a.</p>
- <p class="phys"><b>What it means in the real world:</b> The shadow b casts on a&#x27;s line. When you pull a trolley with a rope at an angle, the projection of your pull on the ground is the part that moves it.</p>
+ <p>The part of b that lies along a's line. Its signed length is (a·b)/|a|; the projection vector is (a·b)/(a·a) · a.</p>
+ <p class="phys"><b>What it means in the real world:</b> The shadow b casts on a's line. When you pull a trolley with a rope at an angle, the projection of your pull on the ground is the part that moves it.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · 7 The angle</a></p>
  <div class="rel"><a class="chip" href="#dot-product">Dot product</a> <a class="chip" href="#work">Work (physics)</a></div>
 </article>
 <article class="term" id="pythagoras" data-text="pythagoras&#x27; theorem right-triangle rule in a right-angled triangle, across² + up² = long side². it gives the length of an arrow: |(3, 4)| = √(9 + 16) = 5. why 40 km/h forward plus 30 km/h sideways is 50 km/h, not 70. the same rule, with more squares, gives the length of any list of numbers.">
- <h2><a href="#pythagoras">Pythagoras&#x27; theorem</a></h2>
+ <h2><a href="#pythagoras">Pythagoras' theorem</a></h2>
  <p class="also">Also called: right-triangle rule</p>
  <p>In a right-angled triangle, across² + up² = long side². It gives the length of an arrow: |(3, 4)| = √(9 + 16) = 5.</p>
  <p class="phys"><b>What it means in the real world:</b> Why 40 km/h forward plus 30 km/h sideways is 50 km/h, not 70. The same rule, with more squares, gives the length of any list of numbers.</p>
@@ -178,24 +234,40 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
 <article class="term" id="semantic-search" data-text="semantic search vector search, similarity search, retrieval find the items whose embeddings have the highest cosine similarity to the query&#x27;s embedding, then keep the top k. searching by meaning rather than exact words: a question finds the right manual page even when it uses different words.">
  <h2><a href="#semantic-search">Semantic search</a></h2>
  <p class="also">Also called: vector search, similarity search, retrieval</p>
- <p>Find the items whose embeddings have the highest cosine similarity to the query&#x27;s embedding, then keep the top k.</p>
+ <p>Find the items whose embeddings have the highest cosine similarity to the query's embedding, then keep the top k.</p>
  <p class="phys"><b>What it means in the real world:</b> Searching by meaning rather than exact words: a question finds the right manual page even when it uses different words.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · 11 Mini search</a></p>
  <div class="rel"><a class="chip" href="#embedding">Embedding</a> <a class="chip" href="#top-k">Top-k</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
+</article>
+<article class="term" id="shape" data-text="shape dimensions of a matrix, size how many rows and columns a matrix has, written rows × columns: a table of 2 shops and 3 items is 2×3. tells you what can be multiplied with what. most errors in machine-learning code are shape errors: the inner sizes do not match.">
+ <h2><a href="#shape">Shape</a></h2>
+ <p class="also">Also called: dimensions of a matrix, size</p>
+ <p>How many rows and columns a matrix has, written rows × columns: a table of 2 shops and 3 items is 2×3.</p>
+ <p class="phys"><b>What it means in the real world:</b> Tells you what can be multiplied with what. Most errors in machine-learning code are shape errors: the inner sizes do not match.</p>
+ <p class="meta">First seen in <a href="../lessons/02-matrices/#table">Lesson 2 · 1 A table</a></p>
+ <div class="rel"><a class="chip" href="#matrix">Matrix</a> <a class="chip" href="#matrix-multiplication">Matrix × matrix</a></div>
 </article>
 <article class="term" id="top-k" data-text="top-k k nearest neighbours (in search) keep only the k highest-scoring results after ranking. how much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model&#x27;s context.">
  <h2><a href="#top-k">Top-k</a></h2>
  <p class="also">Also called: k nearest neighbours (in search)</p>
  <p>Keep only the k highest-scoring results after ranking.</p>
- <p class="phys"><b>What it means in the real world:</b> How much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model&#x27;s context.</p>
+ <p class="phys"><b>What it means in the real world:</b> How much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model's context.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · 11 Mini search</a></p>
  <div class="rel"><a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
+</article>
+<article class="term" id="transpose" data-text="transpose aᵀ, a transpose the matrix with rows and columns swapped: a 2×3 matrix becomes 3×2. a dot product can be written aᵀb. looking at the same table the other way round: items down the side instead of shops.">
+ <h2><a href="#transpose">Transpose</a></h2>
+ <p class="also">Also called: Aᵀ, A transpose</p>
+ <p>The matrix with rows and columns swapped: a 2×3 matrix becomes 3×2. A dot product can be written aᵀb.</p>
+ <p class="phys"><b>What it means in the real world:</b> Looking at the same table the other way round: items down the side instead of shops.</p>
+ <p class="meta">First seen in <a href="../lessons/02-matrices/#transpose">Lesson 2 · 7 Transpose, identity</a></p>
+ <div class="rel"><a class="chip" href="#matrix">Matrix</a> <a class="chip" href="#dot-product">Dot product</a></div>
 </article>
 <article class="term" id="unit-vector" data-text="unit vector normalised vector, direction vector a vector of length 1, made by dividing by its norm: â = a / |a|. pure direction with the size removed, such as a compass heading or the direction a solar panel faces. two unit vectors&#x27; dot product is their cosine.">
  <h2><a href="#unit-vector">Unit vector</a></h2>
  <p class="also">Also called: normalised vector, direction vector</p>
  <p>A vector of length 1, made by dividing by its norm: â = a / |a|.</p>
- <p class="phys"><b>What it means in the real world:</b> Pure direction with the size removed, such as a compass heading or the direction a solar panel faces. Two unit vectors&#x27; dot product is their cosine.</p>
+ <p class="phys"><b>What it means in the real world:</b> Pure direction with the size removed, such as a compass heading or the direction a solar panel faces. Two unit vectors' dot product is their cosine.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#length">Lesson 1 · 5 Length</a></p>
  <div class="rel"><a class="chip" href="#norm">Norm (length)</a> <a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
 </article>
@@ -214,6 +286,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Two pushes acting together, like an engine and the wind, or two walks one after the other.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#add">Lesson 1 · 4 Adding</a></p>
  <div class="rel"><a class="chip" href="#resultant">Resultant</a> <a class="chip" href="#scaling">Scaling</a></div>
+</article>
+<article class="term" id="weight" data-text="weight parameter, coefficient a number in a layer&#x27;s matrix that says how much one input counts toward one output. a network learns its weights from examples. how strongly a reading pushes a warning score up or down; a zero weight means that reading is ignored for that score.">
+ <h2><a href="#weight">Weight</a></h2>
+ <p class="also">Also called: parameter, coefficient</p>
+ <p>A number in a layer's matrix that says how much one input counts toward one output. A network learns its weights from examples.</p>
+ <p class="phys"><b>What it means in the real world:</b> How strongly a reading pushes a warning score up or down; a zero weight means that reading is ignored for that score.</p>
+ <p class="meta">First seen in <a href="../lessons/02-matrices/#layer">Lesson 2 · 4 A layer</a></p>
+ <div class="rel"><a class="chip" href="#layer">Layer</a> <a class="chip" href="#bias">Bias</a></div>
 </article>
 <article class="term" id="work" data-text="work (physics) w = f·d the dot product of force and displacement: w = f·d = |f| |d| cos θ, measured in joules. only the part of a force along the motion does work: a 50 n pull at 60° over 10 m does 250 j, at 90° it does none.">
  <h2><a href="#work">Work (physics)</a></h2>

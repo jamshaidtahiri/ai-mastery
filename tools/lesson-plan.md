@@ -1,0 +1,158 @@
+# Lesson plan · From the dot product to Agentic AI
+
+85 lessons cover all 85 topics of the concept map. Built from `tools/plan.py`; regenerate with `python3 tools/plan_md.py`.
+
+Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
+Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
+
+Progress: 2 of 85 lessons live.
+
+## Stage 1 · Math foundations
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 1 | [Vectors and the dot product](https://jamshaidtahiri.github.io/ai-mastery/lessons/01-vectors/) | Vectors, Dot product & cosine | school maths | MML ch 3, sections 3.1 to 3.4 |  | live |
+| 2 | [Matrices: many dot products at once](https://jamshaidtahiri.github.io/ai-mastery/lessons/02-matrices/) | Matrices | Lesson 1 | MML ch 2, sections 2.1 to 2.2 (systems of equations, matrices) and 2.7 (linear mappings) |  | live |
+| 3 | Derivatives, the chain rule and the gradient | Calculus & gradients | Lessons 1 and 2 | MML ch 5, sections 5.1 to 5.3 (differentiation, partial derivatives, gradients) |  | planned |
+| 4 | Gradient descent: how a model learns | Optimization | Lesson 3 | MML ch 7, section 7.1 (optimisation using gradient descent) |  | planned |
+| 5 | Probability, distributions and Bayes' rule | Probability | school maths | MML ch 6, sections 6.1 to 6.5 |  | planned |
+| 6 | Information: entropy, cross-entropy and KL divergence | Information theory | Lesson 5 | MacKay, Information Theory, ch 2 (and ch 8 optional) |  | planned |
+
+## Stage 2 · Classical machine learning and probabilistic models
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 7 | Linear regression: fitting a line by minimising error | Linear & logistic reg. | Lessons 2 and 4 | MML ch 9 (linear regression) |  | planned |
+| 8 | Logistic regression: one neuron that classifies | Linear & logistic reg. | Lessons 6 and 7 | SLP3 ch 4, Logistic Regression and Text Classification |  | planned |
+| 9 | Train, validate, test and the metrics that matter | Train, validate, metrics | Lesson 8 | SLP3 ch 4 (evaluation part); Huyen, Designing ML Systems ch 6 |  | planned |
+| 10 | Decision trees, random forests and boosting | Trees & ensembles | Lesson 9 | Huyen, Designing ML Systems ch 5 (features) and ch 6 |  | planned |
+| 11 | Clustering, PCA and nearest neighbours | Clustering, PCA, k-NN | Lessons 2 and 9 | MML ch 10 (PCA) and ch 11 (mixture models) |  | planned |
+| 12 | Bayesian networks: reasoning about causes | Bayesian networks | Lesson 5 | Poole & Mackworth ch 9 (belief networks) |  | planned |
+| 13 | Hidden Markov models: filtering and Viterbi | HMMs & inference | Lesson 12 | SLP3 Appendix A; Poole & Mackworth ch 9 (HMMs) |  | planned |
+
+## Stage 3 · Search and classical planning
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 14 | State-space search: BFS, DFS and uniform cost | State-space search | school maths | Poole & Mackworth ch 3 |  | planned |
+| 15 | A* and heuristics | A* & heuristics | Lesson 14 | Poole & Mackworth ch 3 (heuristic search); LaValle ch 2 |  | planned |
+| 16 | Constraint satisfaction: propagation and backtracking | Constraint satisfaction | Lesson 14 | Poole & Mackworth ch 4 |  | planned |
+| 17 | Classical planning with STRIPS and PDDL | Classical planning | Lessons 15 and 16 | Poole & Mackworth ch 6 |  | planned |
+| 18 | Game search, alpha-beta and Monte Carlo tree search | Game search & MCTS | Lesson 14 | Sutton & Barto ch 8 (MCTS section) |  | planned |
+
+## Stage 4 · Neural networks and PyTorch
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 19 | The neuron and its activations | Neuron & activations | Lessons 1, 2 and 8 | SLP3 ch 6, Neural Networks | edge | planned |
+| 20 | Backpropagation by hand | Backprop | Lessons 3 and 19 | SLP3 ch 6 (computation graphs and backprop) | edge | planned |
+| 21 | PyTorch: tensors, autograd and modules | PyTorch | Lesson 20 | Raschka, Build an LLM from Scratch, Appendix A | edge | planned |
+| 22 | The training loop: an MLP end to end | Training loop (MLP) | Lesson 21 | Raschka Appendix A; Appendix D optional | edge | planned |
+| 23 | Number formats and a first look at quantisation | Number formats & quant primer | Lesson 22 | Gholami et al., quantisation survey, section III; Huyen, AI Engineering ch 9 | edge | planned |
+
+## Stage 5 · Vision, sequences and speech
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 24 | Convolutional networks | CNNs | Lesson 22 | D2L, Computer Vision chapter (and its CNN chapters) | edge | planned |
+| 25 | Object detection | Object detection | Lesson 24 | D2L, Computer Vision: anchor boxes, object detection | edge | planned |
+| 26 | Segmentation | Segmentation | Lesson 24 | D2L, Computer Vision: semantic segmentation | edge | planned |
+| 27 | RNNs and LSTMs | RNNs & LSTMs | Lesson 22 | SLP3 ch 14 | edge | planned |
+| 28 | Attention from scratch | Attention | Lessons 1, 2 and 27 | Raschka ch 3 | edge | planned |
+| 29 | Speech recognition offline | Speech (ASR) | Lessons 24 and 27 | SLP3 ch 15 and 16 | edge | planned |
+| 30 | Text-to-speech and an offline voice loop | Text-to-speech & voice | Lesson 29 | SLP3 ch 17 | edge | planned |
+
+## Stage 6 · Transformers, LLMs and LLM engineering
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 31 | The transformer block | Transformer | Lesson 28 | Raschka ch 4; SLP3 ch 7 | edge paper: Attention Is All You Need | planned |
+| 32 | LLMs: tokens, pretraining and sampling | LLMs | Lesson 31 | Raschka ch 1, 2 and 5; SLP3 ch 2 | edge | planned |
+| 33 | LLM engineering: prompts, structured output, tool calls | LLM engineering | Lesson 32 | Huyen, AI Engineering ch 2 and 5; Infante ch 2 | edge | planned |
+| 34 | Fine-tuning with LoRA and QLoRA | LoRA fine-tuning | Lesson 32 | Raschka ch 6, 7 and Appendix E; LLM Engineer's Handbook ch 5 | edge | planned |
+| 35 | Local inference: llama.cpp, GGUF and the KV cache | Local inference | Lessons 23 and 32 | Huyen, AI Engineering ch 9 | edge | planned |
+| 36 | Vision Transformer | ViT | Lessons 24 and 31 | the ViT paper (An Image is Worth 16x16 Words), sections 3 and 4 | edge | planned |
+| 37 | Vision-language models and document OCR | Vision-language & doc OCR | Lesson 36 | no core source; lesson stands alone (see sources page) | edge | planned |
+| 38 | Diffusion and image generation | Diffusion & image gen | Lessons 6, 24 and 31 | Luo, Understanding Diffusion Models; DDPM; Latent Diffusion sections 3 and 4 | edge paper: DDPM | planned |
+
+## Stage 7 · Reinforcement learning
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 39 | Markov decision processes | MDPs | Lesson 5 | Sutton & Barto ch 3 | edge | planned |
+| 40 | Q-learning and DQN | Q-learning | Lessons 22 and 39 | Sutton & Barto ch 6 | edge | planned |
+| 41 | Policy gradients, actor-critic and PPO | Policy gradients | Lesson 40 | Sutton & Barto ch 13 | edge | planned |
+| 42 | RLHF and DPO: aligning an LLM | RLHF & DPO | Lessons 32 and 41 | SLP3 ch 8; LLM Engineer's Handbook ch 6 | edge | planned |
+| 43 | Multi-agent reinforcement learning | Multi-agent RL | Lessons 40 and 41 | Albrecht, Christianos & Schäfer, Multi-Agent RL, parts I and II | edge | planned |
+
+## Stage 8 · Robotics and control
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 44 | Frames, rotations and kinematics | Frames & kinematics | Lessons 2 and 3 | Lynch & Park, Modern Robotics ch 2 to 6 | edge | planned |
+| 45 | Feedback control and PID | Feedback control (PID) | Lesson 44 | Åström & Murray ch 10 (and 6, 7) | edge | planned |
+| 46 | State estimation and the Kalman filter | State estimation & sensor fusion | Lessons 13 and 44 | Labbe, Kalman and Bayesian Filters in Python ch 1 to 8 | edge | planned |
+| 47 | Motion planning: grids, RRT and trajectories | Motion planning | Lessons 15 and 44 | LaValle ch 5; Modern Robotics ch 9 to 10 | edge | planned |
+| 48 | ROS 2, PX4 and simulation | ROS 2, PX4 & simulation | Lessons 45 to 47 | PX4 Autopilot User Guide (simulation, ROS 2) | edge | planned |
+| 49 | Learned control and sim-to-real | Learned control & sim-to-real | Lessons 41 and 48 | Modern Robotics ch 11; MARL book part II optional | edge | planned |
+
+## Stage 9 · Knowledge representation, ingestion and retrieval
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 50 | Ingestion and chunking | Ingestion & chunking | Lesson 37 | LLM Engineer's Handbook ch 3 and 4 | edge sec | planned |
+| 51 | Embeddings | Embeddings | Lessons 1 and 31 | SLP3 ch 5 and 11 | edge sec | planned |
+| 52 | Vector databases and indexes (HNSW, IVF) | Vector DB & indexing | Lessons 11 and 51 | Lin, Nogueira & Yates ch 5 | edge sec | planned |
+| 53 | Hybrid retrieval: BM25, dense and fusion | Retrieval (hybrid) | Lesson 52 | Lin, Nogueira & Yates ch 2; Huyen, AI Engineering ch 6 (RAG half) | edge sec | planned |
+| 54 | Query rewriting and reranking | Rewrite & rerank | Lesson 53 | Lin, Nogueira & Yates ch 3 and 4; ColBERTv2; PLAID | edge sec paper: ColBERTv2 paper: PLAID | planned |
+| 55 | Retrieval evaluation: recall@k, MRR, nDCG | Retrieval evaluation | Lessons 9 and 53 | Lin, Nogueira & Yates ch 2 | edge sec | planned |
+| 56 | Ontologies and graph queries | Ontologies & graph queries | Lesson 14 | Hogan et al., Knowledge Graphs ch 2 to 4; Poole & Mackworth ch 16 | edge sec | planned |
+| 57 | Information extraction and entity linking | Extraction & entity linking | Lessons 31 and 56 | SLP3 ch 18, 21 and 24 | edge sec | planned |
+| 58 | Knowledge graphs and GraphRAG | Knowledge graphs | Lessons 53 and 57 | Hogan et al. ch 6; GraphRAG paper | edge sec paper: GraphRAG | planned |
+
+## Stage 10 · Single agents: loops, tools and memory
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 59 | The agent loop | Agent loop | Lessons 33 and 53 | Infante ch 11; Huyen, AI Engineering ch 6 (agents half) | edge sec | planned |
+| 60 | Tool use: schemas, validation, sandboxing | Tool use | Lesson 59 | Infante ch 11 | edge sec | planned |
+| 61 | Agent memory | Memory | Lessons 51 and 59 | Infante ch 14 | edge sec | planned |
+| 62 | Planning: ReAct and plan-and-execute | Planning | Lessons 17 and 59 | Huyen, AI Engineering ch 6 | edge sec | planned |
+| 63 | Reflection, Self-RAG and CRAG | Reflection | Lesson 62 | Self-RAG and CRAG papers | edge sec paper: Self-RAG paper: CRAG | planned |
+| 64 | Agent evaluation and traces | Agent evaluation | Lessons 9 and 59 | Huyen, AI Engineering ch 6 (agent evaluation) | edge sec | planned |
+
+## Stage 11 · Multi-agent systems and framework design
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 65 | State graphs, checkpoints and human approval | State graphs & HITL | Lesson 59 | Infante ch 5 | edge sec | planned |
+| 66 | Multi-agent patterns: supervisors and teams | Multi-agent patterns | Lesson 65 | Infante ch 12; Poole & Mackworth ch 14 | edge sec | planned |
+| 67 | Coordination and negotiation | Coordination & negotiation | Lessons 43 and 66 | Shoham & Leyton-Brown ch 1 to 5, 8, 9, 11 | edge sec | planned |
+| 68 | Agent protocols: MCP, A2A and your own messages | Agent protocols | Lessons 60 and 66 | Infante ch 13 | edge sec | planned |
+| 69 | Agent factories | Agent factories | Lesson 66 | LLM Engineer's Handbook ch 1 (pipelines pattern) | edge sec | planned |
+| 70 | Your own agent runtime | Your own agent runtime | Lessons 65 and 68 | Infante ch 5 and 12 (for comparison) | edge sec | planned |
+
+## Stage 12 · Edge and secure deployment
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 71 | The LLM threat model | LLM threat model | Lesson 33 | OWASP Top 10 for LLM Applications; MITRE ATLAS | edge sec | planned |
+| 72 | Quantisation in depth: GGUF, GPTQ, AWQ | Quantization | Lessons 23 and 35 | Huyen, AI Engineering ch 9; quantisation survey | edge sec | planned |
+| 73 | Edge hardware budgets | Edge hardware | Lesson 72 | Huyen, Designing ML Systems ch 7 | edge sec | planned |
+| 74 | Air-gapped deployment | Air-gapped deploy | Lesson 73 | LLM Engineer's Handbook ch 10 and 11 | edge sec | planned |
+| 75 | Supply-chain integrity | Supply-chain integrity | Lesson 74 | SLSA levels and threats | edge sec | planned |
+| 76 | Hardening and access control | Hardening & access | Lesson 74 | NIST AI 600-1; Huyen, AI Engineering ch 10 | edge sec | planned |
+| 77 | Clearance-aware retrieval | Clearance-aware retrieval | Lessons 53 and 76 | OWASP LLM Top 10 (sensitive information disclosure) | edge sec | planned |
+| 78 | Auditing and tamper-evident logs | Auditing | Lesson 76 | NIST AI 600-1 | edge sec | planned |
+| 79 | Red-teaming your own system | Red-teaming | Lesson 71 | MITRE ATLAS; OWASP LLM Top 10 | edge sec | planned |
+
+## Stage 13 · Build agentRAG end to end
+
+| # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
+|---|---|---|---|---|---|---|
+| 80 | Grounded answers with citations | Synthesis & citations | Lessons 54 and 59 | Huyen, AI Engineering ch 6 | edge sec | planned |
+| 81 | Validation and refusing without evidence | Validation | Lessons 63 and 80 | Huyen, AI Engineering ch 4 | edge sec | planned |
+| 82 | Evaluating the whole system | Evaluation | Lessons 55, 64 and 81 | Huyen, AI Engineering ch 3, 4 and 8 | edge sec | planned |
+| 83 | Backend, API, UI and authentication | Backend, API, UI, auth | Lesson 76 | Huyen, Designing ML Systems ch 7 and 10 | edge sec | planned |
+| 84 | Observability without a cloud | Observability | Lessons 78 and 83 | Huyen, AI Engineering ch 10 | edge sec | planned |
+| 85 | agentRAG: the whole system | agentRAG | all of stage 13 | LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10 | edge sec | planned |

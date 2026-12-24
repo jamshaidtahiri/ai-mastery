@@ -1,0 +1,115 @@
+"""The whole course as lessons. One row per lesson:
+(number, slug, title, stage, [concept-map topic ids], needs-first, reading, extras)
+Status lives in STATUS below: 'live' only once the page is deployed and checked.
+Readings follow sources/index.html (chapters checked there on Dec 23-24); 'MML' = Deisenroth, Faisal & Ong, Mathematics for Machine Learning.
+Extras: edge = edge corner (stage 4 on), paper = paper walk-through + re-implementation notebook (stage 6 on), sec = security corner (stage 9 on).
+"""
+
+LESSONS = [
+ # ---- Stage 1 · Math foundations
+ (1, "01-vectors", "Vectors and the dot product", 1, ["vec", "dot"], "school maths", "MML ch 3, sections 3.1 to 3.4", ""),
+ (2, "02-matrices", "Matrices: many dot products at once", 1, ["mat"], "Lesson 1", "MML ch 2, sections 2.1 to 2.2 (systems of equations, matrices) and 2.7 (linear mappings)", ""),
+ (3, "03-derivatives", "Derivatives, the chain rule and the gradient", 1, ["calculus"], "Lessons 1 and 2", "MML ch 5, sections 5.1 to 5.3 (differentiation, partial derivatives, gradients)", ""),
+ (4, "04-gradient-descent", "Gradient descent: how a model learns", 1, ["optim"], "Lesson 3", "MML ch 7, section 7.1 (optimisation using gradient descent)", ""),
+ (5, "05-probability", "Probability, distributions and Bayes' rule", 1, ["prob"], "school maths", "MML ch 6, sections 6.1 to 6.5", ""),
+ (6, "06-information", "Information: entropy, cross-entropy and KL divergence", 1, ["info"], "Lesson 5", "MacKay, Information Theory, ch 2 (and ch 8 optional)", ""),
+ # ---- Stage 2 · Classical ML and probabilistic models
+ (7, "07-linear-regression", "Linear regression: fitting a line by minimising error", 2, ["linreg"], "Lessons 2 and 4", "MML ch 9 (linear regression)", ""),
+ (8, "08-logistic-regression", "Logistic regression: one neuron that classifies", 2, ["linreg"], "Lessons 6 and 7", "SLP3 ch 4, Logistic Regression and Text Classification", ""),
+ (9, "09-evaluation", "Train, validate, test and the metrics that matter", 2, ["eval"], "Lesson 8", "SLP3 ch 4 (evaluation part); Huyen, Designing ML Systems ch 6", ""),
+ (10, "10-trees", "Decision trees, random forests and boosting", 2, ["trees"], "Lesson 9", "Huyen, Designing ML Systems ch 5 (features) and ch 6", ""),
+ (11, "11-clustering-pca-knn", "Clustering, PCA and nearest neighbours", 2, ["clustering"], "Lessons 2 and 9", "MML ch 10 (PCA) and ch 11 (mixture models)", ""),
+ (12, "12-bayesian-networks", "Bayesian networks: reasoning about causes", 2, ["bayesnet"], "Lesson 5", "Poole & Mackworth ch 9 (belief networks)", ""),
+ (13, "13-hmm", "Hidden Markov models: filtering and Viterbi", 2, ["hmm"], "Lesson 12", "SLP3 Appendix A; Poole & Mackworth ch 9 (HMMs)", ""),
+ # ---- Stage 3 · Search and classical planning
+ (14, "14-state-space-search", "State-space search: BFS, DFS and uniform cost", 3, ["search"], "school maths", "Poole & Mackworth ch 3", ""),
+ (15, "15-a-star", "A* and heuristics", 3, ["astar"], "Lesson 14", "Poole & Mackworth ch 3 (heuristic search); LaValle ch 2", ""),
+ (16, "16-constraints", "Constraint satisfaction: propagation and backtracking", 3, ["csp"], "Lesson 14", "Poole & Mackworth ch 4", ""),
+ (17, "17-classical-planning", "Classical planning with STRIPS and PDDL", 3, ["pddl"], "Lessons 15 and 16", "Poole & Mackworth ch 6", ""),
+ (18, "18-game-search-mcts", "Game search, alpha-beta and Monte Carlo tree search", 3, ["mcts"], "Lesson 14", "Sutton & Barto ch 8 (MCTS section)", ""),
+ # ---- Stage 4 · Neural networks and PyTorch (edge corner from here)
+ (19, "19-neuron", "The neuron and its activations", 4, ["neuron"], "Lessons 1, 2 and 8", "SLP3 ch 6, Neural Networks", "edge"),
+ (20, "20-backprop", "Backpropagation by hand", 4, ["backprop"], "Lessons 3 and 19", "SLP3 ch 6 (computation graphs and backprop)", "edge"),
+ (21, "21-pytorch", "PyTorch: tensors, autograd and modules", 4, ["pytorch"], "Lesson 20", "Raschka, Build an LLM from Scratch, Appendix A", "edge"),
+ (22, "22-training-loop", "The training loop: an MLP end to end", 4, ["mlp"], "Lesson 21", "Raschka Appendix A; Appendix D optional", "edge"),
+ (23, "23-number-formats", "Number formats and a first look at quantisation", 4, ["numfmt"], "Lesson 22", "Gholami et al., quantisation survey, section III; Huyen, AI Engineering ch 9", "edge"),
+ # ---- Stage 5 · Vision, sequences and speech
+ (24, "24-cnn", "Convolutional networks", 5, ["cnn"], "Lesson 22", "D2L, Computer Vision chapter (and its CNN chapters)", "edge"),
+ (25, "25-detection", "Object detection", 5, ["detect"], "Lesson 24", "D2L, Computer Vision: anchor boxes, object detection", "edge"),
+ (26, "26-segmentation", "Segmentation", 5, ["segment"], "Lesson 24", "D2L, Computer Vision: semantic segmentation", "edge"),
+ (27, "27-rnn-lstm", "RNNs and LSTMs", 5, ["rnn"], "Lesson 22", "SLP3 ch 14", "edge"),
+ (28, "28-attention", "Attention from scratch", 5, ["attention"], "Lessons 1, 2 and 27", "Raschka ch 3", "edge"),
+ (29, "29-speech-recognition", "Speech recognition offline", 5, ["speech"], "Lessons 24 and 27", "SLP3 ch 15 and 16", "edge"),
+ (30, "30-text-to-speech", "Text-to-speech and an offline voice loop", 5, ["tts"], "Lesson 29", "SLP3 ch 17", "edge"),
+ # ---- Stage 6 · Transformers, LLMs and LLM engineering (paper walk-throughs from here)
+ (31, "31-transformer", "The transformer block", 6, ["transformer"], "Lesson 28", "Raschka ch 4; SLP3 ch 7", "edge paper:Attention Is All You Need"),
+ (32, "32-llm", "LLMs: tokens, pretraining and sampling", 6, ["llm"], "Lesson 31", "Raschka ch 1, 2 and 5; SLP3 ch 2", "edge"),
+ (33, "33-llm-engineering", "LLM engineering: prompts, structured output, tool calls", 6, ["llmeng"], "Lesson 32", "Huyen, AI Engineering ch 2 and 5; Infante ch 2", "edge"),
+ (34, "34-lora", "Fine-tuning with LoRA and QLoRA", 6, ["lora"], "Lesson 32", "Raschka ch 6, 7 and Appendix E; LLM Engineer's Handbook ch 5", "edge"),
+ (35, "35-local-inference", "Local inference: llama.cpp, GGUF and the KV cache", 6, ["localinf"], "Lessons 23 and 32", "Huyen, AI Engineering ch 9", "edge"),
+ (36, "36-vit", "Vision Transformer", 6, ["vit"], "Lessons 24 and 31", "the ViT paper (An Image is Worth 16x16 Words), sections 3 and 4", "edge"),
+ (37, "37-vision-language-ocr", "Vision-language models and document OCR", 6, ["vlm"], "Lesson 36", "no core source; lesson stands alone (see sources page)", "edge"),
+ (38, "38-diffusion", "Diffusion and image generation", 6, ["diffusion"], "Lessons 6, 24 and 31", "Luo, Understanding Diffusion Models; DDPM; Latent Diffusion sections 3 and 4", "edge paper:DDPM"),
+ # ---- Stage 7 · Reinforcement learning
+ (39, "39-mdp", "Markov decision processes", 7, ["mdp"], "Lesson 5", "Sutton & Barto ch 3", "edge"),
+ (40, "40-q-learning", "Q-learning and DQN", 7, ["qlearn"], "Lessons 22 and 39", "Sutton & Barto ch 6", "edge"),
+ (41, "41-policy-gradients", "Policy gradients, actor-critic and PPO", 7, ["pg"], "Lesson 40", "Sutton & Barto ch 13", "edge"),
+ (42, "42-rlhf-dpo", "RLHF and DPO: aligning an LLM", 7, ["rlhf"], "Lessons 32 and 41", "SLP3 ch 8; LLM Engineer's Handbook ch 6", "edge"),
+ (43, "43-multi-agent-rl", "Multi-agent reinforcement learning", 7, ["marl"], "Lessons 40 and 41", "Albrecht, Christianos & Schäfer, Multi-Agent RL, parts I and II", "edge"),
+ # ---- Stage 8 · Robotics and control
+ (44, "44-frames-kinematics", "Frames, rotations and kinematics", 8, ["frames"], "Lessons 2 and 3", "Lynch & Park, Modern Robotics ch 2 to 6", "edge"),
+ (45, "45-pid", "Feedback control and PID", 8, ["pid"], "Lesson 44", "Åström & Murray ch 10 (and 6, 7)", "edge"),
+ (46, "46-kalman", "State estimation and the Kalman filter", 8, ["estimation"], "Lessons 13 and 44", "Labbe, Kalman and Bayesian Filters in Python ch 1 to 8", "edge"),
+ (47, "47-motion-planning", "Motion planning: grids, RRT and trajectories", 8, ["motionplan"], "Lessons 15 and 44", "LaValle ch 5; Modern Robotics ch 9 to 10", "edge"),
+ (48, "48-ros2-px4-sim", "ROS 2, PX4 and simulation", 8, ["ros"], "Lessons 45 to 47", "PX4 Autopilot User Guide (simulation, ROS 2)", "edge"),
+ (49, "49-learned-control", "Learned control and sim-to-real", 8, ["learnedctrl"], "Lessons 41 and 48", "Modern Robotics ch 11; MARL book part II optional", "edge"),
+ # ---- Stage 9 · Knowledge representation, ingestion and retrieval (security corner from here)
+ (50, "50-ingestion-chunking", "Ingestion and chunking", 9, ["ingestion"], "Lesson 37", "LLM Engineer's Handbook ch 3 and 4", "edge sec"),
+ (51, "51-embeddings", "Embeddings", 9, ["embeddings"], "Lessons 1 and 31", "SLP3 ch 5 and 11", "edge sec"),
+ (52, "52-vector-indexes", "Vector databases and indexes (HNSW, IVF)", 9, ["indexing"], "Lessons 11 and 51", "Lin, Nogueira & Yates ch 5", "edge sec"),
+ (53, "53-hybrid-retrieval", "Hybrid retrieval: BM25, dense and fusion", 9, ["retrieval"], "Lesson 52", "Lin, Nogueira & Yates ch 2; Huyen, AI Engineering ch 6 (RAG half)", "edge sec"),
+ (54, "54-rewrite-rerank", "Query rewriting and reranking", 9, ["rerank"], "Lesson 53", "Lin, Nogueira & Yates ch 3 and 4; ColBERTv2; PLAID", "edge sec paper:ColBERTv2 paper:PLAID"),
+ (55, "55-retrieval-evaluation", "Retrieval evaluation: recall@k, MRR, nDCG", 9, ["ireval"], "Lessons 9 and 53", "Lin, Nogueira & Yates ch 2", "edge sec"),
+ (56, "56-ontologies", "Ontologies and graph queries", 9, ["ontology"], "Lesson 14", "Hogan et al., Knowledge Graphs ch 2 to 4; Poole & Mackworth ch 16", "edge sec"),
+ (57, "57-information-extraction", "Information extraction and entity linking", 9, ["ie"], "Lessons 31 and 56", "SLP3 ch 18, 21 and 24", "edge sec"),
+ (58, "58-knowledge-graphs", "Knowledge graphs and GraphRAG", 9, ["kg"], "Lessons 53 and 57", "Hogan et al. ch 6; GraphRAG paper", "edge sec paper:GraphRAG"),
+ # ---- Stage 10 · Single agents
+ (59, "59-agent-loop", "The agent loop", 10, ["agentloop"], "Lessons 33 and 53", "Infante ch 11; Huyen, AI Engineering ch 6 (agents half)", "edge sec"),
+ (60, "60-tool-use", "Tool use: schemas, validation, sandboxing", 10, ["tools"], "Lesson 59", "Infante ch 11", "edge sec"),
+ (61, "61-memory", "Agent memory", 10, ["memory"], "Lessons 51 and 59", "Infante ch 14", "edge sec"),
+ (62, "62-planning", "Planning: ReAct and plan-and-execute", 10, ["planning"], "Lessons 17 and 59", "Huyen, AI Engineering ch 6", "edge sec"),
+ (63, "63-reflection", "Reflection, Self-RAG and CRAG", 10, ["reflection"], "Lesson 62", "Self-RAG and CRAG papers", "edge sec paper:Self-RAG paper:CRAG"),
+ (64, "64-agent-evaluation", "Agent evaluation and traces", 10, ["agenteval"], "Lessons 9 and 59", "Huyen, AI Engineering ch 6 (agent evaluation)", "edge sec"),
+ # ---- Stage 11 · Multi-agent systems and framework design
+ (65, "65-state-graphs", "State graphs, checkpoints and human approval", 11, ["state"], "Lesson 59", "Infante ch 5", "edge sec"),
+ (66, "66-multi-agent-patterns", "Multi-agent patterns: supervisors and teams", 11, ["multiagent"], "Lesson 65", "Infante ch 12; Poole & Mackworth ch 14", "edge sec"),
+ (67, "67-coordination", "Coordination and negotiation", 11, ["coord"], "Lessons 43 and 66", "Shoham & Leyton-Brown ch 1 to 5, 8, 9, 11", "edge sec"),
+ (68, "68-agent-protocols", "Agent protocols: MCP, A2A and your own messages", 11, ["protocols"], "Lessons 60 and 66", "Infante ch 13", "edge sec"),
+ (69, "69-agent-factories", "Agent factories", 11, ["factory"], "Lesson 66", "LLM Engineer's Handbook ch 1 (pipelines pattern)", "edge sec"),
+ (70, "70-agent-runtime", "Your own agent runtime", 11, ["runtime"], "Lessons 65 and 68", "Infante ch 5 and 12 (for comparison)", "edge sec"),
+ # ---- Stage 12 · Edge and secure deployment
+ (71, "71-threat-model", "The LLM threat model", 12, ["threats"], "Lesson 33", "OWASP Top 10 for LLM Applications; MITRE ATLAS", "edge sec"),
+ (72, "72-quantization", "Quantisation in depth: GGUF, GPTQ, AWQ", 12, ["quant"], "Lessons 23 and 35", "Huyen, AI Engineering ch 9; quantisation survey", "edge sec"),
+ (73, "73-edge-hardware", "Edge hardware budgets", 12, ["edgehw"], "Lesson 72", "Huyen, Designing ML Systems ch 7", "edge sec"),
+ (74, "74-air-gapped-deploy", "Air-gapped deployment", 12, ["airgap"], "Lesson 73", "LLM Engineer's Handbook ch 10 and 11", "edge sec"),
+ (75, "75-supply-chain", "Supply-chain integrity", 12, ["supply"], "Lesson 74", "SLSA levels and threats", "edge sec"),
+ (76, "76-hardening", "Hardening and access control", 12, ["hardening"], "Lesson 74", "NIST AI 600-1; Huyen, AI Engineering ch 10", "edge sec"),
+ (77, "77-clearance-retrieval", "Clearance-aware retrieval", 12, ["clearance"], "Lessons 53 and 76", "OWASP LLM Top 10 (sensitive information disclosure)", "edge sec"),
+ (78, "78-auditing", "Auditing and tamper-evident logs", 12, ["audit"], "Lesson 76", "NIST AI 600-1", "edge sec"),
+ (79, "79-red-teaming", "Red-teaming your own system", 12, ["redteam"], "Lesson 71", "MITRE ATLAS; OWASP LLM Top 10", "edge sec"),
+ # ---- Stage 13 · Build agentRAG end to end
+ (80, "80-synthesis-citations", "Grounded answers with citations", 13, ["synthesis"], "Lessons 54 and 59", "Huyen, AI Engineering ch 6", "edge sec"),
+ (81, "81-validation", "Validation and refusing without evidence", 13, ["validation"], "Lessons 63 and 80", "Huyen, AI Engineering ch 4", "edge sec"),
+ (82, "82-rag-evaluation", "Evaluating the whole system", 13, ["evaluation"], "Lessons 55, 64 and 81", "Huyen, AI Engineering ch 3, 4 and 8", "edge sec"),
+ (83, "83-backend-ui-auth", "Backend, API, UI and authentication", 13, ["backend"], "Lesson 76", "Huyen, Designing ML Systems ch 7 and 10", "edge sec"),
+ (84, "84-observability", "Observability without a cloud", 13, ["observ"], "Lessons 78 and 83", "Huyen, AI Engineering ch 10", "edge sec"),
+ (85, "85-agentrag", "agentRAG: the whole system", 13, ["agentrag"], "all of stage 13", "LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10", "edge sec"),
+]
+
+STATUS = {1: "live", 2: "live", 3: "planned", 4: "planned", 5: "planned", 6: "planned"}
+
+STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic models", "Search and classical planning",
+               "Neural networks and PyTorch", "Vision, sequences and speech", "Transformers, LLMs and LLM engineering",
+               "Reinforcement learning", "Robotics and control", "Knowledge representation, ingestion and retrieval",
+               "Single agents: loops, tools and memory", "Multi-agent systems and framework design", "Edge and secure deployment",
+               "Build agentRAG end to end"]

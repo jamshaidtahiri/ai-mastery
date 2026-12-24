@@ -1,0 +1,462 @@
+[
+ {
+  "id": "angle",
+  "name": "Angle between vectors",
+  "also": "θ",
+  "defn": "The angle θ between two arrows drawn from the same point; cos θ = a·b / (|a| |b|).",
+  "phys": "How far apart two directions are: 0° same way, 90° unrelated, 180° opposite. The rope angle when pulling a trolley; the sun's angle on a panel.",
+  "first": [
+   "../lessons/01-vectors/#formulas",
+   "Lesson 1 · 7 The angle"
+  ],
+  "rel": [
+   "cosine-similarity"
+  ]
+ },
+ {
+  "id": "bias",
+  "name": "Bias",
+  "also": "offset, intercept",
+  "defn": "A number added to each output after the matrix multiply: y = Wx + b. It shifts the output up or down whatever the input.",
+  "phys": "A baseline level, like a warning score that sits below zero until the readings are clearly high.",
+  "first": [
+   "../lessons/02-matrices/#layer",
+   "Lesson 2 · 4 A layer"
+  ],
+  "rel": [
+   "weight",
+   "layer"
+  ]
+ },
+ {
+  "id": "component",
+  "name": "Component",
+  "also": "coordinate, entry, element",
+  "defn": "One of the numbers inside a vector. The arrow (3, 4) has an x component of 3 and a y component of 4.",
+  "phys": "How far an arrow goes along each direction: across and up for a walk, flour, sugar and rice for a shopping list, one test point each for a PCB's voltage readings.",
+  "first": [
+   "../lessons/01-vectors/#lists",
+   "Lesson 1 · 3 Lists of numbers"
+  ],
+  "rel": [
+   "vector",
+   "dimension"
+  ]
+ },
+ {
+  "id": "cosine-distance",
+  "name": "Cosine distance",
+  "also": "1 − cosine",
+  "defn": "1 − cos θ. Zero for the same direction, 1 for unrelated, 2 for opposite. Many vector databases report this instead of the similarity.",
+  "phys": "The same alignment idea turned into a 'how far apart' number, so smaller means more alike.",
+  "first": [
+   "../lessons/01-vectors/cheatsheet/",
+   "Lesson 1 · cheat sheet"
+  ],
+  "rel": [
+   "cosine-similarity"
+  ]
+ },
+ {
+  "id": "cosine-similarity",
+  "name": "Cosine similarity",
+  "also": "cos θ, cosine score",
+  "defn": "cos θ = a·b / (|a| |b|). Ranges from −1 (opposite) through 0 (unrelated) to +1 (same direction).",
+  "phys": "Alignment only: do these point the same way, however big they are? Use it when only the kind of thing matters (taste, topic, meaning), as recommenders and semantic search do.",
+  "first": [
+   "../lessons/01-vectors/#formulas",
+   "Lesson 1 · 7 The angle"
+  ],
+  "rel": [
+   "dot-product",
+   "cosine-distance",
+   "semantic-search"
+  ]
+ },
+ {
+  "id": "dimension",
+  "name": "Dimension",
+  "also": "length of a vector, number of features",
+  "defn": "How many numbers a vector holds. A pixel has 3; a small open embedding model gives 384.",
+  "phys": "Each dimension is one property you measure. Beyond 3 you can no longer draw it, but the maths does not change.",
+  "first": [
+   "../lessons/01-vectors/#lists",
+   "Lesson 1 · 3 Lists of numbers"
+  ],
+  "rel": [
+   "vector",
+   "embedding"
+  ]
+ },
+ {
+  "id": "dot-product",
+  "name": "Dot product",
+  "also": "inner product, scalar product, a·b",
+  "defn": "Multiply matching entries and add them up: a·b = a₁b₁ + … + aₙbₙ = |a| |b| cos θ.",
+  "phys": "How much of one thing acts along the other, scaled by both sizes. Positive: they help each other; zero: no effect along each other; negative: they work against each other. Work = force · displacement; a shop bill = quantities · prices.",
+  "first": [
+   "../lessons/01-vectors/#dotintro",
+   "Lesson 1 · 6 Dot product by hand"
+  ],
+  "rel": [
+   "cosine-similarity",
+   "projection",
+   "work"
+  ]
+ },
+ {
+  "id": "embedding",
+  "name": "Embedding",
+  "also": "embedding vector, vector representation",
+  "defn": "A vector a model produces for a piece of text, an image or audio, so that similar meaning gives a high cosine similarity.",
+  "phys": "A map position for meaning: 'board resets when the motor starts' lands near manual sections about power and brown-outs. No single number has a readable meaning on its own.",
+  "first": [
+   "../lessons/01-vectors/#search",
+   "Lesson 1 · 11 Mini search"
+  ],
+  "rel": [
+   "vector",
+   "semantic-search",
+   "dimension"
+  ]
+ },
+ {
+  "id": "identity-matrix",
+  "name": "Identity matrix",
+  "also": "I, unit matrix",
+  "defn": "The square matrix with 1s down the diagonal and 0s elsewhere. I x = x for every vector x.",
+  "phys": "The “do nothing” move: no stretch, no turn. Like multiplying a number by 1.",
+  "first": [
+   "../lessons/02-matrices/#transpose",
+   "Lesson 2 · 7 Transpose, identity"
+  ],
+  "rel": [
+   "matrix",
+   "inverse"
+  ]
+ },
+ {
+  "id": "inverse",
+  "name": "Inverse",
+  "also": "A⁻¹, matrix inverse",
+  "defn": "The matrix that undoes A, so A⁻¹A = I. Only some square matrices have one; a matrix that squashes the plane onto a line does not.",
+  "phys": "Working backwards from totals to prices, as in solving 2 pencils + 1 eraser = 50 and 1 pencil + 3 erasers = 50.",
+  "first": [
+   "../lessons/02-matrices/#solve",
+   "Lesson 2 · Solving equations"
+  ],
+  "rel": [
+   "identity-matrix",
+   "matrix"
+  ]
+ },
+ {
+  "id": "layer",
+  "name": "Layer",
+  "also": "linear layer, dense layer, fully connected layer",
+  "defn": "One step of a neural network: y = Wx + b, a matrix multiply plus a bias. With n inputs and m outputs, W is m×n.",
+  "phys": "Turning raw readings, pixels or word vectors into a few scores; deep networks stack many layers.",
+  "first": [
+   "../lessons/02-matrices/#layer",
+   "Lesson 2 · 4 A layer"
+  ],
+  "rel": [
+   "weight",
+   "bias",
+   "matrix-vector-product"
+  ]
+ },
+ {
+  "id": "matrix",
+  "name": "Matrix",
+  "also": "table of numbers, 2D array",
+  "defn": "A grid of numbers in rows and columns, named by its shape (rows × columns). Each row and each column is a vector.",
+  "phys": "A record of how much each input counts toward each output: shop prices per item, a layer's weights per reading, a photo's brightness per pixel.",
+  "first": [
+   "../lessons/02-matrices/#table",
+   "Lesson 2 · 1 A table"
+  ],
+  "rel": [
+   "shape",
+   "matrix-vector-product",
+   "vector"
+  ]
+ },
+ {
+  "id": "matrix-multiplication",
+  "name": "Matrix × matrix",
+  "also": "matrix multiplication, matmul, AB",
+  "defn": "Entry (i, j) of AB is row i of A dotted with column j of B. (m×n)(n×p) gives m×p; the inner sizes must match. Usually AB is not BA.",
+  "phys": "Running a whole batch of inputs through a layer at once, or chaining two moves such as a turn and a stretch, where the order changes the result.",
+  "first": [
+   "../lessons/02-matrices/#mxm",
+   "Lesson 2 · 6 Matrix × matrix"
+  ],
+  "rel": [
+   "matrix-vector-product",
+   "shape"
+  ]
+ },
+ {
+  "id": "matrix-vector-product",
+  "name": "Matrix × vector",
+  "also": "matrix-vector product, Ax",
+  "defn": "One dot product per row: entry i of Ax is row i of A dotted with x. A (m×n) matrix times n numbers gives m numbers.",
+  "phys": "Pricing a shopping list at every shop at once, or turning a set of sensor readings into several scores in one step.",
+  "first": [
+   "../lessons/02-matrices/#mxv",
+   "Lesson 2 · 3 Matrix × vector"
+  ],
+  "rel": [
+   "dot-product",
+   "matrix",
+   "layer"
+  ]
+ },
+ {
+  "id": "norm",
+  "name": "Norm (length)",
+  "also": "magnitude, Euclidean norm, L2 norm, |a|",
+  "defn": "The length of a vector: |a| = √(a·a), the square root of the sum of squares.",
+  "phys": "How big the thing is regardless of direction: the strength of a force, the speed in a velocity, how many films someone watched in total.",
+  "first": [
+   "../lessons/01-vectors/#length",
+   "Lesson 1 · 5 Length"
+  ],
+  "rel": [
+   "pythagoras",
+   "unit-vector",
+   "dot-product"
+  ]
+ },
+ {
+  "id": "projection",
+  "name": "Projection",
+  "also": "shadow, component along",
+  "defn": "The part of b that lies along a's line. Its signed length is (a·b)/|a|; the projection vector is (a·b)/(a·a) · a.",
+  "phys": "The shadow b casts on a's line. When you pull a trolley with a rope at an angle, the projection of your pull on the ground is the part that moves it.",
+  "first": [
+   "../lessons/01-vectors/#formulas",
+   "Lesson 1 · 7 The angle"
+  ],
+  "rel": [
+   "dot-product",
+   "work"
+  ]
+ },
+ {
+  "id": "pythagoras",
+  "name": "Pythagoras' theorem",
+  "also": "right-triangle rule",
+  "defn": "In a right-angled triangle, across² + up² = long side². It gives the length of an arrow: |(3, 4)| = √(9 + 16) = 5.",
+  "phys": "Why 40 km/h forward plus 30 km/h sideways is 50 km/h, not 70. The same rule, with more squares, gives the length of any list of numbers.",
+  "first": [
+   "../lessons/01-vectors/#length",
+   "Lesson 1 · 5 Length"
+  ],
+  "rel": [
+   "norm",
+   "resultant"
+  ]
+ },
+ {
+  "id": "rag",
+  "name": "RAG (retrieval-augmented generation)",
+  "also": "retrieval + generation",
+  "defn": "A system that first retrieves relevant chunks (by cosine similarity of embeddings) and then has a language model answer using them.",
+  "phys": "Like an engineer who looks up the right manual pages before answering. Stage 9 builds the retrieval side; stage 13 builds the full offline agentRAG.",
+  "first": [
+   "../lessons/01-vectors/#search",
+   "Lesson 1 · 11 Mini search"
+  ],
+  "rel": [
+   "semantic-search",
+   "top-k",
+   "embedding"
+  ]
+ },
+ {
+  "id": "resultant",
+  "name": "Resultant",
+  "also": "sum of vectors, net vector",
+  "defn": "The single arrow you get by adding arrows tip to tail; it goes from the very start to the final tip.",
+  "phys": "Where your motorbike really goes when the engine pushes forward and a crosswind pushes sideways: 40 km/h forward and 30 km/h sideways give 50 km/h.",
+  "first": [
+   "../lessons/01-vectors/#arrows",
+   "Lesson 1 · 2 Everyday arrows"
+  ],
+  "rel": [
+   "vector-addition",
+   "vector"
+  ]
+ },
+ {
+  "id": "scalar",
+  "name": "Scalar",
+  "also": "plain number, quantity",
+  "defn": "A single number that says only how much, with no direction.",
+  "phys": "5 kg of flour, 30 °C, 12 volts. One number tells the whole story; compare a vector, which also needs a direction.",
+  "first": [
+   "../lessons/01-vectors/#zero",
+   "Lesson 1 · 1 Number or arrow"
+  ],
+  "rel": [
+   "vector",
+   "norm"
+  ]
+ },
+ {
+  "id": "scaling",
+  "name": "Scaling",
+  "also": "scalar multiplication",
+  "defn": "Multiply every component by the same number: 2 × (1, 3) = (2, 6). Same direction, a different length; a minus sign flips it.",
+  "phys": "Ordering the same recipe twice over, or riding at double the speed in the same direction.",
+  "first": [
+   "../lessons/01-vectors/#add",
+   "Lesson 1 · 4 Adding"
+  ],
+  "rel": [
+   "vector-addition",
+   "unit-vector"
+  ]
+ },
+ {
+  "id": "semantic-search",
+  "name": "Semantic search",
+  "also": "vector search, similarity search, retrieval",
+  "defn": "Find the items whose embeddings have the highest cosine similarity to the query's embedding, then keep the top k.",
+  "phys": "Searching by meaning rather than exact words: a question finds the right manual page even when it uses different words.",
+  "first": [
+   "../lessons/01-vectors/#search",
+   "Lesson 1 · 11 Mini search"
+  ],
+  "rel": [
+   "embedding",
+   "top-k",
+   "rag"
+  ]
+ },
+ {
+  "id": "shape",
+  "name": "Shape",
+  "also": "dimensions of a matrix, size",
+  "defn": "How many rows and columns a matrix has, written rows × columns: a table of 2 shops and 3 items is 2×3.",
+  "phys": "Tells you what can be multiplied with what. Most errors in machine-learning code are shape errors: the inner sizes do not match.",
+  "first": [
+   "../lessons/02-matrices/#table",
+   "Lesson 2 · 1 A table"
+  ],
+  "rel": [
+   "matrix",
+   "matrix-multiplication"
+  ]
+ },
+ {
+  "id": "top-k",
+  "name": "Top-k",
+  "also": "k nearest neighbours (in search)",
+  "defn": "Keep only the k highest-scoring results after ranking.",
+  "phys": "How much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model's context.",
+  "first": [
+   "../lessons/01-vectors/#search",
+   "Lesson 1 · 11 Mini search"
+  ],
+  "rel": [
+   "semantic-search",
+   "rag"
+  ]
+ },
+ {
+  "id": "transpose",
+  "name": "Transpose",
+  "also": "Aᵀ, A transpose",
+  "defn": "The matrix with rows and columns swapped: a 2×3 matrix becomes 3×2. A dot product can be written aᵀb.",
+  "phys": "Looking at the same table the other way round: items down the side instead of shops.",
+  "first": [
+   "../lessons/02-matrices/#transpose",
+   "Lesson 2 · 7 Transpose, identity"
+  ],
+  "rel": [
+   "matrix",
+   "dot-product"
+  ]
+ },
+ {
+  "id": "unit-vector",
+  "name": "Unit vector",
+  "also": "normalised vector, direction vector",
+  "defn": "A vector of length 1, made by dividing by its norm: â = a / |a|.",
+  "phys": "Pure direction with the size removed, such as a compass heading or the direction a solar panel faces. Two unit vectors' dot product is their cosine.",
+  "first": [
+   "../lessons/01-vectors/#length",
+   "Lesson 1 · 5 Length"
+  ],
+  "rel": [
+   "norm",
+   "cosine-similarity"
+  ]
+ },
+ {
+  "id": "vector",
+  "name": "Vector",
+  "also": "array, feature vector",
+  "defn": "An ordered list of numbers. Drawn as an arrow, it has a direction and a length.",
+  "phys": "Anything that needs several numbers to describe: a force, a velocity, a pixel colour (R, G, B), a sensor reading, or the meaning of a sentence as an embedding.",
+  "first": [
+   "../lessons/01-vectors/#zero",
+   "Lesson 1 · 1 Number or arrow"
+  ],
+  "rel": [
+   "scalar",
+   "component",
+   "dimension",
+   "norm",
+   "embedding"
+  ]
+ },
+ {
+  "id": "vector-addition",
+  "name": "Vector addition",
+  "also": "tip to tail, adding vectors",
+  "defn": "Add matching components: (2, 1) + (1, 3) = (3, 4). On paper, start the second arrow at the tip of the first.",
+  "phys": "Two pushes acting together, like an engine and the wind, or two walks one after the other.",
+  "first": [
+   "../lessons/01-vectors/#add",
+   "Lesson 1 · 4 Adding"
+  ],
+  "rel": [
+   "resultant",
+   "scaling"
+  ]
+ },
+ {
+  "id": "weight",
+  "name": "Weight",
+  "also": "parameter, coefficient",
+  "defn": "A number in a layer's matrix that says how much one input counts toward one output. A network learns its weights from examples.",
+  "phys": "How strongly a reading pushes a warning score up or down; a zero weight means that reading is ignored for that score.",
+  "first": [
+   "../lessons/02-matrices/#layer",
+   "Lesson 2 · 4 A layer"
+  ],
+  "rel": [
+   "layer",
+   "bias"
+  ]
+ },
+ {
+  "id": "work",
+  "name": "Work (physics)",
+  "also": "W = F·d",
+  "defn": "The dot product of force and displacement: W = F·d = |F| |d| cos θ, measured in joules.",
+  "phys": "Only the part of a force along the motion does work: a 50 N pull at 60° over 10 m does 250 J, at 90° it does none.",
+  "first": [
+   "../lessons/01-vectors/#meaning",
+   "Lesson 1 · 9 Real world"
+  ],
+  "rel": [
+   "dot-product",
+   "projection"
+  ]
+ }
+]
