@@ -528,6 +528,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/17-classical-planning/#heuristic">Lesson 17 · 6 Planning heuristics</a></p>
  <div class="rel"><a class="chip" href="#relaxed-problem">Relaxed problem</a> <a class="chip" href="#heuristic">Heuristic</a> <a class="chip" href="#classical-planning">Classical planning</a></div>
 </article>
+<article class="term" id="denoiser" data-text="denoiser noise predictor, epsilon network the network in a diffusion model that is given a noisy sample and its step and predicts the noise in it. the course’s denoiser has 189,568 weights and is also told which digit to make.">
+ <h2><a href="#denoiser">Denoiser</a></h2>
+ <p class="also">Also called: noise predictor, epsilon network</p>
+ <p>The network in a diffusion model that is given a noisy sample and its step and predicts the noise in it.</p>
+ <p class="phys"><b>What it means in the real world:</b> The course’s denoiser has 189,568 weights and is also told which digit to make.</p>
+ <p class="meta">First seen in <a href="../lessons/38-diffusion/#reverse">Lesson 38 · 3 Learning to remove noise</a></p>
+ <div class="rel"><a class="chip" href="#diffusion-model">Diffusion model</a></div>
+</article>
 <article class="term" id="depth-first-search" data-text="depth-first search dfs search that takes the newest state off the frontier (a stack), so it follows one route as deep as it goes before backing up. it uses little memory but returns any path, not the best. a person in a maze keeping a hand on one wall.">
  <h2><a href="#depth-first-search">Depth-first search</a></h2>
  <p class="also">Also called: DFS</p>
@@ -543,6 +551,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The rate right now: the speedometer reading as the derivative of distance, a thermometer’s trend.</p>
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#zoom">Lesson 3 · 2 Zoom in</a></p>
  <div class="rel"><a class="chip" href="#slope">Slope</a> <a class="chip" href="#tangent">Tangent</a> <a class="chip" href="#chain-rule">Chain rule</a></div>
+</article>
+<article class="term" id="diffusion-model" data-text="diffusion model denoising diffusion model, ddpm a generator trained to undo a gradual noising of its training data; it makes new samples by starting from pure noise and removing a little of it at each of many steps. the course’s diffusion model draws handwritten digits in 1,000 steps; a separate reader agrees with about 97% of what it draws, and none is a copy of a training digit.">
+ <h2><a href="#diffusion-model">Diffusion model</a></h2>
+ <p class="also">Also called: denoising diffusion model, DDPM</p>
+ <p>A generator trained to undo a gradual noising of its training data; it makes new samples by starting from pure noise and removing a little of it at each of many steps.</p>
+ <p class="phys"><b>What it means in the real world:</b> The course’s diffusion model draws handwritten digits in 1,000 steps; a separate reader agrees with about 97% of what it draws, and none is a copy of a training digit.</p>
+ <p class="meta">First seen in <a href="../lessons/38-diffusion/#why">Lesson 38 · 1 Making a picture by removing noise</a></p>
+ <div class="rel"><a class="chip" href="#forward-process">Forward process</a> <a class="chip" href="#denoiser">Denoiser</a> <a class="chip" href="#noise-schedule">Noise schedule</a></div>
 </article>
 <article class="term" id="dimension" data-text="dimension length of a vector, number of features how many numbers a vector holds. a pixel has 3; a small open embedding model gives 384. each dimension is one property you measure. beyond 3 you can no longer draw it, but the maths does not change.">
  <h2><a href="#dimension">Dimension</a></h2>
@@ -743,6 +759,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Drone A takes channel 1, so 1 is crossed off its neighbours D and F straight away.</p>
  <p class="meta">First seen in <a href="../lessons/16-constraints/#forward">Lesson 16 · 3 Look ahead</a></p>
  <div class="rel"><a class="chip" href="#backtracking">Backtracking</a> <a class="chip" href="#arc-consistency">Arc consistency</a></div>
+</article>
+<article class="term" id="forward-process" data-text="forward process noising process, diffusion process the fixed process that mixes a little noise into the data at each step until only noise is left; it has a closed form, so any step can be reached in one jump. after 500 of the paper’s 1,000 steps, 28% of a picture is left, mixed with noise.">
+ <h2><a href="#forward-process">Forward process</a></h2>
+ <p class="also">Also called: noising process, diffusion process</p>
+ <p>The fixed process that mixes a little noise into the data at each step until only noise is left; it has a closed form, so any step can be reached in one jump.</p>
+ <p class="phys"><b>What it means in the real world:</b> After 500 of the paper’s 1,000 steps, 28% of a picture is left, mixed with noise.</p>
+ <p class="meta">First seen in <a href="../lessons/38-diffusion/#forward">Lesson 38 · 2 Spoiling a picture</a></p>
+ <div class="rel"><a class="chip" href="#diffusion-model">Diffusion model</a> <a class="chip" href="#noise-schedule">Noise schedule</a></div>
 </article>
 <article class="term" id="frontier" data-text="frontier open list, fringe the states a search has reached but not yet expanded. every search method takes its next state from the frontier; they differ only in which one. the places a drone planner has found a route to but has not yet looked beyond.">
  <h2><a href="#frontier">Frontier</a></h2>
@@ -1199,6 +1223,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Vibration in, score out, sigmoid, chance of failure: logistic regression is one neuron.</p>
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#neuron">Lesson 8 · 3 One neuron</a></p>
  <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#weight">Weight</a> <a class="chip" href="#bias">Bias</a> <a class="chip" href="#layer">Layer</a></div>
+</article>
+<article class="term" id="noise-schedule" data-text="noise schedule beta schedule, variance schedule the list of how much noise is added at each step of a diffusion model’s forward process. ddpm’s schedule grows evenly from 0.0001 at the first step to 0.02 at step 1,000.">
+ <h2><a href="#noise-schedule">Noise schedule</a></h2>
+ <p class="also">Also called: beta schedule, variance schedule</p>
+ <p>The list of how much noise is added at each step of a diffusion model’s forward process.</p>
+ <p class="phys"><b>What it means in the real world:</b> DDPM’s schedule grows evenly from 0.0001 at the first step to 0.02 at step 1,000.</p>
+ <p class="meta">First seen in <a href="../lessons/38-diffusion/#forward">Lesson 38 · 2 Spoiling a picture</a></p>
+ <div class="rel"><a class="chip" href="#forward-process">Forward process</a></div>
 </article>
 <article class="term" id="non-maximum-suppression" data-text="non-maximum suppression nms removing duplicate detections: keep the highest-scoring box, drop other boxes of the same class that overlap it by more than an iou limit, and repeat. three boxes on one object become one; a box on a separate object survives.">
  <h2><a href="#non-maximum-suppression">Non-maximum suppression</a></h2>

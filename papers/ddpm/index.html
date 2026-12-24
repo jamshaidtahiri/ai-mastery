@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper · DDPM · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=22">
+<link rel="stylesheet" href="../../assets/lesson.css?v=22">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=22"></script>
+</head>
+<body data-lesson="ddpm" data-title="Paper · DDPM">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-6">Stage 6 · Transformers, LLMs and LLM engineering</a></li><li aria-current="page">Paper walk-through</li></ol>
+  <h1>Denoising Diffusion Probabilistic Models (2020)</h1>
+  <p class="lede">The 2020 paper that made diffusion models produce good pictures, read section by section: the forward process in one jump, the choice to predict the noise, the two short algorithms, the network and the results. Then re-implement it on handwritten digits and test one of its choices.</p>
+  <p class="lmeta">Stage 6 · Paper walk-through · about 35 minutes · read after Lesson 38</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#problem">Start reading</a><a class="am-btn" id="am-restart" hidden href="#problem">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-ddpm.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">6 sections</span></div><ol>
+<li data-secs="problem"><span class="rt-n">1</span><div><a href="#problem">The paper’s question</a><small>Section 1 · the problem in 2020 and how to read the paper</small><span class="rt-c"></span></div></li><li data-secs="forward loss algorithms"><span class="rt-n">2</span><div><a href="#forward">The method</a><small>Sections 2–4 · the forward process, predicting the noise, the two algorithms</small><span class="rt-c"></span></div></li><li data-secs="network"><span class="rt-n">3</span><div><a href="#network">Results and since</a><small>Section 5 · the network, the results, what changed</small><span class="rt-c"></span></div></li><li data-secs="reimpl quiz code"><span class="rt-n">4</span><div><a href="#reimpl">Build it</a><small>Section 6, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#problem">1 The problem</a></li><li><a href="#forward">2 The forward process</a></li><li><a href="#loss">3 Predict the noise</a></li><li><a href="#algorithms">4 Algorithms 1 and 2</a></li><li><a href="#network">5 The network</a></li><li><a href="#reimpl">6 Re-implementation</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="problem">
+ <div class="wrap">
+  <h2>1 · The problem in 2020</h2>
+
+  <p>In 2020 the sharpest generated pictures came from GANs: two networks trained against each other, one making pictures and one spotting fakes. They worked, but training them was famously unstable. Diffusion models, an older idea inspired by physics (the paper says by nonequilibrium thermodynamics), were stable and principled but had not produced pictures anyone would mistake for good.</p>
+  <p>This paper, by Jonathan Ho, Ajay Jain and Pieter Abbeel at Berkeley, showed that they could. With a few careful choices, a diffusion model reached an Inception score of 9.46 and an FID of 3.17 on CIFAR-10, the small 32 × 32 picture set: numbers that matched or beat the GANs of the time. On 256 × 256 pictures of bedrooms and churches (LSUN), the authors report quality similar to ProgressiveGAN. Today’s open image generators descend from this paper.</p>
+  <h3>How to read it</h3>
+  <p>Read the abstract, then section 2 (the forward and reverse processes), then section 3.2 and the two algorithm boxes, which are the heart of it and fit in a few lines. Section 4 has the results; the appendix has the details of the network. This page follows that order and leaves the long derivations to the paper.</p>
+
+ </div>
+</section>
+<section class="band" id="forward">
+ <div class="wrap">
+  <h2>2 · Section 2: the forward process, in one jump</h2>
+
+  <p>The forward process adds a little Gaussian noise at each of T steps. The paper fixes T = 1,000 and a schedule of β values that grows evenly from 0.0001 to 0.02. Its key convenience is that step t can be reached directly from the clean picture:</p>
+  <p class="eq">q(x<sub>t</sub> | x₀) = N( √ᾱ<sub>t</sub> x₀ , (1 − ᾱ<sub>t</sub>) I ),  with ᾱ<sub>t</sub> = ∏ (1 − β<sub>s</sub>)</p>
+  <p>In words: x<sub>t</sub> = √ᾱ<sub>t</sub> x₀ + √(1 − ᾱ<sub>t</sub>) ε, one draw of noise. <a href="../../lessons/38-diffusion/#forward">Lesson 38</a> works the numbers: at step 500 only 28% of the picture remains, at step 1,000 under 1%. Why 1,000 steps? The paper says it chose T so that the number of network evaluations during sampling matches earlier work, not because 1,000 is special.</p>
+
+ </div>
+</section>
+<section class="band plane" id="loss">
+ <div class="wrap">
+  <h2>3 · Section 3.2: predict the noise, with a simple loss</h2>
+
+  <p>The reverse process needs, at each step, the mean of a slightly less noisy picture. The network could predict that mean directly, or predict the clean picture x₀, or predict the noise ε that was added. These are three ways of saying the same thing, because the closed form links them. The paper’s main contribution is the choice of ε, together with a simplified training objective: just the squared difference between the true noise and the guess,</p>
+  <p class="eq">L<sub>simple</sub> = E<sub>t, x₀, ε</sub> ‖ ε − ε<sub>θ</sub>( √ᾱ<sub>t</sub> x₀ + √(1 − ᾱ<sub>t</sub>) ε , t ) ‖²</p>
+  <p>The full variational bound would weight each step differently; dropping the weights puts more effort on the harder, noisier steps, and the paper found that gave better pictures. It also links the method to denoising score matching, a separate line of work, which is part of why the paper was influential.</p>
+  <p>On predicting x₀ instead, the paper is brief: it found this “to lead to worse sample quality early in our experiments”. Our re-implementation tests that choice at toy size; see section 6.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="algorithms">
+ <div class="wrap">
+  <h2>4 · The two algorithm boxes</h2>
+
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>Algorithm 1: training</th><th>Algorithm 2: sampling</th></tr></thead><tbody>
+   <tr><td>repeat: take x₀ from the data</td><td>x<sub>T</sub> ← pure noise</td></tr>
+   <tr><td>t ← a random step from 1 to T</td><td>for t = T down to 1:</td></tr>
+   <tr><td>ε ← fresh noise</td><td>   z ← fresh noise (none at the last step)</td></tr>
+   <tr><td>step on the gradient of ‖ε − ε<sub>θ</sub>(√ᾱ<sub>t</sub> x₀ + √(1 − ᾱ<sub>t</sub>) ε, t)‖²</td><td>   x<sub>t−1</sub> = (x<sub>t</sub> − (1 − α<sub>t</sub>)/√(1 − ᾱ<sub>t</sub>) · ε<sub>θ</sub>(x<sub>t</sub>, t)) / √α<sub>t</sub> + σ<sub>t</sub> z</td></tr>
+   <tr><td>until done</td><td>return x₀</td></tr>
+  </tbody></table></div>
+  <p>Here α<sub>t</sub> = 1 − β<sub>t</sub>. For σ<sub>t</sub>² the paper tried two values, β<sub>t</sub> and a slightly smaller one from the exact posterior, and found similar results; our notebook uses β<sub>t</sub>. Note the cost: training touches one random step per picture, but sampling must run the network once for every step, T = 1,000 times per picture.</p>
+
+ </div>
+</section>
+<section class="band plane" id="network">
+ <div class="wrap">
+  <h2>5 · The network and the results</h2>
+
+  <p>The denoiser in the paper is a U-Net, a convolutional network that shrinks the picture and grows it back with shortcuts between matching sizes, built like an unmasked PixelCNN++. It uses group normalisation, self-attention at the 16 × 16 size, and tells every block the step t with the Transformer’s sinusoidal position code (Lesson 31). One network serves all 1,000 steps.</p>
+  <ul>
+   <li><b>CIFAR-10, no labels used:</b> Inception score 9.46 and FID 3.17 (lower FID is better; it compares statistics of made and real pictures).</li>
+   <li><b>LSUN at 256 × 256:</b> sample quality similar to ProgressiveGAN, by the authors’ account.</li>
+   <li><b>Big things first:</b> the paper shows that sampling settles large-scale features early and fine detail late, and describes this as a kind of progressive lossy decompression. You can watch the same thing in Lesson 38’s lab.</li>
+  </ul>
+  <h3>What changed since</h3>
+  <p>The cost of 1,000 network calls per picture drove most later work. Latent diffusion (Rombach and others, 2021) runs the same process on a small compressed version of the picture from a pretrained autoencoder, and steers it with text through cross-attention; that made high-resolution generation practical on ordinary hardware. Other work cut the number of sampling steps.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="reimpl">
+ <div class="wrap">
+  <h2>6 · Re-implement it: digits, and the paper’s choice tested</h2>
+
+  <p>The notebook trains the paper’s method on the 8 × 8 handwritten digits from scikit-learn: T = 1,000, the paper’s schedule, Algorithm 1 for training and Algorithm 2 for sampling. On such small pictures a U-Net is not needed, so the denoiser is a small fully connected network told the step (with the sinusoidal code) and which digit to make: 189,568 weights. Each training run takes about 65 seconds on two processor threads of the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, PyTorch on the processor).</p>
+  <p>Then it trains a second model, identical except that it predicts the clean digit x₀ instead of the noise, and samples with the posterior mean of the paper’s equation 7. Both make 500 digits, 50 of each kind, judged three ways:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th></th><th>judge agrees</th><th>spread within a digit</th><th>nearest training digit (median)</th><th>near-copies</th></tr></thead><tbody>
+   <tr><td>real test digits</td><td class="num">98.3%</td><td class="num">4.60</td><td class="num">2.10</td><td class="num">0 of 360</td></tr>
+   <tr><td>predict the noise (the paper)</td><td class="num">96.8%</td><td class="num">3.60</td><td class="num">2.42</td><td class="num">0 of 500</td></tr>
+   <tr><td>predict the clean digit</td><td class="num">100.0%</td><td class="num">4.12</td><td class="num">1.48</td><td class="num">28 of 500</td></tr>
+  </tbody></table></div>
+  <p>The judge is a small CNN trained on the real training digits; “near-copies” are made digits closer than 1.0 to some training digit, where no real test digit comes that close. One run of each.</p>
+  <p>At this toy size the result is a trade-off, not a clear win. Predicting the clean digit gave digits the judge always agreed with, and more varied ones, but 28 of 500 were near-copies of training digits: it leans towards reproducing what it saw. Predicting the noise, the paper’s choice, made no near-copies, but its digits are a little less varied than real ones. The paper judged its choice on picture quality at a much larger scale, with a different network; our test asks a smaller question and gets a more mixed answer. That is normal, and it is why you test a paper’s choices on your own data instead of assuming they carry over.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Paper quiz</h2>
+  <p>4 questions across the whole walk-through. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Rebuild the paper’s method at toy size in PyTorch: its schedule, Algorithm 1 and Algorithm 2, on handwritten digits; judge the made digits; then test the paper’s choice of predicting the noise against predicting the clean digit.</p>
+  <p class="nbacts"><a class="am-btn pri" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-ddpm.ipynb">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/jamshaidtahiri/ai-mastery/main/notebooks/paper-ddpm.ipynb" download>Download the notebook</a></p>
+  <p class="small">This notebook needs PyTorch, so it runs in Colab or on your own computer, not in the in-browser lab. The digits ship with scikit-learn, so it needs no download. Both training runs take about two and a half minutes on a laptop processor. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-ddpm.ipynb"><code>paper-ddpm.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install torch numpy scikit-learn matplotlib jupyterlab
+jupyter lab paper-ddpm.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download torch numpy scikit-learn matplotlib jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels torch numpy scikit-learn matplotlib jupyterlab
+jupyter lab paper-ddpm.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Back to Lesson 38, or on to Stage 7, where models learn from the results of their own actions. See where this walk-through leads on the <a href="../../concept-map/#diffusion">concept map</a>.</p>
+  <p class="small"><b>The paper itself:</b> Ho, Jain and Abbeel, <a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models</a>, NeurIPS 2020 (arXiv 2006.11239). Free to read.</p>
+  <p class="small" id="keyterms"><b>Words from this walk-through:</b> <a href="../../glossary/#diffusion-model">diffusion model</a> · <a href="../../glossary/#forward-process">forward process</a> · <a href="../../glossary/#noise-schedule">noise schedule</a> · <a href="../../glossary/#denoiser">denoiser</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/38-diffusion/"><small>Back to the lesson</small><b>Lesson 38 · Diffusion</b><span>Back to the lesson this paper belongs to.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 6, paper walk-through</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=22"></script>
+<script>
+AM.quiz({"q1": [["In L_simple, what is the network’s target?", ["The clean picture x₀", "The noise ε that was added", "The step number t", "The mean of x_(t−1) under the full bound"], 1, "The paper’s choice: predict ε, scored with plain squared error.", ["That was tried and found worse early on.", null, "t is an input.", "That is another parameterisation, not L_simple’s."]], ["Why did the paper pick T = 1,000?", ["It is the only value that works", "Because CIFAR-10 has 1,000 classes", "To match the number of network evaluations in earlier work", "Because the U-Net inside the model has exactly 1,000 layers in total"], 2, "The paper says so directly.", ["Other values work too.", "CIFAR-10 has 10 classes.", null, "It has far fewer."]]], "q2": [["What did the paper report for CIFAR-10?", ["Inception score 9.46 and FID 3.17", "Accuracy 94.6%", "FID 9.46 and Inception score 3.17", "A BLEU score of 28.4"], 0, "Higher Inception score and lower FID are better.", [null, "It made pictures; it did not classify them.", "That swaps the two numbers.", "BLEU is for translation."]], ["What is the main cost latent diffusion attacks?", ["The size of the training set", "The instability that made GAN training so hard to get right in practice", "The need for labelled pictures", "The cost of every one of the many steps on a full-size picture"], 3, "Running the steps on a small compressed picture makes each step cheap.", ["Data size was not the issue.", "Diffusion was already stable.", "DDPM needed no labels.", null]]], "final": [["Which sentence describes Algorithm 1?", ["Run the network 1,000 times per training picture", "Train two networks against each other until neither one can improve further", "Pick a random step, noise the picture in one jump, regress the noise", "Predict each pixel from the ones before it"], 2, "One random step per picture, thanks to the closed form.", ["That is sampling.", "That is a GAN.", null, "That is an autoregressive model."]], ["The paper tried two values of σ_t². What did it find?", ["Only β_t works", "Both gave similar results", "Only the posterior value works", "σ_t must be 0"], 1, "β_t and the slightly smaller posterior value gave similar results.", ["Both worked.", null, "Both worked.", "Then sampling would lose its fresh noise."]], ["In our re-implementation, what did predicting x₀ give that predicting ε did not?", ["Faster training", "Fewer weights in the network, so it ran faster", "No agreement from the judge", "Near-copies of training digits"], 3, "28 of 500 made digits sat closer than 1.0 to a training digit.", ["Both took about a minute.", "The networks were identical.", "The judge agreed with all of them.", null]], ["How does the paper’s network know which step it is at?", ["The Transformer’s sinusoidal code for t, given to every block", "A separate network for each step", "It guesses the step from the noise in the picture alone", "The step is not needed"], 0, "One network for all steps, told t by a sine and cosine code.", [null, "One network serves all steps.", "It is told t.", "The noise level changes with t, so it is needed."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>

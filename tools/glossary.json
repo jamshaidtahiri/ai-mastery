@@ -846,6 +846,20 @@
   ]
  },
  {
+  "id": "denoiser",
+  "name": "Denoiser",
+  "also": "noise predictor, epsilon network",
+  "defn": "The network in a diffusion model that is given a noisy sample and its step and predicts the noise in it.",
+  "phys": "The course’s denoiser has 189,568 weights and is also told which digit to make.",
+  "first": [
+   "../lessons/38-diffusion/#reverse",
+   "Lesson 38 · 3 Learning to remove noise"
+  ],
+  "rel": [
+   "diffusion-model"
+  ]
+ },
+ {
   "id": "depth-first-search",
   "name": "Depth-first search",
   "also": "DFS",
@@ -874,6 +888,22 @@
    "slope",
    "tangent",
    "chain-rule"
+  ]
+ },
+ {
+  "id": "diffusion-model",
+  "name": "Diffusion model",
+  "also": "denoising diffusion model, DDPM",
+  "defn": "A generator trained to undo a gradual noising of its training data; it makes new samples by starting from pure noise and removing a little of it at each of many steps.",
+  "phys": "The course’s diffusion model draws handwritten digits in 1,000 steps; a separate reader agrees with about 97% of what it draws, and none is a copy of a training digit.",
+  "first": [
+   "../lessons/38-diffusion/#why",
+   "Lesson 38 · 1 Making a picture by removing noise"
+  ],
+  "rel": [
+   "forward-process",
+   "denoiser",
+   "noise-schedule"
   ]
  },
  {
@@ -1250,6 +1280,21 @@
   "rel": [
    "backtracking",
    "arc-consistency"
+  ]
+ },
+ {
+  "id": "forward-process",
+  "name": "Forward process",
+  "also": "noising process, diffusion process",
+  "defn": "The fixed process that mixes a little noise into the data at each step until only noise is left; it has a closed form, so any step can be reached in one jump.",
+  "phys": "After 500 of the paper’s 1,000 steps, 28% of a picture is left, mixed with noise.",
+  "first": [
+   "../lessons/38-diffusion/#forward",
+   "Lesson 38 · 2 Spoiling a picture"
+  ],
+  "rel": [
+   "diffusion-model",
+   "noise-schedule"
   ]
  },
  {
@@ -2132,6 +2177,20 @@
    "weight",
    "bias",
    "layer"
+  ]
+ },
+ {
+  "id": "noise-schedule",
+  "name": "Noise schedule",
+  "also": "beta schedule, variance schedule",
+  "defn": "The list of how much noise is added at each step of a diffusion model’s forward process.",
+  "phys": "DDPM’s schedule grows evenly from 0.0001 at the first step to 0.02 at step 1,000.",
+  "first": [
+   "../lessons/38-diffusion/#forward",
+   "Lesson 38 · 2 Spoiling a picture"
+  ],
+  "rel": [
+   "forward-process"
   ]
  },
  {
