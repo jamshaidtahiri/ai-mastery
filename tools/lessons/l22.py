@@ -248,3 +248,6 @@ TERMS = [
  dict(id="early-stopping", name="Early stopping", also="stopping on validation", defn="Stopping training when the validation score has not improved for a set number of epochs, and keeping the checkpoint from the best epoch. It guards against overfitting at no extra cost.",
       phys="Validation loss was lowest at epoch 24 and then crept up while training loss kept falling.", first=(F + "#valid", "Lesson 22 · 5 Validation and checkpoints"), rel=["overfitting", "checkpoint", "validation-set"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l22_yt.py"))

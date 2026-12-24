@@ -250,3 +250,6 @@ TERMS = [
  dict(id="parameter", name="Parameter", also="learnable parameter, trainable weight", defn="A number the model learns from data: every weight and every bias. The parameter count sets how much memory the model needs.",
       phys="784 → 128 → 10 has 101,770 parameters, about 0.4 MB in 32-bit floats.", first=(F + "#layer", "Lesson 19 · 5 A layer is a matrix"), rel=["weight", "bias", "layer"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l19_yt.py"))

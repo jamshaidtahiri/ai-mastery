@@ -236,3 +236,6 @@ TERMS = [
  dict(id="autograd", name="Autograd", also="automatic differentiation", defn="A framework feature that records the operations of the forward pass and then computes the slope of the loss for every marked tensor by running backpropagation automatically.",
       phys="PyTorch gives w.grad = −0.159 for Lesson 20’s neuron, the value worked out by hand.", first=(F + "#autograd", "Lesson 21 · 4 Autograd"), rel=["backpropagation", "computation-graph"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l21_yt.py"))

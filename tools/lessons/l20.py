@@ -248,3 +248,6 @@ TERMS = [
  dict(id="vanishing-gradient", name="Vanishing gradient", also="vanishing gradients", defn="Slopes that shrink as they pass back through many layers, because each layer multiplies them by a small number, so the early layers barely learn.",
       phys="Ten sigmoid layers can shrink the blame to a millionth: 0.25¹⁰ ≈ 9.5 × 10⁻⁷.", first=(F + "#vanish", "Lesson 20 · 5 Vanishing slopes"), rel=["backpropagation", "relu", "sigmoid"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l20_yt.py"))

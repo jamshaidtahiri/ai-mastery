@@ -288,7 +288,7 @@ def add_your_turns(notebook, path):
     nb = list(notebook)
     for n, item in sorted(enumerate(sorted(env["YT"], key=lambda t: t[0])), key=lambda x: -x[1][0]):
         after, title, task, stub, check, answer = item
-        check = re.sub(r"except \([^)]*\):", "except (TypeError, ValueError, AttributeError, IndexError, KeyError, ZeroDivisionError):", check)
+        check = re.sub(r"except \([^)]*\):", "except (TypeError, ValueError, AttributeError, IndexError, KeyError, ZeroDivisionError, RuntimeError):", check)
         nb[after + 1:after + 1] = your_turn(n + 1, title, task, _guard(stub), check, answer)
     return nb
 

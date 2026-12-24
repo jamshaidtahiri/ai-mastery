@@ -230,3 +230,6 @@ TERMS = [
  dict(id="scale-factor", name="Scale (quantisation)", also="scale factor, step size, per-channel scale", defn="The number that converts between stored whole numbers and real values in quantisation. One scale can be shared by a whole layer, or each row, channel or small group of weights can have its own.",
       phys="One large weight of 2.975 sets a step of 0.425 at 4 bits, and a row of small weights all round to 0.", first=(F + "#quant", "Lesson 23 · 3 Quantisation"), rel=["quantisation"]),
 ]
+
+from lessonkit import add_your_turns
+NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(os.path.dirname(os.path.abspath(__file__)), "l23_yt.py"))
