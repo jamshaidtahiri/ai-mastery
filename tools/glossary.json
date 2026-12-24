@@ -1,5 +1,21 @@
 [
  {
+  "id": "accuracy",
+  "name": "Accuracy",
+  "also": "",
+  "defn": "The share of answers that were right: (TP + TN) ÷ all. Misleading when one class is rare.",
+  "phys": "An “always fine” tester is 98% accurate on boards that are 2% faulty, and catches nothing.",
+  "first": [
+   "../lessons/09-evaluation/#accuracy",
+   "Lesson 9 · 5 Accuracy can lie"
+  ],
+  "rel": [
+   "confusion-matrix",
+   "precision",
+   "recall"
+  ]
+ },
+ {
   "id": "adam",
   "name": "Adam",
   "also": "adaptive moment estimation",
@@ -133,6 +149,22 @@
   ]
  },
  {
+  "id": "confusion-matrix",
+  "name": "Confusion matrix",
+  "also": "error matrix, TP FP FN TN",
+  "defn": "A table counting true positives, false positives, false negatives and true negatives.",
+  "phys": "For the factory tester: 19 caught, 49 false alarms, 1 missed, 931 correctly passed.",
+  "first": [
+   "../lessons/09-evaluation/#accuracy",
+   "Lesson 9 · 5 Accuracy can lie"
+  ],
+  "rel": [
+   "precision",
+   "recall",
+   "accuracy"
+  ]
+ },
+ {
   "id": "cosine-distance",
   "name": "Cosine distance",
   "also": "1 − cosine",
@@ -178,6 +210,34 @@
   ]
  },
  {
+  "id": "cross-validation",
+  "name": "Cross-validation",
+  "also": "k-fold cross-validation, CV",
+  "defn": "Split the data into k parts, train on k − 1 and validate on the remaining one, k times, and average the scores.",
+  "phys": "Five mock exams, each made from a different fifth of the questions.",
+  "first": [
+   "../lessons/09-evaluation/#fight",
+   "Lesson 9 · 4 Fighting overfitting"
+  ],
+  "rel": [
+   "validation-set"
+  ]
+ },
+ {
+  "id": "data-leakage",
+  "name": "Data leakage",
+  "also": "leakage, train-test contamination",
+  "defn": "Any way information from the test data gets into training, making a model look better than it is.",
+  "phys": "The same board photographed twice, one copy in training and one in the test.",
+  "first": [
+   "../lessons/09-evaluation/#leak",
+   "Lesson 9 · 8 Honest testing"
+  ],
+  "rel": [
+   "test-set"
+  ]
+ },
+ {
   "id": "decision-boundary",
   "name": "Decision boundary",
   "also": "threshold, cut-off",
@@ -190,6 +250,21 @@
   "rel": [
    "logistic-regression",
    "classification"
+  ]
+ },
+ {
+  "id": "decision-tree",
+  "name": "Decision tree",
+  "also": "classification tree, regression tree, CART",
+  "defn": "A model that predicts by asking a chain of yes-or-no questions about the features, each comparing one feature with a cut-off, until it reaches a leaf with an answer.",
+  "phys": "A pre-flight checklist learned from 120 past flights: wind ≤ 21.5 km/h, then temperature limits.",
+  "first": [
+   "../lessons/10-trees/#questions",
+   "Lesson 10 · 1 Twenty questions"
+  ],
+  "rel": [
+   "information-gain",
+   "random-forest"
   ]
  },
  {
@@ -271,6 +346,21 @@
   ]
  },
  {
+  "id": "ensemble",
+  "name": "Ensemble",
+  "also": "model averaging, committee",
+  "defn": "A model made by combining the predictions of many models, by voting, averaging or adding.",
+  "phys": "Asking 200 pilots and going with the majority.",
+  "first": [
+   "../lessons/10-trees/#forest",
+   "Lesson 10 · 4 Forests"
+  ],
+  "rel": [
+   "random-forest",
+   "gradient-boosting"
+  ]
+ },
+ {
   "id": "entropy",
   "name": "Entropy",
   "also": "H(p), Shannon entropy",
@@ -315,6 +405,21 @@
   ]
  },
  {
+  "id": "f1-score",
+  "name": "F1 score",
+  "also": "F-measure, F1",
+  "defn": "2 × precision × recall ÷ (precision + recall): one number that is low if either of the two is low.",
+  "phys": "The factory tester: precision 0.28 and recall 0.95 give F1 0.43.",
+  "first": [
+   "../lessons/09-evaluation/#pr",
+   "Lesson 9 · 6 Precision and recall"
+  ],
+  "rel": [
+   "precision",
+   "recall"
+  ]
+ },
+ {
   "id": "feature",
   "name": "Feature",
   "also": "input variable, predictor, x",
@@ -345,6 +450,21 @@
   ]
  },
  {
+  "id": "generalisation",
+  "name": "Generalisation",
+  "also": "generalization, out-of-sample performance",
+  "defn": "How well a model does on examples it did not see while training. The thing we actually care about.",
+  "phys": "Passing the real exam, not last year’s papers you memorised.",
+  "first": [
+   "../lessons/09-evaluation/#exam",
+   "Lesson 9 · 1 The exam problem"
+  ],
+  "rel": [
+   "overfitting",
+   "test-set"
+  ]
+ },
+ {
   "id": "gradient",
   "name": "Gradient",
   "also": "∇f, grad f",
@@ -358,6 +478,22 @@
    "partial-derivative",
    "vector",
    "chain-rule"
+  ]
+ },
+ {
+  "id": "gradient-boosting",
+  "name": "Gradient boosting",
+  "also": "boosted trees, GBM, XGBoost, LightGBM",
+  "defn": "An ensemble built one small tree at a time, each trained on what the model so far still gets wrong and added in, scaled by a learning rate.",
+  "phys": "Five delivery charges: start at the average, then three one-question trees cut the error from 2,944 to 262.",
+  "first": [
+   "../lessons/10-trees/#boost",
+   "Lesson 10 · 5 Boosting"
+  ],
+  "rel": [
+   "ensemble",
+   "residual",
+   "learning-rate"
   ]
  },
  {
@@ -403,6 +539,21 @@
   ],
   "rel": [
    "probability"
+  ]
+ },
+ {
+  "id": "information-gain",
+  "name": "Information gain",
+  "also": "entropy reduction, mutual information",
+  "defn": "How much a question lowers the entropy of the labels: H(parent) minus the size-weighted entropy of the two sides.",
+  "phys": "Asking “wind ≤ 21.5?” cuts the uncertainty about a flight by 0.205 bits.",
+  "first": [
+   "../lessons/10-trees/#split",
+   "Lesson 10 · 2 Choosing a question"
+  ],
+  "rel": [
+   "entropy",
+   "decision-tree"
   ]
  },
  {
@@ -757,6 +908,22 @@
   ]
  },
  {
+  "id": "precision",
+  "name": "Precision",
+  "also": "positive predictive value",
+  "defn": "Of everything the model flagged, the share that really was positive: TP ÷ (TP + FP).",
+  "phys": "Of 68 tester alarms, 19 were real faults: precision 0.28.",
+  "first": [
+   "../lessons/09-evaluation/#pr",
+   "Lesson 9 · 6 Precision and recall"
+  ],
+  "rel": [
+   "recall",
+   "f1-score",
+   "confusion-matrix"
+  ]
+ },
+ {
   "id": "probability",
   "name": "Probability",
   "also": "chance, P(A)",
@@ -833,6 +1000,21 @@
   ]
  },
  {
+  "id": "random-forest",
+  "name": "Random forest",
+  "also": "bagged trees",
+  "defn": "An ensemble of deep decision trees, each trained on a random resample of the data and using random subsets of features at each split, whose votes are combined.",
+  "phys": "200 different checklists, each written from a different random handful of past flights, voting on today’s.",
+  "first": [
+   "../lessons/10-trees/#forest",
+   "Lesson 10 · 4 Forests"
+  ],
+  "rel": [
+   "decision-tree",
+   "ensemble"
+  ]
+ },
+ {
   "id": "random-variable",
   "name": "Random variable",
   "also": "RV",
@@ -845,6 +1027,36 @@
   "rel": [
    "distribution",
    "expected-value"
+  ]
+ },
+ {
+  "id": "recall",
+  "name": "Recall",
+  "also": "sensitivity, true positive rate, hit rate",
+  "defn": "Of all real positives, the share the model flagged: TP ÷ (TP + FN).",
+  "phys": "The tester caught 19 of the 20 faulty boards: recall 0.95.",
+  "first": [
+   "../lessons/09-evaluation/#pr",
+   "Lesson 9 · 6 Precision and recall"
+  ],
+  "rel": [
+   "precision",
+   "f1-score"
+  ]
+ },
+ {
+  "id": "regularisation",
+  "name": "Regularisation",
+  "also": "regularization, weight penalty, ridge, L2",
+  "defn": "Adding a cost for large weights to the loss, λ × Σ w², so the model stays smoother and overfits less.",
+  "phys": "Charging a fee for every sharp bend in the curve: only bends that really pay off survive.",
+  "first": [
+   "../lessons/09-evaluation/#fight",
+   "Lesson 9 · 4 Fighting overfitting"
+  ],
+  "rel": [
+   "overfitting",
+   "loss"
   ]
  },
  {
@@ -1014,6 +1226,21 @@
   ]
  },
  {
+  "id": "test-set",
+  "name": "Test set",
+  "also": "held-out test data",
+  "defn": "Examples locked away until the end and used once to report how good the final model is.",
+  "phys": "The real exam in a sealed envelope.",
+  "first": [
+   "../lessons/09-evaluation/#split",
+   "Lesson 9 · 2 Three piles"
+  ],
+  "rel": [
+   "validation-set",
+   "data-leakage"
+  ]
+ },
+ {
   "id": "top-k",
   "name": "Top-k",
   "also": "k nearest neighbours (in search)",
@@ -1026,6 +1253,21 @@
   "rel": [
    "semantic-search",
    "rag"
+  ]
+ },
+ {
+  "id": "training-set",
+  "name": "Training set",
+  "also": "train split",
+  "defn": "The examples a model learns its weights from.",
+  "phys": "Homework: you learn from it, so you cannot use it to check yourself.",
+  "first": [
+   "../lessons/09-evaluation/#split",
+   "Lesson 9 · 2 Three piles"
+  ],
+  "rel": [
+   "validation-set",
+   "test-set"
   ]
  },
  {
@@ -1044,6 +1286,20 @@
   ]
  },
  {
+  "id": "underfitting",
+  "name": "Underfitting",
+  "also": "high bias",
+  "defn": "When a model is too simple to capture the pattern, so its error is high on training and new data alike.",
+  "phys": "A flat line through a day that warms up and cools down.",
+  "first": [
+   "../lessons/09-evaluation/#ucurve",
+   "Lesson 9 · 3 Too simple, too wiggly"
+  ],
+  "rel": [
+   "overfitting"
+  ]
+ },
+ {
   "id": "unit-vector",
   "name": "Unit vector",
   "also": "normalised vector, direction vector",
@@ -1056,6 +1312,22 @@
   "rel": [
    "norm",
    "cosine-similarity"
+  ]
+ },
+ {
+  "id": "validation-set",
+  "name": "Validation set",
+  "also": "dev set, development set, hold-out set",
+  "defn": "Examples kept out of training and used to choose between models and settings, such as degree, learning rate or when to stop.",
+  "phys": "Mock exams you use to decide how to study.",
+  "first": [
+   "../lessons/09-evaluation/#split",
+   "Lesson 9 · 2 Three piles"
+  ],
+  "rel": [
+   "training-set",
+   "test-set",
+   "cross-validation"
   ]
  },
  {

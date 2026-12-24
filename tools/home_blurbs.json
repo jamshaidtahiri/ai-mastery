@@ -6,5 +6,7 @@
  "5": "Chances as fractions, and/or, the 1,000-board factory and Bayes’ rule, dice distributions, mean, spread and the bell curve.",
  "6": "Surprise in bits, entropy and the shortest code, cross-entropy as the classifier loss, KL divergence and perplexity.",
  "7": "Five deliveries and a straight line: residuals as squares, the best line from five sums, gradient descent and matrices, R², and a curve that overfits.",
- "8": "Will a motor fail? The sigmoid, one neuron, cross-entropy, training an S-curve on ten motors, thresholds and softmax."
+ "8": "Will a motor fail? The sigmoid, one neuron, cross-entropy, training an S-curve on ten motors, thresholds and softmax.",
+ "9": "Train, validation and test piles, a U-curve on temperature readings, cross-validation, the confusion matrix, precision, recall and a threshold lab.",
+ "10": "A pre-flight checklist learned from 200 drone flights: entropy and information gain, depth and overfitting, random forests and boosting by hand."
 }

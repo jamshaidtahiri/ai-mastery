@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 9 · Evaluation · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=13">
+<link rel="stylesheet" href="../../assets/lesson.css?v=13">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="../../assets/site.js?v=13"></script>
+</head>
+<body data-lesson="09-evaluation" data-title="Lesson 9 · Evaluation">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-09-evaluation.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-2">Stage 2 · Classical machine learning and probabilistic models</a></li><li aria-current="page">Lesson 9</li></ol>
+  <h1>Train, validate, test and the metrics that matter</h1>
+  <p class="lede">How do you know a model is really good? You will hide data from it, watch training error lie while validation error tells the truth, catch a 98%-accurate model that finds nothing, and trade precision against recall with one slider.</p>
+  <p class="lmeta">Stage 2 · Lesson 9 · about 50 minutes · needs Lesson 8</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#exam">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#exam">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-09-evaluation.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="exam split ucurve"><span class="rt-n">1</span><div><a href="#exam">The idea</a><small>Sections 1–3 · past papers, three piles, the U-curve</small><span class="rt-c"></span></div></li><li data-secs="fight"><span class="rt-n">2</span><div><a href="#fight">Fight overfitting</a><small>Section 4 · more data, penalties, early stopping, cross-validation</small><span class="rt-c"></span></div></li><li data-secs="accuracy pr threshold"><span class="rt-n">3</span><div><a href="#accuracy">Measure it</a><small>Sections 5–7 · accuracy, precision, recall, the threshold</small><span class="rt-c"></span></div></li><li data-secs="leak meaning quiz code"><span class="rt-n">4</span><div><a href="#leak">Use it and prove it</a><small>Sections 8–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#exam">1 The exam problem</a></li><li><a href="#split">2 Three piles</a></li><li><a href="#ucurve">3 Too simple, too wiggly</a></li><li><a href="#fight">4 Fighting overfitting</a></li><li><a href="#accuracy">5 Accuracy can lie</a></li><li><a href="#pr">6 Precision and recall</a></li><li><a href="#threshold">7 The threshold lab</a></li><li><a href="#leak">8 Honest testing</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="exam">
+ <div class="wrap">
+  <h2>1 · Past papers are not the exam</h2>
+
+  <p>A student who memorises the answers to last year’s papers can score 100% on them and still fail the real exam, because the questions are new. A model is the same. In Lesson 7 the wiggly curve had zero error on its five receipts and predicted a 510-rupee trip. Its training error told us nothing about how good it was.</p>
+  <p>What we really care about is <a href="../../glossary/#generalisation">generalisation</a>: how well the model does on examples it has never seen. The only honest way to measure that is to hide some examples while training, and test on them afterwards.</p>
+ </div>
+</section>
+<section class="band" id="split">
+ <div class="wrap">
+  <h2>2 · Three piles: train, validate, test</h2>
+
+  <div class="ex">
+   <div><h3><a href="../../glossary/#training-set">Training set</a></h3><p>The model learns its weights from these. Often about 60–80% of the data.</p></div>
+   <div><h3><a href="../../glossary/#validation-set">Validation set</a></h3><p>You use these to choose between models and settings: which degree, which learning rate, when to stop. Often 10–20%.</p></div>
+   <div><h3><a href="../../glossary/#test-set">Test set</a></h3><p>Locked away until the very end, then used once to report how good the final model is. Often 10–20%.</p></div>
+  </div>
+  <p>Why two held-out piles and not one? Every time you look at a score and change something, you tune a little to that pile. After trying fifty settings against the validation set, its score is a bit flattering. The test set, touched once, stays honest.</p>
+  <div class="note"><p><b>Physical picture:</b> the training set is homework, the validation set is mock exams you use to decide how to study, and the test set is the real exam in a sealed envelope.</p></div>
+ </div>
+</section>
+<section class="band plane" id="ucurve">
+ <div class="wrap">
+  <h2>3 · Too simple, just right, too wiggly</h2>
+
+  <p>A weather station logged the temperature 20 times through one day. We keep 13 readings for training and hide 7 for validation, then fit curves of rising flexibility (polynomials of degree 0 to 9, as in Lesson 7). Move the slider:</p>
+  <div class="lab2">
+   <svg id="u1" class="fig2" viewBox="0 0 380 300" role="img" aria-label="Temperature readings through a day with a fitted curve; training points filled, validation points hollow"></svg>
+   <div>
+    <div class="ctl"><label for="ud">Flexibility (polynomial degree)</label><input id="ud" type="range" min="0" max="9" step="1" value="1"><output id="udo">1</output></div>
+    <svg id="u2" class="fig2" viewBox="0 0 300 170" role="img" aria-label="Training and validation error for each degree"></svg>
+    <div class="res" id="ures" aria-live="polite"></div>
+   </div>
+  </div>
+  <p>The training error only ever falls: 15.9 at degree 0, down to 0.2 at degree 9. The validation error falls, bottoms out at degree 4 or 5 (about 0.35 °C²), then shoots up to 13.3 at degree 9. That U shape is the whole story of this lesson:</p>
+  <div class="ex">
+   <div><h3>Left of the U: <a href="../../glossary/#underfitting">underfitting</a></h3><p>A flat line or a straight line cannot follow a day that warms up and cools down. Both errors are high.</p></div>
+   <div><h3>Bottom of the U: just right</h3><p>Degree 4 or 5 follows the daily rise and fall and ignores the jitter. Both errors are low.</p></div>
+   <div><h3>Right of the U: <a href="../../glossary/#overfitting">overfitting</a></h3><p>Degree 8 or 9 bends through the training points and swings wildly between them. Training error near zero, validation error large.</p></div>
+  </div>
+  <div class="quiz" data-quiz="q1"></div>
+ </div>
+</section>
+<section class="band" id="fight">
+ <div class="wrap">
+  <h2>4 · Three ways to fight overfitting</h2>
+
+  <div class="ex">
+   <div><h3>More data</h3><p>Twenty readings cannot pin down nine bends. Two hundred could. More examples is the surest cure.</p></div>
+   <div><h3>A penalty on big weights</h3><p>Add a cost for large weights to the loss: loss + λ × (sum of squared weights). Wild wiggles need huge weights, so the penalty calms them. This is <a href="../../glossary/#regularisation">regularisation</a>; it is why scikit-learn’s logistic regression in Lesson 8 gave smaller weights by default. On the temperature data, a small penalty (λ = 0.001) brings degree 9’s validation error down from 13.2 to 0.41.</p></div>
+   <div><h3>Stop early</h3><p>During gradient descent, watch the validation error after each epoch and keep the weights from the epoch where it was lowest. That is early stopping, the answer to Lesson 4’s “when should training stop?”.</p></div>
+  </div>
+  <h3>When data is scarce: cross-validation</h3>
+  <p>Seven validation readings give a noisy score. <a href="../../glossary/#cross-validation">Cross-validation</a> uses every reading for validation once: split the 20 into 5 folds of 4, train on 4 folds and validate on the fifth, five times, and average. On this data it also picks degree 4 (average error 4.98; degree 3 gives 9.44 and degree 6 gives 428). One fold has to predict the very start of the day from later readings, and the flexible curves fly off there, which is exactly the kind of weakness a single split can hide.</p>
+ </div>
+</section>
+<section class="band plane" id="accuracy">
+ <div class="wrap">
+  <h2>5 · Accuracy can lie</h2>
+
+  <p>Back to the factory of <a href="../05-probability/#bayes">Lesson 5</a>: 1,000 boards, 20 of them faulty. A lazy “model” that always says <i>fine</i> is right about 980 boards: <a href="../../glossary/#accuracy">accuracy</a> 98%. It never catches a single fault.</p>
+  <p>When one class is rare, accuracy hides what matters. We need to count the four kinds of answer separately. Put them in a 2×2 table, the <a href="../../glossary/#confusion-matrix">confusion matrix</a>:</p>
+  <div class="scroll-x"><table class="wtab" style="max-width:520px"><thead><tr><th></th><th>really faulty</th><th>really fine</th></tr></thead><tbody>
+   <tr><th>alarm</th><td><b>true positive</b> (TP)</td><td>false positive (FP), a false alarm</td></tr>
+   <tr><th>no alarm</th><td>false negative (FN), a miss</td><td><b>true negative</b> (TN)</td></tr></tbody></table></div>
+  <p>“Positive” just means “the model said yes”, here “faulty”. It is not good or bad news.</p>
+ </div>
+</section>
+<section class="band" id="pr">
+ <div class="wrap">
+  <h2>6 · Precision and recall</h2>
+
+  <p>Two questions, two numbers:</p>
+  <div class="ex">
+   <div><h3><a href="../../glossary/#precision">Precision</a></h3><p>Of the boards the tester flagged, how many were really faulty? TP ÷ (TP + FP). Low precision means many false alarms.</p></div>
+   <div><h3><a href="../../glossary/#recall">Recall</a></h3><p>Of the boards that were really faulty, how many did it flag? TP ÷ (TP + FN). Low recall means faults slip through.</p></div>
+  </div>
+  <div class="stepper" id="prsteps"><h3>Worked example: the factory tester</h3><p>The tester from Lesson 5: catches 95% of faulty boards, false alarm on 5% of good ones. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 220" role="img" aria-label="Step-through of the confusion matrix, precision and recall for the factory tester"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <h3>Now the same thing as formulas</h3>
+  <div class="eq">precision = TP ÷ (TP + FP) &nbsp;&nbsp; recall = TP ÷ (TP + FN) &nbsp;&nbsp; F1 = 2PR ÷ (P + R)</div>
+  <p>The <a href="../../glossary/#f1-score">F1 score</a> combines both into one number. It is a kind of average that stays low if either one is low: the tester’s F1 is only 0.43, despite 95% accuracy.</p>
+  <div class="quiz" data-quiz="q2"></div>
+ </div>
+</section>
+<section class="band plane" id="threshold">
+ <div class="wrap">
+  <h2>7 · Try it: move the threshold</h2>
+
+  <p>The motor model from <a href="../08-logistic-regression/#boundary">Lesson 8</a> gives each of the ten motors a chance of failure. Choose the threshold above which you replace a motor, and watch the four counts trade places.</p>
+  <div class="lab2">
+   <svg id="th" class="fig2" viewBox="0 0 380 200" role="img" aria-label="Ten motors placed by their chance of failure, with the threshold line"></svg>
+   <div>
+    <div class="ctl"><label for="tt">Threshold</label><input id="tt" type="range" min="0.05" max="0.95" step="0.05" value="0.5"><output id="tto">0.50</output></div>
+    <div class="res" id="tres" aria-live="polite"></div>
+   </div>
+  </div>
+  <p>At 0.5: precision 0.8, recall 0.8. At 0.2: recall 1.0 (every failure caught), precision 0.71. At 0.9: precision 1.0 (no false alarms), recall only 0.4. You cannot push both up by moving the threshold; you choose the balance by what each mistake costs. A better model is what lifts both.</p>
+  <div class="quiz" data-quiz="q3"></div>
+ </div>
+</section>
+<section class="band" id="leak">
+ <div class="wrap">
+  <h2>8 · Keep the test honest: leakage</h2>
+
+  <p><a href="../../glossary/#data-leakage">Data leakage</a> is any way information from the test set sneaks into training. The model then looks better than it is, and the shock comes when it meets real data. The common leaks:</p>
+  <div class="ex">
+   <div><h3>Duplicates</h3><p>The same board photographed twice, one copy in training and one in testing. The model only has to remember it.</p></div>
+   <div><h3>Time travel</h3><p>For anything that changes over time, train on the past and test on the future. Shuffling January to June together lets the model peek at June while predicting March.</p></div>
+   <div><h3>Preparing with all the data</h3><p>Working out the average for feature scaling (Lesson 7) from all rows, test rows included. Compute it from the training rows only.</p></div>
+   <div><h3>Too many looks</h3><p>Checking the test score after every change turns it into a second validation set. Use it once.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where these habits matter every day</h2>
+
+  <div class="ex">
+   <div><h3>Medical tests</h3><p>Doctors call recall “sensitivity”: a screening test should miss few sick people, and a follow-up test then raises precision.</p></div>
+   <div><h3>Search and retrieval</h3><p>Recall@k (did the right passage appear in the top k?) is the first number you check in Stage 9 when building retrieval for agentRAG.</p></div>
+   <div><h3>Spam and alarms</h3><p>A spam filter wants high precision (never bin a real message); an intruder alarm wants high recall. Same maths, different threshold.</p></div>
+   <div><h3>Evaluating AI systems</h3><p>Stage 13 evaluates a whole agent with held-out question sets, never with the questions it was tuned on. The habits here are the base of that.</p></div>
+   <div><h3>On an edge board</h3><p>When a model is shrunk to fit a small device (Stage 4 onwards), you check the same validation metrics before and after, to see what the shrinking cost.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band" id="roc">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>One picture of every threshold: ROC and AUC</h2></summary>
+  <p>Instead of picking one threshold, try them all. For each, plot recall (the true positive rate) against the false positive rate, FP ÷ (FP + TN). The curve that results is the ROC curve. A model that guesses at random gives the diagonal; a perfect one hugs the top-left corner.</p>
+  <p>The area under it, AUC, is one number from 0.5 (random) to 1 (perfect). It has a neat meaning: the chance that the model gives a randomly chosen failing motor a higher score than a randomly chosen healthy one. For the ten motors it is 0.88: of the 25 failing-healthy pairs, 22 are ranked the right way round. The notebook draws the curve.</p></details></div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now type it yourself. The notebook splits the temperature readings, fits curves of rising degree to draw the U-curve, runs 5-fold cross-validation, tries a penalty on big weights, builds the factory’s confusion matrix, sweeps the threshold for the motors and draws their ROC curve.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-09-evaluation.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-09-evaluation.ipynb">Open in Colab</a></p>
+  <p class="small">The browser version needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-09-evaluation.ipynb"><code>lesson-09-evaluation.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-09-evaluation.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-09-evaluation.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 10: decision trees, which ask yes-or-no questions about the features, and forests of them that vote. See where this lesson leads on the <a href="../../concept-map/#eval">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-slp3">Jurafsky &amp; Martin, Speech and Language Processing</a>, chapter 4, the evaluation sections (precision, recall, F-measure, test sets and cross-validation), and <a href="../../sources/#src-dmls">Huyen, Designing Machine Learning Systems</a>, chapter 6, Model Development and Offline Evaluation. Read them after the lesson.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#generalisation">generalisation</a> · <a href="../../glossary/#training-set">training set</a> · <a href="../../glossary/#validation-set">validation set</a> · <a href="../../glossary/#test-set">test set</a> · <a href="../../glossary/#underfitting">underfitting</a> · <a href="../../glossary/#regularisation">regularisation</a> · <a href="../../glossary/#cross-validation">cross-validation</a> · <a href="../../glossary/#accuracy">accuracy</a> · <a href="../../glossary/#confusion-matrix">confusion matrix</a> · <a href="../../glossary/#precision">precision</a> · <a href="../../glossary/#recall">recall</a> · <a href="../../glossary/#f1-score">F1 score</a> · <a href="../../glossary/#data-leakage">data leakage</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 9 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../08-logistic-regression/"><small>Before this</small><b>Lesson 8 · Logistic regression</b><span>The classifier whose threshold you now tune.</span></a>
+   <a href="../10-trees/"><small>Next lesson</small><b>Lesson 10 · Trees and ensembles</b><span>Decision trees, random forests and boosting.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 2, Lesson 9</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-09-evaluation.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=13"></script>
+<script>
+AM.quiz({"q1": [["Training error 0.2, validation error 13.3. The model is…", ["underfitting", "overfitting", "just right", "untrained"], 1, "Tiny training error with a large validation error is the mark of overfitting.", ["Underfitting has high training error too.", null, "Just right has both errors low.", "A training error of 0.2 shows it was trained."]], ["Which pile should decide between degree 4 and degree 5?", ["the training set", "whichever gives the best number", "the test set", "the validation set"], 3, "Choosing between models is the validation set’s job; the test set is kept for the final report.", ["Training error always prefers the most flexible model.", "Picking whichever looks best is how leakage starts.", "Using the test set to choose makes its score flattering.", null]]], "q2": [["The tester flags 68 boards; 19 are really faulty. Its precision is…", ["0.95", "0.68", "0.28", "0.019"], 2, "Precision = TP ÷ (TP + FP) = 19 ÷ 68 ≈ 0.28.", ["That is the recall, 19 ÷ 20.", "That is the share of boards flagged per 100.", null, "That divides by all 1,000 boards."]], ["A model that always says “fine” on boards that are 2% faulty has recall…", ["0", "0.98", "1", "0.02"], 0, "It flags nothing, so it catches 0 of the 20 faults: recall 0.", [null, "That is its accuracy.", "Recall 1 would mean every fault caught.", "That is the share of faulty boards."]]], "q3": [["Raising the threshold from 0.5 to 0.9 usually…", ["lowers both", "raises both", "raises precision and lowers recall", "changes nothing"], 2, "Fewer, surer flags: fewer false alarms but more misses.", ["Precision usually goes up.", "Moving the threshold trades one for the other; a better model lifts both.", null, "The counts in the confusion matrix move."]], ["A smoke alarm in a server room should favour…", ["precision", "recall", "accuracy", "a threshold of exactly 0.5"], 1, "Missing a real fire costs far more than a false alarm, so catch every positive.", ["High precision would accept missed fires to avoid false alarms.", null, "Fires are rare, so accuracy hides misses.", "The threshold should follow the costs, not a default."]]], "final": [["Why is training error a poor guide to how good a model is?", ["The model has already seen those examples, so it can memorise them", "It is always zero", "It is computed wrongly", "It uses the test set"], 0, "Only unseen examples show generalisation.", [null, "It is often small, not always zero.", "The calculation is fine; the examples are the problem.", "Training error uses only training examples."]], ["The test set should be used…", ["after every change", "as extra training data", "to choose the learning rate", "once, at the end, to report the final model"], 3, "Each look tunes you to it a little; once keeps it honest.", ["That turns it into a second validation set.", "Then it would no longer be unseen.", "Choosing settings is the validation set’s job.", null]], ["On the temperature data, degree 0 has training error 15.9 and validation error 11.9. It is…", ["overfitting", "underfitting", "just right", "leaking"], 1, "A flat line cannot follow the day: both errors are high.", ["Overfitting has low training error.", null, "Degree 4 or 5 is the bottom of the U.", "Leakage is about information from the test set, not model shape."]], ["Regularisation fights overfitting by…", ["raising the learning rate", "deleting training data", "adding a cost for large weights to the loss", "using the test set"], 2, "Wild wiggles need big weights, so penalising them smooths the model.", ["The learning rate sets step size, not flexibility.", "Less data makes overfitting worse.", null, "That would be leakage."]], ["5-fold cross-validation means…", ["training 5 different kinds of model", "splitting the data into 5 parts and validating on each part once", "using 5 test sets", "training for 5 epochs"], 1, "Every example is used for validation exactly once; the five scores are averaged.", ["It is one kind of model trained five times on different splits.", null, "The test set is still separate.", "Epochs are passes through the training data."]], ["Precision answers…", ["How confident is the model?", "Of all real positives, how many were flagged?", "How many answers were right?", "Of everything flagged, how much was really positive?"], 3, "TP ÷ (TP + FP).", ["That is the model’s chance, not a metric.", "That is recall.", "That is accuracy.", null]], ["Precision 0.28 and recall 0.95. The F1 score is about…", ["0.43", "0.62", "0.95", "0.28"], 0, "2 × 0.28 × 0.95 ÷ (0.28 + 0.95) ≈ 0.43: F1 stays near the weaker of the two.", [null, "That is the plain average; F1 is pulled down by the low one.", "That is the recall alone.", "That is the precision alone."]], ["Which is data leakage?", ["Using a validation set", "Using more training data", "Scaling features with an average computed from all rows, test rows included", "Stopping early"], 2, "The test rows influenced training through the average.", ["A validation set is the honest way to choose.", "More training data is fine if it stays out of the test set.", null, "Early stopping uses the validation set, not the test set."]]]});
+</script>
+<script>
+{
+
+const D={"h":[0.1,5.4,6.1,6.7,7.2,7.3,10.7,11.2,12.1,13.3,14.9,15.0,18.6,19.0,19.1,19.7,21.0,21.5,23.7,23.9],"T":[8.8,9.9,9.6,11.9,12.4,12.2,15.1,17.7,19.3,20.5,19.5,20.5,17.5,17.2,18.9,16.2,15.0,15.1,10.5,10.8],"tr":[0,2,3,5,6,8,9,11,12,14,15,17,18],"val":[1,4,7,10,13,16,19],"curves":{"0":[15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08,15.08],"1":[11.5,11.63,11.77,11.9,12.04,12.17,12.3,12.44,12.57,12.71,12.84,12.97,13.11,13.24,13.38,13.51,13.64,13.78,13.91,14.05,14.18,14.31,14.45,14.58,14.72,14.85,14.98,15.12,15.25,15.39,15.52,15.65,15.79,15.92,16.06,16.19,16.32,16.46,16.59,16.73,16.86,16.99,17.13,17.26,17.4,17.53,17.66,17.8,17.93],"2":[5.1,5.95,6.77,7.56,8.32,9.05,9.75,10.43,11.07,11.69,12.27,12.83,13.36,13.86,14.33,14.77,15.18,15.56,15.91,16.24,16.53,16.8,17.03,17.24,17.42,17.56,17.68,17.77,17.84,17.87,17.87,17.84,17.79,17.7,17.59,17.44,17.27,17.07,16.84,16.58,16.29,15.97,15.62,15.25,14.84,14.41,13.94,13.45,12.92],"3":[8.34,8.22,8.18,8.21,8.31,8.48,8.71,8.99,9.32,9.7,10.12,10.57,11.06,11.57,12.1,12.65,13.21,13.78,14.35,14.92,15.48,16.02,16.55,17.06,17.54,17.99,18.4,18.77,19.1,19.37,19.59,19.75,19.84,19.86,19.81,19.67,19.46,19.15,18.74,18.24,17.64,16.92,16.09,15.14,14.07,12.87,11.54,10.07,8.46],"4":[9.01,8.17,7.56,7.16,6.95,6.91,7.02,7.27,7.64,8.11,8.67,9.3,9.99,10.72,11.49,12.27,13.06,13.85,14.63,15.38,16.11,16.79,17.43,18.02,18.54,19.01,19.4,19.72,19.97,20.13,20.22,20.23,20.15,19.99,19.76,19.44,19.04,18.58,18.04,17.43,16.77,16.05,15.28,14.47,13.62,12.75,11.86,10.97,10.08],"5":[8.91,8.44,8.08,7.84,7.71,7.69,7.78,7.97,8.25,8.62,9.06,9.58,10.16,10.79,11.46,12.17,12.9,13.65,14.4,15.15,15.87,16.58,17.25,17.87,18.45,18.96,19.41,19.79,20.08,20.29,20.42,20.45,20.39,20.23,19.98,19.63,19.2,18.68,18.08,17.41,16.68,15.9,15.08,14.24,13.39,12.55,11.74,10.99,10.33],"6":[8.29,10.4,11.67,12.31,12.49,12.36,12.06,11.67,11.29,10.96,10.73,10.63,10.67,10.87,11.21,11.69,12.29,12.98,13.75,14.57,15.42,16.26,17.08,17.85,18.55,19.16,19.68,20.08,20.37,20.54,20.6,20.54,20.37,20.11,19.76,19.35,18.88,18.36,17.82,17.25,16.67,16.07,15.45,14.8,14.08,13.26,12.3,11.11,9.63],"7":[10.57,3.28,-0.71,-2.35,-2.38,-1.39,0.2,2.05,3.95,5.75,7.36,8.75,9.92,10.89,11.69,12.36,12.96,13.53,14.09,14.67,15.3,15.97,16.69,17.43,18.18,18.91,19.59,20.19,20.68,21.03,21.22,21.24,21.09,20.77,20.3,19.72,19.05,18.33,17.63,16.97,16.39,15.91,15.52,15.19,14.82,14.25,13.26,11.5,8.51],"8":[20.0,-24.6,-46.31,-52.87,-50.08,-42.15,-32.0,-21.6,-12.12,-4.19,1.96,6.4,9.35,11.11,12.03,12.43,12.58,12.72,12.98,13.46,14.18,15.11,16.18,17.33,18.44,19.44,20.24,20.78,21.06,21.05,20.81,20.37,19.82,19.23,18.67,18.21,17.88,17.68,17.57,17.48,17.29,16.88,16.11,14.92,13.34,11.59,10.16,9.95,12.42],"9":[50.68,-111.67,-182.57,-196.96,-179.5,-146.93,-110.05,-75.29,-45.99,-23.38,-7.35,2.97,8.82,11.51,12.23,11.97,11.44,11.14,11.3,11.98,13.12,14.55,16.11,17.6,18.89,19.87,20.5,20.8,20.83,20.65,20.36,20.04,19.75,19.51,19.3,19.08,18.79,18.37,17.79,17.07,16.27,15.55,15.1,15.07,15.5,16.08,15.91,13.08,4.14]},"mse":{"0":[15.93,11.89],"1":[12.65,13.14],"2":[5.48,2.98],"3":[1.39,1.26],"4":[0.73,0.35],"5":[0.72,0.34],"6":[0.64,0.6],"7":[0.51,1.21],"8":[0.32,3.31],"9":[0.2,13.32]}},$=id=>document.getElementById(id),f=AM.fmt;
+const X=h=>34+h*14,Y=t=>270-t*10.5,trs=new Set(D.tr);
+function draw(){
+ const d=+$('ud').value;$('udo').textContent=d;
+ let h=`<defs><clipPath id="u1c"><rect x="34" y="10" width="336" height="260"/></clipPath></defs>`;
+ [0,5,10,15,20,25].forEach(t=>h+=`<line x1="34" y1="${Y(t)}" x2="370" y2="${Y(t)}" class="gr"/><text x="30" y="${Y(t)+4}" text-anchor="end" class="mut" style="font-size:11px">${t}</text>`);
+ [0,6,12,18,24].forEach(v=>h+=`<text x="${X(v)}" y="288" text-anchor="middle" class="mut" style="font-size:11px">${v}:00</text>`);
+ h+=`<text x="38" y="20" class="mut" style="font-size:11px">°C</text>`;
+ const c=D.curves[d];let p='';c.forEach((t,i)=>p+=(i?'L':'M')+X(i*0.5).toFixed(1)+' '+Y(t).toFixed(1));
+ h+=`<g clip-path="url(#u1c)"><path d="${p}" fill="none" class="acc" stroke-width="3"/></g>`;
+ D.h.forEach((v,i)=>h+=trs.has(i)?`<circle cx="${X(v)}" cy="${Y(D.T[i])}" r="5" class="fink"/>`:`<circle cx="${X(v)}" cy="${Y(D.T[i])}" r="5" style="fill:var(--bg);stroke:var(--hot);stroke-width:2.5"/>`);
+ $('u1').innerHTML=h;
+ // error chart
+ const E=D.mse,ex=k=>30+k*28,ey=v=>140-Math.min(Math.log10(v+0.1)+1,2.4)*50;
+ let g='';[0.1,1,10].forEach(v=>g+=`<line x1="26" y1="${ey(v)}" x2="290" y2="${ey(v)}" class="gr"/><text x="22" y="${ey(v)+4}" text-anchor="end" class="mut" style="font-size:10px">${v}</text>`);
+ for(let k=0;k<10;k++)g+=`<text x="${ex(k)}" y="158" text-anchor="middle" class="mut" style="font-size:10px">${k}</text>`;
+ const line=(j,cls,dash)=>{let q='';for(let k=0;k<10;k++)q+=(k?'L':'M')+ex(k)+' '+ey(E[k][j]).toFixed(1);return `<path d="${q}" fill="none" class="${cls}" stroke-width="2.5" ${dash?'stroke-dasharray="5 4"':''}/>`};
+ g+=line(0,'acc',false)+line(1,'hot',true)+`<line x1="${ex(d)}" y1="10" x2="${ex(d)}" y2="145" style="stroke:var(--ink)" stroke-width="1"/>`;
+ g+=`<text x="290" y="14" text-anchor="end" style="font-size:11px" class="acc">training</text><text x="290" y="28" text-anchor="end" style="font-size:11px" class="hot">validation (dashed)</text><text x="30" y="14" class="mut" style="font-size:10px">error, log scale</text>`;
+ $('u2').innerHTML=g;
+ const [tr,va]=E[d];
+ $('ures').innerHTML=`<div><span>Training error</span><b class="num">${f(tr,2)}</b></div><div><span>Validation error</span><b class="num">${f(va,2)}</b></div><div><span>Verdict</span><b class="num">${d<=2?'underfitting':d<=6?'about right':'overfitting'}</b></div>`;
+}
+$('ud').addEventListener('input',draw);draw();
+
+}
+</script>
+<script>
+{
+
+const S=[
+ ['The boards','1,000 boards, 20 of them faulty, as in Lesson 5.','faulty 20 · fine 980'],
+ ['True positives','The tester catches 95% of the faulty boards.','TP = 20 × 0.95 = <mark>19</mark> &nbsp; FN = <mark>1</mark>'],
+ ['False positives','It also beeps at 5% of the fine boards.','FP = 980 × 0.05 = <mark>49</mark> &nbsp; TN = <mark>931</mark>'],
+ ['Accuracy','Right answers over all boards: looks great.','(19 + 931) ÷ 1,000 = <mark>0.95</mark>'],
+ ['Precision','Of the 68 alarms, how many were real?','19 ÷ (19 + 49) = <mark>0.28</mark>'],
+ ['Recall','Of the 20 faults, how many were caught?','19 ÷ (19 + 1) = <mark>0.95</mark>'],
+ ['F1','One number that stays low if either is low.','2 × 0.28 × 0.95 ÷ (0.28 + 0.95) = <mark>0.43</mark>'],
+];
+function draw(st){
+ const cell=(x,y,lab,val,on,col)=>`<rect x="${x}" y="${y}" width="120" height="64" rx="10" style="fill:${on?col:'var(--bg2)'};opacity:${on?0.9:1};stroke:var(--line2)"/><text x="${x+60}" y="${y+26}" text-anchor="middle" class="mut" style="font-size:12px">${lab}</text><text x="${x+60}" y="${y+50}" text-anchor="middle" style="font:700 18px var(--f-mono);fill:var(--ink)">${val}</text>`;
+ let h=`<text x="190" y="18" text-anchor="middle" class="mut" style="font-size:12px">really faulty</text><text x="320" y="18" text-anchor="middle" class="mut" style="font-size:12px">really fine</text><text x="60" y="66" text-anchor="middle" class="mut" style="font-size:12px">alarm</text><text x="60" y="140" text-anchor="middle" class="mut" style="font-size:12px">no alarm</text>`;
+ const hiP=st===4,hiR=st===5,hiA=st===3;
+ h+=cell(130,30,'TP',st>=1?'19':'?',hiP||hiR||hiA||st===1,'var(--acc-soft)')+cell(260,30,'FP',st>=2?'49':'?',hiP||st===2,'var(--hot-soft, rgba(200,40,60,.18))');
+ h+=cell(130,104,'FN',st>=1?'1':'?',hiR||st===1,'var(--hot-soft, rgba(200,40,60,.18))')+cell(260,104,'TN',st>=2?'931':'?',hiA||st===2,'var(--acc-soft)');
+ const r=[null,null,null,'accuracy 0.95','precision 0.28','recall 0.95','F1 0.43'][st];
+ if(r)h+=`<text x="225" y="200" text-anchor="middle" style="font:700 16px var(--f-mono)" class="hot">${r}</text>`;
+ return h;
+}
+AM.stepper('prsteps',{steps:S,draw});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),svg=$('th'),f=AM.fmt;
+const p=[0.045,0.086,0.156,0.266,0.416,0.584,0.734,0.844,0.914,0.955],y=[0,0,0,1,0,1,0,1,1,1],x=[1,1.5,2,2.5,3,3.5,4,4.5,5,5.5];
+const X=v=>30+v*330;
+function draw(){
+ const t=+$('tt').value;$('tto').textContent=f(t,2);
+ let h=`<line x1="30" y1="110" x2="360" y2="110" class="gr"/>`;
+ [0,0.25,0.5,0.75,1].forEach(v=>h+=`<text x="${X(v)}" y="130" text-anchor="middle" class="mut" style="font-size:11px">${v}</text>`);
+ h+=`<text x="360" y="146" text-anchor="end" class="mut" style="font-size:11px">model’s chance of failure</text><rect x="${X(t)}" y="20" width="${X(1)-X(t)}" height="96" style="fill:var(--hot);opacity:.08"/><line x1="${X(t)}" y1="20" x2="${X(t)}" y2="116" class="hot" stroke-width="2.5"/><text x="${X(t)+5}" y="34" class="hot" style="font-size:11px">replace</text>`;
+ p.forEach((v,i)=>{const yy=y[i]?62:92;h+=`<circle cx="${X(v)}" cy="${yy}" r="8" style="fill:${y[i]?'var(--hot)':'var(--bg)'};stroke:var(--ink);stroke-width:1.5"/><text x="${X(v)}" y="${yy-12}" text-anchor="middle" class="mut" style="font-size:9px">${x[i]}</text>`});
+ h+=`<text x="30" y="16" class="mut" style="font-size:11px">● failed · ○ kept running · label = mm/s</text>`;
+ h+=`<text x="34" y="66" class="mut" style="font-size:10px">failed</text><text x="34" y="96" class="mut" style="font-size:10px">fine</text>`;
+ svg.innerHTML=h;
+ let tp=0,fp=0,fn=0,tn=0;p.forEach((v,i)=>{const fl=v>=t;if(fl&&y[i])tp++;else if(fl)fp++;else if(y[i])fn++;else tn++});
+ const P=tp+fp?tp/(tp+fp):NaN,R=tp/(tp+fn),F=P+R&&!isNaN(P)?2*P*R/(P+R):0;
+ $('tres').innerHTML=`<div><span>TP · FP · FN · TN</span><b class="num">${tp} · ${fp} · ${fn} · ${tn}</b></div><div><span>Precision</span><b class="big">${isNaN(P)?'—':f(P,2)}</b></div><div><span>Recall</span><b class="big">${f(R,2)}</b></div><div><span>F1 · accuracy</span><b class="num">${f(F,2)} · ${f((tp+tn)/10,1)}</b></div>`;
+}
+$('tt').addEventListener('input',draw);draw();
+
+}
+</script>
+</body>
+</html>

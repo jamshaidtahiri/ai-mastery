@@ -63,6 +63,13 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <span class="count" id="count" aria-live="polite"></span>
 </div>
 <div class="list" id="list">
+<article class="term" id="accuracy" data-text="accuracy  the share of answers that were right: (tp + tn) ÷ all. misleading when one class is rare. an “always fine” tester is 98% accurate on boards that are 2% faulty, and catches nothing.">
+ <h2><a href="#accuracy">Accuracy</a></h2>
+ <p>The share of answers that were right: (TP + TN) ÷ all. Misleading when one class is rare.</p>
+ <p class="phys"><b>What it means in the real world:</b> An “always fine” tester is 98% accurate on boards that are 2% faulty, and catches nothing.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#accuracy">Lesson 9 · 5 Accuracy can lie</a></p>
+ <div class="rel"><a class="chip" href="#confusion-matrix">Confusion matrix</a> <a class="chip" href="#precision">Precision</a> <a class="chip" href="#recall">Recall</a></div>
+</article>
 <article class="term" id="adam" data-text="adam adaptive moment estimation an optimiser that combines momentum with a separate step size for each weight, scaled by how big that weight’s gradients usually are. the default way modern networks are trained. it keeps two extra numbers per weight, which costs memory.">
  <h2><a href="#adam">Adam</a></h2>
  <p class="also">Also called: adaptive moment estimation</p>
@@ -135,6 +142,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/05-probability/#conditional">Lesson 5 · 3 Given that</a></p>
  <div class="rel"><a class="chip" href="#bayes-rule">Bayes’ rule</a> <a class="chip" href="#probability">Probability</a></div>
 </article>
+<article class="term" id="confusion-matrix" data-text="confusion matrix error matrix, tp fp fn tn a table counting true positives, false positives, false negatives and true negatives. for the factory tester: 19 caught, 49 false alarms, 1 missed, 931 correctly passed.">
+ <h2><a href="#confusion-matrix">Confusion matrix</a></h2>
+ <p class="also">Also called: error matrix, TP FP FN TN</p>
+ <p>A table counting true positives, false positives, false negatives and true negatives.</p>
+ <p class="phys"><b>What it means in the real world:</b> For the factory tester: 19 caught, 49 false alarms, 1 missed, 931 correctly passed.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#accuracy">Lesson 9 · 5 Accuracy can lie</a></p>
+ <div class="rel"><a class="chip" href="#precision">Precision</a> <a class="chip" href="#recall">Recall</a> <a class="chip" href="#accuracy">Accuracy</a></div>
+</article>
 <article class="term" id="cosine-distance" data-text="cosine distance 1 − cosine 1 − cos θ. zero for the same direction, 1 for unrelated, 2 for opposite. many vector databases report this instead of the similarity. the same alignment idea turned into a &#x27;how far apart&#x27; number, so smaller means more alike.">
  <h2><a href="#cosine-distance">Cosine distance</a></h2>
  <p class="also">Also called: 1 − cosine</p>
@@ -159,6 +174,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/06-information/#cross">Lesson 6 · 5 Cross-entropy</a></p>
  <div class="rel"><a class="chip" href="#entropy">Entropy</a> <a class="chip" href="#kl-divergence">KL divergence</a></div>
 </article>
+<article class="term" id="cross-validation" data-text="cross-validation k-fold cross-validation, cv split the data into k parts, train on k − 1 and validate on the remaining one, k times, and average the scores. five mock exams, each made from a different fifth of the questions.">
+ <h2><a href="#cross-validation">Cross-validation</a></h2>
+ <p class="also">Also called: k-fold cross-validation, CV</p>
+ <p>Split the data into k parts, train on k − 1 and validate on the remaining one, k times, and average the scores.</p>
+ <p class="phys"><b>What it means in the real world:</b> Five mock exams, each made from a different fifth of the questions.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#fight">Lesson 9 · 4 Fighting overfitting</a></p>
+ <div class="rel"><a class="chip" href="#validation-set">Validation set</a></div>
+</article>
+<article class="term" id="data-leakage" data-text="data leakage leakage, train-test contamination any way information from the test data gets into training, making a model look better than it is. the same board photographed twice, one copy in training and one in the test.">
+ <h2><a href="#data-leakage">Data leakage</a></h2>
+ <p class="also">Also called: leakage, train-test contamination</p>
+ <p>Any way information from the test data gets into training, making a model look better than it is.</p>
+ <p class="phys"><b>What it means in the real world:</b> The same board photographed twice, one copy in training and one in the test.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#leak">Lesson 9 · 8 Honest testing</a></p>
+ <div class="rel"><a class="chip" href="#test-set">Test set</a></div>
+</article>
 <article class="term" id="decision-boundary" data-text="decision boundary threshold, cut-off the set of inputs where a classifier switches its answer, for example where p = 0.5. for one neuron it is a point, line or flat plane. 3.25 mm/s: below it keep the motor, above it replace it.">
  <h2><a href="#decision-boundary">Decision boundary</a></h2>
  <p class="also">Also called: threshold, cut-off</p>
@@ -166,6 +197,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> 3.25 mm/s: below it keep the motor, above it replace it.</p>
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#boundary">Lesson 8 · 6 Deciding</a></p>
  <div class="rel"><a class="chip" href="#logistic-regression">Logistic regression</a> <a class="chip" href="#classification">Classification</a></div>
+</article>
+<article class="term" id="decision-tree" data-text="decision tree classification tree, regression tree, cart a model that predicts by asking a chain of yes-or-no questions about the features, each comparing one feature with a cut-off, until it reaches a leaf with an answer. a pre-flight checklist learned from 120 past flights: wind ≤ 21.5 km/h, then temperature limits.">
+ <h2><a href="#decision-tree">Decision tree</a></h2>
+ <p class="also">Also called: classification tree, regression tree, CART</p>
+ <p>A model that predicts by asking a chain of yes-or-no questions about the features, each comparing one feature with a cut-off, until it reaches a leaf with an answer.</p>
+ <p class="phys"><b>What it means in the real world:</b> A pre-flight checklist learned from 120 past flights: wind ≤ 21.5 km/h, then temperature limits.</p>
+ <p class="meta">First seen in <a href="../lessons/10-trees/#questions">Lesson 10 · 1 Twenty questions</a></p>
+ <div class="rel"><a class="chip" href="#information-gain">Information gain</a> <a class="chip" href="#random-forest">Random forest</a></div>
 </article>
 <article class="term" id="derivative" data-text="derivative f′(x), df/dx, rate of change at a point the slope of a curve at one point: the limit of (f(x + h) − f(x)) ÷ h as the step h shrinks to zero. for x², it is 2x. the rate right now: the speedometer reading as the derivative of distance, a thermometer’s trend.">
  <h2><a href="#derivative">Derivative</a></h2>
@@ -199,6 +238,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · 11 Mini search</a></p>
  <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#dimension">Dimension</a></div>
 </article>
+<article class="term" id="ensemble" data-text="ensemble model averaging, committee a model made by combining the predictions of many models, by voting, averaging or adding. asking 200 pilots and going with the majority.">
+ <h2><a href="#ensemble">Ensemble</a></h2>
+ <p class="also">Also called: model averaging, committee</p>
+ <p>A model made by combining the predictions of many models, by voting, averaging or adding.</p>
+ <p class="phys"><b>What it means in the real world:</b> Asking 200 pilots and going with the majority.</p>
+ <p class="meta">First seen in <a href="../lessons/10-trees/#forest">Lesson 10 · 4 Forests</a></p>
+ <div class="rel"><a class="chip" href="#random-forest">Random forest</a> <a class="chip" href="#gradient-boosting">Gradient boosting</a></div>
+</article>
 <article class="term" id="entropy" data-text="entropy h(p), shannon entropy the average surprise of a source: σ p × (−log₂ p). it is also the shortest average length any decodable code can reach. how unpredictable a source is: a fair coin 1 bit, a 90/10 coin 0.47 bits, a fair die 2.585 bits. the limit of compression.">
  <h2><a href="#entropy">Entropy</a></h2>
  <p class="also">Also called: H(p), Shannon entropy</p>
@@ -223,6 +270,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/05-probability/#mean">Lesson 5 · 6 Mean and spread</a></p>
  <div class="rel"><a class="chip" href="#variance">Variance and standard deviation</a> <a class="chip" href="#random-variable">Random variable</a></div>
 </article>
+<article class="term" id="f1-score" data-text="f1 score f-measure, f1 2 × precision × recall ÷ (precision + recall): one number that is low if either of the two is low. the factory tester: precision 0.28 and recall 0.95 give f1 0.43.">
+ <h2><a href="#f1-score">F1 score</a></h2>
+ <p class="also">Also called: F-measure, F1</p>
+ <p>2 × precision × recall ÷ (precision + recall): one number that is low if either of the two is low.</p>
+ <p class="phys"><b>What it means in the real world:</b> The factory tester: precision 0.28 and recall 0.95 give F1 0.43.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#pr">Lesson 9 · 6 Precision and recall</a></p>
+ <div class="rel"><a class="chip" href="#precision">Precision</a> <a class="chip" href="#recall">Recall</a></div>
+</article>
 <article class="term" id="feature" data-text="feature input variable, predictor, x one measured input a model uses to make its prediction. distance in km for a delivery charge; temperature, vibration and current for a motor’s health.">
  <h2><a href="#feature">Feature</a></h2>
  <p class="also">Also called: input variable, predictor, x</p>
@@ -239,6 +294,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/07-linear-regression/#gd">Lesson 7 · 4 By gradient descent</a></p>
  <div class="rel"><a class="chip" href="#gradient-descent">Gradient descent</a> <a class="chip" href="#feature">Feature</a></div>
 </article>
+<article class="term" id="generalisation" data-text="generalisation generalization, out-of-sample performance how well a model does on examples it did not see while training. the thing we actually care about. passing the real exam, not last year’s papers you memorised.">
+ <h2><a href="#generalisation">Generalisation</a></h2>
+ <p class="also">Also called: generalization, out-of-sample performance</p>
+ <p>How well a model does on examples it did not see while training. The thing we actually care about.</p>
+ <p class="phys"><b>What it means in the real world:</b> Passing the real exam, not last year’s papers you memorised.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#exam">Lesson 9 · 1 The exam problem</a></p>
+ <div class="rel"><a class="chip" href="#overfitting">Overfitting</a> <a class="chip" href="#test-set">Test set</a></div>
+</article>
 <article class="term" id="gradient" data-text="gradient ∇f, grad f the vector of all partial derivatives. it points in the steepest uphill direction, and its length is how steep. on a hill map, the steepest climb, crossing contour lines at right angles. water flows along −∇f; a model learns by stepping along −∇ of its error.">
  <h2><a href="#gradient">Gradient</a></h2>
  <p class="also">Also called: ∇f, grad f</p>
@@ -246,6 +309,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> On a hill map, the steepest climb, crossing contour lines at right angles. Water flows along −∇f; a model learns by stepping along −∇ of its error.</p>
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#gradient">Lesson 3 · 6 The gradient</a></p>
  <div class="rel"><a class="chip" href="#partial-derivative">Partial derivative</a> <a class="chip" href="#vector">Vector</a> <a class="chip" href="#chain-rule">Chain rule</a></div>
+</article>
+<article class="term" id="gradient-boosting" data-text="gradient boosting boosted trees, gbm, xgboost, lightgbm an ensemble built one small tree at a time, each trained on what the model so far still gets wrong and added in, scaled by a learning rate. five delivery charges: start at the average, then three one-question trees cut the error from 2,944 to 262.">
+ <h2><a href="#gradient-boosting">Gradient boosting</a></h2>
+ <p class="also">Also called: boosted trees, GBM, XGBoost, LightGBM</p>
+ <p>An ensemble built one small tree at a time, each trained on what the model so far still gets wrong and added in, scaled by a learning rate.</p>
+ <p class="phys"><b>What it means in the real world:</b> Five delivery charges: start at the average, then three one-question trees cut the error from 2,944 to 262.</p>
+ <p class="meta">First seen in <a href="../lessons/10-trees/#boost">Lesson 10 · 5 Boosting</a></p>
+ <div class="rel"><a class="chip" href="#ensemble">Ensemble</a> <a class="chip" href="#residual">Residual</a> <a class="chip" href="#learning-rate">Learning rate</a></div>
 </article>
 <article class="term" id="gradient-descent" data-text="gradient descent gd, steepest descent repeatedly move the weights a small step against the gradient of the loss: w ← w − η ∇l. walking downhill in fog by feeling the slope; how almost every model in this course learns its weights.">
  <h2><a href="#gradient-descent">Gradient descent</a></h2>
@@ -270,6 +341,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Two coin flips, or two boards picked at random from a large batch.</p>
  <p class="meta">First seen in <a href="../lessons/05-probability/#combine">Lesson 5 · 2 And, or</a></p>
  <div class="rel"><a class="chip" href="#probability">Probability</a></div>
+</article>
+<article class="term" id="information-gain" data-text="information gain entropy reduction, mutual information how much a question lowers the entropy of the labels: h(parent) minus the size-weighted entropy of the two sides. asking “wind ≤ 21.5?” cuts the uncertainty about a flight by 0.205 bits.">
+ <h2><a href="#information-gain">Information gain</a></h2>
+ <p class="also">Also called: entropy reduction, mutual information</p>
+ <p>How much a question lowers the entropy of the labels: H(parent) minus the size-weighted entropy of the two sides.</p>
+ <p class="phys"><b>What it means in the real world:</b> Asking “wind ≤ 21.5?” cuts the uncertainty about a flight by 0.205 bits.</p>
+ <p class="meta">First seen in <a href="../lessons/10-trees/#split">Lesson 10 · 2 Choosing a question</a></p>
+ <div class="rel"><a class="chip" href="#entropy">Entropy</a> <a class="chip" href="#decision-tree">Decision tree</a></div>
 </article>
 <article class="term" id="inverse" data-text="inverse a⁻¹, matrix inverse the matrix that undoes a, so a⁻¹a = i. only some square matrices have one; a matrix that squashes the plane onto a line does not. working backwards from totals to prices, as in solving 2 pencils + 1 eraser = 50 and 1 pencil + 3 erasers = 50.">
  <h2><a href="#inverse">Inverse</a></h2>
@@ -455,6 +534,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/06-information/#meaning">Lesson 6 · 8 Real world</a></p>
  <div class="rel"><a class="chip" href="#cross-entropy">Cross-entropy</a></div>
 </article>
+<article class="term" id="precision" data-text="precision positive predictive value of everything the model flagged, the share that really was positive: tp ÷ (tp + fp). of 68 tester alarms, 19 were real faults: precision 0.28.">
+ <h2><a href="#precision">Precision</a></h2>
+ <p class="also">Also called: positive predictive value</p>
+ <p>Of everything the model flagged, the share that really was positive: TP ÷ (TP + FP).</p>
+ <p class="phys"><b>What it means in the real world:</b> Of 68 tester alarms, 19 were real faults: precision 0.28.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#pr">Lesson 9 · 6 Precision and recall</a></p>
+ <div class="rel"><a class="chip" href="#recall">Recall</a> <a class="chip" href="#f1-score">F1 score</a> <a class="chip" href="#confusion-matrix">Confusion matrix</a></div>
+</article>
 <article class="term" id="probability" data-text="probability chance, p(a) a number from 0 (never) to 1 (always) for how likely an event is. with equally likely outcomes: ways it can happen ÷ possible outcomes. how often something happens over many tries: a 70% rain forecast means it rained on about 7 in 10 days like this one.">
  <h2><a href="#probability">Probability</a></h2>
  <p class="also">Also called: chance, P(A)</p>
@@ -495,6 +582,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · 11 Mini search</a></p>
  <div class="rel"><a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#top-k">Top-k</a> <a class="chip" href="#embedding">Embedding</a></div>
 </article>
+<article class="term" id="random-forest" data-text="random forest bagged trees an ensemble of deep decision trees, each trained on a random resample of the data and using random subsets of features at each split, whose votes are combined. 200 different checklists, each written from a different random handful of past flights, voting on today’s.">
+ <h2><a href="#random-forest">Random forest</a></h2>
+ <p class="also">Also called: bagged trees</p>
+ <p>An ensemble of deep decision trees, each trained on a random resample of the data and using random subsets of features at each split, whose votes are combined.</p>
+ <p class="phys"><b>What it means in the real world:</b> 200 different checklists, each written from a different random handful of past flights, voting on today’s.</p>
+ <p class="meta">First seen in <a href="../lessons/10-trees/#forest">Lesson 10 · 4 Forests</a></p>
+ <div class="rel"><a class="chip" href="#decision-tree">Decision tree</a> <a class="chip" href="#ensemble">Ensemble</a></div>
+</article>
 <article class="term" id="random-variable" data-text="random variable rv a number produced by a chance process, such as the total of two dice or a sensor reading. any measurement with noise in it.">
  <h2><a href="#random-variable">Random variable</a></h2>
  <p class="also">Also called: RV</p>
@@ -502,6 +597,22 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Any measurement with noise in it.</p>
  <p class="meta">First seen in <a href="../lessons/05-probability/#distribution">Lesson 5 · 5 Distributions</a></p>
  <div class="rel"><a class="chip" href="#distribution">Probability distribution</a> <a class="chip" href="#expected-value">Expected value</a></div>
+</article>
+<article class="term" id="recall" data-text="recall sensitivity, true positive rate, hit rate of all real positives, the share the model flagged: tp ÷ (tp + fn). the tester caught 19 of the 20 faulty boards: recall 0.95.">
+ <h2><a href="#recall">Recall</a></h2>
+ <p class="also">Also called: sensitivity, true positive rate, hit rate</p>
+ <p>Of all real positives, the share the model flagged: TP ÷ (TP + FN).</p>
+ <p class="phys"><b>What it means in the real world:</b> The tester caught 19 of the 20 faulty boards: recall 0.95.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#pr">Lesson 9 · 6 Precision and recall</a></p>
+ <div class="rel"><a class="chip" href="#precision">Precision</a> <a class="chip" href="#f1-score">F1 score</a></div>
+</article>
+<article class="term" id="regularisation" data-text="regularisation regularization, weight penalty, ridge, l2 adding a cost for large weights to the loss, λ × σ w², so the model stays smoother and overfits less. charging a fee for every sharp bend in the curve: only bends that really pay off survive.">
+ <h2><a href="#regularisation">Regularisation</a></h2>
+ <p class="also">Also called: regularization, weight penalty, ridge, L2</p>
+ <p>Adding a cost for large weights to the loss, λ × Σ w², so the model stays smoother and overfits less.</p>
+ <p class="phys"><b>What it means in the real world:</b> Charging a fee for every sharp bend in the curve: only bends that really pay off survive.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#fight">Lesson 9 · 4 Fighting overfitting</a></p>
+ <div class="rel"><a class="chip" href="#overfitting">Overfitting</a> <a class="chip" href="#loss">Loss</a></div>
 </article>
 <article class="term" id="residual" data-text="residual error, miss actual value minus the model’s prediction for one example. paid 200 rupees, the line said 180: the residual is 20 rupees, the vertical gap on the plot.">
  <h2><a href="#residual">Residual</a></h2>
@@ -599,6 +710,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#zoom">Lesson 3 · 2 Zoom in</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a></div>
 </article>
+<article class="term" id="test-set" data-text="test set held-out test data examples locked away until the end and used once to report how good the final model is. the real exam in a sealed envelope.">
+ <h2><a href="#test-set">Test set</a></h2>
+ <p class="also">Also called: held-out test data</p>
+ <p>Examples locked away until the end and used once to report how good the final model is.</p>
+ <p class="phys"><b>What it means in the real world:</b> The real exam in a sealed envelope.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#split">Lesson 9 · 2 Three piles</a></p>
+ <div class="rel"><a class="chip" href="#validation-set">Validation set</a> <a class="chip" href="#data-leakage">Data leakage</a></div>
+</article>
 <article class="term" id="top-k" data-text="top-k k nearest neighbours (in search) keep only the k highest-scoring results after ranking. how much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model&#x27;s context.">
  <h2><a href="#top-k">Top-k</a></h2>
  <p class="also">Also called: k nearest neighbours (in search)</p>
@@ -606,6 +725,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> How much evidence you hand on: k too small misses the answer, k too large buries it in noise and fills the language model's context.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · 11 Mini search</a></p>
  <div class="rel"><a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
+</article>
+<article class="term" id="training-set" data-text="training set train split the examples a model learns its weights from. homework: you learn from it, so you cannot use it to check yourself.">
+ <h2><a href="#training-set">Training set</a></h2>
+ <p class="also">Also called: train split</p>
+ <p>The examples a model learns its weights from.</p>
+ <p class="phys"><b>What it means in the real world:</b> Homework: you learn from it, so you cannot use it to check yourself.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#split">Lesson 9 · 2 Three piles</a></p>
+ <div class="rel"><a class="chip" href="#validation-set">Validation set</a> <a class="chip" href="#test-set">Test set</a></div>
 </article>
 <article class="term" id="transpose" data-text="transpose aᵀ, a transpose the matrix with rows and columns swapped: a 2×3 matrix becomes 3×2. a dot product can be written aᵀb. looking at the same table the other way round: items down the side instead of shops.">
  <h2><a href="#transpose">Transpose</a></h2>
@@ -615,6 +742,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="meta">First seen in <a href="../lessons/02-matrices/#transpose">Lesson 2 · 7 Transpose, identity</a></p>
  <div class="rel"><a class="chip" href="#matrix">Matrix</a> <a class="chip" href="#dot-product">Dot product</a></div>
 </article>
+<article class="term" id="underfitting" data-text="underfitting high bias when a model is too simple to capture the pattern, so its error is high on training and new data alike. a flat line through a day that warms up and cools down.">
+ <h2><a href="#underfitting">Underfitting</a></h2>
+ <p class="also">Also called: high bias</p>
+ <p>When a model is too simple to capture the pattern, so its error is high on training and new data alike.</p>
+ <p class="phys"><b>What it means in the real world:</b> A flat line through a day that warms up and cools down.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#ucurve">Lesson 9 · 3 Too simple, too wiggly</a></p>
+ <div class="rel"><a class="chip" href="#overfitting">Overfitting</a></div>
+</article>
 <article class="term" id="unit-vector" data-text="unit vector normalised vector, direction vector a vector of length 1, made by dividing by its norm: â = a / |a|. pure direction with the size removed, such as a compass heading or the direction a solar panel faces. two unit vectors&#x27; dot product is their cosine.">
  <h2><a href="#unit-vector">Unit vector</a></h2>
  <p class="also">Also called: normalised vector, direction vector</p>
@@ -622,6 +757,14 @@ h1{margin:clamp(28px,5vw,56px) 0 12px}
  <p class="phys"><b>What it means in the real world:</b> Pure direction with the size removed, such as a compass heading or the direction a solar panel faces. Two unit vectors' dot product is their cosine.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#length">Lesson 1 · 5 Length</a></p>
  <div class="rel"><a class="chip" href="#norm">Norm (length)</a> <a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
+</article>
+<article class="term" id="validation-set" data-text="validation set dev set, development set, hold-out set examples kept out of training and used to choose between models and settings, such as degree, learning rate or when to stop. mock exams you use to decide how to study.">
+ <h2><a href="#validation-set">Validation set</a></h2>
+ <p class="also">Also called: dev set, development set, hold-out set</p>
+ <p>Examples kept out of training and used to choose between models and settings, such as degree, learning rate or when to stop.</p>
+ <p class="phys"><b>What it means in the real world:</b> Mock exams you use to decide how to study.</p>
+ <p class="meta">First seen in <a href="../lessons/09-evaluation/#split">Lesson 9 · 2 Three piles</a></p>
+ <div class="rel"><a class="chip" href="#training-set">Training set</a> <a class="chip" href="#test-set">Test set</a> <a class="chip" href="#cross-validation">Cross-validation</a></div>
 </article>
 <article class="term" id="variance" data-text="variance and standard deviation var, σ², sigma, spread variance is the expected squared distance from the mean; the standard deviation σ is its square root, in the original units. a sensor’s noise level: σ = 0.01 v is a quiet sensor, σ = 0.2 v a noisy one.">
  <h2><a href="#variance">Variance and standard deviation</a></h2>
