@@ -2,7 +2,7 @@ import importlib,sys,re,html,json
 sys.path.insert(0,'/home/claude/am2/tools')
 import os
 COPIES=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'copies.json')))
-DRIVE={int(k):(v['drive_folder'],v['drive_notebook']) for k,v in COPIES.items() if k.isdigit()}
+DRIVE={int(k):(v['drive_folder'],v['drive_notebook']) for k,v in COPIES.items() if k.isdigit() and 'drive_folder' in v}
 SITE="https://jamshaidtahiri.github.io/ai-mastery/"
 def inline(s):
     s=re.sub(r'<a [^>]*>(.*?)</a>',r'\1',s,flags=re.S)
@@ -33,8 +33,10 @@ lo,hi=(int(a) for a in sys.argv[1:3]) if len(sys.argv)>2 else (2,6)
 for n in range(lo,hi+1):
     m=importlib.import_module(f'lessons.l{n:02d}'); L=m.LESSON; C=m.CHEAT
     slug=L['slug']; nb=f"lesson-{slug}.ipynb"
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lessons',f'p{n:02d}.py')):
+        P=importlib.import_module(f'lessons.p{n:02d}').LESSON; L=dict(L, paper=(P['short'],P['slug']))
     url=SITE+f"lessons/{slug}/"
-    folder,fid=DRIVE[n]
+    folder,fid=DRIVE.get(n,(None,None))
     secs=" · ".join(inline(s['toc']) if s.get('toc') else s['id'] for s in L['sections'])
     md=[f"✅ **Status: live Dec 24 2026.** Stage {L["stage"]} · Lesson {n} · about {L['minutes']} minutes · {inline(L["needs"])}.",
         "", inline(L['lede']), "",
@@ -48,8 +50,10 @@ for n in range(lo,hi+1):
          "- **Notebook:** needs PyTorch, so it runs in Colab or on your own computer (no internet needed once installed), not in the in-browser lab"),
         f"- **Open in Colab:** [{nb}](https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/{nb})",
         f"- **Notebook in the repo:** [notebooks/{nb}](https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/{nb})",
-        f"- **Notebook in Drive:** [{nb}](https://colab.research.google.com/drive/{fid})",
-        f"- Folder: [Lesson {n:02d} - {L['short']}](https://drive.google.com/drive/folders/{folder})",
+        *([f"- **Notebook in Drive:** [{nb}](https://colab.research.google.com/drive/{fid})",
+           f"- Folder: [Lesson {n:02d} - {L['short']}](https://drive.google.com/drive/folders/{folder})"] if fid else
+          ["- **Notebook in Drive:** added once this stage's notebooks are final (the repo copy above is the current one)"]),
+        *([f"- **Paper walk-through:** [{L['paper'][0]}]({SITE}papers/{L['paper'][1]}/), with its own notebook (needs PyTorch)"] if L.get('paper') else []),
         f"- **Read beside it:** {inline(L['read'])}",
         "", "## Sections on the page", "", secs, ""]
     for b in C['boxes']:
