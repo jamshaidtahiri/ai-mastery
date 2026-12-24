@@ -1,0 +1,324 @@
+{
+ "r4save": {
+  "name": "r4save",
+  "trainable": 39040,
+  "before_drone": 2.323,
+  "before_shake": 1.517,
+  "sec_per_step": 0.209,
+  "after_drone": 0.132,
+  "after_shake": 3.141,
+  "curve": [
+   [
+    100,
+    0.2164
+   ],
+   [
+    200,
+    0.148
+   ],
+   [
+    300,
+    0.1321
+   ]
+  ],
+  "actions": [
+   64,
+   64
+  ],
+  "opt_state_floats": 78080
+ },
+ "r4": {
+  "name": "r4",
+  "trainable": 39040,
+  "before_drone": 2.323,
+  "before_shake": 1.517,
+  "sec_per_step": 0.203,
+  "after_drone": 0.132,
+  "after_shake": 3.141,
+  "curve": [
+   [
+    100,
+    0.2164
+   ],
+   [
+    200,
+    0.148
+   ],
+   [
+    300,
+    0.1321
+   ]
+  ],
+  "actions": [
+   64,
+   64
+  ],
+  "opt_state_floats": 78080
+ },
+ "full": {
+  "name": "full",
+  "trainable": 800000,
+  "before_drone": 2.323,
+  "before_shake": 1.517,
+  "sec_per_step": 0.167,
+  "after_drone": 0.113,
+  "after_shake": 3.095,
+  "curve": [
+   [
+    100,
+    0.1489
+   ],
+   [
+    200,
+    0.122
+   ],
+   [
+    300,
+    0.113
+   ]
+  ],
+  "actions": [
+   64,
+   64
+  ],
+  "opt_state_floats": 1600000
+ },
+ "r4mix": {
+  "name": "r4mix",
+  "trainable": 39040,
+  "before_drone": 2.323,
+  "before_shake": 1.517,
+  "sec_per_step": 0.21,
+  "after_drone": 0.166,
+  "after_shake": 1.658,
+  "curve": [
+   [
+    100,
+    0.3066
+   ],
+   [
+    200,
+    0.1902
+   ],
+   [
+    300,
+    0.1659
+   ]
+  ],
+  "actions": [
+   64,
+   64
+  ],
+  "opt_state_floats": 78080
+ },
+ "r2": {
+  "name": "r2",
+  "trainable": 19520,
+  "before_drone": 2.323,
+  "before_shake": 1.517,
+  "sec_per_step": 0.193,
+  "after_drone": 0.154,
+  "after_shake": 3.093,
+  "curve": [
+   [
+    100,
+    0.3618
+   ],
+   [
+    200,
+    0.1886
+   ],
+   [
+    300,
+    0.1541
+   ]
+  ],
+  "actions": [
+   64,
+   64
+  ],
+  "opt_state_floats": 39040
+ },
+ "qv8": {
+  "name": "qv8",
+  "trainable": 16384,
+  "before_drone": 2.323,
+  "before_shake": 1.517,
+  "sec_per_step": 0.168,
+  "after_drone": 0.249,
+  "after_shake": 2.754,
+  "curve": [
+   [
+    100,
+    0.6843
+   ],
+   [
+    200,
+    0.3283
+   ],
+   [
+    300,
+    0.2488
+   ]
+  ],
+  "actions": [
+   58,
+   64
+  ],
+  "opt_state_floats": 32768
+ },
+ "q4r8": {
+  "name": "q4r8",
+  "trainable": 78080,
+  "before_drone": 2.33,
+  "before_shake": 1.524,
+  "sec_per_step": 0.193,
+  "after_drone": 0.119,
+  "after_shake": 3.317,
+  "curve": [
+   [
+    100,
+    0.1666
+   ],
+   [
+    200,
+    0.1322
+   ],
+   [
+    300,
+    0.1193
+   ]
+  ],
+  "actions": [
+   64,
+   64
+  ],
+  "opt_state_floats": 156160
+ },
+ "fullmix": {
+  "name": "fullmix",
+  "trainable": 800000,
+  "before_drone": 2.323,
+  "before_shake": 1.517,
+  "sec_per_step": 0.186,
+  "after_drone": 0.13,
+  "after_shake": 1.595,
+  "curve": [
+   [
+    100,
+    0.1839
+   ],
+   [
+    200,
+    0.1431
+   ],
+   [
+    300,
+    0.1299
+   ]
+  ],
+  "actions": [
+   64,
+   64
+  ],
+  "opt_state_floats": 1600000
+ },
+ "r16": {
+  "name": "r16",
+  "trainable": 156160,
+  "before_drone": 2.323,
+  "before_shake": 1.517,
+  "sec_per_step": 0.212,
+  "after_drone": 0.115,
+  "after_shake": 3.293,
+  "curve": [
+   [
+    100,
+    0.147
+   ],
+   [
+    200,
+    0.1207
+   ],
+   [
+    300,
+    0.1151
+   ]
+  ],
+  "actions": [
+   64,
+   64
+  ],
+  "opt_state_floats": 312320
+ },
+ "r1": {
+  "name": "r1",
+  "trainable": 9760,
+  "before_drone": 2.323,
+  "before_shake": 1.517,
+  "sec_per_step": 0.176,
+  "after_drone": 0.219,
+  "after_shake": 2.943,
+  "curve": [
+   [
+    100,
+    0.6025
+   ],
+   [
+    200,
+    0.2796
+   ],
+   [
+    300,
+    0.2189
+   ]
+  ],
+  "actions": [
+   57,
+   64
+  ],
+  "opt_state_floats": 19520
+ },
+ "r8": {
+  "name": "r8",
+  "trainable": 78080,
+  "before_drone": 2.323,
+  "before_shake": 1.517,
+  "sec_per_step": 0.17,
+  "after_drone": 0.12,
+  "after_shake": 3.294,
+  "curve": [
+   [
+    100,
+    0.1662
+   ],
+   [
+    200,
+    0.1299
+   ],
+   [
+    300,
+    0.1197
+   ]
+  ],
+  "actions": [
+   64,
+   64
+  ],
+  "opt_state_floats": 156160
+ },
+ "base": {
+  "drone": 2.323,
+  "shake": 1.517,
+  "actions": [
+   0,
+   64
+  ],
+  "q4_drone": 2.33,
+  "q4_shake": 1.524
+ },
+ "partcopy": [
+  25,
+  48
+ ]
+}

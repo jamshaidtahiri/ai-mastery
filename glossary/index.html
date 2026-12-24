@@ -280,6 +280,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/32-llm/#tokens">Lesson 32 · 2 Tokens</a></p>
  <div class="rel"><a class="chip" href="#token">Token</a></div>
 </article>
+<article class="term" id="catastrophic-forgetting" data-text="catastrophic forgetting forgetting losing an old skill while training on a new task, because the same weights are pushed to serve only the new data. trained only on drone dialogue, the shakespeare model’s loss on the plays went from 1.52 to 3.14; with a quarter of each batch from the plays it stayed at 1.66.">
+ <h2><a href="#catastrophic-forgetting">Catastrophic forgetting</a></h2>
+ <p class="also">Also called: forgetting</p>
+ <p>Losing an old skill while training on a new task, because the same weights are pushed to serve only the new data.</p>
+ <p class="phys"><b>What it means in the real world:</b> Trained only on drone dialogue, the Shakespeare model’s loss on the plays went from 1.52 to 3.14; with a quarter of each batch from the plays it stayed at 1.66.</p>
+ <p class="meta">First seen in <a href="../lessons/34-lora/#forget">Lesson 34 · 6 Forgetting</a></p>
+ <div class="rel"><a class="chip" href="#lora">LoRA</a> <a class="chip" href="#qlora">QLoRA</a></div>
+</article>
 <article class="term" id="causal-mask" data-text="causal mask look-ahead mask setting the attention scores for later positions to minus infinity before the softmax, so each step can only attend to itself and earlier steps. needed for generating sequences one step at a time. in the three-step example, step 2 gets weights 0.330, 0.670 and exactly 0 for step 3.">
  <h2><a href="#causal-mask">Causal mask</a></h2>
  <p class="also">Also called: look-ahead mask</p>
@@ -968,6 +976,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/32-llm/#sampling">Lesson 32 · 5 Sampling</a></p>
  <div class="rel"><a class="chip" href="#softmax">Softmax</a> <a class="chip" href="#temperature">Temperature</a></div>
 </article>
+<article class="term" id="lora" data-text="lora low-rank adaptation, adapter fine-tuning that freezes a model’s weights and trains, beside each chosen weight matrix, two small tables b and a whose product is a low-rank change: y = w₀x + (α / r)·bax. the change can be merged into the weight or kept apart and switched off. lesson 32’s model learned drone-maintenance answers with a rank-2 adapter of 19,520 numbers, 2.4% of its weights; switched off, the original came back exactly.">
+ <h2><a href="#lora">LoRA</a></h2>
+ <p class="also">Also called: low-rank adaptation, adapter</p>
+ <p>Fine-tuning that freezes a model’s weights and trains, beside each chosen weight matrix, two small tables B and A whose product is a low-rank change: y = W₀x + (α / r)·BAx. The change can be merged into the weight or kept apart and switched off.</p>
+ <p class="phys"><b>What it means in the real world:</b> Lesson 32’s model learned drone-maintenance answers with a rank-2 adapter of 19,520 numbers, 2.4% of its weights; switched off, the original came back exactly.</p>
+ <p class="meta">First seen in <a href="../lessons/34-lora/#lora">Lesson 34 · 3 How LoRA works</a></p>
+ <div class="rel"><a class="chip" href="#qlora">QLoRA</a> <a class="chip" href="#matrix-rank">Rank (of a matrix)</a> <a class="chip" href="#catastrophic-forgetting">Catastrophic forgetting</a></div>
+</article>
 <article class="term" id="loss" data-text="loss loss function, cost, error one number that says how wrong a model is on a set of examples. training tries to make it small. the height of the hill in the fog: lower is better. for rice prices, the average squared error in rupees².">
  <h2><a href="#loss">Loss</a></h2>
  <p class="also">Also called: loss function, cost, error</p>
@@ -1304,6 +1320,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/21-pytorch/#why">Lesson 21 · 1 Why PyTorch</a></p>
  <div class="rel"><a class="chip" href="#tensor">Tensor</a> <a class="chip" href="#autograd">Autograd</a></div>
 </article>
+<article class="term" id="qlora" data-text="qlora quantised lora lora trained on top of a base model stored in 4 bits per weight. the base stays frozen and quantised; gradients flow through it into a full-precision adapter. on the course model, rank 8 on a 4-bit base reached drone loss 0.12, against 0.12 on the full-precision base. the paper fine-tuned a 65-billion model on one 48 gb gpu.">
+ <h2><a href="#qlora">QLoRA</a></h2>
+ <p class="also">Also called: quantised LoRA</p>
+ <p>LoRA trained on top of a base model stored in 4 bits per weight. The base stays frozen and quantised; gradients flow through it into a full-precision adapter.</p>
+ <p class="phys"><b>What it means in the real world:</b> On the course model, rank 8 on a 4-bit base reached drone loss 0.12, against 0.12 on the full-precision base. The paper fine-tuned a 65-billion model on one 48 GB GPU.</p>
+ <p class="meta">First seen in <a href="../lessons/34-lora/#qlora">Lesson 34 · 7 QLoRA</a></p>
+ <div class="rel"><a class="chip" href="#lora">LoRA</a> <a class="chip" href="#quantisation">Quantisation</a></div>
+</article>
 <article class="term" id="quantisation" data-text="quantisation quantization, int8, low-bit inference storing a model’s numbers with fewer bits, usually as small whole numbers with a scale: q = round(w ÷ s), w ≈ q × s. it cuts memory and can speed up arithmetic, at some cost in accuracy. the digit reader keeps its accuracy at 8 and 6 bits, loses some at 4 with one scale, and breaks at 2.">
  <h2><a href="#quantisation">Quantisation</a></h2>
  <p class="also">Also called: quantization, int8, low-bit inference</p>
@@ -1343,6 +1367,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Any measurement with noise in it.</p>
  <p class="meta">First seen in <a href="../lessons/05-probability/#distribution">Lesson 5 · 5 Distributions</a></p>
  <div class="rel"><a class="chip" href="#distribution">Probability distribution</a> <a class="chip" href="#expected-value">Expected value</a></div>
+</article>
+<article class="term" id="matrix-rank" data-text="rank (of a matrix) matrix rank, low rank the number of independent directions in a matrix’s rows. a column times a row has rank 1; a sum of r such products has rank at most r, and needs only r × (rows + columns) numbers. a 128 × 128 change at rank 4 needs 1,024 numbers instead of 16,384.">
+ <h2><a href="#matrix-rank">Rank (of a matrix)</a></h2>
+ <p class="also">Also called: matrix rank, low rank</p>
+ <p>The number of independent directions in a matrix’s rows. A column times a row has rank 1; a sum of r such products has rank at most r, and needs only r × (rows + columns) numbers.</p>
+ <p class="phys"><b>What it means in the real world:</b> A 128 × 128 change at rank 4 needs 1,024 numbers instead of 16,384.</p>
+ <p class="meta">First seen in <a href="../lessons/34-lora/#lowrank">Lesson 34 · 2 Low rank</a></p>
+ <div class="rel"><a class="chip" href="#lora">LoRA</a> <a class="chip" href="#matrix">Matrix</a></div>
 </article>
 <article class="term" id="recall" data-text="recall sensitivity, true positive rate, hit rate of all real positives, the share the model flagged: tp ÷ (tp + fn). the tester caught 19 of the 20 faulty boards: recall 0.95.">
  <h2><a href="#recall">Recall</a></h2>

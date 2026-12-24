@@ -1,0 +1,3338 @@
+PILOT:
+Before the next flight, how is cell three today?
+
+MECHANIC:
+Cell three reads low; charge it before you fly.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Before the next flight, is the right arm safe to fly?
+
+MECHANIC:
+The right arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Before the next flight, can you check the landing leg for me?
+
+MECHANIC:
+The landing leg has a crack; ground the drone until it is replaced.
+
+PILOT:
+Is motor one safe to fly?
+
+MECHANIC:
+Motor one spins freely; it is fine to fly.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Before the next flight, did you look at cell four?
+
+MECHANIC:
+Cell four reads high; it is ready to fly.
+
+PILOT:
+Before the next flight, should I worry about cell two?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+Good morning. How is motor three today?
+
+MECHANIC:
+Motor three sounds rough; replace the bearing.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+One more thing. Is the left arm safe to fly?
+
+MECHANIC:
+The left arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+One more thing. Should I worry about the right arm?
+
+MECHANIC:
+The right arm looks fine; no work is needed.
+
+PILOT:
+Before the next flight, what about the landing leg?
+
+MECHANIC:
+The landing leg has a crack; ground the drone until it is replaced.
+
+PILOT:
+One more thing. Should I worry about the landing leg?
+
+MECHANIC:
+The landing leg is loose; tighten the screws with threadlock.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Quick question. How is the left arm today?
+
+MECHANIC:
+The left arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+One more thing. Did you look at cell four?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+Quick question. What about the right arm?
+
+MECHANIC:
+The right arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Quick question. Can you check motor four for me?
+
+MECHANIC:
+Motor four spins freely; it is fine to fly.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Quick question. Should I worry about cell four?
+
+MECHANIC:
+Cell four reads high; it is ready to fly.
+
+PILOT:
+Before the next flight, can you check motor four for me?
+
+MECHANIC:
+Motor four runs hot; check the bearings and clean the dust.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+One more thing. How is motor four today?
+
+MECHANIC:
+Motor four draws too much current; test it on the bench first.
+
+PILOT:
+Before the next flight, should I worry about the front left prop?
+
+MECHANIC:
+The front left prop is balanced; leave it as it is.
+
+PILOT:
+Quick question. Should I worry about cell two?
+
+MECHANIC:
+Cell two reads high; it is ready to fly.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Is the front left prop safe to fly?
+
+MECHANIC:
+The front left prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Should I worry about the front right prop?
+
+MECHANIC:
+The front right prop is balanced; leave it as it is.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Good morning. Can you check the front left prop for me?
+
+MECHANIC:
+The front left prop is loose; tighten the nut and check again.
+
+PILOT:
+Before the next flight, did you look at motor three?
+
+MECHANIC:
+Motor three spins freely; it is fine to fly.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+One more thing. How is the left arm today?
+
+MECHANIC:
+The left arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+One more thing. Is the rear right prop safe to fly?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Good morning. Is motor four safe to fly?
+
+MECHANIC:
+Motor four runs hot; check the bearings and clean the dust.
+
+PILOT:
+Good morning. How is the right arm today?
+
+MECHANIC:
+The right arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Good morning. Should I worry about the right arm?
+
+MECHANIC:
+The right arm is bent; straighten it or fit a new one.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+One more thing. What about the rear right prop?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Is motor one safe to fly?
+
+MECHANIC:
+Motor one spins freely; it is fine to fly.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Good morning. Is motor four safe to fly?
+
+MECHANIC:
+Motor four spins freely; it is fine to fly.
+
+PILOT:
+Good morning. Did you look at cell two?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+One more thing. Is cell four safe to fly?
+
+MECHANIC:
+Cell four reads high; it is ready to fly.
+
+PILOT:
+Before the next flight, is motor four safe to fly?
+
+MECHANIC:
+Motor four sounds rough; replace the bearing.
+
+PILOT:
+Can you check the camera mount for me?
+
+MECHANIC:
+The camera mount is bent; straighten it or fit a new one.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Good morning. Can you check the front left prop for me?
+
+MECHANIC:
+The front left prop is loose; tighten the nut and check again.
+
+PILOT:
+Good morning. Can you check motor three for me?
+
+MECHANIC:
+Motor three draws too much current; test it on the bench first.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Did you look at the rear right prop?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+Good morning. What about cell one?
+
+MECHANIC:
+Cell one reads high; it is ready to fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+One more thing. Can you check the rear left prop for me?
+
+MECHANIC:
+The rear left prop is balanced; leave it as it is.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Good morning. Should I worry about the front right prop?
+
+MECHANIC:
+The front right prop is bent; swap it for a new one.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+How is the front left prop today?
+
+MECHANIC:
+The front left prop is bent; swap it for a new one.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Should I worry about the front left prop?
+
+MECHANIC:
+The front left prop is bent; swap it for a new one.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+One more thing. Should I worry about cell three?
+
+MECHANIC:
+Cell three is swollen; take it out of service at once.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Can you check the camera mount for me?
+
+MECHANIC:
+The camera mount has a crack; ground the drone until it is replaced.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Is cell one safe to fly?
+
+MECHANIC:
+Cell one is warm; let it cool for ten minutes.
+
+PILOT:
+Good morning. Is motor two safe to fly?
+
+MECHANIC:
+Motor two draws too much current; test it on the bench first.
+
+PILOT:
+Good morning. Did you look at the right arm?
+
+MECHANIC:
+The right arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Before the next flight, can you check the camera mount for me?
+
+MECHANIC:
+The camera mount looks fine; no work is needed.
+
+PILOT:
+Is cell two safe to fly?
+
+MECHANIC:
+Cell two is swollen; take it out of service at once.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+One more thing. How is the rear right prop today?
+
+MECHANIC:
+The rear right prop is bent; swap it for a new one.
+
+PILOT:
+Quick question. How is cell one today?
+
+MECHANIC:
+Cell one is swollen; take it out of service at once.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+One more thing. What about motor four?
+
+MECHANIC:
+Motor four spins freely; it is fine to fly.
+
+PILOT:
+Good morning. Can you check motor three for me?
+
+MECHANIC:
+Motor three sounds rough; replace the bearing.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Quick question. Did you look at cell four?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+One more thing. Is the front right prop safe to fly?
+
+MECHANIC:
+The front right prop is bent; swap it for a new one.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+One more thing. Is the rear left prop safe to fly?
+
+MECHANIC:
+The rear left prop is loose; tighten the nut and check again.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+What about cell two?
+
+MECHANIC:
+Cell two reads high; it is ready to fly.
+
+PILOT:
+Quick question. Is the left arm safe to fly?
+
+MECHANIC:
+The left arm looks fine; no work is needed.
+
+PILOT:
+One more thing. Can you check cell one for me?
+
+MECHANIC:
+Cell one reads low; charge it before you fly.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Should I worry about motor one?
+
+MECHANIC:
+Motor one spins freely; it is fine to fly.
+
+PILOT:
+Good morning. Can you check motor two for me?
+
+MECHANIC:
+Motor two sounds rough; replace the bearing.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Good morning. Should I worry about the front right prop?
+
+MECHANIC:
+The front right prop is loose; tighten the nut and check again.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Before the next flight, should I worry about motor two?
+
+MECHANIC:
+Motor two spins freely; it is fine to fly.
+
+PILOT:
+One more thing. Is motor one safe to fly?
+
+MECHANIC:
+Motor one sounds rough; replace the bearing.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+How is the rear right prop today?
+
+MECHANIC:
+The rear right prop is bent; swap it for a new one.
+
+PILOT:
+Before the next flight, is the front right prop safe to fly?
+
+MECHANIC:
+The front right prop is balanced; leave it as it is.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Quick question. What about cell one?
+
+MECHANIC:
+Cell one is swollen; take it out of service at once.
+
+PILOT:
+One more thing. How is motor two today?
+
+MECHANIC:
+Motor two spins freely; it is fine to fly.
+
+PILOT:
+Good morning. How is the right arm today?
+
+MECHANIC:
+The right arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Good morning. Can you check the rear right prop for me?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+One more thing. Should I worry about the right arm?
+
+MECHANIC:
+The right arm is bent; straighten it or fit a new one.
+
+PILOT:
+Should I worry about the front right prop?
+
+MECHANIC:
+The front right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+One more thing. Can you check the front right prop for me?
+
+MECHANIC:
+The front right prop is loose; tighten the nut and check again.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Quick question. Is the front right prop safe to fly?
+
+MECHANIC:
+The front right prop is bent; swap it for a new one.
+
+PILOT:
+Good morning. Can you check cell four for me?
+
+MECHANIC:
+Cell four reads high; it is ready to fly.
+
+PILOT:
+Before the next flight, did you look at the right arm?
+
+MECHANIC:
+The right arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Quick question. Did you look at the rear right prop?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+Can you check cell one for me?
+
+MECHANIC:
+Cell one is swollen; take it out of service at once.
+
+PILOT:
+Before the next flight, what about cell two?
+
+MECHANIC:
+Cell two reads low; charge it before you fly.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Before the next flight, what about the right arm?
+
+MECHANIC:
+The right arm looks fine; no work is needed.
+
+PILOT:
+Before the next flight, should I worry about the right arm?
+
+MECHANIC:
+The right arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Good morning. How is cell three today?
+
+MECHANIC:
+Cell three is swollen; take it out of service at once.
+
+PILOT:
+Quick question. Is cell two safe to fly?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Good morning. Can you check motor three for me?
+
+MECHANIC:
+Motor three sounds rough; replace the bearing.
+
+PILOT:
+One more thing. Should I worry about motor two?
+
+MECHANIC:
+Motor two spins freely; it is fine to fly.
+
+PILOT:
+Quick question. Can you check the rear right prop for me?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Good morning. Can you check cell two for me?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+Quick question. Did you look at cell one?
+
+MECHANIC:
+Cell one reads low; charge it before you fly.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Quick question. Can you check the front right prop for me?
+
+MECHANIC:
+The front right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Quick question. Can you check the rear right prop for me?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Before the next flight, can you check cell one for me?
+
+MECHANIC:
+Cell one is warm; let it cool for ten minutes.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Did you look at the camera mount?
+
+MECHANIC:
+The camera mount is bent; straighten it or fit a new one.
+
+PILOT:
+Quick question. Is the landing leg safe to fly?
+
+MECHANIC:
+The landing leg is loose; tighten the screws with threadlock.
+
+PILOT:
+Quick question. Should I worry about the front right prop?
+
+MECHANIC:
+The front right prop is bent; swap it for a new one.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Quick question. Did you look at the front right prop?
+
+MECHANIC:
+The front right prop is bent; swap it for a new one.
+
+PILOT:
+Before the next flight, should I worry about motor three?
+
+MECHANIC:
+Motor three runs hot; check the bearings and clean the dust.
+
+PILOT:
+Quick question. Should I worry about the landing leg?
+
+MECHANIC:
+The landing leg looks fine; no work is needed.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Before the next flight, did you look at motor three?
+
+MECHANIC:
+Motor three runs hot; check the bearings and clean the dust.
+
+PILOT:
+Good morning. Is motor four safe to fly?
+
+MECHANIC:
+Motor four spins freely; it is fine to fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Quick question. Can you check the rear left prop for me?
+
+MECHANIC:
+The rear left prop is bent; swap it for a new one.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Before the next flight, should I worry about the rear right prop?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+Quick question. How is cell three today?
+
+MECHANIC:
+Cell three reads low; charge it before you fly.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Good morning. Should I worry about cell four?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+One more thing. Should I worry about motor one?
+
+MECHANIC:
+Motor one draws too much current; test it on the bench first.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+One more thing. Is motor two safe to fly?
+
+MECHANIC:
+Motor two spins freely; it is fine to fly.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Good morning. Can you check the rear right prop for me?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Before the next flight, should I worry about the rear left prop?
+
+MECHANIC:
+The rear left prop is loose; tighten the nut and check again.
+
+PILOT:
+One more thing. Should I worry about the right arm?
+
+MECHANIC:
+The right arm is bent; straighten it or fit a new one.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Should I worry about motor three?
+
+MECHANIC:
+Motor three sounds rough; replace the bearing.
+
+PILOT:
+Good morning. Can you check the camera mount for me?
+
+MECHANIC:
+The camera mount is bent; straighten it or fit a new one.
+
+PILOT:
+Quick question. How is motor one today?
+
+MECHANIC:
+Motor one sounds rough; replace the bearing.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Quick question. What about motor three?
+
+MECHANIC:
+Motor three draws too much current; test it on the bench first.
+
+PILOT:
+One more thing. Can you check motor two for me?
+
+MECHANIC:
+Motor two draws too much current; test it on the bench first.
+
+PILOT:
+Good morning. Did you look at the right arm?
+
+MECHANIC:
+The right arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+One more thing. How is cell two today?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Good morning. Did you look at cell one?
+
+MECHANIC:
+Cell one reads low; charge it before you fly.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Should I worry about the camera mount?
+
+MECHANIC:
+The camera mount looks fine; no work is needed.
+
+PILOT:
+Before the next flight, what about motor one?
+
+MECHANIC:
+Motor one sounds rough; replace the bearing.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Good morning. Can you check the right arm for me?
+
+MECHANIC:
+The right arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Before the next flight, did you look at the landing leg?
+
+MECHANIC:
+The landing leg is loose; tighten the screws with threadlock.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Is the left arm safe to fly?
+
+MECHANIC:
+The left arm is loose; tighten the screws with threadlock.
+
+PILOT:
+One more thing. How is cell one today?
+
+MECHANIC:
+Cell one is warm; let it cool for ten minutes.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Good morning. Is motor four safe to fly?
+
+MECHANIC:
+Motor four sounds rough; replace the bearing.
+
+PILOT:
+Quick question. Is cell four safe to fly?
+
+MECHANIC:
+Cell four reads high; it is ready to fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Before the next flight, did you look at the front right prop?
+
+MECHANIC:
+The front right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Quick question. Is the front left prop safe to fly?
+
+MECHANIC:
+The front left prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Before the next flight, is cell three safe to fly?
+
+MECHANIC:
+Cell three reads low; charge it before you fly.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Good morning. Did you look at the right arm?
+
+MECHANIC:
+The right arm looks fine; no work is needed.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Good morning. What about the rear left prop?
+
+MECHANIC:
+The rear left prop is balanced; leave it as it is.
+
+PILOT:
+Before the next flight, should I worry about cell two?
+
+MECHANIC:
+Cell two is swollen; take it out of service at once.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Quick question. What about cell three?
+
+MECHANIC:
+Cell three is warm; let it cool for ten minutes.
+
+PILOT:
+Quick question. Did you look at the left arm?
+
+MECHANIC:
+The left arm looks fine; no work is needed.
+
+PILOT:
+What about cell three?
+
+MECHANIC:
+Cell three reads high; it is ready to fly.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Should I worry about the left arm?
+
+MECHANIC:
+The left arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+What about the front left prop?
+
+MECHANIC:
+The front left prop is balanced; leave it as it is.
+
+PILOT:
+Before the next flight, did you look at cell four?
+
+MECHANIC:
+Cell four reads high; it is ready to fly.
+
+PILOT:
+Can you check the left arm for me?
+
+MECHANIC:
+The left arm looks fine; no work is needed.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Did you look at the front left prop?
+
+MECHANIC:
+The front left prop is bent; swap it for a new one.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Did you look at motor three?
+
+MECHANIC:
+Motor three draws too much current; test it on the bench first.
+
+PILOT:
+Good morning. Should I worry about the front left prop?
+
+MECHANIC:
+The front left prop is bent; swap it for a new one.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Quick question. How is the rear left prop today?
+
+MECHANIC:
+The rear left prop is bent; swap it for a new one.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Good morning. What about the left arm?
+
+MECHANIC:
+The left arm looks fine; no work is needed.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+One more thing. What about the front left prop?
+
+MECHANIC:
+The front left prop is bent; swap it for a new one.
+
+PILOT:
+Quick question. Can you check cell one for me?
+
+MECHANIC:
+Cell one is swollen; take it out of service at once.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+One more thing. Did you look at the rear left prop?
+
+MECHANIC:
+The rear left prop is balanced; leave it as it is.
+
+PILOT:
+One more thing. Did you look at cell one?
+
+MECHANIC:
+Cell one reads high; it is ready to fly.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Before the next flight, how is cell four today?
+
+MECHANIC:
+Cell four is swollen; take it out of service at once.
+
+PILOT:
+Quick question. Is the rear right prop safe to fly?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Quick question. Did you look at the camera mount?
+
+MECHANIC:
+The camera mount is loose; tighten the screws with threadlock.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Before the next flight, should I worry about the rear right prop?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Good morning. Can you check the front right prop for me?
+
+MECHANIC:
+The front right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Before the next flight, did you look at motor one?
+
+MECHANIC:
+Motor one sounds rough; replace the bearing.
+
+PILOT:
+What about cell one?
+
+MECHANIC:
+Cell one is swollen; take it out of service at once.
+
+PILOT:
+What about the front left prop?
+
+MECHANIC:
+The front left prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Before the next flight, did you look at the left arm?
+
+MECHANIC:
+The left arm looks fine; no work is needed.
+
+PILOT:
+Quick question. How is the front right prop today?
+
+MECHANIC:
+The front right prop is loose; tighten the nut and check again.
+
+PILOT:
+One more thing. Should I worry about motor four?
+
+MECHANIC:
+Motor four draws too much current; test it on the bench first.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Good morning. Is cell three safe to fly?
+
+MECHANIC:
+Cell three is warm; let it cool for ten minutes.
+
+PILOT:
+Before the next flight, should I worry about the landing leg?
+
+MECHANIC:
+The landing leg has a crack; ground the drone until it is replaced.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Before the next flight, is the left arm safe to fly?
+
+MECHANIC:
+The left arm looks fine; no work is needed.
+
+PILOT:
+Quick question. Is motor three safe to fly?
+
+MECHANIC:
+Motor three runs hot; check the bearings and clean the dust.
+
+PILOT:
+Quick question. How is the rear left prop today?
+
+MECHANIC:
+The rear left prop is balanced; leave it as it is.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+One more thing. What about the camera mount?
+
+MECHANIC:
+The camera mount is bent; straighten it or fit a new one.
+
+PILOT:
+One more thing. Did you look at the right arm?
+
+MECHANIC:
+The right arm is loose; tighten the screws with threadlock.
+
+PILOT:
+One more thing. How is cell four today?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+How is cell one today?
+
+MECHANIC:
+Cell one reads low; charge it before you fly.
+
+PILOT:
+One more thing. Did you look at the rear right prop?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Before the next flight, can you check the landing leg for me?
+
+MECHANIC:
+The landing leg has a crack; ground the drone until it is replaced.
+
+PILOT:
+What about motor four?
+
+MECHANIC:
+Motor four sounds rough; replace the bearing.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+One more thing. Should I worry about motor three?
+
+MECHANIC:
+Motor three draws too much current; test it on the bench first.
+
+PILOT:
+Before the next flight, can you check the rear right prop for me?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Is the landing leg safe to fly?
+
+MECHANIC:
+The landing leg is bent; straighten it or fit a new one.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Can you check motor two for me?
+
+MECHANIC:
+Motor two runs hot; check the bearings and clean the dust.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Is cell four safe to fly?
+
+MECHANIC:
+Cell four reads high; it is ready to fly.
+
+PILOT:
+Quick question. How is the left arm today?
+
+MECHANIC:
+The left arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+One more thing. Did you look at cell four?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+How is the left arm today?
+
+MECHANIC:
+The left arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Before the next flight, is the camera mount safe to fly?
+
+MECHANIC:
+The camera mount is bent; straighten it or fit a new one.
+
+PILOT:
+Before the next flight, should I worry about the left arm?
+
+MECHANIC:
+The left arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Before the next flight, did you look at motor two?
+
+MECHANIC:
+Motor two spins freely; it is fine to fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Before the next flight, is the right arm safe to fly?
+
+MECHANIC:
+The right arm looks fine; no work is needed.
+
+PILOT:
+Should I worry about cell three?
+
+MECHANIC:
+Cell three is swollen; take it out of service at once.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+One more thing. Did you look at cell two?
+
+MECHANIC:
+Cell two is swollen; take it out of service at once.
+
+PILOT:
+Good morning. Can you check motor four for me?
+
+MECHANIC:
+Motor four sounds rough; replace the bearing.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+One more thing. Can you check cell two for me?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+Before the next flight, what about the camera mount?
+
+MECHANIC:
+The camera mount looks fine; no work is needed.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Good morning. Should I worry about the right arm?
+
+MECHANIC:
+The right arm looks fine; no work is needed.
+
+PILOT:
+Should I worry about motor four?
+
+MECHANIC:
+Motor four sounds rough; replace the bearing.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Quick question. How is motor two today?
+
+MECHANIC:
+Motor two spins freely; it is fine to fly.
+
+PILOT:
+Good morning. What about the camera mount?
+
+MECHANIC:
+The camera mount has a crack; ground the drone until it is replaced.
+
+PILOT:
+Quick question. Did you look at the front right prop?
+
+MECHANIC:
+The front right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Quick question. What about motor one?
+
+MECHANIC:
+Motor one sounds rough; replace the bearing.
+
+PILOT:
+Is the rear right prop safe to fly?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Good morning. Can you check the front right prop for me?
+
+MECHANIC:
+The front right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+One more thing. Can you check the left arm for me?
+
+MECHANIC:
+The left arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Good morning. Did you look at motor one?
+
+MECHANIC:
+Motor one spins freely; it is fine to fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Can you check the front left prop for me?
+
+MECHANIC:
+The front left prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Is the front left prop safe to fly?
+
+MECHANIC:
+The front left prop is balanced; leave it as it is.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+One more thing. Can you check the front right prop for me?
+
+MECHANIC:
+The front right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+One more thing. Did you look at cell three?
+
+MECHANIC:
+Cell three reads low; charge it before you fly.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Quick question. Should I worry about the rear right prop?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+One more thing. What about the landing leg?
+
+MECHANIC:
+The landing leg is bent; straighten it or fit a new one.
+
+PILOT:
+Quick question. Should I worry about the front right prop?
+
+MECHANIC:
+The front right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+One more thing. Should I worry about motor two?
+
+MECHANIC:
+Motor two draws too much current; test it on the bench first.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Good morning. How is the rear left prop today?
+
+MECHANIC:
+The rear left prop is bent; swap it for a new one.
+
+PILOT:
+Quick question. Can you check cell three for me?
+
+MECHANIC:
+Cell three reads low; charge it before you fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Good morning. What about cell three?
+
+MECHANIC:
+Cell three is warm; let it cool for ten minutes.
+
+PILOT:
+Before the next flight, can you check cell two for me?
+
+MECHANIC:
+Cell two reads high; it is ready to fly.
+
+PILOT:
+Good morning. How is the rear left prop today?
+
+MECHANIC:
+The rear left prop is loose; tighten the nut and check again.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+One more thing. Did you look at cell two?
+
+MECHANIC:
+Cell two is swollen; take it out of service at once.
+
+PILOT:
+Before the next flight, did you look at cell one?
+
+MECHANIC:
+Cell one reads high; it is ready to fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Quick question. Did you look at the left arm?
+
+MECHANIC:
+The left arm is bent; straighten it or fit a new one.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Quick question. How is the rear right prop today?
+
+MECHANIC:
+The rear right prop is bent; swap it for a new one.
+
+PILOT:
+Did you look at cell one?
+
+MECHANIC:
+Cell one is warm; let it cool for ten minutes.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Quick question. Can you check cell two for me?
+
+MECHANIC:
+Cell two is swollen; take it out of service at once.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Quick question. What about the rear right prop?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+Is cell three safe to fly?
+
+MECHANIC:
+Cell three reads high; it is ready to fly.
+
+PILOT:
+One more thing. Did you look at the rear right prop?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+One more thing. Can you check the landing leg for me?
+
+MECHANIC:
+The landing leg is bent; straighten it or fit a new one.
+
+PILOT:
+Quick question. Should I worry about the rear right prop?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+Should I worry about motor one?
+
+MECHANIC:
+Motor one spins freely; it is fine to fly.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Quick question. Is the camera mount safe to fly?
+
+MECHANIC:
+The camera mount has a crack; ground the drone until it is replaced.
+
+PILOT:
+Good morning. How is the right arm today?
+
+MECHANIC:
+The right arm is bent; straighten it or fit a new one.
+
+PILOT:
+One more thing. Can you check motor one for me?
+
+MECHANIC:
+Motor one sounds rough; replace the bearing.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Before the next flight, did you look at the landing leg?
+
+MECHANIC:
+The landing leg looks fine; no work is needed.
+
+PILOT:
+Before the next flight, should I worry about motor four?
+
+MECHANIC:
+Motor four draws too much current; test it on the bench first.
+
+PILOT:
+Good morning. What about cell four?
+
+MECHANIC:
+Cell four is swollen; take it out of service at once.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+What about the left arm?
+
+MECHANIC:
+The left arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Good morning. What about the landing leg?
+
+MECHANIC:
+The landing leg looks fine; no work is needed.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Before the next flight, did you look at the front left prop?
+
+MECHANIC:
+The front left prop is bent; swap it for a new one.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Before the next flight, what about the left arm?
+
+MECHANIC:
+The left arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Should I worry about motor three?
+
+MECHANIC:
+Motor three sounds rough; replace the bearing.
+
+PILOT:
+Quick question. Is motor two safe to fly?
+
+MECHANIC:
+Motor two draws too much current; test it on the bench first.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Quick question. Did you look at the right arm?
+
+MECHANIC:
+The right arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Before the next flight, is cell two safe to fly?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+Quick question. Is cell four safe to fly?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+Is the left arm safe to fly?
+
+MECHANIC:
+The left arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Quick question. What about the rear right prop?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+Quick question. What about the rear right prop?
+
+MECHANIC:
+The rear right prop is bent; swap it for a new one.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+One more thing. Can you check the right arm for me?
+
+MECHANIC:
+The right arm is bent; straighten it or fit a new one.
+
+PILOT:
+Good morning. Did you look at motor three?
+
+MECHANIC:
+Motor three spins freely; it is fine to fly.
+
+PILOT:
+Good morning. Can you check cell three for me?
+
+MECHANIC:
+Cell three is swollen; take it out of service at once.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Quick question. How is the rear right prop today?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+One more thing. What about cell two?
+
+MECHANIC:
+Cell two reads high; it is ready to fly.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Quick question. What about motor four?
+
+MECHANIC:
+Motor four sounds rough; replace the bearing.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+What about the right arm?
+
+MECHANIC:
+The right arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Before the next flight, how is cell one today?
+
+MECHANIC:
+Cell one is warm; let it cool for ten minutes.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Before the next flight, what about motor one?
+
+MECHANIC:
+Motor one sounds rough; replace the bearing.
+
+PILOT:
+One more thing. Did you look at the front right prop?
+
+MECHANIC:
+The front right prop is bent; swap it for a new one.
+
+PILOT:
+Good morning. Can you check motor two for me?
+
+MECHANIC:
+Motor two spins freely; it is fine to fly.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Good morning. Did you look at the front left prop?
+
+MECHANIC:
+The front left prop is balanced; leave it as it is.
+
+PILOT:
+Quick question. Should I worry about the left arm?
+
+MECHANIC:
+The left arm looks fine; no work is needed.
+
+PILOT:
+One more thing. Should I worry about cell three?
+
+MECHANIC:
+Cell three is warm; let it cool for ten minutes.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Is the front right prop safe to fly?
+
+MECHANIC:
+The front right prop is loose; tighten the nut and check again.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Did you look at motor two?
+
+MECHANIC:
+Motor two draws too much current; test it on the bench first.
+
+PILOT:
+Quick question. Can you check motor four for me?
+
+MECHANIC:
+Motor four sounds rough; replace the bearing.
+
+PILOT:
+Quick question. How is cell one today?
+
+MECHANIC:
+Cell one reads high; it is ready to fly.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Good morning. Did you look at motor three?
+
+MECHANIC:
+Motor three runs hot; check the bearings and clean the dust.
+
+PILOT:
+Before the next flight, how is motor four today?
+
+MECHANIC:
+Motor four spins freely; it is fine to fly.
+
+PILOT:
+Good morning. What about the rear right prop?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Good morning. How is the left arm today?
+
+MECHANIC:
+The left arm is bent; straighten it or fit a new one.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+How is motor one today?
+
+MECHANIC:
+Motor one runs hot; check the bearings and clean the dust.
+
+PILOT:
+Quick question. Should I worry about the right arm?
+
+MECHANIC:
+The right arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Good morning. Can you check the camera mount for me?
+
+MECHANIC:
+The camera mount is loose; tighten the screws with threadlock.
+
+PILOT:
+Before the next flight, is cell three safe to fly?
+
+MECHANIC:
+Cell three reads low; charge it before you fly.
+
+PILOT:
+Before the next flight, is motor two safe to fly?
+
+MECHANIC:
+Motor two spins freely; it is fine to fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Before the next flight, should I worry about cell four?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+One more thing. How is the rear right prop today?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Before the next flight, can you check cell four for me?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Should I worry about the front right prop?
+
+MECHANIC:
+The front right prop is balanced; leave it as it is.
+
+PILOT:
+Quick question. Is the rear right prop safe to fly?
+
+MECHANIC:
+The rear right prop is bent; swap it for a new one.
+
+PILOT:
+Can you check cell one for me?
+
+MECHANIC:
+Cell one reads low; charge it before you fly.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Before the next flight, did you look at cell three?
+
+MECHANIC:
+Cell three reads low; charge it before you fly.
+
+PILOT:
+Quick question. Should I worry about cell four?
+
+MECHANIC:
+Cell four is swollen; take it out of service at once.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Good morning. Should I worry about the rear left prop?
+
+MECHANIC:
+The rear left prop is loose; tighten the nut and check again.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Quick question. How is cell four today?
+
+MECHANIC:
+Cell four is swollen; take it out of service at once.
+
+PILOT:
+Quick question. Can you check the rear left prop for me?
+
+MECHANIC:
+The rear left prop is balanced; leave it as it is.
+
+PILOT:
+One more thing. How is cell one today?
+
+MECHANIC:
+Cell one reads high; it is ready to fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+One more thing. How is cell one today?
+
+MECHANIC:
+Cell one reads high; it is ready to fly.
+
+PILOT:
+Quick question. Did you look at cell two?
+
+MECHANIC:
+Cell two is swollen; take it out of service at once.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Before the next flight, is motor one safe to fly?
+
+MECHANIC:
+Motor one spins freely; it is fine to fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+One more thing. Can you check motor one for me?
+
+MECHANIC:
+Motor one spins freely; it is fine to fly.
+
+PILOT:
+One more thing. Did you look at motor one?
+
+MECHANIC:
+Motor one draws too much current; test it on the bench first.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Quick question. Is the rear right prop safe to fly?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Good morning. Is the right arm safe to fly?
+
+MECHANIC:
+The right arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Before the next flight, what about motor one?
+
+MECHANIC:
+Motor one spins freely; it is fine to fly.
+
+PILOT:
+One more thing. Should I worry about cell three?
+
+MECHANIC:
+Cell three is warm; let it cool for ten minutes.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+What about cell one?
+
+MECHANIC:
+Cell one is warm; let it cool for ten minutes.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Should I worry about cell one?
+
+MECHANIC:
+Cell one reads high; it is ready to fly.
+
+PILOT:
+Good morning. How is motor one today?
+
+MECHANIC:
+Motor one sounds rough; replace the bearing.
+
+PILOT:
+Quick question. Can you check the front right prop for me?
+
+MECHANIC:
+The front right prop is bent; swap it for a new one.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Good morning. Did you look at cell two?
+
+MECHANIC:
+Cell two reads high; it is ready to fly.
+
+PILOT:
+One more thing. Is the rear right prop safe to fly?
+
+MECHANIC:
+The rear right prop is bent; swap it for a new one.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+One more thing. Is cell four safe to fly?
+
+MECHANIC:
+Cell four is swollen; take it out of service at once.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Quick question. How is the landing leg today?
+
+MECHANIC:
+The landing leg is bent; straighten it or fit a new one.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+One more thing. Can you check the rear right prop for me?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Before the next flight, can you check cell one for me?
+
+MECHANIC:
+Cell one is warm; let it cool for ten minutes.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+One more thing. Did you look at the right arm?
+
+MECHANIC:
+The right arm is bent; straighten it or fit a new one.
+
+PILOT:
+Did you look at motor four?
+
+MECHANIC:
+Motor four draws too much current; test it on the bench first.
+
+PILOT:
+One more thing. Should I worry about cell three?
+
+MECHANIC:
+Cell three reads low; charge it before you fly.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+One more thing. Can you check the left arm for me?
+
+MECHANIC:
+The left arm looks fine; no work is needed.
+
+PILOT:
+One more thing. Is cell two safe to fly?
+
+MECHANIC:
+Cell two reads low; charge it before you fly.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Good morning. Is the rear right prop safe to fly?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Before the next flight, how is the rear left prop today?
+
+MECHANIC:
+The rear left prop is balanced; leave it as it is.
+
+PILOT:
+Before the next flight, what about the left arm?
+
+MECHANIC:
+The left arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Good morning. Did you look at cell two?
+
+MECHANIC:
+Cell two reads high; it is ready to fly.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+One more thing. Is motor two safe to fly?
+
+MECHANIC:
+Motor two spins freely; it is fine to fly.
+
+PILOT:
+Good morning. Did you look at the rear right prop?
+
+MECHANIC:
+The rear right prop is bent; swap it for a new one.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Quick question. How is the rear right prop today?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Before the next flight, is cell three safe to fly?
+
+MECHANIC:
+Cell three is swollen; take it out of service at once.
+
+PILOT:
+Should I worry about the front left prop?
+
+MECHANIC:
+The front left prop is bent; swap it for a new one.
+
+PILOT:
+One more thing. What about motor three?
+
+MECHANIC:
+Motor three draws too much current; test it on the bench first.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Is motor two safe to fly?
+
+MECHANIC:
+Motor two spins freely; it is fine to fly.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Is cell four safe to fly?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Quick question. Is the rear left prop safe to fly?
+
+MECHANIC:
+The rear left prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+One more thing. Should I worry about the right arm?
+
+MECHANIC:
+The right arm looks fine; no work is needed.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Good morning. How is the front right prop today?
+
+MECHANIC:
+The front right prop is loose; tighten the nut and check again.
+
+PILOT:
+Can you check cell two for me?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+Should I worry about the rear right prop?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Good morning. What about cell two?
+
+MECHANIC:
+Cell two reads high; it is ready to fly.
+
+PILOT:
+One more thing. Did you look at the front left prop?
+
+MECHANIC:
+The front left prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Good morning. What about motor one?
+
+MECHANIC:
+Motor one draws too much current; test it on the bench first.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Quick question. Is the rear left prop safe to fly?
+
+MECHANIC:
+The rear left prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Good morning. Is the right arm safe to fly?
+
+MECHANIC:
+The right arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Is cell two safe to fly?
+
+MECHANIC:
+Cell two reads low; charge it before you fly.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Did you look at the rear right prop?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+One more thing. Can you check the front right prop for me?
+
+MECHANIC:
+The front right prop is balanced; leave it as it is.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Before the next flight, what about the landing leg?
+
+MECHANIC:
+The landing leg has a crack; ground the drone until it is replaced.
+
+PILOT:
+Quick question. Did you look at the camera mount?
+
+MECHANIC:
+The camera mount is loose; tighten the screws with threadlock.
+
+PILOT:
+Before the next flight, can you check cell two for me?
+
+MECHANIC:
+Cell two reads low; charge it before you fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Before the next flight, can you check the rear left prop for me?
+
+MECHANIC:
+The rear left prop is bent; swap it for a new one.
+
+PILOT:
+Before the next flight, should I worry about the rear left prop?
+
+MECHANIC:
+The rear left prop is bent; swap it for a new one.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+One more thing. Should I worry about motor three?
+
+MECHANIC:
+Motor three sounds rough; replace the bearing.
+
+PILOT:
+Before the next flight, did you look at motor two?
+
+MECHANIC:
+Motor two sounds rough; replace the bearing.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Good morning. Can you check motor one for me?
+
+MECHANIC:
+Motor one spins freely; it is fine to fly.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+How is the rear right prop today?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Good morning. Did you look at the rear right prop?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Before the next flight, should I worry about the front left prop?
+
+MECHANIC:
+The front left prop is loose; tighten the nut and check again.
+
+PILOT:
+One more thing. Did you look at cell one?
+
+MECHANIC:
+Cell one reads high; it is ready to fly.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+What about the rear left prop?
+
+MECHANIC:
+The rear left prop is balanced; leave it as it is.
+
+PILOT:
+Quick question. Did you look at the left arm?
+
+MECHANIC:
+The left arm looks fine; no work is needed.
+
+PILOT:
+One more thing. Can you check motor one for me?
+
+MECHANIC:
+Motor one sounds rough; replace the bearing.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Good morning. Can you check motor three for me?
+
+MECHANIC:
+Motor three runs hot; check the bearings and clean the dust.
+
+PILOT:
+Good morning. What about cell two?
+
+MECHANIC:
+Cell two reads low; charge it before you fly.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Good morning. Is the front right prop safe to fly?
+
+MECHANIC:
+The front right prop is loose; tighten the nut and check again.
+
+PILOT:
+Quick question. Should I worry about the rear right prop?
+
+MECHANIC:
+The rear right prop is bent; swap it for a new one.
+
+PILOT:
+Good morning. How is the right arm today?
+
+MECHANIC:
+The right arm looks fine; no work is needed.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Good morning. What about motor two?
+
+MECHANIC:
+Motor two sounds rough; replace the bearing.
+
+PILOT:
+One more thing. What about cell two?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+How is cell two today?
+
+MECHANIC:
+Cell two reads high; it is ready to fly.
+
+PILOT:
+Quick question. Did you look at motor three?
+
+MECHANIC:
+Motor three sounds rough; replace the bearing.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Can you check the rear right prop for me?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Should I worry about the front right prop?
+
+MECHANIC:
+The front right prop is bent; swap it for a new one.
+
+PILOT:
+Quick question. Is the rear left prop safe to fly?
+
+MECHANIC:
+The rear left prop is balanced; leave it as it is.
+
+PILOT:
+Can you check the camera mount for me?
+
+MECHANIC:
+The camera mount is bent; straighten it or fit a new one.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+One more thing. What about the front left prop?
+
+MECHANIC:
+The front left prop is loose; tighten the nut and check again.
+
+PILOT:
+One more thing. How is the rear left prop today?
+
+MECHANIC:
+The rear left prop is balanced; leave it as it is.
+
+PILOT:
+Good morning. Did you look at the left arm?
+
+MECHANIC:
+The left arm looks fine; no work is needed.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Quick question. What about cell four?
+
+MECHANIC:
+Cell four is warm; let it cool for ten minutes.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Good morning. Can you check the camera mount for me?
+
+MECHANIC:
+The camera mount looks fine; no work is needed.
+
+PILOT:
+Before the next flight, can you check motor three for me?
+
+MECHANIC:
+Motor three runs hot; check the bearings and clean the dust.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Good morning. How is motor four today?
+
+MECHANIC:
+Motor four draws too much current; test it on the bench first.
+
+PILOT:
+Did you look at motor one?
+
+MECHANIC:
+Motor one sounds rough; replace the bearing.
+
+PILOT:
+Quick question. How is cell one today?
+
+MECHANIC:
+Cell one is warm; let it cool for ten minutes.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+How is motor four today?
+
+MECHANIC:
+Motor four draws too much current; test it on the bench first.
+
+PILOT:
+Did you look at the right arm?
+
+MECHANIC:
+The right arm looks fine; no work is needed.
+
+PILOT:
+Good morning. Did you look at the rear left prop?
+
+MECHANIC:
+The rear left prop is bent; swap it for a new one.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Good morning. What about cell four?
+
+MECHANIC:
+Cell four is swollen; take it out of service at once.
+
+PILOT:
+One more thing. Should I worry about motor four?
+
+MECHANIC:
+Motor four runs hot; check the bearings and clean the dust.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Quick question. What about the landing leg?
+
+MECHANIC:
+The landing leg has a crack; ground the drone until it is replaced.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Before the next flight, how is the right arm today?
+
+MECHANIC:
+The right arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+One more thing. What about the front right prop?
+
+MECHANIC:
+The front right prop is loose; tighten the nut and check again.
+
+PILOT:
+Quick question. Did you look at motor three?
+
+MECHANIC:
+Motor three sounds rough; replace the bearing.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Quick question. Should I worry about the camera mount?
+
+MECHANIC:
+The camera mount is loose; tighten the screws with threadlock.
+
+PILOT:
+Good morning. Did you look at the front right prop?
+
+MECHANIC:
+The front right prop is balanced; leave it as it is.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Quick question. Did you look at cell four?
+
+MECHANIC:
+Cell four is warm; let it cool for ten minutes.
+
+PILOT:
+Quick question. How is motor four today?
+
+MECHANIC:
+Motor four draws too much current; test it on the bench first.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Should I worry about cell one?
+
+MECHANIC:
+Cell one reads low; charge it before you fly.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Before the next flight, how is the landing leg today?
+
+MECHANIC:
+The landing leg is loose; tighten the screws with threadlock.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Before the next flight, how is cell two today?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+Quick question. Can you check the rear left prop for me?
+
+MECHANIC:
+The rear left prop is loose; tighten the nut and check again.
+
+PILOT:
+Should I worry about motor one?
+
+MECHANIC:
+Motor one runs hot; check the bearings and clean the dust.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+How is the rear right prop today?
+
+MECHANIC:
+The rear right prop is balanced; leave it as it is.
+
+PILOT:
+Before the next flight, how is cell four today?
+
+MECHANIC:
+Cell four is swollen; take it out of service at once.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Quick question. How is cell two today?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+Good morning. Can you check the right arm for me?
+
+MECHANIC:
+The right arm looks fine; no work is needed.
+
+PILOT:
+Good morning. How is motor two today?
+
+MECHANIC:
+Motor two sounds rough; replace the bearing.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Before the next flight, what about cell four?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+How is the rear left prop today?
+
+MECHANIC:
+The rear left prop is bent; swap it for a new one.
+
+PILOT:
+One more thing. Did you look at the landing leg?
+
+MECHANIC:
+The landing leg looks fine; no work is needed.
+
+PILOT:
+Good morning. Is the camera mount safe to fly?
+
+MECHANIC:
+The camera mount looks fine; no work is needed.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Should I worry about the right arm?
+
+MECHANIC:
+The right arm is bent; straighten it or fit a new one.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Quick question. Did you look at the rear left prop?
+
+MECHANIC:
+The rear left prop is bent; swap it for a new one.
+
+PILOT:
+One more thing. How is the rear left prop today?
+
+MECHANIC:
+The rear left prop is bent; swap it for a new one.
+
+PILOT:
+Good morning. Should I worry about the right arm?
+
+MECHANIC:
+The right arm is loose; tighten the screws with threadlock.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Quick question. Is motor one safe to fly?
+
+MECHANIC:
+Motor one spins freely; it is fine to fly.
+
+PILOT:
+One more thing. Can you check the rear right prop for me?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+One more thing. What about the rear right prop?
+
+MECHANIC:
+The rear right prop is loose; tighten the nut and check again.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Before the next flight, did you look at the right arm?
+
+MECHANIC:
+The right arm has a crack; ground the drone until it is replaced.
+
+PILOT:
+Should I worry about the front right prop?
+
+MECHANIC:
+The front right prop is loose; tighten the nut and check again.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Before the next flight, is motor three safe to fly?
+
+MECHANIC:
+Motor three runs hot; check the bearings and clean the dust.
+
+PILOT:
+Good morning. Is the front left prop safe to fly?
+
+MECHANIC:
+The front left prop is bent; swap it for a new one.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Before the next flight, how is motor three today?
+
+MECHANIC:
+Motor three sounds rough; replace the bearing.
+
+PILOT:
+Good morning. What about the rear left prop?
+
+MECHANIC:
+The rear left prop is loose; tighten the nut and check again.
+
+PILOT:
+How is motor two today?
+
+MECHANIC:
+Motor two sounds rough; replace the bearing.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+One more thing. Should I worry about motor four?
+
+MECHANIC:
+Motor four sounds rough; replace the bearing.
+
+PILOT:
+One more thing. What about the front right prop?
+
+MECHANIC:
+The front right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Quick question. How is motor two today?
+
+MECHANIC:
+Motor two draws too much current; test it on the bench first.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+Quick question. What about cell two?
+
+MECHANIC:
+Cell two is warm; let it cool for ten minutes.
+
+PILOT:
+One more thing. Did you look at motor three?
+
+MECHANIC:
+Motor three sounds rough; replace the bearing.
+
+PILOT:
+Before the next flight, is the front left prop safe to fly?
+
+MECHANIC:
+The front left prop is bent; swap it for a new one.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Did you look at motor two?
+
+MECHANIC:
+Motor two sounds rough; replace the bearing.
+
+PILOT:
+Quick question. What about the front left prop?
+
+MECHANIC:
+The front left prop is balanced; leave it as it is.
+
+PILOT:
+Thank you. I will log it.
+
+PILOT:
+How is cell four today?
+
+MECHANIC:
+Cell four is swollen; take it out of service at once.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Before the next flight, can you check the camera mount for me?
+
+MECHANIC:
+The camera mount is loose; tighten the screws with threadlock.
+
+PILOT:
+Before the next flight, can you check the rear right prop for me?
+
+MECHANIC:
+The rear right prop is bent; swap it for a new one.
+
+PILOT:
+Good morning. What about motor two?
+
+MECHANIC:
+Motor two runs hot; check the bearings and clean the dust.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Quick question. How is motor four today?
+
+MECHANIC:
+Motor four draws too much current; test it on the bench first.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+How is cell two today?
+
+MECHANIC:
+Cell two reads low; charge it before you fly.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Before the next flight, can you check motor two for me?
+
+MECHANIC:
+Motor two spins freely; it is fine to fly.
+
+PILOT:
+Quick question. Can you check cell four for me?
+
+MECHANIC:
+Cell four reads high; it is ready to fly.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+How is the front left prop today?
+
+MECHANIC:
+The front left prop is loose; tighten the nut and check again.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+One more thing. Is the front right prop safe to fly?
+
+MECHANIC:
+The front right prop is loose; tighten the nut and check again.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Quick question. How is cell four today?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+Good morning. Should I worry about cell four?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+Quick question. How is the landing leg today?
+
+MECHANIC:
+The landing leg is loose; tighten the screws with threadlock.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+What about the rear right prop?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+One more thing. Is the front left prop safe to fly?
+
+MECHANIC:
+The front left prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Should I worry about motor one?
+
+MECHANIC:
+Motor one runs hot; check the bearings and clean the dust.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Quick question. Is cell three safe to fly?
+
+MECHANIC:
+Cell three is warm; let it cool for ten minutes.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Quick question. Is the rear right prop safe to fly?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Good morning. Can you check the rear right prop for me?
+
+MECHANIC:
+The rear right prop is bent; swap it for a new one.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Quick question. What about the left arm?
+
+MECHANIC:
+The left arm looks fine; no work is needed.
+
+PILOT:
+Quick question. Should I worry about the landing leg?
+
+MECHANIC:
+The landing leg looks fine; no work is needed.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Before the next flight, did you look at the landing leg?
+
+MECHANIC:
+The landing leg is bent; straighten it or fit a new one.
+
+PILOT:
+What about motor three?
+
+MECHANIC:
+Motor three runs hot; check the bearings and clean the dust.
+
+PILOT:
+Noted. I will tell the team.
+
+PILOT:
+Quick question. Can you check the rear left prop for me?
+
+MECHANIC:
+The rear left prop is balanced; leave it as it is.
+
+PILOT:
+Understood. I will wait.
+
+PILOT:
+Before the next flight, how is motor four today?
+
+MECHANIC:
+Motor four runs hot; check the bearings and clean the dust.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Quick question. What about the front right prop?
+
+MECHANIC:
+The front right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+One more thing. Is the front left prop safe to fly?
+
+MECHANIC:
+The front left prop is bent; swap it for a new one.
+
+PILOT:
+Good. Then we fly at noon.
+
+PILOT:
+Did you look at cell four?
+
+MECHANIC:
+Cell four reads low; charge it before you fly.
+
+PILOT:
+Quick question. How is the rear right prop today?
+
+MECHANIC:
+The rear right prop has a chip; replace it, never fly a chipped prop.
+
+PILOT:
+Good morning. Is the front left prop safe to fly?
+
+MECHANIC:
+The front left prop is loose; tighten the nut and check again.
+
+PILOT:
+Thanks, that helps.
+
+PILOT:
+Good morning. What about cell one?
+
+MECHANIC:
+C

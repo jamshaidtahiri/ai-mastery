@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 34 · LoRA and QLoRA · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=22">
+<link rel="stylesheet" href="../../assets/lesson.css?v=22">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=22"></script>
+</head>
+<body data-lesson="34-lora" data-title="Lesson 34 · LoRA and QLoRA">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-34-lora.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-6">Stage 6 · Transformers, LLMs and LLM engineering</a></li><li aria-current="page">Lesson 34</li></ol>
+  <h1>Fine-tuning with LoRA and QLoRA</h1>
+  <p class="lede">Teach a trained model a new job by training a tiny add-on instead of the whole model. You will build a big table from a few numbers, watch Lesson 32’s Shakespeare model learn to talk like a drone mechanic while training about 2% of its weights, see it forget and fix that, and shrink the frozen base to 4 bits.</p>
+  <p class="lmeta">Stage 6 · Lesson 34 · about 50 minutes · needs Lesson 32</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-34-lora.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">10 sections</span></div><ol>
+<li data-secs="why lowrank lora"><span class="rt-n">1</span><div><a href="#why">The idea</a><small>Sections 1–3 · why adapters, low rank, how LoRA works</small><span class="rt-c"></span></div></li><li data-secs="ours lab forget"><span class="rt-n">2</span><div><a href="#ours">The evidence</a><small>Sections 4–6 · our experiment, the lab, forgetting</small><span class="rt-c"></span></div></li><li data-secs="qlora papers"><span class="rt-n">3</span><div><a href="#qlora">Smaller still</a><small>Sections 7–8 · QLoRA and the papers</small><span class="rt-c"></span></div></li><li data-secs="edge meaning quiz code"><span class="rt-n">4</span><div><a href="#edge">Use it and prove it</a><small>Sections 9–10, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="34" data-stage="6" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why adapters</a></li><li><a href="#lowrank">2 Low rank</a></li><li><a href="#lora">3 How LoRA works</a></li><li><a href="#ours">4 The experiment</a></li><li><a href="#lab">5 Adapter lab</a></li><li><a href="#forget">6 Forgetting</a></li><li><a href="#qlora">7 QLoRA</a></li><li><a href="#papers">8 From the papers</a></li><li><a href="#edge">9 Edge corner</a></li><li><a href="#meaning">10 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Teaching a trained model something new</h2>
+
+  <p>Lesson 32’s model knows Shakespeare. Suppose you want it to answer like a drone mechanic instead. The obvious way is <b>full fine-tuning</b>: keep training every weight on the new text. It works, but every weight changes, so you need room for all of them, their gradients and the optimiser’s memory, and at the end you have a whole new copy of the model for one job.</p>
+  <p>For Qwen3-0.6B that is about 596 million weights, counted from its configuration. AdamW keeps two running averages for every weight it trains; with a gradient each, in 32-bit numbers, that is about 7.2 GB before counting the model itself.</p>
+  <p><a href="../../glossary/#lora">LoRA</a>, low-rank adaptation, does something smaller. It freezes the model and trains a tiny add-on, an <b>adapter</b>, that nudges each weight matrix. For Qwen3-0.6B a rank-8 adapter on every matrix is about 5 million numbers, under 1% of the model, and its training memory shrinks in proportion.</p>
+  <p>Think of a flight controller. You do not rewrite its firmware for each pilot; you load a small tuning profile on top. The firmware is the frozen model, the profile is the adapter, and you can keep one profile per pilot and swap them in seconds.</p>
+
+ </div>
+</section>
+<section class="band" id="lowrank">
+ <div class="wrap">
+  <h2>2 · Low rank: a big table from a few numbers</h2>
+
+  <p>A weight matrix is a table of numbers (Lesson 2). The change fine-tuning makes is another table of the same size. LoRA’s bet is that a useful change can be written as a column of numbers times a row of numbers, or a few such pairs, which needs far fewer numbers than the full table.</p>
+  <h3>Worked example: 12 numbers from 7</h3>
+  <p>Multiply a column of 3 by a row of 4. Every row of the answer is the row, stretched by one number of the column:</p>
+  <div class="eq">[1, 2, 3]ᵀ × [1, 0, 2, 1] = [[1, 0, 2, 1], [2, 0, 4, 2], [3, 0, 6, 3]]</div>
+  <p>The 3 × 4 table holds 12 numbers, but you only stored 3 + 4 = 7. A table built from one column and one row has <a href="../../glossary/#matrix-rank">rank</a> 1: all its rows point the same way. Built from r columns and r rows, it has rank at most r.</p>
+  <p>Now the size that matters. A change to a 128 × 128 matrix at rank 4 is a 128 × 4 table B times a 4 × 128 table A: 4 × (128 + 128) = 1,024 numbers instead of 16,384, sixteen times fewer. The bigger the matrix, the bigger the saving, because the full table grows with the square of its size while the adapter grows in a straight line.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lora">
+ <div class="wrap">
+  <h2>3 · How LoRA works</h2>
+
+  <p>Each adapted matrix gets two small trainable tables beside it. For an input x the layer computes</p>
+  <div class="eq">y = W₀x + (α / r) · B(Ax)</div>
+  <ul>
+   <li><b>W₀</b> is the original weight, frozen: it is used, never changed.</li>
+   <li><b>A</b> (r × in) squeezes the input down to r numbers, <b>B</b> (out × r) spreads them back up. Their product BA is the low-rank change.</li>
+   <li><b>B starts at zero,</b> so on the first step BA is zero and the adapted model is exactly the original. Training starts from what the model already knows.</li>
+   <li><b>α / r</b> is a fixed scale. The LoRA paper keeps α constant when it changes r; this lesson sets α = 2r, so the scale is 2 at every rank, a common practice.</li>
+   <li>For use, you can <b>merge</b>: W = W₀ + (α / r)BA is one ordinary matrix, so the adapted model runs exactly as fast as the original. Or keep the adapter apart and switch it on and off.</li>
+  </ul>
+  <div class="stepper" id="lorasteps"><h3>Worked example: one LoRA layer, start to finish</h3><p>One 128 × 128 weight of the lesson’s model with a rank-4 adapter. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 320" role="img" aria-label="Step-through of a LoRA layer: frozen weight W0, the adapter's A squeezes the input to 4 numbers, B spreads them back, scaled and added; only A and B train; merged for use"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+
+ </div>
+</section>
+<section class="band" id="ours">
+ <div class="wrap">
+  <h2>4 · Our experiment: Shakespeare learns to talk drones</h2>
+
+  <p>The course wrote its own practice text, so there is no licence question: short dialogues in the play layout the model already knows, made up by a small script. A pilot asks about a part, the mechanic gives its state and what to do:</p>
+  <pre><code>PILOT:
+Is the rear right prop safe to fly?
+
+MECHANIC:
+The rear right prop is bent; swap it for a new one.</code></pre>
+  <p>There are 16 parts and 16 states, and each state has one right action, such as “is swollen” → “take it out of service at once”. 60,000 characters train it; 20,000 more, never trained on, test it. Each run below started from Lesson 32’s model and trained 300 steps on the same batches.</p>
+  <ul>
+   <li><b>Drone loss</b> is the cross-entropy on the unseen drone text (Lesson 32): lower is better. The untouched model scores 2.32.</li>
+   <li><b>Right action</b>: given a part and its state, does the model finish with the right action? The untouched model gets 0 of 64.</li>
+   <li><b>Shakespeare loss</b> checks what it still knows about the plays. It started at 1.52.</li>
+  </ul>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>method</th><th>numbers trained</th><th>drone loss</th><th>right action</th><th>Shakespeare loss</th></tr></thead><tbody><tr><td>full fine-tuning</td><td class="num">800,000</td><td class="num">0.11</td><td class="num">64 of 64</td><td class="num">3.10</td></tr><tr><td>LoRA, rank 1</td><td class="num">9,760</td><td class="num">0.22</td><td class="num">57 of 64</td><td class="num">2.94</td></tr><tr><td>LoRA, rank 2</td><td class="num">19,520</td><td class="num">0.15</td><td class="num">64 of 64</td><td class="num">3.09</td></tr><tr><td>LoRA, rank 4</td><td class="num">39,040</td><td class="num">0.13</td><td class="num">64 of 64</td><td class="num">3.14</td></tr><tr><td>LoRA, rank 8</td><td class="num">78,080</td><td class="num">0.12</td><td class="num">64 of 64</td><td class="num">3.29</td></tr><tr><td>LoRA, rank 16</td><td class="num">156,160</td><td class="num">0.12</td><td class="num">64 of 64</td><td class="num">3.29</td></tr><tr><td>LoRA, rank 8, only q and v</td><td class="num">16,384</td><td class="num">0.25</td><td class="num">58 of 64</td><td class="num">2.75</td></tr><tr><td>QLoRA: rank 8 on a 4-bit base</td><td class="num">78,080</td><td class="num">0.12</td><td class="num">64 of 64</td><td class="num">3.32</td></tr></tbody></table></div>
+  <p class="small">Course machine, 300 steps each, the same random seed. One run per row, so small differences are noise.</p>
+  <ul>
+   <li><b>Rank 2 is enough.</b> Training 19,520 numbers, 2.4% of the model, got all 64 actions right, like full fine-tuning with 800,000. Rank 1 already got 57.</li>
+   <li><b>More rank helps the loss a little and then stops:</b> rank 16 (0.12) is nearly full fine-tuning (0.11).</li>
+   <li><b>Where you put it matters:</b> rank 8 on only q and v, the paper’s usual choice, trained 16,384 numbers but learned less (58 of 64) than rank 2 on every matrix.</li>
+   <li><b>Every method forgot Shakespeare.</b> The loss on the plays rose from 1.52 to between 2.75 and 3.32. Section 6 is about that.</li>
+  </ul>
+  <p>The page’s lab uses the rank-4 adapter: 39,040 numbers in a 158 KB file. It learned the rules, but it is not careful: asked about one part, it named that same part in only 25 of 48 answers, often switching to another. A tiny model trained for 300 steps learns the form and the facts before it learns to listen.</p>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>5 · Try it: turn the adapter up and down</h2>
+
+  <p>Lesson 32’s model and the rank-4 adapter, both in your browser. The strength multiplies the adapter’s change: 0 is the original model, 1 is the trained adapter. Changing it re-merges every adapted matrix, W = W₀ + strength · (α / r) · BA, then the model writes greedily.</p>
+  <div class="btns" id="lprompt" role="group" aria-label="Prompt"><button data-p="0" aria-pressed="true">Drone question</button><button data-p="1" aria-pressed="false">Another part</button><button data-p="2" aria-pressed="false">Shakespeare: ROMEO</button></div>
+  <div class="btns" id="lstr" role="group" aria-label="Adapter strength"><button data-s="0" aria-pressed="false">0</button><button data-s="0.25" aria-pressed="false">0.25</button><button data-s="0.5" aria-pressed="false">0.5</button><button data-s="0.75" aria-pressed="false">0.75</button><button data-s="1" aria-pressed="true">1</button></div>
+  <p class="btns"><button type="button" class="am-btn pri" id="lgo" disabled>Loading the model…</button></p>
+  <pre id="lout" style="white-space:pre-wrap;min-height:7em;font:13px/1.5 var(--f-mono)"></pre>
+  <div class="res" id="lres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Write the drone question at strength 0, then at 1. Same model file, one small add-on.</li>
+   <li>Try 0.5 and 0.75: the drone words arrive before the rules do.</li>
+   <li>Pick ROMEO at strength 1. The model has forgotten how to be Shakespeare; at 0 it remembers everything.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="forget">
+ <div class="wrap">
+  <h2>6 · Forgetting, and two ways to avoid it</h2>
+
+  <p>Training only on drone talk taught every version that drone talk is all there is. That is <a href="../../glossary/#catastrophic-forgetting">catastrophic forgetting</a>: learning a new job overwrites the old one. LoRA does not stop it by itself here: the adapted model forgot as much as the fully fine-tuned one.</p>
+  <p>But LoRA gives you a way out that full fine-tuning does not: the original weights are still there. Switch the adapter off and you have the original model back exactly, Shakespeare loss 1.52. One base model can carry many adapters, one per job, each loaded only when needed.</p>
+  <p>The second way works for both: <b>mix some old text back in.</b> We repeated two runs with a quarter of each batch taken from the plays:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>method</th><th>drone loss</th><th>right action</th><th>Shakespeare loss</th></tr></thead><tbody>
+   <tr><td>LoRA rank 4, drone text only</td><td class="num">0.13</td><td class="num">64 of 64</td><td class="num">3.14</td></tr>
+   <tr><td>LoRA rank 4, a quarter Shakespeare</td><td class="num">0.17</td><td class="num">64 of 64</td><td class="num">1.66</td></tr>
+   <tr><td>full fine-tuning, a quarter Shakespeare</td><td class="num">0.13</td><td class="num">64 of 64</td><td class="num">1.59</td></tr>
+  </tbody></table></div>
+  <p>With the old text mixed in, both still learned all 64 actions and kept nearly all of Shakespeare. Real fine-tuning recipes do the same with general instructions and chat data, so a model trained for one job does not lose its manners everywhere else.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="qlora">
+ <div class="wrap">
+  <h2>7 · QLoRA: the same adapter on a 4-bit base</h2>
+
+  <p>With LoRA the frozen base still takes most of the memory. <a href="../../glossary/#qlora">QLoRA</a> stores that frozen base in 4 bits per weight (Lesson 28’s <a href="../../glossary/#quantisation">quantisation</a>) and trains a LoRA adapter on top in full precision. The gradients flow through the 4-bit weights into the adapter; the base is never updated, so its rounding never builds up.</p>
+  <h3>Worked example: one group of four in 4 bits</h3>
+  <p>4 bits give 16 whole numbers, −8 to 7. Take the weights 0.7, −0.35, 0.1, 0 sharing one scale: the largest size, 0.7, divided by 7, so the scale is 0.1. Divide each by 0.1 and round: 7, −3.5 → −4, 1, 0. Multiply back: 0.7, −0.4, 0.1, 0. Only −0.35 moved, by half a step. Real schemes give each group of weights its own scale; ours uses groups of 32.</p>
+  <ul>
+   <li><b>Our base in 4 bits</b> barely changed: drone loss 2.33 against 2.32, Shakespeare 1.52 against 1.52.</li>
+   <li><b>QLoRA learned as well as LoRA:</b> rank 8 on the 4-bit base reached drone loss 0.12, against 0.12 on the full-precision base, and all 64 actions.</li>
+  </ul>
+  <p>The QLoRA paper adds three refinements that our simple version leaves out: a 4-bit number format shaped for weights that follow a bell curve (4-bit NormalFloat), quantising the scales themselves (double quantisation), and paging optimiser memory out when it runs short. With them it fine-tuned a 65-billion-weight model on a single 48 GB GPU while keeping the task results of 16-bit fine-tuning.</p>
+
+ </div>
+</section>
+<section class="band" id="papers">
+ <div class="wrap">
+  <h2>8 · What the two papers found</h2>
+
+  <ul>
+   <li><b>LoRA (Hu and others, 2021):</b> on GPT-3 with 175 billion weights, LoRA cut the trainable weights about 10,000 times and the GPU memory about 3 times against full fine-tuning with Adam, and matched or beat it on quality. A rank of one or two was enough there. Most of its experiments adapted only the attention’s query and value matrices, and merging means no extra time at run time.</li>
+   <li><b>QLoRA (Dettmers and others, 2023):</b> back-propagate through a frozen 4-bit model into LoRA adapters; a 65-billion model on one 48 GB GPU, with 16-bit fine-tuning’s task results.</li>
+  </ul>
+  <p>Our small run agrees on low rank, and adds a caution the abstracts do not dwell on: on a narrow task, an adapter can still erase old skills, so test what the model should still do, not only the new job.</p>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>9 · Edge corner: one base, many adapters</h2>
+
+  <ul>
+   <li><b>Files:</b> the lab’s rank-4 adapter is 158 KB in 32-bit numbers; the model it adapts is 828 KB in 8-bit. A board can keep one base and a folder of adapters, one per job or per user.</li>
+   <li><b>Switching:</b> in the lab’s JavaScript on the course machine (Node.js 22), merging all 28 adapted matrices took about 2 ms after the first time, and preparing BA once when the adapter loads took 8 to 34 ms over five runs.</li>
+   <li><b>No merging at all:</b> llama.cpp can apply LoRA adapters while it runs, with <code>--lora</code> for an adapter file or <code>--lora-scaled</code> with a strength, like the lab’s.</li>
+   <li><b>Training time:</b> on this tiny model every method took about the same time per step, 0.17 to 0.21 s on the course machine’s four CPU cores, because the frozen model still runs forwards and backwards. LoRA saves memory and storage first; time savings come on big models, where the optimiser and gradients for every weight are the bottleneck.</li>
+   <li><b>Memory, counted:</b> gradients plus AdamW’s two averages need 12 bytes per trained number in 32-bit. Full fine-tuning of Qwen3-0.6B: about 7.2 GB of that; rank-8 LoRA: about 61 MB. A small board can serve an adapter; training one at this size is still a job for a desktop GPU.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>10 · Where adapters are used</h2>
+
+  <div class="cards">
+   <div class="card"><h3>One model, many jobs</h3><p>A company keeps one base model and an adapter each for support replies, report summaries and code review, loading the one a request needs.</p></div>
+   <div class="card"><h3>Your own data, offline</h3><p>Maintenance logs or manuals that may not leave the building train an adapter on a local machine; the base model and the data never go online.</p></div>
+   <div class="card"><h3>Style and format</h3><p>An adapter teaches a model a house style or a fixed report layout more firmly than a prompt can, and Lesson 33’s grammar still checks the result.</p></div>
+   <div class="card"><h3>Images too</h3><p>The same trick adapts image generators to one style or subject; Lesson 38 meets the diffusion models it is used on.</p></div>
+  </div>
+
+ </div>
+</section>
+<section class="band plane" id="further">
+ <div class="wrap"><details class="gf"><summary><span class="gf-k">Go further · optional</span><h2>Is the change really low rank?</h2></summary>
+  <p>We looked at what full fine-tuning actually changed. For each matrix we split the change into its directions, largest first (the singular value decomposition), and asked how much of the change the top few directions hold. The top 4 held only 14% to 50% depending on the matrix, so full fine-tuning’s change is not low rank: it moved weights in many directions at once.</p>
+  <p>Yet rank 2 did the task as well. So most of what full fine-tuning changed was not needed for the task; much of it is the optimiser wandering. LoRA forbids that wandering, which is also why it can be a little worse on hard tasks that really need many directions.</p>
+</details></div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now do it yourself. The notebook builds low-rank tables, trains a LoRA adapter from scratch with gradients written by hand, merges the course’s adapter into Lesson 32’s model at any strength, squeezes the base into 4 bits, and, in PyTorch, trains an adapter of your own.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-34-lora.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-34-lora.ipynb">Open in Colab</a></p>
+  <p class="small">The NumPy parts run in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. Section 5, training your own adapter, needs PyTorch, so run that one in Colab or on your own computer. Colab fetches the data files once. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-34-lora.ipynb"><code>lesson-34-lora.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-34-lora.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-34-lora.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Next, Lesson 35: run open models on your own machine with llama.cpp: the GGUF file format, quantised weights and the key-value cache. See where this lesson leads on the <a href="../../concept-map/#lora">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-raschka">Raschka, Build a Large Language Model (From Scratch)</a>, Appendix E, Parameter-efficient Finetuning with LoRA, and chapters 6 and 7 on fine-tuning for classification and for following instructions; <a href="../../sources/#src-llmeh">Labonne and Iusztin, LLM Engineer’s Handbook</a>, chapter 5, on supervised fine-tuning. The papers: <a href="https://arxiv.org/abs/2106.09685">LoRA</a> (2021) and <a href="https://arxiv.org/abs/2305.14314">QLoRA</a> (2023). The open library most people use is Hugging Face <a href="https://github.com/huggingface/peft">PEFT</a> (Apache-2.0 licence).</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#lora">LoRA</a> · <a href="../../glossary/#qlora">QLoRA</a> · <a href="../../glossary/#matrix-rank">rank</a> · <a href="../../glossary/#catastrophic-forgetting">catastrophic forgetting</a> · <a href="../../glossary/#quantisation">quantisation</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 34 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../33-llm-engineering/"><small>Before this</small><b>Lesson 33 · LLM engineering</b><span>Prompts, structured output, tool calls.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 35 · Local inference</b><span>llama.cpp, GGUF and the KV cache.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 6, Lesson 34</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-34-lora.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=22"></script>
+<script>
+AM.quiz({"q1": [["A column of 5 numbers times a row of 6. How many numbers do you store, and what is the rank?", ["30 numbers, rank 5", "11 numbers, rank 1", "11 numbers, rank 6", "30 numbers, rank 1"], 1, "You keep the column and the row, 5 + 6 = 11 numbers, and every row of the result points the same way: rank 1.", ["30 is the size of the table you build, not what you store.", null, "One column and one row give rank 1.", "You never store all 30."]], ["A rank-4 adapter on a 256 × 256 matrix holds how many numbers?", ["65,536", "4,096", "1,024", "2,048"], 3, "4 × (256 + 256) = 2,048, against 65,536 for the whole table.", ["That is the whole matrix.", "That is 16 × 256.", "That is 4 × 256, only one of the two tables.", null]]], "q2": [["After drone-only training, how do you get the original Shakespeare model back with LoRA?", ["Switch the adapter off", "Retrain on Shakespeare for a while", "Raise the temperature to 2", "Train a second adapter on Shakespeare"], 0, "The base weights were never changed, so removing the adapter gives the original exactly.", [null, "No training is needed: the base is untouched.", "Temperature does not undo training.", "Possible, but switching off is exact and free."]], ["What kept the old skill while learning the new one, in our runs?", ["Using a larger rank", "Training for fewer steps", "Mixing old text into each batch", "Using a 4-bit base"], 2, "With a quarter of each batch from the plays, Shakespeare loss stayed near where it started and all 64 actions were still learned.", ["Rank 16 forgot as much as rank 4.", "Even 300 steps was enough to forget.", null, "QLoRA forgot just as much."]]], "final": [["What does LoRA train?", ["Every weight, more slowly", "Two small tables beside each frozen weight", "Only the first and last layers of the model", "The tokenizer"], 1, "Each adapted matrix gets A and B; the original weights stay frozen.", ["That is full fine-tuning.", null, "LoRA usually touches every block.", "The tokenizer stays the same."]], ["Why does B start at zero?", ["So the first step is exactly the original model", "To save memory during training", "Because zero rounds well to 4 bits", "So the adapter can never grow large"], 0, "BA is then zero, so training begins from what the model already knows.", [null, "Zeros take the same memory.", "Quantisation is unrelated.", "B grows during training."]], ["In our runs, which was the smallest rank that got all 64 actions right?", ["Rank 1", "Only full fine-tuning did", "Rank 8", "Rank 2"], 3, "Rank 2, with 19,520 numbers, matched full fine-tuning; rank 1 got 57.", ["Close: rank 1 got 57 of 64.", "Every rank from 2 up did as well.", "Rank 8 did too, but rank 2 already had.", null]], ["After merging W = W₀ + (α / r)BA, how fast is the adapted model?", ["Slower by the size of the adapter", "Faster than the original", "As fast as the original", "It depends on the rank r chosen during training"], 2, "The merged matrix has the same shape as W₀, so the work per token is the same.", ["Merging removes the adapter’s extra step.", "It does the same work, no less.", null, "After merging the rank no longer matters."]], ["What does QLoRA store in 4 bits?", ["The frozen base model", "The adapter", "The training text", "Only the gradients, to save memory while training"], 0, "The base is frozen in 4 bits; the adapter trains in full precision on top.", [null, "The adapter stays in full precision.", "Text is not quantised.", "Gradients flow to the adapter in full precision."]], ["Our rank-8 adapter on only q and v trained 16,384 numbers and got 58 of 64. What does that show?", ["q and v cannot learn anything", "Rank 8 is always worse than rank 2", "Where the adapter goes matters, not only its size", "The run was broken"], 2, "Rank 2 on every matrix used a similar budget and learned all 64; on this task the feed-forward matrices helped.", ["It learned 58 of 64.", "Rank 8 on every matrix got all 64.", null, "Its loss fell normally."]], ["On this tiny model, what did LoRA save during training?", ["Time per step, by half", "The forward pass through the frozen model", "Nothing at all", "Memory for gradients and the optimiser"], 3, "Every method took about the same time per step; what shrank was the memory for gradients and AdamW’s averages.", ["Times were about equal.", "The frozen model still runs forwards and backwards.", "Memory for 39,040 numbers instead of 800,000 is a real saving.", null]], ["Which open tool can apply a LoRA adapter at run time without merging?", ["A JSON schema passed in alongside the prompt", "llama.cpp, with its --lora option", "A chat template", "The tokenizer"], 1, "llama.cpp loads adapters with --lora, or --lora-scaled with a strength.", ["Schemas constrain output (Lesson 33).", null, "Templates lay out messages.", "Tokenizers do not hold adapters."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const LS=[['Frozen base','W₀ is the original 128 × 128 weight: 16,384 numbers. It is used, never changed.','y = W₀x'],
+ ['Squeeze','A (4 × 128) turns the 128 inputs into 4 numbers: 512 numbers in A.','h = Ax  (4 numbers)'],
+ ['Spread','B (128 × 4) turns those 4 back into 128 outputs: 512 numbers in B.','Bh  (128 numbers)'],
+ ['Scale and add','The adapter’s output is scaled by α / r and added to the frozen path.','y = W₀x + (α / r)·BAx'],
+ ['Start at zero','B starts at zero, so at step 0 the adapter adds nothing: the model is the original.','B = 0  →  y = W₀x'],
+ ['Train','Gradients reach only A and B: 1,024 numbers here instead of 16,384.','update A, B;  W₀ stays'],
+ ['Use','Merge once, W = W₀ + (α / r)BA, and run at full speed, or keep it apart to switch on and off.','W = W₀ + (α / r)·BA']];
+function lr(x,y,w,h,t,on,frozen){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" style="fill:${on?'var(--hot-soft)':'var(--bg2)'};stroke:${on?'var(--hot)':frozen?'var(--mute)':'var(--line)'};stroke-dasharray:${frozen?'4 3':'0'}"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" style="font:600 12px var(--f-body);fill:var(--ink)">${t}</text>`}
+function drawLora(st){let h='';const on=i=>i===st||(st===6&&(i===1||i===2||i===0))||(st===5&&(i===1||i===2));
+ h+=lr(10,60,22,150,'x',false,false);
+ h+=lr(70,30,140,110,'W₀ frozen',on(0)||st===3,true);
+ h+=lr(70,200,140,22,'A  4 × 128',on(1),false);
+ h+=lr(240,150,22,120,'B',on(2),false);
+ h+=`<circle cx="330" cy="135" r="16" style="fill:${st===3?'var(--hot-soft)':'var(--bg2)'};stroke:var(--line)"/><text x="330" y="140" text-anchor="middle" style="font:700 16px var(--f-body);fill:var(--ink)">+</text>`;
+ h+=lr(380,60,22,150,'y',st===3||st===6,false);
+ const L=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" style="stroke:var(--mute);stroke-width:1.5"/>`;
+ h+=L(32,85,70,85)+L(32,211,70,211)+L(210,85,314,128)+L(210,211,240,211)+L(262,180,314,142)+L(346,135,380,135);
+ h+=`<text x="270" y="170" style="font:12px var(--f-body);fill:var(--mute)">× α / r</text>`;
+ if(st===4)h+=`<text x="270" y="290" style="font:600 12px var(--f-body);fill:var(--hot)">B = 0 at the start</text>`;
+ if(st===5)h+=`<text x="70" y="290" style="font:600 12px var(--f-body);fill:var(--hot)">only A and B learn: 1,024 numbers</text>`;
+ h+=`<text x="70" y="20" style="font:12px var(--f-body);fill:var(--mute)">dashed: frozen · solid: trains</text>`;return h}
+AM.stepper('lorasteps',{steps:LS,draw:drawLora});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+// Tiny character model in plain JavaScript: pre-norm RMSNorm, RoPE, SwiGLU, tied embedding, with a key-value cache.
+const CLM={};
+CLM.load=async function(url){
+ const buf=await (await fetch(url)).arrayBuffer(),dv=new DataView(buf);
+ const hl=dv.getUint32(4,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,hl))),base=8+hl,W={};
+ for(const t of H.tensors){const n=t.shape.reduce((a,b)=>a*b,1);
+  if(t.f!==undefined){W[t.name]=new Float32Array(buf.slice(base+t.f,base+t.f+4*n));continue}
+  const q=new Int8Array(buf,base+t.q,n),s=new Float32Array(buf.slice(base+t.s,base+t.s+4*t.shape[0])),w=new Float32Array(n),c=t.shape[1];
+  for(let r=0;r<t.shape[0];r++){const sc=s[r];for(let j=0;j<c;j++)w[r*c+j]=q[r*c+j]*sc}W[t.name]=w}
+ const m={cfg:H.cfg,chars:H.chars,W,bytes:buf.byteLength};m.stoi={};[...H.chars].forEach((c,i)=>m.stoi[c]=i);
+ const hd=H.cfg.d/H.cfg.h;m.inv=new Float32Array(hd/2);for(let i=0;i<hd/2;i++)m.inv[i]=Math.pow(10000,-2*i/hd);
+ CLM.reset(m);return m};
+CLM.reset=function(m){const {d,layers,ctx}=m.cfg;m.K=[];m.V=[];for(let l=0;l<layers;l++){m.K.push(new Float32Array(ctx*d));m.V.push(new Float32Array(ctx*d))}m.pos=0};
+function mv(W,x,rows,cols,out){for(let r=0;r<rows;r++){let s=0;const o=r*cols;for(let j=0;j<cols;j++)s+=W[o+j]*x[j];out[r]=s}return out}
+function rms(x,w){let s=0;for(const v of x)s+=v*v;const k=1/Math.sqrt(s/x.length+1e-5),o=new Float32Array(x.length);for(let i=0;i<x.length;i++)o[i]=x[i]*k*w[i];return o}
+function ropeAt(v,p,m){const hd=m.cfg.d/m.cfg.h;for(let h=0;h<m.cfg.h;h++)for(let i=0;i<hd/2;i++){const a=p*m.inv[i],c=Math.cos(a),s=Math.sin(a),j=h*hd+2*i,x1=v[j],x2=v[j+1];v[j]=x1*c-x2*s;v[j+1]=x1*s+x2*c}}
+// feed one token at the next position; returns the logits for the token after it
+CLM.step=function(m,tok){const {d,h,ff,layers}=m.cfg,W=m.W,p=m.pos,hd=d/h;let x=W['emb.weight'].slice(tok*d,tok*d+d);
+ const q=new Float32Array(d),k=new Float32Array(d),v=new Float32Array(d),y=new Float32Array(d),t=new Float32Array(d),g=new Float32Array(ff),u=new Float32Array(ff),sc=new Float32Array(p+1);
+ for(let l=0;l<layers;l++){const P='blocks.'+l+'.';let a=rms(x,W[P+'n1.w']);
+  mv(W[P+'q.weight'],a,d,d,q);mv(W[P+'k.weight'],a,d,d,k);mv(W[P+'v.weight'],a,d,d,v);ropeAt(q,p,m);ropeAt(k,p,m);
+  m.K[l].set(k,p*d);m.V[l].set(v,p*d);
+  for(let hh=0;hh<h;hh++){const o=hh*hd;let mx=-1e30;
+   for(let s=0;s<=p;s++){let z=0;for(let j=0;j<hd;j++)z+=q[o+j]*m.K[l][s*d+o+j];z/=Math.sqrt(hd);sc[s]=z;if(z>mx)mx=z}
+   let tot=0;for(let s=0;s<=p;s++){sc[s]=Math.exp(sc[s]-mx);tot+=sc[s]}
+   for(let j=0;j<hd;j++){let acc=0;for(let s=0;s<=p;s++)acc+=sc[s]*m.V[l][s*d+o+j];y[o+j]=acc/tot}}
+  mv(W[P+'o.weight'],y,d,d,t);for(let i=0;i<d;i++)x[i]+=t[i];
+  const b=rms(x,W[P+'n2.w']);mv(W[P+'gate.weight'],b,ff,d,g);mv(W[P+'up.weight'],b,ff,d,u);
+  for(let i=0;i<ff;i++)g[i]=g[i]/(1+Math.exp(-g[i]))*u[i];mv(W[P+'down.weight'],g,d,ff,t);for(let i=0;i<d;i++)x[i]+=t[i]}
+ const z=rms(x,W['norm.w']),V=m.chars.length,lg=new Float32Array(V);mv(W['emb.weight'],z,V,d,lg);m.pos++;return lg};
+// run a whole prompt through (keeping at most the last ctx-32 characters), return the last logits
+CLM.prime=function(m,text){CLM.reset(m);const ids=[...text].map(c=>m.stoi[c]).filter(i=>i!==undefined).slice(-(m.cfg.ctx-32));let lg=null;for(const i of ids)lg=CLM.step(m,i);return {lg,used:ids.length}};
+if(typeof module!=='undefined')module.exports=CLM;
+
+// LoRA in the browser: keep the base weights, and on demand set W = W0 + strength * scale * B A
+const LORA={};
+LORA.load=async function(m,buf){const dv=new DataView(buf),hl=dv.getUint32(4,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,hl))),base=8+hl;
+ const ad={r:H.r,scale:H.scale,t:[]};
+ for(const t of H.targets){const [l,n]=t.name.split('.'),key='blocks.'+l+'.'+n+'.weight';
+  const A=new Float32Array(buf.slice(base+t.A[0],base+t.A[0]+4*t.A[1]*t.A[2])),B=new Float32Array(buf.slice(base+t.B[0],base+t.B[0]+4*t.B[1]*t.B[2]));
+  const BA=new Float32Array(t.B[1]*t.A[2]);            // out x in, computed once
+  for(let i=0;i<t.B[1];i++)for(let k=0;k<H.r;k++){const b=B[i*H.r+k];if(!b)continue;for(let j=0;j<t.A[2];j++)BA[i*t.A[2]+j]+=b*A[k*t.A[2]+j]}
+  ad.t.push({key,BA,W0:m.W[key].slice()})}
+ ad.params=H.targets.reduce((s,t)=>s+t.A[1]*t.A[2]+t.B[1]*t.B[2],0);return ad};
+LORA.apply=function(m,ad,strength){for(const t of ad.t){const W=m.W[t.key],k=strength*ad.scale;for(let i=0;i<W.length;i++)W[i]=t.W0[i]+k*t.BA[i]}};
+if(typeof module!=='undefined')module.exports=LORA;
+
+const PR=["PILOT:\nIs motor two safe to fly?\n\nMECHANIC:\n","PILOT:\nGood morning. Can you check the rear left prop for me?\n\nMECHANIC:\n","ROMEO:\n"];
+let LM=null,AD=null,pi=0,str=1,busy=false;
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function seg(id,attr,set){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{set(b.dataset[attr]);document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));write()})}
+async function write(){if(busy||!LM)return;busy=true;$('lgo').disabled=true;const p=PR[pi];
+ const t0=performance.now();LORA.apply(LM,AD,str);const ms=performance.now()-t0;
+ $('lout').innerHTML=esc(p)+'<b>…</b>';await new Promise(r=>setTimeout(r,0));
+ let lg=CLM.prime(LM,p).lg,out='';
+ for(let i=0;i<110;i++){let bi=0;for(let j=1;j<lg.length;j++)if(lg[j]>lg[bi])bi=j;out+=LM.chars[bi];
+  lg=LM.pos>=LM.cfg.ctx?CLM.prime(LM,p+out).lg:CLM.step(LM,bi)}
+ $('lout').innerHTML=esc(p)+'<b style="color:var(--hot)">'+esc(out)+'</b>';
+ $('lres').innerHTML=`<div><span>Adapter strength</span><b class="num">${str}</b></div><div><span>Adapter numbers</span><b class="num">${AD.params.toLocaleString('en')}</b></div><div><span>Merge took</span><b class="num">${ms.toFixed(1)} ms</b></div>`;
+ busy=false;$('lgo').disabled=false}
+seg('lprompt','p',v=>pi=+v);seg('lstr','s',v=>str=+v);$('lgo').onclick=write;
+Promise.all([CLM.load('../32-llm/charlm.bin'),fetch('adapter_r4.bin').then(r=>{if(!r.ok)throw new Error('adapter '+r.status);return r.arrayBuffer()})])
+ .then(async([m,b])=>{LM=m;AD=await LORA.load(m,b);$('lgo').disabled=false;$('lgo').textContent='Write';write()})
+ .catch(e=>{$('lgo').textContent='The model did not load';$('lout').textContent='A weight file could not be read ('+(e&&e.message||e)+'). Reload the page to try again.'});
+
+}
+</script>
+</body>
+</html>

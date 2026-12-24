@@ -364,6 +364,21 @@
   ]
  },
  {
+  "id": "catastrophic-forgetting",
+  "name": "Catastrophic forgetting",
+  "also": "forgetting",
+  "defn": "Losing an old skill while training on a new task, because the same weights are pushed to serve only the new data.",
+  "phys": "Trained only on drone dialogue, the Shakespeare model’s loss on the plays went from 1.52 to 3.14; with a quarter of each batch from the plays it stayed at 1.66.",
+  "first": [
+   "../lessons/34-lora/#forget",
+   "Lesson 34 · 6 Forgetting"
+  ],
+  "rel": [
+   "lora",
+   "qlora"
+  ]
+ },
+ {
   "id": "causal-mask",
   "name": "Causal mask",
   "also": "look-ahead mask",
@@ -1682,6 +1697,22 @@
   ]
  },
  {
+  "id": "lora",
+  "name": "LoRA",
+  "also": "low-rank adaptation, adapter",
+  "defn": "Fine-tuning that freezes a model’s weights and trains, beside each chosen weight matrix, two small tables B and A whose product is a low-rank change: y = W₀x + (α / r)·BAx. The change can be merged into the weight or kept apart and switched off.",
+  "phys": "Lesson 32’s model learned drone-maintenance answers with a rank-2 adapter of 19,520 numbers, 2.4% of its weights; switched off, the original came back exactly.",
+  "first": [
+   "../lessons/34-lora/#lora",
+   "Lesson 34 · 3 How LoRA works"
+  ],
+  "rel": [
+   "qlora",
+   "matrix-rank",
+   "catastrophic-forgetting"
+  ]
+ },
+ {
   "id": "loss",
   "name": "Loss",
   "also": "loss function, cost, error",
@@ -1756,6 +1787,21 @@
   "rel": [
    "matrix-vector-product",
    "shape"
+  ]
+ },
+ {
+  "id": "matrix-rank",
+  "name": "Rank (of a matrix)",
+  "also": "matrix rank, low rank",
+  "defn": "The number of independent directions in a matrix’s rows. A column times a row has rank 1; a sum of r such products has rank at most r, and needs only r × (rows + columns) numbers.",
+  "phys": "A 128 × 128 change at rank 4 needs 1,024 numbers instead of 16,384.",
+  "first": [
+   "../lessons/34-lora/#lowrank",
+   "Lesson 34 · 2 Low rank"
+  ],
+  "rel": [
+   "lora",
+   "matrix"
   ]
  },
  {
@@ -2302,6 +2348,21 @@
   "rel": [
    "tensor",
    "autograd"
+  ]
+ },
+ {
+  "id": "qlora",
+  "name": "QLoRA",
+  "also": "quantised LoRA",
+  "defn": "LoRA trained on top of a base model stored in 4 bits per weight. The base stays frozen and quantised; gradients flow through it into a full-precision adapter.",
+  "phys": "On the course model, rank 8 on a 4-bit base reached drone loss 0.12, against 0.12 on the full-precision base. The paper fine-tuned a 65-billion model on one 48 GB GPU.",
+  "first": [
+   "../lessons/34-lora/#qlora",
+   "Lesson 34 · 7 QLoRA"
+  ],
+  "rel": [
+   "lora",
+   "quantisation"
   ]
  },
  {
