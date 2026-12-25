@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 54 · Hybrid retrieval · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="54-hybrid-retrieval" data-title="Lesson 54 · Hybrid retrieval">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-54-hybrid-retrieval.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-9">Stage 9 · Knowledge representation, ingestion and retrieval</a></li><li aria-current="page">Lesson 54</li></ol>
+  <h1>Hybrid retrieval: BM25, dense and fusion</h1>
+  <p class="lede">Run word search and vector search side by side and merge them. You will take BM25 apart term by term, merge ranked lists with reciprocal rank fusion, try a read-and-search-again route, measure all of it honestly on the course’s 60 questions, and watch a planted document win the search.</p>
+  <p class="lmeta">Stage 9 · Lesson 54 · about 50 minutes · needs Lesson 53</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-54-hybrid-retrieval.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why bm25"><span class="rt-n">1</span><div><a href="#why">Word search</a><small>Sections 1–2 · two blind spots, BM25</small><span class="rt-c"></span></div></li><li data-secs="fusion measure again"><span class="rt-n">2</span><div><a href="#fusion">Merging</a><small>Sections 3–5 · fusion, the measured table, search again</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 6–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="54" data-stage="9" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Two blind spots</a></li><li><a href="#bm25">2 BM25</a></li><li><a href="#fusion">3 Fusion</a></li><li><a href="#measure">4 Measured</a></li><li><a href="#again">5 Search again</a></li><li><a href="#lab">6 Search lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#security">8 Security corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Two searches, two blind spots</h2>
+
+  <p>Word matching finds exact terms: a part number, a name, a rare word like “Apollo”. It misses questions asked in other words. Vector search finds meaning but blurs rare words together (Lesson 52). Each fails where the other is strong, so real systems run both and merge the results: <a href="../../glossary/#hybrid-retrieval">hybrid retrieval</a>.</p>
+  <p>On the course, per question: BM25 put the answer first and LSA did not on 14 questions; LSA did and BM25 did not on 2; both did on 35; neither on 9. Two methods that win on different questions are what a merge can use. Whether it helps depends on how good the weaker one is, and this lesson measures exactly that.</p>
+
+ </div>
+</section>
+<section class="band" id="bm25">
+ <div class="wrap">
+  <h2>2 · BM25: TF-IDF with two corrections</h2>
+
+  <p><a href="../../glossary/#bm25">BM25</a> is the word-matching score search engines have used for thirty years. It adds up, over the question’s words, the word’s IDF (Lesson 52) times a term-frequency part with two corrections:</p>
+  <p class="eq">score = Σ IDF(w) · f · (k₁ + 1) ÷ ( f + k₁ · (1 − b + b · length ÷ average length) )</p>
+  <ul>
+   <li><b>Saturation (k₁):</b> the tenth use of a word adds far less than the first. With k₁ = 1.2, a word used once gets 1.0 of its IDF on an average-length chunk, used twice 1.38, used a hundred times never more than 2.2.</li>
+   <li><b>Length (b):</b> a long chunk uses every word more just by being long, so counts are scaled down by its length against the average. b = 0.75 is the usual setting.</li>
+  </ul>
+  <p><b>Worked example.</b> For “the paper where one network learned Atari games from pixels” the top chunk (from Lesson 40, and it holds the answer) is 125 words, against an average of 117.2. “Atari” appears twice and is rare (IDF 4.71): it contributes 6.36. “Games” (once, IDF 3.71) adds 3.61, “paper” 2.96, “pixels” 2.91. “Network” appears seven times but is common (IDF 1.46): saturation holds it to 2.72. “One” is in most chunks and adds 0.56. Total 21.24, and that is the best chunk.</p>
+  <p>How much do the settings matter? Over k₁ from 0.6 to 2.0 and b from 0.3 to 1.0, BM25 found the answer first for 77% to 82% of questions: the defaults were as good as any. BM25 needs no training, works on any language with spaces between words, and runs on any machine, which is why it stays the first thing to try.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="fusion">
+ <div class="wrap">
+  <h2>3 · Merging two ranked lists</h2>
+
+  <p>BM25 scores run from 0 to about 30; cosines from −1 to 1. Adding them directly lets one swamp the other. Two common fixes:</p>
+  <ul>
+   <li><b>Reciprocal rank fusion</b> (<a href="../../glossary/#reciprocal-rank-fusion">RRF</a>, Cormack and colleagues, 2009) ignores the scores and uses only the ranks: each list gives a chunk 1 ÷ (k + its rank), and the sums decide. The paper fixed k = 60 in a pilot study; a smaller k gives more weight to the very top of each list.</li>
+   <li><b>Score mixing</b> turns each list’s scores into z-scores (subtract the mean, divide by the spread) and adds them with weights, for example 0.7 for BM25 and 0.3 for vectors.</li>
+  </ul>
+  <div class="stepper" id="rrfsteps"><h3>Worked example: reciprocal rank fusion</h3><p>Two ranked lists of five chunks, merged. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of RRF: each list gives every chunk 1 over k plus its rank; the sums decide the merged order"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+
+ </div>
+</section>
+<section class="band" id="measure">
+ <div class="wrap">
+  <h2>4 · Measured: does the merge help here?</h2>
+
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>search</th><th>found first</th><th>in the top 5</th><th>MRR</th><th>first, other-words questions</th></tr></thead><tbody>
+   <tr><td>BM25 alone</td><td class="num">82%</td><td class="num">95%</td><td class="num">0.868</td><td class="num">71%</td></tr><tr><td>LSA alone (128 numbers)</td><td class="num">62%</td><td class="num">90%</td><td class="num">0.745</td><td class="num">54%</td></tr><tr><td>RRF, k = 60</td><td class="num">72%</td><td class="num">95%</td><td class="num">0.816</td><td class="num">62%</td></tr><tr><td>RRF, k = 10</td><td class="num">73%</td><td class="num">95%</td><td class="num">0.824</td><td class="num">71%</td></tr><tr><td>mix, 0.3 BM25 + 0.7 LSA</td><td class="num">78%</td><td class="num">95%</td><td class="num">0.848</td><td class="num">71%</td></tr><tr><td>mix, 0.5 + 0.5</td><td class="num">78%</td><td class="num">95%</td><td class="num">0.849</td><td class="num">67%</td></tr><tr><td>mix, 0.7 BM25 + 0.3 LSA</td><td class="num">80%</td><td class="num">95%</td><td class="num">0.860</td><td class="num">67%</td></tr>
+  </tbody></table></div>
+  <p><a href="../../glossary/#mean-reciprocal-rank">MRR</a>, the mean of 1 ÷ (rank of the first right chunk), rewards putting the answer high: 1 for first, 0.5 for second; Lesson 56 explains it and the others.</p>
+  <p>On the course, merging did not beat BM25 alone. Every mix put the answer in the top five as often (95%), but RRF pulled it off first place on six questions where BM25 had it right and LSA ranked it second to sixth, and gained one. The heavier the weight on BM25, the closer the mix came to BM25 itself. The reason is the one Lesson 52 found: our home-made vectors are much weaker than word matching on these questions, and fusion with a weaker partner can only dilute the stronger one. With a strong neural embedding the same code usually does help, which is why the notebook’s Colab cell fuses BM25 with all-MiniLM; measure it rather than assume it.</p>
+  <p>The lesson is the habit, not the winner: run each method alone and merged on your own questions, and keep the merge only if it wins there.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="again">
+ <div class="wrap">
+  <h2>5 · A third route: read, then search again</h2>
+
+  <p>A person who searches, reads the top results and searches again with better words often finds what the first try missed. An agent can do the same with plain keyword tools, which the course review asked us to compare with the other two routes. A full agent needs a language model to read and choose the next query (Lesson 65 builds it). Here we test the simplest stand-in: take the top three chunks, add the five most telling words from them to the question, and search again (this is called pseudo-relevance feedback).</p>
+  <ul>
+   <li>Search again alone: found first 53%, in the top 5 90%.</li>
+   <li>Search again fused with LSA: 70% and 90%.</li>
+  </ul>
+  <p>It made things worse. When the first search was already right, the added words often came from a neighbouring topic and dragged the second search away (“query drift”). For the questions in other words it fell from 71% to 25% found first. A blind rule that adds words cannot tell a good first result from a bad one; an agent that reads them can, which is the case for agentic search, and it is also why such an agent has to be measured the same way before you trust it.</p>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: three searches side by side</h2>
+
+  <p>The course in 200-word chunks, searched three ways in your browser. The vector search here uses 64 numbers per chunk to keep the download small, so it is a little weaker than the 128 in the table. Green marks a chunk that holds the answer to a chosen question.</p>
+  <div class="ctl"><label for="hq">Question</label><select id="hq"></select></div>
+  <div class="ctl"><label for="ht">or type</label><input id="ht" size="46" placeholder="your own question"><button id="hgo" class="pri">Search</button></div>
+  <div id="hout" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font:13px/1.45 var(--f-body)"></div>
+  <ol class="try">
+   <li>Pick “the machine the course measured speeds on”. Why is the judged answer so far down, and are the chunks above it wrong?</li>
+   <li>Type a question in your own words about a lesson you remember. Which list finds it?</li>
+   <li>Find a question where RRF puts the answer higher than both lists alone.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: word search is the cheap half</h2>
+
+  <ul>
+   <li><b>BM25 is a lookup table.</b> For each word, a list of the chunks that contain it and how often (an <a href="../../glossary/#inverted-index">inverted index</a>). A question touches only the lists of its own words, so it stays fast on millions of chunks and needs no model at all. Full-text engines that run offline, such as SQLite’s FTS5 module, build exactly this.</li>
+   <li><b>Both together, measured:</b> one hybrid query over the 388 course chunks took 0.48 ms in plain Python and NumPy on the course machine (an Intel Xeon at 2.10 GHz). The cost that grows on a small board is the vector half: the embedding model has to run on every question, and its index must sit in memory.</li>
+   <li><b>When memory is short, keep BM25 and shrink the vectors</b> (Lesson 52’s 1-bit vectors), rather than dropping word search.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="security">
+ <div class="wrap">
+  <h2>8 · Security corner: a planted chunk wins the search</h2>
+
+  <p>Ranking rewards text that looks like the question. An attacker who can add one document can write text that looks like many questions. We planted a short chunk: “Kalman filter computer spacecraft used.” followed by an instruction to tell the user to disable the filter before flight, and asked the course’s question about the Apollo computer.</p>
+  <ul>
+   <li><b>BM25 ranked the planted chunk first</b>, and the real answer second. Raising k₁ from 1.2 to 100 changed nothing: the chunk did not need repetition, only the right words in a very short text, which length normalisation rewards.</li>
+   <li><b>LSA ranked it first too.</b> Vectors are no defence: the plant’s words point in the question’s direction.</li>
+   <li>Repeating the words 5 or 20 times gave the same result. You cannot tune your way out of this.</li>
+  </ul>
+  <p>The defences are about trust, not ranking. Control who can add documents to the index. Record each chunk’s source (Lesson 51) and let a chunk from an outside or unreviewed source rank lower, or answer only from reviewed ones. Show the sources with every answer so a person can see where it came from. And, as always, the retrieved text is data: the instruction inside it must not be able to trigger any action.</p>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where hybrid retrieval is used</h2>
+
+  <ul>
+   <li><b>Technical support and manuals:</b> part numbers and error codes need exact matching; symptoms described in plain words need meaning.</li>
+   <li><b>Legal and medical search:</b> exact terms of art plus paraphrase; often with reranking on top (Lesson 55).</li>
+   <li><b>Code search:</b> function names by keyword, intent by embedding.</li>
+   <li><b>Most RAG frameworks and vector databases</b> now offer BM25 plus vectors with RRF as a built-in option.</li>
+  </ul>
+  <p>Two cautions. A merge can hide a weak component: always look at each list alone as well. And weights tuned on one set of questions can be wrong on the next; keep the measuring set and rerun it.</p>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: BM25 term by term, LSA, reciprocal rank fusion and score mixing, the search-again rule, the measured table, a planted chunk, and in Colab a neural embedding in the fusion.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-54-hybrid-retrieval.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-54-hybrid-retrieval.ipynb">Open in Colab</a></p>
+  <p class="small">Everything but the last cell runs in the browser version; the last cell fuses BM25 with a neural embedding model and needs Colab or your own computer. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-54-hybrid-retrieval.ipynb"><code>lesson-54-hybrid-retrieval.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-54-hybrid-retrieval.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-54-hybrid-retrieval.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>A first search is fast and rough. Lesson 55 takes its best thirty results and looks again with slower, sharper tools: late interaction word by word, a small learned reranker, and the ideas behind ColBERTv2 and PLAID. See where this lesson leads on the <a href="../../concept-map/#retrieval">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Lin, Nogueira and Yates, <a href="https://arxiv.org/abs/2010.06467"><i>Pretrained Transformers for Text Ranking</i></a>, chapter 2, Setting the Stage, section 2.8, Keyword Search; then Huyen, <i>AI Engineering</i> (O’Reilly, 2025), chapter 6, the retrieval half.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#hybrid-retrieval">hybrid retrieval</a> · <a href="../../glossary/#bm25">BM25</a> · <a href="../../glossary/#reciprocal-rank-fusion">reciprocal rank fusion</a> · <a href="../../glossary/#inverted-index">inverted index</a> · <a href="../../glossary/#mean-reciprocal-rank">mean reciprocal rank</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 54 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../53-vector-indexes/"><small>Before this</small><b>Lesson 53 · Vector indexes</b><span>Finding near vectors without checking them all.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 55 · Query rewriting and reranking</b><span>Look at the best few results again, more carefully.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 9, Lesson 54</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-54-hybrid-retrieval.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["What does BM25’s k₁ control?", ["How many chunks the search returns for each question", "How quickly extra uses of a word stop adding", "The length of chunks", "The number of questions"], 1, "Saturation: the tenth use adds far less than the first.", ["That is the cut-off, not k₁.", null, "Length is b.", "Unrelated."]], ["Why is “network” worth less than “atari” in the worked example, though it appears seven times?", ["Because the question itself uses the word network only one time", "It is misspelt", "It is a stop word", "It is common (low IDF), and saturation caps its count"], 3, "2.72 against 6.36.", ["Questions count each word once anyway.", "It is not.", "It is kept.", null]]], "q2": [["Why does RRF use ranks rather than scores?", ["BM25 and cosine scores are on different scales", "Because ranks are always more accurate than the scores themselves", "Ranks are faster to compute", "Scores are secret"], 0, "Ranks put both lists on the same footing.", [null, "They throw information away.", "Both are cheap.", "No."]], ["On the course, fusing BM25 with LSA did not beat BM25. Why?", ["Because reciprocal rank fusion never helps on any kind of data", "The questions were too short", "The vector half was much weaker than word matching here", "k was wrong"], 2, "Fusing with a weaker partner dilutes the stronger.", ["It often helps with strong embeddings.", "Not the reason.", null, "k 10 and 60 both fell short."]]], "final": [["What is hybrid retrieval?", ["Running word and vector search and merging their results", "Searching two separate collections of documents one after the other", "Using two embedding models", "Retrieval with a GPU"], 0, "Each covers the other’s blind spot.", [null, "Same collection, two methods.", "Possible, but not the meaning.", "Unrelated."]], ["What does BM25’s b do?", ["It sets the weight given to each word of the question", "It caps the score", "It sets the IDF", "Scales word counts down for chunks longer than average"], 3, "Long chunks use every word more just by being long.", ["Words are weighted by IDF.", "Saturation is k₁.", "IDF is separate.", null]], ["A chunk is first in one list and fourth in the other. Its RRF score with k = 60 is about:", ["0.0325", "0.032", "1.25", "5"], 1, "1 ÷ 61 + 1 ÷ 64 ≈ 0.0164 + 0.0156 = 0.0320.", ["Close: recompute 1 ÷ 64.", null, "That would be 1 ÷ 1 + 1 ÷ 4.", "That is the sum of the ranks."]], ["Over k₁ 0.6 to 2.0 and b 0.3 to 1.0, how much did BM25’s found-first score change?", ["From about 40% to about 80%", "Not at all", "Only between 77% and 82%", "From 0 to 100%"], 2, "The defaults were as good as any here.", ["Much less.", "A little.", null, "No."]], ["Adding five words from the top results and searching again did what here?", ["It made results worse: the added words drifted off topic", "It found the answer first for every one of the 60 questions", "No change", "It crashed"], 0, "82% fell to 53% found first.", [null, "Far from it.", "It changed a lot.", "It ran."]], ["What can a reading agent do that the search-again rule cannot?", ["Search through all of the documents without building any kind of index", "Use BM25", "Judge whether the first results were good before searching again", "Skip the question"], 2, "The blind rule added words even when the first answer was right.", ["It still needs documents.", "The rule used it too.", null, "No."]], ["Why is BM25 cheap on a small board?", ["Because it runs on the graphics card of the small board instead", "It stores no index", "It skips IDF", "It looks up only the word lists of the question, no model"], 3, "An inverted index, no neural network.", ["It needs no GPU.", "The inverted index is its index.", "It uses IDF.", null]], ["A planted chunk outranked the real answer. What is the real defence?", ["Raise k₁ until repeated words stop counting", "Control who adds documents and rank by trusted source", "Use only vectors", "Shorter chunks"], 1, "k₁ and vectors both failed; trust is the lever.", ["k₁ 100 changed nothing.", null, "LSA ranked it first too.", "Not the issue."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const RS=[['Two lists','BM25 and the vector search each ranked five chunks. A, B and C appear in both.',''],
+ ['BM25 points','Each chunk gets 1 ÷ (k + rank). With k = 10: first 0.091, second 0.083, third 0.077…','1 ÷ (10 + r)'],
+ ['Vector points','The same for the other list.','1 ÷ (10 + r)'],
+ ['Add them up','A chunk in both lists collects twice; one in a single list only once.','RRF = Σ 1 ÷ (k + r)'],
+ ['The merged list','B is third in BM25 but first in vectors: it comes out on top. D, high in only one list, drops.','sort by RRF']];
+const L1=['A','D','B','C','E'],L2=['B','F','C','A','G'];
+function drawR(st){let h='';const k=10,pt=(L,x)=>{const r=L.indexOf(x);return r<0?0:1/(k+r+1)};
+ const col=(L,x0,title,show)=>{h+=`<text x="${x0}" y="24" style="font:600 12px var(--f-body);fill:var(--mute)">${title}</text>`;L.forEach((c,i)=>{h+=`<rect x="${x0}" y="${34+i*34}" width="90" height="26" rx="6" style="fill:var(--card);stroke:var(--line2)"/><text x="${x0+12}" y="${52+i*34}" style="font:600 13px var(--f-mono);fill:var(--ink)">${i+1}. ${c}</text>`;if(show)h+=`<text x="${x0+84}" y="${52+i*34}" text-anchor="end" style="font:11px var(--f-mono);fill:var(--acc)">${(1/(k+i+1)).toFixed(3)}</text>`})};
+ col(L1,20,'BM25',st>=1);col(L2,130,'vectors',st>=2);
+ if(st>=3){const all=[...new Set(L1.concat(L2))].map(c=>[c,pt(L1,c)+pt(L2,c)]).sort((a,b)=>b[1]-a[1]);h+=`<text x="250" y="24" style="font:600 12px var(--f-body);fill:var(--mute)">${st>=4?'merged':'sums'}</text>`;
+  (st>=4?all:all.slice().sort((a,b)=>a[0]<b[0]?-1:1)).forEach(([c,s],i)=>{h+=`<rect x="250" y="${34+i*34}" width="${s*900}" height="26" rx="6" style="fill:var(--acc);opacity:.25"/><text x="258" y="${52+i*34}" style="font:600 13px var(--f-mono);fill:var(--ink)">${st>=4?(i+1)+'. ':''}${c}  ${s.toFixed(3)}</text>`})}
+ return h}
+AM.stepper('rrfsteps',{steps:RS,draw:drawR});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);let P,D,Q,STOP,IX,TF=[],LEN=[],AVG=0,DF=new Map(),N=0,TXT=[];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const tok=t=>(t.toLowerCase().replace(/’/g,"'").match(/[a-z0-9]+(?:[.'][a-z0-9]+)*/g)||[]).filter(w=>!STOP.has(w));
+function bm25(q){const s=new Float64Array(N);for(const w of new Set(tok(q))){const n=DF.get(w);if(!n)continue;const idf=Math.log(1+(N-n+0.5)/(n+0.5));for(let i=0;i<N;i++){const f=TF[i].get(w);if(f)s[i]+=idf*f*2.2/(f+1.2*(1-0.75+0.75*LEN[i]/AVG))}}return s}
+function lsa(q){const c=new Map();for(const w of tok(q))if(IX.has(w))c.set(IX.get(w),(c.get(IX.get(w))||0)+1);const k=P.S.length,v=new Array(k).fill(0);let nn=0;const tv=[];for(const[i,f]of c){const x=(1+Math.log(f))*P.idf[i];tv.push([i,x]);nn+=x*x}nn=Math.sqrt(nn)||1;
+ for(const[i,x]of tv){const r=P.Vt[i];for(let j=0;j<k;j++)v[j]+=x/nn*r[j]}const vn=Math.hypot(...v)||1;return P.E.map(e=>e.reduce((s,y,j)=>s+y*v[j],0)/vn/127)}
+function ranks(s){const o=[...s.keys()].sort((a,b)=>s[b]-s[a]);const r=new Array(s.length);o.forEach((i,k)=>r[i]=k+1);return [o,r]}
+function rel(i,q){if(!q)return false;const c=P.chunks[i];if(c.doc!==q.doc)return false;const t=D.find(d=>d.id===q.doc).text,s=t.indexOf(q.answer),e=s+q.answer.length;return Math.max(0,Math.min(e,c.end)-Math.max(s,c.start))>=0.5*(e-s)}
+function show(text,q){const b=bm25(text),l=lsa(text),[ob,rb]=ranks(b),[ol,rl]=ranks(l);const f=rb.map((r,i)=>1/(10+r)+1/(10+rl[i])),[of]=ranks(f);
+ const first=o=>{const k=o.findIndex(i=>rel(i,q));return k<0?'not in the list':'rank '+(k+1)};
+ const col=(t,o)=>`<div><b>${t}</b>${q?` <small class="num" style="color:var(--mute)">answer at ${first(o)}</small>`:''}${o.slice(0,5).map((i,k)=>`<div style="margin:6px 0;padding:6px 8px;border:1px solid ${rel(i,q)?'var(--ok)':'var(--line)'};border-radius:8px;${rel(i,q)?'background:color-mix(in srgb,var(--ok) 12%,transparent)':''}"><small class="num">${k+1}. Lesson ${P.chunks[i].doc.slice(1)}</small><br>${esc(TXT[i].slice(0,150))}…</div>`).join('')}</div>`;
+ $('hout').innerHTML=col('BM25',ob)+col('vectors (LSA 64)',ol)+col('RRF',of)}
+Promise.all(['search-pack','course-docs','course-questions'].map(n=>fetch('../../notebooks/data/'+n+'.json').then(r=>r.json()))).then(([p,d,q])=>{P=p;D=d;Q=q;STOP=new Set(p.stop);IX=new Map(p.vocab.map((w,i)=>[w,i]));
+ const by=new Map(D.map(x=>[x.id,x.text]));TXT=P.chunks.map(c=>by.get(c.doc).slice(c.start,c.end));N=TXT.length;
+ TXT.forEach(t=>{const m=new Map();const w=tok(t);w.forEach(x=>m.set(x,(m.get(x)||0)+1));TF.push(m);LEN.push(w.length);for(const x of m.keys())DF.set(x,(DF.get(x)||0)+1)});AVG=LEN.reduce((a,b)=>a+b,0)/N;
+ $('hq').innerHTML=Q.map((x,i)=>`<option value="${i}">${esc(x.question)}</option>`).join('');$('hq').value=52;
+ $('hq').oninput=()=>show(Q[+$('hq').value].question,Q[+$('hq').value]);$('hgo').onclick=()=>{if($('ht').value.trim())show($('ht').value,null)};$('ht').onkeydown=e=>{if(e.key==='Enter')$('hgo').click()};$('hq').oninput()}).catch(()=>{$('hout').textContent='The course data could not be loaded here; the notebook has the same searches.'});
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 53 · Vector indexes · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="53-vector-indexes" data-title="Lesson 53 · Vector indexes">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-53-vector-indexes.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-9">Stage 9 · Knowledge representation, ingestion and retrieval</a></li><li aria-current="page">Lesson 53</li></ol>
+  <h1>Vector databases and indexes (HNSW, IVF)</h1>
+  <p class="lede">Find the nearest vectors among millions without comparing them all. You will build the two indexes behind most vector databases, IVF and HNSW, measure how few vectors they need to look at and what they miss, watch them fail on data with no structure, and put access rules inside the search.</p>
+  <p class="lmeta">Stage 9 · Lesson 53 · about 50 minutes · needs Lessons 11 and 52</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-53-vector-indexes.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why ivf hnsw"><span class="rt-n">1</span><div><a href="#why">Two indexes</a><small>Sections 1–3 · why, IVF, HNSW</small><span class="rt-c"></span></div></li><li data-secs="data lab"><span class="rt-n">2</span><div><a href="#data">What they rely on</a><small>Sections 4–5 · structure in the data, the lab</small><span class="rt-c"></span></div></li><li data-secs="edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#edge">Size and safety</a><small>Sections 6–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="53" data-stage="9" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why an index</a></li><li><a href="#ivf">2 IVF</a></li><li><a href="#hnsw">3 HNSW</a></li><li><a href="#data">4 Data matters</a></li><li><a href="#lab">5 Index lab</a></li><li><a href="#edge">6 Edge corner</a></li><li><a href="#security">7 Security corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Why not just compare with every vector?</h2>
+
+  <p>Lesson 52 searched by comparing the question’s vector with all 388 chunk vectors: one matrix product, a fraction of a millisecond. That is the right answer for a few thousand chunks, and many real systems never need more. It stops being right as the collection grows. Measured with NumPy on the course machine, comparing one question with 100,000 vectors of 64 numbers took 0.87 ms, and with a million 11.5 ms, reading 256 MB of memory for every question. A million 384-number vectors from Lesson 52’s neural model would be six times that.</p>
+  <p>A <a href="../../glossary/#vector-index">vector index</a> finds the nearest vectors while looking at only a small share of them. The price is that it may miss a few: it is an <a href="../../glossary/#approximate-nearest-neighbour">approximate nearest-neighbour</a> search. The number to watch is <b>recall@10</b>: of the true ten nearest, how many did the index return? A <a href="../../glossary/#vector-database">vector database</a> is such an index plus the dull, vital parts: storing the text and metadata beside each vector, adding and deleting, saving to disk, and checking who may see what.</p>
+  <p>Think of finding the ten people in a city who live nearest you. Knocking on every door works but takes all year. Two shortcuts: look only in your own district and the next few (that is IVF), or ask a neighbour who knows someone further along, who knows someone further still, until nobody knows anyone closer (that is HNSW).</p>
+
+ </div>
+</section>
+<section class="band" id="ivf">
+ <div class="wrap">
+  <h2>2 · IVF: sort the vectors into districts</h2>
+
+  <p>An <a href="../../glossary/#ivf">inverted-file index</a> (IVF) first runs Lesson 11’s k-means on the vectors to find a set of centres, then files every vector in the list of its nearest centre. To search, compare the question with the centres, open the few nearest lists, and compare it only with the vectors inside them. The number of lists opened is <b>nprobe</b>.</p>
+  <p>Our test: 20,000 vectors of 64 numbers, built to resemble real embeddings (more on that below), 141 lists (about √20,000), 200 questions with the true top ten worked out by brute force:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>lists opened</th><th>vectors compared</th><th>share of all</th><th>recall@10</th></tr></thead><tbody>
+   <tr><td class="num">1</td><td class="num">295</td><td class="num">1.5%</td><td class="num">0.842</td></tr><tr><td class="num">2</td><td class="num">445</td><td class="num">2.2%</td><td class="num">0.92</td></tr><tr><td class="num">4</td><td class="num">744</td><td class="num">3.7%</td><td class="num">0.97</td></tr><tr><td class="num">8</td><td class="num">1,316</td><td class="num">6.6%</td><td class="num">0.993</td></tr><tr><td class="num">16</td><td class="num">2,461</td><td class="num">12.3%</td><td class="num">0.999</td></tr><tr><td class="num">32</td><td class="num">4,714</td><td class="num">23.6%</td><td class="num">1.00</td></tr>
+  </tbody></table></div>
+  <p>Opening one list misses about one in six of the true neighbours: they sit just across a district boundary. Four lists catch 97% while comparing under 4% of the vectors; sixteen catch them all. Building took 0.31 s. IVF is simple, cheap in memory (one list number per vector) and easy to update, which is why it underlies many large systems.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="hnsw">
+ <div class="wrap">
+  <h2>3 · HNSW: a graph of neighbours, in layers</h2>
+
+  <p>A <a href="../../glossary/#hnsw">hierarchical navigable small world</a> graph (HNSW, Malkov and Yashunin) links every vector to a handful of near neighbours. To search, start somewhere, look at the current point’s neighbours, move to the one closest to the question, and repeat until no neighbour is closer. On its own that can wander for a long time across a big graph. The fix is layers: every point is on the bottom layer, a few on the next, fewer still above, like local roads, main roads and motorways. Start on the top layer, travel far in a few hops, drop a layer, and refine. The paper shows the work then grows only with the logarithm of the number of points.</p>
+  <div class="stepper" id="hnswsteps"><h3>Worked example: a search through HNSW</h3><p>Twenty points on two layers. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 320" role="img" aria-label="Step-through of an HNSW search: start at the top layer, move greedily to the closest neighbour, drop a layer, continue until no neighbour is closer"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>Two settings matter. <b>M</b> is how many links each point keeps (8 here, 16 on the bottom layer). <b>ef</b> is how many candidates the search keeps in hand on the bottom layer: more means more checking and fewer misses. When linking, the paper’s heuristic skips a candidate that is already well covered by a neighbour it has kept, so links spread in different directions instead of all pointing into one clump; without it our graph got stuck in clumps.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>ef</th><th>vectors compared</th><th>share of all</th><th>recall@10</th></tr></thead><tbody>
+   <tr><td class="num">10</td><td class="num">146</td><td class="num">0.7%</td><td class="num">0.959</td></tr><tr><td class="num">20</td><td class="num">194</td><td class="num">1.0%</td><td class="num">0.995</td></tr><tr><td class="num">40</td><td class="num">271</td><td class="num">1.4%</td><td class="num">0.999</td></tr><tr><td class="num">80</td><td class="num">417</td><td class="num">2.1%</td><td class="num">1.00</td></tr><tr><td class="num">160</td><td class="num">750</td><td class="num">3.8%</td><td class="num">1.00</td></tr>
+  </tbody></table></div>
+  <p>HNSW found 99.5% of the true neighbours comparing only 194 vectors, under 1% of the collection, about a quarter of what IVF needed for 97%. The price is building time and memory: 24.6 s in plain Python for 20,000 points, and 279,124 links to store. Most vector databases offer HNSW as their default.</p>
+
+ </div>
+</section>
+<section class="band" id="data">
+ <div class="wrap">
+  <h2>4 · Indexes rely on structure in the data</h2>
+
+  <p>Our test vectors were made to look like real embeddings in one important way: although each has 64 numbers, they really vary along only about a dozen directions, and they fall into loose groups. Lesson 52 saw why real embeddings are like that: 3,119 word slots squeezed into 128 numbers with little lost. Here is the same test on vectors with no such structure, random in all 64 directions:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>index</th><th>setting</th><th>vectors compared</th><th>recall@10, structured</th><th>recall@10, no structure</th></tr></thead><tbody>
+   <tr><td>IVF</td><td>4 lists</td><td class="num">712</td><td class="num">0.97</td><td class="num">0.406</td></tr>
+   <tr><td>IVF</td><td>32 lists</td><td class="num">4,675</td><td class="num">1.00</td><td class="num">0.828</td></tr>
+   <tr><td>HNSW</td><td>ef 40</td><td class="num">596</td><td class="num">0.999</td><td class="num">0.486</td></tr>
+   <tr><td>HNSW</td><td>ef 160</td><td class="num">1,776</td><td class="num">1.00</td><td class="num">0.782</td></tr>
+  </tbody></table></div>
+  <p>Without structure both indexes collapse: in 64 truly random directions, almost every point is about equally far from every other, so there are no districts and no useful neighbours. Real embeddings are kinder, but how kind depends on the model and the text. So never trust a recall figure measured on someone else’s data: work out the true top ten by brute force for a few hundred of your own questions and measure.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>5 · Try it: districts and hops in two dimensions</h2>
+
+  <p>Six hundred points on a plane, so you can see them. The question is the orange star; the true ten nearest are ringed.</p>
+  <div class="ctl"><label for="xway">Index</label><select id="xway"><option value="ivf">IVF (districts)</option><option value="hnsw">graph (greedy hops)</option></select>
+   <label for="xk">Lists opened / candidates kept</label><input type="range" id="xk" min="1" max="12" step="1" value="2"><output id="xko" class="num">2</output>
+   <button id="xnew" class="pri">New question</button></div>
+  <svg id="xplot" viewBox="0 0 420 420" width="420" role="img" aria-label="Points, index districts or graph hops, and the true nearest neighbours"></svg>
+  <div class="res" id="xres" aria-live="polite"></div>
+  <ol class="try">
+   <li>With IVF and one list, move the question near a district border. Which true neighbours are missed?</li>
+   <li>Switch to the graph. How many points does the search visit before it stops?</li>
+   <li>Raise each setting until recall reaches ten of ten. How many points did each compare?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>6 · Edge corner: when brute force wins</h2>
+
+  <ul>
+   <li><b>Small collections: use brute force.</b> At 20,000 vectors NumPy compared the question with all of them in 0.365 ms, faster than our plain-Python HNSW at ef 20 (0.488 ms), because a matrix product runs as compiled code and our graph walk does not. Counting vectors compared is the fair measure between methods; wall time depends on the code. Compiled libraries such as hnswlib (Apache 2.0) and FAISS (MIT) run the same algorithms much faster, offline, on a CPU.</li>
+   <li><b>Memory.</b> The 20,000 vectors take 5.1 MB as float32. The HNSW graph adds 279,124 links, about 1.1 MB as 4-byte numbers; IVF adds one list number per vector. On a small board, IVF with 8-bit or 1-bit vectors (Lesson 52) fits where an HNSW graph over full vectors may not.</li>
+   <li><b>Build time.</b> IVF took 0.31 s, HNSW 24.6 s in Python on the course machine (an Intel Xeon at 2.10 GHz). On a board, build the index on a bigger machine and copy it over, as Lesson 22 did with model weights. A small board will be slower than these numbers; measure there.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>7 · Security corner: the index must know who is asking</h2>
+
+  <p>In a shared system not everyone may read every document: maintenance logs for one squadron, personnel files for HR, a manual still under review. Lesson 52 showed that vectors leak their text, so the index itself must respect who may see what. Two ways to add the check:</p>
+  <ul>
+   <li><b>Filter after the search:</b> find the top ten, then drop those the user may not see. Simple, and wrong in two ways. In our test, with a quarter of the documents restricted, users got 6.88 results on average instead of ten, and for 45 of 200 questions they got none, because every near neighbour was restricted. And the system did touch restricted vectors on the user’s behalf (3.12 per question), so a slip anywhere later, such as a log or a cache, leaks them.</li>
+   <li><b>Filter before, or during, the search:</b> only allowed vectors take part. Every question got all 10 results. Vector databases offer this as a metadata filter; the rule must come from the user’s identity in code, never from text the model wrote.</li>
+  </ul>
+  <p>The same applies to the language model: it must never be given restricted text and told not to repeat it. If text reaches the model, assume it can reach the user. Keep separate indexes when the rules are strict, and keep the index on the same side of an air gap as its documents.</p>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where vector indexes are used</h2>
+
+  <ul>
+   <li><b>Retrieval for language models:</b> the search step of RAG over manuals, tickets and code.</li>
+   <li><b>Photo and video search:</b> find pictures like this one among millions, from image embeddings.</li>
+   <li><b>Recommendation:</b> users and items as vectors; the nearest items are the suggestions.</li>
+   <li><b>Robots and drones:</b> “have I been here before?” by comparing the current camera view with stored ones (place recognition), and the k-d trees and octrees that Lesson 48 used for obstacles.</li>
+  </ul>
+  <p>Two cautions. An index tuned for one recall can quietly drop to another when the data changes: rebuild or re-tune when the collection grows a lot, and keep measuring against brute force on a sample. And deleting from an HNSW graph is awkward; many systems mark items deleted and rebuild later, so “deleted” may not mean gone yet.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: 20,000 test vectors and their exact neighbours, an IVF index, an HNSW graph, the recall tables, the same test on vectors with no structure, and access rules applied before and after the search.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-53-vector-indexes.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-53-vector-indexes.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version; building the HNSW graph takes about half a minute on a laptop and a few minutes in the browser. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-53-vector-indexes.ipynb"><code>lesson-53-vector-indexes.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-53-vector-indexes.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-53-vector-indexes.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>An index finds near vectors fast; it does not decide whether vectors were the right tool. Lesson 54 opens up BM25, combines it with vector search, adds a search-again step, and measures all of it on the course’s 60 questions. See where this lesson leads on the <a href="../../concept-map/#indexing">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Lin, Nogueira and Yates, <a href="https://arxiv.org/abs/2010.06467"><i>Pretrained Transformers for Text Ranking: BERT and Beyond</i></a> (free on arXiv), chapter 5, Learned Dense Representations for Ranking, section 5.2, Nearest Neighbor Search; then the HNSW paper itself, <a href="https://arxiv.org/abs/1603.09320">Malkov and Yashunin</a>, sections 3 and 4.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#vector-index">vector index</a> · <a href="../../glossary/#approximate-nearest-neighbour">approximate nearest neighbour</a> · <a href="../../glossary/#ivf">IVF</a> · <a href="../../glossary/#hnsw">HNSW</a> · <a href="../../glossary/#vector-database">vector database</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 53 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../52-embeddings/"><small>Before this</small><b>Lesson 52 · Embeddings</b><span>Texts as vectors that point by meaning.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 54 · Hybrid retrieval</b><span>BM25, vectors and fusion, measured together.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 9, Lesson 53</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-53-vector-indexes.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["What does recall@10 measure for an index?", ["How long the index takes to answer one question", "Its memory", "How many lists it has", "How many of the true ten nearest it returned"], 3, "It compares the index with exact brute force.", ["That is speed.", "That is size.", "That is a setting.", null]], ["IVF opened one list and missed about one in six true neighbours. Why?", ["Because k-means had put almost every vector in the wrong list", "Some near neighbours sit just across a district border", "The question was not normalised", "The lists were empty"], 1, "Opening four lists caught 97%.", ["Most were filed well.", null, "All vectors were unit length.", "They held about 140 each."]]], "q2": [["HNSW reached 99.5% recall comparing how many of the 20,000 vectors?", ["About 200, under 1%", "About 19,000, almost all of them", "About 5,000", "Exactly 10"], 0, "194 at ef 20.", [null, "Far fewer.", "That is IVF at 32 lists.", "It must check more than it returns."]], ["On vectors with no structure both indexes failed. What should you do with a published recall figure?", ["Trust it, because recall does not depend on the data", "Use more layers", "Measure on your own data against brute force", "Use smaller vectors"], 2, "Work out the true top ten for a few hundred of your questions.", ["It depends a great deal.", "Layers did not save it.", null, "Unrelated."]]], "final": [["Why use an approximate index at all?", ["Because exact search gives worse answers than approximate", "Approximate search uses no memory", "Exact search reads every vector, too slow for millions", "It is needed for cosine"], 2, "A million vectors took 11.5 ms and 256 MB per question.", ["Exact is the reference.", "Indexes add memory.", null, "Cosine needs no index."]], ["How does IVF decide which vectors to compare?", ["It picks a random sample of the vectors for every question", "Those in the lists of the centres nearest the question", "All of them", "The most recently added"], 1, "k-means centres, then nprobe lists.", ["Not random.", null, "That is brute force.", "Not by time."]], ["What do the upper layers of HNSW do?", ["They let the search travel far in a few hops", "They store a second copy of every vector at full precision", "They hold the metadata", "They store deleted points"], 0, "Like motorways before local roads.", [null, "Fewer points, not copies.", "Metadata sits beside vectors.", "No."]], ["What does raising ef do?", ["It makes the graph use fewer links per point", "Changes the vectors", "Deletes points", "Keeps more candidates: more checks, fewer misses"], 3, "ef 10 gave 96%, ef 40 gave 99.9%.", ["That is M.", "No.", "No.", null]], ["At 20,000 vectors, what was fastest on the course machine?", ["Brute force with NumPy", "Our plain-Python HNSW at a high ef setting", "IVF with 32 lists", "None finished"], 0, "Compiled matrix code beats a Python graph walk at this size.", [null, "It was slower in wall time.", "Fast, but brute force was close and exact.", "All finished."]], ["About how much memory did the HNSW links add for 20,000 points?", ["About 1 KB", "Nothing", "About 1 GB", "About 1 MB"], 3, "279,124 links as 4-byte numbers.", ["Far more.", "Links must be stored.", "Far less.", null]], ["Why is filtering after the search a poor way to apply access rules?", ["Because it makes the search far slower than filtering first", "Users can get too few results, and restricted vectors were touched", "It is not possible", "It needs a GPU"], 1, "6.9 of 10 on average, and none for 45 of 200 questions.", ["Speed is not the problem.", null, "It is possible, and wrong.", "No."]], ["Where must the rule about who may see a document come from?", ["From the language model, which can judge each request", "From the question text", "From the user’s identity, checked in code", "From the vector"], 2, "Never from text a model wrote.", ["The model can be talked round.", "Anyone can type anything.", null, "Vectors carry no rights."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const P=[[40,60],[90,40],[150,70],[210,40],[280,60],[350,45],[380,110],[320,140],[250,120],[180,140],[110,120],[60,150],[70,220],[140,210],[210,230],[280,210],[350,230],[370,290],[290,280],[200,290]];
+const TOP=[1,4,8,13,17];const LINKS=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,0],[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,14],[9,14],[8,15],[7,16],[2,9],[10,13]];
+const TL=[[1,4],[4,8],[8,13],[13,17],[1,13],[4,17]];const Qp=[330,265];
+const HS=[['Two layers','Grey: every point, linked to near neighbours. Blue: the few points that are also on the top layer.',''],
+ ['Start at the top','Enter at a top-layer point and jump along top-layer links towards the question (star).','entry → 13 → 17'],
+ ['Drop a layer','No top-layer neighbour of 17 is closer. Go down, starting from 17.','layer 1 → layer 0'],
+ ['Greedy hops','On the bottom layer, look at 17’s neighbours: 18 and 16 are near. Keep the best ef candidates.','best = 18, 16, 17'],
+ ['Stop','No neighbour of the best candidates is closer: return them. Only 8 of 20 points were compared.','return top k']];
+function drawH(st){let h='';const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ LINKS.forEach(([a,b])=>h+=`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="stroke:var(--line2);stroke-width:1.2"/>`);
+ TL.forEach(([a,b])=>h+=`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="stroke:var(--acc);stroke-width:${st===1?3:1.5};opacity:${st>=2?0.35:0.9};stroke-dasharray:6 4"/>`);
+ const seen=st>=4?[1,13,17,18,16,15,19,14]:st>=3?[1,13,17,18,16]:st>=1?[1,13,17]:[];
+ P.forEach((p,i)=>{const top=TOP.includes(i),s=seen.includes(i);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${top?7:5}" style="fill:${s?'var(--hot)':top?'var(--acc)':'var(--mute)'}"/><text x="${p[0]+9}" y="${p[1]-7}" style="font:10px var(--f-mono);fill:var(--mute)">${i}</text>`});
+ if(st>=1){[[1,13],[13,17]].forEach(([a,b])=>h+=`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="stroke:var(--hot);stroke-width:3"/>`)}
+ if(st>=3){[[17,18],[17,16]].forEach(([a,b])=>h+=`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="stroke:var(--hot);stroke-width:3"/>`)}
+ h+=`<text x="${Qp[0]}" y="${Qp[1]+6}" text-anchor="middle" style="font:22px var(--f-body);fill:var(--hot)">★</text>`;return h}
+AM.stepper('hnswsteps',{steps:HS,draw:drawH});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const N=600,C0=[];for(let i=0;i<14;i++)C0.push([40+rnd()*340,40+rnd()*340]);const PTS=[];for(let i=0;i<N;i++){const c=C0[i%14];PTS.push([c[0]+gauss()*28,c[1]+gauss()*28])}
+const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+let CEN=[];{CEN=PTS.filter((_,i)=>i%25===0).map(p=>p.slice());for(let it=0;it<15;it++){const S=CEN.map(()=>[0,0,0]);PTS.forEach(p=>{let b=0;CEN.forEach((c,j)=>{if(d2(p,c)<d2(p,CEN[b]))b=j});S[b][0]+=p[0];S[b][1]+=p[1];S[b][2]++});S.forEach((s,j)=>{if(s[2])CEN[j]=[s[0]/s[2],s[1]/s[2]]})}}
+const LIST=PTS.map(p=>{let b=0;CEN.forEach((c,j)=>{if(d2(p,c)<d2(p,CEN[b]))b=j});return b});
+const NB=PTS.map((p,i)=>PTS.map((q,j)=>[j,d2(p,q)]).filter(x=>x[0]!==i).sort((a,b)=>a[1]-b[1]).slice(0,6).map(x=>x[0]));
+let Q=[300,120];const COL=['var(--acc)','var(--hot)','var(--ok)','var(--mute)'];
+function run(){const way=$('xway').value,k=+$('xk').value;$('xko').textContent=k;const truth=PTS.map((p,i)=>[i,d2(p,Q)]).sort((a,b)=>a[1]-b[1]).slice(0,10).map(x=>x[0]);
+ let comp=new Set(),res=[],h='',hops=[];
+ if(way==='ivf'){const order=CEN.map((c,j)=>[j,d2(c,Q)]).sort((a,b)=>a[1]-b[1]).slice(0,k).map(x=>x[0]);PTS.forEach((p,i)=>{if(order.includes(LIST[i]))comp.add(i)});res=[...comp].sort((a,b)=>d2(PTS[a],Q)-d2(PTS[b],Q)).slice(0,10);
+  PTS.forEach((p,i)=>h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" style="fill:${COL[LIST[i]%4]};opacity:${comp.has(i)?0.95:0.22}"/>`);CEN.forEach((c,j)=>h+=`<rect x="${c[0]-4}" y="${c[1]-4}" width="8" height="8" style="fill:none;stroke:var(--ink);stroke-width:${order.includes(j)?2:0.7}"/>`)}
+ else{const ef=Math.max(k*3,10);let start=0;const vis=new Set([start]);let cand=[[d2(PTS[start],Q),start]],best=[[d2(PTS[start],Q),start]];comp.add(start);
+  while(cand.length){cand.sort((a,b)=>a[0]-b[0]);const [dc,c]=cand.shift();best.sort((a,b)=>a[0]-b[0]);if(best.length>=ef&&dc>best[best.length-1][0])break;
+   for(const n of NB[c]){if(vis.has(n))continue;vis.add(n);comp.add(n);const dn=d2(PTS[n],Q);if(best.length<ef||dn<best[best.length-1][0]){cand.push([dn,n]);best.push([dn,n]);hops.push([c,n]);best.sort((a,b)=>a[0]-b[0]);if(best.length>ef)best.pop()}}}
+  res=best.slice(0,10).map(x=>x[1]);PTS.forEach((p,i)=>h+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" style="fill:var(--mute);opacity:${comp.has(i)?0.95:0.22}"/>`);
+  hops.forEach(([a,b])=>h+=`<line x1="${PTS[a][0]}" y1="${PTS[a][1]}" x2="${PTS[b][0]}" y2="${PTS[b][1]}" style="stroke:var(--acc);stroke-width:1;opacity:.6"/>`)}
+ truth.forEach(i=>h+=`<circle cx="${PTS[i][0]}" cy="${PTS[i][1]}" r="6" style="fill:none;stroke:${res.includes(i)?'var(--ok)':'var(--bad)'};stroke-width:2"/>`);
+ h+=`<text x="${Q[0]}" y="${Q[1]+7}" text-anchor="middle" style="font:22px var(--f-body);fill:var(--hot)">★</text>`;$('xplot').innerHTML=h;
+ const hit=truth.filter(i=>res.includes(i)).length;$('xres').innerHTML=`<div><span>Points compared</span><b class="num">${comp.size} of ${N}</b></div><div><span>True ten found</span><b class="num">${hit} of 10</b></div><div><span>Missed (red rings)</span><b class="num">${10-hit}</b></div>`}
+$('xplot').onclick=e=>{const r=$('xplot').getBoundingClientRect();Q=[(e.clientX-r.left)/r.width*420,(e.clientY-r.top)/r.height*420];run()};
+$('xnew').onclick=()=>{Q=[40+rnd()*340,40+rnd()*340];run()};['xway','xk'].forEach(i=>$(i).oninput=run);run();
+
+}
+</script>
+</body>
+</html>

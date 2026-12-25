@@ -1,0 +1,112 @@
+{
+ "brute_ms": 0.365,
+ "N": 20000,
+ "d": 64,
+ "ivf_build_s": 0.31,
+ "ivf": {
+  "1": {
+   "recall": 0.842,
+   "comps": 295,
+   "ms": 0.043
+  },
+  "2": {
+   "recall": 0.92,
+   "comps": 445,
+   "ms": 0.052
+  },
+  "4": {
+   "recall": 0.97,
+   "comps": 744,
+   "ms": 0.081
+  },
+  "8": {
+   "recall": 0.993,
+   "comps": 1316,
+   "ms": 0.144
+  },
+  "16": {
+   "recall": 0.999,
+   "comps": 2461,
+   "ms": 0.292
+  },
+  "32": {
+   "recall": 1.0,
+   "comps": 4714,
+   "ms": 0.524
+  }
+ },
+ "hnsw_build_s": 24.6,
+ "hnsw_links": 279124,
+ "hnsw_levels": 7,
+ "hnsw": {
+  "10": {
+   "recall": 0.959,
+   "comps": 146,
+   "ms": 0.35
+  },
+  "20": {
+   "recall": 0.995,
+   "comps": 194,
+   "ms": 0.488
+  },
+  "40": {
+   "recall": 0.999,
+   "comps": 271,
+   "ms": 0.687
+  },
+  "80": {
+   "recall": 1.0,
+   "comps": 417,
+   "ms": 1.152
+  },
+  "160": {
+   "recall": 1.0,
+   "comps": 750,
+   "ms": 2.203
+  }
+ },
+ "brute_scale": {
+  "100000": {
+   "ms": 0.87,
+   "mb": 26
+  },
+  "1000000": {
+   "ms": 11.46,
+   "mb": 256
+  }
+ },
+ "unstructured": {
+  "note": "64 numbers drawn with no structure (200 centres, noise 2.0), same sizes",
+  "ivf": {
+   "1": 0.235,
+   "4": 0.406,
+   "16": 0.67,
+   "32": 0.828
+  },
+  "hnsw": {
+   "10": 0.216,
+   "40": 0.486,
+   "160": 0.782
+  },
+  "hnsw_comps": {
+   "10": 229,
+   "40": 596,
+   "160": 1776
+  },
+  "ivf_comps": {
+   "1": 284,
+   "4": 712,
+   "16": 2409,
+   "32": 4675
+  }
+ },
+ "acl": {
+  "restricted_share": 0.254,
+  "post_mean": 6.88,
+  "post_empty": 45,
+  "post_short": 81,
+  "pre_mean": 10.0,
+  "queries": 200,
+  "seen_restricted": 3.12
+ }
+}
