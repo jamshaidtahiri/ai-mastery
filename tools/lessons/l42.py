@@ -89,8 +89,8 @@ S.append(dict(id="lab", toc="DPO lab", h2="Try it: DPO on four replies", body=''
   <svg id="dchart" viewBox="0 0 440 250" width="440" role="img" aria-label="The chance of each of four replies before and after DPO training, with the exact target"></svg>
   <div class="res" id="dres" aria-live="polite"></div>
   <ol class="try">
-   <li>Train with β = 1 until the bars stop moving. Do they meet the dotted outline?</li>
-   <li>Start again with β = 0.3. How far does “lovely” go, and what happens to the KL?</li>
+   <li>With β = 1, press Train a few times, until the bars only wobble. Do they meet the dotted outline? The wobble is the noise of random pairs.</li>
+   <li>Start again with β = 0.3 and press Train ten times. How far does “lovely” go, and what happens to the KL?</li>
    <li>Set β = 3. Why does the model barely change, even though the rater is the same?</li>
   </ol>
 '''))
@@ -167,9 +167,9 @@ let th,pairs,seed=11;const LR0=Math.log;function rnd(){seed=(seed*1664525+101390
 const sig=x=>1/(1+Math.exp(-x));const pol=()=>{const m=Math.max(...th),e=th.map(x=>Math.exp(x-m)),s=e.reduce((a,b)=>a+b);return e.map(x=>x/s)};
 function target(b){const e=REF.map((p,i)=>p*Math.exp(RW[i]/b)),s=e.reduce((a,c)=>a+c);return e.map(x=>x/s)}
 function reset(){th=REF.map(p=>Math.log(p));pairs=0;seed=(seed*7+3)>>>0;draw()}
-function train(n){const b=+$('dbeta').value,lr=0.5;for(let k=0;k<n;k++){const i=Math.floor(rnd()*4);let j=Math.floor(rnd()*3);if(j>=i)j++;
+function train(n){const b=+$('dbeta').value;for(let k=0;k<n;k++){const i=Math.floor(rnd()*4);let j=Math.floor(rnd()*3);if(j>=i)j++;
   const [w,l]=rnd()<sig(RW[i]-RW[j])?[i,j]:[j,i];const p=pol();const z=b*((Math.log(p[w])-Math.log(REF[w]))-(Math.log(p[l])-Math.log(REF[l])));
-  const g=lr*b*sig(-z);th[w]+=g;th[l]-=g;pairs++}draw()}
+  const g=0.1*sig(-z);th[w]+=g;th[l]-=g;pairs++}draw()}
 function draw(){const b=+$('dbeta').value;$('dbetao').textContent=b.toFixed(1);const p=pol(),t=target(b);let h='';const x0=50,W=90,H=170,y0=200;
  for(const q of [0,0.5,1])h+=`<line x1="40" x2="430" y1="${y0-q*H}" y2="${y0-q*H}" style="stroke:var(--line)"/><text x="34" y="${y0-q*H+4}" text-anchor="end" style="font:11px var(--f-mono);fill:var(--mute)">${q}</text>`;
  for(let i=0;i<4;i++){const x=x0+i*W;h+=`<rect x="${x}" y="${y0-REF[i]*H}" width="28" height="${REF[i]*H}" style="fill:var(--mute);opacity:.35"/><rect x="${x+32}" y="${y0-p[i]*H}" width="28" height="${p[i]*H}" style="fill:var(--acc)"/><rect x="${x+32}" y="${y0-t[i]*H}" width="28" height="${t[i]*H}" style="fill:none;stroke:var(--ink);stroke-dasharray:4 3"/><text x="${x+30}" y="${y0+18}" text-anchor="middle" style="font:600 12px var(--f-body);fill:var(--ink)">${NM[i]}</text>`}
