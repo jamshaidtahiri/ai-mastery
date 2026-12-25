@@ -34,8 +34,8 @@ def chart():
         for run in R[k]:
             pts = [(0, 0.0)] + [(c[0], c[1][0]) for c in run["curve"]]
             h += '<polyline points="' + " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in pts) + f'" style="fill:none;stroke:{cols[k]};stroke-width:1.5;opacity:.45"/>'
-    for i, k in enumerate(("plain", "reinforce", "ppo")):
-        h += f'<rect x="{70 + i * 120}" y="8" width="14" height="4" style="fill:{cols[k]}"/><text x="{88 + i * 120}" y="14" style="font:12px var(--f-body);fill:var(--ink)">{names[k]}</text>'
+    for x, k in zip((66, 232, 372), ("plain", "reinforce", "ppo")):
+        h += f'<rect x="{x}" y="8" width="14" height="4" style="fill:{cols[k]}"/><text x="{x + 18}" y="14" style="font:12px var(--f-body);fill:var(--ink)">{names[k]}</text>'
     return h + '</svg>'
 
 S = []

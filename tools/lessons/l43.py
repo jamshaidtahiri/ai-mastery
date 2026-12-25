@@ -37,8 +37,8 @@ def chart():
         return '<polyline points="' + " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in pts) + f'" style="fill:none;stroke:{col};stroke-width:2;opacity:{op}"/>'
     for r in R["grpo"]: h += line(r["hist"], "var(--hot)", 0.7)
     h += line(R["distill"]["hist"], "var(--ok)") + line(R["sft_labels"]["hist"], "var(--acc)")
-    for i, (n, c) in enumerate([("GRPO, 3 runs", "var(--hot)"), ("on-policy distillation", "var(--ok)"), ("worked answers", "var(--acc)")]):
-        h += f'<rect x="{66 + i * 130}" y="8" width="14" height="4" style="fill:{c}"/><text x="{84 + i * 130}" y="14" style="font:12px var(--f-body);fill:var(--ink)">{n}</text>'
+    for x, (n, c) in zip((66, 176, 340), [("GRPO, 3 runs", "var(--hot)"), ("on-policy distillation", "var(--ok)"), ("worked answers", "var(--acc)")]):
+        h += f'<rect x="{x}" y="8" width="14" height="4" style="fill:{c}"/><text x="{x + 18}" y="14" style="font:12px var(--f-body);fill:var(--ink)">{n}</text>'
     return h + "</svg>"
 
 S = []
@@ -181,7 +181,7 @@ const $=id=>document.getElementById(id);let seed=5;function rnd(){seed=(seed*166
 const mixed=(p,G)=>1-Math.pow(p,G)-Math.pow(1-p,G);
 function draw(){const p=+$('gp').value,G=+$('gg').value;$('gpo').textContent=p.toFixed(2);$('ggo').textContent=G;
  const m=grp.reduce((a,b)=>a+b,0)/grp.length,sd=Math.sqrt(grp.reduce((a,b)=>a+(b-m)*(b-m),0)/grp.length);let h='';const w=Math.min(40,380/G),y0=110;
- grp.forEach((r,i)=>{const x=30+i*(w+4),a=sd>0?(r-m)/sd:0,hh=Math.max(-60,Math.min(60,a*25));h+=`<rect x="${x}" y="8" width="${w}" height="22" rx="4" style="fill:${r?'var(--ok)':'var(--bad)'};opacity:.8"/><rect x="${x+w*0.2}" y="${hh>0?y0-hh:y0}" width="${w*0.6}" height="${Math.abs(hh)}" style="fill:${r?'var(--ok)':'var(--bad)'}"/><text x="${x+w/2}" y="${hh>=0?y0-hh-4:y0-hh+12}" text-anchor="middle" style="font:10px var(--f-mono);fill:var(--ink)">${a.toFixed(2)}</text>`});
+ grp.forEach((r,i)=>{const x=30+i*(w+4),a=sd>0?(r-m)/sd:0,hh=Math.max(-60,Math.min(60,a*25));h+=`<rect x="${x}" y="8" width="${w}" height="22" rx="4" style="fill:${r?'var(--ok)':'var(--bad)'};opacity:.8"/><rect x="${x+w*0.2}" y="${hh>0?y0-hh:y0}" width="${w*0.6}" height="${Math.abs(hh)}" style="fill:${r?'var(--ok)':'var(--bad)'}"/><text x="${x+w/2}" y="${hh>=0?y0-hh-4:y0-hh+12}" text-anchor="middle" style="font:10px var(--f-mono);fill:var(--ink)">${a.toFixed(2).replace('-','−')}</text>`});
  h+=`<line x1="25" x2="420" y1="${y0}" y2="${y0}" style="stroke:var(--line2)"/><text x="30" y="${y0+50}" style="font:12px var(--f-body);fill:var(--mute)">${sd>0?'advantages: right answers up, wrong ones down':'every try alike: all advantages are 0, nothing learned'}</text>`;$('gbars').innerHTML=h;
  let c='';const X=v=>40+v*380,Y=v=>170-v*150;for(const q of [0,0.5,1])c+=`<line x1="40" x2="420" y1="${Y(q)}" y2="${Y(q)}" style="stroke:var(--line)"/><text x="34" y="${Y(q)+4}" text-anchor="end" style="font:11px var(--f-mono);fill:var(--mute)">${q}</text>`;
  let pts=[];for(let i=0;i<=100;i++){const v=i/100;pts.push(`${X(v).toFixed(1)},${Y(mixed(v,G)).toFixed(1)}`)}c+=`<polyline points="${pts.join(' ')}" style="fill:none;stroke:var(--acc);stroke-width:2"/><circle cx="${X(p)}" cy="${Y(mixed(p,G))}" r="5" style="fill:var(--hot)"/><text x="230" y="194" text-anchor="middle" style="font:12px var(--f-body);fill:var(--mute)">chance of a right answer</text>`;$('gcurve').innerHTML=c;
