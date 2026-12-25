@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 45 · Frames and kinematics · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="45-frames-kinematics" data-title="Lesson 45 · Frames and kinematics">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-45-frames-kinematics.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-8">Stage 8 · Robotics and control</a></li><li aria-current="page">Lesson 45</li></ol>
+  <h1>Frames, rotations and kinematics</h1>
+  <p class="lede">Where is it? It depends who is asking. You will turn points with a rotation matrix, carry a sighting from your drone’s camera into the map, see why the order of turns matters in 3D, and work out where a two-link arm reaches and how to make it reach a target.</p>
+  <p class="lmeta">Stage 8 · Lesson 45 · about 50 minutes · needs Lessons 2 and 3</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-45-frames-kinematics.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why rot2 transform"><span class="rt-n">1</span><div><a href="#why">Frames and turns</a><small>Sections 1–3 · frames, the rotation matrix, turn and shift</small><span class="rt-c"></span></div></li><li data-secs="rot3 fk ik"><span class="rt-n">2</span><div><a href="#rot3">3D and arms</a><small>Sections 4–6 · order, gimbal lock, quaternions, forward and inverse kinematics</small><span class="rt-c"></span></div></li><li data-secs="lab edge meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and size it</a><small>Sections 7–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="45" data-stage="8" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Where is it?</a></li><li><a href="#rot2">2 Rotations in 2D</a></li><li><a href="#transform">3 Turn and shift</a></li><li><a href="#rot3">4 Rotations in 3D</a></li><li><a href="#fk">5 Forward kinematics</a></li><li><a href="#ik">6 Inverse kinematics</a></li><li><a href="#lab">7 Arm lab</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Where is it? It depends who is asking</h2>
+
+  <p>Stage 8 moves from programs to machines that move: drones, robot arms, wheeled robots. The first question any of them has to answer is <i>where things are</i>. That question has no single answer. The camera on your drone says the landing pad is “3 metres ahead and 1 to the left”. The map says the pad is at (9, 8). Both are right; they are measured from different places, facing different ways.</p>
+  <p>Each of those viewpoints is a <a href="../../glossary/#coordinate-frame">coordinate frame</a>: an origin (where zero is) and a set of axes (which way is x, which way is y). Robots juggle several at once: the <b>world</b> or map frame, fixed to the ground; the <b>body</b> frame, fixed to the drone and moving with it; the <b>camera</b> frame, fixed to a camera that may turn on a gimbal. Every sensor reading arrives in its own frame, and every command has to be given in the frame the motors understand.</p>
+  <p>You do this yourself without noticing. When someone on the phone says “turn left at the petrol pump”, you turn <i>your</i> left, not theirs. This lesson writes that turn as numbers: a rotation and a shift, which a computer can apply a million times a second.</p>
+
+ </div>
+</section>
+<section class="band" id="rot2">
+ <div class="wrap">
+  <h2>2 · Turning a point: the rotation matrix</h2>
+
+  <p>Start flat, on a sheet of paper. Take the point (1, 0), one step along x, and turn it 30° anticlockwise about the origin. From school trigonometry it lands at (cos 30°, sin 30°) = (0.866, 0.500). The point (0, 1) turns to (−sin 30°, cos 30°) = (−0.5, 0.866).</p>
+  <p>Any other point is some of x plus some of y, so it turns by the same amounts. Put the two turned axes side by side as columns and you have the <a href="../../glossary/#rotation-matrix">rotation matrix</a>:</p>
+  <p class="eq">R(θ) = [ cos θ  −sin θ ; sin θ  cos θ ],  p′ = R p</p>
+  <p>Worked example: the point (2, 1) turned by 30° is (0.866 × 2 − 0.5 × 1, 0.5 × 2 + 0.866 × 1) = (1.232, 1.866). Its length was √5 ≈ 2.236 and is still 2.236: turning never stretches.</p>
+  <p>Three facts make rotation matrices easy to live with, and each has a plain meaning:</p>
+  <ul>
+   <li><b>The columns are the new axes.</b> Read a rotation matrix by looking at its columns: they say where x and y point after the turn.</li>
+   <li><b>Undoing is transposing.</b> The columns are unit length and at right angles (the dot products of Lesson 1 are 0 and 1), so Rᵀ R = I. To turn back, use Rᵀ: no division, no inverse to compute.</li>
+   <li><b>The determinant is 1.</b> Areas are kept and nothing is mirrored. A matrix with determinant −1 would turn a left hand into a right hand.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="transform">
+ <div class="wrap">
+  <h2>3 · Turn, then shift: the homogeneous transform</h2>
+
+  <p>A frame differs from another by a turn <i>and</i> a shift. To move a point from the drone’s frame to the map: turn it by the drone’s heading, then add the drone’s position.</p>
+  <p class="eq">p<sub>map</sub> = R(heading) · p<sub>drone</sub> + t</p>
+  <div class="stepper" id="frsteps"><h3>Worked example: from the drone’s view to the map</h3><p>The drone is at (10, 5) in the map, facing 90° (map north). Its camera sees the pad 3 m ahead and 1 m to its left. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 320" role="img" aria-label="Step-through of turning a point from the drone frame into the map frame and back"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>Writing “turn then add” every time gets clumsy when frames chain: camera to body, body to map. The trick is to add a 1 to every point, (x, y, 1), and pack R and t into one 3 × 3 matrix, the <a href="../../glossary/#homogeneous-transform">homogeneous transform</a>:</p>
+  <p class="eq">T = [ R  t ; 0 0 1 ],  T · (x, y, 1) = (R(x, y) + t, 1)</p>
+  <p>Now a chain of frames is a chain of matrix products, T<sub>map←camera</sub> = T<sub>map←body</sub> · T<sub>body←camera</sub>, worked out once and then applied to every point. Going back is the inverse, which for a transform is cheap: turn by Rᵀ and shift by −Rᵀt. Checked on the course machine: the map point (8, 9) is (4, 2) in the drone’s frame, 4 m ahead and 2 m to its left. In 3D everything is the same with 4 × 4 matrices.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="rot3">
+ <div class="wrap">
+  <h2>4 · Three dimensions: order matters</h2>
+
+  <p>A drone turns in three ways. Name them by the axes of its body: <b>roll</b> about the nose (one wing down), <b>pitch</b> about the wings (nose up or down), <b>yaw</b> about the vertical (turn left or right). Each alone is a 2D rotation in a plane, and three of them together, the <a href="../../glossary/#euler-angles">Euler angles</a>, describe any orientation.</p>
+  <p>But in 3D, the order of turns changes the result. Hold a phone flat in front of you, screen up, top pointing away. Yaw it 90° to the left, then pitch it 90°. Now start again and pitch first, then yaw. The phone ends up pointing two different ways. Measured with matrices, a nose that starts along x ends at (0, 0, −1) one way and (0, 1, −0) the other. Matrix products do not commute, and neither do turns. Any code that uses Euler angles has to say which order it means; the usual one for aircraft is yaw, then pitch, then roll.</p>
+  <p>Euler angles have a worse problem, <a href="../../glossary/#gimbal-lock">gimbal lock</a>. Pitch the nose straight up (90°). Now yaw and roll turn the drone about the same line, so one of the three numbers no longer does anything: on the course machine, yaw 30° with roll 0° gives <i>exactly</i> the same rotation as yaw 0° with roll −30° (checked: same matrix). A controller that steers by Euler angles gets confused near that point.</p>
+  <h3>Quaternions</h3>
+  <p>Flight software therefore stores orientation as a <a href="../../glossary/#quaternion">quaternion</a>: four numbers (w, x, y, z) with w² + x² + y² + z² = 1. A turn by angle θ about a unit axis (a, b, c) is</p>
+  <p class="eq">q = ( cos θ/2,  a sin θ/2,  b sin θ/2,  c sin θ/2 )</p>
+  <p>Worked example: 90° about the vertical z axis is q = (cos 45°, 0, 0, sin 45°) = (0.7071, 0.0000, 0.0000, 0.7071). Applying it to the nose (1, 0, 0) gives (0, 1, 0): a quarter turn to the left, as it should. Quaternions have no gimbal lock, combine with one product of four numbers, and are easy to keep at length 1. You do not need to love them: read them as “an axis and how far to turn about it”, and convert to a matrix when you need to move points.</p>
+
+ </div>
+</section>
+<section class="band plane" id="fk">
+ <div class="wrap">
+  <h2>5 · Forward kinematics: from joint angles to where the tip is</h2>
+
+  <p>A robot arm is a chain of frames. Each joint turns the next link; each link shifts to the next joint. <a href="../../glossary/#forward-kinematics">Forward kinematics</a> answers: given the joint angles, where is the tip? You already have the tool: multiply the transforms along the chain.</p>
+  <p>Our example is a flat arm with two links, the first 1.0 m long, the second 0.8 m, like a desk lamp or the two motors of a camera gimbal. With the shoulder at θ₁ and the elbow bent by θ₂ further:</p>
+  <p class="eq">x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂),  y = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂)</p>
+  <p>Worked example: θ₁ = 30°, θ₂ = 45°. The first link reaches (0.866, 0.5). The second points at 30 + 45 = 75°, adding (0.8 × 0.259, 0.8 × 0.966) = (0.207, 0.773). The tip is at (1.073, 1.273).</p>
+  <p>Forward kinematics always has exactly one answer and is cheap: 1.6 µs per call in Python on the course machine. The hard direction is the other one.</p>
+
+ </div>
+</section>
+<section class="band" id="ik">
+ <div class="wrap">
+  <h2>6 · Inverse kinematics: from where you want the tip to the angles</h2>
+
+  <p><a href="../../glossary/#inverse-kinematics">Inverse kinematics</a> asks the useful question: I want the tip <i>there</i>; what angles do I set? Try reaching for a cup. Your shoulder and elbow can do it with the elbow down or the elbow up; there are two answers. Reach for something too far away and there is none.</p>
+  <h3>By geometry</h3>
+  <p>For two links the triangle shoulder–elbow–tip has known sides L₁, L₂ and d (the distance to the target), so the law of cosines gives the elbow angle:</p>
+  <p class="eq">cos θ₂ = (d² − L₁² − L₂²) ÷ (2 L₁ L₂)</p>
+  <p>Worked example, target (1.2, 0.6): d² = 1.80, so cos θ₂ = (1.80 − 1 − 0.64) ÷ 1.6 = 0.10 and θ₂ = ±84.26°. Each sign gives one answer: θ₁, θ₂ = (−9.83°, 84.26°) with the elbow one way, (62.96°, −84.26°) with it the other. Put either into forward kinematics and the tip lands on (1.2, 0.6). If |cos θ₂| comes out above 1, the target is out of reach: no triangle has those sides.</p>
+  <h3>By small steps</h3>
+  <p>Real arms have six joints and drones have more complicated chains; geometry runs out. The general method nudges the angles towards the target, using the <a href="../../glossary/#jacobian">Jacobian</a> J: the matrix of partial derivatives (Lesson 4) that says how far the tip moves for a small turn of each joint. Each step solves for the joint change that best closes the gap e:</p>
+  <p class="eq">Δθ = Jᵀ (J Jᵀ + λ² I)⁻¹ e</p>
+  <p>The λ is <b>damping</b>, and it matters. When the arm is straight, turning the elbow barely moves the tip outwards: the Jacobian loses a direction, a <a href="../../glossary/#kinematic-singularity">singularity</a>, and an undamped step asks for huge joint moves. Measured from a nearly straight start:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>damping λ</th><th>steps to reach (1.2, 0.6)</th><th>out-of-reach target (2, 0): where the tip ends</th></tr></thead><tbody>
+   <tr><td class="num">0.05</td><td class="num">8</td><td>(1.328, −0.023), 0.672 m short, after thrashing between bent poses</td></tr><tr><td class="num">0.2</td><td class="num">7</td><td>(1.800, 0.000), 0.200 m short, with the arm stretched straight towards it</td></tr><tr><td class="num">0.5</td><td class="num">21</td><td>(1.800, −0.000), 0.200 m short, with the arm stretched straight towards it</td></tr>
+  </tbody></table></div>
+  <p>Too little damping reaches easy targets fastest but thrashes near the edge of its reach; too much is safe but slow. λ = 0.2 does both here. Real controllers pick λ by how close the arm is to a singularity.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>7 · Try it: move the arm, then ask it to reach</h2>
+
+  <p>The left sliders set the joint angles (forward kinematics). The target sliders pick a point, and the arm solves the triangle to reach it (inverse kinematics).</p>
+  <div class="ctl"><label for="k1">Shoulder θ₁</label><input type="range" id="k1" min="-180" max="180" step="1" value="30"><output id="k1o" class="num">30°</output></div>
+  <div class="ctl"><label for="k2">Elbow θ₂</label><input type="range" id="k2" min="-170" max="170" step="1" value="45"><output id="k2o" class="num">45°</output></div>
+  <div class="ctl"><label for="kx">Target x</label><input type="range" id="kx" min="-2" max="2" step="0.05" value="1.2"><output id="kxo" class="num">1.20</output></div>
+  <div class="ctl"><label for="ky">Target y</label><input type="range" id="ky" min="-2" max="2" step="0.05" value="0.6"><output id="kyo" class="num">0.60</output></div>
+  <div class="ctl"><label for="kel">Elbow</label><select id="kel"><option value="1">one way (θ₂ positive)</option><option value="-1">the other way (θ₂ negative)</option></select><button id="kgo" class="pri">Reach the target</button></div>
+  <svg id="karm" viewBox="0 0 420 420" width="420" role="img" aria-label="The two-link arm, the circle it can reach and the target"></svg>
+  <div class="res" id="kres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Set θ₁ = 30°, θ₂ = 45°. Does the tip read (1.073, 1.273), as worked out above?</li>
+   <li>Press Reach with each elbow choice. Same tip, two poses: which would you pick to avoid a wall above the arm?</li>
+   <li>Move the target to x = 1.9. Why does the arm refuse? Which circle is the edge of its reach, and which is the hole in the middle?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: small numbers, many times a second</h2>
+
+  <p>A flight controller updates its orientation hundreds of times a second, and a small companion computer moves thousands of points from a depth camera into the map. Measured on the course machine (an Intel Xeon at 2.10 GHz, NumPy); a small board will be slower, but the ratios hold.</p>
+  <ul>
+   <li><b>Rounding drifts.</b> Multiply a rotation matrix by a 0.01° turn 200,000 times (about eight minutes of a 400 Hz loop). In 32-bit floats the result is no longer a rotation: its columns are off from unit length and right angles by 0.006, and its determinant is 1.006, so it slowly stretches every point. In 64-bit floats the error is 2e-11. Re-squaring the matrix every 1,000 steps keeps 32-bit floats at 3e-08. Quaternions need only one division to fix: divide by their length.</li>
+   <li><b>Many points at once.</b> Moving 100,000 points with one 3 × 3 matrix and a shift took 1.17 ms in 64-bit and 0.73 ms in 32-bit floats: a depth image a frame, with time to spare.</li>
+   <li><b>Kinematics is cheap.</b> Forward kinematics took 1.6 µs; the damped step-by-step inverse took 138.6 µs (seven or eight steps). Geometry, when you have it, is faster still and has no damping to tune.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where frames and kinematics are used</h2>
+
+  <ul>
+   <li><b>Drones:</b> the flight controller keeps the body’s orientation as a quaternion, and turns the motors’ thrust (body frame) into motion over the ground (world frame). Lessons 46 and 47 control and estimate it.</li>
+   <li><b>Camera gimbals:</b> a rotatable camera is a two- or three-joint arm. To keep it pointed at a target while the drone tilts, you solve inverse kinematics every frame.</li>
+   <li><b>Robot arms:</b> pick-and-place in factories is inverse kinematics plus a plan (Lesson 48) that keeps clear of singularities and obstacles.</li>
+   <li><b>Phones and AR:</b> the screen turns when you rotate the phone because its sensors estimate a quaternion; AR glasses place a virtual object by chaining camera and world frames.</li>
+  </ul>
+  <p>Two cautions. Every library has its own conventions: which axis points up, which order Euler angles go in, whether a quaternion is written (w, x, y, z) or (x, y, z, w). Most frame bugs are a convention mismatch, so check the documentation and test with a 90° turn you can picture. And a transform is only as good as the measurement behind it: a camera mounted 2° off makes every point it reports 3.5 cm wrong per metre.</p>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: rotations and transforms in NumPy, the order of 3D turns and gimbal lock, a quaternion, forward and inverse kinematics of the two-link arm, and the rounding drift of the edge corner.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-45-frames-kinematics.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-45-frames-kinematics.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-45-frames-kinematics.ipynb"><code>lesson-45-frames-kinematics.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-45-frames-kinematics.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-45-frames-kinematics.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Now that we can say where the drone is and which way it points, Lesson 46 keeps it there: a feedback loop that measures the error and corrects it, many times a second. See where this lesson leads on the <a href="../../concept-map/#frames">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Lynch and Park, <a href="https://hades.mech.northwestern.edu/index.php/Modern_Robotics"><i>Modern Robotics</i></a> (free preprint PDF), chapters 2 to 6: Configuration Space; Rigid-Body Motions; Forward Kinematics; Velocity Kinematics and Statics; Inverse Kinematics. Chapter 3 is the one for this lesson; 4 to 6 go further. See the <a href="../../sources/#src-modrob">sources page</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#coordinate-frame">coordinate frame</a> · <a href="../../glossary/#rotation-matrix">rotation matrix</a> · <a href="../../glossary/#homogeneous-transform">homogeneous transform</a> · <a href="../../glossary/#quaternion">quaternion</a> · <a href="../../glossary/#forward-kinematics">forward kinematics</a> · <a href="../../glossary/#inverse-kinematics">inverse kinematics</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 45 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../44-multi-agent-rl/"><small>Before this</small><b>Lesson 44 · Multi-agent RL</b><span>The end of Stage 7.</span></a>
+   <a href="../46-pid/"><small>Next lesson</small><b>Lesson 46 · Feedback control and PID</b><span>Holding a drone at a height with a loop that corrects its own errors.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 8, Lesson 45</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-45-frames-kinematics.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["A drone at (0, 0) faces 90° (map north). An object is 2 m straight ahead of it. Where is it in the map?", ["(2, 0)", "(0, 2)", "(−2, 0)", "(0, −2)"], 1, "Ahead is the drone’s x axis, which points north after a 90° turn: (0, 2).", ["That ignores the heading.", null, "That would be a turn the other way, or behind.", "That is behind the drone."]], ["How do you undo a rotation matrix R?", ["Multiply by −R, which points every axis back the other way", "Divide every entry by its determinant", "Multiply by its transpose Rᵀ", "Rotate by the same angle again"], 2, "Its columns are unit length and at right angles, so Rᵀ R = I.", ["−R mirrors through the origin; it is not a turn back.", "The determinant is 1, so that changes nothing.", null, "That turns twice as far."]]], "q2": [["The two-link arm has links 1.0 m and 0.8 m. Which target can it not reach?", ["(1.9, 0)", "(1.2, 0.6)", "(0.5, 0.5)", "(0, 1.5)"], 0, "1.9 m is more than 1.0 + 0.8 = 1.8 m.", [null, "That is the worked example: two answers.", "0.71 m is between 0.2 and 1.8 m.", "1.5 m is within reach."]], ["Why does the step-by-step solver need damping near a straight arm?", ["Because the arm is heavier and much slower to move when held out straight", "The law of cosines fails there", "Damping makes the arm longer", "Near there the tip can hardly move outwards, so plain steps blow up"], 3, "At a singularity the Jacobian loses a direction; damping limits the step.", ["Weight is not in the kinematics.", "The step method does not use it.", "Links keep their length.", null]]], "final": [["What is a coordinate frame?", ["An origin and a set of axes to measure positions from", "A rectangular window drawn on the screen to show the robot", "A single photo taken by the drone’s camera", "The metal body of the robot"], 0, "The same point has different numbers in different frames.", [null, "That is a picture frame.", "That is an image frame.", "That is a mechanical frame."]], ["Turn (1, 0) by 30° anticlockwise. Where does it land?", ["(0.5, 0.866)", "(0.866, −0.5)", "(1, 0.5)", "(0.866, 0.5)"], 3, "(cos 30°, sin 30°).", ["That is 60°.", "That is clockwise.", "That is not unit length.", null]], ["Why pack R and t into one 3 × 3 (or 4 × 4) matrix?", ["So that rotations become faster than shifts", "So that points have more digits", "So that chains of frames become matrix products", "Because a shift cannot be done otherwise"], 2, "Camera to body to map is one product, worked out once.", ["Speed is not the point.", "The extra 1 carries no digits.", null, "You can shift by adding; the matrix just keeps chains tidy."]], ["Yaw 90° then pitch 90°, or pitch then yaw: what happens?", ["The same orientation either way, as with numbers", "Two different results: 3D turns do not commute", "The drone flips upside down both times", "Nothing; one turn cancels the other"], 1, "Measured: the nose ends at (0, 0, −1) one way and (0, 1, 0) the other.", ["Matrix products are not like multiplying numbers.", null, "Neither result is upside down.", "Neither cancels."]], ["What is gimbal lock?", ["A safety catch that stops the camera gimbal moving during take-off", "A broken motor", "A quaternion with length above 1", "At 90° pitch, yaw and roll act alike and one angle is lost"], 3, "Yaw 30° and roll −30° give the same rotation there.", ["That is a mechanical lock.", "It is a property of the angles, not the hardware.", "That is just an unnormalised quaternion.", null]], ["Which quaternion turns 90° about the vertical z axis?", ["(0.707, 0, 0, 0.707)", "(1, 0, 0, 0)", "(0, 0, 0, 1)", "(0.5, 0.5, 0.5, 0.5)"], 0, "(cos 45°, 0, 0, sin 45°).", [null, "That is no turn at all.", "That is 180° about z.", "That turns about a diagonal axis."]], ["θ₁ = 30°, θ₂ = 45° with links 1.0 and 0.8 m. Where is the tip?", ["(1.80, 0)", "(0.866, 0.5)", "(1.073, 1.273)", "(1.273, 1.073)"], 2, "(0.866 + 0.207, 0.5 + 0.773).", ["That is the arm held straight along x.", "That is only the first link.", null, "x and y are swapped."]], ["After 200,000 small float32 rotations the matrix has determinant 1.006. What should the flight software do?", ["Nothing; 1.006 is close enough to 1 to fly on safely", "Re-square it now and then, or keep a quaternion at length 1", "Switch to Euler angles", "Restart the drone"], 1, "Re-squaring every 1,000 steps kept the error at 3e-8.", ["It stretches every point a little, and keeps growing.", null, "Euler angles bring gimbal lock.", "A cheap fix exists."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const FS=[['The drone’s view','In its own frame the pad is at (3, 1): 3 m ahead along its x axis, 1 m to the left along its y axis.','p<sub>drone</sub> = (3, 1)'],
+ ['Turn by the heading','The drone faces 90°. Turning (3, 1) by 90°: (cos 90 · 3 − sin 90 · 1, sin 90 · 3 + cos 90 · 1) = (−1, 3).','R(90°) · (3, 1) = (−1, 3)'],
+ ['Shift by the position','Add the drone’s place in the map, (10, 5): the pad is at (9, 8).','(−1, 3) + (10, 5) = (9, 8)'],
+ ['One matrix','The same in one step: put R and t in a 3 × 3 matrix and give the point a 1.','[0 −1 10; 1 0 5; 0 0 1] · (3, 1, 1) = (9, 8, 1)'],
+ ['And back','To go from the map to the drone: shift by −t, turn by Rᵀ. The map point (8, 9) is (4, 2) for the drone: 4 m ahead, 2 m left.','Rᵀ · ((8, 9) − (10, 5)) = (4, 2)']];
+function drawFr(st){const X=v=>30+v*26,Y=v=>290-v*26;let h='';
+ for(let i=0;i<=14;i+=2)h+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(10.5)}" style="stroke:var(--line);stroke-width:1"/><text x="${X(i)}" y="${Y(0)+16}" text-anchor="middle" style="font:11px var(--f-mono);fill:var(--mute)">${i}</text>`;
+ for(let j=0;j<=10;j+=2)h+=`<line x1="${X(0)}" y1="${Y(j)}" x2="${X(14)}" y2="${Y(j)}" style="stroke:var(--line);stroke-width:1"/><text x="${X(0)-8}" y="${Y(j)+4}" text-anchor="end" style="font:11px var(--f-mono);fill:var(--mute)">${j}</text>`;
+ h+=`<text x="${X(14)}" y="${Y(10.5)-4}" text-anchor="end" style="font:600 12px var(--f-body);fill:var(--mute)">map</text>`;
+ const dx=10,dy=5;h+=`<circle cx="${X(dx)}" cy="${Y(dy)}" r="9" style="fill:var(--acc)"/>`;
+ h+=`<line x1="${X(dx)}" y1="${Y(dy)}" x2="${X(dx)}" y2="${Y(dy+2)}" style="stroke:var(--acc);stroke-width:3"/><text x="${X(dx)+6}" y="${Y(dy+2)}" style="font:600 12px var(--f-body);fill:var(--acc)">drone x (ahead)</text>`;
+ h+=`<line x1="${X(dx)}" y1="${Y(dy)}" x2="${X(dx-2)}" y2="${Y(dy)}" style="stroke:var(--acc);stroke-width:3;opacity:.6"/><text x="${X(dx-2)}" y="${Y(dy)+16}" style="font:600 12px var(--f-body);fill:var(--acc)">drone y (left)</text>`;
+ if(st===0){h+=`<polyline points="${X(dx)},${Y(dy)} ${X(dx)},${Y(dy+3)} ${X(dx-1)},${Y(dy+3)}" style="fill:none;stroke:var(--hot);stroke-width:2;stroke-dasharray:4 3"/><circle cx="${X(dx-1)}" cy="${Y(dy+3)}" r="6" style="fill:var(--hot)"/><text x="40" y="24" style="font:600 13px var(--f-body);fill:var(--ink)">3 along the drone’s x, 1 along its y: (3, 1)</text>`}
+ if(st===1){h+=`<polyline points="${X(dx)},${Y(dy)} ${X(dx-1)},${Y(dy)} ${X(dx-1)},${Y(dy+3)}" style="fill:none;stroke:var(--hot);stroke-width:2;stroke-dasharray:4 3"/><circle cx="${X(dx-1)}" cy="${Y(dy+3)}" r="6" style="fill:var(--hot)"/><text x="40" y="24" style="font:600 13px var(--f-body);fill:var(--ink)">in map directions: −1 along x, 3 along y</text>`}
+ if(st>=2){h+=`<circle cx="${X(9)}" cy="${Y(8)}" r="8" style="fill:var(--ok)"/><text x="${X(9)-12}" y="${Y(8)-12}" text-anchor="end" style="font:600 13px var(--f-mono);fill:var(--ink)">pad (9, 8)</text>`;
+  h+=`<line x1="${X(dx)}" y1="${Y(dy)}" x2="${X(9)}" y2="${Y(8)}" style="stroke:var(--hot);stroke-width:2"/>`}
+ if(st===4){h+=`<circle cx="${X(8)}" cy="${Y(9)}" r="7" style="fill:var(--hot)"/><text x="${X(8)-12}" y="${Y(9)+4}" text-anchor="end" style="font:600 13px var(--f-mono);fill:var(--ink)">(8, 9) → drone (4, 2)</text>`}
+ return h}
+AM.stepper('frsteps',{steps:FS,draw:drawFr});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),L1=1.0,L2=0.8,D=Math.PI/180;
+function fk(a,b){return[L1*Math.cos(a)+L2*Math.cos(a+b),L1*Math.sin(a)+L2*Math.sin(a+b)]}
+function draw(note){const a=+$('k1').value*D,b=+$('k2').value*D,tx=+$('kx').value,ty=+$('ky').value;
+ $('k1o').textContent=$('k1').value+'°';$('k2o').textContent=$('k2').value+'°';$('kxo').textContent=tx.toFixed(2);$('kyo').textContent=ty.toFixed(2);
+ const S=95,O=210,P=(x,y)=>`${O+x*S},${O-y*S}`;const e=[L1*Math.cos(a),L1*Math.sin(a)],t=fk(a,b);let h='';
+ h+=`<circle cx="${O}" cy="${O}" r="${(L1+L2)*S}" style="fill:var(--acc);opacity:.06;stroke:var(--line2)"/><circle cx="${O}" cy="${O}" r="${(L1-L2)*S}" style="fill:var(--card);stroke:var(--line2)"/>`;
+ h+=`<line x1="10" y1="${O}" x2="410" y2="${O}" style="stroke:var(--line)"/><line x1="${O}" y1="10" x2="${O}" y2="410" style="stroke:var(--line)"/>`;
+ h+=`<polyline points="${P(0,0)} ${P(...e)} ${P(...t)}" style="fill:none;stroke:var(--acc);stroke-width:8;stroke-linecap:round;stroke-linejoin:round"/>`;
+ h+=`<circle cx="${O}" cy="${O}" r="7" style="fill:var(--ink)"/><circle cx="${O+e[0]*S}" cy="${O-e[1]*S}" r="6" style="fill:var(--ink)"/><circle cx="${O+t[0]*S}" cy="${O-t[1]*S}" r="6" style="fill:var(--ok)"/>`;
+ h+=`<path d="M${O+tx*S-8},${O-ty*S}h16M${O+tx*S},${O-ty*S-8}v16" style="stroke:var(--hot);stroke-width:3"/>`;
+ $('karm').innerHTML=h;
+ $('kres').innerHTML=`<div><span>Tip (forward kinematics)</span><b class="num">(${t[0].toFixed(3)}, ${t[1].toFixed(3)})</b></div><div><span>Distance to target</span><b class="num">${Math.hypot(t[0]-tx,t[1]-ty).toFixed(3)} m</b></div>`+(note?`<div><span>Inverse kinematics</span><b>${note}</b></div>`:'')}
+function reach(){const tx=+$('kx').value,ty=+$('ky').value,s=+$('kel').value,c2=(tx*tx+ty*ty-L1*L1-L2*L2)/(2*L1*L2);
+ if(Math.abs(c2)>1){draw(`out of reach: cos θ₂ = ${c2.toFixed(2)}, no triangle has those sides`);return}
+ const b=s*Math.acos(c2),a=Math.atan2(ty,tx)-Math.atan2(L2*Math.sin(b),L1+L2*Math.cos(b));
+ $('k1').value=Math.round(a/D);$('k2').value=Math.round(b/D);draw(`θ₁ = ${(a/D).toFixed(2)}°, θ₂ = ${(b/D).toFixed(2)}° (sliders round to whole degrees)`)}
+['k1','k2','kx','ky'].forEach(i=>$(i).oninput=()=>draw());$('kgo').onclick=reach;draw();
+
+}
+</script>
+</body>
+</html>

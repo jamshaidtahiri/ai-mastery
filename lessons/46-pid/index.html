@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 46 · Feedback control and PID · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="46-pid" data-title="Lesson 46 · Feedback control and PID">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-46-pid.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-8">Stage 8 · Robotics and control</a></li><li aria-current="page">Lesson 46</li></ol>
+  <h1>Feedback control and PID</h1>
+  <p class="lede">Hold a drone at 2 metres with a loop that measures its height and corrects the thrust, hundreds of times a second. You will see why pushing in proportion to the error is not enough, add memory and a brake, work one PID step by hand, and meet the four troubles a real drone brings.</p>
+  <p class="lmeta">Stage 8 · Lesson 46 · about 50 minutes · needs Lesson 45</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-46-pid.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why p pid hand"><span class="rt-n">1</span><div><a href="#why">The loop</a><small>Sections 1–4 · feedback, P, I and D, one step by hand</small><span class="rt-c"></span></div></li><li data-secs="real rate"><span class="rt-n">2</span><div><a href="#real">On a real drone</a><small>Sections 5–6 · noise, windup, weight, gusts, loop rate</small><span class="rt-c"></span></div></li><li data-secs="lab edge meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and size it</a><small>Sections 7–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="46" data-stage="8" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Measure and correct</a></li><li><a href="#p">2 Proportional</a></li><li><a href="#pid">3 I and D</a></li><li><a href="#hand">4 One step by hand</a></li><li><a href="#real">5 Real-world troubles</a></li><li><a href="#rate">6 How fast to loop</a></li><li><a href="#lab">7 Tuning lab</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Measure, compare, correct, repeat</h2>
+
+  <p>Lesson 45 told us where the drone is. Now keep it there. Ask your drone to hover at 2 metres and you meet the problem every machine has: you cannot simply set the motors to “2 metres”. The thrust that holds it depends on its weight, the battery voltage, the air, a gust that arrives without warning. Fixed settings drift.</p>
+  <p>The answer is <a href="../../glossary/#feedback-loop">feedback</a>. Measure the height, compare it with the height you want (the <a href="../../glossary/#setpoint">setpoint</a>), and change the thrust according to the difference, the <b>error</b>. Then do it again, hundreds of times a second. You do this when you ride your motorbike at a steady 60: glance at the speedometer, a little more throttle if you are slow, a little less if fast. Nobody calculates the exact throttle for a hill; the loop finds it.</p>
+  <p>Our running example, simulated on the course machine: a 1.2 kg drone, motors that take 0.05 s to respond and can push at most twice its weight, a little air drag. It starts on the ground and is told to hold 2 m. Holding it still needs 11.77 N of thrust, its weight.</p>
+
+ </div>
+</section>
+<section class="band" id="p">
+ <div class="wrap">
+  <h2>2 · P: push in proportion to the error</h2>
+
+  <p>The simplest rule: thrust proportional to the error. Two metres short, push hard; one centimetre short, push a little.</p>
+  <p class="eq">u = K<sub>p</sub> · e,  e = setpoint − height</p>
+  <p>With K<sub>p</sub> = 10 newtons per metre, the drone lifts off and then stops short. It hangs 1.11 m below 2 m and keeps bobbing. The reason is simple arithmetic: to hold its weight of 11.77 N, P needs an error of 11.77 ÷ 10 = 1.18 m. No error, no thrust, so it can never sit exactly on the setpoint. This leftover is the <a href="../../glossary/#steady-state-error">steady-state error</a>.</p>
+  <p>Turn up the gain to K<sub>p</sub> = 40 and the leftover shrinks to 0.34 m, but the drone shoots 75% past its target and swings for ever. A stronger push gets there faster and carries more speed into the target, and the motor lag means the correction always arrives a little late. More gain buys accuracy with wobble. P alone cannot have both.</p>
+
+ </div>
+</section>
+<section class="band plane" id="pid">
+ <div class="wrap">
+  <h2>3 · I remembers, D looks ahead</h2>
+
+  <p>Two more terms fix the two problems.</p>
+  <ul>
+   <li><b>I, the integral,</b> adds up the error over time. While the drone hangs short, the sum grows, and so does the push, until the error is gone. When the error is zero the integral stays where it got to, holding exactly the thrust the weight needs. It is the controller’s memory: “I have been low for a while, push more.” With K<sub>i</sub> = 6 the leftover vanishes, but the drone now overshoots by 97%, because the memory keeps pushing after it arrives.</li>
+   <li><b>D, the derivative,</b> uses how fast the error is changing. If the error is shrinking fast, the drone is about to arrive, so D eases off early, like letting go of the throttle before a red light. It is the brake.</li>
+  </ul>
+  <p class="eq">u = K<sub>p</sub> e + K<sub>i</sub> ∫ e dt + K<sub>d</sub> de/dt</p>
+  <p>That is the <a href="../../glossary/#pid-controller">PID controller</a>, and with K<sub>p</sub> = 10, K<sub>i</sub> = 6, K<sub>d</sub> = 6 our drone climbs to 2 m with 1.7% <a href="../../glossary/#overshoot">overshoot</a>, stays within 5 cm after 2.38 s (its <a href="../../glossary/#settling-time">settling time</a>) and ends with no error. Three numbers, no model of the drone. That is why PID runs inside nearly every drone, oven, cruise control and factory valve.</p>
+
+ </div>
+</section>
+<section class="band" id="hand">
+ <div class="wrap">
+  <h2>4 · One step, by hand</h2>
+
+  <div class="stepper" id="pidsteps"><h3>Worked example: one PID step by hand</h3><p>Halfway up: the drone is at 1.50 m, it was at 1.48 m 0.02 s ago, and the error so far adds up to 1.2 metre-seconds. Gains 10, 6 and 6. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of one PID calculation: the three terms as bars, their sum, and the hover thrust for comparison"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>The sum, 6.2 N, is well below the 11.77 N that holds the drone up. So at this moment the controller is <i>braking</i>: the drone is rising at 1 m/s with half a metre to go, and D says it will overshoot if it keeps that speed. Each term has a plain job: P reacts to where you are, I to where you have been, D to where you are heading.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="real">
+ <div class="wrap">
+  <h2>5 · What goes wrong on a real drone</h2>
+
+  <p>The textbook PID is a starting point. Four problems appear the moment it meets hardware, and each has a standard fix. All measured on the same simulated drone.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>problem</th><th>what happens</th><th>fix</th><th>after the fix</th></tr></thead><tbody>
+   <tr><td><b>Noisy sensor</b>: height read with ±5 cm of noise</td><td>D takes the slope of the noise, which is huge. The thrust command jumps by 11.5 N (spread), the motors hit their limits, and the drone sits 0.49 m low.</td><td>Smooth the derivative over about 0.05 s.</td><td>Settles in 2.98 s; thrust spread 5.9 N.</td></tr>
+   <tr><td><b>Integral windup</b>: held on the ground for 3 s</td><td>The integral keeps adding error the motors cannot act on. Released, the drone shoots up to 4.40 m.</td><td><a href="../../glossary/#integral-windup">Anti-windup</a>: stop adding while the thrust is at its limit.</td><td>Peaks at 2.08 m.</td></tr>
+   <tr><td><b>Unknown weight</b>: 10% heavier than expected</td><td>With <a href="../../glossary/#feedforward">feedforward</a> of the expected hover thrust and only P and D, it settles fast (1.73 s) when the weight is right, but hangs 0.12 m short when it is wrong.</td><td>Keep I, so the loop learns the real weight.</td><td>PID: 1.2% overshoot, 2.57 s, no error.</td></tr>
+   <tr><td><b>Gusts</b>: a 5 N downdraught for half a second at 6 s</td><td>The drone drops 28 cm.</td><td>Nothing extra: this is what feedback is for.</td><td>Back within 5 cm at 9.5 s, 3 s after the gust ends.</td></tr>
+  </tbody></table></div>
+  <p>The last row is the point of the whole lesson. Nobody told the controller a gust was coming, or how strong. It saw the height fall and pushed back.</p>
+
+ </div>
+</section>
+<section class="band" id="rate">
+ <div class="wrap">
+  <h2>6 · How fast must the loop run?</h2>
+
+  <p>A computer runs the loop in steps: measure, compute, set the motors, wait. How long can it wait? Measured on the same drone with the same gains:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>loop rate</th><th>overshoot</th><th>inside 5 cm after</th></tr></thead><tbody>
+   <tr><td class="num">400 Hz</td><td class="num">1.7%</td><td class="num">2.38 s</td></tr><tr><td class="num">50 Hz</td><td class="num">1.6%</td><td class="num">2.42 s</td></tr><tr><td class="num">10 Hz</td><td class="num">1.1%</td><td class="num">2.56 s</td></tr><tr><td class="num">7 Hz</td><td class="num">1.2%</td><td class="num">2.66 s</td></tr><tr><td class="num">5 Hz</td><td class="num">10.1%</td><td class="num">9.78 s</td></tr><tr><td class="num">4 Hz</td><td class="num">27.0%</td><td class="num">never in 10 s</td></tr>
+  </tbody></table></div>
+  <p>Height changes slowly, so this loop is happy down to about 7 Hz and falls apart only at 4 to 5 Hz. The rule of thumb is to sample many times faster than the quickest thing the loop must react to. A drone’s <i>tilt</i> changes in hundredths of a second, which is why flight controllers run their attitude loops at hundreds of hertz and their position loops much slower: fast loops inside slow ones, a <b>cascade</b>.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>7 · Try it: tune the hover yourself</h2>
+
+  <p>The same drone, simulated in your browser for 10 seconds. Drag the gains and watch the height (blue) and the thrust command (grey).</p>
+  <div class="ctl"><label for="pkp">K<sub>p</sub></label><input type="range" id="pkp" min="0" max="40" step="1" value="10"><output id="pkpo" class="num">10</output></div>
+  <div class="ctl"><label for="pki">K<sub>i</sub></label><input type="range" id="pki" min="0" max="15" step="0.5" value="6"><output id="pkio" class="num">6</output></div>
+  <div class="ctl"><label for="pkd">K<sub>d</sub></label><input type="range" id="pkd" min="0" max="15" step="0.5" value="6"><output id="pkdo" class="num">6</output></div>
+  <div class="ctl"><label for="pnz">Sensor noise</label><input type="range" id="pnz" min="0" max="0.1" step="0.01" value="0"><output id="pnzo" class="num">0 m</output></div>
+  <div class="ctl"><label for="phz">Loop rate</label><select id="phz"><option value="400">400 Hz</option><option value="50">50 Hz</option><option value="10">10 Hz</option><option value="5">5 Hz</option><option value="4">4 Hz</option></select>
+   <label><input type="checkbox" id="paw" checked> anti-windup</label> <label><input type="checkbox" id="pgu"> gust at 6 s</label> <label><input type="checkbox" id="pho"> held down for 3 s</label></div>
+  <svg id="pplot" viewBox="0 0 440 260" width="440" role="img" aria-label="Height and thrust over ten seconds"></svg>
+  <div class="res" id="pres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Set K<sub>i</sub> and K<sub>d</sub> to 0. How far short does it hang with K<sub>p</sub> = 10, and with 30?</li>
+   <li>Bring back K<sub>i</sub> = 6 only. How big is the overshoot? Now add K<sub>d</sub> until it stops swinging.</li>
+   <li>Tick “held down” and untick anti-windup. How high does it fly when released?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: a PID costs almost nothing</h2>
+
+  <ul>
+   <li><b>One step is a few multiplications.</b> A PID step in plain Python took about 0.2 µs on the course machine (an Intel Xeon at 2.10 GHz). At 400 Hz that is under a ten-thousandth of the processor. The flight controller on a real drone runs it in C on a small microcontroller, many loops at once.</li>
+   <li><b>The whole 10-second simulation</b> took about 16 ms in Python: a tuning search over hundreds of gain settings fits in a few seconds on a laptop or a Raspberry Pi class board (it will be several times slower there; the ratios hold).</li>
+   <li><b>Where the time really goes</b> on a drone is not the arithmetic but waiting for sensors, filtering their noise (Lesson 47) and keeping the loop on time. A loop that sometimes runs late behaves like a slower loop, and the table above shows where that ends.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where feedback control is used</h2>
+
+  <ul>
+   <li><b>Drones:</b> PX4 and other open autopilots stack PID loops: angular rate (fastest), attitude, velocity, position (slowest). Lesson 49 runs one in simulation.</li>
+   <li><b>Your house and kitchen:</b> an oven holding 180 °C, a geyser’s thermostat, an inverter AC holding a room’s temperature.</li>
+   <li><b>Vehicles:</b> cruise control, an electric motor’s speed controller, a camera gimbal holding a level horizon.</li>
+   <li><b>Factories:</b> pressure, flow and temperature in pipes, millions of PID loops.</li>
+  </ul>
+  <p>Two cautions. Gains tuned in simulation are a first guess: the real drone has a different weight, motor lag and sensor noise, so retune with small steps, a tether and a hand near the kill switch. And PID only reacts to errors; when you know a lot about the machine, model-based control (Lesson 50 and later reading) can do better.</p>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: the drone’s height as a simulation, P, PI and PID controllers, noise, windup, feedforward and the loop rate, each measured.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-46-pid.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-46-pid.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-46-pid.ipynb"><code>lesson-46-pid.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-46-pid.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-46-pid.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Every loop here trusted its height sensor. Real sensors are noisy and drift. Lesson 47 combines a noisy barometer with an accelerometer into one estimate that is better than either: the Kalman filter. See where this lesson leads on the <a href="../../concept-map/#pid">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Åström and Murray, <a href="https://www.cds.caltech.edu/~murray/amwiki/Main_Page.html"><i>Feedback Systems</i></a> (first edition, free online), chapter 10, PID Control. Chapters 6 and 7 (state and output feedback) come back after Lesson 47. See the <a href="../../sources/#src-fbs">sources page</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#feedback-loop">feedback loop</a> · <a href="../../glossary/#setpoint">setpoint</a> · <a href="../../glossary/#pid-controller">PID controller</a> · <a href="../../glossary/#steady-state-error">steady-state error</a> · <a href="../../glossary/#integral-windup">integral windup</a> · <a href="../../glossary/#feedforward">feedforward</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 46 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../45-frames-kinematics/"><small>Before this</small><b>Lesson 45 · Frames and kinematics</b><span>Where things are, and how arms reach.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 47 · The Kalman filter</b><span>Turning noisy sensors into one good estimate.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 8, Lesson 46</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-46-pid.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["With P only and K<sub>p</sub> = 10, why does the 1.2 kg drone hang short?", ["The motors are too weak to lift it all the way up to 2 m", "P makes it overshoot", "The sensor is wrong", "Holding 11.8 N needs a lasting error of about 1.2 m"], 3, "Thrust = Kp × error, so holding the weight needs a lasting error.", ["They can push twice the weight.", "With Kp 10 it never reaches the target.", "There is no noise in this run.", null]], ["In the step by hand, the D term is −6 N. What does it mean?", ["The drone is falling fast and needs a much bigger push upwards", "The error is shrinking fast: about to arrive, so ease off", "The integral is negative", "The sensor failed"], 1, "The error fell from 0.52 to 0.50 m in 0.02 s: D brakes before arrival.", ["It is rising, not falling.", null, "I and D are separate terms.", "The readings are fine."]]], "q2": [["The drone is held on the ground for 3 s, then let go. Without anti-windup, what happens?", ["It stays on the ground until the whole controller is restarted", "It settles faster", "It shoots to about 4.4 m: the integral grew while it was stuck", "Nothing changes"], 2, "The stored error keeps pushing after release.", ["It flies.", "It settles later.", null, "Peak 4.40 m against 2.08 m."]], ["Our altitude loop works at 7 Hz. Why do flight controllers still run attitude loops at hundreds of hertz?", ["Tilt changes in hundredths of a second: it needs faster loops", "Because faster loops always use less battery power on any drone", "Because 7 Hz is illegal", "To heat the processor"], 0, "Sample many times faster than the quickest change the loop must catch.", [null, "Speed has little to do with battery use.", "There is no such rule.", "It is not about heat."]]], "final": [["What is the error in a feedback loop?", ["A fault somewhere in the control code", "The motor’s lag", "The sensor’s noise", "The setpoint minus the measurement"], 3, "Everything the controller does is computed from it.", ["That is a bug.", "Lag delays the response.", "Noise disturbs the measurement.", null]], ["What does the integral term remember?", ["The very first error the controller ever saw", "The highest point reached", "How much error there has been over time", "The last command it sent to the motors"], 2, "While the drone hangs short, the sum grows until the error is gone.", ["It sums them all, not one.", "That is not tracked.", null, "It sums errors, not commands."]], ["Which change removes P’s steady-state error?", ["Adding an I term", "A larger K<sub>p</sub>", "A faster loop", "A lighter sensor"], 0, "The integral holds the hover thrust with zero error.", [null, "It shrinks it and adds wobble.", "Rate does not change it.", "Weight of the sensor is not the issue."]], ["With PID (10, 6, 6), how does the climb to 2 m go?", ["It overshoots by almost 100% and keeps swinging", "1.7% overshoot, inside 5 cm by 2.4 s, no error", "It never leaves the ground", "It climbs but hangs 1.1 m short of the target"], 1, "D brakes the swing; I removes the leftover.", ["That was PI without D.", null, "It flies.", "That was P alone."]], ["Sensor noise of ±5 cm makes the thrust jump wildly. Which term is to blame, and the fix?", ["P; lower K<sub>p</sub> to zero and rely on the I term", "I; remove it", "D; smooth the derivative", "None; noise never matters"], 2, "The slope of noise is huge; smoothing over 0.05 s halved the thrust spread.", ["P scales noise; D scales its slope.", "I averages noise away.", null, "It made the drone sit 0.49 m low."]], ["What does feedforward add?", ["A second height sensor fitted to the drone", "The thrust you expect to need, before any error", "A faster processor", "More integral"], 1, "With the right weight PD and feedforward settle in 1.7 s; with the wrong one they hang short.", ["It uses a model, not a sensor.", null, "It is a term, not hardware.", "It is separate from I."]], ["A 5 N downdraught hits for half a second. What does the PID loop do?", ["It cannot react to anything it was not told about in advance", "It climbs to 4 m", "The drone falls to the ground", "The drone dips about 28 cm and is back within 5 cm 3 s later"], 3, "Feedback reacts to what it measures.", ["Reacting to the unknown is the point of feedback.", "That was windup.", "It recovers.", null]], ["One PID step takes about 0.2 µs in Python. What limits a real drone’s loop instead?", ["Waiting for sensors, filtering and keeping time", "The square roots and divisions in the PID formula", "The size of the gains", "Nothing; it can run at any rate"], 0, "The arithmetic is tiny; timing and sensing are the hard part.", [null, "A PID has no square roots.", "Gains are just numbers.", "Late loops act like slow ones."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const PS=[['The error','Setpoint 2.00 m, height 1.50 m: e = 0.50 m.','e = 2.00 − 1.50 = 0.50'],
+ ['P','Push in proportion to the error.','P = 10 × 0.50 = 5.0 N'],
+ ['I','The error so far adds up to 1.2 m·s: the memory adds its push.','I = 6 × 1.2 = 7.2 N'],
+ ['D','The error went from 0.52 to 0.50 m in 0.02 s: shrinking at 1 m/s. D brakes.','D = 6 × (0.50 − 0.52) ÷ 0.02 = −6.0 N'],
+ ['The command','Add them. 6.2 N is less than the 11.77 N that holds the drone up, so it slows its climb before it arrives.','u = 5.0 + 7.2 − 6.0 = 6.2 N']];
+function drawPid(st){const vals=[['P',5.0,'var(--acc)'],['I',7.2,'var(--ok)'],['D',-6.0,'var(--hot)'],['sum',6.2,'var(--ink)']],Y0=180,sc=10;let h='';
+ h+=`<line x1="20" y1="${Y0}" x2="400" y2="${Y0}" style="stroke:var(--line2)"/>`;
+ h+=`<line x1="20" y1="${Y0-11.77*sc}" x2="400" y2="${Y0-11.77*sc}" style="stroke:var(--mute);stroke-dasharray:5 4"/><text x="400" y="${Y0-11.77*sc-6}" text-anchor="end" style="font:12px var(--f-body);fill:var(--mute)">hover 11.77 N</text>`;
+ const show=[0,1,2,3,4][st];vals.forEach(([n,v,c],i)=>{const on=(i<3&&st>=i+1)||(i===3&&st>=4);const x=50+i*90,hgt=v*sc;
+  h+=`<rect x="${x}" y="${v>0?Y0-hgt:Y0}" width="56" height="${Math.abs(hgt)}" rx="4" style="fill:${c};opacity:${on?0.8:0.08}"/>`;
+  h+=`<text x="${x+28}" y="${Y0+(v>0?18:-hgt+18)}" text-anchor="middle" style="font:600 13px var(--f-body);fill:var(--ink);opacity:${on?1:0.3}">${n}</text>`;
+  if(on)h+=`<text x="${x+28}" y="${v>0?Y0-hgt-6:Y0-6}" text-anchor="middle" style="font:600 13px var(--f-mono);fill:var(--ink)">${v.toFixed(1).replace('-','−')}</text>`});
+ if(st===0)h+=`<text x="210" y="40" text-anchor="middle" style="font:600 15px var(--f-mono);fill:var(--ink)">e = 0.50 m</text>`;
+ return h}
+AM.stepper('pidsteps',{steps:PS,draw:drawPid});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),M=1.2,G=9.81,DR=0.3,TAU=0.05,UMAX=2*M*G,DT=0.0025,T=10;
+function rnd(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+function gauss(r){let u=0,v=0;while(u===0)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function sim(kp,ki,kd,nz,hz,aw,gust,hold){const n=Math.round(T/DT),cd=1/hz,every=Math.max(1,Math.round(cd/DT)),r=rnd(12345);let z=0,v=0,th=0,u=0,I=0,prev=null,dl=0;const zs=[],us=[];
+ for(let k=0;k<n;k++){const t=k*DT;if(k%every===0){const e=2-(z+nz*gauss(r));let d=prev===null?0:(e-prev)/cd;if(nz>0){const a=cd/(0.05+cd);dl+=a*(d-dl);d=dl}prev=e;
+   const c=kp*e+ki*(I+e*cd)+kd*d;if(!aw||(c>0&&c<UMAX))I+=e*cd;u=Math.min(UMAX,Math.max(0,kp*e+ki*I+kd*d))}
+  th+=DT/TAU*(u-th);let f=th-M*G-DR*M*v;if(gust&&t>=6&&t<6.5)f-=5;if(hold&&t<3)f-=30;v+=f/M*DT;z+=v*DT;if(z<0){z=0;v=Math.max(v,0)}if(k%10===0){zs.push(z);us.push(u)}}
+ return{zs,us}}
+function draw(){const kp=+$('pkp').value,ki=+$('pki').value,kd=+$('pkd').value,nz=+$('pnz').value,hz=+$('phz').value;
+ $('pkpo').textContent=kp;$('pkio').textContent=ki;$('pkdo').textContent=kd;$('pnzo').textContent=nz.toFixed(2)+' m';
+ const {zs,us}=sim(kp,ki,kd,nz,hz,$('paw').checked,$('pgu').checked,$('pho').checked),N=zs.length,X=i=>40+i/(N-1)*390,Y=z=>220-z*45,YU=u=>220-u/UMAX*180;let h='';
+ for(let z=0;z<=4;z++)h+=`<line x1="40" y1="${Y(z)}" x2="430" y2="${Y(z)}" style="stroke:var(--line)"/><text x="34" y="${Y(z)+4}" text-anchor="end" style="font:11px var(--f-mono);fill:var(--mute)">${z} m</text>`;
+ for(let s=0;s<=10;s+=2)h+=`<text x="${X(s/10*(N-1))}" y="238" text-anchor="middle" style="font:11px var(--f-mono);fill:var(--mute)">${s} s</text>`;
+ h+=`<line x1="40" y1="${Y(2)}" x2="430" y2="${Y(2)}" style="stroke:var(--ok);stroke-dasharray:5 4"/>`;
+ h+=`<polyline points="${us.map((u,i)=>X(i)+','+YU(u)).join(' ')}" style="fill:none;stroke:var(--mute);stroke-width:1;opacity:.6"/>`;
+ h+=`<polyline points="${zs.map((z,i)=>X(i)+','+Y(Math.min(z,4.4))).join(' ')}" style="fill:none;stroke:var(--acc);stroke-width:2.5"/>`;
+ $('pplot').innerHTML=h;const mx=Math.max(...zs),last=zs.slice(-Math.round(N/5)),ss=last.reduce((a,b)=>a+b,0)/last.length-2;let st=null;for(let i=N-1;i>=0;i--)if(Math.abs(zs[i]-2)>0.05){st=i<N-1?(i+1)*10*DT:null;break}
+ $('pres').innerHTML=`<div><span>Highest point</span><b class="num">${mx.toFixed(2)} m</b></div><div><span>Inside 5 cm after</span><b class="num">${st===null?'never in 10 s':st.toFixed(2)+' s'}</b></div><div><span>Error over the last 2 s</span><b class="num">${ss.toFixed(3).replace('-','−')} m</b></div>`}
+['pkp','pki','pkd','pnz','phz','paw','pgu','pho'].forEach(i=>$(i).oninput=draw);draw();
+
+}
+</script>
+</body>
+</html>
