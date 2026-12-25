@@ -240,13 +240,19 @@
  },
  "46": {
   "drive_folder": "1jR3yy_vmH5T4Qqzj6VfuviGrEfIcCH86",
-  "drive_notebook": "1vsdMLm4GwkLfU3bZ3HJ0k8GtKl60LBsG",
-  "notion": "441f997bb0db81ae86e2d08add1516eb"
+  "drive_notebook": "16KdA2Hbkfbql7v6snmVq9KuJ5v-PjI4A",
+  "notion": "441f997bb0db81ae86e2d08add1516eb",
+  "drive_notebook_replaced": [
+   "1vsdMLm4GwkLfU3bZ3HJ0k8GtKl60LBsG"
+  ]
  },
  "47": {
   "drive_folder": "1cK7EW4Jvdpk1_XvdipORzumdMsnM1APP",
-  "drive_notebook": "1klPbrq8aiioyEK1loY_AGNwI3zG8kt1P",
-  "notion": "441f997bb0db81e7850bc1d5325b3aa1"
+  "drive_notebook": "18H47iiFdmDUNucjUoLfQNTo7iAITX-1m",
+  "notion": "441f997bb0db81e7850bc1d5325b3aa1",
+  "drive_notebook_replaced": [
+   "1klPbrq8aiioyEK1loY_AGNwI3zG8kt1P"
+  ]
  },
  "48": {
   "drive_folder": "1HtxOro4ce9J-NSLSI08fcKeNZvQDhL8W",
@@ -260,7 +266,10 @@
  },
  "50": {
   "drive_folder": "1ah0y8GCdVmAFDDXlihiWRm4cXRtALkYM",
-  "drive_notebook": "1k8ilKA9TSHzj6tfozMbED0ZLRJD8NezI",
-  "notion": "441f997bb0db811fa03cf42e0d70a7a3"
+  "drive_notebook": "16WAIOlDtMBtUFEqi8o_3ieZCWmPdGwQy",
+  "notion": "441f997bb0db811fa03cf42e0d70a7a3",
+  "drive_notebook_replaced": [
+   "1k8ilKA9TSHzj6tfozMbED0ZLRJD8NezI"
+  ]
  }
 }
