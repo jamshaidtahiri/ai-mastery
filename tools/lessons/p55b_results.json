@@ -1,0 +1,52 @@
+{
+ "chunks": 388,
+ "vectors": 31628,
+ "full_ms": 2.78,
+ "full_hit1": 0.6166666666666667,
+ "runs": [
+  {
+   "nprobe": 1,
+   "tcs": 0.5,
+   "ndocs": 32,
+   "cand": 285.03333333333336,
+   "centres_kept": 10.25,
+   "scored": 8.0,
+   "same_first": 0.517,
+   "hit1": 0.48333333333333334,
+   "ms": 8.03
+  },
+  {
+   "nprobe": 2,
+   "tcs": 0.45,
+   "ndocs": 64,
+   "cand": 331.3,
+   "centres_kept": 14.816666666666666,
+   "scored": 16.0,
+   "same_first": 0.767,
+   "hit1": 0.6,
+   "ms": 9.37
+  },
+  {
+   "nprobe": 4,
+   "tcs": 0.4,
+   "ndocs": 128,
+   "cand": 362.0833333333333,
+   "centres_kept": 25.116666666666667,
+   "scored": 32.0,
+   "same_first": 0.833,
+   "hit1": 0.6166666666666667,
+   "ms": 10.39
+  },
+  {
+   "nprobe": 8,
+   "tcs": 0.3,
+   "ndocs": 256,
+   "cand": 380.35,
+   "centres_kept": 67.03333333333333,
+   "scored": 64.0,
+   "same_first": 0.917,
+   "hit1": 0.65,
+   "ms": 10.46
+  }
+ ]
+}

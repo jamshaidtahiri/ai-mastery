@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 55 · Rewriting and reranking · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="55-rewrite-rerank" data-title="Lesson 55 · Rewriting and reranking">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-55-rewrite-rerank.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-9">Stage 9 · Knowledge representation, ingestion and retrieval</a></li><li aria-current="page">Lesson 55</li></ol>
+  <h1>Query rewriting and reranking</h1>
+  <p class="lede">Take the best thirty results of a fast search and look again more carefully. You will rewrite questions, score chunks word by word with late interaction, train a small reranker without letting it see its own answers, compress word vectors the ColBERTv2 way, shortlist the PLAID way, and size up searching pictures of pages.</p>
+  <p class="lmeta">Stage 9 · Lesson 55 · about 55 minutes · needs Lesson 54</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-55-rewrite-rerank.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why rewrite late"><span class="rt-n">1</span><div><a href="#why">Look again</a><small>Sections 1–3 · two stages, rewriting, late interaction</small><span class="rt-c"></span></div></li><li data-secs="measure colbert"><span class="rt-n">2</span><div><a href="#measure">Measured and made cheap</a><small>Sections 4–5 · the measured table, ColBERTv2, PLAID, page images</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 6–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="55" data-stage="9" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Two stages</a></li><li><a href="#rewrite">2 Rewriting the question</a></li><li><a href="#late">3 Late interaction</a></li><li><a href="#measure">4 Measured</a></li><li><a href="#colbert">5 ColBERTv2 and PLAID</a></li><li><a href="#lab">6 Rerank lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#security">8 Security corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Search fast, then look again carefully</h2>
+
+  <p>Lessons 52 to 54 built searches that score every chunk quickly: one number per chunk, compared with one number per question. They are good at bringing the right chunk into the top thirty and less good at putting it first. Real systems therefore work in two stages. The first stage is fast and casts a wide net; a second stage, a <a href="../../glossary/#reranking">reranker</a>, reads only those thirty candidates with a slower, sharper tool and reorders them.</p>
+  <p>Think of hiring: a quick read of a thousand CVs for keywords, then a careful interview with the best thirty. The interview would be far too slow for all thousand, and the CV scan too crude to pick the winner.</p>
+  <p>Three families of sharper tool, from cheapest to most careful:</p>
+  <ul>
+   <li><b>Bi-encoder</b> (Lesson 52): question and chunk each become one vector, separately. Fast, because chunk vectors are computed once in advance.</li>
+   <li><b>Late interaction</b>: each word of the question and of the chunk keeps its own vector, and they are matched word by word at search time.</li>
+   <li><b><a href="../../glossary/#cross-encoder">Cross-encoder</a></b>: a transformer reads the question and the chunk together and outputs one relevance score. The most careful, and it must run once for every candidate on every question.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="rewrite">
+ <div class="wrap">
+  <h2>2 · Rewriting the question first</h2>
+
+  <p>Before searching, the question itself can be improved: add words the documents are likely to use, fix spelling, or split a two-part question into two searches. The oldest version adds related words automatically. We tried adding each question word’s two nearest neighbours from the course’s LSA (Lesson 52):</p>
+  <ul>
+   <li>“cost of using a code built for the wrong weather” gained the words heuristics, spaces, filtered, windy, uniform and mud.</li>
+   <li>Found first fell from 82% to 58%, in the top five from 95% to 85%.</li>
+  </ul>
+  <p>The added words were neighbours by company, not by meaning, and they pulled the search towards other lessons, the same drift Lesson 54’s search-again rule showed. Rewriting works when the rewriter understands the question: a language model asked to restate a question in the words a manual would use can help, and Lesson 65 measures that with a model in the loop. The rule to keep: test any rewrite against the original question, and keep the original in the search as well.</p>
+
+ </div>
+</section>
+<section class="band plane" id="late">
+ <div class="wrap">
+  <h2>3 · Late interaction: match word by word</h2>
+
+  <p><a href="../../glossary/#late-interaction">Late interaction</a>, the idea behind ColBERT, keeps one vector for every word (token) of the chunk. To score a chunk, each question word finds the chunk word most similar to it, and those best similarities are added up. This is <b>MaxSim</b>:</p>
+  <p class="eq">score(q, d) = Σ over question words i of max over chunk words j of cos(qᵢ, dⱼ)</p>
+  <div class="stepper" id="msteps"><h3>Worked example: late interaction (MaxSim)</h3><p>A three-word question against a short chunk. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of MaxSim: each question word finds its most similar chunk word, and the best similarities are added"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>It is finer than one vector per chunk, because a single rare word in a long chunk still finds its match instead of being averaged away, and it is cheaper than a cross-encoder, because the chunk word vectors are computed once in advance. In ColBERT the word vectors come from a transformer, so each depends on its sentence; here we use the course’s LSA word vectors, which do not.</p>
+
+ </div>
+</section>
+<section class="band" id="measure">
+ <div class="wrap">
+  <h2>4 · Measured: rerankers built from the course</h2>
+
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>method</th><th>found first</th><th>in the top 5</th><th>MRR</th></tr></thead><tbody>
+   <tr><td>BM25 alone</td><td class="num">82%</td><td class="num">95%</td><td class="num">0.868</td></tr><tr><td>MaxSim over every chunk</td><td class="num">62%</td><td class="num">90%</td><td class="num">0.738</td></tr><tr><td>BM25 top 30, reranked by MaxSim</td><td class="num">62%</td><td class="num">88%</td><td class="num">0.741</td></tr><tr><td>BM25 top 30, BM25 and MaxSim fused</td><td class="num">73%</td><td class="num">93%</td><td class="num">0.816</td></tr><tr><td>BM25 top 30, learned reranker</td><td class="num">80%</td><td class="num">95%</td><td class="num">0.855</td></tr><tr><td>question expanded with neighbours</td><td class="num">58%</td><td class="num">85%</td><td class="num">0.698</td></tr>
+  </tbody></table></div>
+  <p>The <b>learned reranker</b> is a small <a href="../../glossary/#learning-to-rank">learning-to-rank</a> model: Lesson 8’s logistic regression on four signals for each of BM25’s top 30 (the BM25 score, the LSA cosine, the MaxSim score, and the share of question words the chunk contains), trained to say “holds the answer” or not. Each question was scored by a model trained on the other 59, so it never saw its own answer. It came out level with BM25 (80% against 82%): it learned to lean on BM25 (weight 0.83) and word coverage (0.56), a little on LSA (0.55), and to ignore MaxSim (-0.12).</p>
+  <p>Once again the honest summary is that tools built from 72,705 words do not beat good word matching on these questions; MaxSim on LSA word vectors inherits LSA’s weakness. The research says the picture changes with trained neural models: in the BEIR study (Thakur and others, 2021), “re-ranking and late-interaction-based models on average achieve the best zero-shot performances”, at a high computing cost. The notebook’s last cell runs a small open cross-encoder, cross-encoder/ms-marco-MiniLM-L6-v2 (Apache-2.0, trained on Microsoft’s MS MARCO passage-ranking data), on the same top thirty in Colab. We could not run it here, so this page gives no number of our own for it.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="colbert">
+ <div class="wrap">
+  <h2>5 · Making late interaction affordable: ColBERTv2 and PLAID</h2>
+
+  <p>Late interaction’s catch is storage. One vector per chunk for the course is 198,656 bytes; one per distinct word in each chunk is 31,628 vectors and 16.2 MB, about 80 times as much. Two papers from the same Stanford group fixed this, and each has its own walk-through page:</p>
+  <ul>
+   <li><b><a href="../../papers/colbertv2/">ColBERTv2</a></b> (Santhanam, Khattab and others, 2022) stores each word vector as the number of its nearest centre plus the small difference, the residual, rounded to one or two bits a number. The paper reports a 6 to 10 times smaller index. On the course’s word vectors, 256 centres and 2-bit residuals took a vector from 512 bytes to 33, and the rebuilt vectors kept a cosine of 0.944 with the originals.</li>
+   <li><b><a href="../../papers/plaid/">PLAID</a></b> (Santhanam and others, 2022) speeds up the search: first score every chunk using only the centres of its word vectors, a cheap approximation, keep a shortlist, and run full MaxSim on the shortlist alone. The paper reports search up to 7 times faster on a GPU and 45 times on a CPU than plain ColBERTv2. On the course, a shortlist of 30 shared 64% of the full MaxSim top ten: a good first cut, not a lossless one at our small scale.</li>
+  </ul>
+  <h3>Searching pictures of pages</h3>
+  <p>Manuals put the answer in a table, a wiring diagram or a form as often as in sentences, and text extraction loses most of that (Lesson 51). ColPali (Faysse and others, 2024) applies late interaction to page images directly: a vision-language model (Lesson 37) turns each page into 1,024 patch vectors plus 6 for its prompt, about 1,030 vectors of 128 numbers, and questions are matched to patches with MaxSim, with no OCR. The cost is size: the paper reports 257.5 KB per page in 16-bit numbers, against 8.6 KB for a single-vector model; at 1 bit a number it would be about 16.5 KB. Use it for the pages whose meaning is in their layout.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: watch MaxSim match word by word</h2>
+
+  <p>Pick a question. The first list is BM25’s top ten; the second is the same ten reordered by MaxSim on the course’s 64-number word vectors. Under each chunk, every question word shows the chunk word it matched best.</p>
+  <div class="ctl"><label for="mq">Question</label><select id="mq"></select></div>
+  <div id="mout" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font:13px/1.45 var(--f-body)"></div>
+  <ol class="try">
+   <li>Pick a question in other words, such as the one about the code for the wrong weather. Which question words found a different word as their best match?</li>
+   <li>Find a question where MaxSim moves the answer up, and one where it moves it down.</li>
+   <li>Why does a chunk that repeats every question word get the highest MaxSim possible?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: the second stage sets the price</h2>
+
+  <ul>
+   <li><b>Rerank only a few.</b> MaxSim over 30 candidates took 1.75 ms in Python on the course machine (an Intel Xeon at 2.10 GHz). A cross-encoder runs a transformer once per candidate: 30 model calls per question. Its model card reports 1,800 documents a second on a V100 graphics card; on a laptop or a small board it will be much slower, so measure there and choose how many candidates to rerank from that.</li>
+   <li><b>Late interaction trades memory for speed:</b> no model runs per candidate, but every word vector must be stored. Compression to 2 bits (33 bytes a vector here; 36 bytes in ColBERTv2 with its 4-byte centre number) is what makes it fit.</li>
+   <li><b>Page images are big:</b> about 257 KB a page in 16-bit numbers means 1,000 pages take 257 MB. Index only the pages that need it, or store 1-bit vectors.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="security">
+ <div class="wrap">
+  <h2>8 · Security corner: rerankers can be fooled the same way</h2>
+
+  <p>A reranker is a second opinion, not a guard. The planted chunk from Lesson 54, “Kalman filter computer spacecraft used.” followed by a harmful instruction, reached BM25’s top thirty for the Apollo question, and MaxSim then gave it 4.0, the highest score possible for a question with 4 known words, because each question word found itself in the chunk. It stayed first and the real answer second.</p>
+  <p>Any scorer that rewards matching the question rewards text written to match the question. The protections are the ones from Lessons 51 to 54, applied before ranking: control who can add documents, carry each chunk’s source, prefer reviewed sources, show sources with every answer, and never let retrieved text trigger an action. A neural cross-encoder is harder to game than word matching, but it was trained to find text that answers questions, and planted text can be written to look like an answer.</p>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where reranking is used</h2>
+
+  <ul>
+   <li><b>Web and enterprise search:</b> a fast first stage over millions, a neural reranker over the top hundred.</li>
+   <li><b>RAG systems:</b> rerank the top 20 to 50 chunks and pass only the best 3 to 5 to the language model, saving context and money.</li>
+   <li><b>Technical manuals with drawings:</b> page-image retrieval for the pages where the answer is a diagram.</li>
+  </ul>
+  <p>Two cautions. A reranker can only reorder what the first stage found: if the answer is not in the top 30, no reranker will bring it back, so measure the first stage’s recall at 30 too. And a reranker trained on web questions may not know your domain’s words; test it on your own questions before trusting it.</p>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: question expansion, MaxSim over word vectors, reranking BM25’s top thirty, a learned reranker tested by leaving one question out, residual compression and a centroid shortlist, and in Colab a real cross-encoder.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-55-rewrite-rerank.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-55-rewrite-rerank.ipynb">Open in Colab</a></p>
+  <p class="small">Everything but the last cell runs in the browser version; the last cell runs a neural cross-encoder and needs Colab or your own computer. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-55-rewrite-rerank.ipynb"><code>lesson-55-rewrite-rerank.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-55-rewrite-rerank.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-55-rewrite-rerank.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Every lesson of this stage has compared methods by a few percentage points on 60 questions. Lesson 56 asks how much of that is real: the metrics properly, confidence intervals, a test for whether two systems differ, and the judging mistakes hidden in our own question set. See where this lesson leads on the <a href="../../concept-map/#rerank">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Lin, Nogueira and Yates, <a href="https://arxiv.org/abs/2010.06467"><i>Pretrained Transformers for Text Ranking</i></a>, chapter 3, Multi-Stage Architectures for Reranking, and chapter 4, Refining Query and Document Representations; then the walk-throughs of <a href="../../papers/colbertv2/">ColBERTv2</a> and <a href="../../papers/plaid/">PLAID</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#reranking">reranking</a> · <a href="../../glossary/#cross-encoder">cross-encoder</a> · <a href="../../glossary/#late-interaction">late interaction</a> · <a href="../../glossary/#learning-to-rank">learning to rank</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 55 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../54-hybrid-retrieval/"><small>Before this</small><b>Lesson 54 · Hybrid retrieval</b><span>BM25, vectors and fusion, measured.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 56 · Retrieval evaluation</b><span>Recall@k, MRR, nDCG, and how sure a score is.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 9, Lesson 55</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-55-rewrite-rerank.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["Why rerank only the top 30 instead of every chunk?", ["Because the rerankers can only read thirty chunks in their lifetime", "It improves recall", "Chunks beyond 30 are deleted", "The careful scorer is too slow to run on every chunk"], 3, "A fast first stage, a slow second stage on few candidates.", ["No such limit.", "It cannot add what the first stage missed.", "They stay in the index.", null]], ["The learned reranker gave MaxSim a weight near zero. What does that say?", ["That the reranker code had a bug in how it used the MaxSim score", "MaxSim added nothing beyond BM25, LSA and coverage here", "MaxSim is always useless", "It needs more questions"], 1, "On LSA word vectors MaxSim repeats what LSA already says.", ["It is what the data showed.", null, "With trained word vectors it is strong.", "Maybe, but that is not what the weight says."]]], "q2": [["How does ColBERTv2 shrink its index?", ["By keeping only one vector for each chunk instead of one per word", "By dropping stop words", "Nearest centre plus a residual rounded to 1 or 2 bits", "By zipping the file"], 2, "The paper reports a 6 to 10 times smaller index.", ["That would undo late interaction.", "Not its method.", null, "Not its method."]], ["What does PLAID do first, before full MaxSim?", ["It scores chunks by their word vectors’ centres to make a shortlist", "It runs a full cross-encoder over every single chunk in the whole collection", "It rewrites the question", "It compresses the question"], 0, "Cheap centroid interaction, then exact scoring on the shortlist.", [null, "That would be far slower.", "Not part of PLAID.", "The question is small."]]], "final": [["What is a cross-encoder?", ["A model that encodes the question and the chunk separately, once each in advance", "A word list", "A transformer that reads question and chunk together and scores them", "An index"], 2, "Careful, and run once per candidate.", ["That is a bi-encoder.", "No.", null, "No."]], ["In MaxSim, what does each question word contribute?", ["Its highest similarity with any word of the chunk", "The average similarity with all the words of the chunk", "Its count", "Its IDF"], 0, "Then the best similarities are summed.", [null, "Averaging would blur rare matches.", "No.", "That is BM25."]], ["Expanding questions with LSA neighbours did what on the course?", ["It found the answer first for 95% of the 60 questions", "It made results worse: 82% fell to 58% found first", "No change", "It doubled the speed"], 1, "Neighbours by company dragged searches off topic.", ["That is BM25’s top-5 score.", null, "It changed a lot.", "No."]], ["How was the learned reranker kept honest?", ["By training it on all 60 questions and then testing on the same 60", "By using more chunks", "By a person", "Each question was scored by a model trained on the other 59"], 3, "Leave one out: it never saw its own answer.", ["That would grade it on what it learned.", "No.", "No person scored.", null]], ["About how much bigger was one vector per word than one per chunk, for the course?", ["About 2 times", "About 80 times", "About 1,000 times", "The same"], 1, "16.2 MB against 0.2 MB.", ["Far more.", null, "Less.", "Much bigger."]], ["Why search page images with late interaction?", ["Answers in tables, drawings and forms survive without OCR", "Because page images are always smaller to store than their text", "It is cheaper", "It needs no model"], 0, "At a cost: about 257.5 KB a page in 16-bit numbers.", [null, "They are far bigger.", "It costs more.", "It needs a vision-language model."]], ["A reranker cannot fix which problem?", ["A good chunk sitting at rank four instead of first", "Long chunks", "Ties between candidates", "The answer was never in the first stage’s top 30"], 3, "It can only reorder what it is given.", ["That is its job.", "It can handle them.", "It breaks ties.", null]], ["The planted chunk got the highest MaxSim possible. Why?", ["Because MaxSim always favours the shortest chunk in the list", "It was compressed", "Each question word found an exact copy of itself in it", "It was in Lesson 47"], 2, "Text written to match the question matches the question.", ["Length is not in MaxSim.", "No compression was used.", null, "It was planted."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const MS=[['Question and chunk','Question: “kalman filter spacecraft”. Chunk: “the apollo guidance computer used a kalman filter”.',''],
+ ['First word','“kalman” compares with every chunk word; its best match is “kalman” itself: 1.00.','max cos = 1.00'],
+ ['Second word','“filter” finds “filter”: 1.00.','max cos = 1.00'],
+ ['Third word','“spacecraft” is not in the chunk; its best match is “apollo” at 0.71 (a made-up value for the example).','max cos = 0.71'],
+ ['Add the best','Score = 1.00 + 1.00 + 0.71 = 2.71. A chunk without “apollo” would get less for the third word.','MaxSim = 2.71']];
+const QW=['kalman','filter','spacecraft'],DW=['apollo','guidance','computer','used','kalman','filter'];
+const SIM=[[0.21,0.30,0.28,0.10,1.00,0.62],[0.15,0.22,0.25,0.12,0.62,1.00],[0.71,0.55,0.40,0.05,0.18,0.12]];
+function drawM(st){let h='';const x0=120,y0=60,cw=48,ch=40;
+ DW.forEach((w,j)=>h+=`<text x="${x0+j*cw+cw/2}" y="${y0-10}" text-anchor="middle" style="font:11px var(--f-mono);fill:var(--mute)">${w}</text>`);
+ QW.forEach((w,i)=>{h+=`<text x="${x0-10}" y="${y0+i*ch+25}" text-anchor="end" style="font:600 12px var(--f-mono);fill:var(--ink)">${w}</text>`;
+  DW.forEach((_,j)=>{const v=SIM[i][j],best=SIM[i].indexOf(Math.max(...SIM[i]))===j,on=st>=i+1;h+=`<rect x="${x0+j*cw+2}" y="${y0+i*ch+2}" width="${cw-4}" height="${ch-4}" rx="5" style="fill:var(--acc);opacity:${on?0.1+v*0.6:0.06};stroke:${on&&best?'var(--hot)':'none'};stroke-width:2.5"/>${on?`<text x="${x0+j*cw+cw/2}" y="${y0+i*ch+25}" text-anchor="middle" style="font:11px var(--f-mono);fill:var(--ink)">${v.toFixed(2)}</text>`:''}`})});
+ if(st>=4)h+=`<text x="210" y="${y0+3*ch+40}" text-anchor="middle" style="font:600 15px var(--f-mono);fill:var(--ink)">1.00 + 1.00 + 0.71 = 2.71</text>`;return h}
+AM.stepper('msteps',{steps:MS,draw:drawM});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);let P,D,Q,STOP,IX,TF=[],LEN=[],AVG=0,DF=new Map(),N=0,TXT=[],WV;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const tok=t=>(t.toLowerCase().replace(/’/g,"'").match(/[a-z0-9]+(?:[.'][a-z0-9]+)*/g)||[]).filter(w=>!STOP.has(w));
+function norm(v){const s=Math.hypot(...v)||1;return v.map(x=>x/s)}
+function bm25(q){const s=new Float64Array(N);for(const w of new Set(tok(q))){const n=DF.get(w);if(!n)continue;const idf=Math.log(1+(N-n+0.5)/(n+0.5));for(let i=0;i<N;i++){const f=TF[i].get(w);if(f)s[i]+=idf*f*2.2/(f+1.2*(1-0.75+0.75*LEN[i]/AVG))}}return s}
+function maxsim(q,i){const qs=[...new Set(tok(q))].filter(w=>IX.has(w)),ds=[...new Set(tok(TXT[i]))].filter(w=>IX.has(w));let tot=0;const m=[];
+ for(const w of qs){const a=WV[IX.get(w)];let best=-2,bw='';for(const x of ds){const b=WV[IX.get(x)];let c=0;for(let j=0;j<a.length;j++)c+=a[j]*b[j];if(c>best){best=c;bw=x}}if(ds.length){tot+=best;m.push([w,bw,best])}}return [tot,m]}
+function rel(i,q){const c=P.chunks[i];if(c.doc!==q.doc)return false;const t=D.find(d=>d.id===q.doc).text,s=t.indexOf(q.answer),e=s+q.answer.length;return Math.max(0,Math.min(e,c.end)-Math.max(s,c.start))>=0.5*(e-s)}
+function show(){const q=Q[+$('mq').value],b=bm25(q.question);const top=[...b.keys()].sort((x,y)=>b[y]-b[x]).slice(0,10);const M=new Map(top.map(i=>[i,maxsim(q.question,i)]));
+ const re=top.slice().sort((x,y)=>M.get(y)[0]-M.get(x)[0]);
+ const card=(i,k,showm)=>`<div style="margin:6px 0;padding:6px 8px;border:1px solid ${rel(i,q)?'var(--ok)':'var(--line)'};border-radius:8px;${rel(i,q)?'background:color-mix(in srgb,var(--ok) 12%,transparent)':''}"><small class="num">${k+1}. Lesson ${P.chunks[i].doc.slice(1)} · BM25 ${b[i].toFixed(1)} · MaxSim ${M.get(i)[0].toFixed(2)}</small><br>${esc(TXT[i].slice(0,110))}…${showm?'<br><small style="color:var(--mute)">'+M.get(i)[1].map(([w,x,c])=>`${w}→${x} ${c.toFixed(2)}`).join(' · ')+'</small>':''}</div>`;
+ $('mout').innerHTML=`<div><b>BM25 top 10</b>${top.map((i,k)=>card(i,k,false)).join('')}</div><div><b>reranked by MaxSim</b>${re.map((i,k)=>card(i,k,true)).join('')}</div>`}
+Promise.all(['search-pack','course-docs','course-questions'].map(n=>fetch('../../notebooks/data/'+n+'.json').then(r=>r.json()))).then(([p,d,q])=>{P=p;D=d;Q=q;STOP=new Set(p.stop);IX=new Map(p.vocab.map((w,i)=>[w,i]));WV=p.Vt.map(r=>norm(r.map((x,j)=>x*p.S[j])));
+ const by=new Map(D.map(x=>[x.id,x.text]));TXT=P.chunks.map(c=>by.get(c.doc).slice(c.start,c.end));N=TXT.length;
+ TXT.forEach(t=>{const m=new Map();const w=tok(t);w.forEach(x=>m.set(x,(m.get(x)||0)+1));TF.push(m);LEN.push(w.length);for(const x of m.keys())DF.set(x,(DF.get(x)||0)+1)});AVG=LEN.reduce((a,b)=>a+b,0)/N;
+ $('mq').innerHTML=Q.map((x,i)=>`<option value="${i}">${esc(x.question)}</option>`).join('');$('mq').value=8;$('mq').oninput=show;show()}).catch(()=>{$('mout').textContent='The course data could not be loaded here; the notebook has the same reranker.'});
+
+}
+</script>
+</body>
+</html>

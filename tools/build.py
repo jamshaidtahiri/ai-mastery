@@ -2,7 +2,7 @@
 Writes lessons/<slug>/index.html, lessons/<slug>/cheatsheet/index.html and notebooks/<notebook>.
 Then run: python3 tools/glossary.py (terms), python3 tools/site_update.py (home, concept map, plan), python3 tools/check.py.
 """
-import importlib, os, re, sys
+import re, importlib, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -23,7 +23,7 @@ paper = arg.startswith("p")                         # p31: the paper walk-throug
 n = arg[1:].zfill(2) if paper else arg.zfill(2)
 spec = importlib.import_module(f"lessons.p{n}" if paper else f"lessons.l{n}")
 L = spec.LESSON
-L["quiz"] = balance(L["quiz"], seed=(2000 if paper else 1000) + int(n))   # spread the right answers over A to D
+L["quiz"] = balance(L["quiz"], seed=(2000 if paper else 1000) + int(re.sub(r"\D", "", n)) + (500 if n.endswith("b") else 0))   # spread the right answers over A to D
 for p in check(L["quiz"]):
     sys.exit("answer spread: " + p)
 if paper:                                           # papers/<slug>/: same depth as lessons/<slug>/, no cheat sheet

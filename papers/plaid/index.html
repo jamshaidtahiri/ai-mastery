@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper · PLAID · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="plaid" data-title="Paper · PLAID">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=paper-plaid.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-9">Stage 9 · Knowledge representation, ingestion and retrieval</a></li><li aria-current="page">Paper walk-through</li></ol>
+  <h1>PLAID: An Efficient Engine for Late Interaction Retrieval (2022)</h1>
+  <p class="lede">The 2022 paper that made late-interaction search fast, above all on CPUs: score passages first by their centres, prune, and run exact MaxSim only on the few left. Read it section by section, then run the four stages on the course’s own word vectors.</p>
+  <p class="lmeta">Stage 9 · Paper walk-through · about 25 minutes · read after Lesson 55 and the ColBERTv2 walk-through</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#problem">Start reading</a><a class="am-btn" id="am-restart" hidden href="#problem">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-plaid.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="problem"><span class="rt-n">1</span><div><a href="#problem">The paper’s question</a><small>Section 1 · the problem and how to read it</small><span class="rt-c"></span></div></li><li data-secs="stages results"><span class="rt-n">2</span><div><a href="#stages">The method and results</a><small>Sections 2–3 · four stages, what it achieved</small><span class="rt-c"></span></div></li><li data-secs="reimpl quiz code"><span class="rt-n">3</span><div><a href="#reimpl">Our test</a><small>Section 4, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#problem">1 The problem</a></li><li><a href="#stages">2 Four stages</a></li><li><a href="#results">3 Results</a></li><li><a href="#reimpl">4 Our re-implementation</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="problem">
+ <div class="wrap">
+  <h2>1 · The problem in 2022</h2>
+
+  <p>ColBERTv2 (see its <a href="../colbertv2/">walk-through</a>) made late-interaction indexes small. Searching them was still slow: for each question word, find the nearest centres, gather every passage that uses them, decompress all those passages’ token vectors and run full MaxSim (<a href="../../lessons/55-rewrite-rerank/#late">Lesson 55</a>) on each. The paper measures plain ColBERTv2 on the MS MARCO passages at 53.4 ms per question on a GPU and 921.8 ms on 8 CPU cores.</p>
+  <p>PLAID, by the same group (Keshav Santhanam, Omar Khattab, Christopher Potts and Matei Zaharia), observes that the centres alone already say a great deal about which passages can win. In the abstract’s words, “Without impacting quality, PLAID swiftly eliminates low-scoring passages using a novel centroid interaction mechanism.”</p>
+  <h3>How to read it</h3>
+  <p>Read the abstract, then section 3 (where plain ColBERTv2 spends its time) and section 4, the four stages, with Figure 5. Section 5 has the results; Table 3 gives the latencies.</p>
+
+ </div>
+</section>
+<section class="band" id="stages">
+ <div class="wrap">
+  <h2>2 · Section 4: four stages, each cheaper than the next</h2>
+
+  <ol>
+   <li><b>Candidate generation.</b> Score every question word against every centre, and gather the passages that use the top centres for each question word (nprobe of them).</li>
+   <li><b>Centroid pruning.</b> Many of a passage’s centres are far from every question word. Ignore any centre whose best score against the question falls below a threshold, t_cs. Keep the best ndocs passages.</li>
+   <li><b>Centroid interaction.</b> Score the survivors with MaxSim, but using each token’s centre in place of the token itself: one table look-up per token instead of decompressing and multiplying. Keep the top ndocs ÷ 4.</li>
+   <li><b>Full scoring.</b> Only now decompress the token vectors of the few passages left and run exact MaxSim.</li>
+  </ol>
+  <p>It is a tournament: cheap heats for everyone, a careful final for a few. The paper’s settings grow with how many results are wanted: for the top 10, nprobe 1, t_cs 0.5 and ndocs 256; for the top 1,000, nprobe 4, t_cs 0.4 and ndocs 4,096.</p>
+
+ </div>
+</section>
+<section class="band plane" id="results">
+ <div class="wrap">
+  <h2>3 · Section 5: what it achieved</h2>
+
+  <ul>
+   <li><b>Speed.</b> The abstract reports search up to 7 times faster on a GPU and 45 times faster on a CPU than plain ColBERTv2; the introduction gives 2.5 to 7 times and 9 to 45 times, depending on settings and collection. On MS MARCO, wanting the top 10: 11.5 ms on a GPU and 31.5 ms on 8 CPU cores, against 53.4 and 921.8 ms for plain ColBERTv2.</li>
+   <li><b>Quality.</b> At the top-1,000 setting PLAID matches plain ColBERTv2’s MRR@10 and Recall@100 on MS MARCO; the faster settings give up a little quality for more speed.</li>
+   <li><b>Why it matters for small machines.</b> The biggest gains are on CPUs: a late-interaction search that took most of a second on 8 cores became tens of milliseconds, the difference between unusable and fine on a machine with no graphics card.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="reimpl">
+ <div class="wrap">
+  <h2>4 · Re-implemented on the course: what the stages save</h2>
+
+  <p>We ran the four stages on the course’s 388 chunks and 31,628 token vectors (Lesson 55’s LSA word vectors, 256 centres), at four settings, and compared with exact MaxSim over every chunk:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>nprobe</th><th>t_cs</th><th>ndocs</th><th>candidates after stage 1</th><th>centres kept</th><th>chunks fully scored</th><th>same first result as exact</th><th>found first</th></tr></thead><tbody>
+   <tr><td class="num">1</td><td class="num">0.5</td><td class="num">32</td><td class="num">285</td><td class="num">10</td><td class="num">8</td><td class="num">52%</td><td class="num">48%</td></tr><tr><td class="num">2</td><td class="num">0.45</td><td class="num">64</td><td class="num">331</td><td class="num">15</td><td class="num">16</td><td class="num">77%</td><td class="num">60%</td></tr><tr><td class="num">4</td><td class="num">0.4</td><td class="num">128</td><td class="num">362</td><td class="num">25</td><td class="num">32</td><td class="num">83%</td><td class="num">62%</td></tr><tr><td class="num">8</td><td class="num">0.3</td><td class="num">256</td><td class="num">380</td><td class="num">67</td><td class="num">64</td><td class="num">92%</td><td class="num">65%</td></tr>
+  </tbody></table></div>
+  <p>Exact MaxSim over all chunks found the answer first for 62% of questions. Two things to read from the table. First, the stages do what the paper says: fully scoring only 16 chunks of 388 gave the same first result as exact search 77% of the time, 64 chunks 92%, with about the same found-first score. Second, at our size it did not save time: our plain-Python pipeline took 9 ms a question against 2.8 ms for exact MaxSim over everything, because stage 1 still touched most chunks (a small collection shares its centres widely) and Python loops cost more than one NumPy product. PLAID is an engine for millions of passages, written in compiled code; the idea, a cheap approximate score to decide where to spend the exact one, works at any size, but it pays only at scale.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Paper quiz</h2>
+  <p>Six questions across the whole walk-through. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Re-test the paper’s four stages at toy size: candidates from centres, centroid pruning, centroid interaction, and full MaxSim on the few left, against exact search.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=paper-plaid.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-plaid.ipynb">Open in Colab</a></p>
+  <p class="small">This notebook is plain NumPy, so it runs in the browser lab or anywhere else; it fetches the course text on first run. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-plaid.ipynb"><code>paper-plaid.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab paper-plaid.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab paper-plaid.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Back to Lesson 55, or on to Lesson 56, which asks how much of any measured difference is real. See where this walk-through leads on the <a href="../../concept-map/#rerank">concept map</a>.</p>
+  <p class="small"><b>The paper itself:</b> Santhanam, Khattab, Potts and Zaharia, <a href="https://arxiv.org/abs/2205.09707">PLAID: An Efficient Engine for Late Interaction Retrieval</a>, CIKM 2022 (arXiv 2205.09707). Free to read.</p>
+  <p class="small" id="keyterms"><b>Words from this walk-through:</b> <a href="../../glossary/#late-interaction">late interaction</a> · <a href="../../glossary/#reranking">reranking</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/55-rewrite-rerank/"><small>Back to the lesson</small><b>Lesson 55 · Query rewriting and reranking</b><span>Back to the lesson this paper belongs to.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 9, paper walk-through</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=paper-plaid.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["In our test, why was the PLAID pipeline not faster than exact MaxSim?", ["Because the centroid scores were simply wrong for most of the 60 questions", "A small collection, and Python loops; it pays at millions of passages", "PLAID is always slower", "The GPU was busy"], 1, "Stage 1 still touched most of the 388 chunks.", ["They agreed with exact search often.", null, "The paper measures large gains.", "No GPU was used."]], ["What did fully scoring 64 of 388 chunks keep?", ["Nothing at all: the first result was a different one every time", "Exactly the same ranking always", "The same first result as exact search 92% of the time", "Only BM25 order"], 2, "With found-first close to exact search’s.", ["Far from it.", "Not always.", null, "No BM25 here."]]], "final": [["What is centroid interaction?", ["Training new centres for every question at search time", "A compression method", "A cross-encoder", "MaxSim computed with each token replaced by its centre"], 3, "One table look-up per token instead of decompressing.", ["Centres are fixed.", "That is ColBERTv2’s residuals.", "No.", null]], ["What does centroid pruning skip?", ["Centres whose best score against the question is below t_cs", "Every passage that has fewer than ten tokens left in it after cleaning", "Short questions", "Stop words"], 0, "Most of a passage’s centres are far from every question word.", [null, "Not by length.", "No.", "No."]], ["In which stage are token vectors finally decompressed?", ["Candidate generation, the very first stage, for every passage found", "Centroid pruning", "Full scoring, the last stage, for the few passages left", "Never"], 2, "Only the final few pay the full price.", ["That uses centres only.", "That uses centres only.", null, "They are, at the end."]], ["How much faster than plain ColBERTv2 is PLAID on a CPU, at best, by the abstract?", ["About 2 times", "About 45 times", "About 7 times, as on a GPU", "No faster"], 1, "And up to 7 times on a GPU.", ["More.", null, "That is the GPU figure.", "Much faster."]], ["At the top-1,000 setting, what happens to quality?", ["It matches plain ColBERTv2’s MRR@10 and Recall@100", "It falls sharply compared with plain ColBERTv2 on MS MARCO", "It doubles", "It is not measured"], 0, "Faster settings trade a little quality.", [null, "Not at that setting.", "No.", "It is measured."]], ["Why do the CPU numbers matter for this course?", ["Because graphics cards cannot run late interaction at all", "Offline and edge machines often have no graphics card", "CPUs are always faster", "They are cheaper to measure"], 1, "921.8 ms became 31.5 ms on 8 cores.", ["They can.", null, "Not so.", "Not the reason."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>
