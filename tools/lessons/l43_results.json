@@ -553,5 +553,7 @@
   "secs": 30.51981806755066
  },
  "direct_ms": 1.4638669999840204,
- "work_ms": 4.28
+ "work_ms": 4.28,
+ "direct_student_train": 0.28999999165534973,
+ "direct_teacher_train": 0.9369999766349792
 }

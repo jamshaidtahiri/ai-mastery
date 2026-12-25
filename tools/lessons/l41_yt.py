@@ -24,11 +24,11 @@ except (TypeError, ValueError):
 '''def ppo_term(ratio, A, eps=0.2):
     return ...                       # min of ratio * A and np.clip(ratio, 1 - eps, 1 + eps) * A
 
-print(ppo_term(1.5, 2.0), ppo_term(1.5, -2.0), ppo_term(0.5, 2.0))''',
+print(ppo_term(1.5, 2.0), ppo_term(1.5, -2.0), ppo_term(0.5, 2.0), ppo_term(0.5, -2.0))''',
 '''try:
-    a, b, c = ppo_term(1.5, 2.0), ppo_term(1.5, -2.0), ppo_term(0.5, 2.0)
-    if abs(a - 2.4) < 1e-9 and abs(b + 3.0) < 1e-9 and abs(c - 1.0) < 1e-9:
-        print("Right: 2.4 (no reward past +20%), -3.0 (a bad move is fully corrected) and 1.0 (when the chance fell, the unclipped term is already the smaller).")
+    a, b, c, d = ppo_term(1.5, 2.0), ppo_term(1.5, -2.0), ppo_term(0.5, 2.0), ppo_term(0.5, -2.0)
+    if abs(a - 2.4) < 1e-9 and abs(b + 3.0) < 1e-9 and abs(c - 1.0) < 1e-9 and abs(d + 1.6) < 1e-9:
+        print("Right: 2.4 (no reward past +20%) and -1.6 (no reward for cutting a bad action past -20%): both clipped. -3.0 and 1.0 are moves the wrong way (a bad action's chance rose, a good one's fell), so they are not clipped and get pulled back.")
     else:
         print(f"Not yet: got {a}, {b}, {c}. Return min(ratio * A, np.clip(ratio, 1 - eps, 1 + eps) * A).")
 except (TypeError, ValueError):

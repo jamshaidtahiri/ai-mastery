@@ -1,7 +1,7 @@
 """Lesson 43 · Reasoning models: GRPO and distillation.
 Experiment (course machine, Intel Xeon 2.10 GHz, 4 threads, PyTorch CPU; code in l43_ref.py, results l43_results.json):
 two-digit multiplication; of the 8,100 problems, 1,000 are held out and never trained on. Tiny transformer, 2 layers, d 64, 103,438 weights.
-Direct answers ("23*45=1035"): small model after 3,000 steps 22.7% right on held-out problems; an 800,014-weight model after 10,000 steps 46.7%.
+Direct answers ("23*45=1035"): small model after 3,000 steps 22.7% right on held-out problems (29.0% on 1,000 training problems); an 800,014-weight model after 10,000 steps 46.7% (93.7% on training problems).
 With written working ("23*45=115+0920=1035"): the small model after 3,000 steps 100%.
 From a start of 400 steps with working (42.5%), 1,000 more steps of 128 answers each:
 GRPO (groups of 8, reward 1 only if the final answer is right, KL 0.04 to the start, Adam 3e-4): 61.6%, 65.3%, 63.3% (seeds 0-2), about 85 s;
@@ -58,7 +58,7 @@ S.append(dict(id="work", toc="Why working helps", h2="Why writing the working he
    <tr><td>{R["params_big"]:,} weights, direct</td><td class="num">10,000 steps</td><td class="num">{pct(R["direct_teacher_10000"])}</td></tr>
    <tr><td>{R["params_student"]:,} weights, with working</td><td class="num">3,000 steps</td><td class="num">{pct(R["work_student_3000"])}</td></tr>
   </tbody></table></div>
-  <p>Answering directly, both models mostly memorised the problems they saw, and even the one eight times larger got fewer than half of the new ones right. Writing the working, the small model got every new problem right, because 23 × 5 and adding two numbers are jobs it had practised in every form. That is the reason reasoning models write before answering: the working turns one hard step into several easy ones. The price is length. Our answer grew from 5 tokens to 14, and so did the work of writing it.</p>
+  <p>Answering directly, even the larger model got fewer than half of the new problems right. It had mostly memorised the ones it saw: it got {pct(R["direct_teacher_train"])} of 1,000 training problems right, against {pct(R["direct_teacher_10000"])} of the unseen ones. The small direct model never got that far ({pct(R["direct_student_train"])} of training problems). The two direct models differ in both size and training, 800,014 weights for 10,000 steps against 103,438 for 3,000, and both differences favour the larger one. Writing the working, the small model got every new problem right, because 23 × 5 and adding two numbers are jobs it had practised in every form. That is the reason reasoning models write before answering: the working turns one hard step into several easy ones. The price is length. Our answer grew from 5 tokens to 14, and so did the work of writing it.</p>
   {quizbox("q1")}
 '''))
 
@@ -71,7 +71,7 @@ S.append(dict(id="grpo", toc="GRPO", h2="GRPO: compare each try with its group",
   <p class="eq">advantage = ( reward − group average ) ÷ group standard deviation</p>
   <p>Every token of an answer gets that answer’s advantage, and the update is PPO’s, with a KL term added straight into the loss to keep the model near where it started (Lesson 42’s leash). The group is the baseline: a right answer counts for a lot when most of its group was wrong, and for little when most was right. A class where the teacher marks each essay against the others written on the same day works the same way.</p>
   {STEPS}
-  <p>One consequence matters in practice. If all G answers are right, or all are wrong, every advantage is zero and that question teaches nothing. GRPO learns only from questions the model sometimes gets right.</p>
+  <p>One consequence matters in practice. If all G answers are right, or all are wrong, the spread is zero and the division cannot be done as written. Our code adds a tiny number, 0.0001, to the spread before dividing, so every advantage comes out 0 (other code simply sets them to 0): that question teaches nothing. GRPO learns only from questions the model sometimes gets right.</p>
 '''))
 
 f_d, f_s = R["distill"]["hist"][-1][1], R["sft_labels"]["hist"][-1][1]
@@ -113,7 +113,7 @@ S.append(dict(id="lab", toc="Group lab", h2="Try it: when does a group teach any
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: thinking costs tokens", body=f'''
   <ul>
    <li><b>Measured, answer time:</b> on one processor thread of the course machine, the small model wrote a direct answer in about 1.5 ms and an answer with working in about 4.5 ms, three times as long, for 14 tokens instead of 5 (repeated runs varied by up to half again, more inside a notebook). Large reasoning models write hundreds or thousands of tokens of working, and on a small board that, not the model’s size, is often what limits answer time.</li>
-   <li><b>Measured, size:</b> the student that solved every unseen problem has {R["params_student"]:,} weights, smaller than the direct model that managed {pct(R["direct_teacher_10000"])}. Teaching a small model to work step by step beat making it larger.</li>
+   <li><b>Measured, size:</b> the student that solved every unseen problem has {R["params_student"]:,} weights, smaller than the direct model that managed {pct(R["direct_teacher_10000"])}. Teaching a small model to work step by step beat making it larger and training it longer.</li>
    <li><b>Measured, training:</b> 1,000 GRPO steps took about {np.mean([r["secs"] for r in R["grpo"]]):.0f} s on four threads, distillation {R["distill"]["secs"]:.0f} s. GRPO keeps two copies of the model (the one being trained and the frozen start, for the KL term) and needs no critic; distillation needs the teacher only during training.</li>
    <li><b>On a small board</b> numbers will differ: measure answer time with the length of working your task needs. Distilling into a small model, then quantising it (Lesson 35), is the usual way to carry reasoning to a device.</li>
   </ul>
@@ -158,8 +158,8 @@ QUIZ = {
    [None, "The teacher is the stronger model.", "There is no checker in distillation.", "That is solved by distilling, not by doing it on-policy."]],
   ["The student gives digits 3 and 2 chances of 0.6 and 0.4; the teacher 0.1 and 0.9. What does the reverse KL come to?", ["0.10 nats", "0.32 nats", "0.75 nats", "1.08 nats"], 2, "0.6 ln 6 + 0.4 ln(0.4/0.9) = 1.075 − 0.324.",
    ["That is the teacher’s chance of 3.", "That is only the second term, without its sign.", None, "That is only the first term."]],
-  ["Why did direct answers do badly on unseen problems even with a model eight times larger?", ["The larger model was not trained for long enough to learn", "Both models mostly memorised the problems they had seen", "The unseen problems were harder than the ones it trained on", "Direct answers cannot be checked by a program"], 1, "Writing the working generalised; size alone did not.",
-   ["It trained for 10,000 steps and fitted its training set.", None, "They were drawn at random from the same set.", "They can be checked just as well."]],
+  ["Why did the larger direct model get fewer than half of the unseen problems right?", ["It was not trained for anything like long enough to learn the problems at all", "It mostly memorised the problems it saw instead of learning the method", "The unseen problems were much harder than the ones it had been trained on", "Direct answers of four digits cannot be checked by a program at all"], 1, "93.7% of its training problems against 46.7% of new ones: it memorised them.",
+   ["It got 93.7% of its training problems right, so it learned them.", None, "They were drawn at random from the same set.", "They can be checked just as well."]],
   ["What often limits a reasoning model’s answer time on a small board?", ["The size of the reward model", "The number of tokens of working it writes", "The teacher it was distilled from", "How many groups it was trained with"], 1, "Working costs tokens: our answers took about three times as long.",
    ["No reward model ships.", None, "The teacher stays behind.", "Training choices don’t change answer time."]],
  ],

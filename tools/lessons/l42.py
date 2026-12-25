@@ -69,7 +69,7 @@ seeds = [T["dpo_b0.1"]["pos"]] + [s["pos"] for s in T["seeds_b0.1"]]
 SMP = T["samples"]
 
 S.append(dict(id="ours", toc="Our experiment", h2="Our experiment: teaching Shakespeare to be kind", body=f'''
-  <p>We used the 640 training pairs to change Lesson 32’s model itself, five ways, and judged each on 600 fresh replies of 100 characters (100 after each of six speaker names), counting the replies the hidden rater calls kind (more kind words than unkind) and unkind. The held-out loss on unseen Shakespeare shows how much each model forgot of how to write; KL is the average distance from the starting model per reply, in nats.</p>
+  <p>We used the 640 training pairs six ways. Four change the model itself: fine-tuning on the winners only, and DPO at three strengths of β. Two leave the model untouched and let the reward model pick the best of 4 or of 16 replies. We judged each on 600 fresh replies of 100 characters (100 after each of six speaker names), counting the replies the hidden rater calls kind (more kind words than unkind) and unkind. The held-out loss on unseen Shakespeare shows how much each model forgot of how to write; KL is the average distance from the starting model per reply, in nats.</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>model</th><th>kind replies</th><th>unkind replies</th><th>loss on unseen text</th><th>KL from start</th></tr></thead><tbody>{TAB}</tbody></table></div>
   <p>Four things stand out. Fine-tuning on the winners alone helped a little, because it never sees what was rejected. DPO used the same pairs and did far better, because it learns from the contrast. β is a real dial: the smaller it is, the kinder the model and the further it drifts, in both KL and loss on real text. DPO at β = 0.1 gave {", ".join(pct(x) for x in seeds)} kind replies in three training runs, so the result is not luck. And best-of-16 was the kindest of all, with the original model untouched, but every reply took 16 times the work.</p>
   <p>Here is the start of the same reply after “JULIET:”, written with the same random numbers by three models. The small-β model has begun to stuff kind words in, “good good Montgomery”: a mild case of reward hacking.</p>
@@ -182,7 +182,7 @@ $('dtrain').onclick=()=>train(200);$('dreset').onclick=reset;$('dbeta').oninput=
 LESSON = dict(
     num=42, slug="42-rlhf-dpo", stage=7, stage_name="Reinforcement learning", concept="rlhf",
     title="RLHF and DPO: aligning an LLM", short="RLHF and DPO",
-    lede="Teach a language model what people prefer from comparisons of two replies. You will work a reward model and a DPO update by hand, then make Lesson 32’s Shakespeare model kinder five ways and see what each costs in drift and compute.",
+    lede="Teach a language model what people prefer from comparisons of two replies. You will work a reward model and a DPO update by hand, then make Lesson 32’s Shakespeare model kinder six ways and see what each costs in drift and compute.",
     minutes=50, needs="needs Lessons 32 and 41",
     sections=S, route=ROUTE, quiz=QUIZ, js=[STEPSJS, LABJS],
     notebook="lesson-42-rlhf-dpo.ipynb", browser=False,
