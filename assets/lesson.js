@@ -92,7 +92,7 @@
     function show(n, animate = true) {
       step = Math.max(0, Math.min(S.length - 1, n));
       items.forEach((li, i) => { li.classList.toggle('on', i === step); li.classList.toggle('done', i < step); });
-      eq.innerHTML = S[step][2];
+      eq.innerHTML = S[step][2] || ""; eq.style.display = S[step][2] ? "" : "none";
       count.textContent = `Step ${step + 1} of ${S.length}: ${S[step][1]}`;
       cancelAnimationFrame(raf);
       if (anim.has(step) && animate && !reduce) {
