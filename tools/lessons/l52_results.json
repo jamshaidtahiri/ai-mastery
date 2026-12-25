@@ -1,0 +1,439 @@
+{
+ "bm25": {
+  "hit1": 0.8166666666666667,
+  "hit5": 0.95,
+  "mrr": 0.868,
+  "hit5_words": 1.0,
+  "hit5_meaning": 0.875,
+  "hit1_meaning": 0.7083333333333334,
+  "hit1_words": 0.8888888888888888
+ },
+ "tfidf_build_ms": 67,
+ "vocab": 3119,
+ "tfidf": {
+  "hit1": 0.7166666666666667,
+  "hit5": 0.9166666666666666,
+  "mrr": 0.812,
+  "hit5_words": 0.9722222222222222,
+  "hit5_meaning": 0.8333333333333334,
+  "hit1_meaning": 0.5833333333333334,
+  "hit1_words": 0.8055555555555556
+ },
+ "chunks": 388,
+ "lsa": {
+  "16": {
+   "hit1": 0.3,
+   "hit5": 0.6833333333333333,
+   "mrr": 0.466,
+   "hit5_words": 0.7222222222222222,
+   "hit5_meaning": 0.625,
+   "hit1_meaning": 0.25,
+   "hit1_words": 0.3333333333333333,
+   "build_ms": 249
+  },
+  "32": {
+   "hit1": 0.4166666666666667,
+   "hit5": 0.8833333333333333,
+   "mrr": 0.599,
+   "hit5_words": 0.9722222222222222,
+   "hit5_meaning": 0.75,
+   "hit1_meaning": 0.20833333333333334,
+   "hit1_words": 0.5555555555555556,
+   "build_ms": 223
+  },
+  "64": {
+   "hit1": 0.5,
+   "hit5": 0.9166666666666666,
+   "mrr": 0.671,
+   "hit5_words": 0.9722222222222222,
+   "hit5_meaning": 0.8333333333333334,
+   "hit1_meaning": 0.3333333333333333,
+   "hit1_words": 0.6111111111111112,
+   "build_ms": 223
+  },
+  "128": {
+   "hit1": 0.6166666666666667,
+   "hit5": 0.9,
+   "mrr": 0.745,
+   "hit5_words": 0.9444444444444444,
+   "hit5_meaning": 0.8333333333333334,
+   "hit1_meaning": 0.5416666666666666,
+   "hit1_words": 0.6666666666666666,
+   "build_ms": 242
+  },
+  "256": {
+   "hit1": 0.6833333333333333,
+   "hit5": 0.9,
+   "mrr": 0.79,
+   "hit5_words": 0.9722222222222222,
+   "hit5_meaning": 0.7916666666666666,
+   "hit1_meaning": 0.5833333333333334,
+   "hit1_words": 0.75,
+   "build_ms": 239
+  }
+ },
+ "neighbours": {
+  "drone": [
+   [
+    "drones",
+    0.51
+   ],
+   [
+    "controller",
+    0.51
+   ],
+   [
+    "pid",
+    0.47
+   ],
+   [
+    "flying",
+    0.46
+   ],
+   [
+    "action",
+    0.46
+   ],
+   [
+    "simulation",
+    0.46
+   ]
+  ],
+  "kalman": [
+   [
+    "optimal",
+    0.79
+   ],
+   [
+    "accelerometer",
+    0.77
+   ],
+   [
+    "drifting",
+    0.76
+   ],
+   [
+    "barometer",
+    0.71
+   ],
+   [
+    "trusted",
+    0.68
+   ],
+   [
+    "confident",
+    0.65
+   ]
+  ],
+  "loss": [
+   [
+    "descent",
+    0.56
+   ],
+   [
+    "batches",
+    0.56
+   ],
+   [
+    "downhill",
+    0.56
+   ],
+   [
+    "ln",
+    0.53
+   ],
+   [
+    "gradient",
+    0.53
+   ],
+   [
+    "cross",
+    0.51
+   ]
+  ],
+  "attention": [
+   [
+    "blend",
+    0.7
+   ],
+   [
+    "width",
+    0.63
+   ],
+   [
+    "query",
+    0.61
+   ],
+   [
+    "wq",
+    0.59
+   ],
+   [
+    "wv",
+    0.59
+   ],
+   [
+    "wk",
+    0.59
+   ]
+  ],
+  "quantisation": [
+   [
+    "float16",
+    0.79
+   ],
+   [
+    "float",
+    0.79
+   ],
+   [
+    "3.4",
+    0.79
+   ],
+   [
+    "refinements",
+    0.72
+   ],
+   [
+    "stores",
+    0.72
+   ],
+   [
+    "127",
+    0.71
+   ]
+  ],
+  "reward": [
+   [
+    "replies",
+    0.67
+   ],
+   [
+    "stand",
+    0.67
+   ],
+   [
+    "pairs",
+    0.64
+   ],
+   [
+    "dpo",
+    0.64
+   ],
+   [
+    "reply",
+    0.62
+   ],
+   [
+    "hacking",
+    0.59
+   ]
+  ],
+  "tree": [
+   [
+    "trees",
+    0.84
+   ],
+   [
+    "forest",
+    0.76
+   ],
+   [
+    "boosting",
+    0.74
+   ],
+   [
+    "leaf",
+    0.68
+   ],
+   [
+    "forests",
+    0.68
+   ],
+   [
+    "92.5",
+    0.66
+   ]
+  ],
+  "voice": [
+   [
+    "speak",
+    0.87
+   ],
+   [
+    "speaking",
+    0.81
+   ],
+   [
+    "spoken",
+    0.78
+   ],
+   [
+    "speech",
+    0.75
+   ],
+   [
+    "piper",
+    0.74
+   ],
+   [
+    "acoustic",
+    0.66
+   ]
+  ]
+ },
+ "store": {
+  "f32_bytes": 198656,
+  "i8_bytes": 49664,
+  "bit_bytes": 6208,
+  "hit5_f32": 0.9,
+  "hit5_i8": 0.9,
+  "hit5_bit": 0.75
+ },
+ "leak": {
+  "chunk": 354,
+  "text": "# State estimation and the Kalman filter\n\n## Two bad sensors\nLesson 46\u2019s controller trusted its height reading completely. Real drones measure height with two cheap sensors, and each is bad in its own way.\n- A barometer reads air pressure, which falls as you climb. It never drifts, but every reading jumps around: in our simulated drone, by 0.30 m on average (RMS). Feed that straight to a PID and t",
+  "lsa_top": [
+   "m",
+   "height",
+   "s",
+   "bias",
+   "minute",
+   "error",
+   "0.05",
+   "speed",
+   "after",
+   "kalman"
+  ]
+ },
+ "query_ms": 0.173,
+ "ranks_bm25": [
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  3,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  4,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  null,
+  1,
+  1,
+  null,
+  1,
+  1,
+  4,
+  1,
+  5,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  34
+ ],
+ "ranks_lsa128": [
+  6,
+  2,
+  1,
+  3,
+  1,
+  1,
+  5,
+  1,
+  2,
+  1,
+  2,
+  1,
+  1,
+  1,
+  3,
+  2,
+  1,
+  1,
+  1,
+  1,
+  4,
+  1,
+  2,
+  2,
+  8,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  4,
+  null,
+  1,
+  2,
+  null,
+  1,
+  1,
+  7,
+  3,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  19
+ ],
+ "leak_all": {
+  "n": 353,
+  "mean": 0.995,
+  "min": 0.9
+ }
+}

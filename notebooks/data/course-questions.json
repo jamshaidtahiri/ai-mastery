@@ -1,0 +1,422 @@
+[
+{
+"qid": "q01",
+"doc": "L01",
+"question": "how well does a flashlight point at its target",
+"answer": "is the cosine between its axis and the direction to the target",
+"kind": "words"
+},
+{
+"qid": "q02",
+"doc": "L01",
+"question": "a signal with the right shape but ten times too big",
+"answer": "10 times too large is still a broken board",
+"kind": "meaning"
+},
+{
+"qid": "q03",
+"doc": "L02",
+"question": "what is entry i when a matrix multiplies a vector",
+"answer": "Entry i of the answer is row i of the matrix dotted with the vector",
+"kind": "words"
+},
+{
+"qid": "q04",
+"doc": "L03",
+"question": "gradient of the function at the point (2, 1)",
+"answer": "so ∇f = (4, 4)",
+"kind": "words"
+},
+{
+"qid": "q05",
+"doc": "L04",
+"question": "rice receipts used to fit a price per kilogram",
+"answer": "1 kg cost 150 rupees",
+"kind": "words"
+},
+{
+"qid": "q06",
+"doc": "L04",
+"question": "why does plain descent crawl along a narrow valley",
+"answer": "rushes to the valley floor, then crawls along it",
+"kind": "words"
+},
+{
+"qid": "q07",
+"doc": "L05",
+"question": "what range can a probability take",
+"answer": "A probability is always a number from 0 to 1",
+"kind": "words"
+},
+{
+"qid": "q08",
+"doc": "L06",
+"question": "how many bits for a fair coin toss",
+"answer": "Fair coin: 0.5 × 1 + 0.5 × 1 = 1 bit",
+"kind": "words"
+},
+{
+"qid": "q09",
+"doc": "L06",
+"question": "cost of using a code built for the wrong weather",
+"answer": "The borrowed code cost 1.75 bits a day",
+"kind": "meaning"
+},
+{
+"qid": "q10",
+"doc": "L08",
+"question": "squash a score into a number between zero and one",
+"answer": "It turns any number z into a number between 0 and 1",
+"kind": "words"
+},
+{
+"qid": "q11",
+"doc": "L09",
+"question": "what do doctors call recall",
+"answer": "Doctors call recall “sensitivity”",
+"kind": "words"
+},
+{
+"qid": "q12",
+"doc": "L09",
+"question": "same circuit board photo ending up in both training and test sets",
+"answer": "The same board photographed twice, one copy in training and one in testing",
+"kind": "meaning"
+},
+{
+"qid": "q13",
+"doc": "L10",
+"question": "why does averaging many trees help",
+"answer": "Average many such trees and the random mistakes cancel",
+"kind": "words"
+},
+{
+"qid": "q14",
+"doc": "L11",
+"question": "how many restarts does k-means use in the notebook",
+"answer": "the notebook uses 10 starts",
+"kind": "words"
+},
+{
+"qid": "q15",
+"doc": "L12",
+"question": "drawing causes as arrows between nodes",
+"answer": "A Bayesian network draws each variable as a node and an arrow from each direct cause to its effect",
+"kind": "words"
+},
+{
+"qid": "q16",
+"doc": "L13",
+"question": "reusing the best partial answer",
+"answer": "Reusing the best partial answer like this is called dynamic programming",
+"kind": "words"
+},
+{
+"qid": "q17",
+"doc": "L13",
+"question": "number of calm and windy sequences for six minutes",
+"answer": "2⁶ = 64 possible calm-windy sequences",
+"kind": "words"
+},
+{
+"qid": "q18",
+"doc": "L14",
+"question": "how a web crawler explores pages closest first",
+"answer": "A crawler reads a page, adds its links to a queue and takes the oldest first",
+"kind": "meaning"
+},
+{
+"qid": "q19",
+"doc": "L14",
+"question": "the list of places reached but not yet explored",
+"answer": "called the frontier",
+"kind": "words"
+},
+{
+"qid": "q20",
+"doc": "L15",
+"question": "why is the grid step count heuristic never too optimistic",
+"answer": "so it never overestimates",
+"kind": "meaning"
+},
+{
+"qid": "q21",
+"doc": "L16",
+"question": "sudoku with 24 given digits, how many guesses",
+"answer": "needs 38 guesses on top",
+"kind": "meaning"
+},
+{
+"qid": "q22",
+"doc": "L17",
+"question": "what is a state in a STRIPS planner",
+"answer": "a state is simply the set of facts that are true now",
+"kind": "words"
+},
+{
+"qid": "q23",
+"doc": "L18",
+"question": "piece values for a chess evaluation",
+"answer": "queen 9, rook 5, bishop and knight 3, pawn 1",
+"kind": "words"
+},
+{
+"qid": "q24",
+"doc": "L18",
+"question": "open chess engines that run without internet",
+"answer": "Stockfish (alpha-beta) and Leela Chess Zero",
+"kind": "meaning"
+},
+{
+"qid": "q25",
+"doc": "L20",
+"question": "derivative of the loss with respect to the bias",
+"answer": "so dL/db = −0.106",
+"kind": "words"
+},
+{
+"qid": "q26",
+"doc": "L21",
+"question": "can the browser lab run PyTorch",
+"answer": "The in-browser lab cannot run PyTorch",
+"kind": "words"
+},
+{
+"qid": "q27",
+"doc": "L22",
+"question": "where do the digit pictures for the MLP come from",
+"answer": "The 1,797 pictures come with the scikit-learn library itself",
+"kind": "meaning"
+},
+{
+"qid": "q28",
+"doc": "L23",
+"question": "why can float32 not store 0.1 exactly",
+"answer": "0.1 has no finite binary expansion",
+"kind": "words"
+},
+{
+"qid": "q29",
+"doc": "L24",
+"question": "formula for the output size of a convolution",
+"answer": "Output size = (n + 2p − k) ÷ s + 1",
+"kind": "words"
+},
+{
+"qid": "q30",
+"doc": "L25",
+"question": "overlap threshold in non-maximum suppression",
+"answer": "whose IoU with it is above a limit, often 0.5",
+"kind": "meaning"
+},
+{
+"qid": "q31",
+"doc": "L26",
+"question": "spraying only weeds using pixel labels",
+"answer": "sprays only the weeds, cutting herbicide use",
+"kind": "meaning"
+},
+{
+"qid": "q32",
+"doc": "L28",
+"question": "time for 4,096 steps against 1,024 in attention",
+"answer": "took 17 to 34 times as long",
+"kind": "words"
+},
+{
+"qid": "q33",
+"doc": "L29",
+"question": "how many samples in a typical spoken digit clip",
+"answer": "0.42 × 8,000 ≈ 3,360 numbers",
+"kind": "meaning"
+},
+{
+"qid": "q34",
+"doc": "L29",
+"question": "turning repeated frame symbols into one word",
+"answer": "turn “sssseeeeevvvveeennn” into “seven”",
+"kind": "meaning"
+},
+{
+"qid": "q35",
+"doc": "L30",
+"question": "recording your own voice before losing it",
+"answer": "Voice-banking lets people who will lose their voice record it",
+"kind": "meaning"
+},
+{
+"qid": "q36",
+"doc": "L30",
+"question": "formant frequencies of an adult male vowel",
+"answer": "F1 = 730 Hz, F2 = 1,090 Hz, F3 = 2,440 Hz",
+"kind": "words"
+},
+{
+"qid": "q37",
+"doc": "L31",
+"question": "number of weights in the attention part of a 512 wide block",
+"answer": "4 × 512 × 512 + 4 × 512 = 1,050,624",
+"kind": "words"
+},
+{
+"qid": "q38",
+"doc": "L32",
+"question": "how many rows in the Qwen3 embedding table",
+"answer": "has 151,936 rows",
+"kind": "words"
+},
+{
+"qid": "q39",
+"doc": "L33",
+"question": "which tags wrap a tool call in Qwen3's template",
+"answer": "inside <tool_call> tags",
+"kind": "words"
+},
+{
+"qid": "q40",
+"doc": "L34",
+"question": "one base model with a different small add-on for each job",
+"answer": "A company keeps one base model and an adapter each",
+"kind": "meaning"
+},
+{
+"qid": "q41",
+"doc": "L35",
+"question": "how far are 4-bit weights from the originals after decoding",
+"answer": "Q4_0 by 8.4%",
+"kind": "meaning"
+},
+{
+"qid": "q42",
+"doc": "L36",
+"question": "do neighbouring position embeddings in our small ViT look alike",
+"answer": "neighbouring positions averages -0.014",
+"kind": "meaning"
+},
+{
+"qid": "q43",
+"doc": "L37",
+"question": "can picture tokens see each other in a vision-language model",
+"answer": "The picture tokens all see each other, because a picture has no reading order",
+"kind": "words"
+},
+{
+"qid": "q44",
+"doc": "L38",
+"question": "size of the denoising network",
+"answer": "The denoiser is a small fully connected network, 189,568 weights",
+"kind": "meaning"
+},
+{
+"qid": "q45",
+"doc": "L39",
+"question": "deciding each month whether to replace a worn part",
+"answer": "replace a part or keep running it",
+"kind": "meaning"
+},
+{
+"qid": "q46",
+"doc": "L40",
+"question": "the paper where one network learned Atari games from pixels",
+"answer": "Playing Atari with Deep Reinforcement Learning",
+"kind": "words"
+},
+{
+"qid": "q47",
+"doc": "L41",
+"question": "what is the baseline in policy gradients",
+"answer": "subtract what was expected, and push by the difference",
+"kind": "meaning"
+},
+{
+"qid": "q48",
+"doc": "L42",
+"question": "a reply that is only good good good",
+"answer": "nothing but “good good good”",
+"kind": "words"
+},
+{
+"qid": "q49",
+"doc": "L43",
+"question": "how many arithmetic problems were held out for testing",
+"answer": "we hid 1,000 of them and never trained on them",
+"kind": "meaning"
+},
+{
+"qid": "q50",
+"doc": "L44",
+"question": "two learners both stuck on the safe but poor choice",
+"answer": "(C, C) is an equilibrium, just a poor one",
+"kind": "meaning"
+},
+{
+"qid": "q51",
+"doc": "L45",
+"question": "turn left at the petrol pump",
+"answer": "turn left at the petrol pump",
+"kind": "words"
+},
+{
+"qid": "q52",
+"doc": "L46",
+"question": "why attitude loops run hundreds of times a second",
+"answer": "run their attitude loops at hundreds of hertz",
+"kind": "words"
+},
+{
+"qid": "q53",
+"doc": "L47",
+"question": "which spacecraft computer used a Kalman filter",
+"answer": "the Apollo guidance computer used a Kalman filter",
+"kind": "words"
+},
+{
+"qid": "q54",
+"doc": "L48",
+"question": "drone speed and acceleration limits for timing a path",
+"answer": "flies at most 3 m/s, speeds up or slows down at 2 m/s²",
+"kind": "words"
+},
+{
+"qid": "q55",
+"doc": "L49",
+"question": "what does the companion computer do on a drone",
+"answer": "which does the slow, heavy thinking",
+"kind": "meaning"
+},
+{
+"qid": "q56",
+"doc": "L50",
+"question": "how fast does the learned controller settle compared with PID",
+"answer": "is inside 5 cm of the target after about a second",
+"kind": "meaning"
+},
+{
+"qid": "q57",
+"doc": "L11",
+"question": "comparing the question with every stored vector is too slow",
+"answer": "Comparing the question with every vector is too slow on a small computer",
+"kind": "words"
+},
+{
+"qid": "q58",
+"doc": "L35",
+"question": "why 4-bit files are normal on laptops",
+"answer": "which is why 4-bit files are the norm on laptops and boards",
+"kind": "words"
+},
+{
+"qid": "q59",
+"doc": "L27",
+"question": "measure how a layer is implemented, not just its textbook cost",
+"answer": "How a layer is implemented can matter more than its textbook cost",
+"kind": "words"
+},
+{
+"qid": "q60",
+"doc": "L19",
+"question": "the machine the course measured speeds on",
+"answer": "Intel Xeon at 2.10 GHz, 4 cores, NumPy 2.5.3 with OpenBLAS",
+"kind": "meaning"
+}
+]

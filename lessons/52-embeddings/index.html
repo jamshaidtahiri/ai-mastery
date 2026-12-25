@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 52 · Embeddings · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="52-embeddings" data-title="Lesson 52 · Embeddings">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-52-embeddings.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-9">Stage 9 · Knowledge representation, ingestion and retrieval</a></li><li aria-current="page">Lesson 52</li></ol>
+  <h1>Embeddings</h1>
+  <p class="lede">Turn every chunk into a vector so that texts about the same thing point the same way. You will build TF-IDF and LSA vectors from the course, look at which words they think belong together, measure them honestly against word matching, shrink them to a bit per number, and read the text back out of them.</p>
+  <p class="lmeta">Stage 9 · Lesson 52 · about 50 minutes · needs Lessons 1 and 31</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-52-embeddings.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">10 sections</span></div><ol>
+<li data-secs="why tfidf lsa steps"><span class="rt-n">1</span><div><a href="#why">Text to numbers</a><small>Sections 1–4 · why, TF-IDF, LSA, one question step by step</small><span class="rt-c"></span></div></li><li data-secs="neural measure lab"><span class="rt-n">2</span><div><a href="#neural">How good is it?</a><small>Sections 5–7 · neural embeddings, the measured table, the lab</small><span class="rt-c"></span></div></li><li data-secs="edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#edge">Size and safety</a><small>Sections 8–10, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="52" data-stage="9" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why vectors</a></li><li><a href="#tfidf">2 TF-IDF</a></li><li><a href="#lsa">3 Squeezing meaning</a></li><li><a href="#steps">4 Step by step</a></li><li><a href="#neural">5 Neural embeddings</a></li><li><a href="#measure">6 Measured</a></li><li><a href="#lab">7 Embedding lab</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#security">9 Security corner</a></li><li><a href="#meaning">10 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Why turn text into vectors?</h2>
+
+  <p>Lesson 51 found that word matching put the answer in the top five for every question that shared words with it, but missed one in eight of the questions asked in other words. “Same circuit board photo ending up in both training and test sets” shares almost nothing with “the same board photographed twice, one copy in training and one in testing”, yet they mean the same.</p>
+  <p>An <a href="../../glossary/#embedding">embedding</a> turns a piece of text into a list of numbers, a vector, chosen so that texts about the same thing get vectors that point the same way. Then “how alike are these two texts?” becomes Lesson 1’s cosine similarity, and search becomes “find the chunks whose vectors point closest to the question’s”. Lesson 1 called this <a href="../../glossary/#semantic-search">semantic search</a>; this lesson builds the vectors, measures them on the course, and is honest about where small home-made ones stop.</p>
+
+ </div>
+</section>
+<section class="band" id="tfidf">
+ <div class="wrap">
+  <h2>2 · From counts to vectors: TF-IDF</h2>
+
+  <p>The simplest text vector has one slot per word in the vocabulary: 3,119 slots for the course (words that appear in at least two chunks). Put a number in the slot of each word the text uses. Which number? Two ideas, multiplied together, give <a href="../../glossary/#tf-idf">TF-IDF</a>:</p>
+  <ul>
+   <li><b>Term frequency (TF):</b> a word used often in this text matters more. We use 1 + log(count), so the tenth use adds less than the second.</li>
+   <li><b>Inverse document frequency (IDF):</b> a word found in every chunk tells you nothing. IDF = log(N ÷ df) + 1, where N is the number of chunks and df the number that contain the word.</li>
+  </ul>
+  <p><b>Worked example.</b> Of the 388 chunks, “drone” appears in 91, “filter” in 25 and “kalman” in 8. Their IDFs: log(388 ÷ 91) + 1 = 2.45, log(388 ÷ 25) + 1 = 3.74, log(388 ÷ 8) + 1 = 4.88. Rare words weigh more. The question “which spacecraft computer used a Kalman filter” becomes a vector with four non-zero slots: kalman 0.61, computer 0.51, filter 0.47, used 0.39 after scaling to length 1. (“Spacecraft” appears in only one chunk, so it is not in the vocabulary, a small loss to remember.)</p>
+  <p>A TF-IDF vector is a word-matching vector in disguise: two texts score high only if they share words. On the course it found the answer first for 72% of questions, below BM25’s 82%; BM25 (Lesson 54) is a better-tuned version of the same idea.</p>
+
+ </div>
+</section>
+<section class="band plane" id="lsa">
+ <div class="wrap">
+  <h2>3 · Squeezing: words that keep the same company</h2>
+
+  <p>To match texts that use different words, the vector must know that some words go together. Lesson 11’s PCA found the few directions that carry most of the variation in data. Do the same to the TF-IDF matrix (388 chunks × 3,119 words) with the singular value decomposition and keep the top k directions: every chunk becomes k numbers instead of thousands. This is <a href="../../glossary/#latent-semantic-analysis">latent semantic analysis</a> (LSA), the first embedding that worked, from 1990.</p>
+  <p>Words that appear in the same chunks end up with similar directions, so they count as near each other even when a question uses one and the answer the other. The nearest words in the course’s 128-number LSA, by cosine:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>word</th><th>its nearest words</th></tr></thead><tbody>
+   <tr><td><b>drone</b></td><td>drones (0.51), controller (0.51), pid (0.47), flying (0.46), action (0.46)</td></tr><tr><td><b>kalman</b></td><td>optimal (0.79), accelerometer (0.77), drifting (0.76), barometer (0.71), trusted (0.68)</td></tr><tr><td><b>reward</b></td><td>replies (0.67), stand (0.67), pairs (0.64), dpo (0.64), reply (0.62)</td></tr><tr><td><b>tree</b></td><td>trees (0.84), forest (0.76), boosting (0.74), leaf (0.68), forests (0.68)</td></tr><tr><td><b>voice</b></td><td>speak (0.87), speaking (0.81), spoken (0.78), speech (0.75), piper (0.74)</td></tr>
+  </tbody></table></div>
+  <p>Some are right in a satisfying way: “voice” sits by speak, speaking, spoken and speech, words it never needed to share a chunk with exactly. Others show what the method learned instead of meaning: “kalman” sits by “optimal” and “drifting” because one lesson uses all of them, and “drone” by “pid”. LSA learns the company words keep <i>in these 72,705 words</i>, nothing more.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>4 · One question, step by step</h2>
+
+  <div class="stepper" id="embsteps"><h3>Worked example: from a question to a point</h3><p>The question about the Apollo computer, through each step. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through: words, counts, TF-IDF weights, projection to a few numbers, scaling to length one, cosine with a chunk"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>Every chunk went through the same steps once, when the index was built. At question time only the question is turned into a vector, and comparing it with all 388 chunks is one matrix-vector product: 0.17 ms per question on the course machine.</p>
+
+ </div>
+</section>
+<section class="band plane" id="neural">
+ <div class="wrap">
+  <h2>5 · Neural embeddings: trained on a billion pairs</h2>
+
+  <p>Today’s embeddings come from small transformers (Lesson 31) trained for exactly this job. Show the model pairs of texts that belong together, a question and its answer, a title and its article, two halves of the same paragraph, and a batch of texts that do not. The loss pulls each pair’s vectors together and pushes the others apart, a <a href="../../glossary/#contrastive-learning">contrastive</a> objective (the same idea trained CLIP, the image encoder Lesson 37 mentioned, to put pictures next to their captions). A <a href="../../glossary/#sentence-embedding">sentence embedding</a> model is the result.</p>
+  <p>A common small open one is <b>all-MiniLM-L6-v2</b>: according to its model card it maps text to 384 numbers, was trained on over a billion sentence pairs, and is released under the Apache-2.0 licence. It knows that “photo” and “photographed”, “circuit board” and “board”, “sudoku” and “puzzle” belong together, because it has seen them together millions of times.</p>
+  <p>We could not run it on the course machine: its weights are on a site this machine cannot reach, so this page gives no numbers of our own for it. The notebook has a cell that runs it in Colab on the same 60 questions and prints the same table. One caution from the research before you expect miracles: the BEIR benchmark (Thakur and others, 2021) tested many retrievers on 18 datasets they were not trained on and found that “BM25 is a robust baseline”. A neural model trained on one kind of text can fall behind word matching on another. Measure on your own documents.</p>
+
+ </div>
+</section>
+<section class="band" id="measure">
+ <div class="wrap">
+  <h2>6 · Measured: home-made vectors against word matching</h2>
+
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>search</th><th>found first</th><th>in the top 5</th><th>found first, questions in other words</th></tr></thead><tbody>
+   <tr><td>BM25 (word matching, Lesson 54)</td><td class="num">82%</td><td class="num">95%</td><td class="num">71%</td></tr><tr><td>TF-IDF cosine</td><td class="num">72%</td><td class="num">92%</td><td class="num">58%</td></tr><tr><td>LSA, 16 numbers</td><td class="num">30%</td><td class="num">68%</td><td class="num">25%</td></tr><tr><td>LSA, 32 numbers</td><td class="num">42%</td><td class="num">88%</td><td class="num">21%</td></tr><tr><td>LSA, 64 numbers</td><td class="num">50%</td><td class="num">92%</td><td class="num">33%</td></tr><tr><td>LSA, 128 numbers</td><td class="num">62%</td><td class="num">90%</td><td class="num">54%</td></tr><tr><td>LSA, 256 numbers</td><td class="num">68%</td><td class="num">90%</td><td class="num">58%</td></tr>
+  </tbody></table></div>
+  <p>Read it plainly: on these questions, vectors learned from the course alone did not beat word matching, not even on the questions written in other words. More numbers helped (16 numbers find only 30% first, 256 find 68%), but never past BM25. Three reasons:</p>
+  <ul>
+   <li><b>Too little text to learn from.</b> 72,705 words teach LSA which words share lessons, not what words mean. Neural models learn from millions of times more.</li>
+   <li><b>Squeezing blurs.</b> Squashing 3,119 slots into 128 merges rare, telling words like “Apollo” with their neighbours, and rare words are exactly what finds a specific passage.</li>
+   <li><b>Even our “other words” questions share a rare word or two</b> with their answers (“sudoku” is not in the answer, but “guesses” is), and BM25 jumps on those.</li>
+  </ul>
+  <p>This is not a reason to skip vectors. It is a reason to keep word matching beside them and to measure both, which is exactly what Lesson 54 does.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>7 · Try it: neighbours and similarity</h2>
+
+  <p>The course’s own LSA, with 64 numbers per word, running in your browser.</p>
+  <div class="ctl"><label for="ew">A word</label><input id="ew" value="voice" size="14"><button id="ego" class="pri">Nearest words</button></div>
+  <div class="res" id="eres" aria-live="polite"></div>
+  <div class="ctl"><label for="ea">Text A</label><input id="ea" size="44" value="same circuit board photo in both training and test sets"></div>
+  <div class="ctl"><label for="eb">Text B</label><input id="eb" size="44" value="the same board photographed twice, one copy in training and one in testing"><button id="ecmp">Compare</button></div>
+  <div class="res" id="ecres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Try “reward”, “tree” and “camera”. Which neighbours are about meaning, and which are just from the same lesson?</li>
+   <li>Compare two texts with no word in common but the same meaning. Does the LSA cosine notice, and does TF-IDF?</li>
+   <li>Type a word the course never uses. What happens, and why?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: how small can a vector be?</h2>
+
+  <p>Every chunk’s vector sits in memory for every search, so its size matters on a small board. The 388 course chunks with 128 numbers each:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>stored as</th><th>bytes</th><th>found in the top 5</th></tr></thead><tbody>
+   <tr><td>32-bit floats</td><td class="num">198,656</td><td class="num">90%</td></tr>
+   <tr><td>8-bit integers (Lesson 23)</td><td class="num">49,664</td><td class="num">90%</td></tr>
+   <tr><td>1 bit per number (the sign)</td><td class="num">6,208</td><td class="num">75%</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li>8 bits lost nothing measurable here at a quarter of the memory. One bit kept most of the ranking at a thirty-second, and comparing bit vectors is a count of matching bits, which small processors do very fast; a common pattern is to search with bits and re-check the best hundred with full numbers.</li>
+   <li>A million chunks at 384 float32 numbers, all-MiniLM’s size, is 1.5 GB: too much for many boards; at one bit it is 48 MB.</li>
+   <li>Building the course’s TF-IDF took 67 ms and its LSA about a quarter of a second on the course machine (an Intel Xeon at 2.10 GHz); a neural model must run once per chunk, which on a small board is the slow part of ingestion. A small board will differ from these numbers; measure there.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>9 · Security corner: a vector is not a disguise</h2>
+
+  <p>It is tempting to think that a list of numbers hides the text it came from, so vectors can be shared or sent to an outside service. They cannot.</p>
+  <p><b>Try it on LSA.</b> Multiply a chunk’s vector back by the SVD’s directions and list the ten words with the largest values. For the opening of Lesson 47 that gives: m, height, s, bias, minute, error, 0.05, speed, after, kalman. Over all 353 full-size chunks, 99.5% of the ten words read back this way really are in the chunk (never fewer than 90%). The vector is a summary anyone with the model can read.</p>
+  <p>Neural embeddings are harder to read back, but not safe. Morris and colleagues (2023) trained a model that rebuilt 92% of 32-token texts exactly from their embeddings, and recovered full names from embeddings of clinical notes.</p>
+  <p>The rules that follow: treat an embedding as being as private as the text it came from; keep the embedding model and the index on the same side of the wall as the documents (on an air-gapped network, both stay inside); and apply the same access rules to the vector index as to the documents, which Lesson 53 builds into the search itself.</p>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>10 · Where embeddings are used</h2>
+
+  <ul>
+   <li><b>Search by meaning:</b> help desks, manuals and code search, almost always beside word search.</li>
+   <li><b>Finding duplicates:</b> the same fault reported in different words, the same question asked twice.</li>
+   <li><b>Grouping and recommending:</b> cluster support tickets by topic (Lesson 11’s k-means on vectors), or suggest similar articles.</li>
+   <li><b>Memory for agents:</b> Stage 10’s agents store what happened as vectors and look it up later.</li>
+  </ul>
+  <p>Two cautions. An embedding model has its own idea of “similar”, learned from its training text: a general model may think “bus” (the vehicle) and “bus” (the wire) are close. And vectors from two different models cannot be compared; change the model and every chunk must be embedded again.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: TF-IDF vectors for the course, LSA at several sizes, the measured table, vectors in 8 bits and 1 bit, words read back out of a vector, and in Colab a real sentence-embedding model on the same questions.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-52-embeddings.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-52-embeddings.ipynb">Open in Colab</a></p>
+  <p class="small">Everything but the last cell runs in the browser version; the last cell runs a neural embedding model and needs Colab or your own computer. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-52-embeddings.ipynb"><code>lesson-52-embeddings.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-52-embeddings.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-52-embeddings.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Comparing a question with every vector is fine for 388 chunks and too slow for millions. Lesson 53 builds the two index structures every vector database uses, IVF and HNSW, measures how much they skip and what they miss, and puts access rules into the search. See where this lesson leads on the <a href="../../concept-map/#embeddings">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Jurafsky and Martin, <a href="https://web.stanford.edu/~jurafsky/slp3/"><i>Speech and Language Processing</i></a> (3rd edition draft, free), chapter 5, Embeddings; then chapter 11, Information Retrieval and RAG, for how they are used in search.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#embedding">embedding</a> · <a href="../../glossary/#tf-idf">TF-IDF</a> · <a href="../../glossary/#latent-semantic-analysis">latent semantic analysis</a> · <a href="../../glossary/#sentence-embedding">sentence embedding</a> · <a href="../../glossary/#embedding-inversion">embedding inversion</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 52 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../51-ingestion-chunking/"><small>Before this</small><b>Lesson 51 · Ingestion and chunking</b><span>From documents to pieces a search can find.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 53 · Vector databases and indexes</b><span>Find the nearest vectors among millions without checking them all.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 9, Lesson 52</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-52-embeddings.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["Why does IDF give “kalman” more weight than “drone” in the course?", ["Because “kalman” is the longer of the two words in the question", "It is in the question", "It appears in far fewer chunks, so it tells more", "It is a name"], 2, "8 chunks against 91: log(388 ÷ 8) + 1 = 4.88.", ["Length is not counted.", "Both can be in questions.", null, "Names are not special."]], ["What does LSA learn that TF-IDF does not?", ["Which words tend to appear in the same chunks", "How to spell the words of the course correctly", "The meaning of every English word", "Word order"], 0, "Shared company gives similar directions.", [null, "Not its job.", "Only the course’s company, not meaning in general.", "It ignores order."]]], "q2": [["The course’s 256-number LSA found the answer first 68% of the time, BM25 82%. Why so far behind?", ["Because 256 numbers are far too many for 388 chunks", "LSA ignores the question", "BM25 cheats", "72,705 words are too few to learn meaning from"], 3, "Neural models learn from millions of times more text.", ["More numbers helped.", "It uses the question.", "It just matches words well.", null]], ["What did the BEIR benchmark find about BM25?", ["It was never close to any of the neural retrievers", "It is a robust baseline on unseen datasets", "It needs a GPU", "It was dropped"], 1, "A neural model trained on one kind of text can fall behind on another.", ["It was often close or better.", null, "It runs on a CPU.", "It was the reference."]]], "final": [["What is an embedding?", ["A database table that stores each text with its title", "A list of numbers chosen so similar texts point the same way", "A compressed text file", "A search query"], 1, "Similarity becomes cosine between vectors.", ["That is storage.", null, "It cannot be decompressed.", "Queries are embedded too, but it is not one."]], ["A word appears in all 388 chunks. What is its IDF?", ["log(388) + 1, the largest possible", "388", "0", "log(1) + 1 = 1, the smallest"], 3, "N ÷ df = 1, log 1 = 0.", ["That is for a word in one chunk.", "Not a count.", "The +1 keeps it at 1.", null]], ["Why can “spacecraft” not help the question about the Apollo computer?", ["It is in only one chunk, so it is not in the vocabulary", "The embedding model forgets the first word of every question", "It is a stop word", "It is too long"], 0, "Words seen in fewer than two chunks were dropped.", [null, "Order does not matter here.", "It is not on the list.", "Length is not counted."]], ["How was all-MiniLM-L6-v2 trained, according to its card?", ["By squeezing the word counts of Wikipedia with an SVD", "On the course", "On over a billion text pairs, pulling pairs together", "By hand"], 2, "A contrastive objective over pairs.", ["That is LSA.", "It has never seen the course.", null, "No."]], ["Storing the course vectors in 8 bits instead of 32 changed the top-5 score how?", ["Not at all: 90% both ways", "It halved it, from 90% to about 45%", "It rose to 100%", "It fell to 0"], 0, "A quarter of the memory for the same ranking here.", [null, "Nothing like that.", "No change either way.", "No."]], ["About what share of the ten words read back from a course LSA vector really appear in its chunk?", ["About 10%", "About 50%", "About 99%", "About 75%"], 2, "99.5% on average.", ["Far more.", "Far more.", null, "More."]], ["What follows from the embedding-inversion results?", ["Embeddings can be shared freely because numbers are safe", "Treat a vector as private as the text it came from", "Use longer vectors", "Delete the text and keep the vectors"], 1, "Vectors leak; apply the same access rules.", ["They leak.", null, "Length does not hide it.", "The vectors still leak it."]], ["You switch to a new embedding model. What must happen?", ["Nothing: vectors from all models can be compared directly", "The chunks must be cut again", "Only the questions change", "Every chunk must be embedded again"], 3, "Vectors from two models live in different spaces.", ["They cannot.", "The chunks can stay.", "The chunks must match the questions.", null]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const ES=[['The question','“which spacecraft computer used a Kalman filter”',''],
+ ['Words','Lower case, drop the small words (which, a): five words are left.','spacecraft · computer · used · kalman · filter'],
+ ['TF-IDF','“spacecraft” is not in the vocabulary. Each other word gets (1 + log count) × IDF.','kalman 4.88 · computer 4.07 · filter 3.74 · used 3.11'],
+ ['Scale to length 1','Divide by the vector’s length, so long and short texts compare fairly.','kalman 0.61 · computer 0.51 · filter 0.47 · used 0.39'],
+ ['Squeeze, then compare','Project onto the top directions of the SVD, scale again, and take the cosine with every chunk. The highest wins.','cos θ = q · c']];
+function drawE(st){let h='';const W=[['kalman',0.61],['computer',0.51],['filter',0.47],['used',0.39]];
+ h+=`<text x="20" y="34" style="font:600 13px var(--f-body);fill:var(--ink)">which spacecraft computer used a Kalman filter</text>`;
+ if(st>=1){['spacecraft','computer','used','kalman','filter'].forEach((w,i)=>{const gone=st>=2&&w==='spacecraft';h+=`<rect x="${20+i*78}" y="52" width="72" height="26" rx="6" style="fill:${gone?'var(--line)':'var(--card)'};stroke:var(--line2)"/><text x="${56+i*78}" y="70" text-anchor="middle" style="font:12px var(--f-mono);fill:${gone?'var(--mute)':'var(--ink)'}">${w}</text>`})}
+ if(st>=2){const raw=[4.88,4.07,3.74,3.11],sc=st>=3?W.map(x=>x[1]):raw.map(x=>x/8);W.forEach(([w],i)=>{const v=sc[i];h+=`<text x="20" y="${118+i*30}" style="font:12px var(--f-mono);fill:var(--ink)">${w}</text><rect x="110" y="${106+i*30}" width="${v*250}" height="16" rx="4" style="fill:var(--acc)"/><text x="${116+v*250}" y="${119+i*30}" style="font:12px var(--f-mono);fill:var(--mute)">${st>=3?v.toFixed(2):raw[i].toFixed(2)}</text>`})}
+ if(st>=4){const cx=320,cy=260;h+=`<circle cx="${cx}" cy="${cy}" r="3" style="fill:var(--mute)"/>`;const A=[-0.6,-1.9],B=[-0.35,-1.7],C2=[0.9,-1.2];
+  [[A,'question','var(--acc)'],[B,'Apollo chunk','var(--ok)'],[C2,'other chunk','var(--mute)']].forEach(([v,l,c])=>{const n=Math.hypot(v[0],v[1]);h+=`<line x1="${cx}" y1="${cy}" x2="${cx+v[0]/n*80}" y2="${cy+v[1]/n*80}" style="stroke:${c};stroke-width:3"/><text x="${cx+v[0]/n*92}" y="${cy+v[1]/n*92}" text-anchor="middle" style="font:600 11px var(--f-body);fill:${c}">${l}</text>`})}
+ return h}
+AM.stepper('embsteps',{steps:ES,draw:drawE});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);let P=null,WV=null,STOP=null,IX=null;
+const tok=t=>(t.toLowerCase().replace(/’/g,"'").match(/[a-z0-9]+(?:[.'][a-z0-9]+)*/g)||[]).filter(w=>!STOP.has(w));
+function norm(v){let s=0;for(const x of v)s+=x*x;s=Math.sqrt(s)||1;return v.map(x=>x/s)}
+function tfidf(t){const c=new Map();for(const w of tok(t))if(IX.has(w))c.set(IX.get(w),(c.get(IX.get(w))||0)+1);const out=new Map();let s=0;for(const[i,f]of c){const v=(1+Math.log(f))*P.idf[i];out.set(i,v);s+=v*v}s=Math.sqrt(s)||1;for(const[i,v]of out)out.set(i,v/s);return out}
+function lsa(m){const k=P.S.length,v=new Array(k).fill(0);for(const[i,x]of m){const r=P.Vt[i];for(let j=0;j<k;j++)v[j]+=x*r[j]}return norm(v)}
+function nearest(){const w=$('ew').value.trim().toLowerCase();if(!IX.has(w)){$('eres').innerHTML=`<div><span>${w}</span><b>not in the course vocabulary (seen in fewer than two chunks, or a small word)</b></div>`;return}
+ const a=WV[IX.get(w)];const sc=WV.map((b,i)=>[i,b.reduce((s,x,j)=>s+x*a[j],0)]).sort((x,y)=>y[1]-x[1]).slice(1,11);
+ $('eres').innerHTML=`<div><span>Nearest to “${w}”</span><b>${sc.map(([i,s])=>P.vocab[i]+' <span class="num">'+s.toFixed(2)+'</span>').join(', ')}</b></div>`}
+function cmp(){const A=tfidf($('ea').value),B=tfidf($('eb').value);let t=0;for(const[i,v]of A)if(B.has(i))t+=v*B.get(i);const la=lsa(A),lb=lsa(B);const c=la.reduce((s,x,j)=>s+x*lb[j],0);
+ const shared=[...A.keys()].filter(i=>B.has(i)).map(i=>P.vocab[i]);
+ $('ecres').innerHTML=`<div><span>Shared words</span><b>${shared.join(', ')||'none'}</b></div><div><span>TF-IDF cosine</span><b class="num">${t.toFixed(2)}</b></div><div><span>LSA cosine (64 numbers)</span><b class="num">${c.toFixed(2)}</b></div>`}
+fetch('../../notebooks/data/search-pack.json').then(r=>r.json()).then(p=>{P=p;STOP=new Set(p.stop);IX=new Map(p.vocab.map((w,i)=>[w,i]));
+ WV=p.Vt.map(r=>norm(r.map((x,j)=>x*p.S[j])));$('ego').onclick=nearest;$('ew').onkeydown=e=>{if(e.key==='Enter')nearest()};$('ecmp').onclick=cmp;nearest();cmp()}).catch(()=>{$('eres').textContent='The course vectors could not be loaded here; the notebook builds the same ones.'});
+
+}
+</script>
+</body>
+</html>
