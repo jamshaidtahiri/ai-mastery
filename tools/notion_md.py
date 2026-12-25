@@ -38,7 +38,7 @@ for n in range(lo,hi+1):
     url=SITE+f"lessons/{slug}/"
     folder,fid=DRIVE.get(n,(None,None))
     secs=" · ".join(inline(s['toc']) if s.get('toc') else s['id'] for s in L['sections'])
-    md=[f"✅ **Status: live Dec 24 2026.** Stage {L["stage"]} · Lesson {n} · about {L['minutes']} minutes · {inline(L["needs"])}.",
+    md=[f"✅ **Status: live {os.environ.get("LIVE_DATE", "Dec 24 2026")}.** Stage {L["stage"]} · Lesson {n} · about {L['minutes']} minutes · {inline(L["needs"])}.",
         "", inline(L['lede']), "",
         "## Permanent copies (outside Claude)", "",
         f"- **Lesson page:** [{L['short']}]({url}) on the course website",
