@@ -43,5 +43,5 @@ if DRIVE_REFRESH:
     for ls, when, what, ans in DRIVE_REFRESH:
         out.append(f"| {', '.join(map(str, ls))} | {when} | {what} | {ans} |")
 else:
-    out.append("None.")
+    out.append("None. On Dec 25, at your word, Lessons 1 to 30 were replaced in Drive (30 old copies to the bin) and Lessons 31 to 44, both paper notebooks and the Stage 1 to 7 projects were added.")
 print("\n".join(out))
