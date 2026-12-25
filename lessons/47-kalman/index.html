@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 47 · The Kalman filter · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="47-kalman" data-title="Lesson 47 · The Kalman filter">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-47-kalman.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-8">Stage 8 · Robotics and control</a></li><li aria-current="page">Lesson 47</li></ol>
+  <h1>State estimation and the Kalman filter</h1>
+  <p class="lede">A barometer that jumps and an accelerometer that drifts: fuse them into one height you can fly by. You will combine two uncertain numbers by hand, run the predict-and-correct loop, find out what a filter does when its model is missing something, and lose a sensor in mid-flight.</p>
+  <p class="lmeta">Stage 8 · Lesson 47 · about 55 minutes · needs Lessons 13 and 45</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-47-kalman.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why average combine"><span class="rt-n">1</span><div><a href="#why">The idea</a><small>Sections 1–3 · two bad sensors, why averaging lags, combining two guesses</small><span class="rt-c"></span></div></li><li data-secs="loop results tune"><span class="rt-n">2</span><div><a href="#loop">The filter</a><small>Sections 4–6 · predict and correct, our drone, tuning and lost signal</small><span class="rt-c"></span></div></li><li data-secs="lab edge meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and size it</a><small>Sections 7–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="47" data-stage="8" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Noisy sensors</a></li><li><a href="#average">2 Why not average?</a></li><li><a href="#combine">3 Combining two guesses</a></li><li><a href="#loop">4 Predict, then correct</a></li><li><a href="#results">5 On our drone</a></li><li><a href="#tune">6 Q, R and lost signal</a></li><li><a href="#lab">7 Filter lab</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Two bad sensors</h2>
+
+  <p>Lesson 46’s controller trusted its height reading completely. Real drones measure height with two cheap sensors, and each is bad in its own way.</p>
+  <ul>
+   <li>A <b>barometer</b> reads air pressure, which falls as you climb. It never drifts, but every reading jumps around: in our simulated drone, by 0.30 m on average (RMS). Feed that straight to a PID and the motors twitch with every jump.</li>
+   <li>An <b>accelerometer</b> measures acceleration very smoothly, a hundred times a second. Add it up once and you get speed, twice and you get height. But it carries a small constant error, a <a href="../../glossary/#sensor-bias">bias</a> of 0.05 m/s², and adding up turns a small error into a big one: 2.2 m off after 10 s, 82 m after a minute.</li>
+  </ul>
+  <p>One is noisy but honest in the long run; the other is smooth but wanders. <a href="../../glossary/#sensor-fusion">Sensor fusion</a> combines them so that each covers the other’s weakness. You do it yourself on a dark road: you count your steps (smooth, drifting) and correct when you pass a lamp post you recognise (rare, but certain). The Kalman filter is the exact, optimal version of that habit.</p>
+
+ </div>
+</section>
+<section class="band" id="average">
+ <div class="wrap">
+  <h2>2 · Why not just average the barometer?</h2>
+
+  <p>The first idea is to smooth the barometer: average the last second of readings. Measured, the average error falls from 0.30 m to 0.20 m. But averaging the past means always being half a second behind: while the drone climbs from 2 to 5 m, the average trails the true height by up to 0.51 m. A controller fed that value would keep pushing after the drone had arrived.</p>
+  <p>The barometer alone cannot know the drone is moving until the readings show it. The accelerometer knows at once. The trick is to let the accelerometer predict, and the barometer correct.</p>
+
+ </div>
+</section>
+<section class="band plane" id="combine">
+ <div class="wrap">
+  <h2>3 · Combining two uncertain numbers</h2>
+
+  <p>Everything rests on one small calculation. Describe each piece of knowledge by a best guess and a spread: a <a href="../../glossary/#gaussian">Gaussian</a> with a mean and a variance (Lesson 5). Small variance means confident.</p>
+  <p>Worked example. Your current estimate of the height is 10 m, with variance 4 (spread ±2 m). A new barometer reading says 12 m, with variance 1 (±1 m). Which to believe? Both, weighted by how much you trust them. The weight given to the reading is the <a href="../../glossary/#kalman-gain">Kalman gain</a>:</p>
+  <p class="eq">K = P ÷ (P + R) = 4 ÷ (4 + 1) = 0.8</p>
+  <p class="eq">new estimate = 10 + 0.8 × (12 − 10) = 11.6 m,  new variance = (1 − 0.8) × 4 = 0.8</p>
+  <p>Three things to notice. The answer lies between the two, nearer the one you trust more. The new variance, 0.8, is smaller than <i>both</i> 4 and 1: two uncertain sources together beat either alone. And K says it all: K near 1 means “trust the sensor”, K near 0 means “trust what I already had”.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="loop">
+ <div class="wrap">
+  <h2>4 · The loop: predict, then correct</h2>
+
+  <p>The <a href="../../glossary/#kalman-filter">Kalman filter</a> repeats two steps.</p>
+  <ul>
+   <li><b>Predict</b> (every accelerometer reading, 100 times a second): move the estimate forward with the physics you know. Height grows by speed × time, speed by acceleration × time. The spread grows too, by the <a href="../../glossary/#process-noise">process noise</a> Q: you are less sure after guessing forward.</li>
+   <li><b>Correct</b> (every barometer reading, 10 times a second): combine the prediction with the reading exactly as in the worked example, using the reading’s own spread, the <a href="../../glossary/#measurement-noise">measurement noise</a> R. The spread shrinks.</li>
+  </ul>
+  <div class="stepper" id="kfsteps"><h3>Worked example: one cycle of the filter</h3><p>The filter keeps a best guess and a spread. Each cycle it predicts with the accelerometer, then corrects with the barometer. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 280" role="img" aria-label="Step-through of a Kalman filter cycle: a bell curve for the estimate widens when it predicts and narrows when a reading arrives"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>For the drone the state is two numbers, height and vertical speed, so the spread becomes a 2 × 2 covariance matrix (Lesson 5) and the gain a column of two numbers. The barometer never measures speed, yet the filter corrects the speed too, because height and speed errors are linked: if the height keeps coming out too low, the speed must be too low. That link is in the off-diagonal entries of the matrix.</p>
+  <p class="eq">predict: x ← F x + B a,  P ← F P Fᵀ + Q</p>
+  <p class="eq">correct: K = P Hᵀ (H P Hᵀ + R)⁻¹,  x ← x + K (z − H x),  P ← (I − K H) P</p>
+
+ </div>
+</section>
+<section class="band plane" id="results">
+ <div class="wrap">
+  <h2>5 · On our drone: when the model is missing something</h2>
+
+  <p>Run on the 60-second flight, height errors (RMS, lower is better):</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>method</th><th>error</th><th>catch</th></tr></thead><tbody>
+   <tr><td>barometer alone</td><td class="num">0.30 m</td><td>jumpy</td></tr>
+   <tr><td>1 s moving average</td><td class="num">0.20 m</td><td>up to 0.51 m behind in a climb</td></tr>
+   <tr><td>accelerometer alone</td><td class="num">82 m off at the end</td><td>drifts away</td></tr>
+   <tr><td>Kalman: height and speed</td><td class="num">0.17 m</td><td>only 58% of the time inside its own ±2 spreads (should be about 95%)</td></tr>
+   <tr><td>Kalman: height, speed and bias</td><td class="num"><b>0.10 m</b></td><td>96% inside ±2 spreads; bias found: 0.050 (true 0.05)</td></tr>
+  </tbody></table></div>
+  <p>The two-state filter already halves the barometer’s error, but it is <b>overconfident</b>: it says “±9 cm” while the truth is outside twice that 40% of the time. The reason is that its model does not know about the accelerometer’s bias, so every prediction leans the same way and the corrections keep fighting it. Add the bias as a third number to estimate, and the filter works out the bias itself (0.050, against a true 0.05 it was never told), the error falls to 0.10 m, three times better than the barometer, and its spread becomes honest. Over five different noise seeds the error stayed between 0.092 and 0.109 m.</p>
+  <p>That is the most useful habit this lesson can give you: <b>check whether the filter’s claimed spread matches its real errors</b>. When it does not, the model is missing something.</p>
+
+ </div>
+</section>
+<section class="band" id="tune">
+ <div class="wrap">
+  <h2>6 · Tuning Q and R, and losing a sensor</h2>
+
+  <p>Q and R say how much to trust the physics and the sensor. Set them wrong and the filter goes wrong in a way you can predict (two-state filter, errors in metres):</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>setting</th><th>error</th><th>what it does</th></tr></thead><tbody>
+   <tr><td>Q ten times too small (0.03)</td><td class="num">1.36 m</td><td>trusts its drifting prediction; ignores the barometer</td></tr>
+   <tr><td>Q right (0.3)</td><td class="num">0.17 m</td><td></td></tr>
+   <tr><td>R ten times too large (3)</td><td class="num">1.37 m</td><td>the same mistake from the other side: distrusts the sensor</td></tr>
+   <tr><td>R ten times too small (0.03)</td><td class="num">0.14 m</td><td>follows the barometer more closely</td></tr>
+  </tbody></table></div>
+  <p>The last row looks better than the “right” setting, and so did a Q ten times too large (0.13 m). That is the overconfident two-state filter again: inflating the noise is a crude way of telling it its model is incomplete. With the bias in the model, the true Q of 0.3 is the best setting (errors 0.110, 0.100 and 0.110 m for Q 0.1, 0.3 and 1.0). Fix the model before you tune.</p>
+  <p><b>Losing a sensor.</b> Cover the barometer for 10 seconds and the filter keeps predicting from the accelerometer alone. The two-state filter ends 3.7 m off while claiming ±0.77 m; the three-state filter, having learned the bias, is 0.51 m off and claims ±0.94 m, an honest spread a controller can act on (for example, by slowing down).</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>7 · Try it: fuse the sensors yourself</h2>
+
+  <p>The same 60-second flight, simulated in your browser. Grey dots are barometer readings, the green line the truth, the blue line the filter.</p>
+  <div class="ctl"><label for="ksb">Barometer noise</label><input type="range" id="ksb" min="0.05" max="1" step="0.05" value="0.3"><output id="ksbo" class="num">0.30 m</output></div>
+  <div class="ctl"><label for="kq">Process noise Q</label><input type="range" id="kq" min="-2" max="1" step="0.1" value="-0.5"><output id="kqo" class="num">0.32</output></div>
+  <div class="ctl"><label for="kr">Measurement noise R</label><input type="range" id="kr" min="-2" max="1" step="0.1" value="-0.5"><output id="kro" class="num">0.32</output></div>
+  <div class="ctl"><label><input type="checkbox" id="kbias" checked> estimate the accelerometer bias</label> <label><input type="checkbox" id="kdrop"> barometer lost from 30 to 40 s</label></div>
+  <svg id="kplot" viewBox="0 0 440 260" width="440" role="img" aria-label="True height, barometer readings and the filter's estimate over sixty seconds"></svg>
+  <div class="res" id="kres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Untick the bias. How does the error change, and how often is the truth inside the filter’s ±2 spreads?</li>
+   <li>Set Q as small as it goes. Why does the blue line drift away from the dots?</li>
+   <li>Tick “barometer lost”. Watch the shaded spread widen while the filter coasts on the accelerometer.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: small matrices, written out</h2>
+
+  <ul>
+   <li><b>Small arrays are slow in NumPy.</b> One predict-and-correct step with 2 × 2 NumPy arrays took 14.1 µs on the course machine (an Intel Xeon at 2.10 GHz); the same step written out as plain Python numbers took 0.6 µs, twenty times faster. Each NumPy call has a fixed cost that tiny matrices never pay back. Flight controllers write their filters out in C for the same reason.</li>
+   <li><b>At 100 Hz</b> the written-out step uses about 40 µs of every second. A small board will be slower but nowhere near its limit; the real costs are bigger states (position, speed, attitude, sensor biases: two dozen numbers) and many sensors.</li>
+   <li><b>Keep the covariance healthy.</b> Rounding can make P lose its symmetry or go slightly negative over long flights; real filters use a symmetric update form and clamp the variances, the same lesson as the drifting rotation matrix of Lesson 45.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where state estimation is used</h2>
+
+  <ul>
+   <li><b>Drones and phones:</b> GPS (accurate but slow and sometimes lost), accelerometers and gyroscopes (fast but drifting), a magnetometer and a barometer, fused into position and attitude. Curved models, such as anything with rotations, use the <a href="../../glossary/#extended-kalman-filter">extended Kalman filter</a>, which straightens the model a little at each step.</li>
+   <li><b>Navigation:</b> ships and aircraft keep estimating where they are between fixes; the Apollo guidance computer used a Kalman filter.</li>
+   <li><b>Tracking:</b> following a car or a person across video frames (detections like Lesson 25’s are linked across frames with one small Kalman filter per object), or a vehicle on a radar screen.</li>
+   <li><b>Anything slowly changing:</b> a battery’s state of charge from voltage and current, a patient’s heart rate from a noisy sensor.</li>
+  </ul>
+  <p>Two cautions. A Kalman filter is optimal only for the model you give it: wrong physics or a missing bias makes it confident and wrong, as the table showed. And a sensor that fails badly (a barometer in the downwash of the propellers, a GPS jumping 50 m) must be caught before it reaches the filter: real systems reject readings that fall far outside the predicted spread.</p>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: the flight and its two sensors, the moving average and the drifting accelerometer, a scalar Kalman update, the two-state and three-state filters, tuning, a lost barometer and the timing.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-47-kalman.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-47-kalman.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-47-kalman.ipynb"><code>lesson-47-kalman.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-47-kalman.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-47-kalman.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>We can now hold a height on a good estimate. Lesson 48 decides where to go: planning a path around obstacles on a grid and in open space, and smoothing it into something a drone can fly. See where this lesson leads on the <a href="../../concept-map/#estimation">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Labbe, <a href="https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python"><i>Kalman and Bayesian Filters in Python</i></a> (free, CC BY 4.0, runnable notebooks), chapters 1 to 8: g-h filter, discrete Bayes, Gaussians, one-dimensional and multivariate Kalman filters, the maths, and designing filters. See the <a href="../../sources/#src-labbe">sources page</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#sensor-fusion">sensor fusion</a> · <a href="../../glossary/#kalman-filter">Kalman filter</a> · <a href="../../glossary/#kalman-gain">Kalman gain</a> · <a href="../../glossary/#process-noise">process noise</a> · <a href="../../glossary/#measurement-noise">measurement noise</a> · <a href="../../glossary/#sensor-bias">sensor bias</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 47 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../46-pid/"><small>Before this</small><b>Lesson 46 · Feedback control and PID</b><span>Holding a height with a loop.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 48 · Motion planning</b><span>Grids, RRT and smooth paths around obstacles.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 8, Lesson 47</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-47-kalman.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["Your estimate is 10 m (variance 4), a reading says 12 m (variance 1). What is the Kalman gain?", ["0.2", "0.8", "0.25", "4"], 1, "K = 4 ÷ (4 + 1).", ["That is the weight on the old estimate.", null, "That is 1 ÷ 4.", "That is the old variance."]], ["After combining the two, the variance is 0.8. Why is it smaller than both 4 and 1?", ["Two independent pieces of evidence beat either alone", "Because the code divides by a mistake and the real spread is larger", "Because the reading was larger", "It is the average of 4 and 1 with a weight"], 0, "Combining information always narrows the spread.", [null, "It is the correct result.", "The size of the reading does not matter.", "A weighted average would sit between 1 and 4."]]], "q2": [["The two-state filter is inside its ±2 spreads only 58% of the time. What does that tell you?", ["The filter is working well and needs no change", "The drone is too heavy", "The barometer is broken", "Its model misses something: the sensor bias"], 3, "Adding the bias as a state brought it to 96%.", ["About 95% would be right.", "Weight is not in this filter.", "The barometer behaves as simulated.", null]], ["The barometer is lost for 10 s. What does a good filter do?", ["Freezes the last height it had until the readings come back", "Stops the drone at once", "Keeps predicting from the accelerometer; its spread grows", "Switches to the moving average"], 2, "The three-state filter was 0.51 m off and said ±0.94 m.", ["The drone keeps moving.", "It can keep going with a wider spread.", null, "There are no readings to average."]]], "final": [["What is sensor fusion?", ["Soldering two sensors onto one circuit board", "Combining sensors so each covers the other’s gaps", "Averaging the last second of one sensor", "Replacing a noisy sensor with a better one"], 1, "Smooth but drifting plus noisy but honest.", ["That is hardware.", null, "That lags.", "That is buying, not fusing."]], ["Why does a 1-second moving average of the barometer cause trouble in a climb?", ["It adds new noise of its own to every reading", "It needs the accelerometer", "It uses too much memory", "It lags: up to 0.51 m behind the true height"], 3, "Averaging the past means being behind the present.", ["It removes noise.", "It uses only the barometer.", "It is tiny.", null]], ["Integrating a slightly biased accelerometer twice gives what after a minute?", ["A height 82 m off: small errors grow when added up", "A height within a few centimetres of the truth", "Exactly the barometer reading", "Zero, because the noise cancels out"], 0, "Bias × time² grows fast.", [null, "It drifts badly.", "They are separate sensors.", "It grows, it does not vanish."]], ["In the predict step, what happens to the spread P?", ["It always shrinks, because the physics is known exactly", "It is set to R", "It grows by Q: guessing forward makes you less sure", "It stays the same"], 2, "Only a reading shrinks it.", ["The physics is not exact.", "R belongs to the correction.", null, "Q is added."]], ["The barometer never measures speed. How does the filter correct the speed?", ["It cannot; the speed is only ever predicted from the motor commands", "Through the link between height and speed errors in the covariance", "By differentiating the barometer", "It asks the accelerometer"], 1, "Off-diagonal entries carry the link.", ["It does correct it.", null, "That would be noisy.", "The accelerometer predicts; it does not correct."]], ["Set Q ten times too small. What goes wrong?", ["The filter becomes far too jumpy and follows every reading", "Nothing", "It trusts its drifting guess and ignores the barometer", "It crashes"], 2, "Too little process noise means too much trust in the model.", ["That would be Q too large or R too small.", "Error rose from 0.17 to 1.36 m.", null, "It runs; it is just wrong."]], ["Adding the accelerometer bias as a third state did what?", ["Error 0.10 m, an honest spread, the bias found", "It made no difference to the error or to the spread", "It doubled the error", "It needed a third sensor"], 0, "The filter estimated a quantity no sensor measures.", [null, "It changed both.", "It cut it.", "Same two sensors."]], ["Why write a 2-state filter out as plain numbers instead of NumPy arrays on a small board?", ["Plain numbers are more accurate than NumPy arrays", "To save disk space", "NumPy cannot do matrices", "Tiny arrays pay NumPy’s fixed cost on every call"], 3, "Call overhead dominates tiny matrices.", ["Same accuracy.", "It is about speed.", "It can.", null]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const KS=[['Start','The estimate: 10 m, spread ±2 m (variance 4).','x = 10, P = 4'],
+ ['Predict','The accelerometer says the drone rose 0.5 m since. Move the guess; the spread grows by Q.','x = 10.5, P = 4 + 0.5 = 4.5'],
+ ['A reading','The barometer says 12 m, spread ±1 m (variance 1).','z = 12, R = 1'],
+ ['Gain','How much to trust the reading.','K = 4.5 ÷ (4.5 + 1) = 0.82'],
+ ['Correct','Move towards the reading by K; the spread shrinks below both.','x = 10.5 + 0.82 × 1.5 = 11.73, P = 0.18 × 4.5 = 0.82']];
+function bell(m,v,c,op){const s=Math.sqrt(v);let p='';for(let x=5;x<=16;x+=0.1){const y=Math.exp(-0.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));p+=`${30+(x-5)*35},${230-y*380} `}return `<polyline points="${p}" style="fill:none;stroke:${c};stroke-width:3;opacity:${op}"/>`}
+function drawKf(st){let h=`<line x1="30" y1="230" x2="415" y2="230" style="stroke:var(--line2)"/>`;for(let x=6;x<=16;x+=2)h+=`<text x="${30+(x-5)*35}" y="248" text-anchor="middle" style="font:11px var(--f-mono);fill:var(--mute)">${x} m</text>`;
+ if(st===0)h+=bell(10,4,'var(--acc)',1);
+ if(st>=1&&st<4)h+=bell(10,4,'var(--acc)',0.2)+bell(10.5,4.5,'var(--acc)',1);
+ if(st>=2)h+=bell(12,1,'var(--mute)',st>=4?0.4:1);
+ if(st===3)h+=`<text x="210" y="40" text-anchor="middle" style="font:600 15px var(--f-mono);fill:var(--ink)">K = 0.82</text>`;
+ if(st>=4)h+=bell(10.5,4.5,'var(--acc)',0.2)+bell(11.73,0.82,'var(--ok)',1)+`<text x="${30+6.73*35}" y="40" text-anchor="middle" style="font:600 13px var(--f-body);fill:var(--ok)">new estimate</text>`;
+ return h}
+AM.stepper('kfsteps',{steps:KS,draw:drawKf});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),DT=0.01,N=6000;
+function rnd(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+function gauss(r){let u=0;while(u===0)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
+const ramp=(t,t0,t1,a,b)=>{const s=Math.min(1,Math.max(0,(t-t0)/(t1-t0)));return a+(b-a)*(3*s*s-2*s*s*s)};
+const Z=[],A=[];for(let k=0;k<N;k++){const t=k*DT;Z.push(t<20?ramp(t,0,5,0,2):t<40?ramp(t,20,25,2,5):ramp(t,40,46,5,1))}
+for(let k=0;k<N;k++){const a=k>0&&k<N-1?(Z[k+1]-2*Z[k]+Z[k-1])/(DT*DT):0;A.push(a)}
+function run(){const sb=+$('ksb').value,q=10**+$('kq').value,r=10**+$('kr').value,useB=$('kbias').checked,drop=$('kdrop').checked;
+ $('ksbo').textContent=sb.toFixed(2)+' m';$('kqo').textContent=q.toFixed(2);$('kro').textContent=r.toFixed(2);
+ const g=rnd(777);let x=[0,0,0],P=[[1,0,0],[0,1,0],[0,0,useB?0.1:0]];const est=[],sd=[],bar=[];let se=0,inside=0;
+ const n=useB?3:2,b1=0.5*DT*DT,b2=DT;
+ for(let k=0;k<N;k++){const t=k*DT,acc=A[k]+0.05+0.3*gauss(g);
+  // predict: F=[[1,DT,-b1],[0,1,-DT],[0,0,1]] (bias column only if useB)
+  const F=[[1,DT,useB?-b1:0],[0,1,useB?-DT:0],[0,0,1]],B=[b1,b2,0];
+  x=[F[0][0]*x[0]+F[0][1]*x[1]+F[0][2]*x[2]+B[0]*acc,F[1][1]*x[1]+F[1][2]*x[2]+B[1]*acc,x[2]];
+  const FP=F.map(row=>[0,1,2].map(j=>row[0]*P[0][j]+row[1]*P[1][j]+row[2]*P[2][j]));
+  P=FP.map(row=>[0,1,2].map(j=>row[0]*F[j][0]+row[1]*F[j][1]+row[2]*F[j][2]));
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)P[i][j]+=q*q*B[i]*B[j];if(useB)P[2][2]+=1e-8;
+  const bt=k%10===0?Z[k]+sb*gauss(g):NaN;
+  if(!isNaN(bt)&&!(drop&&t>=30&&t<40)){bar.push([t,bt]);const S=P[0][0]+r*r,K=[P[0][0]/S,P[1][0]/S,P[2][0]/S],y=bt-x[0];x=x.map((v,i)=>v+K[i]*y);const row0=P[0].slice();P=P.map((rw,i)=>rw.map((v,j)=>v-K[i]*row0[j]))}
+  if(!useB){x[2]=0}
+  const s=Math.sqrt(Math.max(P[0][0],0));est.push(x[0]);sd.push(s);se+=(x[0]-Z[k])**2;if(Math.abs(x[0]-Z[k])<2*s)inside++}
+ const X=k=>40+k/(N-1)*390,Y=z=>225-z*36;let h='';
+ for(let z=0;z<=6;z++)h+=`<line x1="40" y1="${Y(z)}" x2="430" y2="${Y(z)}" style="stroke:var(--line)"/><text x="34" y="${Y(z)+4}" text-anchor="end" style="font:11px var(--f-mono);fill:var(--mute)">${z}</text>`;
+ for(let s=0;s<=60;s+=10)h+=`<text x="${X(s/DT)}" y="243" text-anchor="middle" style="font:11px var(--f-mono);fill:var(--mute)">${s} s</text>`;
+ let up='',dn='';for(let k=0;k<N;k+=20){up+=`${X(k)},${Y(est[k]+2*sd[k])} `;dn=`${X(k)},${Y(est[k]-2*sd[k])} `+dn}
+ h+=`<polygon points="${up}${dn}" style="fill:var(--acc);opacity:.15"/>`;
+ bar.forEach(([t,b],i)=>{if(i%2===0)h+=`<circle cx="${X(t/DT)}" cy="${Y(b)}" r="1.6" style="fill:var(--mute);opacity:.6"/>`});
+ h+=`<polyline points="${Z.filter((_,k)=>k%20===0).map((z,i)=>X(i*20)+','+Y(z)).join(' ')}" style="fill:none;stroke:var(--ok);stroke-width:2"/>`;
+ h+=`<polyline points="${est.filter((_,k)=>k%20===0).map((z,i)=>X(i*20)+','+Y(z)).join(' ')}" style="fill:none;stroke:var(--acc);stroke-width:2"/>`;
+ $('kplot').innerHTML=h;
+ $('kres').innerHTML=`<div><span>Filter error (RMS)</span><b class="num">${Math.sqrt(se/N).toFixed(3)} m</b></div><div><span>Truth inside ±2 spreads</span><b class="num">${(inside/N*100).toFixed(0)}%</b></div><div><span>Bias estimate at the end</span><b class="num">${useB?x[2].toFixed(3):'not estimated'}</b></div>`}
+['ksb','kq','kr','kbias','kdrop'].forEach(i=>$(i).oninput=run);run();
+
+}
+</script>
+</body>
+</html>

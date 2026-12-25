@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 48 · Motion planning · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="48-motion-planning" data-title="Lesson 48 · Motion planning">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-48-motion-planning.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-8">Stage 8 · Robotics and control</a></li><li aria-current="page">Lesson 48</li></ol>
+  <h1>Motion planning: grids, RRT and trajectories</h1>
+  <p class="lede">Find a way through a yard of walls and trees that your drone can actually fly. You will grow the obstacles by the drone’s size, search a grid with A*, grow a random tree, cut its zig-zags short and see why the number of stops matters more than the length.</p>
+  <p class="lmeta">Stage 8 · Lesson 48 · about 50 minutes · needs Lessons 15 and 45</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-48-motion-planning.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why cspace grid"><span class="rt-n">1</span><div><a href="#why">The problem</a><small>Sections 1–3 · planning, configuration space, grid A*</small><span class="rt-c"></span></div></li><li data-secs="rrt smooth"><span class="rt-n">2</span><div><a href="#rrt">Sampling and flying</a><small>Sections 4–5 · RRT, shortcutting and flying time</small><span class="rt-c"></span></div></li><li data-secs="lab edge meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and size it</a><small>Sections 6–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="48" data-stage="8" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Where to go</a></li><li><a href="#cspace">2 The drone is not a point</a></li><li><a href="#grid">3 Grid search</a></li><li><a href="#rrt">4 RRT</a></li><li><a href="#smooth">5 Smoothing and flying</a></li><li><a href="#lab">6 Planning lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · From “where am I” to “how do I get there”</h2>
+
+  <p>The drone can now say where it is (Lesson 45), hold a height (Lesson 46) and trust its sensors (Lesson 47). The next question is where to fly. Given a map with walls and trees, find a route from here to there that does not hit anything, and that the drone can actually fly. That is <a href="../../glossary/#motion-planning">motion planning</a>.</p>
+  <p>You met its simplest form in Lesson 15: A* on a road map. A drone has no roads; it can be anywhere in the air. Our running example is a 20 × 20 m yard: start in one corner, goal in the opposite one, three walls and three round obstacles between them. The last wall has two gaps, one 0.5 m wide and one 1.4 m wide.</p>
+  <p>Two families of planner solve this. <b>Grid planners</b> cut the space into squares and search them, the A* you know. <b>Sampling planners</b> throw random points into the space and grow a tree of safe moves. Both need a first step that is easy to forget: the drone is not a point.</p>
+
+ </div>
+</section>
+<section class="band" id="cspace">
+ <div class="wrap">
+  <h2>2 · The drone is not a point: configuration space</h2>
+
+  <p>Our drone is 0.6 m across, a radius of 0.3 m around its centre. Checking “does the whole drone fit here?” for every shape is awkward. The standard trick swaps the problem round: grow every obstacle by the drone’s radius, and then treat the drone as a single point. The grown map is the <a href="../../glossary/#configuration-space">configuration space</a> (C-space): the set of places the drone’s <i>centre</i> can be.</p>
+  <p>You do this when you push a trolley through a shop: you do not think about the trolley’s corners, you just keep half a trolley’s width from the shelves. In our yard it changes the answer. The 0.5 m gap is open to a point (checked: open), but grown by 0.3 m on each side it closes (checked for the drone: closed). A point could fly a 40.45 m route through it; the drone has to use the wide gap.</p>
+  <p>For a drone the C-space is just position, so it looks like the map. For a robot arm with six joints it is six-dimensional (one axis per joint angle) and impossible to draw, which is where sampling planners earn their keep.</p>
+
+ </div>
+</section>
+<section class="band plane" id="grid">
+ <div class="wrap">
+  <h2>3 · Grid planning: A* on squares</h2>
+
+  <p>Cut the yard into square cells, mark every cell whose centre lies in grown obstacle as blocked, and run A* (Lesson 15) between the start cell and the goal cell, allowing the eight neighbouring moves. The heuristic is the straight-line distance, which never overestimates, so A* returns the shortest path <i>on the grid</i>. How fine should the cells be? Measured:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>cell size</th><th>cells</th><th>path</th><th>cells looked at</th><th>time</th></tr></thead><tbody>
+   <tr><td class="num">1.0 m</td><td class="num">400</td><td class="num">none found</td><td class="num">248</td><td class="num">1.7 ms</td></tr><tr><td class="num">0.5 m</td><td class="num">1,600</td><td class="num">44.85 m</td><td class="num">656</td><td class="num">4.8 ms</td></tr><tr><td class="num">0.25 m</td><td class="num">6,400</td><td class="num">43.35 m</td><td class="num">2,896</td><td class="num">20.6 ms</td></tr><tr><td class="num">0.1 m</td><td class="num">40,000</td><td class="num">42.90 m</td><td class="num">17,494</td><td class="num">130.4 ms</td></tr>
+  </tbody></table></div>
+  <p>Two lessons sit in that table. At 1 m the planner says there is <b>no path</b>, although there is one: the 1.4 m gap, shrunk to 0.8 m by the drone’s radius, falls between cell centres. A grid can only see what its cells can resolve. And each halving of the cell size quadruples the cells and costs about four to six times the time, for a path only a few per cent shorter. The paths stay a little long because they can only turn in steps of 45°.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="rrt">
+ <div class="wrap">
+  <h2>4 · Sampling: the rapidly exploring random tree</h2>
+
+  <p>A grid fills all of space with cells, most of them never needed. A <a href="../../glossary/#rrt">rapidly exploring random tree</a> (RRT) only looks where it goes. It starts with a tree holding just the start point, and repeats four steps:</p>
+  <ol>
+   <li>Pick a random point in the yard (one time in ten, pick the goal itself, to pull the tree towards it).</li>
+   <li>Find the tree’s node nearest to that point.</li>
+   <li>Step from that node 1 m towards the point.</li>
+   <li>If the straight line of that step is clear of grown obstacles, add it to the tree.</li>
+  </ol>
+  <div class="stepper" id="rrtsteps"><h3>Worked example: how an RRT grows</h3><p>One step of a rapidly exploring random tree. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 320" role="img" aria-label="Step-through of RRT: pick a random point, find the nearest node of the tree, step one metre towards it, keep the step if it is clear"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>It works like a plant’s roots finding their way through stony soil: random tries, keep the ones that get through. Because the random points land mostly in big empty areas, the tree grows fastest into unexplored space, which is the “rapidly exploring” part. Measured over 20 random seeds on our yard: 20 of 20 found a path, in a median of 44 ms (worst 123 ms), with about 382 nodes. But the paths wander: 49.9 to 60.4 m (median 54.4), against about 43 m on the fine grid, and full of small zig-zags.</p>
+  <p>RRT gives up optimality for reach. It finds <i>a</i> path quickly in spaces too big to grid, and the same code works for a six-joint arm. Variants such as RRT* keep improving the path as they run.</p>
+
+ </div>
+</section>
+<section class="band plane" id="smooth">
+ <div class="wrap">
+  <h2>5 · From a path to something a drone can fly</h2>
+
+  <p>A planner’s path is a list of points. Flying it is another matter: a drone that turns sharply must slow down and nearly stop, then speed up again. Every corner costs time and battery. Two steps fix most of it.</p>
+  <p><b>Shortcutting.</b> Pick two points on the path at random; if the straight line between them is clear, cut out everything in between. Two hundred tries took the RRT paths from a median of 54.4 m to 44.9 m (42.5 to 47.3 m) and from 54 corners to 6. The same on the 0.5 m grid path gave 41.67 m, shorter than the finest grid, because the cut lines can run at any angle.</p>
+  <p><b>Timing the flight.</b> Suppose our drone flies at most 3 m/s, speeds up or slows down at 2 m/s², and stops at any turn sharper than 10°. Then:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>path</th><th>stops</th><th>time to fly</th></tr></thead><tbody>
+   <tr><td>RRT as planned (median)</td><td class="num">44</td><td class="num">68.0 s</td></tr>
+   <tr><td>RRT shortcut (median)</td><td class="num">6</td><td class="num">24.8 s</td></tr>
+   <tr><td>0.5 m grid as planned</td><td class="num">19</td><td class="num">37.8 s</td></tr>
+   <tr><td>0.5 m grid shortcut</td><td class="num">6</td><td class="num">23.8 s</td></tr>
+  </tbody></table></div>
+  <p>The path length hardly matters next to the number of stops. Real drones go one step further and replace the corners by smooth curves, a <a href="../../glossary/#trajectory">trajectory</a>: a position for every instant, with speeds and accelerations the motors can deliver. Lesson 46’s controller then follows it.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: plan through the yard</h2>
+
+  <p>The same yard in your browser. Grey is the obstacles, light grey their growth by the drone’s radius.</p>
+  <div class="ctl"><label for="mres">Grid cell</label><select id="mres"><option value="1">1.0 m</option><option value="0.5" selected>0.5 m</option><option value="0.25">0.25 m</option></select>
+   <label for="mrad">Drone radius</label><input type="range" id="mrad" min="0" max="0.6" step="0.05" value="0.3"><output id="mrado" class="num">0.30 m</output></div>
+  <div class="ctl"><button id="mgrid" class="pri">Plan on the grid (A*)</button><button id="mrrt">Grow an RRT (new seed)</button><label><input type="checkbox" id="mcut" checked> shortcut the path</label></div>
+  <svg id="myard" viewBox="0 0 400 400" width="400" role="img" aria-label="The yard with obstacles, the planned path and the RRT"></svg>
+  <div class="res" id="mres2" aria-live="polite"></div>
+  <ol class="try">
+   <li>Set the radius to 0 and plan on the grid. Which gap does the path use now?</li>
+   <li>Choose 1.0 m cells with a radius of 0.3 m. Why does A* find nothing?</li>
+   <li>Grow five RRTs. How much do the raw paths differ, and how much after the shortcut?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: grids grow, trees do not</h2>
+
+  <ul>
+   <li><b>Grids in 3D.</b> The same yard 10 m high at 0.1 m cells is 4,000,000 cells, a hundred times the 2D grid that already took 130 ms in Python. On a small companion computer, plan in 2D or at coarse 3D cells and refine only near the drone.</li>
+   <li><b>RRT barely cares about dimension</b> in this sense: its cost is in collision checks along its steps, not in cells. That is why arms with six or seven joints are planned by sampling.</li>
+   <li><b>Collision checks dominate.</b> Most of RRT’s 44 ms went on checking points along each 1 m step against every obstacle. Real planners store obstacles in a structure that answers “anything near here?” quickly (a k-d tree or an octree), the same idea as the vector indexes of Stage 9.</li>
+   <li>All times are pure Python on the course machine (an Intel Xeon at 2.10 GHz); a small board will be slower, compiled planners much faster, and the ratios between methods hold.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where motion planning is used</h2>
+
+  <ul>
+   <li><b>Drones:</b> plan around buildings and no-fly zones on a coarse map, then replan locally as the depth camera sees new obstacles.</li>
+   <li><b>Warehouse robots and robot vacuums:</b> grid planners on a map of the floor.</li>
+   <li><b>Robot arms:</b> sampling planners in joint space (the open MoveIt framework for ROS uses the OMPL library of RRT-family planners), then smoothing.</li>
+   <li><b>Cars:</b> lane-level graphs for the route, sampling and optimisation for the next few seconds of driving.</li>
+  </ul>
+  <p>Two cautions. A plan is only as safe as its map: an obstacle the map lacks, or a radius set too small, and the path goes straight through it, so add a margin and keep sensing in flight. And “no path found” from a coarse grid does not mean there is no path; refine before you give up.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: the yard and its grown obstacles, grid A* at several cell sizes, an RRT, shortcut smoothing, and the flying time of each path.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-48-motion-planning.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-48-motion-planning.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-48-motion-planning.ipynb"><code>lesson-48-motion-planning.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-48-motion-planning.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-48-motion-planning.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Frames, control, estimation and planning are the four parts of a flying robot. Lesson 49 shows how real open-source drone software wires them together, and how to test it all in a simulator before anything leaves the ground. See where this lesson leads on the <a href="../../concept-map/#motionplan">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> LaValle, <a href="https://lavalle.pl/planning/"><i>Planning Algorithms</i></a> (free online), chapter 5, Sampling-Based Motion Planning; then Lynch and Park, <a href="https://hades.mech.northwestern.edu/index.php/Modern_Robotics"><i>Modern Robotics</i></a>, chapters 9 and 10, Trajectory Generation and Motion Planning. See the <a href="../../sources/#src-lavalle">sources page</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#motion-planning">motion planning</a> · <a href="../../glossary/#configuration-space">configuration space</a> · <a href="../../glossary/#rrt">RRT</a> · <a href="../../glossary/#trajectory">trajectory</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 48 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../47-kalman/"><small>Before this</small><b>Lesson 47 · The Kalman filter</b><span>One good estimate from two bad sensors.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 49 · ROS 2, PX4 and simulation</b><span>The open software real drones run, tested in a simulator.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 8, Lesson 48</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-48-motion-planning.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["Why grow every obstacle by the drone’s radius?", ["To leave a safety margin for the wind on top of the drone’s size", "To slow the planner down", "To make the map look larger", "So the planner can treat the drone as a single point"], 3, "Configuration space turns “does the whole drone fit?” into “is this point free?”.", ["A margin can be added too, but that is not the reason.", "It does not aim to slow anything.", "It changes what is free, not the look.", null]], ["At 1 m cells the planner finds no path. What is the honest conclusion?", ["There is no way through the yard for this drone at all", "The cells may be too coarse to see the gap", "The heuristic is wrong", "A* is broken"], 1, "At 0.5 m cells the same planner finds a 44.85 m path.", ["There is one, 0.8 m wide after growing.", null, "Straight-line distance is fine.", "It worked at finer cells."]]], "q2": [["Shortcutting took the RRT paths from 54 corners to 6. Why does that matter most?", ["Shorter paths always use less memory on the drone", "Corners confuse the Kalman filter", "Each sharp corner means a stop, which costs time", "It does not matter"], 2, "Stops cost far more time than the extra metres.", ["Memory is not the issue.", "The filter does not care about corners.", null, "It nearly tripled the speed."]], ["How does an RRT choose where to grow?", ["One clear step from the nearest node towards a random point", "It always steps straight towards the goal until it hits something", "It fills every cell", "It follows the wall"], 0, "Random points pull it into unexplored space.", [null, "Only one try in ten aims at the goal.", "That is a grid.", "That is a bug-crawling rule."]]], "final": [["What is motion planning?", ["Choosing the motors and the battery for a new drone", "Finding a route a robot can follow without hitting anything", "Holding a height with PID", "Estimating where the robot is"], 1, "Lessons 45 to 47 said where; this says how to get there.", ["That is design.", null, "That is control.", "That is estimation."]], ["The 0.5 m gap is open to a point but closed to a 0.3 m-radius drone. Why?", ["The drone flies too fast to fit through a gap that narrow", "Gaps are always closed", "Grown by 0.3 m on each side, the gap closes", "The grid is too coarse"], 2, "0.5 − 2 × 0.3 is less than zero.", ["Speed is not in the check.", "The wide one stays open.", null, "It is closed in exact geometry too."]], ["Halving the grid cell from 0.2 to 0.1 m in 2D multiplies the cells by what?", ["4", "2", "8", "It stays the same"], 0, "Twice as many in each of two directions.", [null, "That is one direction.", "That would be 3D.", "Finer cells mean more of them."]], ["Why are grid paths a little longer than the true shortest path?", ["Because A* does not find the shortest path on the grid at all", "Obstacles move", "The cells are too large to hold the drone", "They can only turn in 45° steps"], 3, "Any-angle shortcutting fixed it: 41.67 m.", ["A* is optimal on the grid.", "They are fixed here.", "C-space handles the size.", null]], ["Over 20 seeds the RRT found a path every time. What did those paths look like?", ["All exactly the same length, because the yard does not change", "49.9 to 60.4 m and full of zig-zags", "Shorter than the finest grid", "Straight lines"], 1, "Random growth finds a path, not the best one.", ["The seeds differ.", null, "Only after shortcutting.", "Far from it."]], ["Why do robot arms use sampling planners instead of grids?", ["Arms cannot be described with grids or any other kind of map", "Grids need GPS", "Sampling is always optimal", "Their C-space has six or seven axes: far too many cells"], 3, "Cells grow with the power of the dimension; tree growth does not.", ["They can, but the grid is enormous.", "Grids do not need GPS.", "It is not.", null]], ["What is a trajectory?", ["A list of obstacles stored with the map", "A random tree", "A position for every instant that the motors can deliver", "A grid cell"], 2, "It turns a path into something to follow in time.", ["That is a map.", "That is RRT.", null, "That is a grid."]], ["A planner says the route is clear, but a new tree has grown since the map was made. What protects the drone?", ["A safety margin and sensing in flight, with local replanning", "The configuration space already includes every tree there is", "A finer grid", "A longer RRT step"], 0, "The plan is only as good as the map.", [null, "Only those on the map.", "Still the old map.", "Still the old map."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const RS=[['The tree so far','A few nodes grown from the start (green).',''],
+ ['A random point','Pick any point in the yard (orange).','q = random'],
+ ['Nearest node','Find the tree’s node closest to it.','n = nearest(tree, q)'],
+ ['One step','Move 1 m from that node towards the point.','new = n + 1 m · (q − n) ÷ |q − n|'],
+ ['Check and keep','The step is clear of the grown obstacle, so it joins the tree. A step that crossed an obstacle would be thrown away.','tree ← tree + new']];
+function drawRrt(st){const X=v=>20+v*38,Y=v=>300-v*38;let h='';
+ h+=`<rect x="${X(4)}" y="${Y(7)}" width="${38*1.5}" height="${38*3}" rx="4" style="fill:var(--mute);opacity:.35"/>`;
+ const T=[[0.5,0.5],[1.5,0.8],[2.3,1.4],[2.0,2.4],[3.1,1.8]],E=[[0,1],[1,2],[2,3],[2,4]];
+ E.forEach(([a,b])=>h+=`<line x1="${X(T[a][0])}" y1="${Y(T[a][1])}" x2="${X(T[b][0])}" y2="${Y(T[b][1])}" style="stroke:var(--ok);stroke-width:2.5"/>`);
+ T.forEach(p=>h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" style="fill:var(--ok)"/>`);
+ const q=[8.5,4.0],n=T[4],d=Math.hypot(q[0]-n[0],q[1]-n[1]),nw=[n[0]+(q[0]-n[0])/d,n[1]+(q[1]-n[1])/d];
+ if(st>=1)h+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="7" style="fill:var(--hot)"/><text x="${X(q[0])}" y="${Y(q[1])-12}" text-anchor="middle" style="font:600 12px var(--f-body);fill:var(--ink)">random point</text>`;
+ if(st>=2)h+=`<line x1="${X(n[0])}" y1="${Y(n[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" style="stroke:var(--hot);stroke-dasharray:4 4"/><circle cx="${X(n[0])}" cy="${Y(n[1])}" r="9" style="fill:none;stroke:var(--hot);stroke-width:2"/>`;
+ if(st>=3)h+=`<line x1="${X(n[0])}" y1="${Y(n[1])}" x2="${X(nw[0])}" y2="${Y(nw[1])}" style="stroke:var(--acc);stroke-width:3"/><circle cx="${X(nw[0])}" cy="${Y(nw[1])}" r="6" style="fill:var(--acc)"/>`;
+ if(st>=4)h+=`<text x="${X(nw[0])+10}" y="${Y(nw[1])+20}" style="font:600 12px var(--f-body);fill:var(--ok)">clear: kept</text>`;
+ h+=`<text x="${X(0.5)}" y="${Y(0.5)+20}" style="font:600 12px var(--f-body);fill:var(--mute)">start</text>`;return h}
+AM.stepper('rrtsteps',{steps:RS,draw:drawRrt});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),OB={"rects": [[4, 0, 5, 13], [9, 7, 10, 20], [14, 0, 15, 9.75], [14, 10.25, 15, 17.3], [14, 18.7, 15, 20]], "circles": [[7, 16, 1.2], [12, 3.5, 1.2], [17.5, 5, 1.0]]},W=20,S0=[1,1],G0=[19,19],SC=19.5;
+function free(x,y,r){if(x<r||y<r||x>W-r||y>W-r)return false;for(const[a,b,c,d]of OB.rects){const dx=Math.max(a-x,0,x-c),dy=Math.max(b-y,0,y-d);if(dx*dx+dy*dy<=r*r)return false}for(const[cx,cy,cr]of OB.circles)if((x-cx)**2+(y-cy)**2<=(cr+r)**2)return false;return true}
+function segFree(p,q,r){const L=Math.hypot(q[0]-p[0],q[1]-p[1]),k=Math.max(2,Math.floor(L/0.05)+1);for(let i=0;i<k;i++){const t=i/(k-1);if(!free(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,r))return false}return true}
+const len=p=>p.slice(1).reduce((s,q,i)=>s+Math.hypot(q[0]-p[i][0],q[1]-p[i][1]),0);
+function astar(res,r){const n=Math.round(W/res),occ=[];for(let i=0;i<n;i++){occ.push([]);for(let j=0;j<n;j++)occ[i].push(!free((i+.5)*res,(j+.5)*res,r))}
+ const s=[Math.floor(S0[0]/res),Math.floor(S0[1]/res)],g=[Math.floor(G0[0]/res),Math.floor(G0[1]/res)],key=a=>a[0]*n+a[1];if(occ[s[0]][s[1]]||occ[g[0]][g[1]])return{path:null,exp:0};
+ const best=new Map([[key(s),0]]),par=new Map([[key(s),null]]),open=[[Math.hypot(g[0]-s[0],g[1]-s[1]),0,s]];let exp=0;
+ const D=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,Math.SQRT2],[1,-1,Math.SQRT2],[-1,1,Math.SQRT2],[-1,-1,Math.SQRT2]];
+ while(open.length){let bi=0;for(let i=1;i<open.length;i++)if(open[i][0]<open[bi][0])bi=i;const[,c,u]=open.splice(bi,1)[0];if(c>best.get(key(u))+1e-12)continue;exp++;if(u[0]===g[0]&&u[1]===g[1])break;
+  for(const[dx,dy,w]of D){const v=[u[0]+dx,u[1]+dy];if(v[0]<0||v[1]<0||v[0]>=n||v[1]>=n||occ[v[0]][v[1]])continue;if(dx&&dy&&(occ[u[0]+dx][u[1]]||occ[u[0]][u[1]+dy]))continue;const nc=c+w;if(nc<(best.get(key(v))??1e18)){best.set(key(v),nc);par.set(key(v),u);open.push([nc+Math.hypot(g[0]-v[0],g[1]-v[1]),nc,v])}}}
+ if(!par.has(key(g)))return{path:null,exp};const p=[];let u=g;while(u){p.push([(u[0]+.5)*res,(u[1]+.5)*res]);u=par.get(key(u))}p.reverse();p[0]=S0;p[p.length-1]=G0;return{path:p,exp}}
+let seed=1;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function rrt(r){const N=[S0],P=[-1];for(let it=0;it<20000;it++){const q=rnd()<0.1?G0:[rnd()*W,rnd()*W];let bi=0,bd=1e18;N.forEach((p,i)=>{const d=(p[0]-q[0])**2+(p[1]-q[1])**2;if(d<bd){bd=d;bi=i}});
+  const p=N[bi],d=Math.sqrt(bd);if(d<1e-9)continue;const nw=d<=1?q:[p[0]+(q[0]-p[0])/d,p[1]+(q[1]-p[1])/d];if(!segFree(p,nw,r))continue;N.push(nw);P.push(bi);
+  if(Math.hypot(nw[0]-G0[0],nw[1]-G0[1])<=1&&segFree(nw,G0,r)){N.push(G0);P.push(N.length-2);const path=[];let k=N.length-1;while(k!==-1){path.push(N[k]);k=P[k]}return{path:path.reverse(),N,P}}}return{path:null,N,P}}
+function cut(p,r){p=p.slice();for(let t=0;t<200;t++){if(p.length<3)break;let i=Math.floor(rnd()*p.length),j=Math.floor(rnd()*p.length);if(i>j)[i,j]=[j,i];if(j-i<2)continue;if(segFree(p[i],p[j],r))p=p.slice(0,i+1).concat(p.slice(j))}return p}
+const X=v=>v*SC+5,Y=v=>395-v*SC;
+function base(r){let h=`<rect x="5" y="5" width="${W*SC}" height="${W*SC}" style="fill:none;stroke:var(--line2)"/>`;
+ OB.rects.forEach(([a,b,c,d])=>{h+=`<rect x="${X(a)-r*SC}" y="${Y(d)-r*SC}" width="${(c-a+2*r)*SC}" height="${(d-b+2*r)*SC}" rx="${r*SC}" style="fill:var(--mute);opacity:.18"/><rect x="${X(a)}" y="${Y(d)}" width="${(c-a)*SC}" height="${(d-b)*SC}" style="fill:var(--mute);opacity:.6"/>`});
+ OB.circles.forEach(([cx,cy,cr])=>{h+=`<circle cx="${X(cx)}" cy="${Y(cy)}" r="${(cr+r)*SC}" style="fill:var(--mute);opacity:.18"/><circle cx="${X(cx)}" cy="${Y(cy)}" r="${cr*SC}" style="fill:var(--mute);opacity:.6"/>`});
+ h+=`<circle cx="${X(S0[0])}" cy="${Y(S0[1])}" r="6" style="fill:var(--ok)"/><circle cx="${X(G0[0])}" cy="${Y(G0[1])}" r="6" style="fill:var(--hot)"/>`;return h}
+const poly=(p,c,w,op)=>`<polyline points="${p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round;opacity:${op}"/>`;
+function show(h,txt){$('myard').innerHTML=h;$('mres2').innerHTML=txt}
+function doGrid(){const r=+$('mrad').value,res=+$('mres').value,t=performance.now(),o=astar(res,r),ms=performance.now()-t;let h=base(r);
+ if(!o.path){show(h,`<div><span>A* on ${res} m cells</span><b>no path found (${o.exp} cells looked at)</b></div>`);return}
+ const sp=$('mcut').checked?cut(o.path,r):o.path;h+=poly(o.path,'var(--acc)',2,$('mcut').checked?0.35:1);if($('mcut').checked)h+=poly(sp,'var(--acc)',3,1);
+ show(h,`<div><span>Grid path</span><b class="num">${len(o.path).toFixed(2)} m</b></div><div><span>After shortcut</span><b class="num">${$('mcut').checked?len(sp).toFixed(2)+' m, '+(sp.length-2)+' corners':'off'}</b></div><div><span>Cells looked at</span><b class="num">${o.exp} (${ms.toFixed(0)} ms)</b></div>`)}
+function doRrt(){const r=+$('mrad').value;seed=Math.floor(Math.random()*1e6)+1;const o=rrt(r);let h=base(r);
+ o.N.forEach((p,i)=>{if(o.P[i]>=0){const q=o.N[o.P[i]];h+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" style="stroke:var(--ok);stroke-width:1;opacity:.45"/>`}});
+ if(!o.path){show(h,`<div><span>RRT</span><b>no path in 20,000 tries</b></div>`);return}
+ const sp=$('mcut').checked?cut(o.path,r):o.path;h+=poly(o.path,'var(--hot)',2,$('mcut').checked?0.45:1);if($('mcut').checked)h+=poly(sp,'var(--acc)',3,1);
+ show(h,`<div><span>RRT path</span><b class="num">${len(o.path).toFixed(2)} m, ${o.N.length} nodes</b></div><div><span>After shortcut</span><b class="num">${$('mcut').checked?len(sp).toFixed(2)+' m, '+(sp.length-2)+' corners':'off'}</b></div>`)}
+$('mrad').oninput=()=>{$('mrado').textContent=(+$('mrad').value).toFixed(2)+' m';doGrid()};$('mres').oninput=doGrid;$('mcut').oninput=doGrid;$('mgrid').onclick=doGrid;$('mrrt').onclick=doRrt;doGrid();
+
+}
+</script>
+</body>
+</html>
