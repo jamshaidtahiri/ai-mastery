@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 50 of 87 lessons live.
+Progress: 59 of 87 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -101,15 +101,15 @@ Progress: 50 of 87 lessons live.
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 51 | Ingestion and chunking | Ingestion & chunking | Lesson 37 | LLM Engineer's Handbook ch 3 and 4 | edge sec | planned |
-| 52 | Embeddings | Embeddings | Lessons 1 and 31 | SLP3 ch 5 and 11 | edge sec | planned |
-| 53 | Vector databases and indexes (HNSW, IVF) | Vector DB & indexing | Lessons 11 and 52 | Lin, Nogueira & Yates ch 5 | edge sec | planned |
-| 54 | Hybrid retrieval: BM25, dense and fusion | Retrieval (hybrid) | Lesson 53 | Lin, Nogueira & Yates ch 2; Huyen, AI Engineering ch 6 (RAG half) | edge sec | planned |
-| 55 | Query rewriting and reranking | Rewrite & rerank | Lesson 54 | Lin, Nogueira & Yates ch 3 and 4; ColBERTv2; PLAID | edge sec paper: ColBERTv2 paper: PLAID | planned |
-| 56 | Retrieval evaluation: recall@k, MRR, nDCG | Retrieval evaluation | Lessons 9 and 54 | Lin, Nogueira & Yates ch 2 | edge sec | planned |
-| 57 | Ontologies and graph queries | Ontologies & graph queries | Lesson 14 | Hogan et al., Knowledge Graphs ch 2 to 4; Poole & Mackworth ch 16 | edge sec | planned |
-| 58 | Information extraction and entity linking | Extraction & entity linking | Lessons 31 and 57 | SLP3 ch 18, 21 and 24 | edge sec | planned |
-| 59 | Knowledge graphs and GraphRAG | Knowledge graphs | Lessons 54 and 58 | Hogan et al. ch 6; GraphRAG paper | edge sec paper: GraphRAG | planned |
+| 51 | [Ingestion and chunking](https://jamshaidtahiri.github.io/ai-mastery/lessons/51-ingestion-chunking/) | Ingestion & chunking | Lesson 37 | LLM Engineer's Handbook ch 3 and 4 | edge sec | live |
+| 52 | [Embeddings](https://jamshaidtahiri.github.io/ai-mastery/lessons/52-embeddings/) | Embeddings | Lessons 1 and 31 | SLP3 ch 5 and 11 | edge sec | live |
+| 53 | [Vector databases and indexes (HNSW, IVF)](https://jamshaidtahiri.github.io/ai-mastery/lessons/53-vector-indexes/) | Vector DB & indexing | Lessons 11 and 52 | Lin, Nogueira & Yates ch 5 | edge sec | live |
+| 54 | [Hybrid retrieval: BM25, dense and fusion](https://jamshaidtahiri.github.io/ai-mastery/lessons/54-hybrid-retrieval/) | Retrieval (hybrid) | Lesson 53 | Lin, Nogueira & Yates ch 2; Huyen, AI Engineering ch 6 (RAG half) | edge sec | live |
+| 55 | [Query rewriting and reranking](https://jamshaidtahiri.github.io/ai-mastery/lessons/55-rewrite-rerank/) | Rewrite & rerank | Lesson 54 | Lin, Nogueira & Yates ch 3 and 4; ColBERTv2; PLAID | edge sec paper: ColBERTv2 paper: PLAID | live |
+| 56 | [Retrieval evaluation: recall@k, MRR, nDCG](https://jamshaidtahiri.github.io/ai-mastery/lessons/56-retrieval-evaluation/) | Retrieval evaluation | Lessons 9 and 54 | Lin, Nogueira & Yates ch 2 | edge sec | live |
+| 57 | [Ontologies and graph queries](https://jamshaidtahiri.github.io/ai-mastery/lessons/57-ontologies/) | Ontologies & graph queries | Lesson 14 | Hogan et al., Knowledge Graphs ch 2 to 4; Poole & Mackworth ch 16 | edge sec | live |
+| 58 | [Information extraction and entity linking](https://jamshaidtahiri.github.io/ai-mastery/lessons/58-information-extraction/) | Extraction & entity linking | Lessons 31 and 57 | SLP3 ch 18, 21 and 24 | edge sec | live |
+| 59 | [Knowledge graphs and GraphRAG](https://jamshaidtahiri.github.io/ai-mastery/lessons/59-knowledge-graphs/) | Knowledge graphs | Lessons 54 and 58 | Hogan et al. ch 6; GraphRAG paper | edge sec paper: GraphRAG | live |
 
 ## Stage 10 · Single agents: loops, tools and memory
 
@@ -173,7 +173,7 @@ One small build at the end of each stage, an hour or two, unmarked, that reuses 
 | 6 | An offline chat program with a fixed answer form | a small open-weight model that runs on your machine and always answers in a fixed form your code can check | live |
 | 7 | Teach a model with a reward you can check | a grid-world drone that learns to land with Q-learning, then a tiny reward-checked run on arithmetic | live |
 | 8 | Hold a simulated drone at a height | a PID loop fed by a Kalman filter, tested in simulation with noisy sensors | live |
-| 9 | Search over your own ten documents | chunk, embed and index ten of your own files, then measure recall at 5 on questions you write | planned |
+| 9 | Search over your own ten documents | chunk, embed and index ten of your own files, then measure recall at 5 on questions you write | live |
 | 10 | An agent with three tools that stops when it should | a loop with a budget, three tools and a stop rule, run several times on the same tasks | planned |
 | 11 | Two agents that hand over work and survive a restart | a supervisor and a worker on your own runtime, stopped halfway and started again with nothing done twice | planned |
 | 12 | Pack the agent for an air-gapped machine | a signed model file, pinned packages, an offline install checklist and an audit log | planned |

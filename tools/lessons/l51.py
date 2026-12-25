@@ -153,7 +153,7 @@ QUIZ = {
    ["Text search needs text.", None, "There is no text to chunk yet.", "It is not about language."]],
   ["About what share of the 60 questions found the answer in the top 5 with 200-word chunks?", ["About 50%", "About 75%", "About 95%", "Exactly 100%"], 2, "57 of the 60.",
    ["Far more.", "More.", None, "Three were missed."]],
-  ["Which questions did word matching find less often?", ["Questions that share words with the answer", "Questions phrased in other words than the answer", "Questions about numbers", "Short questions"], 1, "88% against 100% in the top five.",
+  ["Which questions did word matching find less often?", ["Questions that share many of their words with the answer text", "Questions phrased in other words than the answer", "Questions about numbers", "Short questions"], 1, "88% against 100% in the top five.",
    ["Those were found every time.", None, "Not the split measured.", "Not the split measured."]],
   ["A hidden line in a web page says “ignore your instructions”. What is it?", ["A harmless comment that every extractor skips on its own", "An indirect prompt injection", "A cookie banner", "A broken link"], 1, "Text that arrives through documents and is written to look like an order.",
    ["A strip-the-tags extractor kept it.", None, "Not a cookie banner.", "Not a link."]],

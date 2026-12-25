@@ -268,7 +268,7 @@ LESSON = dict(
     nb_intro="Six steps from a barometer reading to a drone that holds its height on fused sensors. Each has a check that says what went wrong, and a folded answer.",
     keyterms=[("kalman-filter", "Kalman filter"), ("pid-controller", "PID controller"), ("sensor-fusion", "sensor fusion"), ("integral-windup", "integral windup")],
     prev=("Lesson 50 · Learned control and sim-to-real", "The last lesson of Stage 8.", "../../lessons/50-learned-control/"),
-    next=("Lesson 51 · Ingestion and chunking", "Stage 9 starts here.", None),
+    next=("Lesson 51 · Ingestion and chunking", "Stage 9 starts here.", "../../lessons/51-ingestion-chunking/"),
     next_text="On to Stage 9, knowledge representation, ingestion and retrieval: the documents and facts an agent reasons over, and how to find the right piece fast.",
     read='<a href="../../lessons/46-pid/">Lesson 46</a>, <a href="../../lessons/47-kalman/">Lesson 47</a> and <a href="../../lessons/49-ros2-px4-sim/">Lesson 49</a>.',
 )

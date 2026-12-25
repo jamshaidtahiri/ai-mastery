@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 57 · Ontologies · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="57-ontologies" data-title="Lesson 57 · Ontologies">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-57-ontologies.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-9">Stage 9 · Knowledge representation, ingestion and retrieval</a></li><li aria-current="page">Lesson 57</li></ol>
+  <h1>Ontologies and graph queries</h1>
+  <p class="lede">Write knowledge down so a program can reason over it. You will describe a drone as triples, query it with patterns, let rules infer the facts nobody wrote, watch one wrong rule turn every motor into a drone, and close the door on query injection.</p>
+  <p class="lmeta">Stage 9 · Lesson 57 · about 45 minutes · needs Lesson 14</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-57-ontologies.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why triples query"><span class="rt-n">1</span><div><a href="#why">Knowledge as triples</a><small>Sections 1–3 · why, triples, graph queries</small><span class="rt-c"></span></div></li><li data-secs="infer mistake lab"><span class="rt-n">2</span><div><a href="#infer">Reasoning</a><small>Sections 4–6 · inference, a wrong rule, the lab</small><span class="rt-c"></span></div></li><li data-secs="edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#edge">Size and safety</a><small>Sections 7–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="57" data-stage="9" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why structure</a></li><li><a href="#triples">2 Triples</a></li><li><a href="#query">3 Graph queries</a></li><li><a href="#infer">4 Inference</a></li><li><a href="#mistake">5 A wrong rule</a></li><li><a href="#lab">6 Ontology lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#security">8 Security corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Facts that search cannot give you</h2>
+
+  <p>Search finds passages that mention a motor. It cannot answer “which parts of this drone are actuators, and which of them has a fault?”, because that needs facts joined together: motor3 is a Motor, a Motor is an Actuator, motor3 is mounted on arm3, arm3 is part of the drone, motor3 has bearing wear. An <a href="../../glossary/#ontology">ontology</a> writes such knowledge down in a form a program can reason over: the kinds of things (classes), how kinds relate (a Motor is a kind of Actuator), the relations allowed between things, and the facts about particular things.</p>
+  <p>It is the difference between a stack of maintenance notes and a parts catalogue with an exploded diagram. The notes have more words; the catalogue can be followed, counted and checked.</p>
+
+ </div>
+</section>
+<section class="band" id="triples">
+ <div class="wrap">
+  <h2>2 · Everything is a triple</h2>
+
+  <p>The standard way (the W3C’s RDF) writes every fact as a <a href="../../glossary/#triple">triple</a>: subject, predicate, object.</p>
+  <ul>
+   <li><code>motor3 type Motor</code> · <code>Motor subClassOf Actuator</code> · <code>motor3 mountedOn arm3</code> · <code>arm3 partOf x500</code> · <code>motor3 hasFault bearingWear</code></li>
+  </ul>
+  <p>A set of triples is a graph: things are nodes, predicates are labelled arrows. Our drone ontology has 78 triples: 21 classes joined by 20 subclass links (Barometer, IMU, Camera are Sensors; Motor is an Actuator; Battery a PowerSource; all are Components), six properties with rules about what they connect (partOf, mountedOn, measures, runs, poweredBy, hasFault), and one quadcopter, x500, with its arms, motors, propellers, battery, flight controller and companion computer. In real systems each name is a web address (an IRI), so that two organisations’ “Motor” can be told apart or deliberately joined.</p>
+
+ </div>
+</section>
+<section class="band plane" id="query">
+ <div class="wrap">
+  <h2>3 · Querying with patterns</h2>
+
+  <p>A query is a pattern of triples with blanks, written as variables starting with ?, and the answer is every way of filling the blanks so that all the triples exist. The standard language is SPARQL; our notebook’s twenty-line matcher does the core of it:</p>
+  <p class="eq">?c hasFault ?f . ?c partOf x500</p>
+  <p>reads “some ?c has some fault ?f, and that same ?c is part of x500”. The matcher tries each triple for the first pattern, keeps the bindings that fit, and carries them into the next pattern, a join, exactly what a database does. Answer: ?c = motor3, ?f = bearingWear, in 0.112 ms. In SPARQL the same question is <code>SELECT ?c ?f WHERE { ?c :hasFault ?f . ?c :partOf :x500 }</code>, and the open rdflib library (BSD licence) runs it offline in Python.</p>
+  <p>But look closely: motor3 is <i>mounted on</i> arm3, and nothing says it is part of x500. The query only works because of the next section.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="infer">
+ <div class="wrap">
+  <h2>4 · Rules that add facts</h2>
+
+  <p>The ontology also holds rules about its own vocabulary, and <a href="../../glossary/#inference-rule">inference</a> applies them until nothing new appears:</p>
+  <ul>
+   <li><b>Subclass:</b> if X is a Motor and Motor is a subclass of Actuator, X is an Actuator.</li>
+   <li><b>Subproperty:</b> mountedOn is a kind of partOf, so motor3 mountedOn arm3 gives motor3 partOf arm3.</li>
+   <li><b>Transitive:</b> partOf is transitive, so motor3 partOf arm3 and arm3 partOf x500 give motor3 partOf x500.</li>
+   <li><b>Domain and range:</b> whoever “measures” something is a Sensor; whatever something “runs” is Software.</li>
+  </ul>
+  <div class="stepper" id="onsteps"><h3>Worked example: rules add facts</h3><p>Four rule applications on our drone. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of inference: subproperty, transitive part-of, subclass, and domain rules adding new triples"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>On our ontology, 4 rounds of the rules added 105 triples to the 78 stated, in 6.8 ms. Before inference, asking for every Sensor returns nothing, because no part was stated to be one; after, it returns baro1, cam1, imu1. baro1 was never typed at all: it is a Sensor only because it measures height, and the domain rule says whatever measures is a Sensor. The parts of x500 go from 7 stated to 18.</p>
+
+ </div>
+</section>
+<section class="band plane" id="mistake">
+ <div class="wrap">
+  <h2>5 · One wrong rule, many wrong facts</h2>
+
+  <p>Rules apply literally and everywhere. In a first draft of this ontology, partOf’s range said its object is a <b>Drone</b>: “a component is part of a drone”. It sounds right. But propellers are part of motors, and motors are part of arms. With that one rule the reasoner concluded that 9 things besides x500 are drones: arm1, arm2, arm3, arm4, fc1, motor1, motor2, motor3, motor4.</p>
+  <p>Nothing crashed and no warning appeared. The fix was to give partOf a broader range, an Assembly, of which both Component and Drone are kinds; after it only x500 is a Drone. The lesson for every knowledge base: test inferred facts as you would test code, with queries whose answers you know (“how many drones are there?”), and rerun them after every change to the rules.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: query with and without inference</h2>
+
+  <p>The same 78 triples in your browser. Write up to three patterns, one per line; words starting with ? are variables.</p>
+  <div class="ctl"><label for="oex">Example</label><select id="oex">
+   <option value="?x type Sensor">every sensor</option>
+   <option value="?c hasFault ?f&#10;?c partOf x500">faulty parts of x500</option>
+   <option value="?x partOf arm1">everything on arm1</option>
+   <option value="?m poweredBy battery1&#10;?m type Actuator">actuators the battery feeds</option>
+   <option value="?x type Drone">every drone</option></select>
+   <label><input type="checkbox" id="oinf" checked> infer first</label>
+   <label><input type="checkbox" id="obad"> partOf range = Drone (the mistake)</label></div>
+  <textarea id="oq" rows="3" style="width:100%;font:14px var(--f-mono);padding:8px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink)"></textarea>
+  <div class="ctl"><button id="ogo" class="pri">Run</button></div>
+  <div class="res" id="ores" aria-live="polite"></div>
+  <ol class="try">
+   <li>Ask for every sensor with and without inference. Where do the answers come from?</li>
+   <li>Tick the mistake and ask for every drone. Which rule made each wrong answer?</li>
+   <li>Write a query for “which software runs on a computer that is part of x500?”.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: small, exact and offline</h2>
+
+  <ul>
+   <li><b>Tiny and fast.</b> 183 triples after inference, a few kilobytes; inference took 6.8 ms and a two-pattern query 0.112 ms in plain Python on the course machine (an Intel Xeon at 2.10 GHz). A whole aircraft’s parts catalogue as triples fits on a small board and answers in milliseconds, with no model and no network.</li>
+   <li><b>Exact answers.</b> Unlike search, a graph query returns all and only what matches. For “which parts on this airframe need inspection?” that matters more than speed.</li>
+   <li><b>Where it costs.</b> Our rules loop over every triple each round; for millions of triples use an engine with indexes (rdflib for small graphs, dedicated triple stores beyond), and run inference once when the data changes rather than at every query.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="security">
+ <div class="wrap">
+  <h2>8 · Security corner: query injection</h2>
+
+  <p>A maintenance app asks the user which fault to look up and builds the query by pasting the answer into text: <code>"?c hasFault " + answer</code>. Typed normally, “bearingWear”, it returns 1 result. Typed as <code>?f . ?s ?p ?o</code>, it turns the query into “anything with any fault, and also every triple there is”, and returned all 183 triples, including whatever the user was never meant to see. It is SQL injection under another name, and it happens the moment a language model writes the user’s words into a query too.</p>
+  <p>The fix is the same as for SQL: never build query text from user input. Pass the user’s value as a parameter that can only ever be a constant (SPARQL engines and rdflib accept bound values for variables), or check it against what is allowed (here, a plain name, which refused the attack). When an agent generates queries (Stage 10), run them with an account that can only read the parts of the graph that user may see, so a bad query cannot reach more than a good one.</p>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where ontologies and graph queries are used</h2>
+
+  <ul>
+   <li><b>Engineering and maintenance:</b> parts, assemblies and fault codes as a graph; “what else is affected if this pump fails?” is a path query.</li>
+   <li><b>Medicine:</b> large open ontologies of diseases, drugs and anatomy, so that records from different hospitals mean the same thing.</li>
+   <li><b>Search engines and assistants:</b> knowledge graphs behind the fact panels; Lesson 59 builds one from text.</li>
+   <li><b>Agents:</b> a graph of tools, permissions and data gives an agent exact facts to plan with, where retrieved text would only be a guess.</li>
+  </ul>
+  <p>Two cautions. An ontology is a model of the world, and its rules can be wrong in ways that spread silently (section 5); test it. And it only knows what was put in; joining it with search over text (Lesson 59) covers what nobody wrote as triples.</p>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: the drone ontology as triples, a pattern matcher with joins, five inference rules run to a fixed point, the range mistake, and query injection with its fix.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-57-ontologies.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-57-ontologies.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-57-ontologies.ipynb"><code>lesson-57-ontologies.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-57-ontologies.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-57-ontologies.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Nobody types triples for a whole library. Lesson 58 finds the things a text talks about and ties each mention to the right entry, measured against 331 links the course already makes and 112 mentions labelled by hand. See where this lesson leads on the <a href="../../concept-map/#ontology">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Hogan and others, <a href="https://arxiv.org/abs/2003.02320"><i>Knowledge Graphs</i></a> (free on arXiv), sections 2 Data Graphs, 3 Schema, Identity, Context and 4 Deductive Knowledge; then Poole and Mackworth, <a href="https://artint.info/3e/html/ArtInt3e.Ch16.html"><i>Artificial Intelligence</i></a> (3rd edition, free online), chapter 16, Knowledge Graphs and Ontologies.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#ontology">ontology</a> · <a href="../../glossary/#triple">triple</a> · <a href="../../glossary/#inference-rule">inference</a> · <a href="../../glossary/#knowledge-graph">knowledge graph</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 57 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../56-retrieval-evaluation/"><small>Before this</small><b>Lesson 56 · Retrieval evaluation</b><span>How much a search score means.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 58 · Information extraction and entity linking</b><span>Find the things in text and tie them to entries.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 9, Lesson 57</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-57-ontologies.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["What does “?c hasFault ?f . ?c partOf x500” ask for?", ["Every fault that could possibly happen to any drone anywhere", "The number of parts", "Each part of x500 that has a fault, with the fault", "Whether x500 is a drone"], 2, "The same ?c must fit both patterns: a join.", ["Only stated faults on x500’s parts.", "It returns bindings, not a count.", null, "That would be ?x type Drone."]], ["Why did that query need inference to find motor3?", ["Only “motor3 mountedOn arm3” was stated, not “partOf x500”", "Because motor3 was missing from the triples that were written down", "Faults need inference", "The query was wrong"], 0, "Subproperty and transitive rules give motor3 partOf x500.", [null, "It is there.", "Faults were stated.", "It was right."]]], "q2": [["How did baro1 become a Sensor?", ["Someone wrote “baro1 type Sensor” in the list of triples", "By search", "It is part of fc1", "It measures something, and whatever measures is a Sensor"], 3, "The domain rule of “measures”.", ["It was never typed.", "No search.", "Being part of something does not make it a sensor.", null]], ["With partOf’s range set to Drone, why were motors called drones?", ["Because motors are drawn on the drone in every picture", "Props are part of motors, so the range rule made motors drones", "A bug in the Python code that runs the inference rules over the triples", "Motors spin propellers, so they count as flying things"], 1, "Rules apply literally and everywhere.", ["Pictures are not triples.", null, "The code did what the rule said.", "No."]]], "final": [["What is an ontology?", ["A large collection of documents written about one single subject", "A search index", "A neural network", "Classes, relations and rules describing a domain, with facts"], 3, "Knowledge in a form a program can reason over.", ["That is a corpus.", "No.", "No.", null]], ["How is “motor3 is mounted on arm3” written as a triple?", ["motor3 · mountedOn · arm3", "arm3 · motor3 · mounted", "mountedOn · motor3 · arm3", "motor3 · arm3"], 0, "Subject, predicate, object.", [null, "Order matters.", "Predicate goes in the middle.", "Three parts."]], ["What does a variable such as ?x do in a pattern?", ["It marks the end of the query so that the engine knows when it should stop", "It names a class", "It stands for any value; the answer lists every value that fits", "It deletes triples"], 2, "Bindings that satisfy all patterns.", ["No.", "Classes are names.", null, "Queries only read."]], ["Which rule turns “motor3 partOf arm3” and “arm3 partOf x500” into a new fact?", ["Subclass, because arm3 is a kind of x500", "Transitivity of partOf", "Domain of partOf", "Range of partOf"], 1, "motor3 partOf x500.", ["That is about classes.", null, "That types subjects.", "That types objects."]], ["How many triples did inference add to the 78 stated?", ["5", "1,000", "105", "None"], 2, "In 4 rounds, 7.1 ms.", ["Far more.", "Far fewer.", null, "Many."]], ["How should you catch a wrong rule like the range mistake?", ["Queries with known answers, rerun after every change", "Hope that the users of the system notice it after a while", "Delete inferred triples", "Use a bigger model"], 0, "“How many drones are there?” would have caught it.", [null, "Too late.", "Then the good ones go too.", "No model involved."]], ["A user types “?f . ?s ?p ?o” and gets every triple. What went wrong?", ["The triple store was corrupted by too many users at once", "The query was too short", "Inference ran twice", "User text was pasted into the query text: injection"], 3, "Pass values as parameters, or allow only plain names.", ["It was intact.", "Length was not the problem.", "Unrelated.", null]], ["Why is a graph query sometimes better than search?", ["Because graph queries can read documents nobody has written down", "It returns all and only what matches, exactly", "It is fuzzier", "It needs no data"], 1, "Exact joins over stated and inferred facts.", ["It only knows the triples.", null, "Exactness is the point.", "It needs triples."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const OS=[['Stated','motor3 mountedOn arm3 · arm3 partOf x500 · motor3 type Motor · baro1 measures height.',''],
+ ['Subproperty','mountedOn is a kind of partOf.','motor3 partOf arm3'],
+ ['Transitive','partOf chains.','motor3 partOf x500'],
+ ['Subclass','Motor subClassOf Actuator.','motor3 type Actuator'],
+ ['Domain','measures has domain Sensor.','baro1 type Sensor']];
+function drawO(st){let h='';const N={motor3:[90,150],arm3:[230,90],x500:[360,150],Motor:[90,260],Actuator:[230,260],baro1:[360,40],Sensor:[360,260]};
+ const E=[['motor3','arm3','mountedOn',0],['arm3','x500','partOf',0],['motor3','Motor','type',0],['motor3','arm3','partOf',1],['motor3','x500','partOf',2],['motor3','Actuator','type',3],['baro1','Sensor','type',4]];
+ E.forEach(([a,b,l,s])=>{if(s>st)return;const p=N[a],q=N[b],off=(a==='motor3'&&b==='arm3'&&l==='partOf')?14:0;h+=`<line x1="${p[0]}" y1="${p[1]+off}" x2="${q[0]}" y2="${q[1]+off}" style="stroke:${s?'var(--hot)':'var(--mute)'};stroke-width:${s===st&&s?3:1.6};${s?'stroke-dasharray:6 4':''}"/><text x="${(p[0]+q[0])/2}" y="${(p[1]+q[1])/2+off-6}" text-anchor="middle" style="font:11px var(--f-mono);fill:${s?'var(--hot)':'var(--mute)'}">${l}</text>`});
+ Object.entries(N).forEach(([k,[x,y]])=>{if((k==='Actuator'&&st<3)||(k==='Sensor'&&st<4))return;const cls=/^[A-Z]/.test(k);h+=`<rect x="${x-38}" y="${y-14}" width="76" height="28" rx="${cls?14:6}" style="fill:var(--card);stroke:${cls?'var(--acc)':'var(--line2)'}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--ink)">${k}</text>`});return h}
+AM.stepper('onsteps',{steps:OS,draw:drawO});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);const BASE=[["Accelerometer", "subClassOf", "Sensor"], ["Actuator", "subClassOf", "Component"], ["Arm", "subClassOf", "Frame"], ["Barometer", "subClassOf", "Sensor"], ["Battery", "subClassOf", "PowerSource"], ["Camera", "subClassOf", "Sensor"], ["CompanionComputer", "subClassOf", "Computer"], ["Component", "subClassOf", "Assembly"], ["Computer", "subClassOf", "Component"], ["Drone", "subClassOf", "Assembly"], ["Drone", "subClassOf", "Vehicle"], ["FlightController", "subClassOf", "Computer"], ["Frame", "subClassOf", "Component"], ["Gyroscope", "subClassOf", "Sensor"], ["IMU", "subClassOf", "Sensor"], ["Motor", "subClassOf", "Actuator"], ["PowerSource", "subClassOf", "Component"], ["Propeller", "subClassOf", "Component"], ["Quadcopter", "subClassOf", "Drone"], ["Sensor", "subClassOf", "Component"], ["arm1", "partOf", "x500"], ["arm1", "type", "Arm"], ["arm2", "partOf", "x500"], ["arm2", "type", "Arm"], ["arm3", "partOf", "x500"], ["arm3", "type", "Arm"], ["arm4", "partOf", "x500"], ["arm4", "type", "Arm"], ["baro1", "measures", "height"], ["baro1", "partOf", "fc1"], ["battery1", "partOf", "x500"], ["battery1", "type", "Battery"], ["cam1", "mountedOn", "arm1"], ["cam1", "type", "Camera"], ["fc1", "partOf", "x500"], ["fc1", "runs", "PX4"], ["fc1", "type", "FlightController"], ["hasFault", "domain", "Component"], ["hasFault", "range", "Fault"], ["imu1", "partOf", "fc1"], ["imu1", "type", "IMU"], ["measures", "domain", "Sensor"], ["measures", "range", "Quantity"], ["motor1", "mountedOn", "arm1"], ["motor1", "poweredBy", "battery1"], ["motor1", "type", "Motor"], ["motor2", "mountedOn", "arm2"], ["motor2", "poweredBy", "battery1"], ["motor2", "type", "Motor"], ["motor3", "hasFault", "bearingWear"], ["motor3", "mountedOn", "arm3"], ["motor3", "poweredBy", "battery1"], ["motor3", "type", "Motor"], ["motor4", "mountedOn", "arm4"], ["motor4", "poweredBy", "battery1"], ["motor4", "type", "Motor"], ["mountedOn", "domain", "Component"], ["mountedOn", "range", "Frame"], ["mountedOn", "subPropertyOf", "partOf"], ["partOf", "domain", "Component"], ["partOf", "range", "Assembly"], ["partOf", "type", "TransitiveProperty"], ["pi1", "partOf", "x500"], ["pi1", "runs", "ROS2"], ["pi1", "type", "CompanionComputer"], ["poweredBy", "domain", "Component"], ["poweredBy", "range", "PowerSource"], ["prop1", "partOf", "motor1"], ["prop1", "type", "Propeller"], ["prop2", "partOf", "motor2"], ["prop2", "type", "Propeller"], ["prop3", "partOf", "motor3"], ["prop3", "type", "Propeller"], ["prop4", "partOf", "motor4"], ["prop4", "type", "Propeller"], ["runs", "domain", "Computer"], ["runs", "range", "Software"], ["x500", "type", "Quadcopter"]];
+function infer(T){T=new Set(T.map(t=>t.join('|')));const arr=()=>[...T].map(s=>s.split('|'));let r=0;
+ while(true){const A=arr(),sub=A.filter(t=>t[1]==='subClassOf'),tr=new Set(A.filter(t=>t[1]==='type'&&t[2]==='TransitiveProperty').map(t=>t[0])),nw=new Set();
+  for(const[a,,b]of sub)for(const[b2,,c]of sub)if(b===b2)nw.add([a,'subClassOf',c].join('|'));
+  for(const[s,p,o]of A){if(p==='type')for(const[a,,b]of sub)if(a===o)nw.add([s,'type',b].join('|'));
+   for(const[q,rr,x]of A){if(q===p&&rr==='domain')nw.add([s,'type',x].join('|'));if(q===p&&rr==='range')nw.add([o,'type',x].join('|'));if(q===p&&rr==='subPropertyOf')nw.add([s,x,o].join('|'))}}
+  for(const[s,p,o]of A)if(tr.has(p))for(const[s2,p2,o2]of A)if(p2===p&&s2===o)nw.add([s,p,o2].join('|'));
+  let added=0;for(const x of nw)if(!T.has(x)){T.add(x);added++}r++;if(!added)return arr()}}
+function match(T,pats,b={}){if(!pats.length)return[{...b}];const[pt,...rest]=pats;let out=[];for(const t of T){const nb={...b};let ok=true;for(let i=0;i<3;i++){const x=pt[i],v=t[i];if(x.startsWith('?')){if(x in nb&&nb[x]!==v){ok=false;break}nb[x]=v}else if(x!==v){ok=false;break}}if(ok)out=out.concat(match(T,rest,nb))}return out}
+function run(){let T=BASE.map(t=>t.slice());if($('obad').checked){T=T.filter(t=>!(t[0]==='partOf'&&t[1]==='range')&&!(t[1]==='subClassOf'&&t[2]==='Assembly'));T.push(['partOf','range','Drone'])}
+ const TI=$('oinf').checked?infer(T):T;const pats=$('oq').value.split('\n').map(l=>l.trim().split(/\s+/)).filter(p=>p.length===3).slice(0,3);
+ if(!pats.length){$('ores').innerHTML='<div><span>Query</span><b>write patterns of three words, one per line</b></div>';return}
+ const M=match(TI,pats),seen=new Set(),rows=[];for(const m of M){const k=JSON.stringify(m);if(!seen.has(k)){seen.add(k);rows.push(m)}}
+ $('ores').innerHTML=`<div><span>Triples</span><b class="num">${T.length} stated${$('oinf').checked?', '+TI.length+' after inference':''}</b></div><div><span>Answers</span><b>${rows.length?rows.slice(0,24).map(m=>Object.entries(m).map(([k,v])=>k+' = '+v).join(', ')).join(' · '):'none'}</b></div>`}
+$('oex').oninput=()=>{$('oq').value=$('oex').value;run()};['oinf','obad'].forEach(i=>$(i).oninput=run);$('ogo').onclick=run;$('oq').value=$('oex').value;run();
+
+}
+</script>
+</body>
+</html>

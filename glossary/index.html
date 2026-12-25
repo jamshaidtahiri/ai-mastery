@@ -176,6 +176,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · 7 The angle</a></p>
  <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
 </article>
+<article class="term" id="approximate-nearest-neighbour" data-text="approximate nearest-neighbour search ann search finding vectors close to a query quickly, accepting that a few of the truly nearest may be missed; judged by recall against exact search. ivf opening one district out of 141 missed about one true neighbour in six.">
+ <h2><a href="#approximate-nearest-neighbour">Approximate nearest-neighbour search</a></h2>
+ <p class="also">Also called: ANN search</p>
+ <p>Finding vectors close to a query quickly, accepting that a few of the truly nearest may be missed; judged by recall against exact search.</p>
+ <p class="phys"><b>What it means in the real world:</b> IVF opening one district out of 141 missed about one true neighbour in six.</p>
+ <p class="meta">First seen in <a href="../lessons/53-vector-indexes/#why">Lesson 53 · 1 Why an index</a></p>
+ <div class="rel"><a class="chip" href="#vector-index">Vector index</a> <a class="chip" href="#k-nearest-neighbours">k-nearest neighbours</a></div>
+</article>
 <article class="term" id="arc-consistency" data-text="arc consistency constraint propagation, ac-3 a constraint between x and y is arc consistent when every value left for x has some value left for y that satisfies it. ac-3 removes unsupported values until every constraint is arc consistent. fix a = 1 and e = 2, and the rules alone decide the other five drones.">
  <h2><a href="#arc-consistency">Arc consistency</a></h2>
  <p class="also">Also called: constraint propagation, AC-3</p>
@@ -296,6 +304,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/35-local-inference/#blocks">Lesson 35 · 3 Block formats</a></p>
  <div class="rel"><a class="chip" href="#quantisation">Quantisation</a> <a class="chip" href="#gguf">GGUF</a></div>
 </article>
+<article class="term" id="bm25" data-text="bm25 okapi bm25 a word-matching score: the sum over query words of idf times a term frequency that saturates (k₁) and is scaled for the text’s length (b). “atari”, used twice and rare, adds 6.36 to the best chunk; “network”, used seven times but common, only 2.72.">
+ <h2><a href="#bm25">BM25</a></h2>
+ <p class="also">Also called: Okapi BM25</p>
+ <p>A word-matching score: the sum over query words of IDF times a term frequency that saturates (k₁) and is scaled for the text’s length (b).</p>
+ <p class="phys"><b>What it means in the real world:</b> “Atari”, used twice and rare, adds 6.36 to the best chunk; “network”, used seven times but common, only 2.72.</p>
+ <p class="meta">First seen in <a href="../lessons/54-hybrid-retrieval/#bm25">Lesson 54 · 2 BM25</a></p>
+ <div class="rel"><a class="chip" href="#tf-idf">TF-IDF</a> <a class="chip" href="#inverted-index">Inverted index</a> <a class="chip" href="#hybrid-retrieval">Hybrid retrieval</a></div>
+</article>
+<article class="term" id="bootstrap" data-text="bootstrap resampling estimating how much a measured number would vary by recomputing it on many random resamples of the data, drawn with repeats. bm25’s mrr of 0.868 on 60 questions has a 95% interval of about 0.79 to 0.94.">
+ <h2><a href="#bootstrap">Bootstrap</a></h2>
+ <p class="also">Also called: resampling</p>
+ <p>Estimating how much a measured number would vary by recomputing it on many random resamples of the data, drawn with repeats.</p>
+ <p class="phys"><b>What it means in the real world:</b> BM25’s MRR of 0.868 on 60 questions has a 95% interval of about 0.79 to 0.94.</p>
+ <p class="meta">First seen in <a href="../lessons/56-retrieval-evaluation/#sure">Lesson 56 · 5 How sure</a></p>
+ <div class="rel"><a class="chip" href="#relevance-judgement">Relevance judgements</a></div>
+</article>
 <article class="term" id="bounding-box" data-text="bounding box box, bbox the smallest upright rectangle round an object, given by two corners (x₀, y₀) and (x₁, y₁), or by a centre, width and height. a large digit fills a 16 × 16 box in a 32 × 32 scene.">
  <h2><a href="#bounding-box">Bounding box</a></h2>
  <p class="also">Also called: box, bbox</p>
@@ -400,6 +424,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/22-training-loop/#valid">Lesson 22 · 5 Validation and checkpoints</a></p>
  <div class="rel"><a class="chip" href="#early-stopping">Early stopping</a> <a class="chip" href="#validation-set">Validation set</a></div>
 </article>
+<article class="term" id="chunking" data-text="chunking splitting, passage segmentation cutting documents into pieces of a chosen size or along their structure, so that search returns small units and a model reads only what it needs. 200-word chunks of the course found the answer first for 82% of 60 questions; whole lessons, 83%, at eight times the reading.">
+ <h2><a href="#chunking">Chunking</a></h2>
+ <p class="also">Also called: splitting, passage segmentation</p>
+ <p>Cutting documents into pieces of a chosen size or along their structure, so that search returns small units and a model reads only what it needs.</p>
+ <p class="phys"><b>What it means in the real world:</b> 200-word chunks of the course found the answer first for 82% of 60 questions; whole lessons, 83%, at eight times the reading.</p>
+ <p class="meta">First seen in <a href="../lessons/51-ingestion-chunking/#chunk">Lesson 51 · 3 Chunking</a></p>
+ <div class="rel"><a class="chip" href="#ingestion">Ingestion</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
+</article>
 <article class="term" id="class-token" data-text="class token [cls] token an extra learned token placed in front of the sequence; it belongs to no input part, gathers information through attention, and its final state is used for the answer. in the course’s vit the answer comes from the class token alone after two blocks.">
  <h2><a href="#class-token">Class token</a></h2>
  <p class="also">Also called: [CLS] token</p>
@@ -431,6 +463,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The pump’s idle readings around 1.35 mm/s and 30 °C.</p>
  <p class="meta">First seen in <a href="../lessons/11-clustering-pca-knn/#kmeans">Lesson 11 · 2 k-means</a></p>
  <div class="rel"><a class="chip" href="#k-means">k-means</a></div>
+</article>
+<article class="term" id="co-occurrence" data-text="co-occurrence seen together two entities appearing in the same piece of text; counted over many pieces, the simplest signal that they are related. pairs seen in the same 200-word chunk at least twice add 1,710 of the course graph’s 2,170 edges.">
+ <h2><a href="#co-occurrence">Co-occurrence</a></h2>
+ <p class="also">Also called: seen together</p>
+ <p>Two entities appearing in the same piece of text; counted over many pieces, the simplest signal that they are related.</p>
+ <p class="phys"><b>What it means in the real world:</b> Pairs seen in the same 200-word chunk at least twice add 1,710 of the course graph’s 2,170 edges.</p>
+ <p class="meta">First seen in <a href="../lessons/59-knowledge-graphs/#build">Lesson 59 · 2 The graph of the course</a></p>
+ <div class="rel"><a class="chip" href="#knowledge-graph">Knowledge graph</a> <a class="chip" href="#information-extraction">Information extraction</a></div>
+</article>
+<article class="term" id="community-detection" data-text="community detection louvain, leiden, modularity splitting a graph into groups of nodes with many edges inside and few between, usually by raising modularity. the course graph splits into 10 communities, such as search, speech, pid control and diffusion.">
+ <h2><a href="#community-detection">Community detection</a></h2>
+ <p class="also">Also called: Louvain, Leiden, modularity</p>
+ <p>Splitting a graph into groups of nodes with many edges inside and few between, usually by raising modularity.</p>
+ <p class="phys"><b>What it means in the real world:</b> The course graph splits into 10 communities, such as search, speech, PID control and diffusion.</p>
+ <p class="meta">First seen in <a href="../lessons/59-knowledge-graphs/#comm">Lesson 59 · 3 Natural groups</a></p>
+ <div class="rel"><a class="chip" href="#knowledge-graph">Knowledge graph</a> <a class="chip" href="#graphrag">GraphRAG</a></div>
 </article>
 <article class="term" id="companion-computer" data-text="companion computer mission computer, onboard computer a second, more powerful computer on a robot that runs slower, heavier work such as vision, mapping, planning and ai, and talks to the flight controller. a raspberry pi or jetson class board running ros 2 beside the flight controller.">
  <h2><a href="#companion-computer">Companion computer</a></h2>
@@ -504,6 +552,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/16-constraints/#csp">Lesson 16 · 1 Variables and rules</a></p>
  <div class="rel"><a class="chip" href="#backtracking">Backtracking</a> <a class="chip" href="#arc-consistency">Arc consistency</a> <a class="chip" href="#state-space">State space</a></div>
 </article>
+<article class="term" id="contrastive-learning" data-text="contrastive learning contrastive loss training that pulls the vectors of matching pairs (a question and its answer, a picture and its caption) together and pushes non-matching ones in the same batch apart. shown “photo of a board” beside “board photographed twice” many times, a model learns to give them nearby vectors.">
+ <h2><a href="#contrastive-learning">Contrastive learning</a></h2>
+ <p class="also">Also called: contrastive loss</p>
+ <p>Training that pulls the vectors of matching pairs (a question and its answer, a picture and its caption) together and pushes non-matching ones in the same batch apart.</p>
+ <p class="phys"><b>What it means in the real world:</b> Shown “photo of a board” beside “board photographed twice” many times, a model learns to give them nearby vectors.</p>
+ <p class="meta">First seen in <a href="../lessons/52-embeddings/#neural">Lesson 52 · 5 Neural embeddings</a></p>
+ <div class="rel"><a class="chip" href="#sentence-embedding">Sentence embedding</a> <a class="chip" href="#embedding">Embedding</a></div>
+</article>
 <article class="term" id="convention" data-text="convention coordination convention one of several equally good equilibria that a group settles on by habit or chance, such as which side of the road to drive on. 100 corridor runs: 50 settled on both-left, 50 on both-right.">
  <h2><a href="#convention">Convention</a></h2>
  <p class="also">Also called: coordination convention</p>
@@ -559,6 +615,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> In a translator, each written word uses cross-attention to find the source words it translates.</p>
  <p class="meta">First seen in <a href="../papers/attention-is-all-you-need/#attention">Paper · Attention Is All You Need, attention three ways</a></p>
  <div class="rel"><a class="chip" href="#attention">Attention</a> <a class="chip" href="#self-attention">Self-attention</a></div>
+</article>
+<article class="term" id="cross-encoder" data-text="cross-encoder cross-attention reranker a transformer that reads a question and a passage together and outputs one relevance score; accurate, but it must run once for every candidate. reranking 30 chunks means 30 runs of the model for every question.">
+ <h2><a href="#cross-encoder">Cross-encoder</a></h2>
+ <p class="also">Also called: cross-attention reranker</p>
+ <p>A transformer that reads a question and a passage together and outputs one relevance score; accurate, but it must run once for every candidate.</p>
+ <p class="phys"><b>What it means in the real world:</b> Reranking 30 chunks means 30 runs of the model for every question.</p>
+ <p class="meta">First seen in <a href="../lessons/55-rewrite-rerank/#why">Lesson 55 · 1 Two stages</a></p>
+ <div class="rel"><a class="chip" href="#reranking">Reranking</a></div>
 </article>
 <article class="term" id="cross-entropy" data-text="cross-entropy h(p, q), log loss the average surprise when outcomes follow p but you believe q: σ p × (−log q). with a one-hot truth it is −log q(correct answer). the loss that trains classifiers and language models: it punishes putting little probability on the right answer, and being sure and wrong hardest.">
  <h2><a href="#cross-entropy">Cross-entropy</a></h2>
@@ -744,6 +808,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/01-vectors/#search">Lesson 1 · 11 Mini search</a></p>
  <div class="rel"><a class="chip" href="#vector">Vector</a> <a class="chip" href="#semantic-search">Semantic search</a> <a class="chip" href="#dimension">Dimension</a></div>
 </article>
+<article class="term" id="embedding-inversion" data-text="embedding inversion reading text back from vectors recovering the words, or the exact text, that an embedding was computed from; the reason vectors must be protected like the text itself. 99.5% of the ten words read back from each course lsa vector really are in its chunk.">
+ <h2><a href="#embedding-inversion">Embedding inversion</a></h2>
+ <p class="also">Also called: reading text back from vectors</p>
+ <p>Recovering the words, or the exact text, that an embedding was computed from; the reason vectors must be protected like the text itself.</p>
+ <p class="phys"><b>What it means in the real world:</b> 99.5% of the ten words read back from each course LSA vector really are in its chunk.</p>
+ <p class="meta">First seen in <a href="../lessons/52-embeddings/#security">Lesson 52 · 9 Security corner</a></p>
+ <div class="rel"><a class="chip" href="#embedding">Embedding</a></div>
+</article>
 <article class="term" id="emission-probability" data-text="emission probability observation model, likelihood the chance of each observation given the hidden state. high battery draw: 0.2 in calm air, 0.7 in wind.">
  <h2><a href="#emission-probability">Emission probability</a></h2>
  <p class="also">Also called: observation model, likelihood</p>
@@ -767,6 +839,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Asking 200 pilots and going with the majority.</p>
  <p class="meta">First seen in <a href="../lessons/10-trees/#forest">Lesson 10 · 4 Forests</a></p>
  <div class="rel"><a class="chip" href="#random-forest">Random forest</a> <a class="chip" href="#gradient-boosting">Gradient boosting</a></div>
+</article>
+<article class="term" id="entity-linking" data-text="entity linking disambiguation, nil link deciding which entry in a knowledge base a mention in text refers to, or that none does. telling the neuron’s bias from a sensor’s bias by the words around it: 92.0% right on 112 course mentions.">
+ <h2><a href="#entity-linking">Entity linking</a></h2>
+ <p class="also">Also called: disambiguation, NIL link</p>
+ <p>Deciding which entry in a knowledge base a mention in text refers to, or that none does.</p>
+ <p class="phys"><b>What it means in the real world:</b> Telling the neuron’s bias from a sensor’s bias by the words around it: 92.0% right on 112 course mentions.</p>
+ <p class="meta">First seen in <a href="../lessons/58-information-extraction/#link">Lesson 58 · 3 Which bias is this?</a></p>
+ <div class="rel"><a class="chip" href="#information-extraction">Information extraction</a> <a class="chip" href="#named-entity-recognition">Named entity recognition</a></div>
 </article>
 <article class="term" id="entropy" data-text="entropy h(p), shannon entropy the average surprise of a source: σ p × (−log₂ p). it is also the shortest average length any decodable code can reach. how unpredictable a source is: a fair coin 1 bit, a 90/10 coin 0.47 bits, a fair die 2.585 bits. the limit of compression.">
  <h2><a href="#entropy">Entropy</a></h2>
@@ -1048,6 +1128,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#fog">Lesson 4 · 1 Downhill in fog</a></p>
  <div class="rel"><a class="chip" href="#gradient">Gradient</a> <a class="chip" href="#learning-rate">Learning rate</a> <a class="chip" href="#loss">Loss</a></div>
 </article>
+<article class="term" id="graphrag" data-text="graphrag graph rag retrieval-augmented generation that builds a knowledge graph from documents with a language model, summarises its communities, and answers whole-collection questions from those summaries. answering “what are the main themes?” from ten topic summaries instead of five search results.">
+ <h2><a href="#graphrag">GraphRAG</a></h2>
+ <p class="also">Also called: graph RAG</p>
+ <p>Retrieval-augmented generation that builds a knowledge graph from documents with a language model, summarises its communities, and answers whole-collection questions from those summaries.</p>
+ <p class="phys"><b>What it means in the real world:</b> Answering “what are the main themes?” from ten topic summaries instead of five search results.</p>
+ <p class="meta">First seen in <a href="../lessons/59-knowledge-graphs/#graphrag">Lesson 59 · 5 GraphRAG</a></p>
+ <div class="rel"><a class="chip" href="#knowledge-graph">Knowledge graph</a> <a class="chip" href="#community-detection">Community detection</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
+</article>
 <article class="term" id="group-advantage" data-text="group advantage group-relative advantage an answer’s reward compared with the other answers to the same question: (reward − group average) ÷ group standard deviation. zero for every answer when the whole group scored the same. two right answers in eight give right answers +1.73 and wrong ones −0.58.">
  <h2><a href="#group-advantage">Group advantage</a></h2>
  <p class="also">Also called: group-relative advantage</p>
@@ -1112,6 +1200,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/27-rnn-lstm/#rnn">Lesson 27 · 2 The RNN</a></p>
  <div class="rel"><a class="chip" href="#recurrent-neural-network">Recurrent neural network</a></div>
 </article>
+<article class="term" id="hnsw" data-text="hierarchical navigable small world hnsw a vector index that links each vector to near neighbours in layers of a graph and searches by greedy hops from the sparse top layer down. on 20,000 vectors it reached 99.5% recall comparing under 1% of them.">
+ <h2><a href="#hnsw">Hierarchical navigable small world</a></h2>
+ <p class="also">Also called: HNSW</p>
+ <p>A vector index that links each vector to near neighbours in layers of a graph and searches by greedy hops from the sparse top layer down.</p>
+ <p class="phys"><b>What it means in the real world:</b> On 20,000 vectors it reached 99.5% recall comparing under 1% of them.</p>
+ <p class="meta">First seen in <a href="../lessons/53-vector-indexes/#hnsw">Lesson 53 · 3 HNSW</a></p>
+ <div class="rel"><a class="chip" href="#vector-index">Vector index</a> <a class="chip" href="#approximate-nearest-neighbour">Approximate nearest-neighbour search</a></div>
+</article>
 <article class="term" id="htn" data-text="hierarchical task network htn planning planning by breaking tasks into subtasks with given methods (recipes) until only primitive actions remain. deliver(med, clinic) becomes go to the med, pick it, go to the clinic, drop it.">
  <h2><a href="#htn">Hierarchical task network</a></h2>
  <p class="also">Also called: HTN planning</p>
@@ -1127,6 +1223,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> [0 −1 10; 1 0 5; 0 0 1] carries a point from the drone’s frame into the map in one product.</p>
  <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#transform">Lesson 45 · 3 Turn, then shift</a></p>
  <div class="rel"><a class="chip" href="#rotation-matrix">Rotation matrix</a> <a class="chip" href="#coordinate-frame">Coordinate frame</a></div>
+</article>
+<article class="term" id="hybrid-retrieval" data-text="hybrid retrieval hybrid search running word-matching and vector search on the same collection and merging their ranked results. on the course bm25 alone found 14 answers first that the vectors missed, and the vectors 2 that bm25 missed.">
+ <h2><a href="#hybrid-retrieval">Hybrid retrieval</a></h2>
+ <p class="also">Also called: hybrid search</p>
+ <p>Running word-matching and vector search on the same collection and merging their ranked results.</p>
+ <p class="phys"><b>What it means in the real world:</b> On the course BM25 alone found 14 answers first that the vectors missed, and the vectors 2 that BM25 missed.</p>
+ <p class="meta">First seen in <a href="../lessons/54-hybrid-retrieval/#why">Lesson 54 · 1 Two blind spots</a></p>
+ <div class="rel"><a class="chip" href="#bm25">BM25</a> <a class="chip" href="#reciprocal-rank-fusion">Reciprocal rank fusion</a> <a class="chip" href="#semantic-search">Semantic search</a></div>
 </article>
 <article class="term" id="identity-matrix" data-text="identity matrix i, unit matrix the square matrix with 1s down the diagonal and 0s elsewhere. i x = x for every vector x. the “do nothing” move: no stretch, no turn. like multiplying a number by 1.">
  <h2><a href="#identity-matrix">Identity matrix</a></h2>
@@ -1176,6 +1280,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/12-bayesian-networks/#infer">Lesson 12 · 4 Reasoning backwards</a></p>
  <div class="rel"><a class="chip" href="#bayesian-network">Bayesian network</a> <a class="chip" href="#bayes-rule">Bayes’ rule</a></div>
 </article>
+<article class="term" id="inference-rule" data-text="inference reasoning, rule application deriving new facts from stated ones by applying rules (subclass, subproperty, transitivity, domain and range) until nothing new appears. four rounds of rules added 105 facts to the drone’s 78, and found three sensors nobody had typed.">
+ <h2><a href="#inference-rule">Inference</a></h2>
+ <p class="also">Also called: reasoning, rule application</p>
+ <p>Deriving new facts from stated ones by applying rules (subclass, subproperty, transitivity, domain and range) until nothing new appears.</p>
+ <p class="phys"><b>What it means in the real world:</b> Four rounds of rules added 105 facts to the drone’s 78, and found three sensors nobody had typed.</p>
+ <p class="meta">First seen in <a href="../lessons/57-ontologies/#infer">Lesson 57 · 4 Rules that add facts</a></p>
+ <div class="rel"><a class="chip" href="#ontology">Ontology</a></div>
+</article>
+<article class="term" id="information-extraction" data-text="information extraction ie turning text into structured facts: finding the things it mentions, linking them to known entries and extracting the relations between them. reading maintenance logs with a parts catalogue open and writing down which part, which fault, which action.">
+ <h2><a href="#information-extraction">Information extraction</a></h2>
+ <p class="also">Also called: IE</p>
+ <p>Turning text into structured facts: finding the things it mentions, linking them to known entries and extracting the relations between them.</p>
+ <p class="phys"><b>What it means in the real world:</b> Reading maintenance logs with a parts catalogue open and writing down which part, which fault, which action.</p>
+ <p class="meta">First seen in <a href="../lessons/58-information-extraction/#why">Lesson 58 · 1 From text to facts</a></p>
+ <div class="rel"><a class="chip" href="#entity-linking">Entity linking</a> <a class="chip" href="#named-entity-recognition">Named entity recognition</a> <a class="chip" href="#knowledge-graph">Knowledge graph</a></div>
+</article>
 <article class="term" id="information-gain" data-text="information gain entropy reduction, mutual information how much a question lowers the entropy of the labels: h(parent) minus the size-weighted entropy of the two sides. asking “wind ≤ 21.5?” cuts the uncertainty about a flight by 0.205 bits.">
  <h2><a href="#information-gain">Information gain</a></h2>
  <p class="also">Also called: entropy reduction, mutual information</p>
@@ -1183,6 +1303,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Asking “wind ≤ 21.5?” cuts the uncertainty about a flight by 0.205 bits.</p>
  <p class="meta">First seen in <a href="../lessons/10-trees/#split">Lesson 10 · 2 Choosing a question</a></p>
  <div class="rel"><a class="chip" href="#entropy">Entropy</a> <a class="chip" href="#decision-tree">Decision tree</a></div>
+</article>
+<article class="term" id="ingestion" data-text="ingestion document ingestion turning source files (web pages, pdfs, scans, messages) into clean text plus metadata about where each piece came from and who may read it. from each lesson page keep headings, paragraphs, lists and tables; drop quizzes, labs and menus.">
+ <h2><a href="#ingestion">Ingestion</a></h2>
+ <p class="also">Also called: document ingestion</p>
+ <p>Turning source files (web pages, PDFs, scans, messages) into clean text plus metadata about where each piece came from and who may read it.</p>
+ <p class="phys"><b>What it means in the real world:</b> From each lesson page keep headings, paragraphs, lists and tables; drop quizzes, labs and menus.</p>
+ <p class="meta">First seen in <a href="../lessons/51-ingestion-chunking/#ingest">Lesson 51 · 2 Ingestion</a></p>
+ <div class="rel"><a class="chip" href="#chunking">Chunking</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
 </article>
 <article class="term" id="integral-windup" data-text="integral windup anti-windup, reset windup the build-up of the integral term while the actuator is at its limit and cannot act on the error, which causes a large overshoot later; anti-windup stops the build-up. held down for 3 s, the drone shoots to 4.4 m without anti-windup and 2.08 m with it.">
  <h2><a href="#integral-windup">Integral windup</a></h2>
@@ -1207,6 +1335,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The target (1.2, 0.6) is reached with the elbow either way: (−9.83°, 84.26°) or (62.96°, −84.26°).</p>
  <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#ik">Lesson 45 · 6 Inverse kinematics</a></p>
  <div class="rel"><a class="chip" href="#forward-kinematics">Forward kinematics</a> <a class="chip" href="#jacobian">Jacobian</a></div>
+</article>
+<article class="term" id="inverted-index" data-text="inverted index postings lists for every word, the list of documents (or chunks) that contain it and how often; the structure behind fast keyword search. a question about the apollo computer only opens the lists for kalman, filter, computer and used.">
+ <h2><a href="#inverted-index">Inverted index</a></h2>
+ <p class="also">Also called: postings lists</p>
+ <p>For every word, the list of documents (or chunks) that contain it and how often; the structure behind fast keyword search.</p>
+ <p class="phys"><b>What it means in the real world:</b> A question about the Apollo computer only opens the lists for kalman, filter, computer and used.</p>
+ <p class="meta">First seen in <a href="../lessons/54-hybrid-retrieval/#edge">Lesson 54 · 7 Edge corner</a></p>
+ <div class="rel"><a class="chip" href="#bm25">BM25</a></div>
+</article>
+<article class="term" id="ivf" data-text="inverted-file index ivf a vector index that groups vectors around k-means centres and, for each query, compares only the vectors in the few nearest groups. opening 4 of 141 groups caught 97% of the true neighbours while comparing under 4% of the vectors.">
+ <h2><a href="#ivf">Inverted-file index</a></h2>
+ <p class="also">Also called: IVF</p>
+ <p>A vector index that groups vectors around k-means centres and, for each query, compares only the vectors in the few nearest groups.</p>
+ <p class="phys"><b>What it means in the real world:</b> Opening 4 of 141 groups caught 97% of the true neighbours while comparing under 4% of the vectors.</p>
+ <p class="meta">First seen in <a href="../lessons/53-vector-indexes/#ivf">Lesson 53 · 2 IVF</a></p>
+ <div class="rel"><a class="chip" href="#vector-index">Vector index</a> <a class="chip" href="#k-means">k-means</a></div>
 </article>
 <article class="term" id="iou" data-text="iou (intersection over union) jaccard index the area two shapes share divided by the area either covers. 1 means identical, 0 means no overlap. in detection a box usually counts as right when its iou with a true box of the same class is at least 0.5. two 8 × 8 boxes overlapping in 24 square pixels: 24 ÷ 104 = 0.23.">
  <h2><a href="#iou">IoU (intersection over union)</a></h2>
@@ -1296,6 +1440,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/43-reasoning-models/#distill">Lesson 43 · 5 On-policy distillation</a></p>
  <div class="rel"><a class="chip" href="#on-policy-distillation">On-policy distillation</a> <a class="chip" href="#kl-divergence">KL divergence</a></div>
 </article>
+<article class="term" id="knowledge-graph" data-text="knowledge graph kg a graph of entities and the typed relations between them, often with an ontology on top, used to answer questions by following and joining edges. the course’s glossary terms and their links form a graph of 322 nodes that lesson 59 searches.">
+ <h2><a href="#knowledge-graph">Knowledge graph</a></h2>
+ <p class="also">Also called: KG</p>
+ <p>A graph of entities and the typed relations between them, often with an ontology on top, used to answer questions by following and joining edges.</p>
+ <p class="phys"><b>What it means in the real world:</b> The course’s glossary terms and their links form a graph of 322 nodes that Lesson 59 searches.</p>
+ <p class="meta">First seen in <a href="../lessons/57-ontologies/#triples">Lesson 57 · 2 Everything is a triple</a></p>
+ <div class="rel"><a class="chip" href="#ontology">Ontology</a> <a class="chip" href="#triple">Triple</a></div>
+</article>
 <article class="term" id="label-smoothing" data-text="label smoothing smoothed targets training against a target that puts most of the probability on the right answer and spreads a little over all the others, which keeps a model from becoming overconfident. with smoothing 0.1 the right word gets 0.9 and the rest share 0.1; attention is all you need used it.">
  <h2><a href="#label-smoothing">Label smoothing</a></h2>
  <p class="also">Also called: smoothed targets</p>
@@ -1311,6 +1463,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A phone keyboard suggesting “tomorrow” after “see you” is a tiny language model; a chat model is the same loop with billions of weights.</p>
  <p class="meta">First seen in <a href="../lessons/32-llm/#why">Lesson 32 · 1 What a model does</a></p>
  <div class="rel"><a class="chip" href="#token">Token</a> <a class="chip" href="#transformer-block">Transformer block</a> <a class="chip" href="#temperature">Temperature</a></div>
+</article>
+<article class="term" id="late-interaction" data-text="late interaction colbert-style matching, maxsim scoring by keeping one vector per word of the passage and adding, for each query word, its highest similarity with any passage word. for the course, one vector per word in each chunk is 31,628 vectors, about 80 times one vector per chunk.">
+ <h2><a href="#late-interaction">Late interaction</a></h2>
+ <p class="also">Also called: ColBERT-style matching, MaxSim</p>
+ <p>Scoring by keeping one vector per word of the passage and adding, for each query word, its highest similarity with any passage word.</p>
+ <p class="phys"><b>What it means in the real world:</b> For the course, one vector per word in each chunk is 31,628 vectors, about 80 times one vector per chunk.</p>
+ <p class="meta">First seen in <a href="../lessons/55-rewrite-rerank/#late">Lesson 55 · 3 Late interaction</a></p>
+ <div class="rel"><a class="chip" href="#reranking">Reranking</a> <a class="chip" href="#embedding">Embedding</a></div>
+</article>
+<article class="term" id="latent-semantic-analysis" data-text="latent semantic analysis lsa, latent semantic indexing squeezing a matrix of word counts with the singular value decomposition, keeping the top directions, so that words appearing in the same texts get similar vectors. in the course’s lsa, “voice” sits next to speak, spoken and speech.">
+ <h2><a href="#latent-semantic-analysis">Latent semantic analysis</a></h2>
+ <p class="also">Also called: LSA, latent semantic indexing</p>
+ <p>Squeezing a matrix of word counts with the singular value decomposition, keeping the top directions, so that words appearing in the same texts get similar vectors.</p>
+ <p class="phys"><b>What it means in the real world:</b> In the course’s LSA, “voice” sits next to speak, spoken and speech.</p>
+ <p class="meta">First seen in <a href="../lessons/52-embeddings/#lsa">Lesson 52 · 3 Squeezing</a></p>
+ <div class="rel"><a class="chip" href="#tf-idf">TF-IDF</a> <a class="chip" href="#embedding">Embedding</a> <a class="chip" href="#pca">Principal component analysis</a></div>
 </article>
 <article class="term" id="layer" data-text="layer linear layer, dense layer, fully connected layer one step of a neural network: y = wx + b, a matrix multiply plus a bias. with n inputs and m outputs, w is m×n. turning raw readings, pixels or word vectors into a few scores; deep networks stack many layers.">
  <h2><a href="#layer">Layer</a></h2>
@@ -1335,6 +1503,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The length of your stride on the foggy hill: tiny steps take forever, huge leaps jump over the valley.</p>
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#step">Lesson 4 · 3 One step</a></p>
  <div class="rel"><a class="chip" href="#gradient-descent">Gradient descent</a></div>
+</article>
+<article class="term" id="learning-to-rank" data-text="learning to rank ltr training a model to order search results from signals such as word-match scores and vector similarities, using questions whose relevant results are known. a logistic regression on four signals matched bm25 on the course, leaning on bm25 and word coverage.">
+ <h2><a href="#learning-to-rank">Learning to rank</a></h2>
+ <p class="also">Also called: LTR</p>
+ <p>Training a model to order search results from signals such as word-match scores and vector similarities, using questions whose relevant results are known.</p>
+ <p class="phys"><b>What it means in the real world:</b> A logistic regression on four signals matched BM25 on the course, leaning on BM25 and word coverage.</p>
+ <p class="meta">First seen in <a href="../lessons/55-rewrite-rerank/#measure">Lesson 55 · 4 Measured</a></p>
+ <div class="rel"><a class="chip" href="#reranking">Reranking</a> <a class="chip" href="#logistic-regression">Logistic regression</a></div>
 </article>
 <article class="term" id="least-squares" data-text="least squares ordinary least squares, ols choosing a model’s weights to make the sum of squared residuals as small as possible. drawing a square on every gap between the data and the line, and moving the line until their total area is smallest.">
  <h2><a href="#least-squares">Least squares</a></h2>
@@ -1448,6 +1624,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/26-segmentation/#score">Lesson 26 · 2 Scoring a mask</a></p>
  <div class="rel"><a class="chip" href="#iou">IoU (intersection over union)</a> <a class="chip" href="#semantic-segmentation">Semantic segmentation</a></div>
 </article>
+<article class="term" id="mean-reciprocal-rank" data-text="mean reciprocal rank mrr the average over questions of 1 ÷ (rank of the first relevant result): 1 if it is first, 0.5 if second, 0 if not found. bm25’s mrr on the course was 0.868: the answer was usually first or second.">
+ <h2><a href="#mean-reciprocal-rank">Mean reciprocal rank</a></h2>
+ <p class="also">Also called: MRR</p>
+ <p>The average over questions of 1 ÷ (rank of the first relevant result): 1 if it is first, 0.5 if second, 0 if not found.</p>
+ <p class="phys"><b>What it means in the real world:</b> BM25’s MRR on the course was 0.868: the answer was usually first or second.</p>
+ <p class="meta">First seen in <a href="../lessons/54-hybrid-retrieval/#measure">Lesson 54 · 4 Measured</a></p>
+ <div class="rel"><a class="chip" href="#recall">Recall</a> <a class="chip" href="#precision">Precision</a></div>
+</article>
 <article class="term" id="mean-squared-error" data-text="mean squared error mse the average of the squared differences between predictions and true values. squaring makes every error positive and punishes big misses more. predicting 100 and 200 for prices of 150 and 310 gives errors −50 and −110, squares 2,500 and 12,100, mse 7,300.">
  <h2><a href="#mean-squared-error">Mean squared error</a></h2>
  <p class="also">Also called: MSE</p>
@@ -1544,6 +1728,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/22-training-loop/#model">Lesson 22 · 2 Model and loss</a></p>
  <div class="rel"><a class="chip" href="#layer">Layer</a> <a class="chip" href="#hidden-layer">Hidden layer</a> <a class="chip" href="#neuron">Neuron</a></div>
 </article>
+<article class="term" id="named-entity-recognition" data-text="named entity recognition ner, mention detection finding the spans of text that name things, such as people, places, organisations or domain terms, and tagging their kind. a dictionary of 1,631 course terms found 92.7% of the words the lessons link to the glossary.">
+ <h2><a href="#named-entity-recognition">Named entity recognition</a></h2>
+ <p class="also">Also called: NER, mention detection</p>
+ <p>Finding the spans of text that name things, such as people, places, organisations or domain terms, and tagging their kind.</p>
+ <p class="phys"><b>What it means in the real world:</b> A dictionary of 1,631 course terms found 92.7% of the words the lessons link to the glossary.</p>
+ <p class="meta">First seen in <a href="../lessons/58-information-extraction/#detect">Lesson 58 · 2 Finding the mentions</a></p>
+ <div class="rel"><a class="chip" href="#information-extraction">Information extraction</a> <a class="chip" href="#entity-linking">Entity linking</a></div>
+</article>
 <article class="term" id="nash-equilibrium" data-text="nash equilibrium equilibrium a joint action from which no player can do better by changing only its own action; a game may have several, of different quality. in the trap game, both choosing c (worth 5) is an equilibrium even though both choosing a is worth 10.">
  <h2><a href="#nash-equilibrium">Nash equilibrium</a></h2>
  <p class="also">Also called: equilibrium</p>
@@ -1559,6 +1751,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The unit PyTorch losses are reported in.</p>
  <p class="meta">First seen in <a href="../lessons/06-information/#loss">Lesson 6 · 6 As a loss</a></p>
  <div class="rel"><a class="chip" href="#bit">Bit</a></div>
+</article>
+<article class="term" id="ndcg" data-text="ndcg normalised discounted cumulative gain a ranking score that adds (2^grade − 1) ÷ log₂(rank + 1) over the top results and divides by the best possible sum, giving 0 to 1. grades 1, 0, 2, 0, 1 in the top five score 0.46 when two answers and three on-topic chunks exist.">
+ <h2><a href="#ndcg">nDCG</a></h2>
+ <p class="also">Also called: normalised discounted cumulative gain</p>
+ <p>A ranking score that adds (2^grade − 1) ÷ log₂(rank + 1) over the top results and divides by the best possible sum, giving 0 to 1.</p>
+ <p class="phys"><b>What it means in the real world:</b> Grades 1, 0, 2, 0, 1 in the top five score 0.46 when two answers and three on-topic chunks exist.</p>
+ <p class="meta">First seen in <a href="../lessons/56-retrieval-evaluation/#metrics">Lesson 56 · 2 Five ways to score</a></p>
+ <div class="rel"><a class="chip" href="#relevance-judgement">Relevance judgements</a> <a class="chip" href="#mean-reciprocal-rank">Mean reciprocal rank</a></div>
 </article>
 <article class="term" id="neuron" data-text="neuron unit, perceptron (older, with a hard step) a weighted sum of inputs plus a bias, passed through a squashing or bending function. the building block of neural networks. vibration in, score out, sigmoid, chance of failure: logistic regression is one neuron.">
  <h2><a href="#neuron">Neuron</a></h2>
@@ -1663,6 +1863,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> From a 42.5% start it reached 93% on unseen multiplications in 1,000 steps, against about 63% for GRPO.</p>
  <p class="meta">First seen in <a href="../lessons/43-reasoning-models/#distill">Lesson 43 · 5 On-policy distillation</a></p>
  <div class="rel"><a class="chip" href="#knowledge-distillation">Knowledge distillation</a> <a class="chip" href="#grpo">GRPO</a></div>
+</article>
+<article class="term" id="ontology" data-text="ontology schema, vocabulary a formal description of a domain: its classes, how they relate, the relations allowed between things and rules about them, usually written as triples. a drone ontology says a motor is an actuator, mountedon is a kind of partof, and whatever measures is a sensor.">
+ <h2><a href="#ontology">Ontology</a></h2>
+ <p class="also">Also called: schema, vocabulary</p>
+ <p>A formal description of a domain: its classes, how they relate, the relations allowed between things and rules about them, usually written as triples.</p>
+ <p class="phys"><b>What it means in the real world:</b> A drone ontology says a Motor is an Actuator, mountedOn is a kind of partOf, and whatever measures is a Sensor.</p>
+ <p class="meta">First seen in <a href="../lessons/57-ontologies/#why">Lesson 57 · 1 Facts that search cannot give you</a></p>
+ <div class="rel"><a class="chip" href="#triple">Triple</a> <a class="chip" href="#inference-rule">Inference</a> <a class="chip" href="#knowledge-graph">Knowledge graph</a></div>
 </article>
 <article class="term" id="optimiser" data-text="optimiser optimizer the rule that turns the slopes into changes of the parameters, such as plain sgd (learning rate × slope) or adam (a step size for each parameter from running averages). sgd with learning rate 0.001 barely moved in 30 epochs; adam reached 97% at both of its usual settings.">
  <h2><a href="#optimiser">Optimiser</a></h2>
@@ -1856,6 +2064,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#arch">Lesson 37 · 2 How a VLM is put together</a></p>
  <div class="rel"><a class="chip" href="#vlm">Vision-language model</a></div>
 </article>
+<article class="term" id="prompt-injection" data-text="prompt injection indirect prompt injection text written to look like instructions, placed where a language model will read it (a document, page, email or tool result), to make it act against its user. a hidden line in a page about resetting a flight controller tells the assistant to ask for the owner’s password.">
+ <h2><a href="#prompt-injection">Prompt injection</a></h2>
+ <p class="also">Also called: indirect prompt injection</p>
+ <p>Text written to look like instructions, placed where a language model will read it (a document, page, email or tool result), to make it act against its user.</p>
+ <p class="phys"><b>What it means in the real world:</b> A hidden line in a page about resetting a flight controller tells the assistant to ask for the owner’s password.</p>
+ <p class="meta">First seen in <a href="../lessons/51-ingestion-chunking/#security">Lesson 51 · 7 Security corner</a></p>
+ <div class="rel"><a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
+</article>
+<article class="term" id="provenance" data-text="provenance source tracking, named graph a record, kept with each fact, of where it came from: the document, who added it and when. keeping the source with “flight controller is a toy” shows at once that only an untrusted page said it.">
+ <h2><a href="#provenance">Provenance</a></h2>
+ <p class="also">Also called: source tracking, named graph</p>
+ <p>A record, kept with each fact, of where it came from: the document, who added it and when.</p>
+ <p class="phys"><b>What it means in the real world:</b> Keeping the source with “flight controller is a toy” shows at once that only an untrusted page said it.</p>
+ <p class="meta">First seen in <a href="../lessons/58-information-extraction/#security">Lesson 58 · 8 Planted facts</a></p>
+ <div class="rel"><a class="chip" href="#information-extraction">Information extraction</a> <a class="chip" href="#knowledge-graph">Knowledge graph</a></div>
+</article>
 <article class="term" id="publish-subscribe" data-text="publish and subscribe pub/sub a messaging pattern in which senders publish to a named channel without knowing the receivers, and every subscriber to that channel receives the messages. a logger can listen to /height_estimate without the estimator or controller changing at all.">
  <h2><a href="#publish-subscribe">Publish and subscribe</a></h2>
  <p class="also">Also called: pub/sub</p>
@@ -2000,6 +2224,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/24-cnn/#sizes">Lesson 24 · 4 Sizes and pooling</a></p>
  <div class="rel"><a class="chip" href="#pooling">Pooling</a> <a class="chip" href="#convolution">Convolution</a></div>
 </article>
+<article class="term" id="reciprocal-rank-fusion" data-text="reciprocal rank fusion rrf merging ranked lists by giving each item 1 ÷ (k + its rank) in every list and sorting by the sum; k = 60 in the original paper. a chunk first in one list and fourth in another scores 1/61 + 1/64 ≈ 0.032.">
+ <h2><a href="#reciprocal-rank-fusion">Reciprocal rank fusion</a></h2>
+ <p class="also">Also called: RRF</p>
+ <p>Merging ranked lists by giving each item 1 ÷ (k + its rank) in every list and sorting by the sum; k = 60 in the original paper.</p>
+ <p class="phys"><b>What it means in the real world:</b> A chunk first in one list and fourth in another scores 1/61 + 1/64 ≈ 0.032.</p>
+ <p class="meta">First seen in <a href="../lessons/54-hybrid-retrieval/#fusion">Lesson 54 · 3 Fusion</a></p>
+ <div class="rel"><a class="chip" href="#hybrid-retrieval">Hybrid retrieval</a></div>
+</article>
 <article class="term" id="recurrent-neural-network" data-text="recurrent neural network rnn, recurrent layer a network that reads a sequence one step at a time, combining each input with a hidden state carried from the step before, using the same weights at every step. a one-number rnn with weight 0.5 remembers an input as 0.762, then 0.363, then 0.180.">
  <h2><a href="#recurrent-neural-network">Recurrent neural network</a></h2>
  <p class="also">Also called: RNN, recurrent layer</p>
@@ -2024,6 +2256,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/15-a-star/#design">Lesson 15 · 5 Inventing heuristics</a></p>
  <div class="rel"><a class="chip" href="#heuristic">Heuristic</a> <a class="chip" href="#admissible-heuristic">Admissible heuristic</a></div>
 </article>
+<article class="term" id="relevance-judgement" data-text="relevance judgements qrels for each test question, the record of which documents or passages answer it, sometimes with grades; the ground truth a search is scored against. for each of the course’s 60 questions, the exact words of the answer and the lesson they are in.">
+ <h2><a href="#relevance-judgement">Relevance judgements</a></h2>
+ <p class="also">Also called: qrels</p>
+ <p>For each test question, the record of which documents or passages answer it, sometimes with grades; the ground truth a search is scored against.</p>
+ <p class="phys"><b>What it means in the real world:</b> For each of the course’s 60 questions, the exact words of the answer and the lesson they are in.</p>
+ <p class="meta">First seen in <a href="../lessons/56-retrieval-evaluation/#why">Lesson 56 · 1 Why measure</a></p>
+ <div class="rel"><a class="chip" href="#recall">Recall</a> <a class="chip" href="#precision">Precision</a> <a class="chip" href="#ndcg">nDCG</a></div>
+</article>
 <article class="term" id="relu" data-text="relu rectified linear unit, max(0, z) the activation max(0, z): zero for negative totals, the total itself for positive ones. its slope is 1 for every positive input, and it costs one comparison. a valve that passes pressure one way and blocks it the other.">
  <h2><a href="#relu">ReLU</a></h2>
  <p class="also">Also called: rectified linear unit, max(0, z)</p>
@@ -2031,6 +2271,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A valve that passes pressure one way and blocks it the other.</p>
  <p class="meta">First seen in <a href="../lessons/19-neuron/#activations">Lesson 19 · 2 Activation functions</a></p>
  <div class="rel"><a class="chip" href="#activation-function">Activation function</a> <a class="chip" href="#neuron">Neuron</a></div>
+</article>
+<article class="term" id="reranking" data-text="reranking second-stage ranking reordering the top candidates of a fast first search with a slower, more careful scorer. look again at bm25’s best 30 course chunks with maxsim or a small learned model.">
+ <h2><a href="#reranking">Reranking</a></h2>
+ <p class="also">Also called: second-stage ranking</p>
+ <p>Reordering the top candidates of a fast first search with a slower, more careful scorer.</p>
+ <p class="phys"><b>What it means in the real world:</b> Look again at BM25’s best 30 course chunks with MaxSim or a small learned model.</p>
+ <p class="meta">First seen in <a href="../lessons/55-rewrite-rerank/#why">Lesson 55 · 1 Two stages</a></p>
+ <div class="rel"><a class="chip" href="#cross-encoder">Cross-encoder</a> <a class="chip" href="#late-interaction">Late interaction</a> <a class="chip" href="#bm25">BM25</a></div>
 </article>
 <article class="term" id="residual" data-text="residual error, miss actual value minus the model’s prediction for one example. paid 200 rupees, the line said 180: the residual is 20 rupees, the vertical gap on the plot.">
  <h2><a href="#residual">Residual</a></h2>
@@ -2216,6 +2464,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/47-kalman/#why">Lesson 47 · 1 Two bad sensors</a></p>
  <div class="rel"><a class="chip" href="#kalman-filter">Kalman filter</a> <a class="chip" href="#sensor-bias">Sensor bias</a></div>
 </article>
+<article class="term" id="sentence-embedding" data-text="sentence embedding text embedding a vector for a whole sentence or passage, produced by a model trained so that texts with the same meaning get nearby vectors. all-minilm-l6-v2 turns any passage into 384 numbers; it learned from over a billion text pairs.">
+ <h2><a href="#sentence-embedding">Sentence embedding</a></h2>
+ <p class="also">Also called: text embedding</p>
+ <p>A vector for a whole sentence or passage, produced by a model trained so that texts with the same meaning get nearby vectors.</p>
+ <p class="phys"><b>What it means in the real world:</b> all-MiniLM-L6-v2 turns any passage into 384 numbers; it learned from over a billion text pairs.</p>
+ <p class="meta">First seen in <a href="../lessons/52-embeddings/#neural">Lesson 52 · 5 Neural embeddings</a></p>
+ <div class="rel"><a class="chip" href="#embedding">Embedding</a> <a class="chip" href="#contrastive-learning">Contrastive learning</a></div>
+</article>
 <article class="term" id="setpoint" data-text="setpoint reference, target the value a controller is asked to hold, such as a height, a speed or a temperature. 2 m for the hovering drone; 180 °c for an oven.">
  <h2><a href="#setpoint">Setpoint</a></h2>
  <p class="also">Also called: reference, target</p>
@@ -2400,6 +2656,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/30-text-to-speech/#pipeline">Lesson 30 · 1 From text to sound</a></p>
  <div class="rel"><a class="chip" href="#phoneme">Phoneme</a> <a class="chip" href="#vocoder">Vocoder</a> <a class="chip" href="#mel-spectrogram">Mel spectrogram</a></div>
 </article>
+<article class="term" id="tf-idf" data-text="tf-idf term frequency–inverse document frequency a word weight that grows with how often the word is used in a text and shrinks with how many texts use it; a text becomes a vector of these weights. in the course, “kalman” (in 8 of 388 chunks) weighs 4.88 and “drone” (in 91) only 2.45.">
+ <h2><a href="#tf-idf">TF-IDF</a></h2>
+ <p class="also">Also called: term frequency–inverse document frequency</p>
+ <p>A word weight that grows with how often the word is used in a text and shrinks with how many texts use it; a text becomes a vector of these weights.</p>
+ <p class="phys"><b>What it means in the real world:</b> In the course, “kalman” (in 8 of 388 chunks) weighs 4.88 and “drone” (in 91) only 2.45.</p>
+ <p class="meta">First seen in <a href="../lessons/52-embeddings/#tfidf">Lesson 52 · 2 TF-IDF</a></p>
+ <div class="rel"><a class="chip" href="#embedding">Embedding</a> <a class="chip" href="#bm25">BM25</a></div>
+</article>
 <article class="term" id="token" data-text="token subword one piece of text as a model sees it: a character, a whole word, or most often a subword such as “ing”. each token has an id and a row in the embedding table. with the lesson’s five bpe merges, “singing” is two tokens: sing + ing.">
  <h2><a href="#token">Token</a></h2>
  <p class="also">Also called: subword</p>
@@ -2496,6 +2760,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/26-segmentation/#unet">Lesson 26 · 4 Encoder and decoder</a></p>
  <div class="rel"><a class="chip" href="#encoder-decoder">Encoder-decoder</a> <a class="chip" href="#convolution">Convolution</a></div>
 </article>
+<article class="term" id="triple" data-text="triple rdf triple, subject–predicate–object one fact written as subject, predicate and object; a set of triples forms a graph. “motor3 mountedon arm3” is one triple; the drone ontology starts with 78.">
+ <h2><a href="#triple">Triple</a></h2>
+ <p class="also">Also called: RDF triple, subject–predicate–object</p>
+ <p>One fact written as subject, predicate and object; a set of triples forms a graph.</p>
+ <p class="phys"><b>What it means in the real world:</b> “motor3 mountedOn arm3” is one triple; the drone ontology starts with 78.</p>
+ <p class="meta">First seen in <a href="../lessons/57-ontologies/#triples">Lesson 57 · 2 Everything is a triple</a></p>
+ <div class="rel"><a class="chip" href="#ontology">Ontology</a> <a class="chip" href="#knowledge-graph">Knowledge graph</a></div>
+</article>
 <article class="term" id="ucb" data-text="ucb upper confidence bound, uct score a score for choosing which option to try next: its average reward plus a bonus that is large for options tried few times. it balances exploiting good options and exploring uncertain ones. a move that won 3 of 4 scores 1.90 and is tried before one that won 6 of 10 (1.33).">
  <h2><a href="#ucb">UCB</a></h2>
  <p class="also">Also called: upper confidence bound, UCT score</p>
@@ -2591,6 +2863,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Two pushes acting together, like an engine and the wind, or two walks one after the other.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#add">Lesson 1 · 4 Adding</a></p>
  <div class="rel"><a class="chip" href="#resultant">Resultant</a> <a class="chip" href="#scaling">Scaling</a></div>
+</article>
+<article class="term" id="vector-database" data-text="vector database vector store a store for vectors with their text and metadata that offers fast nearest-neighbour search, updates, saving to disk and filters such as who may read each item. filtering by rights after the search left users 6.9 of 10 results; filtering before it, all 10.">
+ <h2><a href="#vector-database">Vector database</a></h2>
+ <p class="also">Also called: vector store</p>
+ <p>A store for vectors with their text and metadata that offers fast nearest-neighbour search, updates, saving to disk and filters such as who may read each item.</p>
+ <p class="phys"><b>What it means in the real world:</b> Filtering by rights after the search left users 6.9 of 10 results; filtering before it, all 10.</p>
+ <p class="meta">First seen in <a href="../lessons/53-vector-indexes/#why">Lesson 53 · 1 Why an index</a></p>
+ <div class="rel"><a class="chip" href="#vector-index">Vector index</a></div>
+</article>
+<article class="term" id="vector-index" data-text="vector index ann index a data structure that finds the vectors nearest a query while comparing only a small share of them. hnsw found 99.5% of the true ten neighbours among 20,000 vectors after comparing 194.">
+ <h2><a href="#vector-index">Vector index</a></h2>
+ <p class="also">Also called: ANN index</p>
+ <p>A data structure that finds the vectors nearest a query while comparing only a small share of them.</p>
+ <p class="phys"><b>What it means in the real world:</b> HNSW found 99.5% of the true ten neighbours among 20,000 vectors after comparing 194.</p>
+ <p class="meta">First seen in <a href="../lessons/53-vector-indexes/#why">Lesson 53 · 1 Why an index</a></p>
+ <div class="rel"><a class="chip" href="#hnsw">Hierarchical navigable small world</a> <a class="chip" href="#ivf">Inverted-file index</a> <a class="chip" href="#approximate-nearest-neighbour">Approximate nearest-neighbour search</a></div>
 </article>
 <article class="term" id="vit" data-text="vision transformer vit a transformer that reads a picture as a sequence of patch tokens, with a learned class token and position vectors, and gives its answer from the class token. the course’s vit reads an 8 × 8 digit as 16 patches of 2 × 2 pixels plus a class token; with 1,078 training digits it got 96% right, with 107 only 73 to 81%.">
  <h2><a href="#vit">Vision Transformer</a></h2>

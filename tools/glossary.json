@@ -167,6 +167,21 @@
   ]
  },
  {
+  "id": "approximate-nearest-neighbour",
+  "name": "Approximate nearest-neighbour search",
+  "also": "ANN search",
+  "defn": "Finding vectors close to a query quickly, accepting that a few of the truly nearest may be missed; judged by recall against exact search.",
+  "phys": "IVF opening one district out of 141 missed about one true neighbour in six.",
+  "first": [
+   "../lessons/53-vector-indexes/#why",
+   "Lesson 53 · 1 Why an index"
+  ],
+  "rel": [
+   "vector-index",
+   "k-nearest-neighbours"
+  ]
+ },
+ {
   "id": "arc-consistency",
   "name": "Arc consistency",
   "also": "constraint propagation, AC-3",
@@ -393,6 +408,36 @@
   ]
  },
  {
+  "id": "bm25",
+  "name": "BM25",
+  "also": "Okapi BM25",
+  "defn": "A word-matching score: the sum over query words of IDF times a term frequency that saturates (k₁) and is scaled for the text’s length (b).",
+  "phys": "“Atari”, used twice and rare, adds 6.36 to the best chunk; “network”, used seven times but common, only 2.72.",
+  "first": [
+   "../lessons/54-hybrid-retrieval/#bm25",
+   "Lesson 54 · 2 BM25"
+  ],
+  "rel": [
+   "tf-idf",
+   "inverted-index",
+   "hybrid-retrieval"
+  ]
+ },
+ {
+  "id": "bootstrap",
+  "name": "Bootstrap",
+  "also": "resampling",
+  "defn": "Estimating how much a measured number would vary by recomputing it on many random resamples of the data, drawn with repeats.",
+  "phys": "BM25’s MRR of 0.868 on 60 questions has a 95% interval of about 0.79 to 0.94.",
+  "first": [
+   "../lessons/56-retrieval-evaluation/#sure",
+   "Lesson 56 · 5 How sure"
+  ],
+  "rel": [
+   "relevance-judgement"
+  ]
+ },
+ {
   "id": "bounding-box",
   "name": "Bounding box",
   "also": "box, bbox",
@@ -572,6 +617,21 @@
   ]
  },
  {
+  "id": "chunking",
+  "name": "Chunking",
+  "also": "splitting, passage segmentation",
+  "defn": "Cutting documents into pieces of a chosen size or along their structure, so that search returns small units and a model reads only what it needs.",
+  "phys": "200-word chunks of the course found the answer first for 82% of 60 questions; whole lessons, 83%, at eight times the reading.",
+  "first": [
+   "../lessons/51-ingestion-chunking/#chunk",
+   "Lesson 51 · 3 Chunking"
+  ],
+  "rel": [
+   "ingestion",
+   "rag"
+  ]
+ },
+ {
   "id": "class-token",
   "name": "Class token",
   "also": "[CLS] token",
@@ -629,6 +689,36 @@
   ],
   "rel": [
    "k-means"
+  ]
+ },
+ {
+  "id": "co-occurrence",
+  "name": "Co-occurrence",
+  "also": "seen together",
+  "defn": "Two entities appearing in the same piece of text; counted over many pieces, the simplest signal that they are related.",
+  "phys": "Pairs seen in the same 200-word chunk at least twice add 1,710 of the course graph’s 2,170 edges.",
+  "first": [
+   "../lessons/59-knowledge-graphs/#build",
+   "Lesson 59 · 2 The graph of the course"
+  ],
+  "rel": [
+   "knowledge-graph",
+   "information-extraction"
+  ]
+ },
+ {
+  "id": "community-detection",
+  "name": "Community detection",
+  "also": "Louvain, Leiden, modularity",
+  "defn": "Splitting a graph into groups of nodes with many edges inside and few between, usually by raising modularity.",
+  "phys": "The course graph splits into 10 communities, such as search, speech, PID control and diffusion.",
+  "first": [
+   "../lessons/59-knowledge-graphs/#comm",
+   "Lesson 59 · 3 Natural groups"
+  ],
+  "rel": [
+   "knowledge-graph",
+   "graphrag"
   ]
  },
  {
@@ -768,6 +858,21 @@
   ]
  },
  {
+  "id": "contrastive-learning",
+  "name": "Contrastive learning",
+  "also": "contrastive loss",
+  "defn": "Training that pulls the vectors of matching pairs (a question and its answer, a picture and its caption) together and pushes non-matching ones in the same batch apart.",
+  "phys": "Shown “photo of a board” beside “board photographed twice” many times, a model learns to give them nearby vectors.",
+  "first": [
+   "../lessons/52-embeddings/#neural",
+   "Lesson 52 · 5 Neural embeddings"
+  ],
+  "rel": [
+   "sentence-embedding",
+   "embedding"
+  ]
+ },
+ {
   "id": "conv-filter",
   "name": "Filter (convolution)",
   "also": "kernel, convolution kernel",
@@ -887,6 +992,20 @@
   "rel": [
    "attention",
    "self-attention"
+  ]
+ },
+ {
+  "id": "cross-encoder",
+  "name": "Cross-encoder",
+  "also": "cross-attention reranker",
+  "defn": "A transformer that reads a question and a passage together and outputs one relevance score; accurate, but it must run once for every candidate.",
+  "phys": "Reranking 30 chunks means 30 runs of the model for every question.",
+  "first": [
+   "../lessons/55-rewrite-rerank/#why",
+   "Lesson 55 · 1 Two stages"
+  ],
+  "rel": [
+   "reranking"
   ]
  },
  {
@@ -1266,6 +1385,20 @@
   ]
  },
  {
+  "id": "embedding-inversion",
+  "name": "Embedding inversion",
+  "also": "reading text back from vectors",
+  "defn": "Recovering the words, or the exact text, that an embedding was computed from; the reason vectors must be protected like the text itself.",
+  "phys": "99.5% of the ten words read back from each course LSA vector really are in its chunk.",
+  "first": [
+   "../lessons/52-embeddings/#security",
+   "Lesson 52 · 9 Security corner"
+  ],
+  "rel": [
+   "embedding"
+  ]
+ },
+ {
   "id": "emission-probability",
   "name": "Emission probability",
   "also": "observation model, likelihood",
@@ -1308,6 +1441,21 @@
   "rel": [
    "random-forest",
    "gradient-boosting"
+  ]
+ },
+ {
+  "id": "entity-linking",
+  "name": "Entity linking",
+  "also": "disambiguation, NIL link",
+  "defn": "Deciding which entry in a knowledge base a mention in text refers to, or that none does.",
+  "phys": "Telling the neuron’s bias from a sensor’s bias by the words around it: 92.0% right on 112 course mentions.",
+  "first": [
+   "../lessons/58-information-extraction/#link",
+   "Lesson 58 · 3 Which bias is this?"
+  ],
+  "rel": [
+   "information-extraction",
+   "named-entity-recognition"
   ]
  },
  {
@@ -1818,6 +1966,22 @@
   ]
  },
  {
+  "id": "graphrag",
+  "name": "GraphRAG",
+  "also": "graph RAG",
+  "defn": "Retrieval-augmented generation that builds a knowledge graph from documents with a language model, summarises its communities, and answers whole-collection questions from those summaries.",
+  "phys": "Answering “what are the main themes?” from ten topic summaries instead of five search results.",
+  "first": [
+   "../lessons/59-knowledge-graphs/#graphrag",
+   "Lesson 59 · 5 GraphRAG"
+  ],
+  "rel": [
+   "knowledge-graph",
+   "community-detection",
+   "rag"
+  ]
+ },
+ {
   "id": "group-advantage",
   "name": "Group advantage",
   "also": "group-relative advantage",
@@ -1941,6 +2105,21 @@
   ]
  },
  {
+  "id": "hnsw",
+  "name": "Hierarchical navigable small world",
+  "also": "HNSW",
+  "defn": "A vector index that links each vector to near neighbours in layers of a graph and searches by greedy hops from the sparse top layer down.",
+  "phys": "On 20,000 vectors it reached 99.5% recall comparing under 1% of them.",
+  "first": [
+   "../lessons/53-vector-indexes/#hnsw",
+   "Lesson 53 · 3 HNSW"
+  ],
+  "rel": [
+   "vector-index",
+   "approximate-nearest-neighbour"
+  ]
+ },
+ {
   "id": "homogeneous-transform",
   "name": "Homogeneous transform",
   "also": "rigid transform, pose matrix, SE(3)",
@@ -1968,6 +2147,22 @@
   "rel": [
    "classical-planning",
    "strips"
+  ]
+ },
+ {
+  "id": "hybrid-retrieval",
+  "name": "Hybrid retrieval",
+  "also": "hybrid search",
+  "defn": "Running word-matching and vector search on the same collection and merging their ranked results.",
+  "phys": "On the course BM25 alone found 14 answers first that the vectors missed, and the vectors 2 that BM25 missed.",
+  "first": [
+   "../lessons/54-hybrid-retrieval/#why",
+   "Lesson 54 · 1 Two blind spots"
+  ],
+  "rel": [
+   "bm25",
+   "reciprocal-rank-fusion",
+   "semantic-search"
   ]
  },
  {
@@ -2060,6 +2255,36 @@
   ]
  },
  {
+  "id": "inference-rule",
+  "name": "Inference",
+  "also": "reasoning, rule application",
+  "defn": "Deriving new facts from stated ones by applying rules (subclass, subproperty, transitivity, domain and range) until nothing new appears.",
+  "phys": "Four rounds of rules added 105 facts to the drone’s 78, and found three sensors nobody had typed.",
+  "first": [
+   "../lessons/57-ontologies/#infer",
+   "Lesson 57 · 4 Rules that add facts"
+  ],
+  "rel": [
+   "ontology"
+  ]
+ },
+ {
+  "id": "information-extraction",
+  "name": "Information extraction",
+  "also": "IE",
+  "defn": "Turning text into structured facts: finding the things it mentions, linking them to known entries and extracting the relations between them.",
+  "phys": "Reading maintenance logs with a parts catalogue open and writing down which part, which fault, which action.",
+  "first": [
+   "../lessons/58-information-extraction/#why",
+   "Lesson 58 · 1 From text to facts"
+  ],
+  "rel": [
+   "entity-linking",
+   "named-entity-recognition",
+   "knowledge-graph"
+  ]
+ },
+ {
   "id": "information-gain",
   "name": "Information gain",
   "also": "entropy reduction, mutual information",
@@ -2072,6 +2297,21 @@
   "rel": [
    "entropy",
    "decision-tree"
+  ]
+ },
+ {
+  "id": "ingestion",
+  "name": "Ingestion",
+  "also": "document ingestion",
+  "defn": "Turning source files (web pages, PDFs, scans, messages) into clean text plus metadata about where each piece came from and who may read it.",
+  "phys": "From each lesson page keep headings, paragraphs, lists and tables; drop quizzes, labs and menus.",
+  "first": [
+   "../lessons/51-ingestion-chunking/#ingest",
+   "Lesson 51 · 2 Ingestion"
+  ],
+  "rel": [
+   "chunking",
+   "rag"
   ]
  },
  {
@@ -2119,6 +2359,20 @@
   ]
  },
  {
+  "id": "inverted-index",
+  "name": "Inverted index",
+  "also": "postings lists",
+  "defn": "For every word, the list of documents (or chunks) that contain it and how often; the structure behind fast keyword search.",
+  "phys": "A question about the Apollo computer only opens the lists for kalman, filter, computer and used.",
+  "first": [
+   "../lessons/54-hybrid-retrieval/#edge",
+   "Lesson 54 · 7 Edge corner"
+  ],
+  "rel": [
+   "bm25"
+  ]
+ },
+ {
   "id": "iou",
   "name": "IoU (intersection over union)",
   "also": "Jaccard index",
@@ -2131,6 +2385,21 @@
   "rel": [
    "bounding-box",
    "non-maximum-suppression"
+  ]
+ },
+ {
+  "id": "ivf",
+  "name": "Inverted-file index",
+  "also": "IVF",
+  "defn": "A vector index that groups vectors around k-means centres and, for each query, compares only the vectors in the few nearest groups.",
+  "phys": "Opening 4 of 141 groups caught 97% of the true neighbours while comparing under 4% of the vectors.",
+  "first": [
+   "../lessons/53-vector-indexes/#ivf",
+   "Lesson 53 · 2 IVF"
+  ],
+  "rel": [
+   "vector-index",
+   "k-means"
   ]
  },
  {
@@ -2272,6 +2541,21 @@
   ]
  },
  {
+  "id": "knowledge-graph",
+  "name": "Knowledge graph",
+  "also": "KG",
+  "defn": "A graph of entities and the typed relations between them, often with an ontology on top, used to answer questions by following and joining edges.",
+  "phys": "The course’s glossary terms and their links form a graph of 322 nodes that Lesson 59 searches.",
+  "first": [
+   "../lessons/57-ontologies/#triples",
+   "Lesson 57 · 2 Everything is a triple"
+  ],
+  "rel": [
+   "ontology",
+   "triple"
+  ]
+ },
+ {
   "id": "kv-cache",
   "name": "Key-value cache",
   "also": "KV cache",
@@ -2317,6 +2601,37 @@
   ]
  },
  {
+  "id": "late-interaction",
+  "name": "Late interaction",
+  "also": "ColBERT-style matching, MaxSim",
+  "defn": "Scoring by keeping one vector per word of the passage and adding, for each query word, its highest similarity with any passage word.",
+  "phys": "For the course, one vector per word in each chunk is 31,628 vectors, about 80 times one vector per chunk.",
+  "first": [
+   "../lessons/55-rewrite-rerank/#late",
+   "Lesson 55 · 3 Late interaction"
+  ],
+  "rel": [
+   "reranking",
+   "embedding"
+  ]
+ },
+ {
+  "id": "latent-semantic-analysis",
+  "name": "Latent semantic analysis",
+  "also": "LSA, latent semantic indexing",
+  "defn": "Squeezing a matrix of word counts with the singular value decomposition, keeping the top directions, so that words appearing in the same texts get similar vectors.",
+  "phys": "In the course’s LSA, “voice” sits next to speak, spoken and speech.",
+  "first": [
+   "../lessons/52-embeddings/#lsa",
+   "Lesson 52 · 3 Squeezing"
+  ],
+  "rel": [
+   "tf-idf",
+   "embedding",
+   "pca"
+  ]
+ },
+ {
   "id": "layer",
   "name": "Layer",
   "also": "linear layer, dense layer, fully connected layer",
@@ -2359,6 +2674,21 @@
   ],
   "rel": [
    "gradient-descent"
+  ]
+ },
+ {
+  "id": "learning-to-rank",
+  "name": "Learning to rank",
+  "also": "LTR",
+  "defn": "Training a model to order search results from signals such as word-match scores and vector similarities, using questions whose relevant results are known.",
+  "phys": "A logistic regression on four signals matched BM25 on the course, leaning on BM25 and word coverage.",
+  "first": [
+   "../lessons/55-rewrite-rerank/#measure",
+   "Lesson 55 · 4 Measured"
+  ],
+  "rel": [
+   "reranking",
+   "logistic-regression"
   ]
  },
  {
@@ -2611,6 +2941,21 @@
   ]
  },
  {
+  "id": "mean-reciprocal-rank",
+  "name": "Mean reciprocal rank",
+  "also": "MRR",
+  "defn": "The average over questions of 1 ÷ (rank of the first relevant result): 1 if it is first, 0.5 if second, 0 if not found.",
+  "phys": "BM25’s MRR on the course was 0.868: the answer was usually first or second.",
+  "first": [
+   "../lessons/54-hybrid-retrieval/#measure",
+   "Lesson 54 · 4 Measured"
+  ],
+  "rel": [
+   "recall",
+   "precision"
+  ]
+ },
+ {
   "id": "mean-squared-error",
   "name": "Mean squared error",
   "also": "MSE",
@@ -2777,6 +3122,21 @@
   ]
  },
  {
+  "id": "named-entity-recognition",
+  "name": "Named entity recognition",
+  "also": "NER, mention detection",
+  "defn": "Finding the spans of text that name things, such as people, places, organisations or domain terms, and tagging their kind.",
+  "phys": "A dictionary of 1,631 course terms found 92.7% of the words the lessons link to the glossary.",
+  "first": [
+   "../lessons/58-information-extraction/#detect",
+   "Lesson 58 · 2 Finding the mentions"
+  ],
+  "rel": [
+   "information-extraction",
+   "entity-linking"
+  ]
+ },
+ {
   "id": "nash-equilibrium",
   "name": "Nash equilibrium",
   "also": "equilibrium",
@@ -2803,6 +3163,21 @@
   ],
   "rel": [
    "bit"
+  ]
+ },
+ {
+  "id": "ndcg",
+  "name": "nDCG",
+  "also": "normalised discounted cumulative gain",
+  "defn": "A ranking score that adds (2^grade − 1) ÷ log₂(rank + 1) over the top results and divides by the best possible sum, giving 0 to 1.",
+  "phys": "Grades 1, 0, 2, 0, 1 in the top five score 0.46 when two answers and three on-topic chunks exist.",
+  "first": [
+   "../lessons/56-retrieval-evaluation/#metrics",
+   "Lesson 56 · 2 Five ways to score"
+  ],
+  "rel": [
+   "relevance-judgement",
+   "mean-reciprocal-rank"
   ]
  },
  {
@@ -2985,6 +3360,22 @@
   "rel": [
    "knowledge-distillation",
    "grpo"
+  ]
+ },
+ {
+  "id": "ontology",
+  "name": "Ontology",
+  "also": "schema, vocabulary",
+  "defn": "A formal description of a domain: its classes, how they relate, the relations allowed between things and rules about them, usually written as triples.",
+  "phys": "A drone ontology says a Motor is an Actuator, mountedOn is a kind of partOf, and whatever measures is a Sensor.",
+  "first": [
+   "../lessons/57-ontologies/#why",
+   "Lesson 57 · 1 Facts that search cannot give you"
+  ],
+  "rel": [
+   "triple",
+   "inference-rule",
+   "knowledge-graph"
   ]
  },
  {
@@ -3333,6 +3724,35 @@
   ]
  },
  {
+  "id": "prompt-injection",
+  "name": "Prompt injection",
+  "also": "indirect prompt injection",
+  "defn": "Text written to look like instructions, placed where a language model will read it (a document, page, email or tool result), to make it act against its user.",
+  "phys": "A hidden line in a page about resetting a flight controller tells the assistant to ask for the owner’s password.",
+  "first": [
+   "../lessons/51-ingestion-chunking/#security",
+   "Lesson 51 · 7 Security corner"
+  ],
+  "rel": [
+   "rag"
+  ]
+ },
+ {
+  "id": "provenance",
+  "name": "Provenance",
+  "also": "source tracking, named graph",
+  "defn": "A record, kept with each fact, of where it came from: the document, who added it and when.",
+  "phys": "Keeping the source with “flight controller is a toy” shows at once that only an untrusted page said it.",
+  "first": [
+   "../lessons/58-information-extraction/#security",
+   "Lesson 58 · 8 Planted facts"
+  ],
+  "rel": [
+   "information-extraction",
+   "knowledge-graph"
+  ]
+ },
+ {
   "id": "publish-subscribe",
   "name": "Publish and subscribe",
   "also": "pub/sub",
@@ -3587,6 +4007,20 @@
   ]
  },
  {
+  "id": "reciprocal-rank-fusion",
+  "name": "Reciprocal rank fusion",
+  "also": "RRF",
+  "defn": "Merging ranked lists by giving each item 1 ÷ (k + its rank) in every list and sorting by the sum; k = 60 in the original paper.",
+  "phys": "A chunk first in one list and fourth in another scores 1/61 + 1/64 ≈ 0.032.",
+  "first": [
+   "../lessons/54-hybrid-retrieval/#fusion",
+   "Lesson 54 · 3 Fusion"
+  ],
+  "rel": [
+   "hybrid-retrieval"
+  ]
+ },
+ {
   "id": "recurrent-neural-network",
   "name": "Recurrent neural network",
   "also": "RNN, recurrent layer",
@@ -3633,6 +4067,22 @@
   ]
  },
  {
+  "id": "relevance-judgement",
+  "name": "Relevance judgements",
+  "also": "qrels",
+  "defn": "For each test question, the record of which documents or passages answer it, sometimes with grades; the ground truth a search is scored against.",
+  "phys": "For each of the course’s 60 questions, the exact words of the answer and the lesson they are in.",
+  "first": [
+   "../lessons/56-retrieval-evaluation/#why",
+   "Lesson 56 · 1 Why measure"
+  ],
+  "rel": [
+   "recall",
+   "precision",
+   "ndcg"
+  ]
+ },
+ {
   "id": "relu",
   "name": "ReLU",
   "also": "rectified linear unit, max(0, z)",
@@ -3645,6 +4095,22 @@
   "rel": [
    "activation-function",
    "neuron"
+  ]
+ },
+ {
+  "id": "reranking",
+  "name": "Reranking",
+  "also": "second-stage ranking",
+  "defn": "Reordering the top candidates of a fast first search with a slower, more careful scorer.",
+  "phys": "Look again at BM25’s best 30 course chunks with MaxSim or a small learned model.",
+  "first": [
+   "../lessons/55-rewrite-rerank/#why",
+   "Lesson 55 · 1 Two stages"
+  ],
+  "rel": [
+   "cross-encoder",
+   "late-interaction",
+   "bm25"
   ]
  },
  {
@@ -4027,6 +4493,21 @@
   ]
  },
  {
+  "id": "sentence-embedding",
+  "name": "Sentence embedding",
+  "also": "text embedding",
+  "defn": "A vector for a whole sentence or passage, produced by a model trained so that texts with the same meaning get nearby vectors.",
+  "phys": "all-MiniLM-L6-v2 turns any passage into 384 numbers; it learned from over a billion text pairs.",
+  "first": [
+   "../lessons/52-embeddings/#neural",
+   "Lesson 52 · 5 Neural embeddings"
+  ],
+  "rel": [
+   "embedding",
+   "contrastive-learning"
+  ]
+ },
+ {
   "id": "setpoint",
   "name": "Setpoint",
   "also": "reference, target",
@@ -4369,6 +4850,21 @@
   ]
  },
  {
+  "id": "tf-idf",
+  "name": "TF-IDF",
+  "also": "term frequency–inverse document frequency",
+  "defn": "A word weight that grows with how often the word is used in a text and shrinks with how many texts use it; a text becomes a vector of these weights.",
+  "phys": "In the course, “kalman” (in 8 of 388 chunks) weighs 4.88 and “drone” (in 91) only 2.45.",
+  "first": [
+   "../lessons/52-embeddings/#tfidf",
+   "Lesson 52 · 2 TF-IDF"
+  ],
+  "rel": [
+   "embedding",
+   "bm25"
+  ]
+ },
+ {
   "id": "token",
   "name": "Token",
   "also": "subword",
@@ -4533,6 +5029,21 @@
   "rel": [
    "encoder-decoder",
    "convolution"
+  ]
+ },
+ {
+  "id": "triple",
+  "name": "Triple",
+  "also": "RDF triple, subject–predicate–object",
+  "defn": "One fact written as subject, predicate and object; a set of triples forms a graph.",
+  "phys": "“motor3 mountedOn arm3” is one triple; the drone ontology starts with 78.",
+  "first": [
+   "../lessons/57-ontologies/#triples",
+   "Lesson 57 · 2 Everything is a triple"
+  ],
+  "rel": [
+   "ontology",
+   "knowledge-graph"
   ]
  },
  {
@@ -4718,6 +5229,36 @@
   "rel": [
    "resultant",
    "scaling"
+  ]
+ },
+ {
+  "id": "vector-database",
+  "name": "Vector database",
+  "also": "vector store",
+  "defn": "A store for vectors with their text and metadata that offers fast nearest-neighbour search, updates, saving to disk and filters such as who may read each item.",
+  "phys": "Filtering by rights after the search left users 6.9 of 10 results; filtering before it, all 10.",
+  "first": [
+   "../lessons/53-vector-indexes/#why",
+   "Lesson 53 · 1 Why an index"
+  ],
+  "rel": [
+   "vector-index"
+  ]
+ },
+ {
+  "id": "vector-index",
+  "name": "Vector index",
+  "also": "ANN index",
+  "defn": "A data structure that finds the vectors nearest a query while comparing only a small share of them.",
+  "phys": "HNSW found 99.5% of the true ten neighbours among 20,000 vectors after comparing 194.",
+  "first": [
+   "../lessons/53-vector-indexes/#why",
+   "Lesson 53 · 1 Why an index"
+  ],
+  "rel": [
+   "hnsw",
+   "ivf",
+   "approximate-nearest-neighbour"
   ]
  },
  {

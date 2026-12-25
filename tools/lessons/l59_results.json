@@ -1,0 +1,187 @@
+{
+ "ext_s": 0.65,
+ "nodes": 322,
+ "edges": 2170,
+ "rel_edges": 460,
+ "lv": 0.014,
+ "comms": [
+  {
+   "size": 65,
+   "stage": 7,
+   "share": 0.51,
+   "top": [
+    "Work (physics)",
+    "Hidden state",
+    "Agent",
+    "Token",
+    "Language model",
+    "Environment"
+   ]
+  },
+  {
+   "size": 63,
+   "stage": 1,
+   "share": 0.4,
+   "top": [
+    "Shape",
+    "Vector",
+    "Matrix",
+    "Attention",
+    "Scale (quantisation)",
+    "Variance and standard deviation"
+   ]
+  },
+  {
+   "size": 57,
+   "stage": 2,
+   "share": 0.44,
+   "top": [
+    "Loss",
+    "Expected value",
+    "Probability",
+    "Bit",
+    "Temperature",
+    "Cross-entropy"
+   ]
+  },
+  {
+   "size": 37,
+   "stage": 1,
+   "share": 0.41,
+   "top": [
+    "Weight",
+    "Layer",
+    "Neuron",
+    "Parameter",
+    "Slope",
+    "Epoch"
+   ]
+  },
+  {
+   "size": 34,
+   "stage": 5,
+   "share": 0.53,
+   "top": [
+    "Object detection",
+    "Filter (convolution)",
+    "Convolution",
+    "Convolutional network",
+    "Vision Transformer",
+    "Feature map"
+   ]
+  },
+  {
+   "size": 29,
+   "stage": 3,
+   "share": 0.83,
+   "top": [
+    "Mean average precision",
+    "Frontier",
+    "Breadth-first search",
+    "Depth-first search",
+    "Uniform-cost search",
+    "Heuristic"
+   ]
+  },
+  {
+   "size": 19,
+   "stage": 2,
+   "share": 0.53,
+   "top": [
+    "Kalman filter",
+    "Filtering",
+    "Bayes’ rule",
+    "Hidden Markov model",
+    "Inference",
+    "Bayesian network"
+   ]
+  },
+  {
+   "size": 9,
+   "stage": 5,
+   "share": 1.0,
+   "top": [
+    "Spectrogram",
+    "Vocoder",
+    "Mel spectrogram",
+    "Text-to-speech",
+    "Formant",
+    "Keyword spotting"
+   ]
+  },
+  {
+   "size": 5,
+   "stage": 8,
+   "share": 1.0,
+   "top": [
+    "PID controller",
+    "Feedback loop",
+    "Feedforward",
+    "Integral windup",
+    "Steady-state error"
+   ]
+  },
+  {
+   "size": 4,
+   "stage": 6,
+   "share": 1.0,
+   "top": [
+    "Diffusion model",
+    "Denoiser",
+    "Noise schedule",
+    "Forward process"
+   ]
+  }
+ ],
+ "purity": 0.522,
+ "multi_plain": 0.8,
+ "multi_graph": 1.0,
+ "multi_ends": 0.8666666666666667,
+ "examples": [
+  [
+   "Sample rate",
+   "Spectrogram",
+   "Mel spectrogram"
+  ],
+  [
+   "Residual connection",
+   "Transformer block",
+   "SwiGLU"
+  ],
+  [
+   "Gradient descent",
+   "Gradient",
+   "Chain rule"
+  ],
+  [
+   "Top-p",
+   "Temperature",
+   "Softmax"
+  ],
+  [
+   "Vision-language-action model",
+   "Sim-to-real gap",
+   "Software in the loop"
+  ],
+  [
+   "Chain rule",
+   "Computation graph",
+   "Autograd"
+  ],
+  [
+   "Underfitting",
+   "Overfitting",
+   "Linear regression"
+  ],
+  [
+   "Query, key, value",
+   "RoPE",
+   "Positional encoding"
+  ]
+ ],
+ "simple_plain": 0.95,
+ "simple_routed": 0.95,
+ "two_ent": 11,
+ "doc_rule_edges": 1678,
+ "seen": 302
+}

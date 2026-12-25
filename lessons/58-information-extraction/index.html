@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 58 · Information extraction · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="58-information-extraction" data-title="Lesson 58 · Information extraction">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-58-information-extraction.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-9">Stage 9 · Knowledge representation, ingestion and retrieval</a></li><li aria-current="page">Lesson 58</li></ol>
+  <h1>Information extraction and entity linking</h1>
+  <p class="lede">Turn text into facts. You will find the course’s terms in 72,705 words with a dictionary, decide which of three “bias” entries each mention means, test the threshold honestly, pull is-a facts from definitions, and see how one planted page becomes the only answer.</p>
+  <p class="lmeta">Stage 9 · Lesson 58 · about 45 minutes · needs Lessons 31 and 57</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-58-information-extraction.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why detect link"><span class="rt-n">1</span><div><a href="#why">Mentions and links</a><small>Sections 1–3 · why, finding mentions, which entry</small><span class="rt-c"></span></div></li><li data-secs="honest relations lab"><span class="rt-n">2</span><div><a href="#honest">Facts</a><small>Sections 4–6 · honest numbers, relations, the lab</small><span class="rt-c"></span></div></li><li data-secs="edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#edge">Run and secure it</a><small>Sections 7–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="58" data-stage="9" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why extract</a></li><li><a href="#detect">2 Finding mentions</a></li><li><a href="#link">3 Linking</a></li><li><a href="#honest">4 Honest numbers</a></li><li><a href="#relations">5 Relations</a></li><li><a href="#lab">6 Linking lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#security">8 Security corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · From text to facts</h2>
+
+  <p>Lesson 57 typed its triples by hand. Nobody does that for a library. <a href="../../glossary/#information-extraction">Information extraction</a> reads text and pulls out structured facts: which things it mentions (named entity recognition), which entry in your knowledge base each mention means (<a href="../../glossary/#entity-linking">entity linking</a>), and how the things relate (relation extraction). It is the step that turns the course’s 72,705 words into the graph Lesson 59 searches.</p>
+  <p>Think of an engineer reading old maintenance logs with a parts catalogue open: underline each part named, look up its catalogue number, note “motor 3 replaced after bearing noise”. Each step can go wrong, and the second is the hardest: “the filter” in one log is the fuel filter, in another the software one.</p>
+  <p>We measure it on the course itself, because the answers are known: the lesson pages already link 331 words to glossary entries, and for four tricky words we labelled every one of their 112 mentions by hand.</p>
+
+ </div>
+</section>
+<section class="band" id="detect">
+ <div class="wrap">
+  <h2>2 · Step 1: finding the mentions</h2>
+
+  <p>The simplest detector is a dictionary: every entry’s name and other names, with plurals, 1,631 in all. Search the text for them, <b>longest first</b>, so “gradient descent” is taken whole before “gradient” alone can match (shortest first, the course’s 12 mentions of gradient descent all come out as plain “gradient”). On Lessons 1 to 50 it found 4,767 mentions in 0.6 s and detected 92.7% of the links the lessons make themselves.</p>
+  <p>The misses teach the most: the lessons link “Pythagoras”, “RAG system”, “normal (Gaussian) distribution”, words that are not exactly a glossary name. People vary their words; a dictionary does not. Statistical detectors (named entity recognisers, SLP3 chapter 18) learn from labelled text to spot mentions by their shape and context instead, including names they have never seen. The open spaCy library (MIT licence) ships a small English model, also MIT, that tags 18 kinds of entity, such as people, organisations, dates and quantities. Its kinds are general, not ours, which is why a dictionary of your own terms is still the usual first step in a specialist domain.</p>
+
+ </div>
+</section>
+<section class="band plane" id="link">
+ <div class="wrap">
+  <h2>3 · Step 2: which bias is this?</h2>
+
+  <p>24 names in the dictionary point to more than one entry. “Bias” is the number a neuron adds (Lesson 2), the assumption built into a model (inductive bias, Lesson 36), or a sensor’s constant offset (Lesson 47). “Filter” is a convolution filter, a Kalman filter or an extended one. “Adapter” is LoRA or a vision projector. Of the 112 mentions we labelled, 18 fit no entry at all: “filter” meaning a coffee filter, “gain” meaning to get more.</p>
+  <p>Ways to choose, scored on the 112:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>method</th><th>right</th></tr></thead><tbody>
+   <tr><td>always the first</td><td class="num">51.8%</td></tr><tr><td>most common</td><td class="num">53.6%</td></tr><tr><td>nearest lesson</td><td class="num">73.2%</td></tr><tr><td>context, definition only</td><td class="num">67.0%</td></tr><tr><td>context</td><td class="num">75.9%</td></tr><tr><td>context, none below 0.1</td><td class="num">87.5%</td></tr><tr><td>longer name first, then context</td><td class="num">92.0%</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li><b>Always first or most common</b> ignore the text: about a coin toss.</li>
+   <li><b>Context:</b> compare the 600 characters around the mention with each candidate’s entry, as TF-IDF vectors (Lesson 52), and take the closest. With the definition alone, 67.0%; adding the entry’s physical-meaning line, 75.9%. More description gives the linker more to match.</li>
+   <li><b>None below a threshold:</b> if no candidate is similar enough, answer “none”, the NIL link. This caught most of the coffee filters: 87.5%.</li>
+   <li><b>Longer name first:</b> if the words just before are “Kalman” or “inductive”, the mention is part of a longer name: 92.0%.</li>
+  </ul>
+  <div class="stepper" id="elsteps"><h3>Worked example: linking one mention</h3><p>“Each neuron adds a bias to the weighted sum” (Lesson 19). Three entries are called bias. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through scoring the context of one mention against three candidate entries"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="honest">
+ <div class="wrap">
+  <h2>4 · A threshold chosen on the test is a thumb on the scale</h2>
+
+  <p>The threshold 0.1 was picked as the best of eight values on the same 112 mentions it was scored on: exactly the mistake Lesson 9 warned about. To check, split the mentions into two halves, choose the threshold on one, score on the other, and swap. The thresholds chosen were 0.1 and 0.06, and the scores on the unseen halves 89.3% and 91.1%, an average of 90.2%. Close to the 92.0%, so the result holds, but now we know rather than hope.</p>
+  <p>The remaining errors are worth reading. Seven of the neuron’s 24 “bias” mentions, in Lessons 19 to 27, were linked to <i>sensor</i> bias or to none: the course explains neurons with drone examples, take-off charge and wind, so the context looks like a sensor lesson. A linker learns the habits of the text it reads, including your own.</p>
+
+ </div>
+</section>
+<section class="band plane" id="relations">
+ <div class="wrap">
+  <h2>5 · Step 3: relations between things</h2>
+
+  <p>With entities linked, relation extraction finds the facts between them. The oldest method is patterns, first written for “X such as Y” and “Y is a kind of X” (Hearst patterns). Our glossary is friendly text: each definition opens “A … that …”, so one pattern pulls an is-a fact from 160 of 322 definitions: adam is an optimiser, a decision tree is a model, a spectrogram is a picture. In a random 30 we read by hand, 20 named the right kind cleanly, 6 had the right word plus extras (“number the model learns”), and 4 were vague or wrong (“three roles”, “family”).</p>
+  <p>Running prose is harder. The same kind of pattern over the lessons’ own sentences found only 9 facts, and most are nonsense out of context: “a model is a set”, “a fix is a shape”, “an output is a picture”. Real relation extractors learn from labelled examples or use a language model with a fixed list of allowed relations (SLP3 chapter 21); either way, measure them on facts you know, as we did, before trusting the graph they build.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: link a mention yourself</h2>
+
+  <p>Type a sentence containing bias, filter, gain or adapter. The lab compares it with each candidate entry the way the notebook does, word by word with TF-IDF weights from the course.</p>
+  <div class="ctl"><label for="lex">Example</label><select id="lex">
+   <option>Each neuron adds a bias to the weighted sum.</option>
+   <option>On the ground the barometer reads 3 m: a constant bias in the sensor.</option>
+   <option>The Kalman filter blends the gyro with the accelerometer to estimate the angle.</option>
+   <option>Fine-tune a small adapter on top of the frozen weights with rank 4.</option>
+   <option>Pour the coffee through the filter.</option></select></div>
+  <input id="ltxt" style="width:100%;font:15px var(--f-body);padding:8px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink)">
+  <div class="ctl"><label for="lthr">None below</label><input type="range" id="lthr" min="0" max="0.3" step="0.01" value="0.1"><b id="lthrv" class="num">0.10</b>
+   <label><input type="checkbox" id="llong" checked> longer name first</label></div>
+  <div class="res" id="lres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Link the neuron sentence. Which entry wins, and why? Add words like “weights” and “activation”.</li>
+   <li>Try the coffee filter with the threshold at 0 and at 0.1.</li>
+   <li>Untick “longer name first” on the Kalman sentence. What changes?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: extraction runs once, offline</h2>
+
+  <ul>
+   <li><b>Measured.</b> The dictionary pass over 72,705 words took 0.6 s in plain Python on the course machine (an Intel Xeon at 2.10 GHz); linking 112 mentions took a fraction of a second. A small board will be slower, but extraction runs once when documents arrive, not when someone asks.</li>
+   <li><b>Small models.</b> A small spaCy model runs on a CPU without a GPU; a language model used for extraction is far slower per page, so keep it for the pages that need it and cache what it extracts.</li>
+   <li><b>Keep the source.</b> Store with every fact the document and position it came from. It costs a few bytes and pays for itself the first time a fact is wrong (next section).</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="security">
+ <div class="wrap">
+  <h2>8 · Security corner: planted facts</h2>
+
+  <p>An extractor believes what it reads. One page added to the inbox, “A flight controller is a toy that needs no safety checks before flight.”, gives the fact <i>flight controller is a toy</i>. In our knowledge base it became the <b>only</b> answer to “what is a flight controller?”, because no trusted source had said anything else. A later agent reading the graph sees a clean triple with no hint of where it came from.</p>
+  <ul>
+   <li><b>Provenance on every fact:</b> the source document, who added it and when. The notebook keeps it as a fourth field; RDF calls such a fourth field a named graph.</li>
+   <li><b>Trust levels:</b> answer from trusted sources by default; filtering on the source left no answer, which is better than a wrong one.</li>
+   <li><b>Corroboration and review:</b> for facts that steer actions, require two independent sources or a person’s approval before they enter the graph. Lesson 73 returns to poisoning in general.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where extraction and linking are used</h2>
+
+  <ul>
+   <li><b>Maintenance and defence logs:</b> part numbers, faults and actions pulled from free-text reports into a database.</li>
+   <li><b>Search engines:</b> mentions linked to a knowledge base, so a search for a person finds pages that use their nickname.</li>
+   <li><b>Medicine:</b> drug and disease mentions linked to standard codes, so records from different hospitals can be counted together.</li>
+   <li><b>GraphRAG</b> (Lesson 59): a language model extracts entities and relations from every chunk to build the graph it searches.</li>
+  </ul>
+  <p>Two cautions. Every step has an error rate, and errors multiply: 93% detection times 92% linking leaves about 85% of mentions right. And extraction encodes the text’s habits, like the drone-flavoured neurons above; check it on your own documents.</p>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: a longest-first dictionary matcher, detection scored against the lessons’ own links, six ways to link 112 ambiguous mentions, an honest threshold, and is-a facts with their sources.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-58-information-extraction.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-58-information-extraction.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-58-information-extraction.ipynb"><code>lesson-58-information-extraction.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-58-information-extraction.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-58-information-extraction.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Now the pieces join. Lesson 59 builds a graph of the course from the glossary’s links and the mentions found here, finds its communities, answers questions that need two hops, and compares that with plain search, honestly. See where this lesson leads on the <a href="../../concept-map/#ie">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Jurafsky and Martin, <a href="https://web.stanford.edu/~jurafsky/slp3/"><i>Speech and Language Processing</i></a> (3rd edition draft): chapter 18, Sequence Labeling for Parts of Speech and Named Entities (the named-entity half); chapter 21, Information Extraction: Relations, Events, and Time (relations); chapter 24, Coreference Resolution and Entity Linking (the entity-linking sections).</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#information-extraction">information extraction</a> · <a href="../../glossary/#entity-linking">entity linking</a> · <a href="../../glossary/#named-entity-recognition">named entity recognition</a> · <a href="../../glossary/#provenance">provenance</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 58 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../57-ontologies/"><small>Before this</small><b>Lesson 57 · Ontologies and graph queries</b><span>Classes, relations and rules as triples.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 59 · Knowledge graphs and GraphRAG</b><span>Search that follows links, and summaries of whole topics.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 9, Lesson 58</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-58-information-extraction.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["Why search the dictionary longest name first?", ["Because longer names are always more important to the reader of the text", "So “gradient descent” is matched whole before “gradient” alone", "It is faster", "To find plurals"], 1, "Otherwise the longer name is split.", ["Importance is not the reason.", null, "Speed is not the reason.", "Plurals are added separately."]], ["What does a NIL link mean?", ["The mention is linked to the most common entry by default", "An error", "The mention was not found", "No entry in the knowledge base fits this mention"], 3, "Like “filter” in a coffee filter.", ["That is the opposite.", "It is a correct answer.", "It was found, then judged.", null]]], "q2": [["Adding each entry’s physical-meaning line raised context linking from 67.0% to 75.9%. Why?", ["Because the physical meanings were written by the people who also labelled the test", "It made the entries shorter", "More descriptive text gives the context more words to match", "Chance"], 2, "More words in common with the right context.", ["The labels are of the text, not the entries.", "It made them longer.", null, "Nearly 9 points on 112 mentions."]], ["The same is-a pattern worked on 160 definitions but gave nonsense on running prose. Why?", ["Definitions follow a fixed shape; prose does not", "Because the lessons contain fewer than ten real facts in total", "Prose is shorter", "A bug"], 0, "“A model is a set” is a sentence fragment out of context.", [null, "They hold many.", "It is longer.", "The pattern did what it says."]]], "final": [["What is entity linking?", ["Finding the sentences in a text that are about the very same subject", "Deciding which knowledge-base entry a mention refers to", "Drawing a graph", "Translating names"], 1, "Mention → entry, or none.", ["That is closer to topic segmentation.", null, "No.", "No."]], ["What share of the lessons’ own links did the dictionary detect?", ["50.0%", "100%", "92.7%", "75.0%"], 2, "Misses were wordings not in the glossary.", ["Far more.", "Some were missed.", null, "More."]], ["Which simple method scored about a coin toss on the 112 mentions?", ["Comparing the context with each entry using TF-IDF vectors", "Context with a threshold", "Longer name first", "Always choosing the first entry"], 3, "51.8%.", ["That reached 75.9%.", "87.5%.", "92.0%.", null]], ["Why split the mentions in two halves to test the threshold?", ["Choosing it on the test data flatters the score", "Because a threshold can only ever be applied to half of the data", "To make it faster", "Halves are easier to label"], 0, "Choose on one half, score on the other: 89.3% and 91.1%.", [null, "It applies to all.", "Not the reason.", "Not the reason."]], ["Why did neuron “bias” get linked to sensor bias?", ["Because the two kinds of bias are really just the same idea underneath, so either answer is right", "The dictionary was wrong", "The course explains neurons with drone examples, so the context looked like a sensor lesson", "Random"], 2, "A linker learns the habits of the text.", ["They are different entries with different meanings.", "The dictionary found the right word.", null, "It is systematic."]], ["What is a Hearst pattern?", ["A text pattern such as “X such as Y” that signals an is-a relation", "A neural network that has been trained to find the relations in text", "A graph layout", "A hash"], 0, "The oldest relation-extraction method.", [null, "Patterns are written by hand.", "No.", "No."]], ["A planted page says a flight controller is a toy. What protects the graph?", ["Extracting more facts from the same page so the wrong one is outvoted", "A bigger dictionary", "Longer names first", "Keeping each fact’s source and answering from trusted sources"], 3, "Provenance, trust levels and corroboration.", ["They would come from the same page.", "Unrelated.", "Unrelated.", null]], ["Detection is 93% and linking 92%. About how many mentions end up right?", ["93%", "85%", "92%", "99%"], 1, "Errors multiply: 0.93 × 0.92.", ["Linking loses some.", null, "Detection loses some.", "Lower, not higher."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const ES=[['The mention','“Each neuron adds a bias to the weighted sum.” Three entries are called bias.',''],
+ ['Candidates','bias (the number a neuron adds), inductive bias (a model’s built-in assumption), sensor bias (a constant sensor offset).','3 candidates'],
+ ['Context vector','Turn the words around the mention into a TF-IDF vector, and each entry’s name, definition and physical meaning into another.','cos(context, entry)'],
+ ['Scores','Neuron 0.107, inductive 0.083, sensor 0.133 for this one sentence: sensor wins, wrongly. “Adds” and “sum” appear in the sensor entry too.','argmax = sensor bias ✗'],
+ ['More context','The notebook uses 600 characters, not one sentence, and a “longer name first” rule. Still, 7 of the neuron biases in Lessons 19 to 27 went wrong: the drone examples look like a sensor lesson.','92.0% overall']];
+function drawE(st){let h='';const C=[['bias','neuron',0.107],['inductive-bias','inductive',0.083],['sensor-bias','sensor',0.133]];
+ h+=`<rect x="20" y="20" width="380" height="40" rx="8" style="fill:var(--card);stroke:var(--line2)"/><text x="210" y="45" text-anchor="middle" style="font:13px var(--f-body);fill:var(--ink)">Each neuron adds a <tspan style="font-weight:700;fill:var(--acc)">bias</tspan> to the weighted sum.</text>`;
+ if(st>=1)C.forEach(([id,l,s],i)=>{const y=110+i*60;h+=`<rect x="20" y="${y}" width="140" height="34" rx="17" style="fill:var(--card);stroke:var(--acc)"/><text x="90" y="${y+22}" text-anchor="middle" style="font:600 12px var(--f-mono);fill:var(--ink)">${l} bias</text>`;
+  if(st>=2)h+=`<line x1="210" y1="62" x2="160" y2="${y+17}" style="stroke:var(--line2)"/>`;
+  if(st>=3){const w=s*1400;h+=`<rect x="180" y="${y+6}" width="${w}" height="22" rx="4" style="fill:${i===2?'var(--hot)':'var(--acc)'};opacity:.7"/><text x="${186+w}" y="${y+22}" style="font:12px var(--f-mono);fill:var(--ink)">${s.toFixed(3)}${i===2?'  chosen ✗':''}${i===0?'  right':''}</text>`}});
+ return h}
+AM.stepper('elsteps',{steps:ES,draw:drawE});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);const K={"cand":{"bias":["bias","inductive-bias","sensor-bias"],"filter":["conv-filter","kalman-filter","extended-kalman-filter"],"gain":["information-gain","kalman-gain"],"adapter":["lora","projector"]},"ents":{"bias":{"name":"Bias","v":{"added":0.182,"after":0.102,"b":0.1388,"baseline":0.2644,"below":0.1422,"bias":0.2174,"down":0.1109,"high":0.182,"input":0.1664,"level":0.2375,"like":0.1064,"matrix":0.1713,"multiply":0.1943,"number":0.1042,"output":0.2988,"readings":0.1943,"score":0.1664,"shifts":0.2375,"sits":0.2174,"until":0.1458,"up":0.085,"warning":0.2823,"whatever":0.2268,"wx":0.3053,"y":0.2089,"zero":0.1619}},"inductive-bias":{"name":"Inductive bias","v":{"078":0.2614,"1":0.0632,"16":0.0957,"2":0.062,"anything":0.1253,"anywhere":0.1755,"assumptions":0.4427,"before":0.0758,"bias":0.1682,"cnn's":0.4427,"data":0.1128,"design":0.2614,"digits":0.1504,"idea":0.1128,"learns":0.1188,"makes":0.1075,"means":0.0979,"model's":0.1409,"nearby":0.2614,"pattern":0.1682,"pixels":0.1755,"points":0.1288,"same":0.0632,"together":0.1157,"training":0.1002,"vit":0.2614,"worth":0.1755}},"sensor-bias":{"name":"Sensor bias","v":{"0.05":0.303,"60":0.1585,"90":0.1917,"accelerometer":0.2518,"added":0.1733,"adds":0.1152,"after":0.0972,"bias":0.207,"biases":0.216,"drone's":0.1851,"error":0.1461,"every":0.0762,"grow":0.207,"height":0.199,"high":0.1733,"large":0.1152,"m":0.2684,"minute":0.216,"off":0.1152,"puts":0.2379,"reading":0.2186,"readings":0.1851,"s":0.1034,"sensor":0.2762,"small":0.0826,"steady":0.2518,"time":0.0843,"too":0.1103,"up":0.081}},"conv-filter":{"name":"Filter (convolution)","v":{"3":0.1407,"8":0.0919,"angles":0.2321,"cnn":0.2584,"convolution":0.393,"detectors":0.2584,"different":0.1265,"digit":0.1779,"edge":0.1018,"feature":0.2124,"filter":0.3457,"filters":0.2759,"first":0.0865,"grid":0.2042,"input":0.1627,"layer":0.15,"learned":0.2474,"map":0.1674,"one":0.0783,"several":0.1674,"slides":0.2984,"small":0.0848,"weights":0.1157}},"kalman-filter":{"name":"Kalman filter","v":{"0.10":0.2782,"accelerometer":0.241,"barometer":0.3078,"best":0.1265,"better":0.1398,"bias":0.1981,"drone's":0.1771,"estimate":0.1904,"filter":0.1904,"forward":0.1517,"gaussian":0.3078,"height":0.1904,"kalman":0.2572,"keeps":0.0969,"linear":0.1834,"m":0.1517,"measurement":0.2572,"method":0.1517,"model":0.1641,"models":0.1055,"noise":0.1608,"predicting":0.2067,"three":0.084,"times":0.0857,"uncertainty":0.3078}},"extended-kalman-filter":{"name":"Extended Kalman filter","v":{"around":0.155,"attitude":0.2843,"current":0.2024,"drone's":0.1809,"estimate":0.1945,"extended":0.3145,"filter":0.3294,"flight":0.1429,"kalman":0.445,"linear":0.1874,"model":0.099,"models":0.1078,"non":0.2843,"rotations":0.3145,"software":0.2628,"step":0.097,"uses":0.1262,"version":0.1643}},"information-gain":{"name":"Information gain","v":{"21.5":0.2864,"asking":0.2864,"bits":0.2039,"cuts":0.2864,"entropy":0.3197,"flight":0.1439,"gain":0.2128,"h":0.1823,"information":0.2228,"labels":0.2648,"lowers":0.2481,"minus":0.1823,"much":0.1063,"question":0.1439,"sides":0.2481,"size":0.1272,"two":0.0782,"uncertainty":0.3169,"weighted":0.2039,"wind":0.196}},"kalman-gain":{"name":"Kalman gain","v":{"0":0.0877,"0.8":0.1486,"1":0.1165,"4":0.0745,"against":0.1042,"current":0.1831,"estimate":0.3693,"gain":0.3234,"give":0.1115,"given":0.1486,"kalman":0.2378,"near":0.2374,"new":0.0955,"out":0.0842,"reading":0.2396,"trusts":0.4817,"variance":0.4354,"weight":0.1142,"worked":0.0997}},"lora":{"name":"LoRA","v":{"19":0.1437,"2":0.0592,"32's":0.1955,"adapter":0.2498,"answers":0.1165,"apart":0.1545,"b":0.1027,"back":0.0838,"beside":0.1607,"came":0.1437,"change":0.1549,"chosen":0.2088,"drone":0.0895,"exactly":0.0755,"fine":0.1231,"kept":0.1267,"learned":0.1106,"lesson":0.0592,"lora":0.2088,"low":0.1305,"maintenance":0.1848,"matrix":0.1267,"model":0.0787,"model's":0.1346,"numbers":0.0695,"off":0.1515,"original":0.1848,"product":0.1231,"r":0.1545,"small":0.0641,"switched":0.4229,"tables":0.2258,"trains":0.1545,"tuning":0.1607,"two":0.0616,"w":0.1305,"weight":0.1697,"weights":0.1482,"whose":0.1346,"x":0.1106,"y":0.1545}},"projector":{"name":"Projector","v":{"128":0.1681,"96":0.2908,"course's":0.3218,"features":0.4029,"language":0.1355,"layer":0.2474,"like":0.1013,"linear":0.1917,"maps":0.2519,"matrix":0.1632,"model's":0.1733,"numbers":0.0896,"one":0.0763,"picture":0.1389,"read":0.1261,"reader":0.216,"single":0.1355,"trainable":0.3218,"vectors":0.199,"vision":0.2262,"width":0.199,"word":0.1632}}},"idf":{"60":2.079,"078":4.219,"predicting":2.833,"whose":2.273,"filters":3.526,"non":3.813,"wx":3.813,"below":1.777,"edge":1.301,"models":1.446,"tuning":2.715,"y":2.609,"slides":3.813,"2":1.0,"flight":1.916,"anywhere":2.833,"detectors":3.303,"word":2.139,"question":1.916,"attitude":3.813,"language":1.777,"down":1.386,"readings":2.427,"given":2.204,"r":2.609,"measurement":3.526,"convolution":2.966,"much":1.416,"whatever":2.833,"steady":3.303,"multiply":2.427,"adds":1.511,"current":2.715,"switched":4.219,"width":2.609,"96":3.813,"numbers":1.174,"21.5":3.813,"trusts":4.219,"feature":2.715,"lowers":3.303,"beside":2.715,"until":1.821,"cuts":3.813,"90":2.514,"digit":2.273,"reader":2.833,"data":1.821,"0.05":2.347,"sensor":2.139,"error":1.916,"s":1.357,"m":2.079,"bits":2.715,"information":2.966,"19":2.427,"after":1.274,"estimate":2.609,"low":2.204,"0.10":3.813,"worth":2.833,"grow":2.715,"method":2.079,"biases":2.833,"digits":2.427,"design":4.219,"uses":1.693,"answers":1.968,"labels":3.526,"weights":1.478,"chosen":3.526,"nearby":4.219,"together":1.868,"makes":1.734,"three":1.151,"came":2.427,"1":1.02,"x":1.868,"h":2.427,"trains":2.609,"weight":1.693,"number":1.301,"out":1.248,"gain":2.833,"variance":3.813,"128":2.204,"software":3.526,"layer":1.916,"level":2.966,"before":1.223,"bias":2.715,"puts":3.12,"learns":1.916,"back":1.416,"idea":1.821,"times":1.174,"4":1.105,"training":1.616,"pattern":2.715,"single":1.777,"original":3.12,"fine":2.079,"vit":4.219,"minute":2.833,"asking":3.813,"weighted":2.715,"product":2.079,"cnn":3.303,"barometer":4.219,"extended":4.219,"around":2.079,"points":2.079,"tables":3.813,"grid":2.609,"8":1.174,"score":2.079,"worked":1.478,"drone":1.511,"gaussian":4.219,"rotations":4.219,"same":1.02,"every":1.0,"better":1.916,"too":1.446,"picture":1.821,"two":1.041,"uncertainty":4.219,"give":1.654,"like":1.329,"drone's":2.427,"size":1.693,"w":2.204,"0.8":2.204,"baseline":3.303,"wind":2.609,"change":1.545,"one":1.0,"maps":3.303,"kalman":3.526,"several":2.139,"minus":2.427,"high":2.273,"maintenance":3.12,"against":1.545,"assumptions":4.219,"matrix":2.139,"different":1.616,"anything":2.022,"lesson":1.0,"features":3.12,"up":1.062,"lora":3.526,"off":1.511,"height":2.609,"first":1.105,"32's":3.303,"0":1.301,"time":1.105,"accelerometer":3.303,"3":1.062,"map":2.139,"entropy":2.514,"sides":3.303,"added":2.273,"near":2.079,"vision":2.966,"output":2.204,"angles":2.966,"trainable":4.219,"learned":1.868,"forward":2.079,"best":1.734,"adapter":4.219,"input":2.079,"apart":2.609,"read":1.654,"zero":2.022,"exactly":1.274,"version":2.204,"small":1.083,"kept":2.139,"model's":2.273,"sits":2.715,"shifts":2.966,"new":1.416,"keeps":1.329,"noise":2.204,"course's":4.219,"means":1.58,"pixels":2.833,"16":1.545,"model":1.329,"step":1.301,"vectors":2.609,"large":1.511,"reading":1.693,"b":1.734,"warning":3.526,"cnn's":4.219,"filter":2.609,"linear":2.514}};
+const STOP=new Set("a an the of to and or in on at for by with from as is are was were be been it its this that these those which who what how why when where do does did can could would should will not no so than then there their they them we you your our i he she his her into about over under also just only very more most such each per via".split(" "));
+function toks(t){return (t.toLowerCase().replace(/’/g,"'").match(/[a-z0-9]+(?:[.'][a-z0-9]+)*/g)||[]).filter(w=>!STOP.has(w))}
+function vec(t){const c={};toks(t).forEach(w=>{if(w in K.idf)c[w]=(c[w]||0)+1});const v={};let n=0;for(const w in c){v[w]=(1+Math.log(c[w]))*K.idf[w];n+=v[w]**2}n=Math.sqrt(n)||1;for(const w in v)v[w]/=n;return v}
+function run(){const t=$('ltxt').value,lo=t.toLowerCase(),thr=+$('lthr').value;$('lthrv').textContent=thr.toFixed(2);let out='';
+ for(const w in K.cand){const re=new RegExp('(?<![a-z])'+w+'(?![a-z])','g');let m;while((m=re.exec(lo))){const before=lo.slice(Math.max(0,m.index-20),m.index);let pick=null,why='';
+   const v=vec(t),sc=K.cand[w].map(c=>{let s=0;for(const x in v)s+=v[x]*(K.ents[c].v[x]||0);return[c,s]});
+   if($('llong').checked){if(w==='filter'&&before.endsWith('extended kalman ')){pick='extended-kalman-filter';why='longer name'}else if(before.endsWith('kalman ')){pick=w==='filter'?'kalman-filter':'kalman-gain';why='longer name'}else if(w==='gain'&&before.endsWith('information ')){pick='information-gain';why='longer name'}else if(w==='bias'&&before.endsWith('inductive ')){pick='inductive-bias';why='longer name'}}
+   if(!pick){const b=sc.reduce((a,c)=>c[1]>a[1]?c:a);pick=b[1]>=thr?b[0]:null;why=pick?'closest context':'nothing close enough'}
+   out+=`<div><span>“${w}”</span><b>${pick?K.ents[pick].name:'none (NIL)'}</b> <small>${why} · ${sc.map(([c,s])=>K.ents[c].name+' '+s.toFixed(3)).join(', ')}</small></div>`}}
+ $('lres').innerHTML=out||'<div><span>Mentions</span><b>none of bias, filter, gain or adapter in the sentence</b></div>'}
+$('lex').oninput=()=>{$('ltxt').value=$('lex').value;run()};['ltxt','lthr','llong'].forEach(i=>$(i).oninput=run);$('ltxt').value=$('lex').value;run();
+
+}
+</script>
+</body>
+</html>

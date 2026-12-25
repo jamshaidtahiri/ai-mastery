@@ -1,0 +1,149 @@
+{
+ "L58": {
+  "always the first": 0.5178571428571429,
+  "most common": 0.5357142857142857,
+  "nearest lesson": 0.7321428571428571,
+  "context, definition only": 0.6696428571428571,
+  "context": 0.7589285714285714,
+  "context, none below 0.1": 0.875,
+  "longer name first, then context": 0.9196428571428571
+ },
+ "test": [
+  [
+   0.1,
+   0.8928571428571429
+  ],
+  [
+   0.06,
+   0.9107142857142857
+  ]
+ ],
+ "n_isa": 160,
+ "detect": 0.9274924471299094,
+ "ms": 573.270520000051,
+ "mentions": 4767,
+ "names": 1631,
+ "amb": 24,
+ "nil": 18,
+ "errs": [
+  [
+   1,
+   "bias",
+   "L19",
+   "bias",
+   "sensor-bias"
+  ],
+  [
+   2,
+   "bias",
+   "L19",
+   "bias",
+   "sensor-bias"
+  ],
+  [
+   3,
+   "bias",
+   "L19",
+   "bias",
+   null
+  ],
+  [
+   4,
+   "bias",
+   "L19",
+   "bias",
+   null
+  ],
+  [
+   7,
+   "bias",
+   "L20",
+   "bias",
+   null
+  ],
+  [
+   9,
+   "bias",
+   "L21",
+   "bias",
+   null
+  ],
+  [
+   11,
+   "bias",
+   "L27",
+   "bias",
+   null
+  ],
+  [
+   48,
+   "filter",
+   "L30",
+   null,
+   "conv-filter"
+  ],
+  [
+   87,
+   "gain",
+   "L47",
+   "kalman-gain",
+   null
+  ]
+ ],
+ "text_facts": [
+  [
+   "slope under your feet",
+   "isA",
+   "gradient",
+   "L04"
+  ],
+  [
+   "gradient",
+   "isA",
+   "best surprise",
+   "L08"
+  ],
+  [
+   "model",
+   "isA",
+   "set",
+   "L10"
+  ],
+  [
+   "goal",
+   "isA",
+   "list",
+   "L17"
+  ],
+  [
+   "evaluation function",
+   "isA",
+   "game version",
+   "L18"
+  ],
+  [
+   "check",
+   "isA",
+   "slow way",
+   "L20"
+  ],
+  [
+   "fix",
+   "isA",
+   "shape",
+   "L21"
+  ],
+  [
+   "output",
+   "isA",
+   "picture",
+   "L26"
+  ],
+  [
+   "dotted outline",
+   "isA",
+   "exact answer",
+   "L42"
+  ]
+ ]
+}

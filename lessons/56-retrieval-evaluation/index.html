@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 56 · Retrieval evaluation · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="56-retrieval-evaluation" data-title="Lesson 56 · Retrieval evaluation">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-56-retrieval-evaluation.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-9">Stage 9 · Knowledge representation, ingestion and retrieval</a></li><li aria-current="page">Lesson 56</li></ol>
+  <h1>Retrieval evaluation: recall@k, MRR, nDCG</h1>
+  <p class="lede">Find out how much a search score means. You will compute five metrics by hand, score the course’s three searches with all of them, put a confidence interval on a score from 60 questions, test whether two systems really differ, and catch a judgement that was wrong rather than the search.</p>
+  <p class="lmeta">Stage 9 · Lesson 56 · about 45 minutes · needs Lessons 9 and 54</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-56-retrieval-evaluation.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">10 sections</span></div><ol>
+<li data-secs="why metrics steps"><span class="rt-n">1</span><div><a href="#why">The metrics</a><small>Sections 1–3 · why, five metrics, a worked example</small><span class="rt-c"></span></div></li><li data-secs="table sure judging"><span class="rt-n">2</span><div><a href="#table">How sure?</a><small>Sections 4–6 · the table, intervals and tests, missing judgements</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 7–10, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="56" data-stage="9" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why measure</a></li><li><a href="#metrics">2 The metrics</a></li><li><a href="#steps">3 Worked example</a></li><li><a href="#table">4 Measured</a></li><li><a href="#sure">5 How sure?</a></li><li><a href="#judging">6 Missing judgements</a></li><li><a href="#lab">7 Metric lab</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#security">9 Security corner</a></li><li><a href="#meaning">10 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · A search you have not measured is a guess</h2>
+
+  <p>Every lesson of this stage has compared methods by a few percentage points on 60 questions: 82% against 73%, 95% against 90%. This lesson asks what those numbers mean, how sure we can be of them, and what they cannot see.</p>
+  <p>An evaluation needs three things: a fixed set of questions, a judgement of which pieces of text answer each one (the <a href="../../glossary/#relevance-judgement">relevance judgements</a>, often called qrels), and a metric that turns a ranked list into a score. Ours: 60 questions written by hand, and for each the exact words that answer it; a chunk counts as relevant (grade 2) if it holds at least half of those words. For graded metrics we also give grade 1 to the other chunks of the same lesson: on topic, but not the answer.</p>
+  <p>The same habit as Lesson 9’s test set applies: the questions are written before you tune anything, kept fixed, and never used to train or tune the thing being tested, or the score flatters you.</p>
+
+ </div>
+</section>
+<section class="band" id="metrics">
+ <div class="wrap">
+  <h2>2 · Five ways to score a ranked list</h2>
+
+  <ul>
+   <li><b>Found within k</b> (hit@k, also called success@k): did any of the top k hold the answer? Easy to read; the right metric when one good chunk is enough, as in RAG.</li>
+   <li><b><a href="../../glossary/#recall">Recall</a>@k:</b> what share of all the relevant chunks are in the top k? It matters when an answer is spread over several chunks.</li>
+   <li><b><a href="../../glossary/#precision">Precision</a>@k:</b> what share of the top k are relevant? With one relevant chunk per question, P@5 can never exceed 0.2, so read it with care.</li>
+   <li><b><a href="../../glossary/#mean-reciprocal-rank">MRR</a>:</b> 1 ÷ the rank of the first relevant chunk, averaged: rewards putting it first.</li>
+   <li><b><a href="../../glossary/#ndcg">nDCG</a>@k:</b> uses grades. Each result adds (2<sup>grade</sup> − 1) ÷ log₂(rank + 1), so high grades near the top count most (the discounted cumulative gain, DCG); divide by the best DCG possible for that question to get a number from 0 to 1.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="steps">
+ <div class="wrap">
+  <h2>3 · All five on one list</h2>
+
+  <div class="stepper" id="evsteps"><h3>Worked example: five metrics on one ranked list</h3><p>Five results with grades 1, 0, 2, 0, 1. The collection holds two chunks of grade 2 and three of grade 1. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through computing found-within-5, precision, recall, reciprocal rank and nDCG for one list"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>The same list scores 1 on found-within-5, 0.2 on precision, 0.5 on recall, 0.33 on reciprocal rank and 0.46 on nDCG. None is “the” score: each answers a different question about the list. Choose the one that matches how the results will be used, and say which you chose.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="table">
+ <div class="wrap">
+  <h2>4 · The course’s three searches, every metric</h2>
+
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>search</th><th>MRR</th><th>found first</th><th>found in 5</th><th>recall@10</th><th>P@5</th><th>nDCG@10</th></tr></thead><tbody>
+   <tr><td>BM25</td><td class="num">0.868</td><td class="num">82%</td><td class="num">95%</td><td class="num">95%</td><td class="num">0.19</td><td class="num">0.658</td></tr><tr><td>LSA, 128 numbers</td><td class="num">0.745</td><td class="num">62%</td><td class="num">90%</td><td class="num">95%</td><td class="num">0.18</td><td class="num">0.658</td></tr><tr><td>hybrid (RRF)</td><td class="num">0.824</td><td class="num">73%</td><td class="num">95%</td><td class="num">95%</td><td class="num">0.19</td><td class="num">0.665</td></tr>
+  </tbody></table></div>
+  <p>By MRR and found-first BM25 leads clearly. By recall@10 all three tie at 95%. By nDCG@10 LSA ties BM25 and the hybrid is a hair ahead. Why? nDCG also rewards grade-1 chunks, other parts of the right lesson, and LSA is good at finding chunks <i>about the same topic</i> even when it misses the one with the answer. So “which search is best?” has no single answer: for RAG, where one chunk with the answer must reach the model, found-first and MRR are the ones that matter; for browsing a topic, nDCG says something useful too.</p>
+
+ </div>
+</section>
+<section class="band plane" id="sure">
+ <div class="wrap">
+  <h2>5 · How sure is a score from 60 questions?</h2>
+
+  <p>Sixty questions are a sample. Ask another sixty and the scores would move. The <a href="../../glossary/#bootstrap">bootstrap</a> estimates how much: draw 60 questions at random from our 60, with repeats allowed, compute the score, and do it 10,000 times. The middle 95% of those scores is a 95% interval. For BM25’s MRR of 0.868 the interval runs from 0.789 to 0.938: about ±0.07. Any claim finer than that, from this set alone, is noise.</p>
+  <p>Comparing two systems is sharper when it is <b>paired</b>: both answer the same questions, so look at the difference question by question. BM25’s MRR beat the hybrid’s by 0.044. The bootstrap interval of that difference runs from 0.003 to 0.090, just above zero. A permutation test asks how often a difference this large would appear if the labels “BM25” and “hybrid” were swapped at random on each question: 4.6% of the time, so p = 0.046. And the whole difference rests on 14 questions where the two disagree (10 for BM25, 4 for the hybrid); on the other 46 they scored the same. Honest summary: BM25 probably is better here, but not by much, and a few more questions could change it.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="judging">
+ <div class="wrap">
+  <h2>6 · When the judgements are wrong, not the search</h2>
+
+  <p>Our question “the machine the course measured speeds on” is judged to have one answer: a sentence in Lesson 19 naming the course machine. BM25 puts that chunk at rank 34, a clear miss on paper. But 24 chunks in 22 lessons name the same machine, because every edge corner does, and the first of them is at rank 3. The search was right; the judgement was incomplete.</p>
+  <p>This is the commonest flaw in retrieval test sets, including big public ones, which is why ColBERTv2’s training used a cross-encoder to re-judge passages its labels missed. The standard fix is <b>pooling</b>: run several different systems, take the top results of each, and judge everything in the pool, so a relevant chunk that only one system finds still gets judged. When a score looks surprisingly bad, read the top results yourself before blaming the search.</p>
+  <p>Judging with a language model instead of a person is fast and increasingly common, but the judge has its own preferences (for longer answers, for its own phrasing). Check a sample of its judgements by hand, and keep it fixed while you compare systems; Lesson 84 returns to this.</p>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>7 · Try it: grade a ranked list</h2>
+
+  <p>Ten results. Click a result to cycle its grade: 0 (not relevant), 1 (on topic), 2 (the answer). Set how many relevant chunks exist in the whole collection.</p>
+  <div class="ctl"><label for="vg2">Grade-2 chunks in the collection</label><input type="number" id="vg2" min="0" max="10" value="1" style="width:4em">
+   <label for="vg1">Grade-1 chunks</label><input type="number" id="vg1" min="0" max="20" value="3" style="width:4em"></div>
+  <div id="vlist" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"></div>
+  <div class="res" id="vres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Put the only answer at rank 1, then rank 2, then rank 10. How do MRR and nDCG fall?</li>
+   <li>Leave the answer at rank 3 and add grade-1 results above it. Which metrics notice?</li>
+   <li>Make three answers exist but find only one. Which metric shows the two you missed?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: evaluation runs offline, so run it often</h2>
+
+  <ul>
+   <li><b>Cheap to rerun.</b> Scoring three systems on 60 questions with every metric, plus 10,000 bootstrap draws, takes a few seconds in NumPy on the course machine. Keep the question set and judgements in files next to the code and rerun them on every change of chunking, model or index, as Lesson 9 did for models.</li>
+   <li><b>The expensive part is people.</b> Writing and judging the 60 questions took far longer than any run. Spend that effort once, well, and reuse it; add new questions when users ask things your set does not cover.</li>
+   <li><b>No outside service needed:</b> on an air-gapped network the whole loop, questions, judgements, search and metrics, stays inside, and a language-model judge, if you use one, must run locally too.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>9 · Security corner: a test that cannot see attacks</h2>
+
+  <p>Our 60 questions measure whether search finds answers. None of them measures whether it can be pushed into finding the wrong thing. A system can score 95% and still rank Lesson 54’s planted chunk first. Three habits:</p>
+  <ul>
+   <li><b>Add attack questions to the set.</b> Plant documents in a copy of the index (instructions, near-duplicates of real answers with one fact changed) and score how often they reach the top five. Treat that as a number to drive down, with its own threshold.</li>
+   <li><b>Keep the test set out of reach.</b> If questions or judgements leak into tuning, or into a model’s training data, scores rise without the system getting better. Store them separately, and record which version of the set produced each score.</li>
+   <li><b>Measure who sees what.</b> For a system with access rules (Lesson 53), include questions asked by users who must not see the answer, and count any restricted chunk that reaches them as a failure, however relevant.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>10 · Where retrieval evaluation is used</h2>
+
+  <ul>
+   <li><b>Public benchmarks</b> such as MS MARCO, BEIR and LoTTE: the numbers in the papers of Lessons 52 to 55.</li>
+   <li><b>Before every change to a production search:</b> a fixed set of real user questions, scored offline before anything ships.</li>
+   <li><b>RAG systems:</b> retrieval scored separately from the final answer, so you know which half failed (Lesson 84 scores the answers).</li>
+  </ul>
+  <p>Two cautions. A number without its interval invites over-reading: report both. And a metric is only as good as the judgements behind it: read the top results for a sample of questions with your own eyes, every time.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: graded judgements, five metrics, the table for three searches, a bootstrap interval, a paired permutation test, and the question whose judgement was incomplete.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-56-retrieval-evaluation.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-56-retrieval-evaluation.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-56-retrieval-evaluation.ipynb"><code>lesson-56-retrieval-evaluation.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-56-retrieval-evaluation.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-56-retrieval-evaluation.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Search finds passages; it does not know that a motor is part of a drone or that a barometer is a sensor. Lesson 57 writes that kind of knowledge down as triples, queries it with patterns, lets rules infer new facts, and shows how one wrong rule makes every motor a drone. See where this lesson leads on the <a href="../../concept-map/#ireval">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Lin, Nogueira and Yates, <a href="https://arxiv.org/abs/2010.06467"><i>Pretrained Transformers for Text Ranking</i></a>, chapter 2, Setting the Stage: sections 2.3 to 2.6 on relevance, judgements, ranking metrics and test collections.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#relevance-judgement">relevance judgements</a> · <a href="../../glossary/#ndcg">nDCG</a> · <a href="../../glossary/#mean-reciprocal-rank">MRR</a> · <a href="../../glossary/#bootstrap">bootstrap</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 56 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../55-rewrite-rerank/"><small>Before this</small><b>Lesson 55 · Query rewriting and reranking</b><span>Looking again at the best few, carefully.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 57 · Ontologies and graph queries</b><span>Knowledge with structure: classes, relations and rules.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 9, Lesson 56</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-56-retrieval-evaluation.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["The answer is at rank 4. What is the reciprocal rank?", ["0.25", "4", "0.40", "1"], 0, "1 ÷ 4.", [null, "That is the rank itself.", "That would be rank 2.5.", "Only for rank 1."]], ["With one relevant chunk per question, what is the highest possible P@5?", ["1.0, when all five results are right", "0.5", "0.2", "5"], 2, "One right result out of five.", ["Only one can be right.", "That needs more relevant chunks.", null, "Precision is a share."]]], "q2": [["BM25’s MRR is 0.868 with a 95% interval of 0.789 to 0.938. What does that mean?", ["The true MRR is exactly 0.868 on any other set of questions you could ever ask", "It found 86.8% of answers", "It is wrong 5% of the time", "On other questions like these, its MRR would likely fall in that range"], 3, "The interval shows how much a different sample would move it.", ["Another sample would differ.", "That is a different measure.", "That is not what it says.", null]], ["Why compare two systems question by question?", ["Because the two systems must be run on different questions for it to be fair", "Both face the same questions, so the difference is measured more sharply", "It is faster", "It avoids metrics"], 1, "A paired test removes how hard each question is.", ["The same questions, on purpose.", null, "Not the reason.", "It still uses a metric."]]], "final": [["What are relevance judgements?", ["The scores a search engine gives to each chunk it returns", "For each question, which texts count as answering it", "User ratings of the website", "The questions themselves"], 1, "Often called qrels.", ["Those are being judged.", null, "No.", "They go with the questions."]], ["Which metric uses grades such as 0, 1 and 2?", ["Found within k", "Recall", "Precision", "nDCG"], 3, "Each result adds (2^grade − 1) ÷ log₂(rank + 1).", ["It is yes or no.", "Yes or no.", "Yes or no.", null]], ["Why did LSA tie BM25 on nDCG@10 but not on MRR?", ["nDCG also rewards chunks from the right lesson, which LSA finds well", "Because nDCG ignores where in the ranked list each of the results appears", "LSA cheats", "A bug"], 0, "Different metrics reward different things.", [null, "It discounts by rank.", "No.", "No."]], ["What does the bootstrap do?", ["It reruns the whole search with a different random seed each time it runs", "Adds questions", "Resamples the questions with repeats to see how much the score moves", "Removes outliers"], 2, "10,000 resamples of the 60 questions.", ["The search is fixed.", "No new questions.", null, "No."]], ["BM25 beat the hybrid with p = 0.046. What is the honest reading?", ["BM25 is far better than the hybrid on every kind of data you could try", "Probably better here, by a little, resting on 14 questions", "They are the same", "The test failed"], 1, "10 questions for BM25, 4 for the hybrid.", ["One small set cannot say that.", null, "Probably not the same.", "It ran."]], ["The judged answer was at rank 34, but rank 3 also named the machine. What went wrong?", ["The search engine was broken for that one question and its answer", "The question was too long", "The judgements were incomplete: other chunks also answer it", "The chunks were too short"], 2, "24 chunks name the course machine.", ["It found a right answer at 3.", "No.", null, "No."]], ["What is pooling?", ["Judging the top results of several systems so each one’s finds get judged", "Merging several different search systems together into one single hybrid system", "Averaging scores", "Sharing an index"], 0, "So a relevant chunk found by one system is still judged.", [null, "That is fusion.", "No.", "No."]], ["How can an evaluation miss a security problem?", ["By using too many questions for the people judging them to check", "By running offline", "By using nDCG", "None of its questions test planted or forbidden documents"], 3, "Add attack questions with their own threshold.", ["More would help.", "Offline is fine.", "Any metric can miss it.", null]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const VS=[['The list','Grades 1, 0, 2, 0, 1 at ranks 1 to 5. Two grade-2 and three grade-1 chunks exist in all.',''],
+ ['Found within 5','A grade-2 chunk is in the top five: yes.','hit@5 = 1'],
+ ['Precision and recall','One of five is grade 2: P@5 = 0.2. One of the two grade-2 chunks found: recall@5 = 0.5.','P@5 = 1 ÷ 5 · R@5 = 1 ÷ 2'],
+ ['Reciprocal rank','The first grade-2 chunk is at rank 3.','RR = 1 ÷ 3 = 0.33'],
+ ['nDCG','Gains 1, 0, 3, 0, 1 discounted by log₂(rank + 1): DCG = 1 + 1.5 + 0.39 = 2.89. The best order (2, 2, 1, 1, 1) gives 6.21.','nDCG = 2.89 ÷ 6.21 = 0.46']];
+const GR=[1,0,2,0,1];
+function drawV(st){let h='';const col=g=>g===2?'var(--ok)':g===1?'var(--acc)':'var(--line2)';
+ GR.forEach((g,i)=>{h+=`<rect x="30" y="${30+i*44}" width="200" height="34" rx="8" style="fill:${col(g)};opacity:${g?0.25:0.15};stroke:${col(g)}"/><text x="44" y="${52+i*44}" style="font:600 13px var(--f-body);fill:var(--ink)">rank ${i+1} · grade ${g}</text>`;
+  if(st>=4){const gain=(2**g-1)/Math.log2(i+2);h+=`<text x="250" y="${52+i*44}" style="font:12px var(--f-mono);fill:var(--mute)">${(2**g-1)} ÷ log₂(${i+2}) = ${gain.toFixed(2)}</text>`}});
+ if(st===3)h+=`<text x="250" y="${52+2*44}" style="font:600 13px var(--f-mono);fill:var(--ok)">← first answer</text>`;return h}
+AM.stepper('evsteps',{steps:VS,draw:drawV});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);const G=[0,0,2,0,1,0,0,0,0,0];
+function run(){const n2=Math.max(+$('vg2').value,G.filter(g=>g===2).length),n1=Math.max(+$('vg1').value,G.filter(g=>g===1).length);
+ $('vlist').innerHTML=G.map((g,i)=>`<button data-i="${i}" style="min-width:58px;padding:8px;border-radius:8px;border:1px solid var(--line2);background:${g===2?'color-mix(in srgb,var(--ok) 30%,transparent)':g===1?'color-mix(in srgb,var(--acc) 25%,transparent)':'transparent'};color:var(--ink)">${i+1}<br><small>grade ${g}</small></button>`).join('');
+ [...$('vlist').querySelectorAll('button')].forEach(b=>b.onclick=()=>{const i=+b.dataset.i;G[i]=(G[i]+1)%3;run()});
+ const first=G.findIndex(g=>g===2),rr=first<0?0:1/(first+1),p5=G.slice(0,5).filter(g=>g===2).length/5,r10=n2?G.filter(g=>g===2).length/n2:0;
+ const dcg=G.reduce((s,g,i)=>s+(2**g-1)/Math.log2(i+2),0),ideal=Array(n2).fill(2).concat(Array(n1).fill(1)).concat(Array(10).fill(0)).slice(0,10),idcg=ideal.reduce((s,g,i)=>s+(2**g-1)/Math.log2(i+2),0);
+ $('vres').innerHTML=`<div><span>Found within 5</span><b class="num">${G.slice(0,5).includes(2)?'yes':'no'}</b></div><div><span>Reciprocal rank</span><b class="num">${rr.toFixed(2)}</b></div><div><span>P@5</span><b class="num">${p5.toFixed(2)}</b></div><div><span>Recall@10</span><b class="num">${r10.toFixed(2)}</b></div><div><span>nDCG@10</span><b class="num">${idcg?(dcg/idcg).toFixed(2):'—'}</b></div>`}
+['vg2','vg1'].forEach(i=>$(i).oninput=run);run();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+ "levels": {
+  "C0": {
+   "n": 10,
+   "words": 1088
+  },
+  "C1": {
+   "n": 31,
+   "words": 3109
+  }
+ },
+ "rows": {
+  "SS: search, same budget as C0": {
+   "words": 957,
+   "stages": 3,
+   "entities": 41
+  },
+  "C0: top-level summaries": {
+   "words": 1088,
+   "stages": 8,
+   "entities": 49
+  },
+  "C1: lower-level summaries": {
+   "words": 3109,
+   "stages": 8,
+   "entities": 142
+  },
+  "TS: map over every chunk": {
+   "words": 72705,
+   "stages": 8,
+   "entities": 302
+  }
+ },
+ "answer": [
+  {
+   "theme": "Work (physics), Hidden state, Agent",
+   "weight": 65,
+   "stage": 7
+  },
+  {
+   "theme": "Shape, Vector, Matrix",
+   "weight": 63,
+   "stage": 1
+  },
+  {
+   "theme": "Loss, Expected value, Probability",
+   "weight": 57,
+   "stage": 2
+  },
+  {
+   "theme": "Weight, Layer, Neuron",
+   "weight": 37,
+   "stage": 1
+  },
+  {
+   "theme": "Object detection, Filter (convolution), Convolution",
+   "weight": 34,
+   "stage": 5
+  },
+  {
+   "theme": "Mean average precision, Frontier, Breadth-first search",
+   "weight": 29,
+   "stage": 3
+  },
+  {
+   "theme": "Kalman filter, Filtering, Bayes’ rule",
+   "weight": 19,
+   "stage": 2
+  },
+  {
+   "theme": "Spectrogram, Vocoder, Mel spectrogram",
+   "weight": 9,
+   "stage": 5
+  },
+  {
+   "theme": "PID controller, Feedback loop, Feedforward",
+   "weight": 5,
+   "stage": 8
+  },
+  {
+   "theme": "Diffusion model, Denoiser, Forward process",
+   "weight": 4,
+   "stage": 6
+  }
+ ],
+ "example": "Spectrogram: A picture of a sound: cut it into short overlapping windows, measure each window’s frequencies with the Fourier transform, and lay the windows side by side. Vocoder: The step that turns a spectrogram back into an audio wave. Mel spectrogram: A spectrogram whose frequencies are grouped into bands on the mel scale, which follows how people hear pitch, with the log of each band’s energy taken. Text-to-speech: Turning written text into spoken audio: normalise the text, convert words to phonemes, predict a spectrogram with an acoustic model, and make the wave with a vocoder. Formant: A resonance of the throat and mouth that makes harmonics near it louder.",
+ "corpus": 72705
+}

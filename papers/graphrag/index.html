@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper · GraphRAG · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="graphrag" data-title="Paper · GraphRAG">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=paper-graphrag.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-9">Stage 9 · Knowledge representation, ingestion and retrieval</a></li><li aria-current="page">Paper walk-through</li></ol>
+  <h1>From Local to Global: A Graph RAG Approach to Query-Focused Summarization (2024)</h1>
+  <p class="lede">Microsoft’s 2024 paper on answering questions about a whole collection: build a graph once, summarise its communities, and answer from the summaries with map-reduce. Read it section by section, then rebuild the pipeline on the course without a model and test it on one global question.</p>
+  <p class="lmeta">Stage 9 · Paper walk-through · about 25 minutes · read after Lesson 59</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#problem">Start reading</a><a class="am-btn" id="am-restart" hidden href="#problem">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-graphrag.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="problem"><span class="rt-n">1</span><div><a href="#problem">The paper’s question</a><small>Section 1 · the problem and how to read it</small><span class="rt-c"></span></div></li><li data-secs="method results"><span class="rt-n">2</span><div><a href="#method">The method and results</a><small>Sections 2–3 · the workflow, how it was judged</small><span class="rt-c"></span></div></li><li data-secs="reimpl quiz code"><span class="rt-n">3</span><div><a href="#reimpl">Our test</a><small>Section 4, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#problem">1 The problem</a></li><li><a href="#method">2 The method</a></li><li><a href="#results">3 Results</a></li><li><a href="#reimpl">4 Our re-implementation</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="problem">
+ <div class="wrap">
+  <h2>1 · The problem in 2024</h2>
+
+  <p>RAG answers a question from the few passages that search returns (<a href="../../lessons/59-knowledge-graphs/">Lesson 59</a> and Lessons 51 to 55). That works when the answer sits in a few places. It fails for what the authors call <b>global sensemaking</b> questions about a whole collection: “What are the main themes in this archive?”. No five passages contain the themes of a million words, and a model’s context cannot hold them all.</p>
+  <p>The paper, by Darren Edge, Ha Trinh, Newman Cheng and colleagues at Microsoft Research, proposes to read the whole collection once, ahead of time, into a knowledge graph, group the graph into communities, and summarise each community. A global question is then answered from the summaries, not the passages.</p>
+  <h3>How to read it</h3>
+  <p>Read the abstract and section 1, then section 3.1 for the workflow (its figure shows every step). Section 3.2 explains how the test questions were made and 3.3 the judging criteria; section 5 gives the results and section 6.1 the limits of the evaluation, which are worth reading closely.</p>
+
+ </div>
+</section>
+<section class="band" id="method">
+ <div class="wrap">
+  <h2>2 · Section 3.1: the workflow</h2>
+
+  <ol>
+   <li><b>Chunks.</b> The text is split into chunks of 600 tokens with 100 tokens of overlap.</li>
+   <li><b>Extraction.</b> A language model reads each chunk and lists the entities, the relationships between them, and claims, each with a short description (Lesson 58’s three steps, done by a model).</li>
+   <li><b>The graph.</b> Instances of the same entity or relation from many chunks are merged; their descriptions are summarised into one.</li>
+   <li><b>Communities.</b> The Leiden method splits the graph into a hierarchy: C0 is the root level with the fewest, biggest communities, down to C3 with the most, smallest ones.</li>
+   <li><b>Community summaries.</b> The model writes a report for each community from its entities, relations and claims, adding the most prominent edges first (those whose two ends have the most links) until the context is full.</li>
+   <li><b>Answering.</b> For a question, each community summary at the chosen level gives a partial answer with a helpfulness score from 0 to 100 (map); answers scoring 0 are dropped and the most helpful are combined into the final answer (reduce).</li>
+  </ol>
+  <p>Steps 1 to 5 happen once, when documents arrive; only step 6 runs per question.</p>
+
+ </div>
+</section>
+<section class="band plane" id="results">
+ <div class="wrap">
+  <h2>3 · Sections 4 and 5: how it was judged, and what it achieved</h2>
+
+  <ul>
+   <li><b>Data and questions.</b> Two collections in the million-token range: podcast transcripts and news articles. A model invented 125 global questions per collection, by imagining 5 users with 5 tasks each and 5 questions per task.</li>
+   <li><b>Judging.</b> A language model compared pairs of answers on comprehensiveness, diversity, empowerment and directness (directness as a control: it should favour short answers).</li>
+   <li><b>Against vector RAG</b> (“SS”, semantic search that fills the context with retrieved chunks), the graph approaches won on comprehensiveness 72–83% of the time on the podcasts and 72–80% on the news, and on diversity 75–82% and 62–71%.</li>
+   <li><b>Cost.</b> Against “TS”, the same map-reduce applied straight to the source texts, the root-level summaries (C0) needed about 2.6% (podcasts) and 2.3% (news) of the tokens per question: over 97% fewer, while keeping most of the gain over vector RAG. Indexing used gpt-4-turbo.</li>
+   <li><b>Limits the authors state:</b> only two collections, judged by a model, and fabrication (made-up content) was not measured.</li>
+  </ul>
+  <p>The open-source implementation is MIT-licensed, and its README warns that indexing “can be an expensive operation”. Its documentation says it was built and tested with OpenAI models, and that other models are supported through the LiteLLM library if they can return structured output to a JSON schema; it names Ollama only as a way to proxy model calls and warns of frequent malformed responses with such setups. So running it on an air-gapped network with an open-weight model is possible but untested ground: try it on a small collection first.</p>
+
+ </div>
+</section>
+<section class="band" id="reimpl">
+ <div class="wrap">
+  <h2>4 · Re-implemented on the course, without a model</h2>
+
+  <p>We cannot call a language model in this course’s notebooks, so the re-implementation keeps the structure and replaces each model call with something extractive. The graph is Lesson 59’s (glossary entities, curated and co-occurrence edges). Communities come from Louvain at two resolutions, standing in for two Leiden levels: C0 with 10 communities and C1 with 31. Each community’s “summary” is its five best-connected entities, each with the first sentence of its glossary definition. One of them:</p>
+  <blockquote><p>Spectrogram: A picture of a sound: cut it into short overlapping windows, measure each window’s frequencies with the Fourier transform, and lay the windows side by side. Vocoder: The step that turns a spectrogram back into an audio wave. Mel spectrogram: A spectrogram whose frequencies are grouped into bands on the mel scale, which follows how people hear pitch, with the log of each band’s energy taken. Text-to-speech: Turning written text into spoken audio: normalise the text, convert words to phonemes, predict a spectrogram with an acoustic model, and make the wave with a vocoder. Formant: A resonance of the throat and mouth that makes harmonics near it louder.</p></blockquote>
+  <p>The global question: “What are the main topics of this course?” The fair answer is the eight stages of Lessons 1 to 50. We measure what each approach would put in front of a model: how many words, how many of the eight stages it touches, and how many distinct entities.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>approach</th><th>words read</th><th>stages covered</th><th>entities</th></tr></thead><tbody>
+   <tr><td>SS: search, same budget as C0</td><td class="num">957</td><td class="num">3 of 8</td><td class="num">41</td></tr><tr><td>C0: top-level summaries</td><td class="num">1,088</td><td class="num">8 of 8</td><td class="num">49</td></tr><tr><td>C1: lower-level summaries</td><td class="num">3,109</td><td class="num">8 of 8</td><td class="num">142</td></tr><tr><td>TS: map over every chunk</td><td class="num">72,705</td><td class="num">8 of 8</td><td class="num">302</td></tr>
+  </tbody></table></div>
+  <p>Search, given the same word budget as the C0 summaries, returned chunks from three stages: words like “main” and “topics” pulled up the reinforcement-learning lessons. The C0 summaries touched all eight stages in 1,088 words, 1.5% of what reading every chunk costs. That is the paper’s central claim, reproduced at toy size: for a whole-collection question, a few summaries of the right groups beat many passages, at a small fraction of the cost of reading everything.</p>
+  <p>The reduce step, ranking the ten partial answers by community size, gives this “answer”:</p>
+  <ul><li>Work (physics), Hidden state, Agent (65 entities, mostly Stage 7)</li><li>Shape, Vector, Matrix (63 entities, mostly Stage 1)</li><li>Loss, Expected value, Probability (57 entities, mostly Stage 2)</li><li>Weight, Layer, Neuron (37 entities, mostly Stage 1)</li><li>Object detection, Filter (convolution), Convolution (34 entities, mostly Stage 5)</li><li>Mean average precision, Frontier, Breadth-first search (29 entities, mostly Stage 3)</li><li>Kalman filter, Filtering, Bayes’ rule (19 entities, mostly Stage 2)</li><li>Spectrogram, Vocoder, Mel spectrogram (9 entities, mostly Stage 5)</li><li>PID controller, Feedback loop, Feedforward (5 entities, mostly Stage 8)</li><li>Diffusion model, Denoiser, Forward process (4 entities, mostly Stage 6)</li></ul>
+  <p>Read it critically, as section 6.1 asks. It covers the course, but “Work (physics)” leads the largest theme only because the everyday word “work” matches that entry everywhere (a linking error from <a href="../../lessons/58-information-extraction/">Lesson 58</a> carried into the graph), and nothing here checks that a summary is faithful to the text. A real model writes better summaries, and can also invent things in them; measure both.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Paper quiz</h2>
+  <p>Eight questions across the whole walk-through. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Rebuild the pipeline at toy size: the course graph, communities at two levels, extractive summaries, a global question answered four ways, and map-reduce.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=paper-graphrag.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-graphrag.ipynb">Open in Colab</a></p>
+  <p class="small">This notebook uses NumPy and networkx, so it runs in the browser lab or anywhere else; it fetches the course text on first run. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-graphrag.ipynb"><code>paper-graphrag.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab paper-graphrag.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab paper-graphrag.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Back to Lesson 59, or on to the Stage 9 project. See where this walk-through leads on the <a href="../../concept-map/#kg">concept map</a>.</p>
+  <p class="small"><b>The paper itself:</b> Edge, Trinh, Cheng and others, <a href="https://arxiv.org/abs/2404.16130">From Local to Global: A Graph RAG Approach to Query-Focused Summarization</a> (arXiv 2404.16130). Free to read.</p>
+  <p class="small" id="keyterms"><b>Words from this walk-through:</b> <a href="../../glossary/#graphrag">GraphRAG</a> · <a href="../../glossary/#community-detection">community detection</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/59-knowledge-graphs/"><small>Back to the lesson</small><b>Lesson 59 · Knowledge graphs and GraphRAG</b><span>Back to the lesson this paper belongs to.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 9, paper walk-through</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=paper-graphrag.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["What is a global sensemaking question?", ["A question about a whole collection, such as its main themes", "A question whose answer is one exact fact in one passage of one single document", "A question in another language", "A question about maps"], 0, "Search cannot cover a million words in five passages.", [null, "That is a local question.", "No.", "No."]], ["In our test, why did search cover only 3 of 8 stages?", ["Because search was given far fewer words to read than the summaries were", "A bug", "The chunks were too long", "The question’s words matched a few lessons, not the course as a whole"], 3, "Similar word budgets: 957 against 1,088.", ["The budgets were similar.", "It did what search does.", "Not the reason.", null]]], "final": [["Which steps of GraphRAG run once, ahead of any question?", ["Only the final answers to the expected questions are computed in advance, once", "None", "Chunking, extraction, the graph, communities and their summaries", "Only chunking"], 2, "Only map-reduce runs per question.", ["Answers need the question.", "Five steps run once.", null, "More than that."]], ["What do C0 and C3 mean?", ["The cheapest and the most expensive language models the paper tried", "The root level of communities (fewest) and the lowest level (most)", "Chunk sizes", "Two datasets"], 1, "A Leiden hierarchy.", ["One model was used.", null, "Chunks were 600 tokens.", "Podcasts and news."]], ["How were the answers judged?", ["By the people who had written the podcasts and the news articles", "By recall@10", "By exact match", "By a language model comparing pairs of answers on set criteria"], 3, "Comprehensiveness, diversity, empowerment, directness.", ["No human panel.", "Not a retrieval metric.", "No reference answers.", null]], ["How many fewer tokens did C0 need per question than map-reduce over the texts?", ["Over 97% fewer", "About 10% fewer", "None", "Twice as many"], 0, "About 2.6% and 2.3% of TS’s tokens.", [null, "Far fewer.", "Far fewer.", "Fewer, not more."]], ["What does our re-implementation use instead of a language model?", ["A smaller open-weight language model that runs on the course machine’s CPU instead", "Nothing", "Extractive summaries: top entities with the first sentence of each definition", "Human summaries"], 2, "Structure kept, model calls replaced.", ["No model at all.", "Something extractive.", null, "No."]], ["Why does “Work (physics)” lead the biggest theme?", ["Because work is the single most important idea taught anywhere in the whole course", "The everyday word “work” matches that entry everywhere: a linking error", "Physics comes first", "Chance"], 1, "Extraction errors flow into the graph and its summaries.", ["It is not.", null, "No.", "It is systematic."]], ["Which limitation do the authors themselves state?", ["Fabrication in the answers was not measured", "That the method only works for collections written in English", "It needs no index", "It was tested on fifty collections"], 0, "Also: only two corpora.", [null, "Not stated.", "It needs a big index.", "Two."]], ["Our C0 summaries covered 8 of 8 stages in how much of the reading cost of every chunk?", ["About 50.0%", "About 25.0%", "100%", "About 1.5%"], 3, "1,088 of 72,705 words.", ["Far less.", "Far less.", "Far less.", null]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>

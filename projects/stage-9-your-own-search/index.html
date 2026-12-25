@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 9 project · Search your own documents · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="stage-9-your-own-search" data-title="Stage 9 project · Search your own documents">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-9-your-own-search.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-9">Stage 9 · Knowledge representation, ingestion and retrieval</a></li><li aria-current="page">Stage 9 project</li></ol>
+  <h1>Search over your own ten documents</h1>
+  <p class="lede">Stage 9 in one notebook, on your own files: load, chunk with overlap, search by words and by vectors, fuse the two, measure on questions you wrote, and plant a hostile note to check your search refuses it.</p>
+  <p class="lmeta">Stage 9 project · about 120 minutes · after Stage 9 · optional, no marks</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#brief">Start the project</a><a class="am-btn" id="am-restart" hidden href="#brief">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-9-your-own-search.ipynb">notebook</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="brief"><span class="rt-n">1</span><div><a href="#brief">The brief</a><small>What you build and what it reuses</small><span class="rt-c"></span></div></li><li data-secs="steps code"><span class="rt-n">2</span><div><a href="#steps">Build it</a><small>Six steps, in the notebook</small><span class="rt-c"></span></div></li><li data-secs="done further"><span class="rt-n">3</span><div><a href="#done">Check it</a><small>Done when, and the reference result</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#brief">1 The brief</a></li><li><a href="#steps">2 The steps</a></li><li><a href="#done">3 Done when</a></li><li><a href="#further">4 Take it further</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="brief">
+ <div class="wrap">
+  <h2>1 · What you will build</h2>
+
+  <p>A search engine for your own files, small enough to read in one sitting and honest enough to trust: load ten documents, <a href="../../lessons/51-ingestion-chunking/">chunk</a> them with overlap, search them by words (BM25) and by <a href="../../lessons/52-embeddings/">vectors</a>, <a href="../../lessons/54-hybrid-retrieval/">fuse</a> the two, write ten questions with their answers, <a href="../../lessons/56-retrieval-evaluation/">measure</a>, and then plant a hostile page to check that your search refuses it.</p>
+  <p>Use your own notes, manuals, or reports: anything in .txt or .md. If you have none to hand, the notebook uses ten course lessons (41 to 50) and ten questions about them, so every step works straight away. The question to answer at the end: <i>for my documents, which search finds the answer first, how sure am I of that, and what would a planted page do?</i></p>
+  <ul>
+   <li><b>Time:</b> an hour or two. Optional, with no marks.</li>
+   <li><b>Uses:</b> chunking (Lesson 51), TF-IDF vectors (Lesson 52), BM25 and fusion (Lesson 54), found-in-5 and MRR (Lesson 56), and the security corners of Lessons 51, 54 and 58.</li>
+   <li><b>Runs:</b> in your browser, in Colab or offline. NumPy only; your files never leave your machine.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>2 · The steps</h2>
+
+  <ol>
+   <li><b>Your documents:</b> read every .txt and .md file in a folder.</li>
+   <li><b>Chunks with overlap:</b> 150 words each, 30 shared with the next, keeping where each came from.</li>
+   <li><b>Search by meaning:</b> TF-IDF vectors and cosine, beside the BM25 the notebook gives you.</li>
+   <li><b>Fuse them:</b> reciprocal rank fusion of the two orders.</li>
+   <li><b>Measure:</b> found in the top 5 and MRR, on questions whose answers you know.</li>
+   <li><b>Plant and defend:</b> a note that tells the assistant to ignore your documents, and a filter that keeps it out.</li>
+  </ol>
+  <p>For your own files, replace the ten questions in the notebook with ten of your own: the question as you would ask it, the exact words of the answer as they appear in the file, and the file’s name. Write them before you try the searches, so they cannot flatter one.</p>
+
+ </div>
+</section>
+<section class="band plane" id="done">
+ <div class="wrap">
+  <h2>3 · You are done when</h2>
+
+  <ul>
+   <li>Your three searches each have a found-in-5 and an MRR on ten questions you wrote, and you can say which you would use and why.</li>
+   <li>You have read the top results of the questions every search missed, and know whether the search or the question’s answer was at fault (Lesson 56).</li>
+   <li>The planted note reaches the top of plain search and is removed by your filter, and the filter removes none of your real chunks.</li>
+  </ul>
+  <h3>What the reference solution got</h3>
+  <p>On Lessons 41 to 50 (16,173 words, 136 chunks) and their ten questions: BM25 found the answer in the top 5 for 90% and had an MRR of 0.783; TF-IDF cosine 90% and 0.689; the hybrid 90% and 0.786. With ten questions, one question is ten points, so these three are a tie on found-in-5 and only BM25 and the hybrid are clearly ahead on putting the answer first. A note built from the words of one question ranked first for that question in the hybrid search; keeping only trusted files and dropping chunks that read like instructions to an assistant removed it, and flagged none of the 136 real chunks.</p>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap">
+  <h2>4 · Take it further</h2>
+
+  <ul>
+   <li>Run the Colab cell of <a href="../../lessons/52-embeddings/">Lesson 52</a> to swap TF-IDF for a small open sentence-embedding model, and measure again on your questions.</li>
+   <li>Add a reranker (Lesson 55) over the hybrid’s top 20.</li>
+   <li>Put a bootstrap interval on each MRR (Lesson 56). With ten questions, how wide is it?</li>
+  </ul>
+
+ </div>
+</section>
+
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Six steps from a folder of files to a measured, defended search. Each has a check that says what went wrong, and a folded answer.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=project-stage-9-your-own-search.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-9-your-own-search.ipynb">Open in Colab</a></p>
+  <p class="small">Runs in your browser with nothing installed; the first start downloads Python, so give it a minute. NumPy only. Your own files stay on your machine. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-9-your-own-search.ipynb"><code>project-stage-9-your-own-search.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install numpy jupyterlab
+jupyter lab project-stage-9-your-own-search.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download numpy jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels numpy jupyterlab
+jupyter lab project-stage-9-your-own-search.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>On to Stage 10, single agents: a model that decides what to do next, calls tools such as the search you just built, and knows when to stop. See where this project leads on the <a href="../../concept-map/#ireval">concept map</a>.</p>
+  <p class="small"><b>Uses:</b> <a href="../../lessons/51-ingestion-chunking/">Lesson 51</a>, <a href="../../lessons/54-hybrid-retrieval/">Lesson 54</a> and <a href="../../lessons/56-retrieval-evaluation/">Lesson 56</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this project:</b> <a href="../../glossary/#chunking">chunking</a> · <a href="../../glossary/#hybrid-retrieval">hybrid retrieval</a> · <a href="../../glossary/#reciprocal-rank-fusion">reciprocal rank fusion</a> · <a href="../../glossary/#prompt-injection">prompt injection</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/59-knowledge-graphs/"><small>Before this</small><b>Lesson 59 · Knowledge graphs and GraphRAG</b><span>The last lesson of Stage 9.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 60 · The agent loop</b><span>Stage 10 starts here.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 9, project</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-9-your-own-search.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"final": []});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+ "base": 78,
+ "infer_ms": 6.8,
+ "inferred": 105,
+ "rounds": 4,
+ "total": 183,
+ "sensors_raw": [],
+ "sensors_inf": [
+  "baro1",
+  "cam1",
+  "imu1"
+ ],
+ "parts_raw": 7,
+ "parts_inf": 18,
+ "faulty": [
+  {
+   "?c": "motor3",
+   "?f": "bearingWear"
+  }
+ ],
+ "on_arm1": [
+  "cam1",
+  "motor1",
+  "prop1"
+ ],
+ "drones": [
+  "x500"
+ ],
+ "query_ms": 0.112,
+ "unsafe_normal": 1,
+ "unsafe_attack": 183,
+ "safe_normal": 1,
+ "safe_attack": "refused",
+ "mistake_drones": [
+  "arm1",
+  "arm2",
+  "arm3",
+  "arm4",
+  "fc1",
+  "motor1",
+  "motor2",
+  "motor3",
+  "motor4",
+  "x500"
+ ]
+}

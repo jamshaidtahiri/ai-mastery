@@ -1,0 +1,78 @@
+{
+ "BM25": {
+  "rr": 0.868,
+  "hit1": 0.817,
+  "hit5": 0.95,
+  "recall10": 0.95,
+  "p5": 0.19,
+  "ndcg10": 0.658
+ },
+ "LSA 128": {
+  "rr": 0.745,
+  "hit1": 0.617,
+  "hit5": 0.9,
+  "recall10": 0.95,
+  "p5": 0.18,
+  "ndcg10": 0.658
+ },
+ "hybrid (RRF)": {
+  "rr": 0.824,
+  "hit1": 0.733,
+  "hit5": 0.95,
+  "recall10": 0.95,
+  "p5": 0.19,
+  "ndcg10": 0.665
+ },
+ "mrr_diff": 0.044,
+ "mrr_diff_ci": [
+  0.003,
+  0.09
+ ],
+ "perm_p": 0.046,
+ "n_differ": 14,
+ "bm25_better": 10,
+ "hybrid_better": 4,
+ "bm25_mrr_ci": [
+  0.789,
+  0.938
+ ],
+ "machine": {
+  "q": "the machine the course measured speeds on",
+  "judged_rank": 34,
+  "chunks_naming_machine": 24,
+  "first_naming_rank": 3,
+  "lessons": [
+   "L19",
+   "L20",
+   "L21",
+   "L22",
+   "L23",
+   "L24",
+   "L25",
+   "L26",
+   "L27",
+   "L28",
+   "L29",
+   "L30",
+   "L31",
+   "L32",
+   "L35",
+   "L39",
+   "L45",
+   "L46",
+   "L47",
+   "L48",
+   "L49",
+   "L50"
+  ]
+ },
+ "example": {
+  "q": "how well does a flashlight point at its target",
+  "rr": 1.0,
+  "hit1": 1.0,
+  "hit5": 1.0,
+  "recall10": 1.0,
+  "p5": 0.2,
+  "ndcg10": 0.458
+ }
+}
