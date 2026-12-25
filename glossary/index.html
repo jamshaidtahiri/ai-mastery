@@ -936,6 +936,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#fog">Lesson 4 · 1 Downhill in fog</a></p>
  <div class="rel"><a class="chip" href="#gradient">Gradient</a> <a class="chip" href="#learning-rate">Learning rate</a> <a class="chip" href="#loss">Loss</a></div>
 </article>
+<article class="term" id="group-advantage" data-text="group advantage group-relative advantage an answer’s reward compared with the other answers to the same question: (reward − group average) ÷ group standard deviation. zero for every answer when the whole group scored the same. two right answers in eight give right answers +1.73 and wrong ones −0.58.">
+ <h2><a href="#group-advantage">Group advantage</a></h2>
+ <p class="also">Also called: group-relative advantage</p>
+ <p>An answer’s reward compared with the other answers to the same question: (reward − group average) ÷ group standard deviation. Zero for every answer when the whole group scored the same.</p>
+ <p class="phys"><b>What it means in the real world:</b> Two right answers in eight give right answers +1.73 and wrong ones −0.58.</p>
+ <p class="meta">First seen in <a href="../lessons/43-reasoning-models/#grpo">Lesson 43 · 3 GRPO</a></p>
+ <div class="rel"><a class="chip" href="#grpo">GRPO</a> <a class="chip" href="#advantage">Advantage</a></div>
+</article>
 <article class="term" id="grouped-query-attention" data-text="grouped-query attention gqa attention in which several query heads share one key head and one value head, which cuts the keys and values that must be stored while generating. qwen3-0.6b: 16 query heads share 8 key-value heads, so it keeps 112 kib per token instead of 224 kib.">
  <h2><a href="#grouped-query-attention">Grouped-query attention</a></h2>
  <p class="also">Also called: GQA</p>
@@ -943,6 +951,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Qwen3-0.6B: 16 query heads share 8 key-value heads, so it keeps 112 KiB per token instead of 224 KiB.</p>
  <p class="meta">First seen in <a href="../lessons/31-transformer/#now">Lesson 31 · 6 Then and now</a></p>
  <div class="rel"><a class="chip" href="#multi-head-attention">Multi-head attention</a> <a class="chip" href="#transformer-block">Transformer block</a></div>
+</article>
+<article class="term" id="grpo" data-text="grpo group relative policy optimization a ppo variant with no critic: the model writes a group of answers to each question, and each answer’s advantage is its reward minus the group average, divided by the group standard deviation; a kl term to the starting model is added to the loss. with only a right-or-wrong check, grpo lifted a small multiplication model from 42.5% to about 63% in 1,000 steps.">
+ <h2><a href="#grpo">GRPO</a></h2>
+ <p class="also">Also called: Group Relative Policy Optimization</p>
+ <p>A PPO variant with no critic: the model writes a group of answers to each question, and each answer’s advantage is its reward minus the group average, divided by the group standard deviation; a KL term to the starting model is added to the loss.</p>
+ <p class="phys"><b>What it means in the real world:</b> With only a right-or-wrong check, GRPO lifted a small multiplication model from 42.5% to about 63% in 1,000 steps.</p>
+ <p class="meta">First seen in <a href="../lessons/43-reasoning-models/#grpo">Lesson 43 · 3 GRPO</a></p>
+ <div class="rel"><a class="chip" href="#ppo">PPO</a> <a class="chip" href="#group-advantage">Group advantage</a> <a class="chip" href="#reasoning-model">Reasoning model</a></div>
 </article>
 <article class="term" id="hallucination" data-text="hallucination confabulation a model output that sounds right but is not supported by the input, such as text read from a picture that has none. shown a picture of pure noise, the course’s noise-trained reader writes labels such as arm-0356.">
  <h2><a href="#hallucination">Hallucination</a></h2>
@@ -1095,6 +1111,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> How badly one set of chances stands in for another: used to keep a fine-tuned model close to its original and to distil a big model into a small one.</p>
  <p class="meta">First seen in <a href="../lessons/06-information/#kl">Lesson 6 · 7 KL divergence</a></p>
  <div class="rel"><a class="chip" href="#cross-entropy">Cross-entropy</a> <a class="chip" href="#entropy">Entropy</a></div>
+</article>
+<article class="term" id="knowledge-distillation" data-text="knowledge distillation distillation, teacher-student training training a smaller student model to imitate a larger or stronger teacher, so that it keeps much of the teacher’s skill at a fraction of the cost. how large open reasoning models pass their skill to small models for devices.">
+ <h2><a href="#knowledge-distillation">Knowledge distillation</a></h2>
+ <p class="also">Also called: distillation, teacher-student training</p>
+ <p>Training a smaller student model to imitate a larger or stronger teacher, so that it keeps much of the teacher’s skill at a fraction of the cost.</p>
+ <p class="phys"><b>What it means in the real world:</b> How large open reasoning models pass their skill to small models for devices.</p>
+ <p class="meta">First seen in <a href="../lessons/43-reasoning-models/#distill">Lesson 43 · 5 On-policy distillation</a></p>
+ <div class="rel"><a class="chip" href="#on-policy-distillation">On-policy distillation</a> <a class="chip" href="#kl-divergence">KL divergence</a></div>
 </article>
 <article class="term" id="label-smoothing" data-text="label smoothing smoothed targets training against a target that puts most of the probability on the right answer and spreads a little over all the others, which keeps a model from becoming overconfident. with smoothing 0.1 the right word gets 0.9 and the rest share 0.1; attention is all you need used it.">
  <h2><a href="#label-smoothing">Label smoothing</a></h2>
@@ -1400,6 +1424,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#neuron">Lesson 8 · 3 One neuron</a></p>
  <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#logistic-regression">Logistic regression</a></div>
 </article>
+<article class="term" id="on-policy-distillation" data-text="on-policy distillation gkd, generalized knowledge distillation distillation in which the student writes its own answers and the teacher grades every token of them, usually by the reverse kl divergence, so the student learns where its own mistakes lead it. from a 42.5% start it reached 93% on unseen multiplications in 1,000 steps, against about 63% for grpo.">
+ <h2><a href="#on-policy-distillation">On-policy distillation</a></h2>
+ <p class="also">Also called: GKD, generalized knowledge distillation</p>
+ <p>Distillation in which the student writes its own answers and the teacher grades every token of them, usually by the reverse KL divergence, so the student learns where its own mistakes lead it.</p>
+ <p class="phys"><b>What it means in the real world:</b> From a 42.5% start it reached 93% on unseen multiplications in 1,000 steps, against about 63% for GRPO.</p>
+ <p class="meta">First seen in <a href="../lessons/43-reasoning-models/#distill">Lesson 43 · 5 On-policy distillation</a></p>
+ <div class="rel"><a class="chip" href="#knowledge-distillation">Knowledge distillation</a> <a class="chip" href="#grpo">GRPO</a></div>
+</article>
 <article class="term" id="optimiser" data-text="optimiser optimizer the rule that turns the slopes into changes of the parameters, such as plain sgd (learning rate × slope) or adam (a step size for each parameter from running averages). sgd with learning rate 0.001 barely moved in 30 epochs; adam reached 97% at both of its usual settings.">
  <h2><a href="#optimiser">Optimiser</a></h2>
  <p class="also">Also called: optimizer</p>
@@ -1647,6 +1679,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A 128 × 128 change at rank 4 needs 1,024 numbers instead of 16,384.</p>
  <p class="meta">First seen in <a href="../lessons/34-lora/#lowrank">Lesson 34 · 2 Low rank</a></p>
  <div class="rel"><a class="chip" href="#lora">LoRA</a> <a class="chip" href="#matrix">Matrix</a></div>
+</article>
+<article class="term" id="reasoning-model" data-text="reasoning model thinking model, chain of thought a language model that writes out intermediate working before its final answer, usually trained with reinforcement learning on tasks whose answers a program can check. a 103,438-weight model got 23% of unseen multiplications right answering directly, and 100% once it wrote its working.">
+ <h2><a href="#reasoning-model">Reasoning model</a></h2>
+ <p class="also">Also called: thinking model, chain of thought</p>
+ <p>A language model that writes out intermediate working before its final answer, usually trained with reinforcement learning on tasks whose answers a program can check.</p>
+ <p class="phys"><b>What it means in the real world:</b> A 103,438-weight model got 23% of unseen multiplications right answering directly, and 100% once it wrote its working.</p>
+ <p class="meta">First seen in <a href="../lessons/43-reasoning-models/#why">Lesson 43 · 1 Models that write their working first</a></p>
+ <div class="rel"><a class="chip" href="#grpo">GRPO</a> <a class="chip" href="#on-policy-distillation">On-policy distillation</a></div>
 </article>
 <article class="term" id="recall" data-text="recall sensitivity, true positive rate, hit rate of all real positives, the share the model flagged: tp ÷ (tp + fn). the tester caught 19 of the 20 faulty boards: recall 0.95.">
  <h2><a href="#recall">Recall</a></h2>

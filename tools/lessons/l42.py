@@ -100,7 +100,7 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: aligning on a small
    <li><b>Measured, training:</b> 80 DPO steps of 16 pairs took about {T["dpo_b0.1"]["secs"]:.0f} s on the course machine’s processor. DPO keeps two copies of the model in memory, the one being trained and the frozen reference; for this 800,000-weight model that is no burden, for a 7-billion-weight model it is the main cost, which is why people store the reference’s log-chances once, in advance.</li>
    <li><b>Measured, deploying:</b> after DPO only one model ships, the same size as before and just as fast. No reward model goes on the device.</li>
    <li><b>Measured, best-of-n:</b> one reply of 100 characters took {T["sec_1_reply"]:.2f} s and 16 written side by side {T["sec_16_replies"]:.2f} s, about {T["sec_16_replies"] / T["sec_1_reply"]:.0f} times as long, plus scoring each one. On a board without a spare processor, best-of-16 is out of reach; a DPO-tuned model costs nothing extra.</li>
-   <li><b>On a small board</b> numbers will differ: measure there before choosing. In practice people align a larger open model on a desktop graphics card, often with LoRA (Lesson 36), and carry the result to the device quantised (Lesson 37).</li>
+   <li><b>On a small board</b> numbers will differ: measure there before choosing. In practice people align a larger open model on a desktop graphics card, often with LoRA (Lesson 34), and carry the result to the device quantised (Lesson 35).</li>
   </ul>
 '''))
 

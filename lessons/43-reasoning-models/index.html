@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 43 · GRPO and distillation · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="43-reasoning-models" data-title="Lesson 43 · GRPO and distillation">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-7">Stage 7 · Reinforcement learning</a></li><li aria-current="page">Lesson 43</li></ol>
+  <h1>Reasoning models: GRPO and distillation</h1>
+  <p class="lede">Why models that write their working generalise, and how they are trained: GRPO with a reward a program can check, and on-policy distillation from a stronger model. You will teach a tiny model two-digit multiplication all three ways and measure what each step of feedback is worth.</p>
+  <p class="lmeta">Stage 7 · Lesson 43 · about 50 minutes · needs Lessons 41 and 42</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-43-reasoning-models.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why work"><span class="rt-n">1</span><div><a href="#why">Why working helps</a><small>Sections 1–2 · reasoning models, and our multiplication test</small><span class="rt-c"></span></div></li><li data-secs="grpo ours distill"><span class="rt-n">2</span><div><a href="#grpo">GRPO and distillation</a><small>Sections 3–5 · the group advantage, our runs, a teacher at every token</small><span class="rt-c"></span></div></li><li data-secs="lab edge meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and size it</a><small>Sections 6–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="43" data-stage="7" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Thinking first</a></li><li><a href="#work">2 Why working helps</a></li><li><a href="#grpo">3 GRPO</a></li><li><a href="#ours">4 Our experiment</a></li><li><a href="#distill">5 Distillation</a></li><li><a href="#lab">6 Group lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Models that write their working first</h2>
+
+  <p>A <a href="../../glossary/#reasoning-model">reasoning model</a> writes out its working before it gives an answer, the way a student shows the steps of a long multiplication. Since 2024 the strongest open models of this kind have been trained with reinforcement learning on problems whose answers a program can check: a maths answer is right or wrong, code passes its tests or fails. No person has to judge each reply, so millions of tries are cheap.</p>
+  <p>DeepSeek’s R1 paper (2025) reports that reasoning can be encouraged through pure reinforcement learning, without people writing worked solutions, and that behaviours such as checking its own work emerged. The method underneath came from their earlier DeepSeekMath paper (2024): <a href="../../glossary/#grpo">GRPO</a>. This lesson builds both halves on a model small enough to train in a minute: why working helps, GRPO with a checkable reward, and <a href="../../glossary/#on-policy-distillation">on-policy distillation</a>, where a strong model teaches a small one.</p>
+
+ </div>
+</section>
+<section class="band" id="work">
+ <div class="wrap">
+  <h2>2 · Why writing the working helps</h2>
+
+  <p>Our task is two-digit multiplication, such as 23 × 45. There are 8,100 such problems; we hid 1,000 of them and never trained on them, so the test is on problems the model has never seen. Two ways to write the answer:</p>
+  <ul>
+   <li><b>Direct:</b> <code>23*45=1035</code>. The model must produce four digits in one go.</li>
+   <li><b>With working:</b> <code>23*45=115+0920=1035</code>, that is 23 × 5 = 115, then 23 × 40 = 920, then the sum. Every step is a small, familiar job.</li>
+  </ul>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>model and answer form</th><th>training</th><th>right on unseen problems</th></tr></thead><tbody>
+   <tr><td>103,438 weights, direct</td><td class="num">3,000 steps</td><td class="num">22.7%</td></tr>
+   <tr><td>800,014 weights, direct</td><td class="num">10,000 steps</td><td class="num">46.7%</td></tr>
+   <tr><td>103,438 weights, with working</td><td class="num">3,000 steps</td><td class="num">100.0%</td></tr>
+  </tbody></table></div>
+  <p>Answering directly, both models mostly memorised the problems they saw, and even the one eight times larger got fewer than half of the new ones right. Writing the working, the small model got every new problem right, because 23 × 5 and adding two numbers are jobs it had practised in every form. That is the reason reasoning models write before answering: the working turns one hard step into several easy ones. The price is length. Our answer grew from 5 tokens to 14, and so did the work of writing it.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="grpo">
+ <div class="wrap">
+  <h2>3 · GRPO: compare each try with its group</h2>
+
+  <p>PPO (Lesson 41) needs a critic to say how good a state usually is. For a language model, the critic is a second network as large as the model itself. <a href="../../glossary/#grpo">Group Relative Policy Optimization</a> drops it. For each question, the model writes a group of G answers; a program checks each; and each answer is scored against its own group:</p>
+  <p class="eq">advantage = ( reward − group average ) ÷ group standard deviation</p>
+  <p>Every token of an answer gets that answer’s advantage, and the update is PPO’s, with a KL term added straight into the loss to keep the model near where it started (Lesson 42’s leash). The group is the baseline: a right answer counts for a lot when most of its group was wrong, and for little when most was right. A class where the teacher marks each essay against the others written on the same day works the same way.</p>
+  <div class="stepper" id="grps"><h3>Worked example: one GRPO group</h3><p>Eight tries at one problem, the reward of each, and the advantage GRPO gives it. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of GRPO advantages: two right answers out of eight, mean 0.25, standard deviation 0.433, so right answers get +1.73 and wrong ones −0.58"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>One consequence matters in practice. If all G answers are right, or all are wrong, every advantage is zero and that question teaches nothing. GRPO learns only from questions the model sometimes gets right.</p>
+
+ </div>
+</section>
+<section class="band" id="ours">
+ <div class="wrap">
+  <h2>4 · Our experiment: three ways to improve the same start</h2>
+
+  <p>We started from the small model after only 400 steps of training on worked answers, when it got 42.5% of the unseen problems right. Then we trained it for 1,000 more steps of 128 answers each, three ways:</p>
+  <ul>
+   <li><b>GRPO:</b> 16 problems, 8 tries each. The reward is 1 if the final four digits are right, else 0. It is never shown a worked answer.</li>
+   <li><b>On-policy distillation:</b> the model writes its own answers and the 100% model from the table above grades every token (next section).</li>
+   <li><b>Worked answers:</b> ordinary fine-tuning on the correct working, for comparison. This needs a label for every step.</li>
+  </ul>
+  <svg viewBox="0 0 460 280" width="460" role="img" aria-label="Accuracy on unseen problems over 1,000 training steps from a 42.5% start: GRPO reaches about 63%, on-policy distillation 93%, fine-tuning on worked answers 91%"><line x1="60" x2="400" y1="220" y2="220" style="stroke:var(--line);stroke-width:1"/><text x="52" y="224" text-anchor="end" style="font:12px var(--f-mono);fill:var(--mute)">0%</text><line x1="60" x2="400" y1="125.0" y2="125.0" style="stroke:var(--line);stroke-width:1"/><text x="52" y="129.0" text-anchor="end" style="font:12px var(--f-mono);fill:var(--mute)">50%</text><line x1="60" x2="400" y1="30" y2="30" style="stroke:var(--line);stroke-width:1"/><text x="52" y="34" text-anchor="end" style="font:12px var(--f-mono);fill:var(--mute)">100%</text><text x="60.0" y="240" text-anchor="middle" style="font:12px var(--f-mono);fill:var(--mute)">0</text><text x="230.0" y="240" text-anchor="middle" style="font:12px var(--f-mono);fill:var(--mute)">500</text><text x="400.0" y="240" text-anchor="middle" style="font:12px var(--f-mono);fill:var(--mute)">1000</text><text x="230" y="262" text-anchor="middle" style="font:12px var(--f-body);fill:var(--mute)">training steps (128 answers each)</text><polyline points="60.0,139.2 77.0,122.7 94.0,118.0 111.0,113.0 128.0,120.6 145.0,110.9 162.0,109.8 179.0,105.4 196.0,103.9 213.0,105.2 230.0,100.3 247.0,101.2 264.0,96.9 281.0,122.3 298.0,102.8 315.0,102.2 332.0,104.1 349.0,99.5 366.0,133.4 383.0,107.7 400.0,103.0" style="fill:none;stroke:var(--hot);stroke-width:2;opacity:0.7"/><polyline points="60.0,139.2 77.0,123.5 94.0,116.8 111.0,109.0 128.0,108.7 145.0,111.7 162.0,104.9 179.0,106.8 196.0,105.2 213.0,110.2 230.0,103.9 247.0,106.0 264.0,100.1 281.0,99.7 298.0,106.0 315.0,110.0 332.0,103.1 349.0,102.0 366.0,98.4 383.0,96.1 400.0,95.9" style="fill:none;stroke:var(--hot);stroke-width:2;opacity:0.7"/><polyline points="60.0,139.2 77.0,126.7 94.0,117.0 111.0,112.8 128.0,112.3 145.0,109.2 162.0,117.2 179.0,108.3 196.0,110.4 213.0,108.7 230.0,103.9 247.0,125.6 264.0,111.9 281.0,106.9 298.0,104.5 315.0,103.0 332.0,102.4 349.0,99.7 366.0,98.8 383.0,96.1 400.0,99.7" style="fill:none;stroke:var(--hot);stroke-width:2;opacity:0.7"/><polyline points="60.0,139.2 77.0,99.2 94.0,88.3 111.0,86.1 128.0,82.6 145.0,76.2 162.0,72.0 179.0,71.0 196.0,68.4 213.0,64.8 230.0,61.7 247.0,58.7 264.0,58.5 281.0,56.8 298.0,53.4 315.0,53.0 332.0,51.9 349.0,48.4 366.0,47.5 383.0,46.0 400.0,43.9" style="fill:none;stroke:var(--ok);stroke-width:2;opacity:1"/><polyline points="60.0,139.2 77.0,90.6 94.0,80.5 111.0,76.7 128.0,68.4 145.0,64.2 162.0,61.2 179.0,65.0 196.0,59.4 213.0,55.6 230.0,57.5 247.0,54.7 264.0,53.2 281.0,54.5 298.0,52.6 315.0,50.7 332.0,51.3 349.0,48.4 366.0,47.5 383.0,46.9 400.0,46.5" style="fill:none;stroke:var(--acc);stroke-width:2;opacity:1"/><rect x="66" y="8" width="14" height="4" style="fill:var(--hot)"/><text x="84" y="14" style="font:12px var(--f-body);fill:var(--ink)">GRPO, 3 runs</text><rect x="196" y="8" width="14" height="4" style="fill:var(--ok)"/><text x="214" y="14" style="font:12px var(--f-body);fill:var(--ink)">on-policy distillation</text><rect x="326" y="8" width="14" height="4" style="fill:var(--acc)"/><text x="344" y="14" style="font:12px var(--f-body);fill:var(--ink)">worked answers</text></svg>
+  <p>GRPO, with nothing but a right-or-wrong check, lifted the model from 42.5% to 61.6%, 65.3%, 63.3% in three runs. On average only 66% of its groups held both right and wrong answers; the rest taught nothing. Distillation reached 92.7% and the worked answers 91.3%. The difference is how much each step says: GRPO learns one bit per answer of 14 tokens, the other two learn something at every token. GRPO’s strength is that it needs no worked solutions and no teacher, only a checker, which is why it is used where nobody can supply better answers than the model’s own.</p>
+  <p>A checkable reward can still be gamed. Ours looked only at the last four digits, so a model could learn to write any working and a right answer. Real recipes add rewards for the form of the answer, and people still read the working.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="distill">
+ <div class="wrap">
+  <h2>5 · On-policy distillation: a teacher grades every token</h2>
+
+  <p>Ordinary <a href="../../glossary/#knowledge-distillation">distillation</a> trains a small model to copy a large one’s answers. The catch, pointed out by Agarwal and colleagues at Google in 2023, is that the student is trained on the teacher’s answers but must then continue from its own, and its own early mistakes put it in places it never practised. <b>On-policy</b> distillation fixes this: the student writes the answer, and the teacher says, at every token, which tokens it would have chosen there. The student lowers the gap between its chances and the teacher’s, the KL divergence of Lesson 6, measured from the student’s side:</p>
+  <p class="eq">loss at a token = Σ<sub>t</sub> p<sub>student</sub>(t) · ln( p<sub>student</sub>(t) ÷ p<sub>teacher</sub>(t) )</p>
+  <p>Worked example. After <code>23*45=115+09</code> the student gives the next digit 3 a chance of 0.6 and 2 a chance of 0.4; the teacher gives 0.1 and 0.9. The loss is 0.6 × ln 6 + 0.4 × ln(0.4 ÷ 0.9) = 1.075 − 0.324 = 0.75 nats, and its gradient moves the student’s chance from 3 towards 2, right at the digit where it went wrong. A driving instructor beside you, correcting each turn as you take it, teaches more than one who only says at the end whether you arrived.</p>
+  <p>This is how a large open reasoning model’s skill is passed to small ones: the Qwen3 report describes using its flagship models to build its small models more cheaply, and the DeepSeek-R1 paper says its reasoning patterns improve smaller models.</p>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: when does a group teach anything?</h2>
+
+  <p>Pick how often the model gets a question right and how many tries make a group. The bar chart shows one group of tries and the advantage GRPO gives each; the curve shows, for every success rate, the share of groups that contain both a right and a wrong answer, and so teach something.</p>
+  <div class="ctl"><label for="gp">Chance of a right answer</label><input type="range" id="gp" min="0" max="1" step="0.01" value="0.25"><output id="gpo" class="num">0.25</output></div>
+  <div class="ctl"><label for="gg">Group size G</label><input type="range" id="gg" min="2" max="16" step="1" value="8"><output id="ggo" class="num">8</output></div>
+  <p class="btns"><button type="button" class="am-btn" id="gnew">Draw a new group</button></p>
+  <svg id="gbars" viewBox="0 0 440 170" width="440" role="img" aria-label="One group of tries: right or wrong, and the advantage of each"></svg>
+  <svg id="gcurve" viewBox="0 0 440 200" width="440" role="img" aria-label="Share of groups with both right and wrong answers, against the chance of a right answer"></svg>
+  <div class="res" id="gres" aria-live="polite"></div>
+  <ol class="try">
+   <li>At a chance of 0.05 and G = 8, how many groups in a hundred teach anything? What does G = 16 do?</li>
+   <li>Where on the curve does GRPO learn fastest? Why does learning slow down as the model gets good?</li>
+   <li>Draw a few groups with one right answer in eight. How large is that answer’s advantage?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: thinking costs tokens</h2>
+
+  <ul>
+   <li><b>Measured, answer time:</b> on one processor thread of the course machine, the small model wrote a direct answer in about 1.5 ms and an answer with working in about 4.5 ms, three times as long, for 14 tokens instead of 5 (repeated runs varied by up to half again, more inside a notebook). Large reasoning models write hundreds or thousands of tokens of working, and on a small board that, not the model’s size, is often what limits answer time.</li>
+   <li><b>Measured, size:</b> the student that solved every unseen problem has 103,438 weights, smaller than the direct model that managed 46.7%. Teaching a small model to work step by step beat making it larger.</li>
+   <li><b>Measured, training:</b> 1,000 GRPO steps took about 87 s on four threads, distillation 72 s. GRPO keeps two copies of the model (the one being trained and the frozen start, for the KL term) and needs no critic; distillation needs the teacher only during training.</li>
+   <li><b>On a small board</b> numbers will differ: measure answer time with the length of working your task needs. Distilling into a small model, then quantising it (Lesson 35), is the usual way to carry reasoning to a device.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where this is used</h2>
+
+  <ul>
+   <li><b>Maths and code:</b> rewards from answer checks and test suites, as in DeepSeekMath and R1.</li>
+   <li><b>Your own checkable tasks:</b> any task where a program can say right or wrong, such as a parser that must produce valid output, a planner whose plan a simulator can test, or a form that must pass validation.</li>
+   <li><b>Small models on devices:</b> distilled from a large reasoning model, then quantised.</li>
+  </ul>
+  <p>The notebook ends with the same GRPO recipe on a real open model, Qwen3-0.6B (Apache 2.0), using the open TRL library (Apache 2.0) and a small LoRA adapter (Lesson 34). It needs a graphics card, so run it in Colab. The course could not run it, because the model host is not reachable from the course machine, so it has no measured result here.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: direct answers against written working, then GRPO and on-policy distillation from the same start, and finally the same recipe for a real open model.</p>
+  <p class="nbacts"><a class="am-btn pri" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-43-reasoning-models.ipynb">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/jamshaidtahiri/ai-mastery/main/notebooks/lesson-43-reasoning-models.ipynb" download>Download the notebook</a></p>
+  <p class="small">The notebook trains with PyTorch, so run it in Colab or on your own computer, not the in-browser lab. Sections 1 to 4 take about three minutes on a laptop processor; section 6 needs a graphics card and is not run by the course. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-43-reasoning-models.ipynb"><code>lesson-43-reasoning-models.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install torch numpy matplotlib jupyterlab
+jupyter lab lesson-43-reasoning-models.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download torch numpy matplotlib jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels torch numpy matplotlib jupyterlab
+jupyter lab lesson-43-reasoning-models.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>So far one agent has learned alone. Lesson 44 puts several in the same world, where each one’s best move depends on what the others learn. See where this lesson leads on the <a href="../../concept-map/#reasoning">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> The paper: Shao and others, <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a> (2024), the section on Group Relative Policy Optimization. Then <a href="../../sources/#src-slp3">Jurafsky &amp; Martin, SLP3</a>, chapter 8, Post-training. For the background: DeepSeek-AI, <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1</a> (2025), and Agarwal and others, <a href="https://arxiv.org/abs/2306.13649">On-Policy Distillation of Language Models</a> (2023).</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#reasoning-model">reasoning model</a> · <a href="../../glossary/#grpo">GRPO</a> · <a href="../../glossary/#group-advantage">group advantage</a> · <a href="../../glossary/#on-policy-distillation">on-policy distillation</a> · <a href="../../glossary/#knowledge-distillation">distillation</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 43 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../42-rlhf-dpo/"><small>Before this</small><b>Lesson 42 · RLHF and DPO</b><span>Aligning a model with preferences.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 44 · Multi-agent reinforcement learning</b><span>When several learners share one world.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 7, Lesson 43</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"q1": [["Why did the small model get every unseen multiplication right once it wrote its working?", ["It had secretly seen the held-out problems at some point during its training run", "Working steps make the model itself larger, so that it can remember more problems", "Each step, like 23 × 5 or adding two numbers, is a small job it had practised", "The working gives the model extra time to look up each of the answers online"], 2, "The working breaks one hard, unfamiliar step into several familiar ones.", ["Those 1,000 problems were never trained on.", "The model is the same size either way.", null, "Everything here runs offline, with no look-up."]], ["What does writing the working cost?", ["A much larger model, with eight times the weights", "More tokens to write, so more time per answer", "A connection to a checking program while answering", "Nothing at all: answers come just as quickly"], 1, "14 tokens instead of 5: about three times the answer time here.", ["The small model did it.", null, "The checker is used only in training.", "It took about three times as long."]]], "q2": [["A group of eight tries has two right answers. With the population standard deviation, what advantage does a right answer get?", ["+1.73", "+0.75", "+0.25", "+8.00"], 0, "Mean 0.25, standard deviation 0.433, so (1 − 0.25) ÷ 0.433 = 1.73.", [null, "That forgets to divide by the spread.", "That is the group average.", "That multiplies by the group size."]], ["Why did GRPO improve more slowly than distillation in our runs?", ["It used a far smaller learning rate than the other two methods were given in training", "Its reward checker made mistakes on about half of the answers it was given to check", "It cannot run on an ordinary processor at all, only on a fast graphics card", "It learns one bit per answer, and only from groups with both right and wrong tries"], 3, "Distillation gets a signal at every token of every answer.", ["All three used Adam at 3e-4.", "The checker is exact.", "All runs were on the processor.", null]]], "final": [["What makes a task well suited to GRPO?", ["The model has no way to write any working", "There are many people available to rank pairs of replies", "The answers are always a single token long", "A program can check whether an answer is right"], 3, "A checkable reward makes millions of tries cheap.", ["Working usually helps.", "That is preference tuning, Lesson 42.", "Length does not matter.", null]], ["What does GRPO drop that PPO needs?", ["The KL term that keeps the model near its start", "The reward, which it replaces with the group’s answers", "The critic, using each group’s average as the baseline", "The policy itself, which it replaces with a table"], 2, "The critic is as big as the model; the group replaces it.", ["GRPO keeps a KL term in its loss.", "It still needs a reward.", null, "The policy is the model."]], ["In a group where all eight tries are wrong, what does GRPO learn from that question?", ["Nothing, because every advantage is zero", "The most it can learn from any question", "Only from the longest wrong answer it wrote", "That every token of the answer is wrong"], 0, "No difference within the group, no signal.", [null, "It learns the least there.", "Length is not used.", "With all rewards equal, the advantages are zero."]], ["Where does GRPO learn fastest, by the lab’s curve, for a group of eight?", ["When the model is almost always right", "In the middle, where most groups mix right and wrong", "When the model is almost always wrong", "At the same speed everywhere on the curve"], 1, "Mixed groups give signal; near 0 or 1 they rarely occur.", ["Almost every group is all right then.", null, "Almost every group is all wrong then.", "The curve is low at both ends."]], ["What does on-policy distillation fix?", ["The student has too many weights to fit on a device", "The teacher is too small to give useful grades to the student", "The reward checker is too slow for each training step", "The student is trained on the teacher’s answers but must continue from its own"], 3, "The student learns at the places its own mistakes lead it.", ["That is solved by distilling, not by doing it on-policy.", "The teacher is the stronger model.", "There is no checker in distillation.", null]], ["The student gives digits 3 and 2 chances of 0.6 and 0.4; the teacher 0.1 and 0.9. What does the reverse KL come to?", ["0.10 nats", "0.32 nats", "0.75 nats", "1.08 nats"], 2, "0.6 ln 6 + 0.4 ln(0.4/0.9) = 1.075 − 0.324.", ["That is the teacher’s chance of 3.", "That is only the second term, without its sign.", null, "That is only the first term."]], ["Why did direct answers do badly on unseen problems even with a model eight times larger?", ["Both models mostly memorised the problems they had seen", "The larger model was not trained for long enough to learn", "The unseen problems were harder than the ones it trained on", "Direct answers cannot be checked by a program"], 0, "Writing the working generalised; size alone did not.", [null, "It trained for 10,000 steps and fitted its training set.", "They were drawn at random from the same set.", "They can be checked just as well."]], ["What often limits a reasoning model’s answer time on a small board?", ["The size of the reward model", "The number of tokens of working it writes", "The teacher it was distilled from", "How many groups it was trained with"], 1, "Working costs tokens: our answers took about three times as long.", ["No reward model ships.", null, "The teacher stays behind.", "Training choices don’t change answer time."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const GS=[['The group','Eight tries at the same problem. A program checks each final answer.'],['Rewards','Two are right (1), six are wrong (0).'],
+ ['Average and spread','Average 0.25. Standard deviation √(0.25 × 0.75) = 0.433.'],['Advantages','Right: (1 − 0.25) ÷ 0.433 = +1.73. Wrong: (0 − 0.25) ÷ 0.433 = −0.58.'],
+ ['The update','Every token of a right answer is pushed up by +1.73; every token of a wrong one down by 0.58. The pushes add up to zero across the group.']];
+function drawGrp(st){const R=[1,0,0,1,0,0,0,0];let h='';const y0=170;R.forEach((r,i)=>{const x=40+i*45;const on=st>=1;
+  h+=`<rect x="${x}" y="40" width="34" height="34" rx="6" style="fill:${on?(r?'var(--ok)':'var(--bad)'):'var(--line)'};opacity:${on?0.8:0.4}"/><text x="${x+17}" y="62" text-anchor="middle" style="font:600 14px var(--f-mono);fill:var(--ink)">${st>=1?r:'?'}</text>`;
+  if(st>=3){const a=r?1.73:-0.58,hgt=a*40;h+=`<rect x="${x+5}" y="${a>0?y0-hgt:y0}" width="24" height="${Math.abs(hgt)}" style="fill:${r?'var(--ok)':'var(--bad)'}"/><text x="${x+17}" y="${a>0?y0-hgt-6:y0-a*40+16}" text-anchor="middle" style="font:12px var(--f-mono);fill:var(--ink)">${a>0?'+':''}${a.toFixed(2)}</text>`}});
+ h+=`<line x1="30" x2="400" y1="${y0}" y2="${y0}" style="stroke:var(--line2)"/>`;if(st>=2)h+=`<text x="210" y="24" text-anchor="middle" style="font:600 14px var(--f-body);fill:var(--ink)">average 0.25 · spread 0.433</text>`;return h}
+AM.stepper('grps',{steps:GS,draw:drawGrp});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);let seed=5;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}let grp=[];
+const mixed=(p,G)=>1-Math.pow(p,G)-Math.pow(1-p,G);
+function draw(){const p=+$('gp').value,G=+$('gg').value;$('gpo').textContent=p.toFixed(2);$('ggo').textContent=G;
+ const m=grp.reduce((a,b)=>a+b,0)/grp.length,sd=Math.sqrt(grp.reduce((a,b)=>a+(b-m)*(b-m),0)/grp.length);let h='';const w=Math.min(40,380/G),y0=110;
+ grp.forEach((r,i)=>{const x=30+i*(w+4),a=sd>0?(r-m)/sd:0,hh=Math.max(-60,Math.min(60,a*25));h+=`<rect x="${x}" y="8" width="${w}" height="22" rx="4" style="fill:${r?'var(--ok)':'var(--bad)'};opacity:.8"/><rect x="${x+w*0.2}" y="${hh>0?y0-hh:y0}" width="${w*0.6}" height="${Math.abs(hh)}" style="fill:${r?'var(--ok)':'var(--bad)'}"/><text x="${x+w/2}" y="${hh>=0?y0-hh-4:y0-hh+12}" text-anchor="middle" style="font:10px var(--f-mono);fill:var(--ink)">${a.toFixed(2)}</text>`});
+ h+=`<line x1="25" x2="420" y1="${y0}" y2="${y0}" style="stroke:var(--line2)"/><text x="30" y="${y0+50}" style="font:12px var(--f-body);fill:var(--mute)">${sd>0?'advantages: right answers up, wrong ones down':'every try alike: all advantages are 0, nothing learned'}</text>`;$('gbars').innerHTML=h;
+ let c='';const X=v=>40+v*380,Y=v=>170-v*150;for(const q of [0,0.5,1])c+=`<line x1="40" x2="420" y1="${Y(q)}" y2="${Y(q)}" style="stroke:var(--line)"/><text x="34" y="${Y(q)+4}" text-anchor="end" style="font:11px var(--f-mono);fill:var(--mute)">${q}</text>`;
+ let pts=[];for(let i=0;i<=100;i++){const v=i/100;pts.push(`${X(v).toFixed(1)},${Y(mixed(v,G)).toFixed(1)}`)}c+=`<polyline points="${pts.join(' ')}" style="fill:none;stroke:var(--acc);stroke-width:2"/><circle cx="${X(p)}" cy="${Y(mixed(p,G))}" r="5" style="fill:var(--hot)"/><text x="230" y="194" text-anchor="middle" style="font:12px var(--f-body);fill:var(--mute)">chance of a right answer</text>`;$('gcurve').innerHTML=c;
+ $('gres').innerHTML=`<div><span>Right answers in this group</span><b class="num">${grp.reduce((a,b)=>a+b,0)} of ${G}</b></div><div><span>Groups that teach something</span><b class="num">${(100*mixed(p,G)).toFixed(0)} in 100</b></div>`}
+function newg(){const p=+$('gp').value,G=+$('gg').value;grp=[];for(let i=0;i<G;i++)grp.push(rnd()<p?1:0);draw()}
+$('gnew').onclick=newg;$('gp').oninput=newg;$('gg').oninput=newg;newg();
+
+}
+</script>
+</body>
+</html>

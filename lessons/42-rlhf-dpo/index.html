@@ -131,7 +131,7 @@
    <li><b>Measured, training:</b> 80 DPO steps of 16 pairs took about 52 s on the course machine’s processor. DPO keeps two copies of the model in memory, the one being trained and the frozen reference; for this 800,000-weight model that is no burden, for a 7-billion-weight model it is the main cost, which is why people store the reference’s log-chances once, in advance.</li>
    <li><b>Measured, deploying:</b> after DPO only one model ships, the same size as before and just as fast. No reward model goes on the device.</li>
    <li><b>Measured, best-of-n:</b> one reply of 100 characters took 0.29 s and 16 written side by side 1.50 s, about 5 times as long, plus scoring each one. On a board without a spare processor, best-of-16 is out of reach; a DPO-tuned model costs nothing extra.</li>
-   <li><b>On a small board</b> numbers will differ: measure there before choosing. In practice people align a larger open model on a desktop graphics card, often with LoRA (Lesson 36), and carry the result to the device quantised (Lesson 37).</li>
+   <li><b>On a small board</b> numbers will differ: measure there before choosing. In practice people align a larger open model on a desktop graphics card, often with LoRA (Lesson 34), and carry the result to the device quantised (Lesson 35).</li>
   </ul>
 
  </div>
@@ -176,7 +176,7 @@ jupyter lab lesson-42-rlhf-dpo.ipynb</code></pre></details>
   <div class="am-pager">
    <a href="cheatsheet/"><small>Revise</small><b>Lesson 42 cheat sheet</b><span>Everything on one printable page.</span></a>
    <a href="../41-policy-gradients/"><small>Before this</small><b>Lesson 41 · Policy gradients, actor-critic and PPO</b><span>Learning the policy directly.</span></a>
-   <div aria-disabled="true"><small>Coming next</small><b>Lesson 43 · Reasoning models</b><span>GRPO with rewards a program can check, and distillation.</span></div>
+   <a href="../43-reasoning-models/"><small>Next lesson</small><b>Lesson 43 · Reasoning models</b><span>GRPO with rewards a program can check, and distillation.</span></a>
   </div>
  </div>
 </section>

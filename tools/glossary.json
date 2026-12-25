@@ -1613,6 +1613,21 @@
   ]
  },
  {
+  "id": "group-advantage",
+  "name": "Group advantage",
+  "also": "group-relative advantage",
+  "defn": "An answer’s reward compared with the other answers to the same question: (reward − group average) ÷ group standard deviation. Zero for every answer when the whole group scored the same.",
+  "phys": "Two right answers in eight give right answers +1.73 and wrong ones −0.58.",
+  "first": [
+   "../lessons/43-reasoning-models/#grpo",
+   "Lesson 43 · 3 GRPO"
+  ],
+  "rel": [
+   "grpo",
+   "advantage"
+  ]
+ },
+ {
   "id": "grouped-query-attention",
   "name": "Grouped-query attention",
   "also": "GQA",
@@ -1625,6 +1640,22 @@
   "rel": [
    "multi-head-attention",
    "transformer-block"
+  ]
+ },
+ {
+  "id": "grpo",
+  "name": "GRPO",
+  "also": "Group Relative Policy Optimization",
+  "defn": "A PPO variant with no critic: the model writes a group of answers to each question, and each answer’s advantage is its reward minus the group average, divided by the group standard deviation; a KL term to the starting model is added to the loss.",
+  "phys": "With only a right-or-wrong check, GRPO lifted a small multiplication model from 42.5% to about 63% in 1,000 steps.",
+  "first": [
+   "../lessons/43-reasoning-models/#grpo",
+   "Lesson 43 · 3 GRPO"
+  ],
+  "rel": [
+   "ppo",
+   "group-advantage",
+   "reasoning-model"
   ]
  },
  {
@@ -1897,6 +1928,21 @@
   "rel": [
    "cross-entropy",
    "entropy"
+  ]
+ },
+ {
+  "id": "knowledge-distillation",
+  "name": "Knowledge distillation",
+  "also": "distillation, teacher-student training",
+  "defn": "Training a smaller student model to imitate a larger or stronger teacher, so that it keeps much of the teacher’s skill at a fraction of the cost.",
+  "phys": "How large open reasoning models pass their skill to small models for devices.",
+  "first": [
+   "../lessons/43-reasoning-models/#distill",
+   "Lesson 43 · 5 On-policy distillation"
+  ],
+  "rel": [
+   "on-policy-distillation",
+   "kl-divergence"
   ]
  },
  {
@@ -2511,6 +2557,21 @@
   ]
  },
  {
+  "id": "on-policy-distillation",
+  "name": "On-policy distillation",
+  "also": "GKD, generalized knowledge distillation",
+  "defn": "Distillation in which the student writes its own answers and the teacher grades every token of them, usually by the reverse KL divergence, so the student learns where its own mistakes lead it.",
+  "phys": "From a 42.5% start it reached 93% on unseen multiplications in 1,000 steps, against about 63% for GRPO.",
+  "first": [
+   "../lessons/43-reasoning-models/#distill",
+   "Lesson 43 · 5 On-policy distillation"
+  ],
+  "rel": [
+   "knowledge-distillation",
+   "grpo"
+  ]
+ },
+ {
   "id": "optimiser",
   "name": "Optimiser",
   "also": "optimizer",
@@ -2959,6 +3020,21 @@
   "rel": [
    "distribution",
    "expected-value"
+  ]
+ },
+ {
+  "id": "reasoning-model",
+  "name": "Reasoning model",
+  "also": "thinking model, chain of thought",
+  "defn": "A language model that writes out intermediate working before its final answer, usually trained with reinforcement learning on tasks whose answers a program can check.",
+  "phys": "A 103,438-weight model got 23% of unseen multiplications right answering directly, and 100% once it wrote its working.",
+  "first": [
+   "../lessons/43-reasoning-models/#why",
+   "Lesson 43 · 1 Models that write their working first"
+  ],
+  "rel": [
+   "grpo",
+   "on-policy-distillation"
   ]
  },
  {
