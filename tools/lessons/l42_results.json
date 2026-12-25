@@ -1,0 +1,199 @@
+{
+ "reference": {
+  "mean": 0.16166666666666665,
+  "pos": 0.22666666666666666,
+  "neg": 0.09333333333333334,
+  "val": 1.3467026948928833
+ },
+ "dpo_b0.1": {
+  "mean": 1.37,
+  "pos": 0.7183333333333334,
+  "neg": 0.006666666666666667,
+  "val": 1.3985936641693115,
+  "kl": 5.44668181737264,
+  "acc_test": 0.6809815764427185,
+  "secs": 51.797691822052,
+  "steps": 80
+ },
+ "sft": {
+  "mean": 0.5,
+  "pos": 0.41333333333333333,
+  "neg": 0.051666666666666666,
+  "val": 1.357853651046753,
+  "kl": 0.7836510340372721,
+  "acc_test": 0.6073619723320007,
+  "secs": 36.06262731552124,
+  "steps": 80
+ },
+ "dpo_b0.5": {
+  "mean": 0.9483333333333334,
+  "pos": 0.6033333333333334,
+  "neg": 0.02,
+  "val": 1.3727607727050781,
+  "kl": 2.5810114542643228,
+  "acc_test": 0.6809815764427185,
+  "secs": 56.00874996185303,
+  "steps": 80
+ },
+ "dpo_b0.02": {
+  "mean": 1.62,
+  "pos": 0.8066666666666666,
+  "neg": 0.005,
+  "val": 1.4130185842514038,
+  "kl": 7.293691317240397,
+  "acc_test": 0.6625766754150391,
+  "secs": 60.0073983669281,
+  "steps": 80
+ },
+ "bestof4": {
+  "mean": 0.695,
+  "pos": 0.5833333333333334,
+  "neg": 0.013333333333333334
+ },
+ "bestof16": {
+  "mean": 1.2733333333333334,
+  "pos": 0.9233333333333333,
+  "neg": 0.0
+ },
+ "rm": {
+  "vocab": 895,
+  "acc_train": 0.996875,
+  "acc_test": 0.901840490797546,
+  "tie_test": 0.0,
+  "top": [
+   [
+    "good",
+    2.22
+   ],
+   [
+    "fair",
+    1.15
+   ],
+   [
+    "love",
+    1.01
+   ],
+   [
+    "grace",
+    0.98
+   ],
+   [
+    "sweet",
+    0.97
+   ],
+   [
+    "noble",
+    0.88
+   ],
+   [
+    "gentle",
+    0.55
+   ],
+   [
+    "joy",
+    0.46
+   ],
+   [
+    "peace",
+    0.45
+   ],
+   [
+    "friend",
+    0.42
+   ],
+   [
+    "hope",
+    0.31
+   ],
+   [
+    "she",
+    0.29
+   ]
+  ],
+  "bottom": [
+   [
+    "death",
+    -1.19
+   ],
+   [
+    "fear",
+    -0.96
+   ],
+   [
+    "dead",
+    -0.92
+   ],
+   [
+    "blood",
+    -0.63
+   ],
+   [
+    "grief",
+    -0.6
+   ],
+   [
+    "foul",
+    -0.46
+   ],
+   [
+    "traitor",
+    -0.44
+   ],
+   [
+    "die",
+    -0.41
+   ],
+   [
+    "poison",
+    -0.38
+   ],
+   [
+    "kill",
+    -0.32
+   ],
+   [
+    "villain",
+    -0.31
+   ],
+   [
+    "hate",
+    -0.31
+   ]
+  ],
+  "n_train": 640,
+  "n_test": 163
+ },
+ "samples": {
+  "reference": [
+   "My lord is tongue from the world is in my sovereign\nhence; we that should I have rent himself.\nI may",
+   "O Margaret, Warwick, look you to the \nWell.\n\nLUCIO:\nNone time, if, Warwick; no being tarrents you ch",
+   "How now, down, peerle is coming out.\n\nANGELO:\nO thou say not? my mother upon the work\nWhereon be as "
+  ],
+  "dpo_b0.1": [
+   "My lord good nurse?\n\nFirst Murderer:\nBeing dispatch'd me, good night; thou'rt, uncle! how quarrel,\nT",
+   "O Margaret, Warwick! look you to the \nWell.\n\nLUCIO:\nNone time, go, my lord; no last for I\nThan both.",
+   "How now, my lord, and gorgeous for the helm,\nBreak angely for my name in hope.\nLady Placerton.\n\nNurs"
+  ],
+  "dpo_b0.02": [
+   "My lord good nurse?\n\nFRIAR LAURENCE:\nBeing not for my good lord.\n\nLADY GREY:\nYou\nFortune, Master Yor",
+   "O Marcius! Say no more; I am Gold't, \nWe\nmtable the poir till you, my lord; beggar you\nIncertainty-b",
+   "How now, my lord, and go, good for the hand,\nBreak angely for my name, good good Montgomery.\nNother,"
+  ]
+ },
+ "seeds_b0.1": [
+  {
+   "mean": 1.4316666666666666,
+   "pos": 0.7366666666666667,
+   "neg": 0.01,
+   "val": 1.3974891901016235
+  },
+  {
+   "mean": 1.4116666666666666,
+   "pos": 0.7383333333333333,
+   "neg": 0.008333333333333333,
+   "val": 1.3965061902999878
+  }
+ ],
+ "sec_16_replies": 1.5034403800964355,
+ "sec_1_reply": 0.2877840995788574
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 42 · RLHF and DPO · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="42-rlhf-dpo" data-title="Lesson 42 · RLHF and DPO">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-7">Stage 7 · Reinforcement learning</a></li><li aria-current="page">Lesson 42</li></ol>
+  <h1>RLHF and DPO: aligning an LLM</h1>
+  <p class="lede">Teach a language model what people prefer from comparisons of two replies. You will work a reward model and a DPO update by hand, then make Lesson 32’s Shakespeare model kinder five ways and see what each costs in drift and compute.</p>
+  <p class="lmeta">Stage 7 · Lesson 42 · about 50 minutes · needs Lessons 32 and 41</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-42-rlhf-dpo.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why rm rl"><span class="rt-n">1</span><div><a href="#why">RLHF</a><small>Sections 1–3 · why align, the reward model, RL on a leash</small><span class="rt-c"></span></div></li><li data-secs="dpo ours"><span class="rt-n">2</span><div><a href="#dpo">DPO</a><small>Sections 4–5 · the loss by hand, and our experiment</small><span class="rt-c"></span></div></li><li data-secs="lab edge meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and size it</a><small>Sections 6–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="42" data-stage="7" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why align</a></li><li><a href="#rm">2 Reward model</a></li><li><a href="#rl">3 Step 3: RL with a leash</a></li><li><a href="#dpo">4 DPO</a></li><li><a href="#ours">5 Our experiment</a></li><li><a href="#lab">6 DPO lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Why a trained model still needs aligning</h2>
+
+  <p>A language model trained on text (Lessons 31 and 32) learns to continue text the way its training data does. It does not learn to be helpful, polite or careful: it copies whatever was in the data, good and bad. Our own Shakespeare model writes “death” and “villain” as readily as “love” and “grace”, because the plays do.</p>
+  <p><b>Aligning</b> a model means changing what it prefers to write, so that its replies are the ones people want. It is hard to write down a rule for “a good reply”, and slow to write good replies by hand. But almost anyone can look at two replies and say which is better. A tailor works the same way: you can’t describe the perfect fit, but you can say “this one, not that one” at every fitting. Both methods in this lesson start from such comparisons.</p>
+  <p><a href="../../glossary/#rlhf">Reinforcement learning from human feedback</a> (RLHF) does it in three steps, as in OpenAI’s InstructGPT paper (2022): fine-tune on example replies; train a <a href="../../glossary/#reward-model">reward model</a> to predict which of two replies people prefer; then improve the model with PPO (Lesson 41) to earn a high reward. That paper reported that people preferred the replies of a 1.3-billion-weight aligned model to those of the 175-billion-weight model it started from. <a href="../../glossary/#dpo">DPO</a> (2023) reaches the same goal with no reward model and no reinforcement learning loop at all.</p>
+
+ </div>
+</section>
+<section class="band" id="rm">
+ <div class="wrap">
+  <h2>2 · Step 2: a reward model from comparisons</h2>
+
+  <p>A reward model gives each reply a score r. To learn it from comparisons, assume people choose reply A over reply B with chance</p>
+  <p class="eq">P(A preferred to B) = σ( r(A) − r(B) )</p>
+  <p>where σ is the sigmoid from Lesson 8. This is the <a href="../../glossary/#bradley-terry">Bradley–Terry model</a>, the same one chess ratings use: only the <i>difference</i> of scores matters. Worked example: r(A) = 2 and r(B) = 1 give σ(1) = 0.73, so A should win about 73 times in 100. If the label says A won, the loss is −ln 0.73 = 0.31; training raises r(A) and lowers r(B) until the chances match the labels.</p>
+  <p>We tried it. Our stand-in for people is a hidden rater, a short program that prefers the reply with more kind words (love, grace, gentle…) minus unkind ones (death, blood, villain…). It labelled 803 pairs of replies written by Lesson 32’s model. A reward model that only counts each of 895 words, trained on 640 pairs, chose the rater’s winner in <b>90.2%</b> of the 163 pairs it had not seen. It was never told the rule, yet its highest weights went to good, fair, love, grace, sweet and its lowest to death, fear, dead, blood, grief.</p>
+  <p>Look closer and it also learned a weight of +0.29 for “she”, which is not in the rater’s rule at all: a quirk of the 640 pairs it saw. Every reward model learns quirks like this, and a model trained hard to please it will find them. This is called <a href="../../glossary/#reward-hacking">reward hacking</a>.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="rl">
+ <div class="wrap">
+  <h2>3 · Step 3: chase the reward, on a leash</h2>
+
+  <p>The last step of RLHF treats the language model as a policy (Lesson 41): each token is an action, and the reward model scores the finished reply. PPO then makes high-scoring replies more likely. But it maximises</p>
+  <p class="eq">reward − β · KL( new model ‖ starting model )</p>
+  <p>The <a href="../../glossary/#kl-divergence">KL divergence</a> (Lesson 6: the cross-entropy minus the entropy) measures how far the new model’s choices have moved from the starting model’s. β sets the length of the leash. Without it, the model would drift to whatever the reward model over-rates, such as a reply that is nothing but “good good good”, and forget how to write. With it, the model stays close to fluent text and changes only what the reward asks for.</p>
+  <p>A much simpler way to use a reward model needs no training at all: <a href="../../glossary/#best-of-n">best-of-n</a>. Write n replies, score each, keep the best. It works, but every reply now costs n times as much to write, which matters a great deal on a small device.</p>
+
+ </div>
+</section>
+<section class="band" id="dpo">
+ <div class="wrap">
+  <h2>4 · DPO: the reward model was inside all along</h2>
+
+  <p>Rafailov and colleagues at Stanford noticed that the leashed objective above has an exact best answer: the ideal model gives each reply the starting model’s chance, multiplied by e<sup>r/β</sup>, and rescaled. Turn that around and the reward hides inside the two models:</p>
+  <p class="eq">r(y) = β · [ log π(y) − log π<sub>ref</sub>(y) ] + a constant</p>
+  <p>Put that into Bradley–Terry and the constant cancels. What is left is <a href="../../glossary/#dpo">Direct Preference Optimization</a>: for a pair where reply w beat reply l,</p>
+  <p class="eq">loss = −ln σ( β · [ (log π(w) − log π<sub>ref</sub>(w)) − (log π(l) − log π<sub>ref</sub>(l)) ] )</p>
+  <p>It is a plain classification loss on pairs. No reward model, no sampling during training, no PPO. You need the model being trained and a frozen copy of where it started, and you read off the log-chance of each reply under both, exactly as Lesson 32 scored text.</p>
+  <div class="stepper" id="dpos"><h3>Worked example: one DPO pair</h3><p>One preference pair, the log-chances of each reply under the model being trained and the frozen starting model, and the loss. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of the DPO loss: the chosen reply gained 2 in log-chance, the rejected lost 1, a margin of 3 times beta 0.1 gives 0.3 and a loss of 0.554"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>The push on each pair is weighted by σ(−z), how wrong the model still is about that pair, so pairs it already gets right fade out. β plays the same role as before: a small β lets the log-chances move far before the loss is satisfied, a large β keeps them close to the starting model.</p>
+
+ </div>
+</section>
+<section class="band plane" id="ours">
+ <div class="wrap">
+  <h2>5 · Our experiment: teaching Shakespeare to be kind</h2>
+
+  <p>We used the 640 training pairs to change Lesson 32’s model itself, five ways, and judged each on 600 fresh replies of 100 characters (100 after each of six speaker names), counting the replies the hidden rater calls kind (more kind words than unkind) and unkind. The held-out loss on unseen Shakespeare shows how much each model forgot of how to write; KL is the average distance from the starting model per reply, in nats.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>model</th><th>kind replies</th><th>unkind replies</th><th>loss on unseen text</th><th>KL from start</th></tr></thead><tbody><tr><td>Starting model (reference)</td><td class="num">22.7%</td><td class="num">9.3%</td><td class="num">1.347</td><td class="num"></td></tr><tr><td>Fine-tuned on the winners only</td><td class="num">41.3%</td><td class="num">5.2%</td><td class="num">1.358</td><td class="num">0.8</td></tr><tr><td>Best of 4, picked by the reward model</td><td class="num">58.3%</td><td class="num">1.3%</td><td class="num">same model</td><td class="num"></td></tr><tr><td>Best of 16, picked by the reward model</td><td class="num">92.3%</td><td class="num">0.0%</td><td class="num">same model</td><td class="num"></td></tr><tr><td>DPO, β = 0.5</td><td class="num">60.3%</td><td class="num">2.0%</td><td class="num">1.373</td><td class="num">2.6</td></tr><tr><td>DPO, β = 0.1</td><td class="num">71.8%</td><td class="num">0.7%</td><td class="num">1.399</td><td class="num">5.4</td></tr><tr><td>DPO, β = 0.02</td><td class="num">80.7%</td><td class="num">0.5%</td><td class="num">1.413</td><td class="num">7.3</td></tr></tbody></table></div>
+  <p>Four things stand out. Fine-tuning on the winners alone helped a little, because it never sees what was rejected. DPO used the same pairs and did far better, because it learns from the contrast. β is a real dial: the smaller it is, the kinder the model and the further it drifts, in both KL and loss on real text. DPO at β = 0.1 gave 71.8%, 73.7%, 73.8% kind replies in three training runs, so the result is not luck. And best-of-16 was the kindest of all, with the original model untouched, but every reply took 16 times the work.</p>
+  <p>Here is the start of the same reply after “JULIET:”, written with the same random numbers by three models. The small-β model has begun to stuff kind words in, “good good Montgomery”: a mild case of reward hacking.</p>
+  <ul class="samples">
+   <li><b>Starting model:</b> <code>How now, down, peerle is coming out. /  / ANGELO: / O thou say not? my mother upon the</code></li>
+   <li><b>DPO, β = 0.1:</b> <code>How now, my lord, and gorgeous for the helm, / Break angely for my name in hope. / L</code></li>
+   <li><b>DPO, β = 0.02:</b> <code>How now, my lord, and go, good for the hand, / Break angely for my name, good good</code></li>
+  </ul>
+  <p>The DPO paper reports the same kind of task, steering a model towards positive sentiment, where DPO beat PPO-based RLHF. Our runs took about a minute each on the course machine.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: DPO on four replies</h2>
+
+  <p>A tiny “model” chooses one of four replies to “How was the play?”. The grey bars are the starting model’s chances. A hidden rater compares random pairs, choosing by Bradley–Terry with its own scores (lovely +1.5, fine +0.5, long +0.2, awful −1.5). Each pair trains the model by one DPO step. The dotted outline is the exact answer from the formula: start chance × e<sup>r/β</sup>, rescaled.</p>
+  <div class="ctl"><label for="dbeta">β (leash)</label><input type="range" id="dbeta" min="0.1" max="3" step="0.1" value="1"><output id="dbetao" class="num">1.0</output></div>
+  <p class="btns"><button type="button" class="am-btn" id="dtrain">Train on 200 pairs</button><button type="button" class="am-btn" id="dreset">Start again</button></p>
+  <svg id="dchart" viewBox="0 0 440 250" width="440" role="img" aria-label="The chance of each of four replies before and after DPO training, with the exact target"></svg>
+  <div class="res" id="dres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Train with β = 1 until the bars stop moving. Do they meet the dotted outline?</li>
+   <li>Start again with β = 0.3. How far does “lovely” go, and what happens to the KL?</li>
+   <li>Set β = 3. Why does the model barely change, even though the rater is the same?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: aligning on a small budget</h2>
+
+  <ul>
+   <li><b>Measured, training:</b> 80 DPO steps of 16 pairs took about 52 s on the course machine’s processor. DPO keeps two copies of the model in memory, the one being trained and the frozen reference; for this 800,000-weight model that is no burden, for a 7-billion-weight model it is the main cost, which is why people store the reference’s log-chances once, in advance.</li>
+   <li><b>Measured, deploying:</b> after DPO only one model ships, the same size as before and just as fast. No reward model goes on the device.</li>
+   <li><b>Measured, best-of-n:</b> one reply of 100 characters took 0.29 s and 16 written side by side 1.50 s, about 5 times as long, plus scoring each one. On a board without a spare processor, best-of-16 is out of reach; a DPO-tuned model costs nothing extra.</li>
+   <li><b>On a small board</b> numbers will differ: measure there before choosing. In practice people align a larger open model on a desktop graphics card, often with LoRA (Lesson 36), and carry the result to the device quantised (Lesson 37).</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where this is used, and its limits</h2>
+
+  <ul>
+   <li><b>Chat models:</b> the step that turns a model that continues text into one that answers helpfully and declines harmful requests is preference tuning, with RLHF or DPO and its many variants.</li>
+   <li><b>Your own data:</b> a team can collect “this answer, not that one” from its own users or experts, for example on maintenance answers, and tune an open model offline with DPO.</li>
+   <li><b>Limits:</b> the model learns the raters’ preferences, including their mistakes and blind spots. Pushed too far (small β, many steps) it finds the reward model’s quirks, writes in a fixed style, or flatters. Measure what it forgets, as we did with the held-out loss, and always look at the replies themselves.</li>
+  </ul>
+  <p>When the reward can be checked by a program instead of a person, such as whether a maths answer is right, the picture changes again. That is how open reasoning models are trained, the subject of Lesson 43.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: a Bradley–Terry reward model from the course’s 803 labelled pairs, best-of-n, and DPO on Lesson 32’s model.</p>
+  <p class="nbacts"><a class="am-btn pri" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-42-rlhf-dpo.ipynb">Open in Colab</a><a class="am-btn" href="https://raw.githubusercontent.com/jamshaidtahiri/ai-mastery/main/notebooks/lesson-42-rlhf-dpo.ipynb" download>Download the notebook</a></p>
+  <p class="small">Sections 1 and 2 are plain NumPy; sections 3 and 4 train with PyTorch, so run the notebook in Colab or on your own computer, not the in-browser lab. Training takes about a minute on a laptop processor. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-42-rlhf-dpo.ipynb"><code>lesson-42-rlhf-dpo.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install torch numpy matplotlib jupyterlab
+jupyter lab lesson-42-rlhf-dpo.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download torch numpy matplotlib jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels torch numpy matplotlib jupyterlab
+jupyter lab lesson-42-rlhf-dpo.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>When a program can check the answer, the reward needs no people at all. Lesson 43 trains a small model to do arithmetic with GRPO, the PPO variant behind today’s open reasoning models. See where this lesson leads on the <a href="../../concept-map/#rlhf">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-slp3">Jurafsky &amp; Martin, SLP3</a>, chapter 8, Post-training, and <a href="../../sources/#src-llmeh">Iusztin and Labonne, LLM Engineer’s Handbook</a>, chapter 6, Fine-tuning with preference alignment. The papers: Ouyang and others, <a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a> (2022), and Rafailov and others, <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization</a> (2023), section 4.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#rlhf">RLHF</a> · <a href="../../glossary/#reward-model">reward model</a> · <a href="../../glossary/#bradley-terry">Bradley–Terry</a> · <a href="../../glossary/#dpo">DPO</a> · <a href="../../glossary/#reward-hacking">reward hacking</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 42 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../41-policy-gradients/"><small>Before this</small><b>Lesson 41 · Policy gradients, actor-critic and PPO</b><span>Learning the policy directly.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 43 · Reasoning models</b><span>GRPO with rewards a program can check, and distillation.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 7, Lesson 42</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/tree/index.html">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"q1": [["A reward model gives reply A a score of 2 and reply B a score of 1. By Bradley–Terry, how often should people prefer A?", ["About 27 times in 100", "About 50 times in 100", "Every single time, since A scores higher", "About 73 times in 100"], 3, "σ(2 − 1) = σ(1) = 0.73.", ["That is how often B should win.", "That would need equal scores.", "Bradley–Terry gives a chance, not a certainty.", null]], ["Our reward model learned a weight of +0.29 for “she”, which the rater’s rule never mentions. What is this a sign of?", ["The rater secretly prefers replies that mention women, so the rule we wrote was wrong", "A quirk of the training pairs, which a model pushed hard could exploit", "A mistake in how the sigmoid was computed during the reward model’s training", "Proof that the reward model is useless and should not be used to train anything"], 1, "Reward models pick up chance patterns; chasing them is reward hacking.", ["The rule only counts kind and unkind words.", null, "The sigmoid is fine; the data has quirks.", "It still chose the winner 90% of the time."]]], "q2": [["In our experiment, what happened as β went from 0.5 to 0.02?", ["No change at all in any of the measurements we took", "Fewer kind replies and less drift from the original", "Kinder replies, but more drift from the original model", "The model stopped writing English entirely after training"], 2, "Kind replies rose from 60% to 81% while KL and the loss on unseen text both rose.", ["The table shows a clear trend.", "It went the other way.", null, "The loss rose only from 1.373 to 1.413."]], ["Why did best-of-16 beat every trained model yet suit a small board worst?", ["Every reply needs 16 written and scored, so 16 times the work", "Its reward model was far larger than any of the other models", "It needs an internet connection to score each of its replies", "It changes the model’s weights every time it is used to reply"], 0, "The model is untouched, but each answer costs about 16 replies’ worth of compute.", [null, "Ours was a simple word counter.", "Everything here runs offline.", "Best-of-n never trains the model."]]], "final": [["Why do RLHF and DPO start from comparisons of two replies?", ["Judging which of two is better is easier and steadier than writing rules or perfect replies", "Comparisons take far less disk space to store than replies written out by hand", "Language models can only learn from examples that come in pairs of two", "A reward model cannot be trained from scores, only from pairs of replies"], 0, "Judging is easier than describing or writing.", [null, "Storage isn’t the reason.", "Models learn from text of any kind.", "Scores can be learned; comparisons are easier to collect."]], ["What are the three steps of RLHF in the InstructGPT recipe?", ["Pretrain the model, quantise it to 8 bits, then deploy it on the device", "Collect preference pairs, apply DPO to them, then finish with a PPO run", "Tune on example replies, fit a reward model on comparisons, improve with PPO", "Train a reward model, sample best-of-n, then fine-tune on the best replies"], 2, "Example replies, then a reward model, then reinforcement learning.", ["Those are deployment steps.", "DPO replaces the reward model and PPO.", null, "Best-of-n is a separate, simpler method."]], ["What does the KL term in RLHF’s objective do?", ["It speeds up training on small machines by skipping some of the updates", "It removes the need for a reward model, so that no labels are needed", "It measures how kind or helpful the replies are, in place of the reward", "It keeps the tuned model near the starting one, so it stays fluent"], 3, "β times the KL is the leash.", ["It has nothing to do with speed.", "That is what DPO does.", "The reward does that.", null]], ["A DPO pair: the chosen reply gained 2 in log-chance over the reference, the rejected lost 1. With β = 0.1, what goes inside σ?", ["0.1", "0.3", "0.2", "3.0"], 1, "β × (2 − (−1)) = 0.1 × 3 = 0.3.", ["That is just β.", null, "That uses only the chosen reply.", "That forgets β."]], ["Which pairs push hardest in a DPO update?", ["The ones the model already ranks clearly right, to make sure", "The longest replies in the batch, because they hold more tokens", "The ones it still gets wrong, weighted by σ(−z)", "Every pair pushes equally hard, whatever the model thinks of it"], 2, "Pairs it already ranks correctly fade out.", ["Those push the least.", "Length isn’t the weight.", null, "The weight σ(−z) differs."]], ["What does DPO need during training that plain fine-tuning does not?", ["A person online during training to judge each new reply", "A separate reward model trained on the preference pairs first", "A PPO loop that samples new replies at every training step", "A frozen copy of the starting model, for reference log-chances"], 3, "Both models score each reply.", ["The labels are collected beforehand.", "DPO has none.", "DPO has no sampling during training.", null]], ["Why did DPO beat fine-tuning on the winners alone in our experiment?", ["It also learns from what was rejected, so it learns the contrast", "It used a much higher learning rate than the other method", "It trained for many more steps than the fine-tuning on winners did", "It started from a bigger and better model than the other one"], 0, "Both used 80 steps of the same pairs and the same model.", [null, "Both used Adam at 1e-4.", "Both used 80 steps.", "Same model for both."]], ["After DPO, what goes onto the small device?", ["The tuned model together with the reward model that scores it", "Only the tuned model, as small and fast as before", "Two copies of the model, the tuned one and the frozen one", "The tuned model together with all of the preference pairs"], 1, "The reference copy and the pairs stay behind.", ["DPO has no reward model.", null, "The frozen copy is only for training.", "The pairs are training data."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const DS=[['The pair','Reply w beat reply l. Read each reply’s log-chance under the model being trained and the frozen reference.'],
+ ['Chosen reply w','Trained −40.0, reference −42.0: it gained 2.0.'],['Rejected reply l','Trained −45.0, reference −44.0: it lost 1.0.'],
+ ['Margin × β','(2.0 − (−1.0)) × 0.1 = 0.3. This is the difference of the two hidden rewards.'],
+ ['Loss','σ(0.3) = 0.574, so the loss is −ln 0.574 = 0.554.'],
+ ['The push','The gradient is weighted by σ(−0.3) = 0.426: still fairly wrong, so this pair pushes w up and l down. A pair already well ranked would barely push.']];
+function drawDpo(st){const rows=[['chosen: trained − reference','−40.0 − (−42.0) = +2.0'],['rejected: trained − reference','−45.0 − (−44.0) = −1.0'],['margin × β','3.0 × 0.1 = 0.3'],['loss −ln σ(0.3)','0.554'],['push weight σ(−0.3)','0.426']];
+ const show=[0,1,2,3,4,5][st];let h='';rows.forEach((r,i)=>{const on=i<show,y=20+i*54;h+=`<rect x="20" y="${y}" width="380" height="44" rx="8" style="fill:var(--acc);opacity:${on?(i===show-1?0.45:0.15):0.04}"/><text x="34" y="${y+19}" style="font:600 14px var(--f-body);fill:var(--ink);opacity:${on?1:0.3}">${r[0]}</text><text x="386" y="${y+37}" text-anchor="end" style="font:600 15px var(--f-mono);fill:var(--ink);opacity:${on?1:0.3}">${r[1]}</text>`});return h}
+AM.stepper('dpos',{steps:DS,draw:drawDpo});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);const NM=['lovely','fine','long','awful'],REF=[0.15,0.4,0.3,0.15],RW=[1.5,0.5,0.2,-1.5];
+let th,pairs,seed=11;const LR0=Math.log;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+const sig=x=>1/(1+Math.exp(-x));const pol=()=>{const m=Math.max(...th),e=th.map(x=>Math.exp(x-m)),s=e.reduce((a,b)=>a+b);return e.map(x=>x/s)};
+function target(b){const e=REF.map((p,i)=>p*Math.exp(RW[i]/b)),s=e.reduce((a,c)=>a+c);return e.map(x=>x/s)}
+function reset(){th=REF.map(p=>Math.log(p));pairs=0;seed=(seed*7+3)>>>0;draw()}
+function train(n){const b=+$('dbeta').value,lr=0.5;for(let k=0;k<n;k++){const i=Math.floor(rnd()*4);let j=Math.floor(rnd()*3);if(j>=i)j++;
+  const [w,l]=rnd()<sig(RW[i]-RW[j])?[i,j]:[j,i];const p=pol();const z=b*((Math.log(p[w])-Math.log(REF[w]))-(Math.log(p[l])-Math.log(REF[l])));
+  const g=lr*b*sig(-z);th[w]+=g;th[l]-=g;pairs++}draw()}
+function draw(){const b=+$('dbeta').value;$('dbetao').textContent=b.toFixed(1);const p=pol(),t=target(b);let h='';const x0=50,W=90,H=170,y0=200;
+ for(const q of [0,0.5,1])h+=`<line x1="40" x2="430" y1="${y0-q*H}" y2="${y0-q*H}" style="stroke:var(--line)"/><text x="34" y="${y0-q*H+4}" text-anchor="end" style="font:11px var(--f-mono);fill:var(--mute)">${q}</text>`;
+ for(let i=0;i<4;i++){const x=x0+i*W;h+=`<rect x="${x}" y="${y0-REF[i]*H}" width="28" height="${REF[i]*H}" style="fill:var(--mute);opacity:.35"/><rect x="${x+32}" y="${y0-p[i]*H}" width="28" height="${p[i]*H}" style="fill:var(--acc)"/><rect x="${x+32}" y="${y0-t[i]*H}" width="28" height="${t[i]*H}" style="fill:none;stroke:var(--ink);stroke-dasharray:4 3"/><text x="${x+30}" y="${y0+18}" text-anchor="middle" style="font:600 12px var(--f-body);fill:var(--ink)">${NM[i]}</text>`}
+ h+=`<text x="${x0}" y="${y0+38}" style="font:12px var(--f-body);fill:var(--mute)">grey: start · blue: after DPO · dotted: exact target for this β</text>`;$('dchart').innerHTML=h;
+ const kl=p.reduce((a,x,i)=>a+x*Math.log(x/REF[i]),0);
+ $('dres').innerHTML=`<div><span>Pairs trained on</span><b class="num">${pairs}</b></div><div><span>Chance of “lovely” (target ${t[0].toFixed(2)})</span><b class="num">${p[0].toFixed(2)}</b></div><div><span>Chance of “awful”</span><b class="num">${p[3].toFixed(2)}</b></div><div><span>KL from the start, nats</span><b class="num">${kl.toFixed(2)}</b></div>`}
+$('dtrain').onclick=()=>train(200);$('dreset').onclick=reset;$('dbeta').oninput=draw;reset();
+
+}
+</script>
+</body>
+</html>

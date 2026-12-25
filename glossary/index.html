@@ -256,6 +256,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/39-mdp/#bellman">Lesson 39 · 4 The Bellman equation</a></p>
  <div class="rel"><a class="chip" href="#value-function">Value function</a> <a class="chip" href="#value-iteration">Value iteration</a></div>
 </article>
+<article class="term" id="best-of-n" data-text="best-of-n rejection sampling, best-of-n sampling write n replies, score each with a reward model and keep the best; it changes no weights but costs about n times the work per reply. best-of-16 gave 92% kind replies from the untouched model, at about 16 replies’ worth of compute each.">
+ <h2><a href="#best-of-n">Best-of-n</a></h2>
+ <p class="also">Also called: rejection sampling, best-of-n sampling</p>
+ <p>Write n replies, score each with a reward model and keep the best; it changes no weights but costs about n times the work per reply.</p>
+ <p class="phys"><b>What it means in the real world:</b> Best-of-16 gave 92% kind replies from the untouched model, at about 16 replies’ worth of compute each.</p>
+ <p class="meta">First seen in <a href="../lessons/42-rlhf-dpo/#rl">Lesson 42 · 3 Chase the reward, on a leash</a></p>
+ <div class="rel"><a class="chip" href="#reward-model">Reward model</a></div>
+</article>
 <article class="term" id="bfloat16" data-text="bfloat16 brain float, bf16 a 16-bit float format with float32’s 8 exponent bits and only 7 mantissa bits: the full range of float32 with less precision. the usual format for training large models on recent hardware. 70,000 becomes 70,144: rough, but never infinity.">
  <h2><a href="#bfloat16">bfloat16</a></h2>
  <p class="also">Also called: brain float, bf16</p>
@@ -295,6 +303,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A large digit fills a 16 × 16 box in a 32 × 32 scene.</p>
  <p class="meta">First seen in <a href="../lessons/25-detection/#what">Lesson 25 · 1 What and where</a></p>
  <div class="rel"><a class="chip" href="#object-detection">Object detection</a> <a class="chip" href="#iou">IoU (intersection over union)</a></div>
+</article>
+<article class="term" id="bradley-terry" data-text="bradley–terry model pairwise preference model the chance that a is preferred to b is the sigmoid of the difference of their scores, σ(r(a) − r(b)); only differences matter. scores 2 and 1 give a a 73% chance of being preferred.">
+ <h2><a href="#bradley-terry">Bradley–Terry model</a></h2>
+ <p class="also">Also called: pairwise preference model</p>
+ <p>The chance that A is preferred to B is the sigmoid of the difference of their scores, σ(r(A) − r(B)); only differences matter.</p>
+ <p class="phys"><b>What it means in the real world:</b> Scores 2 and 1 give A a 73% chance of being preferred.</p>
+ <p class="meta">First seen in <a href="../lessons/42-rlhf-dpo/#rm">Lesson 42 · 2 Reward model</a></p>
+ <div class="rel"><a class="chip" href="#reward-model">Reward model</a> <a class="chip" href="#dpo">DPO</a> <a class="chip" href="#sigmoid">Sigmoid</a></div>
 </article>
 <article class="term" id="branching-factor" data-text="branching factor b the number of actions available in a typical state. searching d steps deep reaches about b to the power d states, which is why search gets hard quickly. with 10 moves a turn, looking 10 turns ahead means about 10 billion states.">
  <h2><a href="#branching-factor">Branching factor</a></h2>
@@ -639,6 +655,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> How much of one thing acts along the other, scaled by both sizes. Positive: they help each other; zero: no effect along each other; negative: they work against each other. Work = force · displacement; a shop bill = quantities · prices.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#dotintro">Lesson 1 · 6 Dot product by hand</a></p>
  <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a> <a class="chip" href="#projection">Projection</a> <a class="chip" href="#work">Work (physics)</a></div>
+</article>
+<article class="term" id="dpo" data-text="dpo direct preference optimization preference tuning without a reward model or reinforcement learning: a classification loss on pairs, using each reply’s log-chance gain over a frozen reference model, scaled by β. on lesson 32’s model, dpo at β 0.1 raised kind replies from 23% to 72% in about a minute; smaller β went further and drifted more.">
+ <h2><a href="#dpo">DPO</a></h2>
+ <p class="also">Also called: Direct Preference Optimization</p>
+ <p>Preference tuning without a reward model or reinforcement learning: a classification loss on pairs, using each reply’s log-chance gain over a frozen reference model, scaled by β.</p>
+ <p class="phys"><b>What it means in the real world:</b> On Lesson 32’s model, DPO at β 0.1 raised kind replies from 23% to 72% in about a minute; smaller β went further and drifted more.</p>
+ <p class="meta">First seen in <a href="../lessons/42-rlhf-dpo/#dpo">Lesson 42 · 4 DPO</a></p>
+ <div class="rel"><a class="chip" href="#rlhf">RLHF</a> <a class="chip" href="#bradley-terry">Bradley–Terry model</a> <a class="chip" href="#kl-divergence">KL divergence</a></div>
 </article>
 <article class="term" id="early-stopping" data-text="early stopping stopping on validation stopping training when the validation score has not improved for a set number of epochs, and keeping the checkpoint from the best epoch. it guards against overfitting at no extra cost. validation loss was lowest at epoch 24 and then crept up while training loss kept falling.">
  <h2><a href="#early-stopping">Early stopping</a></h2>
@@ -1711,6 +1735,30 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Landing +10, a tree −50, any other move −1: change −50 to −10 and the drone’s route changes.</p>
  <p class="meta">First seen in <a href="../lessons/39-mdp/#why">Lesson 39 · 1 From predicting to acting</a></p>
  <div class="rel"><a class="chip" href="#return">Return</a> <a class="chip" href="#agent">Agent</a></div>
+</article>
+<article class="term" id="reward-hacking" data-text="reward hacking reward over-optimisation a model that is pushed hard to earn reward finds behaviour the reward over-rates without being what people wanted. at β 0.02 the shakespeare model began writing “good good montgomery”.">
+ <h2><a href="#reward-hacking">Reward hacking</a></h2>
+ <p class="also">Also called: reward over-optimisation</p>
+ <p>A model that is pushed hard to earn reward finds behaviour the reward over-rates without being what people wanted.</p>
+ <p class="phys"><b>What it means in the real world:</b> At β 0.02 the Shakespeare model began writing “good good Montgomery”.</p>
+ <p class="meta">First seen in <a href="../lessons/42-rlhf-dpo/#rm">Lesson 42 · 2 Reward model</a></p>
+ <div class="rel"><a class="chip" href="#reward-model">Reward model</a> <a class="chip" href="#kl-divergence">KL divergence</a></div>
+</article>
+<article class="term" id="reward-model" data-text="reward model preference model a model that scores a reply, trained so that replies people prefer score higher. a word-counting reward model trained on 640 pairs picked the rater’s winner in 90% of unseen pairs, and learned a spurious liking for “she”.">
+ <h2><a href="#reward-model">Reward model</a></h2>
+ <p class="also">Also called: preference model</p>
+ <p>A model that scores a reply, trained so that replies people prefer score higher.</p>
+ <p class="phys"><b>What it means in the real world:</b> A word-counting reward model trained on 640 pairs picked the rater’s winner in 90% of unseen pairs, and learned a spurious liking for “she”.</p>
+ <p class="meta">First seen in <a href="../lessons/42-rlhf-dpo/#rm">Lesson 42 · 2 Reward model</a></p>
+ <div class="rel"><a class="chip" href="#bradley-terry">Bradley–Terry model</a> <a class="chip" href="#rlhf">RLHF</a> <a class="chip" href="#reward-hacking">Reward hacking</a></div>
+</article>
+<article class="term" id="rlhf" data-text="rlhf reinforcement learning from human feedback aligning a language model in three steps: fine-tune on example replies, train a reward model on people’s comparisons of replies, then improve the model with reinforcement learning (usually ppo) while a kl term keeps it close to where it started. instructgpt’s 1.3-billion-weight model, tuned this way, was preferred by people to the 175-billion-weight model it came from.">
+ <h2><a href="#rlhf">RLHF</a></h2>
+ <p class="also">Also called: reinforcement learning from human feedback</p>
+ <p>Aligning a language model in three steps: fine-tune on example replies, train a reward model on people’s comparisons of replies, then improve the model with reinforcement learning (usually PPO) while a KL term keeps it close to where it started.</p>
+ <p class="phys"><b>What it means in the real world:</b> InstructGPT’s 1.3-billion-weight model, tuned this way, was preferred by people to the 175-billion-weight model it came from.</p>
+ <p class="meta">First seen in <a href="../lessons/42-rlhf-dpo/#why">Lesson 42 · 1 Why align</a></p>
+ <div class="rel"><a class="chip" href="#reward-model">Reward model</a> <a class="chip" href="#dpo">DPO</a> <a class="chip" href="#ppo">PPO</a></div>
 </article>
 <article class="term" id="rmsnorm" data-text="rmsnorm root-mean-square normalisation dividing a vector by its root mean square and applying a learned scale, without subtracting the mean. cheaper than layernorm and used before each sub-layer in most current open models. (2, 4, 6, 8) divided by √30 = 5.477 gives (0.365, 0.730, 1.095, 1.461).">
  <h2><a href="#rmsnorm">RMSNorm</a></h2>

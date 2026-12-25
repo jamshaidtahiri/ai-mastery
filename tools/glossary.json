@@ -320,6 +320,20 @@
   ]
  },
  {
+  "id": "best-of-n",
+  "name": "Best-of-n",
+  "also": "rejection sampling, best-of-n sampling",
+  "defn": "Write n replies, score each with a reward model and keep the best; it changes no weights but costs about n times the work per reply.",
+  "phys": "Best-of-16 gave 92% kind replies from the untouched model, at about 16 replies’ worth of compute each.",
+  "first": [
+   "../lessons/42-rlhf-dpo/#rl",
+   "Lesson 42 · 3 Chase the reward, on a leash"
+  ],
+  "rel": [
+   "reward-model"
+  ]
+ },
+ {
   "id": "bfloat16",
   "name": "bfloat16",
   "also": "brain float, bf16",
@@ -405,6 +419,22 @@
   ],
   "rel": [
    "token"
+  ]
+ },
+ {
+  "id": "bradley-terry",
+  "name": "Bradley–Terry model",
+  "also": "pairwise preference model",
+  "defn": "The chance that A is preferred to B is the sigmoid of the difference of their scores, σ(r(A) − r(B)); only differences matter.",
+  "phys": "Scores 2 and 1 give A a 73% chance of being preferred.",
+  "first": [
+   "../lessons/42-rlhf-dpo/#rm",
+   "Lesson 42 · 2 Reward model"
+  ],
+  "rel": [
+   "reward-model",
+   "dpo",
+   "sigmoid"
   ]
  },
  {
@@ -1068,6 +1098,22 @@
    "cosine-similarity",
    "projection",
    "work"
+  ]
+ },
+ {
+  "id": "dpo",
+  "name": "DPO",
+  "also": "Direct Preference Optimization",
+  "defn": "Preference tuning without a reward model or reinforcement learning: a classification loss on pairs, using each reply’s log-chance gain over a frozen reference model, scaled by β.",
+  "phys": "On Lesson 32’s model, DPO at β 0.1 raised kind replies from 23% to 72% in about a minute; smaller β went further and drifted more.",
+  "first": [
+   "../lessons/42-rlhf-dpo/#dpo",
+   "Lesson 42 · 4 DPO"
+  ],
+  "rel": [
+   "rlhf",
+   "bradley-terry",
+   "kl-divergence"
   ]
  },
  {
@@ -3079,6 +3125,53 @@
   "rel": [
    "return",
    "agent"
+  ]
+ },
+ {
+  "id": "reward-hacking",
+  "name": "Reward hacking",
+  "also": "reward over-optimisation",
+  "defn": "A model that is pushed hard to earn reward finds behaviour the reward over-rates without being what people wanted.",
+  "phys": "At β 0.02 the Shakespeare model began writing “good good Montgomery”.",
+  "first": [
+   "../lessons/42-rlhf-dpo/#rm",
+   "Lesson 42 · 2 Reward model"
+  ],
+  "rel": [
+   "reward-model",
+   "kl-divergence"
+  ]
+ },
+ {
+  "id": "reward-model",
+  "name": "Reward model",
+  "also": "preference model",
+  "defn": "A model that scores a reply, trained so that replies people prefer score higher.",
+  "phys": "A word-counting reward model trained on 640 pairs picked the rater’s winner in 90% of unseen pairs, and learned a spurious liking for “she”.",
+  "first": [
+   "../lessons/42-rlhf-dpo/#rm",
+   "Lesson 42 · 2 Reward model"
+  ],
+  "rel": [
+   "bradley-terry",
+   "rlhf",
+   "reward-hacking"
+  ]
+ },
+ {
+  "id": "rlhf",
+  "name": "RLHF",
+  "also": "reinforcement learning from human feedback",
+  "defn": "Aligning a language model in three steps: fine-tune on example replies, train a reward model on people’s comparisons of replies, then improve the model with reinforcement learning (usually PPO) while a KL term keeps it close to where it started.",
+  "phys": "InstructGPT’s 1.3-billion-weight model, tuned this way, was preferred by people to the 175-billion-weight model it came from.",
+  "first": [
+   "../lessons/42-rlhf-dpo/#why",
+   "Lesson 42 · 1 Why align"
+  ],
+  "rel": [
+   "reward-model",
+   "dpo",
+   "ppo"
   ]
  },
  {
