@@ -302,7 +302,7 @@ LESSON = dict(
     nb_intro="Six steps from a checker to a grammar for a real model. Each has a check that says what went wrong, and a folded answer.",
     keyterms=[("constrained-decoding", "constrained decoding"), ("gguf", "GGUF")],
     prev=("Lesson 38 · Diffusion", "The last lesson of Stage 6.", "../../lessons/38-diffusion/"),
-    next=("Lesson 39 · Markov decision processes", "Stage 7 starts here.", None),
+    next=("Lesson 39 · Markov decision processes", "Stage 7 starts here.", "../../lessons/39-mdp/"),
     next_text="On to Stage 7, where a model learns from the results of its own actions.",
     read='<a href="../../lessons/32-llm/">Lesson 32</a>, <a href="../../lessons/33-llm-engineering/">Lesson 33</a> and <a href="../../lessons/35-local-inference/">Lesson 35</a>. llama.cpp grammars: <a href="https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md">grammars/README.md</a>.',
 )

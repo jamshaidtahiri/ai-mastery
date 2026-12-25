@@ -754,6 +754,20 @@
   ]
  },
  {
+  "id": "convention",
+  "name": "Convention",
+  "also": "coordination convention",
+  "defn": "One of several equally good equilibria that a group settles on by habit or chance, such as which side of the road to drive on.",
+  "phys": "100 corridor runs: 50 settled on both-left, 50 on both-right.",
+  "first": [
+   "../lessons/44-multi-agent-rl/#games",
+   "Lesson 44 · 2 Games"
+  ],
+  "rel": [
+   "nash-equilibrium"
+  ]
+ },
+ {
   "id": "convolution",
   "name": "Convolution",
   "also": "conv layer, cross-correlation",
@@ -873,6 +887,21 @@
   "rel": [
    "recurrent-neural-network",
    "attention"
+  ]
+ },
+ {
+  "id": "ctde",
+  "name": "Centralised training, decentralised execution",
+  "also": "CTDE",
+  "defn": "Training multiple agents with access to everyone’s information, for example in simulation, so that each can then act alone on its own observations.",
+  "phys": "Train the drones together in simulation, then fly each on its own small policy with no radio link to a controller.",
+  "first": [
+   "../lessons/44-multi-agent-rl/#ctde",
+   "Lesson 44 · 4 Train together, act alone"
+  ],
+  "rel": [
+   "independent-learners",
+   "multi-agent-rl"
   ]
  },
  {
@@ -1780,6 +1809,21 @@
   ]
  },
  {
+  "id": "independent-learners",
+  "name": "Independent learners",
+  "also": "independent Q-learning",
+  "defn": "Agents that each learn their own values or policy and treat the others as part of the environment.",
+  "phys": "They solved the corridor in every run, but settled on the poorer (C, C) in all 100 runs of the trap game.",
+  "first": [
+   "../lessons/44-multi-agent-rl/#indep",
+   "Lesson 44 · 3 Independent learners"
+  ],
+  "rel": [
+   "multi-agent-rl",
+   "ctde"
+  ]
+ },
+ {
   "id": "inductive-bias",
   "name": "Inductive bias",
   "also": "built-in assumptions",
@@ -2373,6 +2417,22 @@
   ]
  },
  {
+  "id": "multi-agent-rl",
+  "name": "Multi-agent reinforcement learning",
+  "also": "MARL",
+  "defn": "Reinforcement learning with several agents acting and learning in the same environment, where each agent’s rewards depend on what the others do.",
+  "phys": "Two drones learning to share one corridor: one waits in a bay while the other passes.",
+  "first": [
+   "../lessons/44-multi-agent-rl/#why",
+   "Lesson 44 · 1 When several learners share one world"
+  ],
+  "rel": [
+   "nash-equilibrium",
+   "independent-learners",
+   "ctde"
+  ]
+ },
+ {
   "id": "multi-head-attention",
   "name": "Multi-head attention",
   "also": "attention heads",
@@ -2401,6 +2461,21 @@
    "layer",
    "hidden-layer",
    "neuron"
+  ]
+ },
+ {
+  "id": "nash-equilibrium",
+  "name": "Nash equilibrium",
+  "also": "equilibrium",
+  "defn": "A joint action from which no player can do better by changing only its own action; a game may have several, of different quality.",
+  "phys": "In the trap game, both choosing C (worth 5) is an equilibrium even though both choosing A is worth 10.",
+  "first": [
+   "../lessons/44-multi-agent-rl/#games",
+   "Lesson 44 · 2 Games"
+  ],
+  "rel": [
+   "normal-form-game",
+   "convention"
   ]
  },
  {
@@ -2464,6 +2539,20 @@
   ]
  },
  {
+  "id": "non-stationarity",
+  "name": "Non-stationarity",
+  "also": "moving target",
+  "defn": "When the rules an agent learns from keep changing; in multi-agent learning, because the other agents are part of each agent’s world and they keep learning.",
+  "phys": "The same move in the corridor pays differently as the other drone’s habits change.",
+  "first": [
+   "../lessons/44-multi-agent-rl/#why",
+   "Lesson 44 · 1 When several learners share one world"
+  ],
+  "rel": [
+   "multi-agent-rl"
+  ]
+ },
+ {
   "id": "norm",
   "name": "Norm (length)",
   "also": "magnitude, Euclidean norm, L2 norm, |a|",
@@ -2508,6 +2597,20 @@
    "least-squares",
    "transpose",
    "inverse"
+  ]
+ },
+ {
+  "id": "normal-form-game",
+  "name": "Normal-form game",
+  "also": "matrix game, strategic-form game",
+  "defn": "A game where each player picks one action at the same time and a table gives every player’s reward for each combination of actions.",
+  "phys": "The corridor game: keep left or right, +1 for passing, −1 for a bump.",
+  "first": [
+   "../lessons/44-multi-agent-rl/#games",
+   "Lesson 44 · 2 Games"
+  ],
+  "rel": [
+   "nash-equilibrium"
   ]
  },
  {

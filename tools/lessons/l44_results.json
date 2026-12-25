@@ -1,0 +1,338 @@
+{
+ "corridor": {
+  "both_left": 50,
+  "both_right": 50,
+  "mismatch": 0
+ },
+ "trap_independent": {
+  "(2, 2)": 100
+ },
+ "trap_joint": {
+  "(0, 0)": 100
+ },
+ "trap_q_example": [
+  [
+   -0.12,
+   2.72,
+   5.0
+  ],
+  [
+   -1.42,
+   3.87,
+   4.99
+  ]
+ ],
+ "grid": {
+  "independent": [
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 7000,
+    "secs": 2.8906002044677734,
+    "ok_checks": 11,
+    "yielder": 0
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 8000,
+    "secs": 2.379249095916748,
+    "ok_checks": 13,
+    "yielder": 0
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 10000,
+    "secs": 2.8593132495880127,
+    "ok_checks": 11,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 10000,
+    "secs": 3.7051243782043457,
+    "ok_checks": 11,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 10000,
+    "secs": 3.8817691802978516,
+    "ok_checks": 11,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 8000,
+    "secs": 3.8201658725738525,
+    "ok_checks": 13,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 10000,
+    "secs": 2.7214887142181396,
+    "ok_checks": 11,
+    "yielder": 0
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 8000,
+    "secs": 2.477778911590576,
+    "ok_checks": 13,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 8000,
+    "secs": 2.4636497497558594,
+    "ok_checks": 13,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 10000,
+    "secs": 2.3168067932128906,
+    "ok_checks": 11,
+    "yielder": 1
+   }
+  ],
+  "joint": [
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 3000,
+    "secs": 1.8349945545196533,
+    "ok_checks": 18,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 3000,
+    "secs": 1.8401224613189697,
+    "ok_checks": 18,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 3000,
+    "secs": 1.8244459629058838,
+    "ok_checks": 18,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 3000,
+    "secs": 1.8237502574920654,
+    "ok_checks": 18,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 3000,
+    "secs": 1.886993408203125,
+    "ok_checks": 18,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 3000,
+    "secs": 1.9105212688446045,
+    "ok_checks": 18,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 1000,
+    "secs": 1.9278533458709717,
+    "ok_checks": 19,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 3000,
+    "secs": 1.9948630332946777,
+    "ok_checks": 18,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 4000,
+    "secs": 1.8480772972106934,
+    "ok_checks": 17,
+    "yielder": 1
+   },
+   {
+    "ok": true,
+    "steps": 6,
+    "first_ok": 3000,
+    "secs": 1.8203203678131104,
+    "ok_checks": 18,
+    "yielder": 1
+   }
+  ]
+ },
+ "grid_path_joint0": [
+  [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    4
+   ]
+  ],
+  [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    0
+   ]
+  ]
+ ],
+ "grid_path_ind0": [
+  [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    4
+   ]
+  ],
+  [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    0
+   ]
+  ]
+ ],
+ "cells": 6,
+ "states": 144,
+ "decide_us": 0.4159956006333232
+}

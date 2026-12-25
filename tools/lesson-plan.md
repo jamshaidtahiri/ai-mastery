@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 43 of 87 lessons live.
+Progress: 44 of 87 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -84,7 +84,7 @@ Progress: 43 of 87 lessons live.
 | 41 | [Policy gradients, actor-critic and PPO](https://jamshaidtahiri.github.io/ai-mastery/lessons/41-policy-gradients/) | Policy gradients | Lesson 40 | Sutton & Barto ch 13 | edge | live |
 | 42 | [RLHF and DPO: aligning an LLM](https://jamshaidtahiri.github.io/ai-mastery/lessons/42-rlhf-dpo/) | RLHF & DPO | Lessons 32 and 41 | SLP3 ch 8; LLM Engineer's Handbook ch 6 | edge | live |
 | 43 | [Reasoning models: GRPO and distillation](https://jamshaidtahiri.github.io/ai-mastery/lessons/43-reasoning-models/) | Reasoning models | Lessons 41 and 42 | DeepSeekMath (Shao et al., 2024), the GRPO section; SLP3 ch 8 | edge | live |
-| 44 | Multi-agent reinforcement learning | Multi-agent RL | Lessons 40 and 41 | Albrecht, Christianos & Schäfer, Multi-Agent RL, parts I and II | edge | planned |
+| 44 | [Multi-agent reinforcement learning](https://jamshaidtahiri.github.io/ai-mastery/lessons/44-multi-agent-rl/) | Multi-agent RL | Lessons 40 and 41 | Albrecht, Christianos & Schäfer, Multi-Agent RL, parts I and II | edge | live |
 
 ## Stage 8 · Robotics and control
 
@@ -171,7 +171,7 @@ One small build at the end of each stage, an hour or two, unmarked, that reuses 
 | 4 | A digit reader on a tight budget | train a small network, store it in int8, and measure its size, speed and accuracy against the float version | live |
 | 5 | An offline voice command box | recognise five spoken commands and answer each one out loud, with no internet | live |
 | 6 | An offline chat program with a fixed answer form | a small open-weight model that runs on your machine and always answers in a fixed form your code can check | live |
-| 7 | Teach a model with a reward you can check | a grid-world drone that learns to land with Q-learning, then a tiny reward-checked run on arithmetic | planned |
+| 7 | Teach a model with a reward you can check | a grid-world drone that learns to land with Q-learning, then a tiny reward-checked run on arithmetic | live |
 | 8 | Hold a simulated drone at a height | a PID loop fed by a Kalman filter, tested in simulation with noisy sensors | planned |
 | 9 | Search over your own ten documents | chunk, embed and index ten of your own files, then measure recall at 5 on questions you write | planned |
 | 10 | An agent with three tools that stops when it should | a loop with a budget, three tools and a stop rule, run several times on the same tasks | planned |

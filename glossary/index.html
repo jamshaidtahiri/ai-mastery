@@ -360,6 +360,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/28-attention/#self">Lesson 28 · 5 Self-attention</a></p>
  <div class="rel"><a class="chip" href="#self-attention">Self-attention</a></div>
 </article>
+<article class="term" id="ctde" data-text="centralised training, decentralised execution ctde training multiple agents with access to everyone’s information, for example in simulation, so that each can then act alone on its own observations. train the drones together in simulation, then fly each on its own small policy with no radio link to a controller.">
+ <h2><a href="#ctde">Centralised training, decentralised execution</a></h2>
+ <p class="also">Also called: CTDE</p>
+ <p>Training multiple agents with access to everyone’s information, for example in simulation, so that each can then act alone on its own observations.</p>
+ <p class="phys"><b>What it means in the real world:</b> Train the drones together in simulation, then fly each on its own small policy with no radio link to a controller.</p>
+ <p class="meta">First seen in <a href="../lessons/44-multi-agent-rl/#ctde">Lesson 44 · 4 Train together, act alone</a></p>
+ <div class="rel"><a class="chip" href="#independent-learners">Independent learners</a> <a class="chip" href="#multi-agent-rl">Multi-agent reinforcement learning</a></div>
+</article>
 <article class="term" id="chain-rule" data-text="chain rule dy/dx = dy/du · du/dx when one change feeds the next, the rates multiply: the rate of y with respect to x is the outside rate times the inside rate. gears in a row; litres per km times rupees per litre. run backwards through a network, it is backpropagation.">
  <h2><a href="#chain-rule">Chain rule</a></h2>
  <p class="also">Also called: dy/dx = dy/du · du/dx</p>
@@ -479,6 +487,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Seven drones, three radio channels, and close neighbours must not share one.</p>
  <p class="meta">First seen in <a href="../lessons/16-constraints/#csp">Lesson 16 · 1 Variables and rules</a></p>
  <div class="rel"><a class="chip" href="#backtracking">Backtracking</a> <a class="chip" href="#arc-consistency">Arc consistency</a> <a class="chip" href="#state-space">State space</a></div>
+</article>
+<article class="term" id="convention" data-text="convention coordination convention one of several equally good equilibria that a group settles on by habit or chance, such as which side of the road to drive on. 100 corridor runs: 50 settled on both-left, 50 on both-right.">
+ <h2><a href="#convention">Convention</a></h2>
+ <p class="also">Also called: coordination convention</p>
+ <p>One of several equally good equilibria that a group settles on by habit or chance, such as which side of the road to drive on.</p>
+ <p class="phys"><b>What it means in the real world:</b> 100 corridor runs: 50 settled on both-left, 50 on both-right.</p>
+ <p class="meta">First seen in <a href="../lessons/44-multi-agent-rl/#games">Lesson 44 · 2 Games</a></p>
+ <div class="rel"><a class="chip" href="#nash-equilibrium">Nash equilibrium</a></div>
 </article>
 <article class="term" id="convolution" data-text="convolution conv layer, cross-correlation sliding a small filter over a grid and, at each position, taking the dot product of the filter with the patch under it. deep-learning libraries do not flip the filter, so strictly it is cross-correlation. a filter of −1, 0, 1 rows outputs 3 at the left edge of a bright bar and −3 at its right edge.">
  <h2><a href="#convolution">Convolution</a></h2>
@@ -1024,6 +1040,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/05-probability/#combine">Lesson 5 · 2 And, or</a></p>
  <div class="rel"><a class="chip" href="#probability">Probability</a></div>
 </article>
+<article class="term" id="independent-learners" data-text="independent learners independent q-learning agents that each learn their own values or policy and treat the others as part of the environment. they solved the corridor in every run, but settled on the poorer (c, c) in all 100 runs of the trap game.">
+ <h2><a href="#independent-learners">Independent learners</a></h2>
+ <p class="also">Also called: independent Q-learning</p>
+ <p>Agents that each learn their own values or policy and treat the others as part of the environment.</p>
+ <p class="phys"><b>What it means in the real world:</b> They solved the corridor in every run, but settled on the poorer (C, C) in all 100 runs of the trap game.</p>
+ <p class="meta">First seen in <a href="../lessons/44-multi-agent-rl/#indep">Lesson 44 · 3 Independent learners</a></p>
+ <div class="rel"><a class="chip" href="#multi-agent-rl">Multi-agent reinforcement learning</a> <a class="chip" href="#ctde">Centralised training, decentralised execution</a></div>
+</article>
 <article class="term" id="inductive-bias" data-text="inductive bias built-in assumptions the assumptions a model’s design makes about its data before it learns anything, such as a cnn’s idea that nearby pixels belong together and that a pattern means the same anywhere. with 107 training digits, the cnn’s assumptions were worth about 16 points over the vit; with 1,078, about 2.">
  <h2><a href="#inductive-bias">Inductive bias</a></h2>
  <p class="also">Also called: built-in assumptions</p>
@@ -1328,6 +1352,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/18-game-search-mcts/#mcts">Lesson 18 · 6 Monte Carlo tree search</a></p>
  <div class="rel"><a class="chip" href="#ucb">UCB</a> <a class="chip" href="#minimax">Minimax</a></div>
 </article>
+<article class="term" id="multi-agent-rl" data-text="multi-agent reinforcement learning marl reinforcement learning with several agents acting and learning in the same environment, where each agent’s rewards depend on what the others do. two drones learning to share one corridor: one waits in a bay while the other passes.">
+ <h2><a href="#multi-agent-rl">Multi-agent reinforcement learning</a></h2>
+ <p class="also">Also called: MARL</p>
+ <p>Reinforcement learning with several agents acting and learning in the same environment, where each agent’s rewards depend on what the others do.</p>
+ <p class="phys"><b>What it means in the real world:</b> Two drones learning to share one corridor: one waits in a bay while the other passes.</p>
+ <p class="meta">First seen in <a href="../lessons/44-multi-agent-rl/#why">Lesson 44 · 1 When several learners share one world</a></p>
+ <div class="rel"><a class="chip" href="#nash-equilibrium">Nash equilibrium</a> <a class="chip" href="#independent-learners">Independent learners</a> <a class="chip" href="#ctde">Centralised training, decentralised execution</a></div>
+</article>
 <article class="term" id="multi-head-attention" data-text="multi-head attention attention heads several attention layers run side by side on slices of the width, each free to look for something different; their outputs are joined and mixed by one more matrix. width 64 with 4 heads: each head works in 16 numbers; 16,640 parameters for any number of heads.">
  <h2><a href="#multi-head-attention">Multi-head attention</a></h2>
  <p class="also">Also called: attention heads</p>
@@ -1343,6 +1375,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> 64 pixels → 64 ReLU neurons → 10 digit scores: 4,810 parameters.</p>
  <p class="meta">First seen in <a href="../lessons/22-training-loop/#model">Lesson 22 · 2 Model and loss</a></p>
  <div class="rel"><a class="chip" href="#layer">Layer</a> <a class="chip" href="#hidden-layer">Hidden layer</a> <a class="chip" href="#neuron">Neuron</a></div>
+</article>
+<article class="term" id="nash-equilibrium" data-text="nash equilibrium equilibrium a joint action from which no player can do better by changing only its own action; a game may have several, of different quality. in the trap game, both choosing c (worth 5) is an equilibrium even though both choosing a is worth 10.">
+ <h2><a href="#nash-equilibrium">Nash equilibrium</a></h2>
+ <p class="also">Also called: equilibrium</p>
+ <p>A joint action from which no player can do better by changing only its own action; a game may have several, of different quality.</p>
+ <p class="phys"><b>What it means in the real world:</b> In the trap game, both choosing C (worth 5) is an equilibrium even though both choosing A is worth 10.</p>
+ <p class="meta">First seen in <a href="../lessons/44-multi-agent-rl/#games">Lesson 44 · 2 Games</a></p>
+ <div class="rel"><a class="chip" href="#normal-form-game">Normal-form game</a> <a class="chip" href="#convention">Convention</a></div>
 </article>
 <article class="term" id="nat" data-text="nat natural unit of information the unit of information with the natural log ln. 1 nat ≈ 1.443 bits. the unit pytorch losses are reported in.">
  <h2><a href="#nat">Nat</a></h2>
@@ -1376,6 +1416,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/25-detection/#nms">Lesson 25 · 4 Removing duplicates</a></p>
  <div class="rel"><a class="chip" href="#iou">IoU (intersection over union)</a> <a class="chip" href="#object-detection">Object detection</a></div>
 </article>
+<article class="term" id="non-stationarity" data-text="non-stationarity moving target when the rules an agent learns from keep changing; in multi-agent learning, because the other agents are part of each agent’s world and they keep learning. the same move in the corridor pays differently as the other drone’s habits change.">
+ <h2><a href="#non-stationarity">Non-stationarity</a></h2>
+ <p class="also">Also called: moving target</p>
+ <p>When the rules an agent learns from keep changing; in multi-agent learning, because the other agents are part of each agent’s world and they keep learning.</p>
+ <p class="phys"><b>What it means in the real world:</b> The same move in the corridor pays differently as the other drone’s habits change.</p>
+ <p class="meta">First seen in <a href="../lessons/44-multi-agent-rl/#why">Lesson 44 · 1 When several learners share one world</a></p>
+ <div class="rel"><a class="chip" href="#multi-agent-rl">Multi-agent reinforcement learning</a></div>
+</article>
 <article class="term" id="norm" data-text="norm (length) magnitude, euclidean norm, l2 norm, |a| the length of a vector: |a| = √(a·a), the square root of the sum of squares. how big the thing is regardless of direction: the strength of a force, the speed in a velocity, how many films someone watched in total.">
  <h2><a href="#norm">Norm (length)</a></h2>
  <p class="also">Also called: magnitude, Euclidean norm, L2 norm, |a|</p>
@@ -1399,6 +1447,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> For the deliveries, [55 15; 15 5] (w, b) = (3,170, 930), which gives w = 38 and b = 72.</p>
  <p class="meta">First seen in <a href="../lessons/07-linear-regression/#matrix">Lesson 7 · 5 Many features</a></p>
  <div class="rel"><a class="chip" href="#least-squares">Least squares</a> <a class="chip" href="#transpose">Transpose</a> <a class="chip" href="#inverse">Inverse</a></div>
+</article>
+<article class="term" id="normal-form-game" data-text="normal-form game matrix game, strategic-form game a game where each player picks one action at the same time and a table gives every player’s reward for each combination of actions. the corridor game: keep left or right, +1 for passing, −1 for a bump.">
+ <h2><a href="#normal-form-game">Normal-form game</a></h2>
+ <p class="also">Also called: matrix game, strategic-form game</p>
+ <p>A game where each player picks one action at the same time and a table gives every player’s reward for each combination of actions.</p>
+ <p class="phys"><b>What it means in the real world:</b> The corridor game: keep left or right, +1 for passing, −1 for a bump.</p>
+ <p class="meta">First seen in <a href="../lessons/44-multi-agent-rl/#games">Lesson 44 · 2 Games</a></p>
+ <div class="rel"><a class="chip" href="#nash-equilibrium">Nash equilibrium</a></div>
 </article>
 <article class="term" id="object-detection" data-text="object detection detection, detector finding every object of interest in a picture and giving, for each, its class, a bounding box and a confidence score. a small detector found 1,043 of 1,190 handwritten digits in 600 test scenes with 104 false alarms.">
  <h2><a href="#object-detection">Object detection</a></h2>

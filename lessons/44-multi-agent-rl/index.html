@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 44 · Multi-agent RL · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="44-multi-agent-rl" data-title="Lesson 44 · Multi-agent RL">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-44-multi-agent-rl.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-7">Stage 7 · Reinforcement learning</a></li><li aria-current="page">Lesson 44</li></ol>
+  <h1>Multi-agent reinforcement learning</h1>
+  <p class="lede">Several learners in one world: each one’s best move depends on what the others learn. You will find equilibria by hand, watch independent learners form a convention and fall into a trap, and train two drones to pass in a corridor.</p>
+  <p class="lmeta">Stage 7 · Lesson 44 · about 45 minutes · needs Lessons 40 and 41</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-44-multi-agent-rl.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why games"><span class="rt-n">1</span><div><a href="#why">Games</a><small>Sections 1–2 · shared worlds, games and equilibria</small><span class="rt-c"></span></div></li><li data-secs="indep ctde ours"><span class="rt-n">2</span><div><a href="#indep">Learning together</a><small>Sections 3–5 · independent learners, training together, two drones</small><span class="rt-c"></span></div></li><li data-secs="lab edge meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and size it</a><small>Sections 6–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="44" data-stage="7" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Many learners</a></li><li><a href="#games">2 Games</a></li><li><a href="#indep">3 Independent learners</a></li><li><a href="#ctde">4 Train together, act alone</a></li><li><a href="#ours">5 Our experiment</a></li><li><a href="#lab">6 Trap lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · When several learners share one world</h2>
+
+  <p>Every agent so far has learned alone. Real worlds are shared: two drones use one landing pad, robots work the same warehouse aisles, cars meet at a junction, and later in this course several language-model agents will share one task (Stage 11). <a href="../../glossary/#multi-agent-rl">Multi-agent reinforcement learning</a> studies agents that learn at the same time in the same world.</p>
+  <p>The new difficulty is that the others are learning too. To one drone, the other is part of its world, and that part keeps changing as the other learns. What worked yesterday may not work today, not because the field changed but because the other drone did. This is called <a href="../../glossary/#non-stationarity">non-stationarity</a>, and it breaks the assumption behind Lessons 39 to 41 that the world’s rules stay fixed. Two people learning to dance together face the same problem: each adjusts to the other while the other adjusts too.</p>
+
+ </div>
+</section>
+<section class="band" id="games">
+ <div class="wrap">
+  <h2>2 · Games, and the idea of an equilibrium</h2>
+
+  <p>The simplest multi-agent problem is a <a href="../../glossary/#normal-form-game">game in normal form</a>: each agent picks one action at the same moment, and a table gives each agent’s reward for every combination, the <i>joint action</i>. When all agents share one reward, it is a team game; when one’s gain is the other’s loss, it is competitive; most real cases sit in between.</p>
+  <p>A joint action is a <a href="../../glossary/#nash-equilibrium">Nash equilibrium</a> when no agent can do better by changing only its own action. It is a resting point: nobody has a reason to move alone. A game can have several, and they need not be equally good.</p>
+  <div class="stepper" id="nash"><h3>Worked example: finding the equilibria</h3><p>Two drones meet in a corridor. Each keeps left or keeps right. Check each cell of the table: would either drone gain by changing its own choice alone? Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of the corridor game: both-left and both-right are equilibria, the two mismatched cells are not"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>The corridor game has two equilibria and nothing in the rules prefers one. Which one a pair of learners ends up in is a <a href="../../glossary/#convention">convention</a>, like driving on the left in Pakistan and on the right in China: either works, as long as everyone does the same.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="indep">
+ <div class="wrap">
+  <h2>3 · Independent learners, and where they go wrong</h2>
+
+  <p>The simplest approach gives each agent its own Q-learning (Lesson 40) over its own actions, and lets it treat the others as part of the world. These are <a href="../../glossary/#independent-learners">independent learners</a>. They need no communication and scale to any number of agents.</p>
+  <p>In the corridor game they work well. Over 100 training runs of 3,000 meetings each, 50 pairs settled on both keeping left, 50 on both keeping right, and 0 stayed mismatched. A convention formed every time, and chance decided which.</p>
+  <p>Now a harder team game, built to show a classic trap. Both drones choose A, B or C and share the reward:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th></th><th>other chooses A</th><th>B</th><th>C</th></tr></thead><tbody>
+   <tr><td>A</td><td class="num">10</td><td class="num">−20</td><td class="num">0</td></tr>
+   <tr><td>B</td><td class="num">−20</td><td class="num">6</td><td class="num">4</td></tr>
+   <tr><td>C</td><td class="num">0</td><td class="num">4</td><td class="num">5</td></tr>
+  </tbody></table></div>
+  <p>The best joint action is both choosing A, worth 10. But independent learners settled on both choosing C, worth only 5, in <b>100 of 100</b> runs. A learner that kept one table over all nine joint actions found A, A in 100 of 100.</p>
+  <p>The reason is in the early rounds, when the other drone still chooses at random. Averaged over a random partner, A is worth (10 − 20 + 0) ÷ 3 = −3.3, B is worth (−20 + 6 + 4) ÷ 3 = −3.3, and C is worth (0 + 4 + 5) ÷ 3 = +3. Each learner learns that C is the safe choice, and once both choose C, neither gains by trying A alone: (C, C) is an equilibrium, just a poor one. One run ended with values [-0.12, 2.72, 5.0] for the first drone. The penalty around the best joint action hides it from learners who cannot see what the other did.</p>
+
+ </div>
+</section>
+<section class="band" id="ctde">
+ <div class="wrap">
+  <h2>4 · Train together, act alone</h2>
+
+  <p>The joint learner found the best pair because it saw both actions. But a joint table grows fast. With 5 moves each, two drones have 5<sup>2</sup> = 25 joint actions, four drones 5<sup>4</sup> = 625, ten drones nearly 10 million. And at flying time a central controller needs radio links to every drone.</p>
+  <p>The standard answer is <a href="../../glossary/#ctde">centralised training with decentralised execution</a>: during training, in simulation, the learning method may see everything, every drone’s position and action; when flying, each drone acts on its own policy and what it can sense. Value decomposition methods learn the team’s value as a combination of one value per agent, so that each agent’s own best choice adds up to a good team choice. VDN (DeepMind, 2017) splits the team value into one part per agent; QMIX (Oxford, 2018) mixes them through a network built so that raising any agent’s value never lowers the team’s, and was tested on StarCraft II battles between teams of units.</p>
+  <p>Two other ideas complete the picture. In <b>self-play</b>, an agent trains against copies of itself, which gives a competitive game a partner that improves as fast as it does. And with <b>communication</b>, agents learn to send each other short messages, at the cost of a radio link.</p>
+
+ </div>
+</section>
+<section class="band plane" id="ours">
+ <div class="wrap">
+  <h2>5 · Our experiment: two drones, one corridor</h2>
+
+  <p>Two drones must swap ends of a corridor five cells long, with a single bay above the middle where one can wait. Each step, each drone moves up, down, left, right or stays. The team loses 1 point for every drone still flying each step, and 10 points if they crash (meet in a cell or swap places through each other), which ends the flight. Both see both positions.</p>
+  <svg viewBox="0 0 420 160" width="420" role="img" aria-label="A corridor of five cells with one bay above the middle; drone A flies left to right, drone B right to left and waits in the bay"><rect x="180" y="30" width="64" height="54" rx="6" style="fill:var(--card);stroke:var(--line2)"/><rect x="40" y="90" width="64" height="54" rx="6" style="fill:var(--card);stroke:var(--line2)"/><rect x="110" y="90" width="64" height="54" rx="6" style="fill:var(--card);stroke:var(--line2)"/><rect x="180" y="90" width="64" height="54" rx="6" style="fill:var(--card);stroke:var(--line2)"/><rect x="250" y="90" width="64" height="54" rx="6" style="fill:var(--card);stroke:var(--line2)"/><rect x="320" y="90" width="64" height="54" rx="6" style="fill:var(--card);stroke:var(--line2)"/><text x="72" y="160" text-anchor="middle" style="font:12px var(--f-body);fill:var(--mute)">A starts, B’s pad</text><text x="352" y="160" text-anchor="middle" style="font:12px var(--f-body);fill:var(--mute)">B starts, A’s pad</text><text x="212" y="62" text-anchor="middle" style="font:12px var(--f-body);fill:var(--mute)">bay</text><polyline points="68,113 138,113 208,113 208,53 208,113 278,113 348,113" style="fill:none;stroke:var(--acc);stroke-width:3;opacity:.85"/><polyline points="356,121 286,121 286,121 216,121 146,121 76,121 76,121" style="fill:none;stroke:var(--hot);stroke-width:3;opacity:.85"/></svg>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th></th><th>independent learners</th><th>joint learner</th></tr></thead><tbody>
+   <tr><td>runs that solved it, of 10</td><td class="num">10</td><td class="num">10</td></tr>
+   <tr><td>steps in the solution</td><td class="num">6</td><td class="num">6</td></tr>
+   <tr><td>episodes until the first right plan</td><td class="num">7,000 to 10,000</td><td class="num">1,000 to 4,000</td></tr>
+   <tr><td>checks the plan was right, of 20</td><td class="num">11 to 13</td><td class="num">17 to 19</td></tr>
+   <tr><td>table size</td><td class="num">2 × 144 × 5</td><td class="num">144 × 25</td></tr>
+  </tbody></table></div>
+  <p>Both kinds solved every run with the shortest plan: one drone waits in the bay while the other passes. The joint learner found it two to five times sooner and held it more steadily, because it never had to guess what the other would do. The independent learners got there anyway, and a convention appeared again: drone B gave way in 7 runs and drone A in 3. The picture shows one independent run: the blue drone flies straight through, the orange one steps into the bay and out again.</p>
+  <p>With two drones both kinds are cheap. The difference is how they grow: each independent table grows with the positions of all drones but only one drone’s moves, while the joint table also multiplies the moves.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: how big a penalty hides the best choice?</h2>
+
+  <p>The three-action team game from section 3. Choose how harsh the penalty is around the best joint action (A, A), and train 50 pairs of learners, independent or joint. The grid counts where they settled.</p>
+  <div class="ctl"><label for="mpen">Penalty for A with B</label><input type="range" id="mpen" min="-20" max="0" step="1" value="-20"><output id="mpeno" class="num">−20</output></div>
+  <p class="btns"><button type="button" class="am-btn" id="mind">Train 50 independent pairs</button><button type="button" class="am-btn" id="mjoint">Train 50 joint learners</button></p>
+  <svg id="mgrid" viewBox="0 0 420 240" width="420" role="img" aria-label="How many of 50 training runs ended in each joint action"></svg>
+  <div class="res" id="mres" aria-live="polite"></div>
+  <ol class="try">
+   <li>At −20, where do independent pairs end? And joint learners?</li>
+   <li>Raise the penalty towards 0. At what value do independent pairs start finding (A, A)?</li>
+   <li>At −2 the independent pairs split three ways. Why does no single answer win?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: each drone carries its own policy</h2>
+
+  <ul>
+   <li><b>Measured, deciding:</b> one decision from a drone’s own table (144 situations × 5 moves) took about 0.4 µs in NumPy on the course machine. With decentralised execution no radio message is needed to decide, only each drone’s view of the other’s position.</li>
+   <li><b>Computed, size:</b> each independent table holds 720 numbers and the joint table 3,600. With four drones in the same corridor the joint table would hold over 12 million numbers, each independent one about 400,000: the joint approach stops fitting on a small board long before the independent one.</li>
+   <li><b>Measured, training:</b> 20,000 episodes took 2 to 4 seconds per run in plain Python. Train in simulation, then copy each drone’s table or network to that drone.</li>
+   <li><b>On a small board</b> the times will differ; what matters more is that each drone can sense the others well enough, since every policy here assumes it knows where the other drone is.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where this is used, and what comes next</h2>
+
+  <ul>
+   <li><b>Drone and robot teams:</b> sharing pads, aisles and airspace; usually trained together in simulation and flown with decentralised policies.</li>
+   <li><b>Traffic and networks:</b> traffic lights, wireless channels and power grids, where each controller’s best setting depends on its neighbours.</li>
+   <li><b>Games:</b> self-play produced strong players in board and video games.</li>
+   <li><b>Language-model agents:</b> Stage 11 builds teams of agents that hand work to each other. They are not trained with these methods, but the same problems return: conventions, coordination, and one agent’s choice changing what the others should do.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: independent and joint learners on the corridor and trap games, then two drones that must pass each other, and the table sizes as the team grows.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-44-multi-agent-rl.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-44-multi-agent-rl.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-44-multi-agent-rl.ipynb"><code>lesson-44-multi-agent-rl.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-44-multi-agent-rl.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-44-multi-agent-rl.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>That closes the lessons of Stage 7. The stage project brings it together: a drone that learns to land with Q-learning, then a small model that learns arithmetic from a reward a program checks. Stage 8 then moves from simulated drones to real control. See where this lesson leads on the <a href="../../concept-map/#marl">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="../../sources/#src-marl">Albrecht, Christianos and Schäfer, <i>Multi-Agent Reinforcement Learning: Foundations and Modern Approaches</i></a> (MIT Press 2024, free PDF), part 1, chapters 3 to 6 on games, solution concepts and first algorithms, then part 2, chapter 9, multi-agent deep reinforcement learning, for centralised training and value decomposition.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#multi-agent-rl">multi-agent RL</a> · <a href="../../glossary/#nash-equilibrium">Nash equilibrium</a> · <a href="../../glossary/#independent-learners">independent learners</a> · <a href="../../glossary/#non-stationarity">non-stationarity</a> · <a href="../../glossary/#ctde">centralised training, decentralised execution</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 44 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../43-reasoning-models/"><small>Before this</small><b>Lesson 43 · Reasoning models</b><span>GRPO and distillation.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Stage 7 project · Teach a model with a reward you can check</b><span>Put the stage together.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 7, Lesson 44</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-44-multi-agent-rl.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"q1": [["In the corridor game, why is (left, right) not a Nash equilibrium?", ["Because the two drones are not allowed by the rules to choose different sides", "Because only games with a single equilibrium can have any equilibrium at all", "Because either drone gains by switching alone, turning −1 into +1", "Because the two drones do not share the same reward in this particular game"], 2, "From a bump, one drone switching alone gives a pass.", ["Any pair of choices is allowed.", "Games often have several.", null, "They share it: +1 or −1 for both."]], ["What does non-stationarity mean for one learning drone?", ["The other drone keeps learning, so one move pays differently over time", "The landing pad moves to a new place on the field during each and every flight", "The rewards are pure noise and so cannot be learned by any method at all", "The drone is never allowed to stay still for more than a single step"], 0, "The other agent is part of its world, and that part changes.", [null, "The field itself is fixed.", "They can be learned, just not as if fixed.", "Staying is one of the moves."]]], "q2": [["With a random partner, what is A worth on average in the trap game?", ["+10, the best reward anywhere on the whole table", "+3, exactly the same as the safe choice C is worth", "0, since all of the rewards in that row cancel out", "−3.3, because of the −20 when the other picks B"], 3, "(10 − 20 + 0) ÷ 3 = −3.3.", ["Only if the other also chooses A.", "C is worth +3.", "They do not cancel.", null]], ["Why did the joint learner find the corridor plan sooner?", ["It trained on many more episodes than the independent pair of learners did", "It saw both drones’ moves in one table, so it never guessed the other’s", "Its table was much smaller than the two independent tables added together", "It was allowed to crash into the other drone without losing any points"], 1, "It learned values for each pair of moves directly.", ["Both trained for 20,000 episodes.", null, "It was larger: 3,600 against 1,440 numbers.", "Crashes cost both the same."]]], "final": [["What is a joint action?", ["The single best action of the strongest agent in the whole team", "An action that every agent in the team is required to take together", "The combination of the actions all agents take at one moment", "An action that can never be undone once any agent has taken it"], 2, "Rewards depend on everyone’s choices together.", ["It includes every agent.", "Agents choose separately.", null, "Undoing has nothing to do with it."]], ["Which statement about Nash equilibria is true?", ["A game always has exactly one, and it is always the best outcome there is", "Every agent gets the highest reward anywhere in the whole payoff table", "They exist only in games where the agents compete against each other", "Nobody can do better by changing only their own action"], 3, "A resting point, not necessarily a good one.", ["Games can have several, and some are poor.", "(C, C) in the trap game is an equilibrium worth 5.", "Team games have them too.", null]], ["In 100 corridor runs, how did the independent learners end up?", ["All 100 chose keep-left, simply because it is listed first in the table", "Half on both-left, half on both-right, none left mismatched", "Most stayed mismatched and kept on bumping into each other to the end", "They went on alternating between left and right in every single round"], 1, "50 and 50: a convention formed every time.", ["Order did not matter.", null, "None stayed mismatched.", "They settled."]], ["Why do independent learners miss (A, A) in the trap game?", ["While the partner explores, A’s penalties make it look bad, so both pick C", "They cannot represent three different actions in a table of their own", "They are trained for far too few rounds to ever try the action A at all", "The joint action (A, A) is not allowed by the rules of this particular game"], 0, "A’s average with a random partner is −3.3.", [null, "Three entries suffice.", "Both learners tried A many times.", "It is allowed and worth 10."]], ["What does centralised training with decentralised execution mean?", ["One central controller flies every drone by radio during the mission", "Each drone trains entirely alone and never shares any information", "Learning may use everyone’s information; each agent then acts alone", "Training happens on board each drone while it is flying the mission"], 2, "Train together in simulation, act alone in the field.", ["That is fully central control.", "That is fully independent learning.", null, "Training is done beforehand, in simulation."]], ["How many joint actions do four drones with 5 moves each have?", ["625", "125", "20", "1,024"], 0, "5 × 5 × 5 × 5 = 625.", [null, "That is three drones.", "That adds instead of multiplying.", "That is 4 to the power 5."]], ["What is self-play?", ["An agent that plays without receiving any rewards at all", "A drone flying entirely alone, with no other drones anywhere", "Two agents that share one single table of values between them", "An agent training against copies of itself"], 3, "It gives a partner that improves as fast as the learner.", ["It still has rewards.", "That is single-agent learning.", "That is a joint learner.", null]], ["What does every policy in our corridor experiment assume when flying?", ["A working radio link to a central computer on the ground", "That each drone knows where the other drone is", "That the bay above the middle is always kept empty", "That the other drone never moves from where it started"], 1, "Both see both positions; sensing matters on a real drone.", ["Decentralised execution needs no central link.", null, "The bay may be used by either.", "Both move."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const NS=[['The table','Rows: drone 1 keeps left or right. Columns: drone 2. Both get +1 if they pass (same side), −1 if they bump.'],
+ ['(left, left)','Pays +1. If drone 1 switched alone it would get −1; so would drone 2. Nobody gains by moving: an equilibrium.'],
+ ['(left, right)','Pays −1. Drone 1 switching to right gives +1. Someone gains by moving alone: not an equilibrium.'],
+ ['(right, left)','The same: −1, and either drone gains by switching. Not an equilibrium.'],
+ ['(right, right)','Pays +1, and switching alone gives −1. A second equilibrium, exactly as good as the first.']];
+function drawNash(st){const P=[[1,-1],[-1,1]],L=['keep left','keep right'];let h='';const cx=[200,320],cy=[110,200];
+ h+=`<text x="260" y="40" text-anchor="middle" style="font:600 13px var(--f-body);fill:var(--ink)">drone 2</text><text x="40" y="160" style="font:600 13px var(--f-body);fill:var(--ink)">drone 1</text>`;
+ L.forEach((l,j)=>h+=`<text x="${cx[j]}" y="62" text-anchor="middle" style="font:12px var(--f-body);fill:var(--mute)">${l}</text>`);L.forEach((l,i)=>h+=`<text x="130" y="${cy[i]+4}" text-anchor="end" style="font:12px var(--f-body);fill:var(--mute)">${l}</text>`);
+ const order=[[0,0],[0,1],[1,0],[1,1]];for(let i=0;i<2;i++)for(let j=0;j<2;j++){const k=order.findIndex(o=>o[0]===i&&o[1]===j)+1;const seen=st>=k,eq=P[i][j]===1;
+  h+=`<rect x="${cx[j]-55}" y="${cy[i]-38}" width="110" height="76" rx="8" style="fill:${seen?(eq?'var(--ok)':'var(--bad)'):'var(--card)'};opacity:${seen?(st===k?0.6:0.3):1};stroke:var(--line2)"/><text x="${cx[j]}" y="${cy[i]+6}" text-anchor="middle" style="font:600 18px var(--f-mono);fill:var(--ink)">${P[i][j]>0?'+1':'−1'}</text>${seen?`<text x="${cx[j]}" y="${cy[i]+28}" text-anchor="middle" style="font:11px var(--f-body);fill:var(--ink)">${eq?'equilibrium':'not'}</text>`:''}`}
+ return h}
+AM.stepper('nash',{steps:NS,draw:drawNash});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);const AL=['A','B','C'];let counts=null,kind='';
+function run(P,joint,seed){let s=seed;const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};const E=3000;let Q1=[0,0,0],Q2=[0,0,0],Q=[0,0,0,0,0,0,0,0,0];
+ const am=a=>{const m=Math.max(...a);const c=[];a.forEach((v,i)=>{if(v===m)c.push(i)});return c[Math.floor(rnd()*c.length)]};
+ for(let e=0;e<E;e++){const eps=Math.max(0.02,1-0.98*e/(0.7*E));let a1,a2;
+  if(joint){let k=rnd()<eps?Math.floor(rnd()*9):am(Q);a1=Math.floor(k/3);a2=k%3;Q[k]+=0.1*(P[a1][a2]-Q[k])}
+  else{a1=rnd()<eps?Math.floor(rnd()*3):am(Q1);a2=rnd()<eps?Math.floor(rnd()*3):am(Q2);const r=P[a1][a2];Q1[a1]+=0.1*(r-Q1[a1]);Q2[a2]+=0.1*(r-Q2[a2])}}
+ if(joint){const k=Q.indexOf(Math.max(...Q));return [Math.floor(k/3),k%3]}return [Q1.indexOf(Math.max(...Q1)),Q2.indexOf(Math.max(...Q2))]}
+const pay=()=>{const p=+$('mpen').value;return [[10,p,0],[p,6,4],[0,4,5]]};
+function train(joint){const P=pay();counts=[[0,0,0],[0,0,0],[0,0,0]];for(let s=1;s<=50;s++){const [i,j]=run(P,joint,s*7919+(+$('mpen').value+40)*13);counts[i][j]++}kind=joint?'joint learners':'independent pairs';draw()}
+function draw(){const p=+$('mpen').value;$('mpeno').textContent=(p<0?'−':'')+Math.abs(p);const P=pay();let h='';const x0=120,y0=40,c=90,r=60;
+ AL.forEach((l,j)=>h+=`<text x="${x0+j*c+c/2}" y="${y0-12}" text-anchor="middle" style="font:12px var(--f-body);fill:var(--mute)">other: ${l}</text>`);
+ for(let i=0;i<3;i++){h+=`<text x="${x0-10}" y="${y0+i*r+r/2+4}" text-anchor="end" style="font:12px var(--f-body);fill:var(--mute)">${AL[i]}</text>`;
+  for(let j=0;j<3;j++){const n=counts?counts[i][j]:0;h+=`<rect x="${x0+j*c+2}" y="${y0+i*r+2}" width="${c-4}" height="${r-4}" rx="6" style="fill:var(--acc);opacity:${counts?0.08+0.9*n/50:0.08};stroke:var(--line2)"/><text x="${x0+j*c+c/2}" y="${y0+i*r+24}" text-anchor="middle" style="font:600 14px var(--f-mono);fill:var(--ink)">${P[i][j]}</text><text x="${x0+j*c+c/2}" y="${y0+i*r+44}" text-anchor="middle" style="font:12px var(--f-body);fill:var(--ink)">${counts?n+' runs':''}</text>`}}
+ $('mgrid').innerHTML=h;$('mres').innerHTML=counts?`<div><span>Trained</span><b>${kind}</b></div><div><span>Runs that found (A, A), worth 10</span><b class="num">${counts[0][0]} of 50</b></div><div><span>Runs that settled on (C, C), worth 5</span><b class="num">${counts[2][2]} of 50</b></div>`:`<div><span>Press a button to train</span><b>—</b></div>`}
+$('mind').onclick=()=>train(false);$('mjoint').onclick=()=>train(true);$('mpen').oninput=()=>{counts=null;draw()};draw();
+
+}
+</script>
+</body>
+</html>

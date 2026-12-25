@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 7 project · Teach with a reward you can check · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=23">
+<link rel="stylesheet" href="../../assets/lesson.css?v=23">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=23"></script>
+</head>
+<body data-lesson="stage-7-checkable-reward" data-title="Stage 7 project · Teach with a reward you can check">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-7-checkable-reward.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-7">Stage 7 · Reinforcement learning</a></li><li aria-current="page">Stage 7 project</li></ol>
+  <h1>Teach a model with a reward you can check</h1>
+  <p class="lede">A drone that learns to land on a one-cell pad in a gusty wind with Q-learning, compared with a rule you write yourself; then a learner that masters 100 sums from a checker that only says right or wrong, and what GRPO’s group size buys.</p>
+  <p class="lmeta">Stage 7 project · about 120 minutes · after Stage 7 · optional, no marks</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#brief">Start the project</a><a class="am-btn" id="am-restart" hidden href="#brief">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-7-checkable-reward.ipynb">notebook</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="brief"><span class="rt-n">1</span><div><a href="#brief">The brief</a><small>What you build and what it reuses</small><span class="rt-c"></span></div></li><li data-secs="steps code"><span class="rt-n">2</span><div><a href="#steps">Build it</a><small>Six steps, in the notebook</small><span class="rt-c"></span></div></li><li data-secs="done further"><span class="rt-n">3</span><div><a href="#done">Check it</a><small>Done when, and the reference result</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#brief">1 The brief</a></li><li><a href="#steps">2 The steps</a></li><li><a href="#done">3 Done when</a></li><li><a href="#further">4 Take it further</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="brief">
+ <div class="wrap">
+  <h2>1 · What you will build</h2>
+
+  <p>Two learners that improve only from a reward a program can check. The first is a drone that learns to land on a one-cell pad in a gusty wind with <a href="../../lessons/40-q-learning/">Q-learning</a>; you will compare it with a rule you write yourself, and find out how much of the remaining failure is the wind and how much is the learner. The second learns sums from a checker that only says right or wrong, with <a href="../../lessons/43-reasoning-models/">GRPO</a>’s group advantage, and you will measure what the group size buys.</p>
+  <p>Both are what Stage 7 is about: no labelled answers, only a reward, and the habit of comparing a learner with the best you could do by hand.</p>
+  <ul>
+   <li><b>Time:</b> an hour or two. Optional, with no marks.</li>
+   <li><b>Uses:</b> states, rewards and returns (Lesson 39), Q-learning and ε-greedy exploration (Lesson 40), group advantages (Lesson 43).</li>
+   <li><b>Runs:</b> in your browser, in Colab or offline. NumPy only.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>2 · The steps</h2>
+
+  <ol>
+   <li><b>The field:</b> one step of a flight: steer, a gust that may push the drone sideways, drop one cell, and the reward on landing.</li>
+   <li><b>Q-learning:</b> the update that moves each value towards the reward plus the discounted best value of the next state.</li>
+   <li><b>Compare:</b> random flying, the learned policy, and your own rule (steer towards the pad), each over the same 1,000 windy flights.</li>
+   <li><b>The checker:</b> a function that says whether an answer to a + b is right.</li>
+   <li><b>Learn from the checker:</b> group advantages, (reward − group average) ÷ group spread, used to update a table of chances.</li>
+   <li><b>Price the group:</b> the same budget of 4,000 answers with groups of 2, 4, 8 and 16.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="done">
+ <div class="wrap">
+  <h2>3 · You are done when</h2>
+
+  <ul>
+   <li>Your Q-learning drone lands far more often than random flying, and close to your own rule.</li>
+   <li>Your learner gets most of the 100 sums right from the checker alone.</li>
+   <li>You can say why larger groups find more useful groups but do not learn faster on a fixed budget.</li>
+  </ul>
+  <h3>What the reference solution got</h3>
+  <p>Over 1,000 windy flights, random flying hit the pad 10.0% of the time, the Q-learning drone 56.1%, and the rule “steer towards the pad” 59.1%. The rule is about the best anyone can do here, since a gust in the last step can push any drone off a one-cell pad, so the learner got close to the limit the wind sets, without being told where the pad was. With 4,000 checked answers, groups of 2 or 4 got 84 to 88% of the sums right and groups of 16 only 74 to 78%: a larger group is more often useful (60 to 65% of groups held a right and a wrong answer, against 13 to 15% for pairs), but it spends the budget on fewer problems.</p>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap">
+  <h2>4 · Take it further</h2>
+
+  <ul>
+   <li>Widen the pad to three cells. How close do the learner and the rule get to 100% now?</li>
+   <li>Give the drone a battery: each move left or right costs 0.5. Does the learned policy steer less?</li>
+   <li>Make the sums two-digit. Why does a table of chances stop working, and what did Lesson 43 use instead?</li>
+  </ul>
+
+ </div>
+</section>
+
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Six steps from one step of a windy flight to a learner trained by a checker. Each has a check that says what went wrong, and a folded answer.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=project-stage-7-checkable-reward.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-7-checkable-reward.ipynb">Open in Colab</a></p>
+  <p class="small">Runs in your browser with nothing installed; the first start downloads Python, so give it a minute. NumPy only. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-7-checkable-reward.ipynb"><code>project-stage-7-checkable-reward.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install numpy jupyterlab
+jupyter lab project-stage-7-checkable-reward.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download numpy jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels numpy jupyterlab
+jupyter lab project-stage-7-checkable-reward.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>On to Stage 8, robotics and control, where the drone leaves the grid: positions and rotations in three dimensions, then control loops that hold it steady. See where this project leads on the <a href="../../concept-map/#qlearn">concept map</a>.</p>
+  <p class="small"><b>Uses:</b> <a href="../../lessons/39-mdp/">Lesson 39</a>, <a href="../../lessons/40-q-learning/">Lesson 40</a> and <a href="../../lessons/43-reasoning-models/">Lesson 43</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this project:</b> <a href="../../glossary/#q-learning">Q-learning</a> · <a href="../../glossary/#epsilon-greedy">ε-greedy</a> · <a href="../../glossary/#grpo">GRPO</a> · <a href="../../glossary/#group-advantage">group advantage</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/44-multi-agent-rl/"><small>Before this</small><b>Lesson 44 · Multi-agent reinforcement learning</b><span>The last lesson of Stage 7.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 45 · Frames, rotations and kinematics</b><span>Stage 8 starts here.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 7, project</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-7-checkable-reward.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=23"></script>
+<script>
+AM.quiz({"final": []});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>
