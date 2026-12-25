@@ -44,7 +44,7 @@ S.append(dict(id="comm", toc="Communities", h2="Natural groups: communities", bo
   <div class="scroll-x"><table class="wtab"><thead><tr><th>size</th><th>mostly stage</th><th>its best-connected entities</th></tr></thead><tbody>
    {"".join(f'<tr><td class="num">{c["size"]}</td><td class="num">{c["stage"]} ({pc(c["share"])})</td><td>{", ".join(c["top"])}</td></tr>' for c in CM)}
   </tbody></table></div>
-  <p>Some match a stage cleanly: search (Stage 3), speech, PID control, diffusion. Others cut across stages: the largest joins agents and language models with “work” from physics, and Bayes’ rule sits with the Kalman filter, which is right, since the Kalman filter is Bayes’ rule for moving things. On average {pc(R["purity"])} of a community comes from one stage: the graph’s groups are by topic, not by the order they were taught. GraphRAG uses the Leiden method, a refinement of Louvain that guarantees every community is connected inside, and builds a hierarchy of levels.</p>
+  <p>Some match a stage cleanly: search (Stage 3), speech, PID control, diffusion. Others cut across stages: the largest joins agents and language models with “work” from physics, and only because the everyday word “work” matches that entry’s name all over the course, a Lesson 58 linking error the graph inherits. Bayes’ rule sits with the Kalman filter, which is right, since the Kalman filter is Bayes’ rule for moving things. On average {pc(R["purity"])} of a community comes from one stage: the graph’s groups are by topic, not by the order they were taught. GraphRAG uses the Leiden method, a refinement of Louvain that guarantees every community is connected inside, and builds a hierarchy of levels.</p>
   {quizbox("q1")}
 '''))
 
