@@ -85,7 +85,7 @@ S.append(dict(id="ik", toc="Inverse kinematics", h2="Inverse kinematics: from wh
   <div class="scroll-x"><table class="wtab"><thead><tr><th>damping λ</th><th>steps to reach (1.2, 0.6)</th><th>out-of-reach target (2, 0): where the tip ends</th></tr></thead><tbody>
    {"".join(f'<tr><td class="num">{k}</td><td class="num">{v["near_its"]}</td><td>({f(v["far"][0])}, {f(v["far"][1])}), {f(v["far_miss"])} m short{", after thrashing between bent poses" if v["far_miss"] > 0.3 else ", with the arm stretched straight towards it"}</td></tr>' for k, v in DM.items())}
   </tbody></table></div>
-  <p>Too little damping reaches easy targets fastest but thrashes near the edge of its reach; too much is safe but slow. λ = 0.2 does both here. Real controllers pick λ by how close the arm is to a singularity.</p>
+  <p>Light damping gains nothing on the easy target ({DM['0.05']['near_its']} steps against {DM['0.2']['near_its']} for λ = 0.2) and thrashes near the edge of its reach; heavy damping is safe but slow ({DM['0.5']['near_its']} steps). λ = 0.2 is fast and safe here. Real controllers pick λ by how close the arm is to a singularity, light far from it and heavier near it.</p>
   {quizbox("q2")}
 '''))
 

@@ -50,7 +50,7 @@ print(round(worst(pid_policy, (1.7, 1.0, 1.0)), 3), round(worst(mlp, theta_perfe
     want = [max(hold(p, q, **kw) for kw in TESTS.values()) for p, q in ((pid_policy, (1.7, 1.0, 1.0)), (mlp, theta_perfect), (mlp, theta_varied))]
     if np.allclose(w, want):
         names = ["the PID", "the perfect-sim network", "the varied network"]
-        print(f"Right: worst cases {w[0]:.3f}, {w[1]:.3f} and {w[2]:.3f} m. The smallest belongs to {names[int(np.argmin(w))]}, the slowest climber: the best average and the best worst case are different questions.")
+        print(f"Right: worst cases {w[0]:.3f}, {w[1]:.3f} and {w[2]:.3f} m. The smallest belongs to {names[int(np.argmin(w))]}: the best average and the best worst case are different questions.")
     else:
         print("Not yet. Return max(hold(policy, params, **kw) for kw in TESTS.values()).")
 except (TypeError, ValueError):

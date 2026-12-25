@@ -2,12 +2,13 @@
 Experiment (course machine, NumPy, /home/user/s8/l47/exp.py): a drone's height over 60 s (climb to 2 m, hold, climb to 5 m, hold, down to
 1 m), simulated every 0.01 s. Sensors: an accelerometer at 100 Hz with noise 0.3 m/s^2 and a bias of 0.05 m/s^2; a barometer at 10 Hz
 with noise 0.3 m. Barometer alone: RMS error 0.30 m. A 1-second moving average: 0.20 m, but up to 0.51 m behind during a climb.
-Accelerometer alone, integrated twice: 2.2 m off after 10 s, 82 m after 60 s. Kalman filter with height and speed: 0.17 m, but only 58.5%
+Accelerometer alone, integrated twice: 2.2 m off after 10 s, 82 m after 60 s in our run (the bias alone gives 2.5 and 90 m by
+half b t^2; the noise adds a spread of about 0.56 and 8.4 m over 200 runs). Kalman filter with height and speed: 0.17 m, but only 58.5%
 of the time within its own two standard deviations, and it did better with a wrongly large process noise (q 3: 0.13 m), signs of a missing
 cause. With the accelerometer bias as a third state: 0.10 m, 96% within two standard deviations, the bias estimated at 0.050 (true 0.05),
 and q 0.3 (the true noise) is the best setting. Five noise seeds: 0.092 to 0.109 m. Barometer lost for 10 s: 3.74 m off for the two-state
 filter, which claimed 0.77 m; 0.51 m for the three-state filter, which claimed 0.94 m. One filter step: 8.7 us with NumPy 2 x 2 arrays,
-0.4 us written out in plain Python. Scalar worked example: estimate 10 (variance 4), reading 12 (variance 1): gain 0.8, new estimate 11.6,
+0.64 us written out in plain Python. Scalar worked example: estimate 10 (variance 4), reading 12 (variance 1): gain 0.8, new estimate 11.6,
 variance 0.8. Reading: Labbe, Kalman and Bayesian Filters in Python (CC BY 4.0), chapters 1 to 8 (titles from the repository's notebooks)."""
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -25,7 +26,7 @@ S.append(dict(id="why", toc="Noisy sensors", h2="Two bad sensors", body=f'''
   <p>Lesson 46’s controller trusted its height reading completely. Real drones measure height with two cheap sensors, and each is bad in its own way.</p>
   <ul>
    <li>A <b>barometer</b> reads air pressure, which falls as you climb. It never drifts, but every reading jumps around: in our simulated drone, by {f(R["baro_rms"])} m on average (RMS). Feed that straight to a PID and the motors twitch with every jump.</li>
-   <li>An <b>accelerometer</b> measures acceleration very smoothly, a hundred times a second. Add it up once and you get speed, twice and you get height. But it carries a small constant error, a <a href="{G}sensor-bias">bias</a> of 0.05 m/s², and adding up turns a small error into a big one: {f(R["acc_only_err_10s"],1)} m off after 10 s, {R["acc_only_err_60s"]:.0f} m after a minute.</li>
+   <li>An <b>accelerometer</b> measures acceleration very smoothly, a hundred times a second. Add it up once and you get speed, twice and you get height. But it carries a small constant error, a <a href="{G}sensor-bias">bias</a> of 0.05 m/s², and adding up turns a small error into a big one. The bias alone moves the height by ½ × 0.05 × t²: 2.5 m after 10 s, 90 m after a minute. The noise adds a drift of its own that can go either way (about ±0.6 m at 10 s and ±8 m at a minute); in our run the total came to {f(R["acc_only_err_10s"],1)} m after 10 s and {R["acc_only_err_60s"]:.0f} m after a minute.</li>
   </ul>
   <p>One is noisy but honest in the long run; the other is smooth but wanders. <a href="{G}sensor-fusion">Sensor fusion</a> combines them so that each covers the other’s weakness. You do it yourself on a dark road: you count your steps (smooth, drifting) and correct when you pass a lamp post you recognise (rare, but certain). The Kalman filter is the exact, optimal version of that habit.</p>
 '''))
@@ -104,7 +105,7 @@ S.append(dict(id="lab", toc="Filter lab", h2="Try it: fuse the sensors yourself"
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: small matrices, written out", body=f'''
   <ul>
    <li><b>Small arrays are slow in NumPy.</b> One predict-and-correct step with 2 × 2 NumPy arrays took {f(R["step_numpy_us"],1)} µs on the course machine (an Intel Xeon at 2.10 GHz); the same step written out as plain Python numbers took {f(R["step_plain_us"],1)} µs, twenty times faster. Each NumPy call has a fixed cost that tiny matrices never pay back. Flight controllers write their filters out in C for the same reason.</li>
-   <li><b>At 100 Hz</b> the written-out step uses about 40 µs of every second. A small board will be slower but nowhere near its limit; the real costs are bigger states (position, speed, attitude, sensor biases: two dozen numbers) and many sensors.</li>
+   <li><b>At 100 Hz</b> the written-out step uses about {R["step_plain_us"]*100:.0f} µs of every second. A small board will be slower but nowhere near its limit; the real costs are bigger states (position, speed, attitude, sensor biases: two dozen numbers) and many sensors.</li>
    <li><b>Keep the covariance healthy.</b> Rounding can make P lose its symmetry or go slightly negative over long flights; real filters use a symmetric update form and clamp the variances, the same lesson as the drifting rotation matrix of Lesson 45.</li>
   </ul>
 '''))
@@ -141,7 +142,7 @@ QUIZ = {
    ["That is hardware.", None, "That lags.", "That is buying, not fusing."]],
   ["Why does a 1-second moving average of the barometer cause trouble in a climb?", ["It adds new noise of its own to every reading", "It lags: up to 0.51 m behind the true height", "It uses too much memory", "It needs the accelerometer"], 1, "Averaging the past means being behind the present.",
    ["It removes noise.", None, "It is tiny.", "It uses only the barometer."]],
-  ["Integrating a slightly biased accelerometer twice gives what after a minute?", ["A height within a few centimetres of the truth", "A height 82 m off: small errors grow when added up", "Exactly the barometer reading", "Zero, because the noise cancels out"], 1, "Bias × time² grows fast.",
+  ["Integrating a slightly biased accelerometer twice gives what after a minute?", ["A height within a few centimetres of the true height", "About 90 m off: small errors grow when added up", "Exactly the barometer reading", "Zero, because the noise cancels out"], 1, "Bias × time² grows fast.",
    ["It drifts badly.", None, "They are separate sensors.", "It grows, it does not vanish."]],
   ["In the predict step, what happens to the spread P?", ["It always shrinks, because the physics is known exactly", "It grows by Q: guessing forward makes you less sure", "It is set to R", "It stays the same"], 1, "Only a reading shrinks it.",
    ["The physics is not exact.", None, "R belongs to the correction.", "Q is added."]],
@@ -231,7 +232,7 @@ CHEAT = dict(
     key=[(None, "K = P ÷ (P + R)", "Gain", "4 ÷ (4 + 1) = 0.8"), ("Update", "x ← x + K (z − x),  P ← (1 − K) P", "Correct", "10 → 11.6, P 4 → 0.8")],
     boxes=[
      dict(wide=True, h="The big idea", body='<p>A <a href="../../../glossary/#kalman-filter">Kalman filter</a> keeps a best guess and a spread. It <b>predicts</b> with the physics (spread grows by <a href="../../../glossary/#process-noise">Q</a>) and <b>corrects</b> with each reading (spread shrinks, weighted by the <a href="../../../glossary/#kalman-gain">gain</a> and <a href="../../../glossary/#measurement-noise">R</a>). Two uncertain sources together beat either alone.</p>'),
-     dict(h="Our drone, 60 s", body='<table><tr><td>barometer</td><td class="eq">0.30 m</td></tr><tr><td>1 s average</td><td class="eq">0.20 m, lags 0.51</td></tr><tr><td>accelerometer</td><td class="eq">82 m off</td></tr><tr><td>KF height, speed</td><td class="eq">0.17 m, overconfident</td></tr><tr><td>KF + bias</td><td class="eq">0.10 m, honest</td></tr></table>'),
+     dict(h="Our drone, 60 s", body='<table><tr><td>barometer</td><td class="eq">0.30 m</td></tr><tr><td>1 s average</td><td class="eq">0.20 m, lags 0.51</td></tr><tr><td>accelerometer</td><td class="eq">about 90 m off (½bt²)</td></tr><tr><td>KF height, speed</td><td class="eq">0.17 m, overconfident</td></tr><tr><td>KF + bias</td><td class="eq">0.10 m, honest</td></tr></table>'),
      dict(h="Tuning", body='<table><tr><td>Q too small</td><td>ignores sensor</td></tr><tr><td>R too large</td><td>same mistake</td></tr><tr><td>spread too narrow?</td><td>model missing something</td></tr></table>'),
      dict(h="Watch out", body='<ul><li>Check claimed spread against real errors.</li><li>Fix the model before tuning.</li><li>Reject wild readings first.</li><li>Tiny matrices: write them out.</li></ul>'),
      dict(wide=True, h="In code", body='<pre><code>x = F @ x + B * accel;  P = F @ P @ F.T + Q          # predict\nS = P[0, 0] + r**2;  K = P[:, 0] / S                  # correct with the barometer\nx = x + K * (baro - x[0]);  P = P - np.outer(K, P[0])</code></pre>'),
@@ -337,7 +338,7 @@ TERMS = [
  dict(id="sensor-fusion", name="Sensor fusion", also="data fusion", defn="Combining readings from several sensors, with their different errors, into one estimate better than any of them alone.",
       phys="A drone fuses a jumpy barometer with a drifting accelerometer into a height good to about 10 cm.", first=(F + "#why", "Lesson 47 · 1 Two bad sensors"), rel=["kalman-filter", "sensor-bias"]),
  dict(id="sensor-bias", name="Sensor bias", also="offset", defn="A steady error that a sensor adds to every reading; small biases grow large when readings are added up over time.",
-      phys="An accelerometer reading 0.05 m/s² too high puts a drone’s integrated height 82 m off after a minute.", first=(F + "#why", "Lesson 47 · 1 Two bad sensors"), rel=["sensor-fusion", "kalman-filter"]),
+      phys="An accelerometer reading 0.05 m/s² too high puts a drone’s integrated height about 90 m off after a minute (½ × 0.05 × 60²).", first=(F + "#why", "Lesson 47 · 1 Two bad sensors"), rel=["sensor-fusion", "kalman-filter"]),
  dict(id="kalman-gain", name="Kalman gain", also="K", defn="The weight given to a new reading against the current estimate, worked out from their uncertainties: near 1 trusts the reading, near 0 trusts the estimate.",
       phys="An estimate with variance 4 and a reading with variance 1 give a gain of 0.8.", first=(F + "#combine", "Lesson 47 · 3 Combining two uncertain numbers"), rel=["kalman-filter", "measurement-noise"]),
  dict(id="kalman-filter", name="Kalman filter", also="linear quadratic estimator", defn="A method that keeps a best estimate and its uncertainty, predicting forward with a model and correcting with each measurement; it is optimal for linear models with Gaussian noise.",

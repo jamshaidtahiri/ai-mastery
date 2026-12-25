@@ -2,8 +2,10 @@
 Experiment (course machine, NumPy, /home/user/s8/l46/exp.py with sim.py): a drone's height. Mass 1.2 kg, gravity 9.81, air drag 0.3 per
 second times mass times speed, motors that follow the command with a 0.05 s lag, thrust between 0 and twice the weight (23.5 N); it starts
 on the ground and is asked to hold 2 m. Simulated in steps of 2.5 ms; the controller runs at 400 Hz unless stated.
-P only (Kp 10): it never gets there, hanging 1.11 m short (weight / Kp predicts 1.18; drag and the wobble account for the rest) and still
-bobbing. Kp 40: 75% overshoot, 0.34 m short, still swinging. PI (10, 6): no lasting error but 97% overshoot and swinging. PID (10, 6, 6):
+P only (Kp 10): it never settles. With the 0.05 s motor lag the swing grows until the ground and the thrust limits catch it, and the drone
+bounces between the ground and 1.68 m (average over the last 2 s 1.11 m short; at rest it would need weight / Kp = 1.18 m). Kp 40: the same,
+between the ground and 3.5 m, 75% overshoot. The swing dies out only below a gain between 7.5 and 8 (Kp 7 settles 1.68 m short, = 11.77/7,
+after a few minutes; Kp 8 keeps a 1.06 m swing for 400 s). PI (10, 6): no lasting error but 97% overshoot and swinging. PID (10, 6, 6):
 1.7% overshoot, inside 5 cm by 2.38 s, no lasting error. Height noise 0.05 m: raw derivative saturates the motors (thrust spread 11.5 N, the
 drone sits 0.49 m low); derivative smoothed over 0.05 s: 2.98 s, thrust spread 5.9 N. Loop rate: 400 Hz to about 7 Hz barely matters;
 5 Hz overshoots 10%, 4 Hz never settles. Held on the ground for 3 s: with anti-windup it peaks at 2.08 m, without at 4.40 m.
@@ -31,8 +33,9 @@ S.append(dict(id="why", toc="Measure and correct", h2="Measure, compare, correct
 S.append(dict(id="p", toc="Proportional", h2="P: push in proportion to the error", body=f'''
   <p>The simplest rule: thrust proportional to the error. Two metres short, push hard; one centimetre short, push a little.</p>
   <p class="eq">u = K<sub>p</sub> · e,  e = setpoint − height</p>
-  <p>With K<sub>p</sub> = 10 newtons per metre, the drone lifts off and then stops short. It hangs {f(-R["P"]["ss_err"])} m below 2 m and keeps bobbing. The reason is simple arithmetic: to hold its weight of {R["hover_N"]} N, P needs an error of {R["hover_N"]} ÷ 10 = {f(R["droop_pred"])} m. No error, no thrust, so it can never sit exactly on the setpoint. This leftover is the <a href="{G}steady-state-error">steady-state error</a>.</p>
-  <p>Turn up the gain to K<sub>p</sub> = 40 and the leftover shrinks to {f(-R["P40"]["ss_err"])} m, but the drone shoots {R["P40"]["overshoot"]:.0f}% past its target and swings for ever. A stronger push gets there faster and carries more speed into the target, and the motor lag means the correction always arrives a little late. More gain buys accuracy with wobble. P alone cannot have both.</p>
+  <p>With K<sub>p</sub> = 10 newtons per metre, the drone lifts off, but it never gets near 2 m and never goes still: in the last 2 seconds of a 10-second flight it bounces between the ground and {R["P"]["hi2"]:.2f} m, {f(-R["P"]["ss_err"])} m short on average. Simple arithmetic says where it would hang if it ever went still: to hold its weight of {R["hover_N"]} N, P needs an error of {R["hover_N"]} ÷ 10 = {f(R["droop_pred"])} m. No error, no thrust, so P alone can never sit exactly on the setpoint. This leftover is the <a href="{G}steady-state-error">steady-state error</a>.</p>
+  <p>Why does it never go still? The motors take 0.05 s to answer, so every push arrives a little late, and a late push can feed a swing instead of calming it. In this simulation the swing dies out only when K<sub>p</sub> is below a value between 7.5 and 8. With K<sub>p</sub> = 7 it does go still, after a few minutes, {f(R["P7"]["pred"],2)} m short (11.77 ÷ 7), only about {R["P7"]["settled"]:.1f} m off the ground.</p>
+  <p>Turn up the gain to K<sub>p</sub> = 40: at rest it would need only 11.77 ÷ 40 = 0.29 m of error, but it never rests. It shoots {R["P40"]["overshoot"]:.0f}% past its target and keeps swinging between the ground and {R["P40"]["hi2"]:.1f} m. A stronger push gets there faster and carries more speed into the target, and the motor lag means the correction always arrives a little late. Low gain is steady but far short; high gain would be closer but never settles. P alone cannot have both.</p>
 '''))
 
 S.append(dict(id="pid", toc="I and D", h2="I remembers, D looks ahead", body=f'''
@@ -86,7 +89,7 @@ S.append(dict(id="lab", toc="Tuning lab", h2="Try it: tune the hover yourself", 
   <svg id="pplot" viewBox="0 0 440 260" width="440" role="img" aria-label="Height and thrust over ten seconds"></svg>
   <div class="res" id="pres" aria-live="polite"></div>
   <ol class="try">
-   <li>Set K<sub>i</sub> and K<sub>d</sub> to 0. How far short does it hang with K<sub>p</sub> = 10, and with 30?</li>
+   <li>Set K<sub>i</sub> and K<sub>d</sub> to 0. Does it ever go still with K<sub>p</sub> = 10, or with 30? Watch the lowest and highest points.</li>
    <li>Bring back K<sub>i</sub> = 6 only. How big is the overshoot? Now add K<sub>d</sub> until it stops swinging.</li>
    <li>Tick “held down” and untick anti-windup. How high does it fly when released?</li>
   </ol>
@@ -116,7 +119,7 @@ ROUTE = [("The loop", "Sections 1–4 · feedback, P, I and D, one step by hand"
 
 QUIZ = {
  "q1": [
-  ["With P only and K<sub>p</sub> = 10, why does the 1.2 kg drone hang short?", ["The motors are too weak to lift it all the way up to 2 m", "Holding 11.8 N needs a lasting error of about 1.2 m", "The sensor is wrong", "P makes it overshoot"], 1, "Thrust = Kp × error, so holding the weight needs a lasting error.",
+  ["With P only and K<sub>p</sub> = 10, why does the 1.2 kg drone stay short of 2 m on average?", ["The motors are too weak to lift it all the way up to 2 m", "Holding 11.8 N needs a lasting error of about 1.2 m", "The sensor is wrong", "P makes it overshoot"], 1, "Thrust = Kp × error, so holding the weight needs a lasting error. (It also never goes still: the motor lag keeps the swing going.)",
    ["They can push twice the weight.", None, "There is no noise in this run.", "With Kp 10 it never reaches the target."]],
   ["In the step by hand, the D term is −6 N. What does it mean?", ["The drone is falling fast and needs a much bigger push upwards", "The error is shrinking fast: about to arrive, so ease off", "The integral is negative", "The sensor failed"], 1, "The error fell from 0.52 to 0.50 m in 0.02 s: D brakes before arrival.",
    ["It is rising, not falling.", None, "I and D are separate terms.", "The readings are fine."]],
@@ -210,7 +213,7 @@ CHEAT = dict(
     key=[(None, "u = K<sub>p</sub> e + K<sub>i</sub> ∫e dt + K<sub>d</sub> de/dt", "PID", "10, 6, 6: 1.7% overshoot, 2.4 s"), ("P alone", "e<sub>left</sub> = weight ÷ K<sub>p</sub>", "Droop", "11.77 ÷ 10 ≈ 1.2 m")],
     boxes=[
      dict(wide=True, h="The big idea", body='<p>A <a href="../../../glossary/#feedback-loop">feedback loop</a> measures, compares with the <a href="../../../glossary/#setpoint">setpoint</a> and corrects, over and over. In a <a href="../../../glossary/#pid-controller">PID controller</a> P reacts to where you are, I to where you have been (removing the <a href="../../../glossary/#steady-state-error">steady-state error</a>), D to where you are heading (braking the <a href="../../../glossary/#overshoot">overshoot</a>).</p>'),
-     dict(h="Our drone, 2 m", body='<table><tr><td>P 10</td><td class="eq">1.1 m short</td></tr><tr><td>P 40</td><td class="eq">75% over, swings</td></tr><tr><td>PI 10, 6</td><td class="eq">97% over</td></tr><tr><td>PID 10, 6, 6</td><td class="eq">1.7%, 2.4 s</td></tr></table>'),
+     dict(h="Our drone, 2 m", body='<table><tr><td>P 10</td><td class="eq">swings, ground to 1.7 m</td></tr><tr><td>P 40</td><td class="eq">75% over, swings</td></tr><tr><td>PI 10, 6</td><td class="eq">97% over</td></tr><tr><td>PID 10, 6, 6</td><td class="eq">1.7%, 2.4 s</td></tr></table>'),
      dict(h="Real troubles and fixes", body='<table><tr><td>noise</td><td>smooth D</td></tr><tr><td>windup</td><td>stop I at limits: 2.08 m not 4.40</td></tr><tr><td>unknown weight</td><td>keep I</td></tr><tr><td>slow loop</td><td>fails at 4–5 Hz here</td></tr></table>'),
      dict(h="Watch out", body='<ul><li>Gains from simulation are a first guess.</li><li>Tune on a tether, small steps.</li><li>Fast loops inside slow ones.</li><li>A late loop acts like a slow loop.</li></ul>'),
      dict(wide=True, h="In code", body='<pre><code>e = setpoint - height\nI += e * dt                                    # skip while the motors are at a limit\nd = (e - prev) / dt; prev = e\nthrust = min(max(kp * e + ki * I + kd * d, 0), thrust_max)</code></pre>'),
@@ -249,8 +252,12 @@ C2 = '''def P(kp):
     return lambda e, dt: kp * e
 
 for kp in (10, 40):
-    report(f"P, Kp {kp}", fly(P(kp))[0])
-print("predicted droop for Kp 10:", round(M * GRAV / 10, 3), "m")'''
+    zs = fly(P(kp))[0]; last = zs[-int(2 / DT):]
+    report(f"P, Kp {kp}", zs)
+    print(f"   last 2 s: between {last.min():.2f} and {last.max():.2f} m (never goes still)")
+print("predicted droop for Kp 10:", round(M * GRAV / 10, 3), "m")
+zs = fly(P(7), T=200)[0]                                     # low gain: the swing dies out, slowly
+print(f"Kp 7 after 200 s: {zs[-1]:.2f} m high, {2 - zs[-1]:.2f} m short; predicted {M * GRAV / 7:.2f} m short")'''
 
 C3 = '''def PID(kp, ki, kd, anti_windup=True, smooth=None, feedforward=0.0):
     state = dict(I=0.0, prev=None, d=0.0)
@@ -315,7 +322,7 @@ TERMS = [
  dict(id="pid-controller", name="PID controller", also="three-term controller", defn="A controller whose command is a weighted sum of the error (P), its running total (I) and its rate of change (D).",
       phys="Gains 10, 6 and 6 lift the 1.2 kg drone to 2 m with 1.7% overshoot in 2.4 s.", first=(F + "#pid", "Lesson 46 · 3 I remembers, D looks ahead"), rel=["feedback-loop", "integral-windup", "steady-state-error"]),
  dict(id="steady-state-error", name="Steady-state error", also="offset, droop", defn="The error left once a controlled system has settled; a proportional controller alone leaves one whenever holding the output needs effort.",
-      phys="P alone with gain 10 leaves the drone hanging about 1.1 m short of 2 m.", first=(F + "#p", "Lesson 46 · 2 P: push in proportion"), rel=["pid-controller"]),
+      phys="P alone with gain 7 lets the drone settle 1.68 m short of 2 m (11.77 N ÷ 7); higher gains never settle.", first=(F + "#p", "Lesson 46 · 2 P: push in proportion"), rel=["pid-controller"]),
  dict(id="overshoot", name="Overshoot", also="percent overshoot", defn="How far a response goes past its setpoint before coming back, usually as a percentage of the step.",
       phys="PI without D overshoots by 97%; adding D brings it to 1.7%.", first=(F + "#pid", "Lesson 46 · 3 I remembers, D looks ahead"), rel=["settling-time"]),
  dict(id="settling-time", name="Settling time", also="time to settle", defn="The time after which the response stays within a chosen band around the setpoint.",

@@ -4001,7 +4001,7 @@
   "name": "Sensor bias",
   "also": "offset",
   "defn": "A steady error that a sensor adds to every reading; small biases grow large when readings are added up over time.",
-  "phys": "An accelerometer reading 0.05 m/s² too high puts a drone’s integrated height 82 m off after a minute.",
+  "phys": "An accelerometer reading 0.05 m/s² too high puts a drone’s integrated height about 90 m off after a minute (½ × 0.05 × 60²).",
   "first": [
    "../lessons/47-kalman/#why",
    "Lesson 47 · 1 Two bad sensors"
@@ -4209,7 +4209,7 @@
   "name": "Steady-state error",
   "also": "offset, droop",
   "defn": "The error left once a controlled system has settled; a proportional controller alone leaves one whenever holding the output needs effort.",
-  "phys": "P alone with gain 10 leaves the drone hanging about 1.1 m short of 2 m.",
+  "phys": "P alone with gain 7 lets the drone settle 1.68 m short of 2 m (11.77 N ÷ 7); higher gains never settle.",
   "first": [
    "../lessons/46-pid/#p",
    "Lesson 46 · 2 P: push in proportion"

@@ -2200,11 +2200,11 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/26-segmentation/#pixels">Lesson 26 · 1 A label per pixel</a></p>
  <div class="rel"><a class="chip" href="#mean-iou">Mean IoU</a> <a class="chip" href="#encoder-decoder">Encoder-decoder</a> <a class="chip" href="#object-detection">Object detection</a></div>
 </article>
-<article class="term" id="sensor-bias" data-text="sensor bias offset a steady error that a sensor adds to every reading; small biases grow large when readings are added up over time. an accelerometer reading 0.05 m/s² too high puts a drone’s integrated height 82 m off after a minute.">
+<article class="term" id="sensor-bias" data-text="sensor bias offset a steady error that a sensor adds to every reading; small biases grow large when readings are added up over time. an accelerometer reading 0.05 m/s² too high puts a drone’s integrated height about 90 m off after a minute (½ × 0.05 × 60²).">
  <h2><a href="#sensor-bias">Sensor bias</a></h2>
  <p class="also">Also called: offset</p>
  <p>A steady error that a sensor adds to every reading; small biases grow large when readings are added up over time.</p>
- <p class="phys"><b>What it means in the real world:</b> An accelerometer reading 0.05 m/s² too high puts a drone’s integrated height 82 m off after a minute.</p>
+ <p class="phys"><b>What it means in the real world:</b> An accelerometer reading 0.05 m/s² too high puts a drone’s integrated height about 90 m off after a minute (½ × 0.05 × 60²).</p>
  <p class="meta">First seen in <a href="../lessons/47-kalman/#why">Lesson 47 · 1 Two bad sensors</a></p>
  <div class="rel"><a class="chip" href="#sensor-fusion">Sensor fusion</a> <a class="chip" href="#kalman-filter">Kalman filter</a></div>
 </article>
@@ -2312,11 +2312,11 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/14-state-space-search/#problem">Lesson 14 · 1 A search problem</a></p>
  <div class="rel"><a class="chip" href="#frontier">Frontier</a> <a class="chip" href="#breadth-first-search">Breadth-first search</a> <a class="chip" href="#branching-factor">Branching factor</a></div>
 </article>
-<article class="term" id="steady-state-error" data-text="steady-state error offset, droop the error left once a controlled system has settled; a proportional controller alone leaves one whenever holding the output needs effort. p alone with gain 10 leaves the drone hanging about 1.1 m short of 2 m.">
+<article class="term" id="steady-state-error" data-text="steady-state error offset, droop the error left once a controlled system has settled; a proportional controller alone leaves one whenever holding the output needs effort. p alone with gain 7 lets the drone settle 1.68 m short of 2 m (11.77 n ÷ 7); higher gains never settle.">
  <h2><a href="#steady-state-error">Steady-state error</a></h2>
  <p class="also">Also called: offset, droop</p>
  <p>The error left once a controlled system has settled; a proportional controller alone leaves one whenever holding the output needs effort.</p>
- <p class="phys"><b>What it means in the real world:</b> P alone with gain 10 leaves the drone hanging about 1.1 m short of 2 m.</p>
+ <p class="phys"><b>What it means in the real world:</b> P alone with gain 7 lets the drone settle 1.68 m short of 2 m (11.77 N ÷ 7); higher gains never settle.</p>
  <p class="meta">First seen in <a href="../lessons/46-pid/#p">Lesson 46 · 2 P: push in proportion</a></p>
  <div class="rel"><a class="chip" href="#pid-controller">PID controller</a></div>
 </article>

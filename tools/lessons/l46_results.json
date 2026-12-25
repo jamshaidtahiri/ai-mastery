@@ -4,14 +4,18 @@
   "settle": null,
   "rise": null,
   "ss_err": -1.108,
-  "u_std_last2": 5.89
+  "u_std_last2": 5.89,
+  "lo2": 0.0,
+  "hi2": 1.68
  },
  "P40": {
   "overshoot": 74.8,
   "settle": null,
   "rise": 0.7,
   "ss_err": -0.335,
-  "u_std_last2": 11.33
+  "u_std_last2": 11.33,
+  "lo2": 0.0,
+  "hi2": 3.5
  },
  "PI": {
   "overshoot": 96.9,
@@ -552,5 +556,13 @@
    2.0,
    2.0
   ]
- }
+ },
+ "P7": {
+  "settled": 0.317,
+  "swing200": 0.051,
+  "lo10": 0.03,
+  "hi10": 0.6,
+  "pred": 1.682
+ },
+ "P7_5_swing200": 0.42
 }

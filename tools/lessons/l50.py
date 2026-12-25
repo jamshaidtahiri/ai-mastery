@@ -8,7 +8,7 @@ randomised drones (0.9 to 1.5 kg, motors 0.03 to 0.12 s, noise up to 0.05 m, up 
 test. Training took 12 to 13 s (perfect) and 18 to 20 s (randomised). Results (holding error RMS over the last 4 s; cost): see l50_results.json
 "summary". Perfect-sim network: best of all where it was trained (cost 1.10 against PID 2.31) but 0.175 m swinging at 120 ms delay, 0.887 m
 with 0.3 s motors, 0.432 m on the combined test drone. Randomised network: 0.009 m at home, 0.005 / 0.168 / 0.064 m on the same three. PID:
-0.035 to 0.094 m everywhere, slowest to climb. One decision of the network: 9.4 us in NumPy. SmolVLA (Shukor et al., arXiv 2506.01844):
+0.035 to 0.094 m everywhere, slowest to settle (inside 5 cm after 4.65 s, against 0.9 to 1.2 s for the perfect-sim network and 1.15 to 3.0 s for the randomised one; l50_results.json "settle"). One decision of the network: 9.4 us in NumPy. SmolVLA (Shukor et al., arXiv 2506.01844):
 Apache-2.0, about 0.5B parameters on its model card, "designed to be trained on a single GPU and deployed on consumer-grade GPUs or even CPUs".
 Reading: Lynch and Park, Modern Robotics, chapter 11, Robot Control (title checked)."""
 import sys, os, json
@@ -18,6 +18,7 @@ from lessonkit import stepper_html, quizbox
 HERE = os.path.dirname(__file__)
 G = "../../glossary/#"
 R = json.load(open(os.path.join(HERE, "l50_results.json")))
+ST = R["settle"]
 SM = R["summary"]; NOM, RND, PID = SM["nom"], SM["rand"], SM["pid"]
 H0 = "nominal (as trained)"; CB = "1.45 kg, motors 0.15 s, noise 0.06 m, 80 ms late"
 TS = [r["seconds"] for r in R["train"]["nom"]]; TR = [r["seconds"] for r in R["train"]["rand"]]
@@ -47,11 +48,11 @@ S.append(dict(id="round", toc="One round by hand", h2="One round, step by step",
 
 S.append(dict(id="home", toc="At home in the simulator", h2="In its own simulator, it beats PID", body=f'''
   <p>Trained in the perfect simulator (exactly 1.2 kg, motors exactly 0.05 s, no noise, no delay), averaged over three training runs:</p>
-  <div class="scroll-x"><table class="wtab"><thead><tr><th>controller</th><th>cost (error × time)</th><th>highest point</th><th>holding error</th></tr></thead><tbody>
-   <tr><td>PID from Lesson 46</td><td class="num">{f(PID[H0]["cost"],2)}</td><td class="num">{f(PID[H0]["peak"],2)} m</td><td class="num">{f(PID[H0]["hold"])} m</td></tr>
-   <tr><td>network, learned in the perfect simulator</td><td class="num"><b>{f(NOM[H0]["cost"],2)}</b></td><td class="num">{f(NOM[H0]["peak"],2)} m</td><td class="num"><b>{f(NOM[H0]["hold"])} m</b></td></tr>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>controller</th><th>cost (error × time)</th><th>highest point</th><th>holding error</th><th>inside 5 cm of 2 m after</th></tr></thead><tbody>
+   <tr><td>PID from Lesson 46</td><td class="num">{f(PID[H0]["cost"],2)}</td><td class="num">{f(PID[H0]["peak"],2)} m</td><td class="num">{f(PID[H0]["hold"])} m</td><td class="num">{ST["pid"]:.2f} s</td></tr>
+   <tr><td>network, learned in the perfect simulator</td><td class="num"><b>{f(NOM[H0]["cost"],2)}</b></td><td class="num">{f(NOM[H0]["peak"],2)} m</td><td class="num"><b>{f(NOM[H0]["hold"])} m</b></td><td class="num"><b>{min(ST["nom"]):.1f} to {max(ST["nom"]):.1f} s</b></td></tr>
   </tbody></table></div>
-  <p>The learned controller climbs twice as fast with almost no overshoot and then sits still to the millimetre. It found something no three-gain PID can do: push hard early, brake at exactly the right moment for this drone. That last phrase is the problem.</p>
+  <p>The learned controller is inside 5 cm of the target after about a second, where the PID, which overshoots to {f(PID[H0]["peak"],2)} m, needs {ST["pid"]:.2f} s; then it sits still to the millimetre. (The time is measured on one noise-free flight per training run.) It found something no three-gain PID can do: push hard early, brake at exactly the right moment for this drone. That last phrase is the problem.</p>
   {quizbox("q1")}
 '''))
 
@@ -67,7 +68,7 @@ S.append(dict(id="gap", toc="The reality gap", h2="The reality gap, measured", b
 
 S.append(dict(id="random", toc="Domain randomisation", h2="Closing the gap: train on many drones", body=f'''
   <p>The fix is surprisingly simple. Instead of one perfect drone, give every training flight a different one: weight anywhere from 0.9 to 1.5 kg, motors from 0.03 to 0.12 s, sensor noise up to 5 cm, readings up to 40 ms late. This is <a href="{G}domain-randomisation">domain randomisation</a>. A controller that must work on all of them cannot rely on the quirks of any one, and the real drone, with luck, is just one more variation.</p>
-  <p>The last column of the table shows the result. The randomised network gives up a little at home (cost {f(RND[H0]["cost"],2)} against {f(NOM[H0]["cost"],2)}) and in exchange holds {f(RND["120 ms late"]["hold"])} m at 120 ms delay, {f(RND[CB]["hold"])} m on the combined drone, and stays close to the PID on most tests, while still climbing about twice as fast. It even handled conditions outside what it trained on (120 ms, 0.2 s motors), within limits: with motors six times slower than its slowest training drone it swings by {f(RND["motors 0.3 s"]["hold"],2)} m, worse than the PID.</p>
+  <p>The last column of the table shows the result. The randomised network gives up a little at home (cost {f(RND[H0]["cost"],2)} against {f(NOM[H0]["cost"],2)}) and in exchange holds {f(RND["120 ms late"]["hold"])} m at 120 ms delay, {f(RND[CB]["hold"])} m on the combined drone, and stays close to the PID on most tests, while still settling sooner at home ({min(ST["rand"]):.1f} to {max(ST["rand"]):.1f} s inside 5 cm, against the PID’s {ST["pid"]:.2f} s). It even handled conditions outside what it trained on (120 ms, 0.2 s motors), within limits: with 0.3 s motors, 2.5 times slower than its slowest training drone (0.12 s), it swings by {f(RND["motors 0.3 s"]["hold"],2)} m, worse than the PID.</p>
   <p>Three lessons from the table carry over to every learned controller:</p>
   <ul>
    <li><b>Test away from home.</b> A score in the training simulator says almost nothing about the real machine.</li>

@@ -68,6 +68,7 @@ S.append(dict(id="smooth", toc="Smoothing and flying", h2="From a path to someth
    <tr><td>0.5 m grid as planned</td><td class="num">{GF["raw_stops"]}</td><td class="num">{f(GF["raw"])} s</td></tr>
    <tr><td>0.5 m grid shortcut</td><td class="num">{GF["short_stops"]}</td><td class="num">{f(GF["short"])} s</td></tr>
   </tbody></table></div>
+  <p>How each time is worked out: between two stops the drone speeds up for 1.5 s (covering 2.25 m), cruises at 3 m/s, and brakes for 1.5 s, so a straight run of L metres takes L ÷ 3 + 1.5 s. A run shorter than 4.5 m never reaches 3 m/s: it speeds up for half the way and brakes for the other half, 2 × √(L ÷ 2) s. The first RRT path after shortcutting, {f(R["timing_example"]["length"],2)} m with 6 stops, splits into seven runs of 10.5, 4.1, 9.4, 2.7, 12.5, 0.5 and 5.1 m; adding up their times gives {f(R["timing_example"]["t"],1)} s. If every run were longer than 4.5 m it would be 44.85 ÷ 3 + 7 × 1.5 = 25.5 s; the short runs save time because they never need the full speed-up and braking. (A step-by-step simulation of the same speed limits gives {f(R["timing_example"]["t_numeric"],1)} s.)</p>
   <p>The path length hardly matters next to the number of stops. Real drones go one step further and replace the corners by smooth curves, a <a href="{G}trajectory">trajectory</a>: a position for every instant, with speeds and accelerations the motors can deliver. Lesson 46’s controller then follows it.</p>
   {quizbox("q2")}
 '''))

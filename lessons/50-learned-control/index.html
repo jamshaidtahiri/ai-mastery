@@ -73,11 +73,11 @@
   <h2>4 · In its own simulator, it beats PID</h2>
 
   <p>Trained in the perfect simulator (exactly 1.2 kg, motors exactly 0.05 s, no noise, no delay), averaged over three training runs:</p>
-  <div class="scroll-x"><table class="wtab"><thead><tr><th>controller</th><th>cost (error × time)</th><th>highest point</th><th>holding error</th></tr></thead><tbody>
-   <tr><td>PID from Lesson 46</td><td class="num">2.31</td><td class="num">2.57 m</td><td class="num">0.035 m</td></tr>
-   <tr><td>network, learned in the perfect simulator</td><td class="num"><b>1.10</b></td><td class="num">2.04 m</td><td class="num"><b>0.001 m</b></td></tr>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>controller</th><th>cost (error × time)</th><th>highest point</th><th>holding error</th><th>inside 5 cm of 2 m after</th></tr></thead><tbody>
+   <tr><td>PID from Lesson 46</td><td class="num">2.31</td><td class="num">2.57 m</td><td class="num">0.035 m</td><td class="num">4.65 s</td></tr>
+   <tr><td>network, learned in the perfect simulator</td><td class="num"><b>1.10</b></td><td class="num">2.04 m</td><td class="num"><b>0.001 m</b></td><td class="num"><b>0.9 to 1.2 s</b></td></tr>
   </tbody></table></div>
-  <p>The learned controller climbs twice as fast with almost no overshoot and then sits still to the millimetre. It found something no three-gain PID can do: push hard early, brake at exactly the right moment for this drone. That last phrase is the problem.</p>
+  <p>The learned controller is inside 5 cm of the target after about a second, where the PID, which overshoots to 2.57 m, needs 4.65 s; then it sits still to the millimetre. (The time is measured on one noise-free flight per training run.) It found something no three-gain PID can do: push hard early, brake at exactly the right moment for this drone. That last phrase is the problem.</p>
   <div class="quiz" data-quiz="q1"></div>
 
  </div>
@@ -100,7 +100,7 @@
   <h2>6 · Closing the gap: train on many drones</h2>
 
   <p>The fix is surprisingly simple. Instead of one perfect drone, give every training flight a different one: weight anywhere from 0.9 to 1.5 kg, motors from 0.03 to 0.12 s, sensor noise up to 5 cm, readings up to 40 ms late. This is <a href="../../glossary/#domain-randomisation">domain randomisation</a>. A controller that must work on all of them cannot rely on the quirks of any one, and the real drone, with luck, is just one more variation.</p>
-  <p>The last column of the table shows the result. The randomised network gives up a little at home (cost 1.32 against 1.10) and in exchange holds 0.005 m at 120 ms delay, 0.064 m on the combined drone, and stays close to the PID on most tests, while still climbing about twice as fast. It even handled conditions outside what it trained on (120 ms, 0.2 s motors), within limits: with motors six times slower than its slowest training drone it swings by 0.17 m, worse than the PID.</p>
+  <p>The last column of the table shows the result. The randomised network gives up a little at home (cost 1.32 against 1.10) and in exchange holds 0.005 m at 120 ms delay, 0.064 m on the combined drone, and stays close to the PID on most tests, while still settling sooner at home (1.1 to 3.0 s inside 5 cm, against the PID’s 4.65 s). It even handled conditions outside what it trained on (120 ms, 0.2 s motors), within limits: with 0.3 s motors, 2.5 times slower than its slowest training drone (0.12 s), it swings by 0.17 m, worse than the PID.</p>
   <p>Three lessons from the table carry over to every learned controller:</p>
   <ul>
    <li><b>Test away from home.</b> A score in the training simulator says almost nothing about the real machine.</li>
