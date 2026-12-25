@@ -84,7 +84,7 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
 </section>
 <div class="find">
  <input id="q" type="search" placeholder="Filter terms, e.g. cosine, length, search" aria-label="Filter glossary terms">
- <nav class="az" aria-label="Jump to letter"><a href="#L-A">A</a><a href="#L-B">B</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-F">F</a><a href="#L-G">G</a><a href="#L-H">H</a><a href="#L-I">I</a><a href="#L-K">K</a><a href="#L-L">L</a><a href="#L-M">M</a><a href="#L-N">N</a><a href="#L-O">O</a><a href="#L-P">P</a><a href="#L-Q">Q</a><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a></nav>
+ <nav class="az" aria-label="Jump to letter"><a href="#L-A">A</a><a href="#L-B">B</a><a href="#L-C">C</a><a href="#L-D">D</a><a href="#L-E">E</a><a href="#L-F">F</a><a href="#L-G">G</a><a href="#L-H">H</a><a href="#L-I">I</a><a href="#L-J">J</a><a href="#L-K">K</a><a href="#L-L">L</a><a href="#L-M">M</a><a href="#L-N">N</a><a href="#L-O">O</a><a href="#L-P">P</a><a href="#L-Q">Q</a><a href="#L-R">R</a><a href="#L-S">S</a><a href="#L-T">T</a><a href="#L-U">U</a><a href="#L-V">V</a><a href="#L-W">W</a></nav>
  <span class="count" id="count" aria-live="polite"></span>
 </div>
 </div>
@@ -432,6 +432,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/11-clustering-pca-knn/#kmeans">Lesson 11 · 2 k-means</a></p>
  <div class="rel"><a class="chip" href="#k-means">k-means</a></div>
 </article>
+<article class="term" id="companion-computer" data-text="companion computer mission computer, onboard computer a second, more powerful computer on a robot that runs slower, heavier work such as vision, mapping, planning and ai, and talks to the flight controller. a raspberry pi or jetson class board running ros 2 beside the flight controller.">
+ <h2><a href="#companion-computer">Companion computer</a></h2>
+ <p class="also">Also called: mission computer, onboard computer</p>
+ <p>A second, more powerful computer on a robot that runs slower, heavier work such as vision, mapping, planning and AI, and talks to the flight controller.</p>
+ <p class="phys"><b>What it means in the real world:</b> A Raspberry Pi or Jetson class board running ROS 2 beside the flight controller.</p>
+ <p class="meta">First seen in <a href="../lessons/49-ros2-px4-sim/#why">Lesson 49 · 1 Four parts, one drone</a></p>
+ <div class="rel"><a class="chip" href="#flight-controller">Flight controller</a> <a class="chip" href="#ros-node">Node (ROS 2)</a></div>
+</article>
 <article class="term" id="component" data-text="component coordinate, entry, element one of the numbers inside a vector. the arrow (3, 4) has an x component of 3 and a y component of 4. how far an arrow goes along each direction: across and up for a walk, flour, sugar and rice for a shopping list, one test point each for a pcb&#x27;s voltage readings.">
  <h2><a href="#component">Component</a></h2>
  <p class="also">Also called: coordinate, entry, element</p>
@@ -463,6 +471,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Feed drops with chance 0.95 if both battery and interference are bad, 0.7 battery only, 0.6 interference only, 0.05 neither.</p>
  <p class="meta">First seen in <a href="../lessons/12-bayesian-networks/#graph">Lesson 12 · 2 The graph</a></p>
  <div class="rel"><a class="chip" href="#bayesian-network">Bayesian network</a> <a class="chip" href="#conditional-probability">Conditional probability</a></div>
+</article>
+<article class="term" id="configuration-space" data-text="configuration space c-space the space of all positions (or joint settings) a robot can take, with obstacles grown so that the robot can be planned as a single point. grown by the drone’s 0.3 m radius, a 0.5 m gap in a wall closes.">
+ <h2><a href="#configuration-space">Configuration space</a></h2>
+ <p class="also">Also called: C-space</p>
+ <p>The space of all positions (or joint settings) a robot can take, with obstacles grown so that the robot can be planned as a single point.</p>
+ <p class="phys"><b>What it means in the real world:</b> Grown by the drone’s 0.3 m radius, a 0.5 m gap in a wall closes.</p>
+ <p class="meta">First seen in <a href="../lessons/48-motion-planning/#cspace">Lesson 48 · 2 The drone is not a point</a></p>
+ <div class="rel"><a class="chip" href="#motion-planning">Motion planning</a></div>
 </article>
 <article class="term" id="confusion-matrix" data-text="confusion matrix error matrix, tp fp fn tn a table counting true positives, false positives, false negatives and true negatives. for the factory tester: 19 caught, 49 false alarms, 1 missed, 931 correctly passed.">
  <h2><a href="#confusion-matrix">Confusion matrix</a></h2>
@@ -511,6 +527,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> 1,898 parameters read the digits at 98.3%, better than an MLP with 4,810.</p>
  <p class="meta">First seen in <a href="../lessons/24-cnn/#grid">Lesson 24 · 1 A picture is a grid</a></p>
  <div class="rel"><a class="chip" href="#convolution">Convolution</a> <a class="chip" href="#pooling">Pooling</a> <a class="chip" href="#feature-map">Feature map</a></div>
+</article>
+<article class="term" id="coordinate-frame" data-text="coordinate frame frame, reference frame an origin and a set of axes from which positions and directions are measured; the same point has different coordinates in different frames. your drone’s camera sees the pad at (3, 1); the map has it at (9, 8). same pad, two frames.">
+ <h2><a href="#coordinate-frame">Coordinate frame</a></h2>
+ <p class="also">Also called: frame, reference frame</p>
+ <p>An origin and a set of axes from which positions and directions are measured; the same point has different coordinates in different frames.</p>
+ <p class="phys"><b>What it means in the real world:</b> Your drone’s camera sees the pad at (3, 1); the map has it at (9, 8). Same pad, two frames.</p>
+ <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#why">Lesson 45 · 1 Where is it?</a></p>
+ <div class="rel"><a class="chip" href="#rotation-matrix">Rotation matrix</a> <a class="chip" href="#homogeneous-transform">Homogeneous transform</a></div>
 </article>
 <article class="term" id="cosine-distance" data-text="cosine distance 1 − cosine 1 − cos θ. zero for the same direction, 1 for unrelated, 2 for opposite. many vector databases report this instead of the similarity. the same alignment idea turned into a &#x27;how far apart&#x27; number, so smaller means more alike.">
  <h2><a href="#cosine-distance">Cosine distance</a></h2>
@@ -664,6 +688,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#fails">Lesson 37 · 5 Where it fails</a></p>
  <div class="rel"><a class="chip" href="#hallucination">Hallucination</a></div>
 </article>
+<article class="term" id="domain-randomisation" data-text="domain randomisation dynamics randomisation training in simulation with the uncertain parts of the world (mass, delays, friction, lighting, noise) changed at random every episode, so that the learned policy works across all of them. training on drones of 0.9 to 1.5 kg with varied motors cut the error on a test drone from 0.43 to 0.06 m.">
+ <h2><a href="#domain-randomisation">Domain randomisation</a></h2>
+ <p class="also">Also called: dynamics randomisation</p>
+ <p>Training in simulation with the uncertain parts of the world (mass, delays, friction, lighting, noise) changed at random every episode, so that the learned policy works across all of them.</p>
+ <p class="phys"><b>What it means in the real world:</b> Training on drones of 0.9 to 1.5 kg with varied motors cut the error on a test drone from 0.43 to 0.06 m.</p>
+ <p class="meta">First seen in <a href="../lessons/50-learned-control/#random">Lesson 50 · 6 Closing the gap</a></p>
+ <div class="rel"><a class="chip" href="#sim-to-real-gap">Sim-to-real gap</a></div>
+</article>
 <article class="term" id="dot-product" data-text="dot product inner product, scalar product, a·b multiply matching entries and add them up: a·b = a₁b₁ + … + aₙbₙ = |a| |b| cos θ. how much of one thing acts along the other, scaled by both sizes. positive: they help each other; zero: no effect along each other; negative: they work against each other. work = force · displacement; a shop bill = quantities · prices.">
  <h2><a href="#dot-product">Dot product</a></h2>
  <p class="also">Also called: inner product, scalar product, a·b</p>
@@ -768,6 +800,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/40-q-learning/#td">Lesson 40 · 2 Learning from one step</a></p>
  <div class="rel"><a class="chip" href="#q-learning">Q-learning</a></div>
 </article>
+<article class="term" id="euler-angles" data-text="euler angles roll, pitch and yaw three angles that describe an orientation as turns about three axes in a fixed order; the order matters and one angle is lost at gimbal lock. yaw 90° then pitch 90° and the reverse leave a drone’s nose pointing two different ways.">
+ <h2><a href="#euler-angles">Euler angles</a></h2>
+ <p class="also">Also called: roll, pitch and yaw</p>
+ <p>Three angles that describe an orientation as turns about three axes in a fixed order; the order matters and one angle is lost at gimbal lock.</p>
+ <p class="phys"><b>What it means in the real world:</b> Yaw 90° then pitch 90° and the reverse leave a drone’s nose pointing two different ways.</p>
+ <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#rot3">Lesson 45 · 4 Three dimensions</a></p>
+ <div class="rel"><a class="chip" href="#gimbal-lock">Gimbal lock</a> <a class="chip" href="#quaternion">Quaternion</a></div>
+</article>
 <article class="term" id="evaluation-function" data-text="evaluation function static evaluation, position score a quick estimate of how good a game position is, used where the search must stop before the end of the game. counting chess material: queen 9, rook 5, bishop and knight 3, pawn 1.">
  <h2><a href="#evaluation-function">Evaluation function</a></h2>
  <p class="also">Also called: static evaluation, position score</p>
@@ -800,6 +840,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/12-bayesian-networks/#explain">Lesson 12 · 5 Explaining away</a></p>
  <div class="rel"><a class="chip" href="#inference">Inference</a> <a class="chip" href="#bayesian-network">Bayesian network</a></div>
 </article>
+<article class="term" id="extended-kalman-filter" data-text="extended kalman filter ekf a kalman filter for curved (non-linear) models, which straightens the model around the current estimate at each step. estimating a drone’s attitude involves rotations, which are curved, so flight software uses this version.">
+ <h2><a href="#extended-kalman-filter">Extended Kalman filter</a></h2>
+ <p class="also">Also called: EKF</p>
+ <p>A Kalman filter for curved (non-linear) models, which straightens the model around the current estimate at each step.</p>
+ <p class="phys"><b>What it means in the real world:</b> Estimating a drone’s attitude involves rotations, which are curved, so flight software uses this version.</p>
+ <p class="meta">First seen in <a href="../lessons/47-kalman/#meaning">Lesson 47 · 9 Where state estimation is used</a></p>
+ <div class="rel"><a class="chip" href="#kalman-filter">Kalman filter</a></div>
+</article>
 <article class="term" id="f1-score" data-text="f1 score f-measure, f1 2 × precision × recall ÷ (precision + recall): one number that is low if either of the two is low. the factory tester: precision 0.28 and recall 0.95 give f1 0.43.">
  <h2><a href="#f1-score">F1 score</a></h2>
  <p class="also">Also called: F-measure, F1</p>
@@ -807,6 +855,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The factory tester: precision 0.28 and recall 0.95 give F1 0.43.</p>
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#pr">Lesson 9 · 6 Precision and recall</a></p>
  <div class="rel"><a class="chip" href="#precision">Precision</a> <a class="chip" href="#recall">Recall</a></div>
+</article>
+<article class="term" id="failsafe" data-text="failsafe watchdog a rule that switches a system to a safe action when something goes wrong, such as an input going silent, a lost radio or a low battery. when the estimate stopped, a 0.5 s watchdog brought the drone down at 1.1 m/s instead of a 9 m/s crash.">
+ <h2><a href="#failsafe">Failsafe</a></h2>
+ <p class="also">Also called: watchdog</p>
+ <p>A rule that switches a system to a safe action when something goes wrong, such as an input going silent, a lost radio or a low battery.</p>
+ <p class="phys"><b>What it means in the real world:</b> When the estimate stopped, a 0.5 s watchdog brought the drone down at 1.1 m/s instead of a 9 m/s crash.</p>
+ <p class="meta">First seen in <a href="../lessons/49-ros2-px4-sim/#failsafe">Lesson 49 · 6 When a node dies</a></p>
+ <div class="rel"><a class="chip" href="#companion-computer">Companion computer</a></div>
 </article>
 <article class="term" id="feature" data-text="feature input variable, predictor, x one measured input a model uses to make its prediction. distance in km for a delivery charge; temperature, vibration and current for a motor’s health.">
  <h2><a href="#feature">Feature</a></h2>
@@ -832,6 +888,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/07-linear-regression/#gd">Lesson 7 · 4 By gradient descent</a></p>
  <div class="rel"><a class="chip" href="#gradient-descent">Gradient descent</a> <a class="chip" href="#feature">Feature</a></div>
 </article>
+<article class="term" id="feedback-loop" data-text="feedback loop closed-loop control a control scheme that measures the output, compares it with the wanted value and uses the difference to change the input, again and again. your drone measures its height hundreds of times a second and changes the thrust each time.">
+ <h2><a href="#feedback-loop">Feedback loop</a></h2>
+ <p class="also">Also called: closed-loop control</p>
+ <p>A control scheme that measures the output, compares it with the wanted value and uses the difference to change the input, again and again.</p>
+ <p class="phys"><b>What it means in the real world:</b> Your drone measures its height hundreds of times a second and changes the thrust each time.</p>
+ <p class="meta">First seen in <a href="../lessons/46-pid/#why">Lesson 46 · 1 Measure, compare, correct</a></p>
+ <div class="rel"><a class="chip" href="#setpoint">Setpoint</a> <a class="chip" href="#pid-controller">PID controller</a></div>
+</article>
+<article class="term" id="feedforward" data-text="feedforward open-loop term a part of the command computed from a model, ahead of any error, such as the thrust expected to hold the weight; feedback then corrects what the model gets wrong. adding the expected 11.77 n hover thrust lets pd settle in 1.7 s, but a 10% heavier drone then hangs 12 cm short.">
+ <h2><a href="#feedforward">Feedforward</a></h2>
+ <p class="also">Also called: open-loop term</p>
+ <p>A part of the command computed from a model, ahead of any error, such as the thrust expected to hold the weight; feedback then corrects what the model gets wrong.</p>
+ <p class="phys"><b>What it means in the real world:</b> Adding the expected 11.77 N hover thrust lets PD settle in 1.7 s, but a 10% heavier drone then hangs 12 cm short.</p>
+ <p class="meta">First seen in <a href="../lessons/46-pid/#real">Lesson 46 · 5 What goes wrong</a></p>
+ <div class="rel"><a class="chip" href="#feedback-loop">Feedback loop</a> <a class="chip" href="#pid-controller">PID controller</a></div>
+</article>
 <article class="term" id="conv-filter" data-text="filter (convolution) kernel, convolution kernel the small grid of learned weights, such as 3 × 3, that a convolution slides over its input. each filter produces one feature map. the first layer of the digit cnn learned 8 filters, several of them edge detectors at different angles.">
  <h2><a href="#conv-filter">Filter (convolution)</a></h2>
  <p class="also">Also called: kernel, convolution kernel</p>
@@ -847,6 +919,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> After normal, high, high: 78% chance it is windy right now.</p>
  <p class="meta">First seen in <a href="../lessons/13-hmm/#hmm">Lesson 13 · 3 Adding clues</a></p>
  <div class="rel"><a class="chip" href="#forward-algorithm">Forward algorithm</a> <a class="chip" href="#bayes-rule">Bayes’ rule</a></div>
+</article>
+<article class="term" id="flight-controller" data-text="flight controller autopilot board the small computer on a drone that reads its inertial sensors and runs the estimator and fast control loops, such as a board running px4. it runs the rate loop hundreds of times a second, close to the gyroscope it reads.">
+ <h2><a href="#flight-controller">Flight controller</a></h2>
+ <p class="also">Also called: autopilot board</p>
+ <p>The small computer on a drone that reads its inertial sensors and runs the estimator and fast control loops, such as a board running PX4.</p>
+ <p class="phys"><b>What it means in the real world:</b> It runs the rate loop hundreds of times a second, close to the gyroscope it reads.</p>
+ <p class="meta">First seen in <a href="../lessons/49-ros2-px4-sim/#why">Lesson 49 · 1 Four parts, one drone</a></p>
+ <div class="rel"><a class="chip" href="#companion-computer">Companion computer</a> <a class="chip" href="#pid-controller">PID controller</a></div>
 </article>
 <article class="term" id="floating-point" data-text="floating point float, float32, float16 a way of storing real numbers in bits as a sign, an exponent and a mantissa, like scientific notation. the exponent bits set the range; the mantissa bits set the precision. float32 stores 0.1 as 0.10000000149…; float16 cannot hold 70,000 at all.">
  <h2><a href="#floating-point">Floating point</a></h2>
@@ -879,6 +959,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Drone A takes channel 1, so 1 is crossed off its neighbours D and F straight away.</p>
  <p class="meta">First seen in <a href="../lessons/16-constraints/#forward">Lesson 16 · 3 Look ahead</a></p>
  <div class="rel"><a class="chip" href="#backtracking">Backtracking</a> <a class="chip" href="#arc-consistency">Arc consistency</a></div>
+</article>
+<article class="term" id="forward-kinematics" data-text="forward kinematics fk working out where a robot’s tip (or any link) is from its joint angles, by chaining the transforms of its links. a 1.0 m and 0.8 m arm at 30° and 45° puts its tip at (1.073, 1.273).">
+ <h2><a href="#forward-kinematics">Forward kinematics</a></h2>
+ <p class="also">Also called: FK</p>
+ <p>Working out where a robot’s tip (or any link) is from its joint angles, by chaining the transforms of its links.</p>
+ <p class="phys"><b>What it means in the real world:</b> A 1.0 m and 0.8 m arm at 30° and 45° puts its tip at (1.073, 1.273).</p>
+ <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#fk">Lesson 45 · 5 Forward kinematics</a></p>
+ <div class="rel"><a class="chip" href="#inverse-kinematics">Inverse kinematics</a> <a class="chip" href="#homogeneous-transform">Homogeneous transform</a></div>
 </article>
 <article class="term" id="forward-process" data-text="forward process noising process, diffusion process the fixed process that mixes a little noise into the data at each step until only noise is left; it has a closed form, so any step can be reached in one jump. after 500 of the paper’s 1,000 steps, 28% of a picture is left, mixed with noise.">
  <h2><a href="#forward-process">Forward process</a></h2>
@@ -919,6 +1007,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The course’s Q4_0 file holds 38 tensors and 21 metadata entries in 715,616 bytes; its weights start at byte 4,288.</p>
  <p class="meta">First seen in <a href="../lessons/35-local-inference/#gguf">Lesson 35 · 2 The GGUF file</a></p>
  <div class="rel"><a class="chip" href="#block-quantisation">Block quantisation</a> <a class="chip" href="#kv-cache">Key-value cache</a></div>
+</article>
+<article class="term" id="gimbal-lock" data-text="gimbal lock singularity of euler angles the loss of one degree of freedom in euler angles when the middle turn reaches 90°, so that the first and third angles turn about the same line. with the nose pitched straight up, yaw 30° and roll −30° give exactly the same rotation.">
+ <h2><a href="#gimbal-lock">Gimbal lock</a></h2>
+ <p class="also">Also called: singularity of Euler angles</p>
+ <p>The loss of one degree of freedom in Euler angles when the middle turn reaches 90°, so that the first and third angles turn about the same line.</p>
+ <p class="phys"><b>What it means in the real world:</b> With the nose pitched straight up, yaw 30° and roll −30° give exactly the same rotation.</p>
+ <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#rot3">Lesson 45 · 4 Three dimensions</a></p>
+ <div class="rel"><a class="chip" href="#euler-angles">Euler angles</a> <a class="chip" href="#quaternion">Quaternion</a></div>
 </article>
 <article class="term" id="gradient" data-text="gradient ∇f, grad f the vector of all partial derivatives. it points in the steepest uphill direction, and its length is how steep. on a hill map, the steepest climb, crossing contour lines at right angles. water flows along −∇f; a model learns by stepping along −∇ of its error.">
  <h2><a href="#gradient">Gradient</a></h2>
@@ -1024,6 +1120,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/17-classical-planning/#htn">Lesson 17 · 7 Task networks</a></p>
  <div class="rel"><a class="chip" href="#classical-planning">Classical planning</a> <a class="chip" href="#strips">STRIPS</a></div>
 </article>
+<article class="term" id="homogeneous-transform" data-text="homogeneous transform rigid transform, pose matrix, se(3) a matrix that holds a rotation and a shift together, acting on points written with an extra 1, so that chains of frames become matrix products. [0 −1 10; 1 0 5; 0 0 1] carries a point from the drone’s frame into the map in one product.">
+ <h2><a href="#homogeneous-transform">Homogeneous transform</a></h2>
+ <p class="also">Also called: rigid transform, pose matrix, SE(3)</p>
+ <p>A matrix that holds a rotation and a shift together, acting on points written with an extra 1, so that chains of frames become matrix products.</p>
+ <p class="phys"><b>What it means in the real world:</b> [0 −1 10; 1 0 5; 0 0 1] carries a point from the drone’s frame into the map in one product.</p>
+ <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#transform">Lesson 45 · 3 Turn, then shift</a></p>
+ <div class="rel"><a class="chip" href="#rotation-matrix">Rotation matrix</a> <a class="chip" href="#coordinate-frame">Coordinate frame</a></div>
+</article>
 <article class="term" id="identity-matrix" data-text="identity matrix i, unit matrix the square matrix with 1s down the diagonal and 0s elsewhere. i x = x for every vector x. the “do nothing” move: no stretch, no turn. like multiplying a number by 1.">
  <h2><a href="#identity-matrix">Identity matrix</a></h2>
  <p class="also">Also called: I, unit matrix</p>
@@ -1080,6 +1184,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/10-trees/#split">Lesson 10 · 2 Choosing a question</a></p>
  <div class="rel"><a class="chip" href="#entropy">Entropy</a> <a class="chip" href="#decision-tree">Decision tree</a></div>
 </article>
+<article class="term" id="integral-windup" data-text="integral windup anti-windup, reset windup the build-up of the integral term while the actuator is at its limit and cannot act on the error, which causes a large overshoot later; anti-windup stops the build-up. held down for 3 s, the drone shoots to 4.4 m without anti-windup and 2.08 m with it.">
+ <h2><a href="#integral-windup">Integral windup</a></h2>
+ <p class="also">Also called: anti-windup, reset windup</p>
+ <p>The build-up of the integral term while the actuator is at its limit and cannot act on the error, which causes a large overshoot later; anti-windup stops the build-up.</p>
+ <p class="phys"><b>What it means in the real world:</b> Held down for 3 s, the drone shoots to 4.4 m without anti-windup and 2.08 m with it.</p>
+ <p class="meta">First seen in <a href="../lessons/46-pid/#real">Lesson 46 · 5 What goes wrong</a></p>
+ <div class="rel"><a class="chip" href="#pid-controller">PID controller</a></div>
+</article>
 <article class="term" id="inverse" data-text="inverse a⁻¹, matrix inverse the matrix that undoes a, so a⁻¹a = i. only some square matrices have one; a matrix that squashes the plane onto a line does not. working backwards from totals to prices, as in solving 2 pencils + 1 eraser = 50 and 1 pencil + 3 erasers = 50.">
  <h2><a href="#inverse">Inverse</a></h2>
  <p class="also">Also called: A⁻¹, matrix inverse</p>
@@ -1088,6 +1200,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/02-matrices/#solve">Lesson 2 · Solving equations</a></p>
  <div class="rel"><a class="chip" href="#identity-matrix">Identity matrix</a> <a class="chip" href="#matrix">Matrix</a></div>
 </article>
+<article class="term" id="inverse-kinematics" data-text="inverse kinematics ik finding joint angles that put a robot’s tip at a wanted place; there may be several answers, one, or none. the target (1.2, 0.6) is reached with the elbow either way: (−9.83°, 84.26°) or (62.96°, −84.26°).">
+ <h2><a href="#inverse-kinematics">Inverse kinematics</a></h2>
+ <p class="also">Also called: IK</p>
+ <p>Finding joint angles that put a robot’s tip at a wanted place; there may be several answers, one, or none.</p>
+ <p class="phys"><b>What it means in the real world:</b> The target (1.2, 0.6) is reached with the elbow either way: (−9.83°, 84.26°) or (62.96°, −84.26°).</p>
+ <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#ik">Lesson 45 · 6 Inverse kinematics</a></p>
+ <div class="rel"><a class="chip" href="#forward-kinematics">Forward kinematics</a> <a class="chip" href="#jacobian">Jacobian</a></div>
+</article>
 <article class="term" id="iou" data-text="iou (intersection over union) jaccard index the area two shapes share divided by the area either covers. 1 means identical, 0 means no overlap. in detection a box usually counts as right when its iou with a true box of the same class is at least 0.5. two 8 × 8 boxes overlapping in 24 square pixels: 24 ÷ 104 = 0.23.">
  <h2><a href="#iou">IoU (intersection over union)</a></h2>
  <p class="also">Also called: Jaccard index</p>
@@ -1095,6 +1215,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Two 8 × 8 boxes overlapping in 24 square pixels: 24 ÷ 104 = 0.23.</p>
  <p class="meta">First seen in <a href="../lessons/25-detection/#iou">Lesson 25 · 2 Measuring a box</a></p>
  <div class="rel"><a class="chip" href="#bounding-box">Bounding box</a> <a class="chip" href="#non-maximum-suppression">Non-maximum suppression</a></div>
+</article>
+<article class="term" id="jacobian" data-text="jacobian j, matrix of partial derivatives the matrix whose entries say how much each output changes for a small change in each input; in robotics, how the tip moves when each joint turns a little. step-by-step inverse kinematics uses it to choose the joint change that best closes the gap to the target.">
+ <h2><a href="#jacobian">Jacobian</a></h2>
+ <p class="also">Also called: J, matrix of partial derivatives</p>
+ <p>The matrix whose entries say how much each output changes for a small change in each input; in robotics, how the tip moves when each joint turns a little.</p>
+ <p class="phys"><b>What it means in the real world:</b> Step-by-step inverse kinematics uses it to choose the joint change that best closes the gap to the target.</p>
+ <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#ik">Lesson 45 · 6 Inverse kinematics</a></p>
+ <div class="rel"><a class="chip" href="#inverse-kinematics">Inverse kinematics</a> <a class="chip" href="#partial-derivative">Partial derivative</a> <a class="chip" href="#kinematic-singularity">Kinematic singularity</a></div>
 </article>
 <article class="term" id="k-means" data-text="k-means lloyd’s algorithm clustering by repeating two steps: assign each point to its nearest centre, then move each centre to the average of its points. three centres settling on the pump’s idle, normal and overloaded modes.">
  <h2><a href="#k-means">k-means</a></h2>
@@ -1112,6 +1240,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/11-clustering-pca-knn/#knn">Lesson 11 · 4 Nearest neighbours</a></p>
  <div class="rel"><a class="chip" href="#norm">Norm (length)</a> <a class="chip" href="#semantic-search">Semantic search</a></div>
 </article>
+<article class="term" id="kalman-filter" data-text="kalman filter linear quadratic estimator a method that keeps a best estimate and its uncertainty, predicting forward with a model and correcting with each measurement; it is optimal for linear models with gaussian noise. with the accelerometer bias in its model it tracks the drone’s height to 0.10 m, three times better than the barometer.">
+ <h2><a href="#kalman-filter">Kalman filter</a></h2>
+ <p class="also">Also called: linear quadratic estimator</p>
+ <p>A method that keeps a best estimate and its uncertainty, predicting forward with a model and correcting with each measurement; it is optimal for linear models with Gaussian noise.</p>
+ <p class="phys"><b>What it means in the real world:</b> With the accelerometer bias in its model it tracks the drone’s height to 0.10 m, three times better than the barometer.</p>
+ <p class="meta">First seen in <a href="../lessons/47-kalman/#loop">Lesson 47 · 4 Predict, then correct</a></p>
+ <div class="rel"><a class="chip" href="#kalman-gain">Kalman gain</a> <a class="chip" href="#process-noise">Process noise</a> <a class="chip" href="#extended-kalman-filter">Extended Kalman filter</a></div>
+</article>
+<article class="term" id="kalman-gain" data-text="kalman gain k the weight given to a new reading against the current estimate, worked out from their uncertainties: near 1 trusts the reading, near 0 trusts the estimate. an estimate with variance 4 and a reading with variance 1 give a gain of 0.8.">
+ <h2><a href="#kalman-gain">Kalman gain</a></h2>
+ <p class="also">Also called: K</p>
+ <p>The weight given to a new reading against the current estimate, worked out from their uncertainties: near 1 trusts the reading, near 0 trusts the estimate.</p>
+ <p class="phys"><b>What it means in the real world:</b> An estimate with variance 4 and a reading with variance 1 give a gain of 0.8.</p>
+ <p class="meta">First seen in <a href="../lessons/47-kalman/#combine">Lesson 47 · 3 Combining two uncertain numbers</a></p>
+ <div class="rel"><a class="chip" href="#kalman-filter">Kalman filter</a> <a class="chip" href="#measurement-noise">Measurement noise</a></div>
+</article>
 <article class="term" id="kv-cache" data-text="key-value cache kv cache the keys and values of earlier positions, kept by a runtime so that each new token runs the model for one position only and reads the kept ones in attention. in llama.cpp, the course model wrote 100 characters in 24 to 29 ms with the cache and 368 to 383 ms without it. qwen3-0.6b keeps 112 kib per token in 16-bit.">
  <h2><a href="#kv-cache">Key-value cache</a></h2>
  <p class="also">Also called: KV cache</p>
@@ -1127,6 +1271,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A 30,058-parameter CNN reads one second of audio in about 1 ms on a laptop processor.</p>
  <p class="meta">First seen in <a href="../lessons/29-speech-recognition/#edge">Lesson 29 · 7 Edge corner</a></p>
  <div class="rel"><a class="chip" href="#mel-spectrogram">Mel spectrogram</a> <a class="chip" href="#convolutional-network">Convolutional network</a></div>
+</article>
+<article class="term" id="kinematic-singularity" data-text="kinematic singularity singular configuration a pose in which the robot loses the ability to move its tip in some direction, so the jacobian loses a rank and solvers ask for huge joint moves. a straight arm cannot push its tip further out; undamped steps there thrash.">
+ <h2><a href="#kinematic-singularity">Kinematic singularity</a></h2>
+ <p class="also">Also called: singular configuration</p>
+ <p>A pose in which the robot loses the ability to move its tip in some direction, so the Jacobian loses a rank and solvers ask for huge joint moves.</p>
+ <p class="phys"><b>What it means in the real world:</b> A straight arm cannot push its tip further out; undamped steps there thrash.</p>
+ <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#ik">Lesson 45 · 6 Inverse kinematics</a></p>
+ <div class="rel"><a class="chip" href="#jacobian">Jacobian</a> <a class="chip" href="#inverse-kinematics">Inverse kinematics</a></div>
 </article>
 <article class="term" id="kl-divergence" data-text="kl divergence kullback–leibler divergence, relative entropy, d(p ‖ q) the extra cost of using q instead of the true p: h(p, q) − h(p) = σ p log(p/q). never negative, zero only if q = p, and not symmetric. how badly one set of chances stands in for another: used to keep a fine-tuned model close to its original and to distil a big model into a small one.">
  <h2><a href="#kl-divergence">KL divergence</a></h2>
@@ -1304,6 +1456,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/04-gradient-descent/#loss">Lesson 4 · 2 The loss</a></p>
  <div class="rel"><a class="chip" href="#loss">Loss</a></div>
 </article>
+<article class="term" id="measurement-noise" data-text="measurement noise r the uncertainty of each sensor reading, as a variance, which a kalman filter uses to weigh the reading. the simulated barometer’s readings scatter by 0.3 m, so r is 0.3² = 0.09.">
+ <h2><a href="#measurement-noise">Measurement noise</a></h2>
+ <p class="also">Also called: R</p>
+ <p>The uncertainty of each sensor reading, as a variance, which a Kalman filter uses to weigh the reading.</p>
+ <p class="phys"><b>What it means in the real world:</b> The simulated barometer’s readings scatter by 0.3 m, so R is 0.3² = 0.09.</p>
+ <p class="meta">First seen in <a href="../lessons/47-kalman/#loop">Lesson 47 · 4 Predict, then correct</a></p>
+ <div class="rel"><a class="chip" href="#process-noise">Process noise</a> <a class="chip" href="#kalman-gain">Kalman gain</a></div>
+</article>
 <article class="term" id="mel-spectrogram" data-text="mel spectrogram log-mel features, filter bank features a spectrogram whose frequencies are grouped into bands on the mel scale, which follows how people hear pitch, with the log of each band’s energy taken. 40 mel bands by 80 frames of 10 ms: each spoken digit becomes a 40 × 80 picture.">
  <h2><a href="#mel-spectrogram">Mel spectrogram</a></h2>
  <p class="also">Also called: log-mel features, filter bank features</p>
@@ -1352,6 +1512,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/18-game-search-mcts/#mcts">Lesson 18 · 6 Monte Carlo tree search</a></p>
  <div class="rel"><a class="chip" href="#ucb">UCB</a> <a class="chip" href="#minimax">Minimax</a></div>
 </article>
+<article class="term" id="motion-planning" data-text="motion planning path planning finding a collision-free path or trajectory that takes a robot from a start to a goal. across a 20 × 20 m yard of walls and trees, the drone’s plans run from 42.5 to 60 m.">
+ <h2><a href="#motion-planning">Motion planning</a></h2>
+ <p class="also">Also called: path planning</p>
+ <p>Finding a collision-free path or trajectory that takes a robot from a start to a goal.</p>
+ <p class="phys"><b>What it means in the real world:</b> Across a 20 × 20 m yard of walls and trees, the drone’s plans run from 42.5 to 60 m.</p>
+ <p class="meta">First seen in <a href="../lessons/48-motion-planning/#why">Lesson 48 · 1 From where am I to how do I get there</a></p>
+ <div class="rel"><a class="chip" href="#configuration-space">Configuration space</a> <a class="chip" href="#rrt">Rapidly exploring random tree</a> <a class="chip" href="#a-star">A*</a></div>
+</article>
 <article class="term" id="multi-agent-rl" data-text="multi-agent reinforcement learning marl reinforcement learning with several agents acting and learning in the same environment, where each agent’s rewards depend on what the others do. two drones learning to share one corridor: one waits in a bay while the other passes.">
  <h2><a href="#multi-agent-rl">Multi-agent reinforcement learning</a></h2>
  <p class="also">Also called: MARL</p>
@@ -1399,6 +1567,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Vibration in, score out, sigmoid, chance of failure: logistic regression is one neuron.</p>
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#neuron">Lesson 8 · 3 One neuron</a></p>
  <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#weight">Weight</a> <a class="chip" href="#bias">Bias</a> <a class="chip" href="#layer">Layer</a></div>
+</article>
+<article class="term" id="ros-node" data-text="node (ros 2) ros node one program in a ros 2 system, with one job, that communicates with other nodes through topics, services and actions. in the course’s stack: sensors, estimator, controller and planner are each a node.">
+ <h2><a href="#ros-node">Node (ROS 2)</a></h2>
+ <p class="also">Also called: ROS node</p>
+ <p>One program in a ROS 2 system, with one job, that communicates with other nodes through topics, services and actions.</p>
+ <p class="phys"><b>What it means in the real world:</b> In the course’s stack: sensors, estimator, controller and planner are each a node.</p>
+ <p class="meta">First seen in <a href="../lessons/49-ros2-px4-sim/#ros">Lesson 49 · 2 ROS 2</a></p>
+ <div class="rel"><a class="chip" href="#ros-topic">Topic (ROS 2)</a> <a class="chip" href="#publish-subscribe">Publish and subscribe</a></div>
 </article>
 <article class="term" id="noise-schedule" data-text="noise schedule beta schedule, variance schedule the list of how much noise is added at each step of a diffusion model’s forward process. ddpm’s schedule grows evenly from 0.0001 at the first step to 0.02 at step 1,000.">
  <h2><a href="#noise-schedule">Noise schedule</a></h2>
@@ -1504,6 +1680,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/07-linear-regression/#curves">Lesson 7 · 7 Curves and overfitting</a></p>
  <div class="rel"><a class="chip" href="#r-squared">R²</a> <a class="chip" href="#linear-regression">Linear regression</a></div>
 </article>
+<article class="term" id="overshoot" data-text="overshoot percent overshoot how far a response goes past its setpoint before coming back, usually as a percentage of the step. pi without d overshoots by 97%; adding d brings it to 1.7%.">
+ <h2><a href="#overshoot">Overshoot</a></h2>
+ <p class="also">Also called: percent overshoot</p>
+ <p>How far a response goes past its setpoint before coming back, usually as a percentage of the step.</p>
+ <p class="phys"><b>What it means in the real world:</b> PI without D overshoots by 97%; adding D brings it to 1.7%.</p>
+ <p class="meta">First seen in <a href="../lessons/46-pid/#pid">Lesson 46 · 3 I remembers, D looks ahead</a></p>
+ <div class="rel"><a class="chip" href="#settling-time">Settling time</a></div>
+</article>
 <article class="term" id="padding" data-text="padding zero padding, same padding extra values, usually zeros, added round the edge of an input so a filter can sit over the border pixels. with a 3 × 3 filter, padding 1 keeps the output the same size as the input. (8 + 2 − 3) ÷ 1 + 1 = 8: the 8 × 8 digit stays 8 × 8.">
  <h2><a href="#padding">Padding</a></h2>
  <p class="also">Also called: zero padding, same padding</p>
@@ -1559,6 +1743,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> “turn” is four letters but three phonemes: T ER N.</p>
  <p class="meta">First seen in <a href="../lessons/30-text-to-speech/#pipeline">Lesson 30 · 1 From text to sound</a></p>
  <div class="rel"><a class="chip" href="#text-to-speech">Text-to-speech</a></div>
+</article>
+<article class="term" id="pid-controller" data-text="pid controller three-term controller a controller whose command is a weighted sum of the error (p), its running total (i) and its rate of change (d). gains 10, 6 and 6 lift the 1.2 kg drone to 2 m with 1.7% overshoot in 2.4 s.">
+ <h2><a href="#pid-controller">PID controller</a></h2>
+ <p class="also">Also called: three-term controller</p>
+ <p>A controller whose command is a weighted sum of the error (P), its running total (I) and its rate of change (D).</p>
+ <p class="phys"><b>What it means in the real world:</b> Gains 10, 6 and 6 lift the 1.2 kg drone to 2 m with 1.7% overshoot in 2.4 s.</p>
+ <p class="meta">First seen in <a href="../lessons/46-pid/#pid">Lesson 46 · 3 I remembers, D looks ahead</a></p>
+ <div class="rel"><a class="chip" href="#feedback-loop">Feedback loop</a> <a class="chip" href="#integral-windup">Integral windup</a> <a class="chip" href="#steady-state-error">Steady-state error</a></div>
 </article>
 <article class="term" id="policy" data-text="policy π, strategy, controller a rule that gives the action to take in each state (or a chance for each action). in calm air the best policy flies through the gap; in wind slip 0.2 it goes round the edge.">
  <h2><a href="#policy">Policy</a></h2>
@@ -1640,6 +1832,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/05-probability/#distribution">Lesson 5 · 5 Distributions</a></p>
  <div class="rel"><a class="chip" href="#random-variable">Random variable</a> <a class="chip" href="#normal-distribution">Normal distribution</a></div>
 </article>
+<article class="term" id="process-noise" data-text="process noise q how much uncertainty a kalman filter adds at each prediction, for everything its model leaves out. set ten times too small, the drone’s filter trusts its drifting prediction and its error rises from 0.17 to 1.36 m.">
+ <h2><a href="#process-noise">Process noise</a></h2>
+ <p class="also">Also called: Q</p>
+ <p>How much uncertainty a Kalman filter adds at each prediction, for everything its model leaves out.</p>
+ <p class="phys"><b>What it means in the real world:</b> Set ten times too small, the drone’s filter trusts its drifting prediction and its error rises from 0.17 to 1.36 m.</p>
+ <p class="meta">First seen in <a href="../lessons/47-kalman/#loop">Lesson 47 · 4 Predict, then correct</a></p>
+ <div class="rel"><a class="chip" href="#measurement-noise">Measurement noise</a> <a class="chip" href="#kalman-filter">Kalman filter</a></div>
+</article>
 <article class="term" id="projection" data-text="projection shadow, component along the part of b that lies along a&#x27;s line. its signed length is (a·b)/|a|; the projection vector is (a·b)/(a·a) · a. the shadow b casts on a&#x27;s line. when you pull a trolley with a rope at an angle, the projection of your pull on the ground is the part that moves it.">
  <h2><a href="#projection">Projection</a></h2>
  <p class="also">Also called: shadow, component along</p>
@@ -1655,6 +1855,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> In LLaVA it is a single trainable matrix; in the course’s reader, one linear layer from 128 to 96 numbers.</p>
  <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#arch">Lesson 37 · 2 How a VLM is put together</a></p>
  <div class="rel"><a class="chip" href="#vlm">Vision-language model</a></div>
+</article>
+<article class="term" id="publish-subscribe" data-text="publish and subscribe pub/sub a messaging pattern in which senders publish to a named channel without knowing the receivers, and every subscriber to that channel receives the messages. a logger can listen to /height_estimate without the estimator or controller changing at all.">
+ <h2><a href="#publish-subscribe">Publish and subscribe</a></h2>
+ <p class="also">Also called: pub/sub</p>
+ <p>A messaging pattern in which senders publish to a named channel without knowing the receivers, and every subscriber to that channel receives the messages.</p>
+ <p class="phys"><b>What it means in the real world:</b> A logger can listen to /height_estimate without the estimator or controller changing at all.</p>
+ <p class="meta">First seen in <a href="../lessons/49-ros2-px4-sim/#ros">Lesson 49 · 2 ROS 2</a></p>
+ <div class="rel"><a class="chip" href="#ros-topic">Topic (ROS 2)</a></div>
 </article>
 <article class="term" id="pythagoras" data-text="pythagoras&#x27; theorem right-triangle rule in a right-angled triangle, across² + up² = long side². it gives the length of an arrow: |(3, 4)| = √(9 + 16) = 5. why 40 km/h forward plus 30 km/h sideways is 50 km/h, not 70. the same rule, with more squares, gives the length of any list of numbers.">
  <h2><a href="#pythagoras">Pythagoras' theorem</a></h2>
@@ -1688,6 +1896,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/34-lora/#qlora">Lesson 34 · 7 QLoRA</a></p>
  <div class="rel"><a class="chip" href="#lora">LoRA</a> <a class="chip" href="#quantisation">Quantisation</a></div>
 </article>
+<article class="term" id="quality-of-service" data-text="quality of service qos settings for how a topic delivers messages, such as reliable or best effort and how many old messages to keep; publisher and subscriber must be compatible. subscribing to px4 with the ros default settings delivers nothing; the sensor-data profile works.">
+ <h2><a href="#quality-of-service">Quality of service</a></h2>
+ <p class="also">Also called: QoS</p>
+ <p>Settings for how a topic delivers messages, such as reliable or best effort and how many old messages to keep; publisher and subscriber must be compatible.</p>
+ <p class="phys"><b>What it means in the real world:</b> Subscribing to PX4 with the ROS default settings delivers nothing; the sensor-data profile works.</p>
+ <p class="meta">First seen in <a href="../lessons/49-ros2-px4-sim/#ros">Lesson 49 · 2 ROS 2</a></p>
+ <div class="rel"><a class="chip" href="#ros-topic">Topic (ROS 2)</a></div>
+</article>
 <article class="term" id="quantisation" data-text="quantisation quantization, int8, low-bit inference storing a model’s numbers with fewer bits, usually as small whole numbers with a scale: q = round(w ÷ s), w ≈ q × s. it cuts memory and can speed up arithmetic, at some cost in accuracy. the digit reader keeps its accuracy at 8 and 6 bits, loses some at 4 with one scale, and breaks at 2.">
  <h2><a href="#quantisation">Quantisation</a></h2>
  <p class="also">Also called: quantization, int8, low-bit inference</p>
@@ -1695,6 +1911,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The digit reader keeps its accuracy at 8 and 6 bits, loses some at 4 with one scale, and breaks at 2.</p>
  <p class="meta">First seen in <a href="../lessons/23-number-formats/#quant">Lesson 23 · 3 Quantisation</a></p>
  <div class="rel"><a class="chip" href="#scale-factor">Scale (quantisation)</a> <a class="chip" href="#floating-point">Floating point</a></div>
+</article>
+<article class="term" id="quaternion" data-text="quaternion unit quaternion, (w, x, y, z) four numbers of total length 1 that store a 3d orientation as an axis and half the angle of turn; they combine by a fixed product and have no gimbal lock. a 90° turn about the vertical is (0.707, 0, 0, 0.707); flight controllers store attitude this way.">
+ <h2><a href="#quaternion">Quaternion</a></h2>
+ <p class="also">Also called: unit quaternion, (w, x, y, z)</p>
+ <p>Four numbers of total length 1 that store a 3D orientation as an axis and half the angle of turn; they combine by a fixed product and have no gimbal lock.</p>
+ <p class="phys"><b>What it means in the real world:</b> A 90° turn about the vertical is (0.707, 0, 0, 0.707); flight controllers store attitude this way.</p>
+ <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#rot3">Lesson 45 · 4 Three dimensions</a></p>
+ <div class="rel"><a class="chip" href="#rotation-matrix">Rotation matrix</a> <a class="chip" href="#gimbal-lock">Gimbal lock</a></div>
 </article>
 <article class="term" id="query-key-value" data-text="query, key, value q, k, v the three roles in attention. the query says what is wanted, each key says what its item is about, each value holds what the item returns. in self-attention each step makes all three with learned matrices. keys at the four compass points, values 10, 20, 30, 40: a query pointing north-east blends the north and east values.">
  <h2><a href="#query-key-value">Query, key, value</a></h2>
@@ -1720,6 +1944,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/10-trees/#forest">Lesson 10 · 4 Forests</a></p>
  <div class="rel"><a class="chip" href="#decision-tree">Decision tree</a> <a class="chip" href="#ensemble">Ensemble</a></div>
 </article>
+<article class="term" id="random-search-rl" data-text="random search (for control) augmented random search, ars a simple reinforcement-learning method that improves a policy by trying random changes to its parameters in both directions and moving towards the better-scoring side. 300 rounds of 32 simulated flights taught an 81-weight network to fly the course’s drone in about 12 seconds.">
+ <h2><a href="#random-search-rl">Random search (for control)</a></h2>
+ <p class="also">Also called: augmented random search, ARS</p>
+ <p>A simple reinforcement-learning method that improves a policy by trying random changes to its parameters in both directions and moving towards the better-scoring side.</p>
+ <p class="phys"><b>What it means in the real world:</b> 300 rounds of 32 simulated flights taught an 81-weight network to fly the course’s drone in about 12 seconds.</p>
+ <p class="meta">First seen in <a href="../lessons/50-learned-control/#setup">Lesson 50 · 2 The set-up</a></p>
+ <div class="rel"><a class="chip" href="#policy-gradient">Policy gradient</a> <a class="chip" href="#sim-to-real-gap">Sim-to-real gap</a></div>
+</article>
 <article class="term" id="random-variable" data-text="random variable rv a number produced by a chance process, such as the total of two dice or a sensor reading. any measurement with noise in it.">
  <h2><a href="#random-variable">Random variable</a></h2>
  <p class="also">Also called: RV</p>
@@ -1735,6 +1967,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A 128 × 128 change at rank 4 needs 1,024 numbers instead of 16,384.</p>
  <p class="meta">First seen in <a href="../lessons/34-lora/#lowrank">Lesson 34 · 2 Low rank</a></p>
  <div class="rel"><a class="chip" href="#lora">LoRA</a> <a class="chip" href="#matrix">Matrix</a></div>
+</article>
+<article class="term" id="rrt" data-text="rapidly exploring random tree rrt a sampling planner that grows a tree from the start by repeatedly stepping from the nearest node towards a random point, keeping the steps that are clear. on the course’s yard it found a path in 20 of 20 tries, in about 44 ms, but 25% longer than the best until shortcut.">
+ <h2><a href="#rrt">Rapidly exploring random tree</a></h2>
+ <p class="also">Also called: RRT</p>
+ <p>A sampling planner that grows a tree from the start by repeatedly stepping from the nearest node towards a random point, keeping the steps that are clear.</p>
+ <p class="phys"><b>What it means in the real world:</b> On the course’s yard it found a path in 20 of 20 tries, in about 44 ms, but 25% longer than the best until shortcut.</p>
+ <p class="meta">First seen in <a href="../lessons/48-motion-planning/#rrt">Lesson 48 · 4 Sampling</a></p>
+ <div class="rel"><a class="chip" href="#motion-planning">Motion planning</a> <a class="chip" href="#configuration-space">Configuration space</a></div>
 </article>
 <article class="term" id="reasoning-model" data-text="reasoning model thinking model, chain of thought a language model that writes out intermediate working before its final answer, usually trained with reinforcement learning on tasks whose answers a program can check. a 103,438-weight model got 23% of unseen multiplications right answering directly, and 100% once it wrote its working.">
  <h2><a href="#reasoning-model">Reasoning model</a></h2>
@@ -1872,6 +2112,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/31-transformer/#rope">Lesson 31 · 5 RoPE lab</a></p>
  <div class="rel"><a class="chip" href="#positional-encoding">Positional encoding</a> <a class="chip" href="#query-key-value">Query, key, value</a></div>
 </article>
+<article class="term" id="rotation-matrix" data-text="rotation matrix direction cosine matrix, r a square matrix whose columns are unit length and at right angles, with determinant 1; multiplying by it turns vectors without stretching them, and its transpose undoes it. r(30°) sends (1, 0) to (0.866, 0.5) and keeps every length.">
+ <h2><a href="#rotation-matrix">Rotation matrix</a></h2>
+ <p class="also">Also called: direction cosine matrix, R</p>
+ <p>A square matrix whose columns are unit length and at right angles, with determinant 1; multiplying by it turns vectors without stretching them, and its transpose undoes it.</p>
+ <p class="phys"><b>What it means in the real world:</b> R(30°) sends (1, 0) to (0.866, 0.5) and keeps every length.</p>
+ <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#rot2">Lesson 45 · 2 Turning a point</a></p>
+ <div class="rel"><a class="chip" href="#coordinate-frame">Coordinate frame</a> <a class="chip" href="#quaternion">Quaternion</a> <a class="chip" href="#matrix">Matrix</a></div>
+</article>
 <article class="term" id="r-squared" data-text="r² coefficient of determination, r squared 1 minus the model’s squared error divided by the squared error of always guessing the average. 1 is perfect; 0 is no better than the average. 0.981 for the deliveries: distance explains about 98% of why charges differ.">
  <h2><a href="#r-squared">R²</a></h2>
  <p class="also">Also called: coefficient of determination, R squared</p>
@@ -1952,6 +2200,38 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/26-segmentation/#pixels">Lesson 26 · 1 A label per pixel</a></p>
  <div class="rel"><a class="chip" href="#mean-iou">Mean IoU</a> <a class="chip" href="#encoder-decoder">Encoder-decoder</a> <a class="chip" href="#object-detection">Object detection</a></div>
 </article>
+<article class="term" id="sensor-bias" data-text="sensor bias offset a steady error that a sensor adds to every reading; small biases grow large when readings are added up over time. an accelerometer reading 0.05 m/s² too high puts a drone’s integrated height 82 m off after a minute.">
+ <h2><a href="#sensor-bias">Sensor bias</a></h2>
+ <p class="also">Also called: offset</p>
+ <p>A steady error that a sensor adds to every reading; small biases grow large when readings are added up over time.</p>
+ <p class="phys"><b>What it means in the real world:</b> An accelerometer reading 0.05 m/s² too high puts a drone’s integrated height 82 m off after a minute.</p>
+ <p class="meta">First seen in <a href="../lessons/47-kalman/#why">Lesson 47 · 1 Two bad sensors</a></p>
+ <div class="rel"><a class="chip" href="#sensor-fusion">Sensor fusion</a> <a class="chip" href="#kalman-filter">Kalman filter</a></div>
+</article>
+<article class="term" id="sensor-fusion" data-text="sensor fusion data fusion combining readings from several sensors, with their different errors, into one estimate better than any of them alone. a drone fuses a jumpy barometer with a drifting accelerometer into a height good to about 10 cm.">
+ <h2><a href="#sensor-fusion">Sensor fusion</a></h2>
+ <p class="also">Also called: data fusion</p>
+ <p>Combining readings from several sensors, with their different errors, into one estimate better than any of them alone.</p>
+ <p class="phys"><b>What it means in the real world:</b> A drone fuses a jumpy barometer with a drifting accelerometer into a height good to about 10 cm.</p>
+ <p class="meta">First seen in <a href="../lessons/47-kalman/#why">Lesson 47 · 1 Two bad sensors</a></p>
+ <div class="rel"><a class="chip" href="#kalman-filter">Kalman filter</a> <a class="chip" href="#sensor-bias">Sensor bias</a></div>
+</article>
+<article class="term" id="setpoint" data-text="setpoint reference, target the value a controller is asked to hold, such as a height, a speed or a temperature. 2 m for the hovering drone; 180 °c for an oven.">
+ <h2><a href="#setpoint">Setpoint</a></h2>
+ <p class="also">Also called: reference, target</p>
+ <p>The value a controller is asked to hold, such as a height, a speed or a temperature.</p>
+ <p class="phys"><b>What it means in the real world:</b> 2 m for the hovering drone; 180 °C for an oven.</p>
+ <p class="meta">First seen in <a href="../lessons/46-pid/#why">Lesson 46 · 1 Measure, compare, correct</a></p>
+ <div class="rel"><a class="chip" href="#feedback-loop">Feedback loop</a></div>
+</article>
+<article class="term" id="settling-time" data-text="settling time time to settle the time after which the response stays within a chosen band around the setpoint. the drone stays within 5 cm of 2 m after 2.4 s with pid 10, 6, 6.">
+ <h2><a href="#settling-time">Settling time</a></h2>
+ <p class="also">Also called: time to settle</p>
+ <p>The time after which the response stays within a chosen band around the setpoint.</p>
+ <p class="phys"><b>What it means in the real world:</b> The drone stays within 5 cm of 2 m after 2.4 s with PID 10, 6, 6.</p>
+ <p class="meta">First seen in <a href="../lessons/46-pid/#pid">Lesson 46 · 3 I remembers, D looks ahead</a></p>
+ <div class="rel"><a class="chip" href="#overshoot">Overshoot</a></div>
+</article>
 <article class="term" id="shape" data-text="shape dimensions of a matrix, size how many rows and columns a matrix has, written rows × columns: a table of 2 shops and 3 items is 2×3. tells you what can be multiplied with what. most errors in machine-learning code are shape errors: the inner sizes do not match.">
  <h2><a href="#shape">Shape</a></h2>
  <p class="also">Also called: dimensions of a matrix, size</p>
@@ -1967,6 +2247,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A dimmer switch with soft ends: big changes in the middle, almost none near fully off or fully on.</p>
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#sigmoid">Lesson 8 · 2 The sigmoid</a></p>
  <div class="rel"><a class="chip" href="#logistic-regression">Logistic regression</a> <a class="chip" href="#odds">Odds and log-odds</a> <a class="chip" href="#neuron">Neuron</a></div>
+</article>
+<article class="term" id="sim-to-real-gap" data-text="sim-to-real gap reality gap the loss of performance when a controller or model trained in simulation is used on the real system, because the simulation differs from reality. a network that held 2 m to the millimetre in its simulator swung by 0.43 m on a slightly heavier, slower, noisier drone.">
+ <h2><a href="#sim-to-real-gap">Sim-to-real gap</a></h2>
+ <p class="also">Also called: reality gap</p>
+ <p>The loss of performance when a controller or model trained in simulation is used on the real system, because the simulation differs from reality.</p>
+ <p class="phys"><b>What it means in the real world:</b> A network that held 2 m to the millimetre in its simulator swung by 0.43 m on a slightly heavier, slower, noisier drone.</p>
+ <p class="meta">First seen in <a href="../lessons/50-learned-control/#why">Lesson 50 · 1 Can a controller be learned?</a></p>
+ <div class="rel"><a class="chip" href="#domain-randomisation">Domain randomisation</a> <a class="chip" href="#software-in-the-loop">Software in the loop</a></div>
 </article>
 <article class="term" id="skip-connection" data-text="skip connection shortcut, residual connection (when added rather than joined) a path that carries a layer’s output past later layers to be joined or added further on. in a u-net it brings full-detail encoder maps to the decoder; in residual networks and transformers it adds a layer’s input to its output. skips lifted the u-net’s accuracy on boundary pixels from 86.0% to 91.5%.">
  <h2><a href="#skip-connection">Skip connection</a></h2>
@@ -1992,6 +2280,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#softmax">Lesson 8 · 7 Many classes</a></p>
  <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#cross-entropy">Cross-entropy</a> <a class="chip" href="#classification">Classification</a></div>
 </article>
+<article class="term" id="software-in-the-loop" data-text="software in the loop sitl testing the real control software on a computer against a simulated vehicle and world, before any hardware. make px4_sitl gz_x500 runs px4 against a simulated quadcopter in gazebo.">
+ <h2><a href="#software-in-the-loop">Software in the loop</a></h2>
+ <p class="also">Also called: SITL</p>
+ <p>Testing the real control software on a computer against a simulated vehicle and world, before any hardware.</p>
+ <p class="phys"><b>What it means in the real world:</b> make px4_sitl gz_x500 runs PX4 against a simulated quadcopter in Gazebo.</p>
+ <p class="meta">First seen in <a href="../lessons/49-ros2-px4-sim/#sim">Lesson 49 · 4 Simulation first</a></p>
+ <div class="rel"><a class="chip" href="#flight-controller">Flight controller</a></div>
+</article>
 <article class="term" id="spectrogram" data-text="spectrogram short-time fourier transform, stft a picture of a sound: cut it into short overlapping windows, measure each window’s frequencies with the fourier transform, and lay the windows side by side. time runs across, pitch up, brightness is energy. vowels appear as a few bright horizontal bands; an “s” as a hiss across the top.">
  <h2><a href="#spectrogram">Spectrogram</a></h2>
  <p class="also">Also called: short-time Fourier transform, STFT</p>
@@ -2015,6 +2311,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The 16 ways two jugs of 3 and 5 litres can be filled, or the places a drone can fly between.</p>
  <p class="meta">First seen in <a href="../lessons/14-state-space-search/#problem">Lesson 14 · 1 A search problem</a></p>
  <div class="rel"><a class="chip" href="#frontier">Frontier</a> <a class="chip" href="#breadth-first-search">Breadth-first search</a> <a class="chip" href="#branching-factor">Branching factor</a></div>
+</article>
+<article class="term" id="steady-state-error" data-text="steady-state error offset, droop the error left once a controlled system has settled; a proportional controller alone leaves one whenever holding the output needs effort. p alone with gain 10 leaves the drone hanging about 1.1 m short of 2 m.">
+ <h2><a href="#steady-state-error">Steady-state error</a></h2>
+ <p class="also">Also called: offset, droop</p>
+ <p>The error left once a controlled system has settled; a proportional controller alone leaves one whenever holding the output needs effort.</p>
+ <p class="phys"><b>What it means in the real world:</b> P alone with gain 10 leaves the drone hanging about 1.1 m short of 2 m.</p>
+ <p class="meta">First seen in <a href="../lessons/46-pid/#p">Lesson 46 · 2 P: push in proportion</a></p>
+ <div class="rel"><a class="chip" href="#pid-controller">PID controller</a></div>
 </article>
 <article class="term" id="strips" data-text="strips precondition–add–delete actions a way of writing actions by their preconditions (facts that must be true), add list (facts made true) and delete list (facts made false). named after the 1971 stanford research institute problem solver. “pick med at depot” needs the drone at the depot, the med there and an empty hook; it adds “holding med” and removes the other two.">
  <h2><a href="#strips">STRIPS</a></h2>
@@ -2128,6 +2432,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/32-llm/#sampling">Lesson 32 · 5 Sampling</a></p>
  <div class="rel"><a class="chip" href="#temperature">Temperature</a> <a class="chip" href="#language-model">Language model</a></div>
 </article>
+<article class="term" id="ros-topic" data-text="topic (ros 2) message channel a named channel to which nodes publish messages and from which other nodes subscribe to receive them. px4’s data appears on topics such as /fmu/out/sensor_combined.">
+ <h2><a href="#ros-topic">Topic (ROS 2)</a></h2>
+ <p class="also">Also called: message channel</p>
+ <p>A named channel to which nodes publish messages and from which other nodes subscribe to receive them.</p>
+ <p class="phys"><b>What it means in the real world:</b> PX4’s data appears on topics such as /fmu/out/sensor_combined.</p>
+ <p class="meta">First seen in <a href="../lessons/49-ros2-px4-sim/#ros">Lesson 49 · 2 ROS 2</a></p>
+ <div class="rel"><a class="chip" href="#ros-node">Node (ROS 2)</a> <a class="chip" href="#quality-of-service">Quality of service</a></div>
+</article>
 <article class="term" id="training-loop" data-text="training loop train loop the repeated cycle that trains a network: for each mini-batch, forward pass, loss, clear old slopes, backward pass, optimiser step; usually with a validation check after each epoch. five lines run 1,020 times turn a digit reader that guesses at random into one that is right 97% of the time.">
  <h2><a href="#training-loop">Training loop</a></h2>
  <p class="also">Also called: train loop</p>
@@ -2143,6 +2455,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Homework: you learn from it, so you cannot use it to check yourself.</p>
  <p class="meta">First seen in <a href="../lessons/09-evaluation/#split">Lesson 9 · 2 Three piles</a></p>
  <div class="rel"><a class="chip" href="#validation-set">Validation set</a> <a class="chip" href="#test-set">Test set</a></div>
+</article>
+<article class="term" id="trajectory" data-text="trajectory time-parametrised path a path with timing: where the robot should be at each instant, with speeds and accelerations it can deliver. cutting a path’s 44 stops to 6 brought the drone’s flying time from 68 to 25 s.">
+ <h2><a href="#trajectory">Trajectory</a></h2>
+ <p class="also">Also called: time-parametrised path</p>
+ <p>A path with timing: where the robot should be at each instant, with speeds and accelerations it can deliver.</p>
+ <p class="phys"><b>What it means in the real world:</b> Cutting a path’s 44 stops to 6 brought the drone’s flying time from 68 to 25 s.</p>
+ <p class="meta">First seen in <a href="../lessons/48-motion-planning/#smooth">Lesson 48 · 5 From a path to something a drone can fly</a></p>
+ <div class="rel"><a class="chip" href="#motion-planning">Motion planning</a></div>
 </article>
 <article class="term" id="transformer-block" data-text="transformer block transformer layer the repeating unit of a transformer: an attention layer, where positions exchange information, and a feed-forward network applied to each position alone, each wrapped by a residual connection and a normalisation. qwen3-0.6b is 28 of these blocks, about 15.7 million weights each, on top of a 156-million-weight token table.">
  <h2><a href="#transformer-block">Transformer block</a></h2>
@@ -2287,6 +2607,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The course’s reader is a tiny VLM: 64 picture tokens, 3 blocks, 257,322 weights; it reads 96.3% of its test labels exactly.</p>
  <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#arch">Lesson 37 · 2 How a VLM is put together</a></p>
  <div class="rel"><a class="chip" href="#vit">Vision Transformer</a> <a class="chip" href="#projector">Projector</a> <a class="chip" href="#prefix-mask">Prefix mask</a></div>
+</article>
+<article class="term" id="vision-language-action-model" data-text="vision-language-action model vla a model that takes camera images and an instruction in words, often with the robot’s own sensor readings, and outputs robot actions. smolvla, an open apache-2.0 model of about half a billion parameters, controls robot arms this way.">
+ <h2><a href="#vision-language-action-model">Vision-language-action model</a></h2>
+ <p class="also">Also called: VLA</p>
+ <p>A model that takes camera images and an instruction in words, often with the robot’s own sensor readings, and outputs robot actions.</p>
+ <p class="phys"><b>What it means in the real world:</b> SmolVLA, an open Apache-2.0 model of about half a billion parameters, controls robot arms this way.</p>
+ <p class="meta">First seen in <a href="../lessons/50-learned-control/#vla">Lesson 50 · 7 Vision-language-action models</a></p>
+ <div class="rel"><a class="chip" href="#sim-to-real-gap">Sim-to-real gap</a></div>
 </article>
 <article class="term" id="viterbi" data-text="viterbi algorithm most likely path, dynamic programming decoding finding the single most likely sequence of hidden states by keeping, at each step, only the best path ending in each state. calm, windy, windy, windy, windy, windy for the six readings, the same as trying all 64 paths.">
  <h2><a href="#viterbi">Viterbi algorithm</a></h2>

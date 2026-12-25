@@ -66,7 +66,7 @@
  <div class="wrap">
   <h2>3 · Combining two uncertain numbers</h2>
 
-  <p>Everything rests on one small calculation. Describe each piece of knowledge by a best guess and a spread: a <a href="../../glossary/#gaussian">Gaussian</a> with a mean and a variance (Lesson 5). Small variance means confident.</p>
+  <p>Everything rests on one small calculation. Describe each piece of knowledge by a best guess and a spread: a <a href="../../glossary/#normal-distribution">Gaussian</a> with a mean and a variance (Lesson 5). Small variance means confident.</p>
   <p>Worked example. Your current estimate of the height is 10 m, with variance 4 (spread ±2 m). A new barometer reading says 12 m, with variance 1 (±1 m). Which to believe? Both, weighted by how much you trust them. The weight given to the reading is the <a href="../../glossary/#kalman-gain">Kalman gain</a>:</p>
   <p class="eq">K = P ÷ (P + R) = 4 ÷ (4 + 1) = 0.8</p>
   <p class="eq">new estimate = 10 + 0.8 × (12 − 10) = 11.6 m,  new variance = (1 − 0.8) × 4 = 0.8</p>
@@ -197,7 +197,7 @@ jupyter lab lesson-47-kalman.ipynb</code></pre></details>
   <div class="am-pager">
    <a href="cheatsheet/"><small>Revise</small><b>Lesson 47 cheat sheet</b><span>Everything on one printable page.</span></a>
    <a href="../46-pid/"><small>Before this</small><b>Lesson 46 · Feedback control and PID</b><span>Holding a height with a loop.</span></a>
-   <div aria-disabled="true"><small>Coming next</small><b>Lesson 48 · Motion planning</b><span>Grids, RRT and smooth paths around obstacles.</span></div>
+   <a href="../48-motion-planning/"><small>Next lesson</small><b>Lesson 48 · Motion planning</b><span>Grids, RRT and smooth paths around obstacles.</span></a>
   </div>
  </div>
 </section>

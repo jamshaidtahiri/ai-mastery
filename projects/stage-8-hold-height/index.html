@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 8 project · Hold a drone at a height · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="stage-8-hold-height" data-title="Stage 8 project · Hold a drone at a height">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-8-hold-height.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-8">Stage 8 · Robotics and control</a></li><li aria-current="page">Stage 8 project</li></ol>
+  <h1>Hold a simulated drone at a height</h1>
+  <p class="lede">The core of an autopilot in about a hundred lines: a Kalman filter that fuses a noisy barometer with a biased accelerometer, feeding a PID loop that holds 2 m through a downdraught. Then prove the filter earns its place, and try to break it.</p>
+  <p class="lmeta">Stage 8 project · about 120 minutes · after Stage 8 · optional, no marks</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#brief">Start the project</a><a class="am-btn" id="am-restart" hidden href="#brief">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-8-hold-height.ipynb">notebook</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="brief"><span class="rt-n">1</span><div><a href="#brief">The brief</a><small>What you build and what it reuses</small><span class="rt-c"></span></div></li><li data-secs="steps code"><span class="rt-n">2</span><div><a href="#steps">Build it</a><small>Six steps, in the notebook</small><span class="rt-c"></span></div></li><li data-secs="done further"><span class="rt-n">3</span><div><a href="#done">Check it</a><small>Done when, and the reference result</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#brief">1 The brief</a></li><li><a href="#steps">2 The steps</a></li><li><a href="#done">3 Done when</a></li><li><a href="#further">4 Take it further</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="brief">
+ <div class="wrap">
+  <h2>1 · What you will build</h2>
+
+  <p>The core of every autopilot, in about a hundred lines: a drone that holds 2 m on its own, using only a noisy barometer and a biased accelerometer. You will build a <a href="../../lessons/47-kalman/">Kalman filter</a> that fuses the two, feed its height and speed to a <a href="../../lessons/46-pid/">PID controller</a> with anti-windup, and then prove the filter earns its place by flying the same drone on the raw barometer and on a smoothed one.</p>
+  <p>Then you will try to break it: a downdraught, a barometer that goes silent for five seconds, a heavier drone. The question to answer at the end is the one a flight-test engineer asks: <i>what does the drone do when things go wrong, and does the estimator tell the truth about how sure it is?</i></p>
+  <ul>
+   <li><b>Time:</b> an hour or two. Optional, with no marks.</li>
+   <li><b>Uses:</b> the PID loop and anti-windup (Lesson 46), the three-state Kalman filter (Lesson 47), estimate-driven control and failure tests (Lesson 49).</li>
+   <li><b>Runs:</b> in your browser, in Colab or offline. NumPy only.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>2 · The steps</h2>
+
+  <ol>
+   <li><b>The barometer:</b> a reading is the true height plus noise.</li>
+   <li><b>The filter’s correction:</b> the Kalman gain and the update when a barometer reading arrives.</li>
+   <li><b>The PID with anti-windup:</b> stop adding to the integral while the motors are at a limit.</li>
+   <li><b>Wire them:</b> the controller flies on the filter’s height and speed.</li>
+   <li><b>Earn its place:</b> the same flight on the raw barometer, on a 1-second average, and on the filter.</li>
+   <li><b>Break it:</b> lose the barometer for five seconds and check whether the filter’s claimed spread is honest.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="done">
+ <div class="wrap">
+  <h2>3 · You are done when</h2>
+
+  <ul>
+   <li>Your drone holds 2 m to within about 20 cm on the filter, and recovers from the downdraught.</li>
+   <li>You can show, with numbers, that the filter beats both the raw and the averaged barometer, and say why the average is the worst of the three.</li>
+   <li>When the barometer goes silent, your filter’s error stays inside the spread it claims.</li>
+  </ul>
+  <h3>What the reference solution got</h3>
+  <p>Holding 2 m from 5 to 15 s, over three noise seeds: on the raw barometer the drone was off by 1.25 to 1.50 m (RMS), with the thrust jumping by about 10 N; on a 1-second average it was worse, 3.7 to 4.0 m, swinging up to 9 m, because the average lags and the controller keeps acting on old news (Lesson 47 and Lesson 49 in one result); on the Kalman filter, 0.14 to 0.19 m, with the thrust steady to about half a newton. The 5 N downdraught cost 23 cm. With the barometer silent from 20 to 25 s, the estimate ended 0.18 m off while claiming ±0.32 m, an honest spread, and the true height never strayed more than 0.19 m. A drone 17% heavier, with nothing retuned, held to 0.20 m.</p>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap">
+  <h2>4 · Take it further</h2>
+
+  <ul>
+   <li>Add the <a href="../../lessons/49-ros2-px4-sim/">watchdog</a> from Lesson 49: if the filter’s claimed spread grows past 0.5 m, descend slowly. When does it fire if the barometer stays silent?</li>
+   <li>Reject wild readings: add a 3 m spike to one barometer reading and gate it as in Lesson 47’s third exercise.</li>
+   <li>Give the controller a plan, 2 m then 5 m then 1 m, and measure the overshoot on each climb.</li>
+  </ul>
+
+ </div>
+</section>
+
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Six steps from a barometer reading to a drone that holds its height on fused sensors. Each has a check that says what went wrong, and a folded answer.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=project-stage-8-hold-height.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-8-hold-height.ipynb">Open in Colab</a></p>
+  <p class="small">Runs in your browser with nothing installed; the first start downloads Python, so give it a minute. NumPy only. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-8-hold-height.ipynb"><code>project-stage-8-hold-height.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install numpy jupyterlab
+jupyter lab project-stage-8-hold-height.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download numpy jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels numpy jupyterlab
+jupyter lab project-stage-8-hold-height.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>On to Stage 9, knowledge representation, ingestion and retrieval: the documents and facts an agent reasons over, and how to find the right piece fast. See where this project leads on the <a href="../../concept-map/#pid">concept map</a>.</p>
+  <p class="small"><b>Uses:</b> <a href="../../lessons/46-pid/">Lesson 46</a>, <a href="../../lessons/47-kalman/">Lesson 47</a> and <a href="../../lessons/49-ros2-px4-sim/">Lesson 49</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this project:</b> <a href="../../glossary/#kalman-filter">Kalman filter</a> · <a href="../../glossary/#pid-controller">PID controller</a> · <a href="../../glossary/#sensor-fusion">sensor fusion</a> · <a href="../../glossary/#integral-windup">integral windup</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/50-learned-control/"><small>Before this</small><b>Lesson 50 · Learned control and sim-to-real</b><span>The last lesson of Stage 8.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 51 · Ingestion and chunking</b><span>Stage 9 starts here.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 8, project</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-8-hold-height.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"final": []});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>

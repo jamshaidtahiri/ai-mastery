@@ -632,6 +632,21 @@
   ]
  },
  {
+  "id": "companion-computer",
+  "name": "Companion computer",
+  "also": "mission computer, onboard computer",
+  "defn": "A second, more powerful computer on a robot that runs slower, heavier work such as vision, mapping, planning and AI, and talks to the flight controller.",
+  "phys": "A Raspberry Pi or Jetson class board running ROS 2 beside the flight controller.",
+  "first": [
+   "../lessons/49-ros2-px4-sim/#why",
+   "Lesson 49 · 1 Four parts, one drone"
+  ],
+  "rel": [
+   "flight-controller",
+   "ros-node"
+  ]
+ },
+ {
   "id": "component",
   "name": "Component",
   "also": "coordinate, entry, element",
@@ -689,6 +704,20 @@
   "rel": [
    "bayesian-network",
    "conditional-probability"
+  ]
+ },
+ {
+  "id": "configuration-space",
+  "name": "Configuration space",
+  "also": "C-space",
+  "defn": "The space of all positions (or joint settings) a robot can take, with obstacles grown so that the robot can be planned as a single point.",
+  "phys": "Grown by the drone’s 0.3 m radius, a 0.5 m gap in a wall closes.",
+  "first": [
+   "../lessons/48-motion-planning/#cspace",
+   "Lesson 48 · 2 The drone is not a point"
+  ],
+  "rel": [
+   "motion-planning"
   ]
  },
  {
@@ -798,6 +827,21 @@
    "convolution",
    "pooling",
    "feature-map"
+  ]
+ },
+ {
+  "id": "coordinate-frame",
+  "name": "Coordinate frame",
+  "also": "frame, reference frame",
+  "defn": "An origin and a set of axes from which positions and directions are measured; the same point has different coordinates in different frames.",
+  "phys": "Your drone’s camera sees the pad at (3, 1); the map has it at (9, 8). Same pad, two frames.",
+  "first": [
+   "../lessons/45-frames-kinematics/#why",
+   "Lesson 45 · 1 Where is it?"
+  ],
+  "rel": [
+   "rotation-matrix",
+   "homogeneous-transform"
   ]
  },
  {
@@ -1114,6 +1158,20 @@
   ]
  },
  {
+  "id": "domain-randomisation",
+  "name": "Domain randomisation",
+  "also": "dynamics randomisation",
+  "defn": "Training in simulation with the uncertain parts of the world (mass, delays, friction, lighting, noise) changed at random every episode, so that the learned policy works across all of them.",
+  "phys": "Training on drones of 0.9 to 1.5 kg with varied motors cut the error on a test drone from 0.43 to 0.06 m.",
+  "first": [
+   "../lessons/50-learned-control/#random",
+   "Lesson 50 · 6 Closing the gap"
+  ],
+  "rel": [
+   "sim-to-real-gap"
+  ]
+ },
+ {
   "id": "dot-product",
   "name": "Dot product",
   "also": "inner product, scalar product, a·b",
@@ -1311,6 +1369,21 @@
   ]
  },
  {
+  "id": "euler-angles",
+  "name": "Euler angles",
+  "also": "roll, pitch and yaw",
+  "defn": "Three angles that describe an orientation as turns about three axes in a fixed order; the order matters and one angle is lost at gimbal lock.",
+  "phys": "Yaw 90° then pitch 90° and the reverse leave a drone’s nose pointing two different ways.",
+  "first": [
+   "../lessons/45-frames-kinematics/#rot3",
+   "Lesson 45 · 4 Three dimensions"
+  ],
+  "rel": [
+   "gimbal-lock",
+   "quaternion"
+  ]
+ },
+ {
   "id": "evaluation-function",
   "name": "Evaluation function",
   "also": "static evaluation, position score",
@@ -1370,6 +1443,20 @@
   ]
  },
  {
+  "id": "extended-kalman-filter",
+  "name": "Extended Kalman filter",
+  "also": "EKF",
+  "defn": "A Kalman filter for curved (non-linear) models, which straightens the model around the current estimate at each step.",
+  "phys": "Estimating a drone’s attitude involves rotations, which are curved, so flight software uses this version.",
+  "first": [
+   "../lessons/47-kalman/#meaning",
+   "Lesson 47 · 9 Where state estimation is used"
+  ],
+  "rel": [
+   "kalman-filter"
+  ]
+ },
+ {
   "id": "f1-score",
   "name": "F1 score",
   "also": "F-measure, F1",
@@ -1382,6 +1469,20 @@
   "rel": [
    "precision",
    "recall"
+  ]
+ },
+ {
+  "id": "failsafe",
+  "name": "Failsafe",
+  "also": "watchdog",
+  "defn": "A rule that switches a system to a safe action when something goes wrong, such as an input going silent, a lost radio or a low battery.",
+  "phys": "When the estimate stopped, a 0.5 s watchdog brought the drone down at 1.1 m/s instead of a 9 m/s crash.",
+  "first": [
+   "../lessons/49-ros2-px4-sim/#failsafe",
+   "Lesson 49 · 6 When a node dies"
+  ],
+  "rel": [
+   "companion-computer"
   ]
  },
  {
@@ -1430,6 +1531,36 @@
   ]
  },
  {
+  "id": "feedback-loop",
+  "name": "Feedback loop",
+  "also": "closed-loop control",
+  "defn": "A control scheme that measures the output, compares it with the wanted value and uses the difference to change the input, again and again.",
+  "phys": "Your drone measures its height hundreds of times a second and changes the thrust each time.",
+  "first": [
+   "../lessons/46-pid/#why",
+   "Lesson 46 · 1 Measure, compare, correct"
+  ],
+  "rel": [
+   "setpoint",
+   "pid-controller"
+  ]
+ },
+ {
+  "id": "feedforward",
+  "name": "Feedforward",
+  "also": "open-loop term",
+  "defn": "A part of the command computed from a model, ahead of any error, such as the thrust expected to hold the weight; feedback then corrects what the model gets wrong.",
+  "phys": "Adding the expected 11.77 N hover thrust lets PD settle in 1.7 s, but a 10% heavier drone then hangs 12 cm short.",
+  "first": [
+   "../lessons/46-pid/#real",
+   "Lesson 46 · 5 What goes wrong"
+  ],
+  "rel": [
+   "feedback-loop",
+   "pid-controller"
+  ]
+ },
+ {
   "id": "filtering",
   "name": "Filtering",
   "also": "state estimation, belief update",
@@ -1442,6 +1573,21 @@
   "rel": [
    "forward-algorithm",
    "bayes-rule"
+  ]
+ },
+ {
+  "id": "flight-controller",
+  "name": "Flight controller",
+  "also": "autopilot board",
+  "defn": "The small computer on a drone that reads its inertial sensors and runs the estimator and fast control loops, such as a board running PX4.",
+  "phys": "It runs the rate loop hundreds of times a second, close to the gyroscope it reads.",
+  "first": [
+   "../lessons/49-ros2-px4-sim/#why",
+   "Lesson 49 · 1 Four parts, one drone"
+  ],
+  "rel": [
+   "companion-computer",
+   "pid-controller"
   ]
  },
  {
@@ -1502,6 +1648,21 @@
   "rel": [
    "backtracking",
    "arc-consistency"
+  ]
+ },
+ {
+  "id": "forward-kinematics",
+  "name": "Forward kinematics",
+  "also": "FK",
+  "defn": "Working out where a robot’s tip (or any link) is from its joint angles, by chaining the transforms of its links.",
+  "phys": "A 1.0 m and 0.8 m arm at 30° and 45° puts its tip at (1.073, 1.273).",
+  "first": [
+   "../lessons/45-frames-kinematics/#fk",
+   "Lesson 45 · 5 Forward kinematics"
+  ],
+  "rel": [
+   "inverse-kinematics",
+   "homogeneous-transform"
   ]
  },
  {
@@ -1577,6 +1738,21 @@
   "rel": [
    "block-quantisation",
    "kv-cache"
+  ]
+ },
+ {
+  "id": "gimbal-lock",
+  "name": "Gimbal lock",
+  "also": "singularity of Euler angles",
+  "defn": "The loss of one degree of freedom in Euler angles when the middle turn reaches 90°, so that the first and third angles turn about the same line.",
+  "phys": "With the nose pitched straight up, yaw 30° and roll −30° give exactly the same rotation.",
+  "first": [
+   "../lessons/45-frames-kinematics/#rot3",
+   "Lesson 45 · 4 Three dimensions"
+  ],
+  "rel": [
+   "euler-angles",
+   "quaternion"
   ]
  },
  {
@@ -1765,6 +1941,21 @@
   ]
  },
  {
+  "id": "homogeneous-transform",
+  "name": "Homogeneous transform",
+  "also": "rigid transform, pose matrix, SE(3)",
+  "defn": "A matrix that holds a rotation and a shift together, acting on points written with an extra 1, so that chains of frames become matrix products.",
+  "phys": "[0 −1 10; 1 0 5; 0 0 1] carries a point from the drone’s frame into the map in one product.",
+  "first": [
+   "../lessons/45-frames-kinematics/#transform",
+   "Lesson 45 · 3 Turn, then shift"
+  ],
+  "rel": [
+   "rotation-matrix",
+   "coordinate-frame"
+  ]
+ },
+ {
   "id": "htn",
   "name": "Hierarchical task network",
   "also": "HTN planning",
@@ -1884,6 +2075,20 @@
   ]
  },
  {
+  "id": "integral-windup",
+  "name": "Integral windup",
+  "also": "anti-windup, reset windup",
+  "defn": "The build-up of the integral term while the actuator is at its limit and cannot act on the error, which causes a large overshoot later; anti-windup stops the build-up.",
+  "phys": "Held down for 3 s, the drone shoots to 4.4 m without anti-windup and 2.08 m with it.",
+  "first": [
+   "../lessons/46-pid/#real",
+   "Lesson 46 · 5 What goes wrong"
+  ],
+  "rel": [
+   "pid-controller"
+  ]
+ },
+ {
   "id": "inverse",
   "name": "Inverse",
   "also": "A⁻¹, matrix inverse",
@@ -1899,6 +2104,21 @@
   ]
  },
  {
+  "id": "inverse-kinematics",
+  "name": "Inverse kinematics",
+  "also": "IK",
+  "defn": "Finding joint angles that put a robot’s tip at a wanted place; there may be several answers, one, or none.",
+  "phys": "The target (1.2, 0.6) is reached with the elbow either way: (−9.83°, 84.26°) or (62.96°, −84.26°).",
+  "first": [
+   "../lessons/45-frames-kinematics/#ik",
+   "Lesson 45 · 6 Inverse kinematics"
+  ],
+  "rel": [
+   "forward-kinematics",
+   "jacobian"
+  ]
+ },
+ {
   "id": "iou",
   "name": "IoU (intersection over union)",
   "also": "Jaccard index",
@@ -1911,6 +2131,22 @@
   "rel": [
    "bounding-box",
    "non-maximum-suppression"
+  ]
+ },
+ {
+  "id": "jacobian",
+  "name": "Jacobian",
+  "also": "J, matrix of partial derivatives",
+  "defn": "The matrix whose entries say how much each output changes for a small change in each input; in robotics, how the tip moves when each joint turns a little.",
+  "phys": "Step-by-step inverse kinematics uses it to choose the joint change that best closes the gap to the target.",
+  "first": [
+   "../lessons/45-frames-kinematics/#ik",
+   "Lesson 45 · 6 Inverse kinematics"
+  ],
+  "rel": [
+   "inverse-kinematics",
+   "partial-derivative",
+   "kinematic-singularity"
   ]
  },
  {
@@ -1945,6 +2181,37 @@
   ]
  },
  {
+  "id": "kalman-filter",
+  "name": "Kalman filter",
+  "also": "linear quadratic estimator",
+  "defn": "A method that keeps a best estimate and its uncertainty, predicting forward with a model and correcting with each measurement; it is optimal for linear models with Gaussian noise.",
+  "phys": "With the accelerometer bias in its model it tracks the drone’s height to 0.10 m, three times better than the barometer.",
+  "first": [
+   "../lessons/47-kalman/#loop",
+   "Lesson 47 · 4 Predict, then correct"
+  ],
+  "rel": [
+   "kalman-gain",
+   "process-noise",
+   "extended-kalman-filter"
+  ]
+ },
+ {
+  "id": "kalman-gain",
+  "name": "Kalman gain",
+  "also": "K",
+  "defn": "The weight given to a new reading against the current estimate, worked out from their uncertainties: near 1 trusts the reading, near 0 trusts the estimate.",
+  "phys": "An estimate with variance 4 and a reading with variance 1 give a gain of 0.8.",
+  "first": [
+   "../lessons/47-kalman/#combine",
+   "Lesson 47 · 3 Combining two uncertain numbers"
+  ],
+  "rel": [
+   "kalman-filter",
+   "measurement-noise"
+  ]
+ },
+ {
   "id": "keyword-spotting",
   "name": "Keyword spotting",
   "also": "wake-word detection, KWS",
@@ -1957,6 +2224,21 @@
   "rel": [
    "mel-spectrogram",
    "convolutional-network"
+  ]
+ },
+ {
+  "id": "kinematic-singularity",
+  "name": "Kinematic singularity",
+  "also": "singular configuration",
+  "defn": "A pose in which the robot loses the ability to move its tip in some direction, so the Jacobian loses a rank and solvers ask for huge joint moves.",
+  "phys": "A straight arm cannot push its tip further out; undamped steps there thrash.",
+  "first": [
+   "../lessons/45-frames-kinematics/#ik",
+   "Lesson 45 · 6 Inverse kinematics"
+  ],
+  "rel": [
+   "jacobian",
+   "inverse-kinematics"
   ]
  },
  {
@@ -2343,6 +2625,21 @@
   ]
  },
  {
+  "id": "measurement-noise",
+  "name": "Measurement noise",
+  "also": "R",
+  "defn": "The uncertainty of each sensor reading, as a variance, which a Kalman filter uses to weigh the reading.",
+  "phys": "The simulated barometer’s readings scatter by 0.3 m, so R is 0.3² = 0.09.",
+  "first": [
+   "../lessons/47-kalman/#loop",
+   "Lesson 47 · 4 Predict, then correct"
+  ],
+  "rel": [
+   "process-noise",
+   "kalman-gain"
+  ]
+ },
+ {
   "id": "mel-spectrogram",
   "name": "Mel spectrogram",
   "also": "log-mel features, filter bank features",
@@ -2414,6 +2711,22 @@
   "rel": [
    "gradient-descent",
    "adam"
+  ]
+ },
+ {
+  "id": "motion-planning",
+  "name": "Motion planning",
+  "also": "path planning",
+  "defn": "Finding a collision-free path or trajectory that takes a robot from a start to a goal.",
+  "phys": "Across a 20 × 20 m yard of walls and trees, the drone’s plans run from 42.5 to 60 m.",
+  "first": [
+   "../lessons/48-motion-planning/#why",
+   "Lesson 48 · 1 From where am I to how do I get there"
+  ],
+  "rel": [
+   "configuration-space",
+   "rrt",
+   "a-star"
   ]
  },
  {
@@ -2706,6 +3019,20 @@
   ]
  },
  {
+  "id": "overshoot",
+  "name": "Overshoot",
+  "also": "percent overshoot",
+  "defn": "How far a response goes past its setpoint before coming back, usually as a percentage of the step.",
+  "phys": "PI without D overshoots by 97%; adding D brings it to 1.7%.",
+  "first": [
+   "../lessons/46-pid/#pid",
+   "Lesson 46 · 3 I remembers, D looks ahead"
+  ],
+  "rel": [
+   "settling-time"
+  ]
+ },
+ {
   "id": "padding",
   "name": "Padding",
   "also": "zero padding, same padding",
@@ -2821,6 +3148,22 @@
   ],
   "rel": [
    "text-to-speech"
+  ]
+ },
+ {
+  "id": "pid-controller",
+  "name": "PID controller",
+  "also": "three-term controller",
+  "defn": "A controller whose command is a weighted sum of the error (P), its running total (I) and its rate of change (D).",
+  "phys": "Gains 10, 6 and 6 lift the 1.2 kg drone to 2 m with 1.7% overshoot in 2.4 s.",
+  "first": [
+   "../lessons/46-pid/#pid",
+   "Lesson 46 · 3 I remembers, D looks ahead"
+  ],
+  "rel": [
+   "feedback-loop",
+   "integral-windup",
+   "steady-state-error"
   ]
  },
  {
@@ -2946,6 +3289,21 @@
   ]
  },
  {
+  "id": "process-noise",
+  "name": "Process noise",
+  "also": "Q",
+  "defn": "How much uncertainty a Kalman filter adds at each prediction, for everything its model leaves out.",
+  "phys": "Set ten times too small, the drone’s filter trusts its drifting prediction and its error rises from 0.17 to 1.36 m.",
+  "first": [
+   "../lessons/47-kalman/#loop",
+   "Lesson 47 · 4 Predict, then correct"
+  ],
+  "rel": [
+   "measurement-noise",
+   "kalman-filter"
+  ]
+ },
+ {
   "id": "projection",
   "name": "Projection",
   "also": "shadow, component along",
@@ -2972,6 +3330,20 @@
   ],
   "rel": [
    "vlm"
+  ]
+ },
+ {
+  "id": "publish-subscribe",
+  "name": "Publish and subscribe",
+  "also": "pub/sub",
+  "defn": "A messaging pattern in which senders publish to a named channel without knowing the receivers, and every subscriber to that channel receives the messages.",
+  "phys": "A logger can listen to /height_estimate without the estimator or controller changing at all.",
+  "first": [
+   "../lessons/49-ros2-px4-sim/#ros",
+   "Lesson 49 · 2 ROS 2"
+  ],
+  "rel": [
+   "ros-topic"
   ]
  },
  {
@@ -3036,6 +3408,20 @@
   ]
  },
  {
+  "id": "quality-of-service",
+  "name": "Quality of service",
+  "also": "QoS",
+  "defn": "Settings for how a topic delivers messages, such as reliable or best effort and how many old messages to keep; publisher and subscriber must be compatible.",
+  "phys": "Subscribing to PX4 with the ROS default settings delivers nothing; the sensor-data profile works.",
+  "first": [
+   "../lessons/49-ros2-px4-sim/#ros",
+   "Lesson 49 · 2 ROS 2"
+  ],
+  "rel": [
+   "ros-topic"
+  ]
+ },
+ {
   "id": "quantisation",
   "name": "Quantisation",
   "also": "quantization, int8, low-bit inference",
@@ -3048,6 +3434,21 @@
   "rel": [
    "scale-factor",
    "floating-point"
+  ]
+ },
+ {
+  "id": "quaternion",
+  "name": "Quaternion",
+  "also": "unit quaternion, (w, x, y, z)",
+  "defn": "Four numbers of total length 1 that store a 3D orientation as an axis and half the angle of turn; they combine by a fixed product and have no gimbal lock.",
+  "phys": "A 90° turn about the vertical is (0.707, 0, 0, 0.707); flight controllers store attitude this way.",
+  "first": [
+   "../lessons/45-frames-kinematics/#rot3",
+   "Lesson 45 · 4 Three dimensions"
+  ],
+  "rel": [
+   "rotation-matrix",
+   "gimbal-lock"
   ]
  },
  {
@@ -3108,6 +3509,21 @@
   "rel": [
    "decision-tree",
    "ensemble"
+  ]
+ },
+ {
+  "id": "random-search-rl",
+  "name": "Random search (for control)",
+  "also": "augmented random search, ARS",
+  "defn": "A simple reinforcement-learning method that improves a policy by trying random changes to its parameters in both directions and moving towards the better-scoring side.",
+  "phys": "300 rounds of 32 simulated flights taught an 81-weight network to fly the course’s drone in about 12 seconds.",
+  "first": [
+   "../lessons/50-learned-control/#setup",
+   "Lesson 50 · 2 The set-up"
+  ],
+  "rel": [
+   "policy-gradient",
+   "sim-to-real-gap"
   ]
  },
  {
@@ -3384,6 +3800,67 @@
   ]
  },
  {
+  "id": "ros-node",
+  "name": "Node (ROS 2)",
+  "also": "ROS node",
+  "defn": "One program in a ROS 2 system, with one job, that communicates with other nodes through topics, services and actions.",
+  "phys": "In the course’s stack: sensors, estimator, controller and planner are each a node.",
+  "first": [
+   "../lessons/49-ros2-px4-sim/#ros",
+   "Lesson 49 · 2 ROS 2"
+  ],
+  "rel": [
+   "ros-topic",
+   "publish-subscribe"
+  ]
+ },
+ {
+  "id": "ros-topic",
+  "name": "Topic (ROS 2)",
+  "also": "message channel",
+  "defn": "A named channel to which nodes publish messages and from which other nodes subscribe to receive them.",
+  "phys": "PX4’s data appears on topics such as /fmu/out/sensor_combined.",
+  "first": [
+   "../lessons/49-ros2-px4-sim/#ros",
+   "Lesson 49 · 2 ROS 2"
+  ],
+  "rel": [
+   "ros-node",
+   "quality-of-service"
+  ]
+ },
+ {
+  "id": "rotation-matrix",
+  "name": "Rotation matrix",
+  "also": "direction cosine matrix, R",
+  "defn": "A square matrix whose columns are unit length and at right angles, with determinant 1; multiplying by it turns vectors without stretching them, and its transpose undoes it.",
+  "phys": "R(30°) sends (1, 0) to (0.866, 0.5) and keeps every length.",
+  "first": [
+   "../lessons/45-frames-kinematics/#rot2",
+   "Lesson 45 · 2 Turning a point"
+  ],
+  "rel": [
+   "coordinate-frame",
+   "quaternion",
+   "matrix"
+  ]
+ },
+ {
+  "id": "rrt",
+  "name": "Rapidly exploring random tree",
+  "also": "RRT",
+  "defn": "A sampling planner that grows a tree from the start by repeatedly stepping from the nearest node towards a random point, keeping the steps that are clear.",
+  "phys": "On the course’s yard it found a path in 20 of 20 tries, in about 44 ms, but 25% longer than the best until shortcut.",
+  "first": [
+   "../lessons/48-motion-planning/#rrt",
+   "Lesson 48 · 4 Sampling"
+  ],
+  "rel": [
+   "motion-planning",
+   "configuration-space"
+  ]
+ },
+ {
   "id": "sample-rate",
   "name": "Sample rate",
   "also": "sampling rate, Hz, kHz",
@@ -3520,6 +3997,64 @@
   ]
  },
  {
+  "id": "sensor-bias",
+  "name": "Sensor bias",
+  "also": "offset",
+  "defn": "A steady error that a sensor adds to every reading; small biases grow large when readings are added up over time.",
+  "phys": "An accelerometer reading 0.05 m/s² too high puts a drone’s integrated height 82 m off after a minute.",
+  "first": [
+   "../lessons/47-kalman/#why",
+   "Lesson 47 · 1 Two bad sensors"
+  ],
+  "rel": [
+   "sensor-fusion",
+   "kalman-filter"
+  ]
+ },
+ {
+  "id": "sensor-fusion",
+  "name": "Sensor fusion",
+  "also": "data fusion",
+  "defn": "Combining readings from several sensors, with their different errors, into one estimate better than any of them alone.",
+  "phys": "A drone fuses a jumpy barometer with a drifting accelerometer into a height good to about 10 cm.",
+  "first": [
+   "../lessons/47-kalman/#why",
+   "Lesson 47 · 1 Two bad sensors"
+  ],
+  "rel": [
+   "kalman-filter",
+   "sensor-bias"
+  ]
+ },
+ {
+  "id": "setpoint",
+  "name": "Setpoint",
+  "also": "reference, target",
+  "defn": "The value a controller is asked to hold, such as a height, a speed or a temperature.",
+  "phys": "2 m for the hovering drone; 180 °C for an oven.",
+  "first": [
+   "../lessons/46-pid/#why",
+   "Lesson 46 · 1 Measure, compare, correct"
+  ],
+  "rel": [
+   "feedback-loop"
+  ]
+ },
+ {
+  "id": "settling-time",
+  "name": "Settling time",
+  "also": "time to settle",
+  "defn": "The time after which the response stays within a chosen band around the setpoint.",
+  "phys": "The drone stays within 5 cm of 2 m after 2.4 s with PID 10, 6, 6.",
+  "first": [
+   "../lessons/46-pid/#pid",
+   "Lesson 46 · 3 I remembers, D looks ahead"
+  ],
+  "rel": [
+   "overshoot"
+  ]
+ },
+ {
   "id": "shape",
   "name": "Shape",
   "also": "dimensions of a matrix, size",
@@ -3548,6 +4083,21 @@
    "logistic-regression",
    "odds",
    "neuron"
+  ]
+ },
+ {
+  "id": "sim-to-real-gap",
+  "name": "Sim-to-real gap",
+  "also": "reality gap",
+  "defn": "The loss of performance when a controller or model trained in simulation is used on the real system, because the simulation differs from reality.",
+  "phys": "A network that held 2 m to the millimetre in its simulator swung by 0.43 m on a slightly heavier, slower, noisier drone.",
+  "first": [
+   "../lessons/50-learned-control/#why",
+   "Lesson 50 · 1 Can a controller be learned?"
+  ],
+  "rel": [
+   "domain-randomisation",
+   "software-in-the-loop"
   ]
  },
  {
@@ -3595,6 +4145,20 @@
   ]
  },
  {
+  "id": "software-in-the-loop",
+  "name": "Software in the loop",
+  "also": "SITL",
+  "defn": "Testing the real control software on a computer against a simulated vehicle and world, before any hardware.",
+  "phys": "make px4_sitl gz_x500 runs PX4 against a simulated quadcopter in Gazebo.",
+  "first": [
+   "../lessons/49-ros2-px4-sim/#sim",
+   "Lesson 49 · 4 Simulation first"
+  ],
+  "rel": [
+   "flight-controller"
+  ]
+ },
+ {
   "id": "spectrogram",
   "name": "Spectrogram",
   "also": "short-time Fourier transform, STFT",
@@ -3638,6 +4202,20 @@
    "frontier",
    "breadth-first-search",
    "branching-factor"
+  ]
+ },
+ {
+  "id": "steady-state-error",
+  "name": "Steady-state error",
+  "also": "offset, droop",
+  "defn": "The error left once a controlled system has settled; a proportional controller alone leaves one whenever holding the output needs effort.",
+  "phys": "P alone with gain 10 leaves the drone hanging about 1.1 m short of 2 m.",
+  "first": [
+   "../lessons/46-pid/#p",
+   "Lesson 46 · 2 P: push in proportion"
+  ],
+  "rel": [
+   "pid-controller"
   ]
  },
  {
@@ -3880,6 +4458,20 @@
   "rel": [
    "validation-set",
    "test-set"
+  ]
+ },
+ {
+  "id": "trajectory",
+  "name": "Trajectory",
+  "also": "time-parametrised path",
+  "defn": "A path with timing: where the robot should be at each instant, with speeds and accelerations it can deliver.",
+  "phys": "Cutting a path’s 44 stops to 6 brought the drone’s flying time from 68 to 25 s.",
+  "first": [
+   "../lessons/48-motion-planning/#smooth",
+   "Lesson 48 · 5 From a path to something a drone can fly"
+  ],
+  "rel": [
+   "motion-planning"
   ]
  },
  {
@@ -4126,6 +4718,20 @@
   "rel": [
    "resultant",
    "scaling"
+  ]
+ },
+ {
+  "id": "vision-language-action-model",
+  "name": "Vision-language-action model",
+  "also": "VLA",
+  "defn": "A model that takes camera images and an instruction in words, often with the robot’s own sensor readings, and outputs robot actions.",
+  "phys": "SmolVLA, an open Apache-2.0 model of about half a billion parameters, controls robot arms this way.",
+  "first": [
+   "../lessons/50-learned-control/#vla",
+   "Lesson 50 · 7 Vision-language-action models"
+  ],
+  "rel": [
+   "sim-to-real-gap"
   ]
  },
  {

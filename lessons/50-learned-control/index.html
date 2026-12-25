@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 50 · Learned control and sim-to-real · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="50-learned-control" data-title="Lesson 50 · Learned control and sim-to-real">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-50-learned-control.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-8">Stage 8 · Robotics and control</a></li><li aria-current="page">Lesson 50</li></ol>
+  <h1>Learned control and sim-to-real</h1>
+  <p class="lede">Train a small network to fly the drone by trial and error in a simulator, watch it beat the hand-tuned PID, then take it to drones that differ from the one it learned on. You will measure the reality gap, close it by training on many drones at once, and meet the vision-language-action models that control robot arms from words and pictures.</p>
+  <p class="lmeta">Stage 8 · Lesson 50 · about 50 minutes · needs Lessons 41 and 49</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-50-learned-control.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">10 sections</span></div><ol>
+<li data-secs="why setup round home"><span class="rt-n">1</span><div><a href="#why">Learning a controller</a><small>Sections 1–4 · the idea, the set-up, one round, at home</small><span class="rt-c"></span></div></li><li data-secs="gap random vla"><span class="rt-n">2</span><div><a href="#gap">Away from home</a><small>Sections 5–7 · the reality gap, randomisation, VLAs</small><span class="rt-c"></span></div></li><li data-secs="lab edge meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and size it</a><small>Sections 8–10, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="50" data-stage="8" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Learning to control</a></li><li><a href="#setup">2 A learned controller</a></li><li><a href="#round">3 One round by hand</a></li><li><a href="#home">4 At home in the simulator</a></li><li><a href="#gap">5 The reality gap</a></li><li><a href="#random">6 Domain randomisation</a></li><li><a href="#vla">7 Vision-language-action models</a></li><li><a href="#lab">8 Gap lab</a></li><li><a href="#edge">9 Edge corner</a></li><li><a href="#meaning">10 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Can a controller be learned instead of designed?</h2>
+
+  <p>Every controller in this stage was designed: we chose PID, picked three gains, checked the results. Stage 7 showed another way: let an agent try, score each try, and improve from the scores. Can the same work for a drone? It can, and it is how some of the most agile flying and walking robots are now controlled. But it has a catch that has occupied roboticists for years: the controller learns in a simulator, and the simulator is not the real drone.</p>
+  <p>Think of learning to ride on a friend’s motorbike, then getting on yours. The brakes bite sooner, the clutch is heavier, it leans differently. A good rider adjusts in a minute; a rider who learned one bike’s exact feel can be dangerous on another. This lesson measures exactly that, with numbers: the <a href="../../glossary/#sim-to-real-gap">sim-to-real gap</a>, and the standard way to narrow it.</p>
+
+ </div>
+</section>
+<section class="band" id="setup">
+ <div class="wrap">
+  <h2>2 · The set-up: a small network, trained by trial</h2>
+
+  <p>Same drone as Lesson 46, same task: climb from the ground to 2 m and hold it. The learned controller is a small neural network (Lessons 19 and 20) that looks at three numbers, the height error, the vertical speed and the running sum of the error, and outputs the thrust. It has 16 hidden units and 81 weights in all; it has no idea what P, I or D are.</p>
+  <p>Its score is the error added up over an 8-second flight: smaller is better, and climbing fast counts. To train it we use <a href="../../glossary/#random-search-rl">simple random search</a> (Mania, Guy and Recht, 2018), the plainest kind of reinforcement learning: nudge all 81 weights in a random direction, fly once with the nudge added and once with it subtracted, and move the weights towards whichever did better. Do that for 16 directions at once, keep the best 8, repeat for 300 rounds. Each round flies 32 simulated drones side by side. Training took about 12 seconds on the course machine.</p>
+  <p>It is cruder than Lesson 41’s PPO, but for 81 weights and a cheap simulator it works well, and you can read every line of it.</p>
+
+ </div>
+</section>
+<section class="band plane" id="round">
+ <div class="wrap">
+  <h2>3 · One round, step by step</h2>
+
+  <div class="stepper" id="arssteps"><h3>Worked example: one round of random search</h3><p>Two weights instead of 81, so it fits on the screen. The contours show the cost; lower is better. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of random search: try plus and minus a random direction, compare the costs, step towards the better one"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>Nothing in the method knows about physics or derivatives. It only needs to fly the drone and read a score, which is why it works with any simulator, and why it needs thousands of flights: 9,600 for one training run here, cheap in simulation and unthinkable on a real drone.</p>
+
+ </div>
+</section>
+<section class="band" id="home">
+ <div class="wrap">
+  <h2>4 · In its own simulator, it beats PID</h2>
+
+  <p>Trained in the perfect simulator (exactly 1.2 kg, motors exactly 0.05 s, no noise, no delay), averaged over three training runs:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>controller</th><th>cost (error × time)</th><th>highest point</th><th>holding error</th></tr></thead><tbody>
+   <tr><td>PID from Lesson 46</td><td class="num">2.31</td><td class="num">2.57 m</td><td class="num">0.035 m</td></tr>
+   <tr><td>network, learned in the perfect simulator</td><td class="num"><b>1.10</b></td><td class="num">2.04 m</td><td class="num"><b>0.001 m</b></td></tr>
+  </tbody></table></div>
+  <p>The learned controller climbs twice as fast with almost no overshoot and then sits still to the millimetre. It found something no three-gain PID can do: push hard early, brake at exactly the right moment for this drone. That last phrase is the problem.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="gap">
+ <div class="wrap">
+  <h2>5 · The reality gap, measured</h2>
+
+  <p>A real drone is never the simulator. The motors age, the battery sags, the sensors are noisier, the link adds delay. So test each controller on drones that differ from the one it learned on (holding error over the last 4 s, averaged; the worst of three training runs for the networks in brackets):</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>the “real” drone</th><th>PID</th><th>learned in the perfect sim</th><th>learned on varied drones</th></tr></thead><tbody>
+   <tr><td>exactly as simulated</td><td class="num">0.035</td><td class="num">0.001</td><td class="num">0.009</td></tr>
+   <tr><td>40 ms late</td><td class="num">0.035</td><td class="num">0.001 (0.002)</td><td class="num">0.007 (0.010)</td></tr><tr><td>120 ms late</td><td class="num">0.036</td><td class="num">0.175 (0.176)</td><td class="num">0.005 (0.007)</td></tr><tr><td>motors 0.2 s</td><td class="num">0.050</td><td class="num">0.043 (0.053)</td><td class="num">0.016 (0.021)</td></tr><tr><td>motors 0.3 s</td><td class="num">0.046</td><td class="num">0.887 (1.167)</td><td class="num">0.168 (0.237)</td></tr><tr><td>weak battery (1.3 x weight)</td><td class="num">0.094</td><td class="num">0.066 (0.067)</td><td class="num">0.038 (0.053)</td></tr><tr><td>sensor noise 0.1 m</td><td class="num">0.041</td><td class="num">0.023 (0.023)</td><td class="num">0.023 (0.024)</td></tr><tr><td>1.8 kg</td><td class="num">0.024</td><td class="num">0.015 (0.025)</td><td class="num">0.049 (0.054)</td></tr><tr><td>1.45 kg, motors 0.15 s, noise 0.06 m, 80 ms late</td><td class="num">0.046</td><td class="num">0.432 (0.507)</td><td class="num">0.064 (0.083)</td></tr>
+  </tbody></table></div>
+  <p>The controller that was best at home is the worst away from it. At 120 ms of delay it swings by 0.17 m; with motors six times slower than it learned, 0.89 m; on the combined “real” drone, 0.43 m. It had learned the exact timing of one imaginary drone. The PID, slow and dull, stays within 0.024 to 0.094 m everywhere, because its few gains could not memorise anything.</p>
+
+ </div>
+</section>
+<section class="band" id="random">
+ <div class="wrap">
+  <h2>6 · Closing the gap: train on many drones</h2>
+
+  <p>The fix is surprisingly simple. Instead of one perfect drone, give every training flight a different one: weight anywhere from 0.9 to 1.5 kg, motors from 0.03 to 0.12 s, sensor noise up to 5 cm, readings up to 40 ms late. This is <a href="../../glossary/#domain-randomisation">domain randomisation</a>. A controller that must work on all of them cannot rely on the quirks of any one, and the real drone, with luck, is just one more variation.</p>
+  <p>The last column of the table shows the result. The randomised network gives up a little at home (cost 1.32 against 1.10) and in exchange holds 0.005 m at 120 ms delay, 0.064 m on the combined drone, and stays close to the PID on most tests, while still climbing about twice as fast. It even handled conditions outside what it trained on (120 ms, 0.2 s motors), within limits: with motors six times slower than its slowest training drone it swings by 0.17 m, worse than the PID.</p>
+  <p>Three lessons from the table carry over to every learned controller:</p>
+  <ul>
+   <li><b>Test away from home.</b> A score in the training simulator says almost nothing about the real machine.</li>
+   <li><b>Randomise what you are unsure of</b>, generously, and measure how wide the range has to be.</li>
+   <li><b>Keep a simple controller as a baseline and a backup.</b> Real systems often let the learned policy give setpoints or a small correction on top of a PID, with a failsafe (Lesson 49) that takes over if anything looks wrong.</li>
+  </ul>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="vla">
+ <div class="wrap">
+  <h2>7 · Where this is heading: vision-language-action models</h2>
+
+  <p>Our network saw three numbers. The newest robot controllers see camera images and read an instruction in plain words, and output motor commands: <a href="../../glossary/#vision-language-action-model">vision-language-action models</a> (VLAs), built on the vision-language models of Lesson 37. Ask “pick up the red cup and put it in the box” and the same model handles the seeing, the understanding and the moving.</p>
+  <p>Most are large, but a small open one exists: <b>SmolVLA</b> (Shukor and others, 2025), released under the Apache-2.0 licence, about half a billion parameters according to its model card. Its paper says it is “designed to be trained on a single GPU and deployed on consumer-grade GPUs or even CPUs”. It controls robot arms from camera views and the arm’s joint readings; it does not fly drones. We did not run it here (its weights are on a site this course machine cannot reach), so we give no speed of our own.</p>
+  <p>Everything in this lesson applies to VLAs too, more so: they learn from data recorded on particular robots in particular rooms, and the gap to a new robot or a new room is the first thing to measure.</p>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>8 · Try it: take each controller somewhere new</h2>
+
+  <p>The three controllers from the table, running in your browser with the trained weights. Change the drone and watch who copes.</p>
+  <div class="ctl"><label for="gm">Weight</label><input type="range" id="gm" min="0.8" max="2" step="0.05" value="1.2"><output id="gmo" class="num">1.20 kg</output></div>
+  <div class="ctl"><label for="gl">Motor lag</label><input type="range" id="gl" min="0.02" max="0.35" step="0.01" value="0.05"><output id="glo" class="num">0.05 s</output></div>
+  <div class="ctl"><label for="gd">Delay</label><input type="range" id="gd" min="0" max="7" step="1" value="0"><output id="gdo" class="num">0 ms</output></div>
+  <div class="ctl"><label for="gn">Sensor noise</label><input type="range" id="gn" min="0" max="0.12" step="0.01" value="0"><output id="gno" class="num">0 m</output></div>
+  <svg id="gplot" viewBox="0 0 440 260" width="440" role="img" aria-label="Height over eight seconds for the three controllers"></svg>
+  <div class="res" id="gres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Leave everything as simulated. Which controller gets to 2 m first, and which overshoots?</li>
+   <li>Raise the motor lag to 0.3 s. Which controller starts to swing, and which barely notices?</li>
+   <li>Find a drone on which the randomised network does worse than the PID.</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>9 · Edge corner: a learned controller is small</h2>
+
+  <ul>
+   <li><b>81 weights</b> take 324 bytes as 32-bit floats. One decision took 9.37 µs in NumPy on the course machine (an Intel Xeon at 2.10 GHz), mostly NumPy’s fixed cost; written out in C on a flight controller it is a few hundred multiplications.</li>
+   <li><b>Training is the expensive part</b>, and it is cheap here: 12 to 13 s for the perfect simulator, 18 to 20 s with randomised drones, all on a CPU. Larger policies (camera inputs, many joints) need GPUs and hours, which is why learned controllers are trained on a desktop and only <i>run</i> on the drone.</li>
+   <li><b>A VLA is the opposite extreme:</b> half a billion parameters instead of 81, so on a small board it runs at a few decisions per second at best, and a fast PID loop underneath still keeps the machine stable.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>10 · Where learned control is used, and the cautions</h2>
+
+  <ul>
+   <li><b>Agile flight and walking:</b> drone racing and legged robots use policies trained in simulation with heavy randomisation, run on board.</li>
+   <li><b>Manipulation:</b> robot arms learning to grasp varied objects, increasingly with VLAs.</li>
+   <li><b>Tuning helpers:</b> learning PID gains, or a small correction on top of a classical controller, keeps most of the predictability.</li>
+  </ul>
+  <p>Two cautions. A learned controller comes with no guarantee: it can do something strange in a situation it never met, and you cannot read its reasons from its weights. So keep it inside a cage of simple checks (limits on thrust and tilt, a geofence, a failsafe that hands back to a PID). And a simulator that leaves out something important, such as wind gusts or a ground effect near landing, trains a controller that knows nothing of it; randomise what you are unsure of and test where it matters.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: many drones simulated at once, a small network controller, simple random search, training in a perfect and in a randomised simulator, and the reality-gap table.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-50-learned-control.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-50-learned-control.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; training takes about a minute there (about 15 s on a laptop). The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-50-learned-control.ipynb"><code>lesson-50-learned-control.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-50-learned-control.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-50-learned-control.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Stage 8 is complete: frames, control, estimation, planning, the software that joins them and controllers that learn. The optional project puts Lessons 46 and 47 together. Then Stage 9 turns to knowledge: reading documents into pieces an agent can search. See where this lesson leads on the <a href="../../concept-map/#learnedctrl">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Lynch and Park, <a href="https://hades.mech.northwestern.edu/index.php/Modern_Robotics"><i>Modern Robotics</i></a> (free preprint PDF), chapter 11, Robot Control, for the classical side; and the SmolVLA paper, <a href="https://arxiv.org/abs/2506.01844">arXiv 2506.01844</a>, for where learned control is heading. See the <a href="../../sources/#src-modrob">sources page</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#sim-to-real-gap">sim-to-real gap</a> · <a href="../../glossary/#domain-randomisation">domain randomisation</a> · <a href="../../glossary/#random-search-rl">random search</a> · <a href="../../glossary/#vision-language-action-model">vision-language-action model</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 50 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../49-ros2-px4-sim/"><small>Before this</small><b>Lesson 49 · ROS 2, PX4 and simulation</b><span>How the parts are wired, and tested.</span></a>
+   <a href="../../projects/stage-8-hold-height/"><small>Next lesson</small><b>Stage 8 project · Hold a simulated drone at a height</b><span>Put the stage together.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 8, Lesson 50</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-50-learned-control.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["How does simple random search improve the network?", ["It works out the gradient of the cost with backpropagation through the simulator", "It copies the PID gains", "It tries a random nudge both ways and moves towards the better one", "It asks a person which flight was better"], 2, "Only flights and scores are needed.", ["No derivatives are used.", "It knows nothing of PID.", null, "The score is computed."]], ["In its own simulator the learned network beat PID. What did it do differently?", ["It used a much larger thrust limit than the PID was allowed", "It pushed hard, then braked at the right moment", "It flew to a lower height", "It skipped the climb"], 1, "That exact timing is also its weakness.", ["Both share the same limit.", null, "Both aim at 2 m.", "Both climb from the ground."]]], "q2": [["The network trained in the perfect simulator swung by 0.43 m on the combined test drone. Why?", ["The network has far too few weights to fly a drone at all", "The test was broken", "The PID interfered", "It learned the exact timing of one imaginary drone"], 3, "Domain randomisation brought it to 0.06 m.", ["81 weights fly the simulated drone well.", "The PID passed the same test.", "Each controller flew alone.", null]], ["What does domain randomisation change?", ["Every training flight uses a different drone", "It adds random noise to the network’s weights after training is done", "It trains on real flights", "It removes the simulator"], 0, "A policy that works on many cannot rely on one’s quirks.", [null, "It changes the drones, not the weights.", "Still all simulated.", "The simulator is the point."]]], "final": [["What is the sim-to-real gap?", ["The delay between the simulator and the screen", "The time to copy a policy", "The size difference between two drones", "The loss when a controller from simulation meets the real machine"], 3, "Here: from 0.001 m at home to 0.43 m on the combined drone.", ["Not about display.", "Copying is instant.", "Size is one cause, not the gap.", null]], ["What did the learned network take as its inputs?", ["A camera image of the drone and an instruction written in words", "The height error, the vertical speed and the running error sum", "The PID’s output", "Nothing"], 1, "Three numbers in, one thrust out.", ["That is a VLA.", null, "It replaces the PID.", "It needs inputs to act."]], ["Why does the PID barely change between test drones?", ["Three gains are too few to memorise one drone", "Because it was secretly retrained on each test drone first", "It ignores the sensors", "It runs faster"], 0, "Few parameters, cautious behaviour.", [null, "It was never retrained.", "It uses them.", "All run at 50 Hz."]], ["Which result shows the randomised network has limits?", ["It was worse than PID in the simulator it was trained in", "It never climbed", "With 0.3 s motors it swings more than the PID", "It needs a GPU"], 2, "Randomisation covers what you randomised, and a little more.", ["It was better there.", "It climbs fast.", null, "It trained on a CPU."]], ["How many simulated flights did one training run use?", ["9,600", "300", "81", "96,000"], 0, "300 rounds × 32 flights.", [null, "That is the rounds.", "That is the weights.", "Ten times too many."]], ["What is a vision-language-action model?", ["A model that writes descriptions of robot videos", "A PID with a camera", "A model that turns images and words into robot actions", "A simulator"], 2, "SmolVLA is a small open one for arms.", ["It acts, it does not only describe.", "It is a learned network.", null, "It is a controller."]], ["What do the SmolVLA paper and model card say about its size and hardware?", ["About 70 billion parameters that need a whole data centre to run", "About 0.5 billion parameters, for consumer GPUs or CPUs", "81 weights", "It runs only on drones"], 1, "We could not measure it ourselves here.", ["Far smaller.", null, "That is our network.", "It controls arms."]], ["A learned controller goes on a real drone. What should surround it?", ["Nothing; if it worked in simulation it will work on the real drone", "A second learned controller", "A bigger network", "Limits, a geofence and a failsafe back to a PID"], 3, "Keep the cage of simple checks.", ["The table shows otherwise.", "Two unknowns are not safer.", "Size is not safety.", null]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const AS=[['Where we are','Two weights, at the dot. Contours show the cost: lower towards the centre.','θ = (0.2, 0.9)'],
+ ['A random direction','Pick a random direction d.','d = (0.6, −0.8)'],
+ ['Try both ways','Fly with θ + σd and with θ − σd, and read both costs.','cost(θ + σd) = 2.1,  cost(θ − σd) = 3.4'],
+ ['Step towards the better','The plus side scored lower, so step along +d, by an amount that grows with the difference.','θ ← θ + step × (3.4 − 2.1) × d'],
+ ['Many directions','Do this for 16 directions at once, keep the best 8, average their steps, and repeat for 300 rounds.','one round = 32 flights']];
+function drawArs(st){const cx=300,cy=150;let h='';for(let r=30;r<=180;r+=30)h+=`<ellipse cx="${cx}" cy="${cy}" rx="${r*1.3}" ry="${r}" style="fill:none;stroke:var(--line2)"/>`;
+ h+=`<circle cx="${cx}" cy="${cy}" r="5" style="fill:var(--ok)"/><text x="${cx+8}" y="${cy-8}" style="font:12px var(--f-body);fill:var(--mute)">lowest cost</text>`;
+ const p=[120,95],d=[0.6,0.8],s=45;h+=`<circle cx="${p[0]}" cy="${p[1]}" r="7" style="fill:var(--acc)"/>`;
+ if(st>=1)h+=`<line x1="${p[0]-d[0]*s}" y1="${p[1]-d[1]*s}" x2="${p[0]+d[0]*s}" y2="${p[1]+d[1]*s}" style="stroke:var(--mute);stroke-dasharray:4 4"/>`;
+ if(st>=2){h+=`<circle cx="${p[0]+d[0]*s}" cy="${p[1]+d[1]*s}" r="6" style="fill:var(--ok)"/><text x="${p[0]+d[0]*s+8}" y="${p[1]+d[1]*s+4}" style="font:600 12px var(--f-mono);fill:var(--ink)">2.1</text>`;h+=`<circle cx="${p[0]-d[0]*s}" cy="${p[1]-d[1]*s}" r="6" style="fill:var(--hot)"/><text x="${p[0]-d[0]*s+8}" y="${p[1]-d[1]*s+4}" style="font:600 12px var(--f-mono);fill:var(--ink)">3.4</text>`}
+ if(st>=3)h+=`<line x1="${p[0]}" y1="${p[1]}" x2="${p[0]+d[0]*80}" y2="${p[1]+d[1]*80}" style="stroke:var(--acc);stroke-width:3"/><circle cx="${p[0]+d[0]*80}" cy="${p[1]+d[1]*80}" r="7" style="fill:var(--acc)"/>`;
+ if(st>=4){const q=[p[0]+d[0]*80,p[1]+d[1]*80];h+=`<polyline points="${q[0]},${q[1]} ${q[0]+40},${q[1]-5} ${q[0]+75},${q[1]-20} ${cx-10},${cy+5}" style="fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:3 3"/>`}
+ return h}
+AM.stepper('arssteps',{steps:AS,draw:drawArs});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id),WN=[0.26803, -0.31272, -0.05077, 0.4073, -1.0065, 0.81122, -0.36983, 1.00019, 0.37633, -0.36198, -0.76578, 0.13611, 0.00881, -0.37458, 0.49686, -0.44351, -0.11638, 0.07163, -0.11372, 0.27285, -0.12189, 0.33784, 0.10558, 0.65142, -0.02741, 0.02442, -0.10511, 0.21647, -0.45115, -0.16187, 0.02914, -0.04447, -0.14338, -0.05562, 0.18146, -0.0164, -0.23373, 0.34472, -0.00235, 0.4934, 0.32818, -0.2093, 0.03147, -0.05773, 0.15242, -0.19137, 0.22582, -0.17498, -0.02269, -0.08713, -0.24253, -0.15966, 0.16994, -0.1009, -0.11661, -0.06016, 0.2455, 0.03232, 0.14111, 0.1687, 0.13846, 0.17315, -0.15739, 0.27841, 0.30955, -0.44355, -0.05615, 0.39971, -1.13605, 1.06152, -0.05596, 0.89471, 0.29689, -0.34639, -0.51556, 0.32749, -0.04549, -0.47977, 0.3625, -0.62328, -0.13617],WR=[-0.04308, 0.01005, -0.93075, -0.19082, -0.11806, 0.16327, 0.05407, 0.13322, -0.30102, 0.52769, 0.05909, -0.56968, 0.02011, 0.75738, -0.231, -0.79538, -0.26756, -0.13493, -0.42775, 0.04443, -0.23135, 0.16681, -0.09642, -0.17625, -0.30701, 0.1271, 0.07418, -0.17795, -0.31966, 0.2276, 0.25553, -0.07043, -0.17423, 0.14238, -0.46345, -0.15006, -0.14741, 0.15307, -0.08309, 0.35257, -0.0093, 0.2855, 0.44099, 0.25178, 0.01827, 0.08378, -0.14313, -0.10468, -0.27542, 0.24731, 0.10189, -0.05419, 0.11013, 0.0693, -0.01946, 0.02774, 0.02867, 0.18746, -0.23699, 0.3008, -0.02311, -0.06992, 0.04649, 0.27937, 0.18378, -0.07314, -0.78763, -0.10282, -0.51637, 0.23838, -0.28836, 0.08786, -0.51158, 0.36443, 0.64065, -0.48706, -0.05028, 0.58128, -0.21108, -0.40846, -0.05289],GR=9.81,DRG=0.3,DT=0.005,CE=4,T=8;
+function mlp(w,o){let s=0;for(let j=0;j<16;j++){let a=w[48+j];for(let i=0;i<3;i++)a+=o[i]*w[i*16+j];s+=Math.tanh(a)*w[64+j]}return 1+s+w[80]}
+const pid=o=>1+1.7*o[0]+1.0*o[2]+1.0*o[1];
+function rnd(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+function gauss(r){let u=0;while(u===0)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
+function fly(pol,mass,lag,delay,noise){const g=rnd(2024);let z=0,v=0,th=0,u=0,I=0,hist=[];for(let i=0;i<8;i++)hist.push([0,0]);const zs=[];let hold=0,nh=0;
+ for(let k=0;k<T/DT;k++){if(k%CE===0){hist.unshift([z+noise*gauss(g),v+2*noise*gauss(g)]);hist.pop();const m=hist[delay],e=2-m[0];I=Math.max(-5,Math.min(5,I+e*DT*CE));u=Math.max(0,Math.min(2,pol([e/2,-m[1]/2,I/2])))*1.2*GR}
+  th+=DT/lag*(u-th);const f=th-mass*GR-DRG*mass*v;v+=f/mass*DT;z+=v*DT;if(z<0){z=0;v=Math.max(v,0)}if(k*DT>=4){hold+=(z-2)**2;nh++}if(k%10===0)zs.push(z)}
+ return{zs,hold:Math.sqrt(hold/nh),peak:Math.max(...zs)}}
+function draw(){const m=+$('gm').value,l=+$('gl').value,d=+$('gd').value,n=+$('gn').value;$('gmo').textContent=m.toFixed(2)+' kg';$('glo').textContent=l.toFixed(2)+' s';$('gdo').textContent=(d*20)+' ms';$('gno').textContent=n.toFixed(2)+' m';
+ const C=[['PID','var(--mute)',fly(pid,m,l,d,n)],['learned, perfect sim','var(--hot)',fly(o=>mlp(WN,o),m,l,d,n)],['learned, varied drones','var(--acc)',fly(o=>mlp(WR,o),m,l,d,n)]];
+ const N=C[0][2].zs.length,X=i=>40+i/(N-1)*390,Y=a=>225-a*60;let h='';for(let a=0;a<=3.5;a+=0.5)h+=`<line x1="40" y1="${Y(a)}" x2="430" y2="${Y(a)}" style="stroke:var(--line)"/><text x="34" y="${Y(a)+4}" text-anchor="end" style="font:11px var(--f-mono);fill:var(--mute)">${a}</text>`;
+ for(let s=0;s<=8;s+=2)h+=`<text x="${X(s/T*(N-1))}" y="243" text-anchor="middle" style="font:11px var(--f-mono);fill:var(--mute)">${s} s</text>`;
+ h+=`<line x1="40" y1="${Y(2)}" x2="430" y2="${Y(2)}" style="stroke:var(--ok);stroke-dasharray:5 4"/>`;
+ C.forEach(([nm,c,r])=>h+=`<polyline points="${r.zs.map((a,i)=>X(i)+','+Y(Math.min(a,3.6))).join(' ')}" style="fill:none;stroke:${c};stroke-width:2.2"/>`);$('gplot').innerHTML=h;
+ $('gres').innerHTML=C.map(([nm,c,r])=>`<div><span style="color:${c}">${nm}</span><b class="num">holds ±${r.hold.toFixed(3)} m, peak ${r.peak.toFixed(2)} m</b></div>`).join('')}
+['gm','gl','gd','gn'].forEach(i=>$(i).oninput=draw);draw();
+
+}
+</script>
+</body>
+</html>

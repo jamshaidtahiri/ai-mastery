@@ -272,7 +272,7 @@ LESSON = dict(
     nb_intro="Six steps from one step of a windy flight to a learner trained by a checker. Each has a check that says what went wrong, and a folded answer.",
     keyterms=[("q-learning", "Q-learning"), ("epsilon-greedy", "ε-greedy"), ("grpo", "GRPO"), ("group-advantage", "group advantage")],
     prev=("Lesson 44 · Multi-agent reinforcement learning", "The last lesson of Stage 7.", "../../lessons/44-multi-agent-rl/"),
-    next=("Lesson 45 · Frames, rotations and kinematics", "Stage 8 starts here.", None),
+    next=("Lesson 45 · Frames, rotations and kinematics", "Stage 8 starts here.", "../../lessons/45-frames-kinematics/"),
     next_text="On to Stage 8, robotics and control, where the drone leaves the grid: positions and rotations in three dimensions, then control loops that hold it steady.",
     read='<a href="../../lessons/39-mdp/">Lesson 39</a>, <a href="../../lessons/40-q-learning/">Lesson 40</a> and <a href="../../lessons/43-reasoning-models/">Lesson 43</a>.',
 )

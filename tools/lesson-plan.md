@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 44 of 87 lessons live.
+Progress: 50 of 87 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -90,12 +90,12 @@ Progress: 44 of 87 lessons live.
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 45 | Frames, rotations and kinematics | Frames & kinematics | Lessons 2 and 3 | Lynch & Park, Modern Robotics ch 2 to 6 | edge | planned |
-| 46 | Feedback control and PID | Feedback control (PID) | Lesson 45 | Åström & Murray ch 10 (and 6, 7) | edge | planned |
-| 47 | State estimation and the Kalman filter | State estimation & sensor fusion | Lessons 13 and 45 | Labbe, Kalman and Bayesian Filters in Python ch 1 to 8 | edge | planned |
-| 48 | Motion planning: grids, RRT and trajectories | Motion planning | Lessons 15 and 45 | LaValle ch 5; Modern Robotics ch 9 to 10 | edge | planned |
-| 49 | ROS 2, PX4 and simulation | ROS 2, PX4 & simulation | Lessons 46 to 48 | PX4 Autopilot User Guide (simulation, ROS 2) | edge | planned |
-| 50 | Learned control and sim-to-real | Learned control & sim-to-real | Lessons 41 and 49 | Modern Robotics ch 11; MARL book part II optional | edge | planned |
+| 45 | [Frames, rotations and kinematics](https://jamshaidtahiri.github.io/ai-mastery/lessons/45-frames-kinematics/) | Frames & kinematics | Lessons 2 and 3 | Lynch & Park, Modern Robotics ch 2 to 6 | edge | live |
+| 46 | [Feedback control and PID](https://jamshaidtahiri.github.io/ai-mastery/lessons/46-pid/) | Feedback control (PID) | Lesson 45 | Åström & Murray ch 10 (and 6, 7) | edge | live |
+| 47 | [State estimation and the Kalman filter](https://jamshaidtahiri.github.io/ai-mastery/lessons/47-kalman/) | State estimation & sensor fusion | Lessons 13 and 45 | Labbe, Kalman and Bayesian Filters in Python ch 1 to 8 | edge | live |
+| 48 | [Motion planning: grids, RRT and trajectories](https://jamshaidtahiri.github.io/ai-mastery/lessons/48-motion-planning/) | Motion planning | Lessons 15 and 45 | LaValle ch 5; Modern Robotics ch 9 to 10 | edge | live |
+| 49 | [ROS 2, PX4 and simulation](https://jamshaidtahiri.github.io/ai-mastery/lessons/49-ros2-px4-sim/) | ROS 2, PX4 & simulation | Lessons 46 to 48 | PX4 Autopilot User Guide (simulation, ROS 2) | edge | live |
+| 50 | [Learned control and sim-to-real](https://jamshaidtahiri.github.io/ai-mastery/lessons/50-learned-control/) | Learned control & sim-to-real | Lessons 41 and 49 | Modern Robotics ch 11; MARL book part II optional | edge | live |
 
 ## Stage 9 · Knowledge representation, ingestion and retrieval
 
@@ -172,7 +172,7 @@ One small build at the end of each stage, an hour or two, unmarked, that reuses 
 | 5 | An offline voice command box | recognise five spoken commands and answer each one out loud, with no internet | live |
 | 6 | An offline chat program with a fixed answer form | a small open-weight model that runs on your machine and always answers in a fixed form your code can check | live |
 | 7 | Teach a model with a reward you can check | a grid-world drone that learns to land with Q-learning, then a tiny reward-checked run on arithmetic | live |
-| 8 | Hold a simulated drone at a height | a PID loop fed by a Kalman filter, tested in simulation with noisy sensors | planned |
+| 8 | Hold a simulated drone at a height | a PID loop fed by a Kalman filter, tested in simulation with noisy sensors | live |
 | 9 | Search over your own ten documents | chunk, embed and index ten of your own files, then measure recall at 5 on questions you write | planned |
 | 10 | An agent with three tools that stops when it should | a loop with a budget, three tools and a stop rule, run several times on the same tasks | planned |
 | 11 | Two agents that hand over work and survive a restart | a supervisor and a worker on your own runtime, stopped halfway and started again with nothing done twice | planned |

@@ -36,7 +36,7 @@ S.append(dict(id="average", toc="Why not average?", h2="Why not just average the
 '''))
 
 S.append(dict(id="combine", toc="Combining two guesses", h2="Combining two uncertain numbers", body=f'''
-  <p>Everything rests on one small calculation. Describe each piece of knowledge by a best guess and a spread: a <a href="{G}gaussian">Gaussian</a> with a mean and a variance (Lesson 5). Small variance means confident.</p>
+  <p>Everything rests on one small calculation. Describe each piece of knowledge by a best guess and a spread: a <a href="{G}normal-distribution">Gaussian</a> with a mean and a variance (Lesson 5). Small variance means confident.</p>
   <p>Worked example. Your current estimate of the height is 10 m, with variance 4 (spread ±2 m). A new barometer reading says 12 m, with variance 1 (±1 m). Which to believe? Both, weighted by how much you trust them. The weight given to the reading is the <a href="{G}kalman-gain">Kalman gain</a>:</p>
   <p class="eq">K = P ÷ (P + R) = 4 ÷ (4 + 1) = {f(R["hand"]["K"],1)}</p>
   <p class="eq">new estimate = 10 + 0.8 × (12 − 10) = {f(R["hand"]["x"],1)} m,  new variance = (1 − 0.8) × 4 = {f(R["hand"]["P"],1)}</p>
