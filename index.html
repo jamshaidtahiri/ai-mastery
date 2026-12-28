@@ -10,9 +10,9 @@
 <meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=27">
+<link rel="stylesheet" href="assets/site.css?v=28">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
-<script defer src="assets/site.js?v=27"></script>
+<script defer src="assets/site.js?v=28"></script>
 <meta name="description" content="A thirteen-stage AI course from math fundamentals to an offline agentic RAG system, with interactive lessons and runnable notebooks. Open tools only.">
 <style>
 .hero{padding-block:clamp(28px,5vw,64px) clamp(24px,4vw,48px);border-bottom:1px solid var(--line);background:
@@ -83,6 +83,10 @@
 .tm{align-self:center;color:var(--mute);font-size:14.5px;padding:8px 4px}
 .ls{margin-top:12px}.ls>summary{cursor:pointer;font-weight:650;font-size:14px;color:var(--acc);list-style:none;display:flex;align-items:center;gap:6px;min-height:44px}.ls>summary::-webkit-details-marker{display:none}.ls>summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc-soft);font-size:15px}.ls[open]>summary::before{content:"−"}.ls .lessons{margin-top:6px}
 .tl{align-self:center;font-weight:650;color:var(--acc);padding:8px 4px}
+.am-reset{margin:-12px 0 22px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.am-reset button{font:inherit;background:none;border:0;padding:4px 2px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.am-reset button:hover,.am-reset button:focus-visible{color:var(--ink)}
+.am-reset .yes{color:var(--hot);font-weight:650}
 .how3{margin:14px 0 10px;padding:0;list-style:none;counter-reset:h;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .how3 li{counter-increment:h;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 58px;position:relative;color:var(--mute)}
 .how3 li::before{content:counter(h);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--hot-soft);color:var(--hot);font:700 15px var(--f-head)}
@@ -127,6 +131,7 @@
 <p class="lede">Start with plain numbers and arrows. Thirteen stages later, you build your own AI assistant that reads your documents and runs on your own machine, with no internet. One small idea at a time; school maths is enough to begin.</p>
 <a class="am-continue" id="am-continue" hidden href="lessons/01-vectors/"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20"/></svg><span><small>Continue where you left off · <span data-k="pct">0</span></small><b data-k="title">Lesson 1</b><small data-k="sec"></small></span><span class="go">Resume</span></a>
 <div class="cta"><a class="am-btn pri" id="am-start" href="lessons/01-vectors/">Start Lesson 1</a><a class="tl" href="#stages">See all 13 stages</a><span class="tm">About 45 minutes a lesson</span></div>
+<p class="am-reset" id="am-reset" hidden><button type="button" data-k="ask">Start over</button><span data-k="confirm" hidden>Clear your marks in this browser: visited sections, where you stopped, quiz and warm-up results? The lessons stay. <button type="button" class="yes" data-k="yes">Yes, start over</button> <button type="button" data-k="no">Keep my marks</button></span><span data-k="done" hidden role="status">Your marks are cleared. Lesson 1 is ready when you are.</span></p>
 </div>
 <figure style="margin:0"><svg class="plate" viewBox="0 0 600 480" role="img" aria-labelledby="plt pld">
 <title id="plt">The dot product, and where it leads</title>

@@ -10,10 +10,10 @@
 <meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=27">
-<link rel="stylesheet" href="../../assets/lesson.css?v=27">
+<link rel="stylesheet" href="../../assets/site.css?v=28">
+<link rel="stylesheet" href="../../assets/lesson.css?v=28">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
-<script defer src="../../assets/site.js?v=27"></script>
+<script defer src="../../assets/site.js?v=28"></script>
 </head>
 <body data-lesson="plaid" data-title="Paper · PLAID">
 <a class="skip" href="#main">Skip to content</a>
@@ -118,7 +118,7 @@ jupyter lab paper-plaid.ipynb</code></pre></details>
 </section>
 </main>
 <footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 9, paper walk-through</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=paper-plaid.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
-<script src="../../assets/lesson.js?v=27"></script>
+<script src="../../assets/lesson.js?v=28"></script>
 <script>
 AM.quiz({"q1": [["In our test, why was the PLAID pipeline not faster than exact MaxSim?", ["Because the centroid scores were simply wrong for most of the 60 questions", "A small collection, and Python loops; it pays at millions of passages", "PLAID is always slower", "The GPU was busy"], 1, "Stage 1 still touched most of the 388 chunks.", ["They agreed with exact search often.", null, "The paper measures large gains.", "No GPU was used."]], ["What did fully scoring 64 of 388 chunks keep?", ["Nothing at all: the first result was a different one every time", "Exactly the same ranking always", "The same first result as exact search 92% of the time", "Only BM25 order"], 2, "With found-first close to exact search’s.", ["Far from it.", "Not always.", null, "No BM25 here."]]], "final": [["What is centroid interaction?", ["Training new centres for every question at search time", "A compression method", "A cross-encoder", "MaxSim computed with each token replaced by its centre"], 3, "One table look-up per token instead of decompressing.", ["Centres are fixed.", "That is ColBERTv2’s residuals.", "No.", null]], ["What does centroid pruning skip?", ["Centres whose best score against the question is below t_cs", "Every passage that has fewer than ten tokens left in it after cleaning", "Short questions", "Stop words"], 0, "Most of a passage’s centres are far from every question word.", [null, "Not by length.", "No.", "No."]], ["In which stage are token vectors finally decompressed?", ["Candidate generation, the very first stage, for every passage found", "Centroid pruning", "Full scoring, the last stage, for the few passages left", "Never"], 2, "Only the final few pay the full price.", ["That uses centres only.", "That uses centres only.", null, "They are, at the end."]], ["How much faster than plain ColBERTv2 is PLAID on a CPU, at best, by the abstract?", ["About 2 times", "About 45 times", "About 7 times, as on a GPU", "No faster"], 1, "And up to 7 times on a GPU.", ["More.", null, "That is the GPU figure.", "Much faster."]], ["At the top-1,000 setting, what happens to quality?", ["It matches plain ColBERTv2’s MRR@10 and Recall@100", "It falls sharply compared with plain ColBERTv2 on MS MARCO", "It doubles", "It is not measured"], 0, "Faster settings trade a little quality.", [null, "Not at that setting.", "No.", "It is measured."]], ["Why do the CPU numbers matter for this course?", ["Because graphics cards cannot run late interaction at all", "Offline and edge machines often have no graphics card", "CPUs are always faster", "They are cheaper to measure"], 1, "921.8 ms became 31.5 ms on 8 cores.", ["They can.", null, "Not so.", "Not the reason."]]]});
 AM.review(document.getElementById("am-review"));

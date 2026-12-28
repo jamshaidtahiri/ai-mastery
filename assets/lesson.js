@@ -7,7 +7,7 @@
   const L = 'ABCDE';
   AM.fmt = (x, d = 2) => { const s = (+x).toFixed(d); return /^-0\.?0*$/.test(s) ? s.slice(1) : s.replace('-', '−'); };
 
-  const PK = 'am.progress.v1';
+  const PK = 'am.progress.v2';
   const prog = () => { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { return {}; } };
   const keep = d => { try { localStorage.setItem(PK, JSON.stringify(d)); } catch (e) {} };
 

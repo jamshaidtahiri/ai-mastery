@@ -4,7 +4,7 @@
 const doc=document.documentElement;doc.classList.add('js');
 /* ?theme=dark or ?theme=light shows one theme for this visit; otherwise the device setting decides */
 {const t=new URLSearchParams(location.search).get('theme');if(t==='dark'||t==='light')doc.dataset.theme=t}
-const KEY='am.progress.v1';
+const KEY='am.progress.v2';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
 const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
 /* site root, worked out from this script's own address, so it works on GitHub Pages and from disk */
@@ -62,7 +62,22 @@ function lesson(){
  }
 }
 
+function startOver(){
+ const r=document.getElementById('am-reset');if(!r)return;
+ const d=load();if(!Object.keys(d).length)return;r.hidden=false;
+ const q=k=>r.querySelector('[data-k='+k+']'),ask=q('ask'),cf=q('confirm');
+ ask.addEventListener('click',()=>{ask.hidden=true;cf.hidden=false;q('no').focus()});
+ q('no').addEventListener('click',()=>{cf.hidden=true;ask.hidden=false;ask.focus()});
+ q('yes').addEventListener('click',()=>{
+  /* keep one copy of the old marks under another key, so they could be brought back; nothing reads it */
+  try{const v=localStorage.getItem(KEY);if(v)localStorage.setItem(KEY+'.before-start-over',v);localStorage.removeItem(KEY)}catch(e){}
+  cf.hidden=true;q('done').hidden=false;
+  const c=document.getElementById('am-continue'),s=document.getElementById('am-start');if(c)c.hidden=true;if(s)s.hidden=false;
+  if(s)s.focus();
+ });
+}
 function home(){
+ startOver();
  const c=document.getElementById('am-continue');if(!c)return;
  const d=load(),last=d.last;if(!last||!last.page)return;
  /* open only the stage of the lesson last read (D5) */
