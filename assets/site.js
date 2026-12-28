@@ -41,6 +41,16 @@ function lesson(){
   if(best!==cur){cur=best;links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on){a.setAttribute('aria-current','true');const ol=a.closest('ol');if(ol)ol.scrollLeft=a.parentElement.offsetLeft-(ol.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')});
    if(cur){seen.add(cur.id);mark()}clearTimeout(t);t=setTimeout(store,400)}
  };
+ const toc=document.querySelector('.am-toc');
+ if(toc&&!toc.querySelector('.am-tocpin')){const pin=document.createElement('button');pin.type='button';pin.className='am-tocpin';pin.setAttribute('aria-expanded','false');
+  pin.setAttribute('aria-label','Sections in this lesson: keep the list open');
+  pin.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h9M7 10h9M7 15h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="3.5" cy="5" r="1.3" fill="currentColor"/><circle cx="3.5" cy="10" r="1.3" fill="currentColor"/><circle cx="3.5" cy="15" r="1.3" fill="currentColor"/></svg><span>On this page</span>';
+  toc.prepend(pin);
+  const setOpen=o=>{toc.classList.toggle('open',o);pin.setAttribute('aria-expanded',String(o));pin.setAttribute('aria-label',o?'Sections in this lesson: close the list':'Sections in this lesson: keep the list open')};
+  pin.addEventListener('click',e=>{e.stopPropagation();setOpen(!toc.classList.contains('open'))});
+  document.addEventListener('click',e=>{if(!toc.contains(e.target))setOpen(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toc.classList.contains('open')){setOpen(false);pin.focus()}});
+  toc.addEventListener('click',e=>{const a=e.target.closest('a');if(a){setOpen(false);if(e.detail>0)a.blur()}})}
  const bar=document.querySelector('.am-read');
  const prog=()=>{if(!bar)return;const h=doc.scrollHeight-innerHeight;bar.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0)};
  let raf=0;addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;pick();prog()})},{passive:true});

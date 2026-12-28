@@ -93,7 +93,7 @@
  --f-head:"Geist","Inter",ui-sans-serif,system-ui,sans-serif;
  --f-mono:"Geist Mono",ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Inter",monospace;
  /* shape */
- --r:12px;--r-s:8px;--gut:max(3vw,16px);--max:1240px;--top-h:60px;--side-w:280px;--rail-w:230px;
+ --r:12px;--r-s:8px;--gut:max(3vw,16px);--max:1240px;--top-h:60px;--side-w:280px;--rail-w:230px;--toc-strip:44px;
  --sh:0 1px 2px light-dark(#0b122012,#00000066),0 10px 30px light-dark(#0b12200f,#00000059);
  /* names older page styles still use */
  --sl:var(--mute);--card:var(--bg2);--plane:var(--bg2);--grid:var(--bg3);--band:var(--bg2);
@@ -319,15 +319,33 @@ kbd{font:600 12px var(--f-mono);padding:2px 7px;border-radius:6px;border:1px sol
 .am-side details>ol{margin:2px 0 8px 10px;padding-left:8px;border-left:1px solid var(--line)}
 @media(min-width:1360px) and (max-width:1439px){:root{--rail-w:206px}}
 @media(min-width:1360px){
- .js body[data-lesson] main,.js body[data-lesson] .am-foot{margin-right:var(--rail-w)}
- .js body[data-lesson] .am-toc{position:fixed;top:calc(var(--top-h) + 22px);right:0;width:var(--rail-w);z-index:30;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;max-height:calc(100vh - var(--top-h) - 44px);overflow:auto;scrollbar-width:none}
- .js body[data-lesson] .am-toc::before{content:"On this page";display:block;font:600 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0 22px 8px 18px}
- .js body[data-lesson] .am-toc ol{flex-direction:column;gap:0;padding:0 18px 0 16px;overflow:visible}
- .js body[data-lesson] .am-toc a{border:0;border-left:2px solid var(--line);border-radius:0;background:none;min-height:32px;padding:0 10px;white-space:normal;line-height:1.3;font-size:13.5px}
- .js body[data-lesson] .am-toc a:hover{border-left-color:var(--line2)}
- .js body[data-lesson] .am-toc a[aria-current]{background:none;color:var(--ink);font-weight:650;border-left-color:var(--acc);box-shadow:-8px 0 16px -10px var(--acc)}
- .js body[data-lesson] .am-toc a[aria-current]::before{background:var(--acc)}
+ .js body[data-lesson] main,.js body[data-lesson] .am-foot{margin-right:var(--toc-strip)}
+ /* the contents rail: a slim strip of dots that opens over the page on hover, keyboard focus or a click, and closes a moment after the pointer leaves */
+ .js body[data-lesson] .am-toc{position:fixed;top:calc(var(--top-h) + 14px);right:0;width:var(--toc-strip);z-index:35;background:none;border:0;border-radius:14px 0 0 14px;-webkit-backdrop-filter:none;backdrop-filter:none;
+  max-height:calc(100vh - var(--top-h) - 28px);overflow:hidden;scrollbar-width:none;transition:width .18s ease .35s,background-color .18s ease .35s,box-shadow .18s ease .35s}
+ .js body[data-lesson] .am-toc:hover,.js body[data-lesson] .am-toc:focus-within,.js body[data-lesson] .am-toc.open{width:var(--rail-w);overflow:auto;transition-delay:0s;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:-10px 0 30px -14px rgba(0,0,0,.45),inset 1px 0 0 var(--panel-line)}
+ .js body[data-lesson] .am-toc::before{content:none}
+ .js body[data-lesson] .am-tocpin{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;margin:6px 0 4px;padding:0 12px;border:0;background:none;cursor:pointer;color:var(--mute);font:600 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+ .js body[data-lesson] .am-tocpin svg{flex:none;width:18px;height:18px}
+ .js body[data-lesson] .am-tocpin span{opacity:0;transition:opacity .12s ease .35s}
+ .js body[data-lesson] .am-toc:hover .am-tocpin span,.js body[data-lesson] .am-toc:focus-within .am-tocpin span,.js body[data-lesson] .am-toc.open .am-tocpin span{opacity:1;transition-delay:.08s}
+ .js body[data-lesson] .am-tocpin:hover{color:var(--ink)}
+ .js body[data-lesson] .am-tocpin:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:8px}
+ .js body[data-lesson] .am-toc ol{flex-direction:column;gap:0;padding:0 14px 10px 13px;overflow:visible}
+ .js body[data-lesson] .am-toc a{position:relative;border:0;border-left:2px solid var(--line);border-radius:0;background:none;min-height:28px;padding:0 10px 0 16px;white-space:nowrap;line-height:1.3;font-size:13.5px;color:transparent;overflow:hidden}
+ .js body[data-lesson] .am-toc a::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--line2)}
+ .js body[data-lesson] .am-toc a.seen::before{background:var(--hot)}
+ .js body[data-lesson] .am-toc:hover a,.js body[data-lesson] .am-toc:focus-within a,.js body[data-lesson] .am-toc.open a{color:var(--mute);white-space:normal;min-height:32px}
+ .js body[data-lesson] .am-toc a:hover{border-left-color:var(--line2);color:var(--ink)}
+ .js body[data-lesson] .am-toc a[aria-current]{background:none;color:transparent;font-weight:650;border-left-color:var(--acc);box-shadow:-8px 0 16px -10px var(--acc)}
+ .js body[data-lesson] .am-toc:hover a[aria-current],.js body[data-lesson] .am-toc:focus-within a[aria-current],.js body[data-lesson] .am-toc.open a[aria-current]{color:var(--ink)}
+ .js body[data-lesson] .am-toc a[aria-current]::before{background:var(--acc);width:8px;height:8px;margin-top:-4px;left:4px}
 }
+@media(min-width:1360px) and (prefers-reduced-motion:reduce){
+ .js body[data-lesson] .am-toc,.js body[data-lesson] .am-tocpin span{transition-duration:0s!important}
+}
+.am-tocpin{display:none}
 
 /* gentle entrance: blocks rise into place as they scroll in (off with reduced motion, and without JS) */
 @media(prefers-reduced-motion:no-preference){

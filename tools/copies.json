@@ -232,8 +232,11 @@
   "6": "1xH83eqsiIq-VmmYSXEjw8qnoDz85oHWk",
   "7": "1KaFjOYHK1V8TjmGGfx_PV1vM0dO91QXP",
   "8": "1EYJ02H4pZ1qX-dvkHBFzVrvR7yCLAolG",
-  "9": "1FyvbJ4HXzwubsONJH1tpLHD10XgGOGlw",
-  "10": "1YvY_LC1QCQzKbEh4rSUJx7Ebb_NGC4DU"
+  "9": "1TrAduBTStvBO7VNBZfg8kqgJ66w2aqOJ",
+  "10": "1YvY_LC1QCQzKbEh4rSUJx7Ebb_NGC4DU",
+  "9_replaced": [
+   "1FyvbJ4HXzwubsONJH1tpLHD10XgGOGlw"
+  ]
  },
  "45": {
   "drive_folder": "1qQXMt6m7U_6mRD0XCyl5K7bY7nygrw8b",
@@ -296,10 +299,13 @@
  },
  "55": {
   "drive_folder": "1aVaHeVRnhaE1q98R5bygAwTdixhFI7HY",
-  "drive_notebook": "156dmI7-Vbb82i5Z31ZgpeFF0K2ZqTvjK",
+  "drive_notebook": "1yhOpYTuHWrMnD7KxjjXitSkAFcyBF-fN",
   "drive_paper": "1AFIKOFRIcy5nukqe5gBmld3_xdb0MPt5",
   "drive_paper_2": "1dnJr0zg_vmZYfMT-E2I7cgq-ZZ5LYJVs",
-  "notion": "441f997bb0db81109d3fecfb17cfbc40"
+  "notion": "441f997bb0db81109d3fecfb17cfbc40",
+  "drive_notebook_replaced": [
+   "156dmI7-Vbb82i5Z31ZgpeFF0K2ZqTvjK"
+  ]
  },
  "56": {
   "drive_folder": "1gtZN6ErOSeWP3pccyuwDtQFtD4PWIofE",
@@ -313,14 +319,20 @@
  },
  "58": {
   "drive_folder": "1H3PVMKT4HrfDoFvgksrYKxmo9RFk2sBl",
-  "drive_notebook": "1GiZwKn8ucU6K1UuRMdzDxP0whE5OQdQw",
-  "notion": "441f997bb0db81a49110f917a4e7edb6"
+  "drive_notebook": "1h39V8_c2uyzs5aCUSi3yrWuuUXWUZ3pa",
+  "notion": "441f997bb0db81a49110f917a4e7edb6",
+  "drive_notebook_replaced": [
+   "1GiZwKn8ucU6K1UuRMdzDxP0whE5OQdQw"
+  ]
  },
  "59": {
   "drive_folder": "1Nxyb0M6RblcU4IM_SEIEgyTvwWmlapAo",
   "drive_notebook": "1eVIbMuEaUJ7pYDzu___K42afUEf3aCmb",
-  "drive_paper": "1V5A3kjEhxANO2k0ru9UC5LleCu95dOUs",
-  "notion": "441f997bb0db81a3bca2d68ca23e73cf"
+  "drive_paper": "12pIsQPbrUy8YRPb6B_5mm32hrF50SPWm",
+  "notion": "441f997bb0db81a3bca2d68ca23e73cf",
+  "drive_paper_replaced": [
+   "1V5A3kjEhxANO2k0ru9UC5LleCu95dOUs"
+  ]
  },
  "60": {
   "drive_folder": "116hqP9ucTmvuqlLbos0LB-ZBO44eUM16",
@@ -351,5 +363,14 @@
  "66": {
   "drive_folder": "1IoqFFcVqO3xPwFDlYWPHVh99C7VXOv0E",
   "drive_notebook": "1rJdAVmG0_Zj4zzHuE-zTZ_1smdNWX0zR"
- }
+ },
+ "_trashed_dec28": [
+  "156dmI7-Vbb82i5Z31ZgpeFF0K2ZqTvjK",
+  "1GiZwKn8ucU6K1UuRMdzDxP0whE5OQdQw",
+  "1V5A3kjEhxANO2k0ru9UC5LleCu95dOUs",
+  "1FyvbJ4HXzwubsONJH1tpLHD10XgGOGlw",
+  "1vsdMLm4GwkLfU3bZ3HJ0k8GtKl60LBsG",
+  "1klPbrq8aiioyEK1loY_AGNwI3zG8kt1P",
+  "1k8ilKA9TSHzj6tfozMbED0ZLRJD8NezI"
+ ]
 }
