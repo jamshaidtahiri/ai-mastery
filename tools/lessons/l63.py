@@ -149,7 +149,7 @@ QUIZ = {
    ["They do not change.", None, "Not the reason.", "Search is one way to use it."]],
   ["Which kind of memory is “d4’s spare battery is in cabinet A”?", ["Episodic memory, because it describes an event that happened on a day", "Semantic: a fact about the world", "Procedural", "Working"], 1, "Episodic is what happened; semantic is what is true.",
    ["“Moved it” is the event; the place is the fact.", None, "That is how to do things.", "That is the conversation."]],
-  ["A careless reader took the best match, not the newest. What happened?", ["Nothing, because the best match is almost always the newest note as well", "55.7% right against 74.2%, and 33.8% on changed facts", "It got better", "It crashed"], 1, "Dates are part of the fact.",
+  ["A careless reader took the best match, not the newest. What happened?", ["Nothing, because the best match is almost always the newest note as well", "55.7% right against 74.2% (both search, top 10); 33.8% on changed facts", "It got better", "It crashed"], 1, "Dates are part of the fact.",
    ["Often it was not.", None, "Worse.", "No."]],
   ["Why is showing every note not the general answer?", ["Because every note shown is wrong more often than a note found by search", "It grows with time and is re-read every step", "It is less accurate", "Notes are private"], 1, "One month here was 1,128 words; a year would be about 13,500.",
    ["It was right every time here.", None, "Here it was perfect.", "Not the reason."]],

@@ -216,3 +216,4 @@ Notebooks already in Drive that were corrected later in the repo. The list is pu
 | Lessons | Changed | What changed | Your answer |
 |---|---|---|---|
 | 55, 58, GraphRAG walk-through, Stage 9 project | Dec 28 | Stage 9 review fixes: a line of text, a quiz wording, a print label or a step title; the Drive copies still run | not asked yet |
+| 63 | Dec 28 | Stage 10 review fixes: one quiz wording; the Drive copy still runs | not asked yet |

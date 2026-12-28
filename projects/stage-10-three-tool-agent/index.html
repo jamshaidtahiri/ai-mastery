@@ -63,7 +63,7 @@
    <li><b>Measure over runs:</b> pass@1 and pass^4 over ten runs a task, with and without your parts.</li>
    <li><b>Read the traces:</b> sort the failed runs by why they failed.</li>
   </ol>
-  <p>The loop itself is given, with a place for each part you write. Until a step is done, the loop runs without that part, so you can measure what each one adds.</p>
+  <p>The loop itself is given, with a place for each part you write. Until a step is done, the loop runs without that part, so you can measure what each one adds. The one exception is the gate: without yours, the loop still refuses a tool name it does not know, since it has nothing to call, but it lets any arguments through. Your gate adds the argument checks.</p>
 
  </div>
 </section>
@@ -87,7 +87,7 @@
 
   <ul>
    <li>On Colab, swap the stand-in for Qwen2.5-0.5B-Instruct as in Lesson 60’s last cell and run the same measurement. Which failures does a real model add?</li>
-   <li>Add Lesson 61’s approval gate and a fourth tool that changes a setting, then plant an instruction in a search passage as Lesson 66 did. Does your path rule catch it?</li>
+   <li>Add Lesson 61’s approval gate and a fourth tool that changes a setting, then plant an instruction in a search passage as Lesson 66 did. Write a path check, a rule over each trace that flags a settings change the task never asked for (Lesson 66, section 4). Does it catch the planted instruction when the outcome check does not?</li>
    <li>Write plan-and-execute (Lesson 64) for the totals and compare its pass^4 and words with your loop’s.</li>
   </ul>
 

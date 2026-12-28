@@ -84,7 +84,7 @@ S.append(dict(id="cost", toc="What it costs", h2="Every step re-reads everything
   <div class="scroll-x"><table class="wtab"><thead><tr><th>task</th><th>steps</th><th>final conversation, words</th><th>words read over all steps</th></tr></thead><tbody>
    {"".join(f'<tr><td>total over {g["calls"] - 1} drones</td><td class="num">{g["steps"]}</td><td class="num">{g["context"]}</td><td class="num">{g["read"]:,}</td></tr>' for g in GR)}
   </tbody></table></div>
-  <p>The instructions and tool list (180 words here) are re-read at every step, so the total grows roughly with the square of the number of steps. A real system softens this with a cache: the model keeps its working for the part of the conversation it has already read (Lesson 35’s <a href="{G}kv-cache">KV cache</a>) and processes only what is new, which brings the work down to about the final conversation’s size. Long tasks still need the conversation kept short, which is Lesson 62’s compaction.</p>
+  <p>The instructions and tool list (180 words here) are re-read at every step, so the total grows faster than the number of steps: 4 steps read 808 words, 8 steps read 1,784, 2.2 times as many for twice the steps. In long runs, once the conversation is much longer than the fixed instructions, the total grows roughly with the square of the number of steps. A real system softens this with a cache: the model keeps its working for the part of the conversation it has already read (Lesson 35’s <a href="{G}kv-cache">KV cache</a>) and processes only what is new, which brings the work down to about the final conversation’s size. Long tasks still need the conversation kept short, which is Lesson 62’s compaction.</p>
 '''))
 
 S.append(dict(id="lab", toc="Loop lab", h2="Try it: run the loop", body='''

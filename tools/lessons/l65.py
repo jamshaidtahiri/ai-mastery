@@ -71,7 +71,7 @@ S.append(dict(id="actions", toc="Three actions", h2="Correct, incorrect or ambig
 '''))
 
 S.append(dict(id="refine", toc="Refine", h2="Keep the sentences that matter", body=f'''
-  <p>CRAG also refines what it keeps (section 4.4): cut each passage into short strips, score each strip, keep the best, and join them in their original order. That shrinks what the model must read. We scored every sentence of the top ten passages with a second evaluator, trained the same way, and kept the best few:</p>
+  <p>CRAG also refines what it keeps (section 4.4): cut each passage into short strips, score each strip, keep the best, and join them in their original order. That shrinks what the model must read. Our strips are single sentences, so “strip” and “sentence” mean the same thing below. We scored every sentence of the top ten passages with a second evaluator, trained the same way, and kept the best few:</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>context</th><th>answer in it</th><th>words</th></tr></thead><tbody>
    {mrow("top 3", "top 3 passages, whole")}{mrow("refined: best 6 strips")}{mrow("refined: best 12 strips")}{mrow("refined: best 20 strips")}
   </tbody></table></div>
@@ -108,7 +108,7 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: a second look costs
   <ul>
    <li><b>Measured on the Stage 10 machine.</b> Scoring ten passages with our evaluator took {R["evaluator_ms"]} ms a question, most of it the meaning vectors; the BM25 search itself took {R["search_ms"]} ms. CRAG’s evaluator is a 0.77-billion-parameter model run on every passage, a second model to fit beside the first.</li>
    <li><b>Program checks are almost free.</b> The answer check of section 2 compares values; it adds a step only when it refuses. Prefer checks the program can make for itself, and spend a model call on judging only where text has to be read.</li>
-   <li><b>Refinement pays on small boards.</b> Cutting the context from 576 to 261 words halves the reading at every step that sees it. Weigh that against the answers it loses.</li>
+   <li><b>Refinement pays on small boards.</b> Cutting the context from 576 to 261 words, a little under half, shortens the reading at every step that sees it. Weigh that against the answers it loses.</li>
   </ul>
 '''))
 

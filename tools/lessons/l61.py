@@ -11,7 +11,7 @@ printed the account it ran as, walked Python's objects, 9 ** 9 ** 9 stopped only
 the parse-tree calculator refused all six and answered the two sums. A naive manual reader opened ../secret.txt and an absolute path; the
 checked one refused all three tricks. A model that obeys text in tool results set d4's max_tilt to 90 with no gate; with an approval gate the
 person was asked, declined, and the setting stayed 35. A new Python process started in 13.4 ms, 87.2 ms if it imports NumPy.
-Sources: Model Context Protocol specification 2025-06-18, Tools page (tool fields; inputSchema is JSON Schema; security considerations).
+Sources: Model Context Protocol specification 2026-07-28 (current since then; checked Dec 28), Tools page (tool fields; inputSchema is JSON Schema; security considerations).
 Reading: Infante, AI Agents and Applications (Manning, 2026), chapter 13, Building and consuming MCP servers; the MCP specification's Tools page."""
 import sys, os, json
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -22,7 +22,7 @@ HERE = os.path.dirname(__file__)
 G = "../../glossary/#"
 R = json.load(open(os.path.join(HERE, "l61_results.json")))
 def pc(v): return f"{v * 100:.1f}%"
-GT = R["gates"]; MCP = "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
+GT = R["gates"]; MCP = "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
 
 S = []
 S.append(dict(id="why", toc="A gate in front", h2="Every call goes through a gate", body=f'''
@@ -44,7 +44,7 @@ STEPS = stepper_html("tusteps", "Worked example: checking one call",
     "The model asks to set drone “D4”’s “altitude” to 400. Press Play to watch the gate check each rule, build one error message, and pass the corrected call.",
     "Step-through of a schema check on one tool call", viewbox="0 0 420 300")
 S.append(dict(id="schema", toc="Schemas", h2="A schema says what each argument must be", body=f'''
-  <p>A schema is a description of valid arguments that a program can check. The common format is JSON Schema; the Model Context Protocol (MCP), the open standard for connecting tools to models, defines every tool by a name, a description and an <code>inputSchema</code> that is a JSON Schema, with an optional <code>outputSchema</code> for its results (<a href="{MCP}">MCP specification, 2025-06-18</a>). Here is the schema for <code>set_param</code>, which changes a drone’s setting:</p>
+  <p>A schema is a description of valid arguments that a program can check. The common format is JSON Schema; the Model Context Protocol (MCP), the open standard for connecting tools to models, defines every tool by a name, a description and an <code>inputSchema</code> that is a JSON Schema, with an optional <code>outputSchema</code> for its results (<a href="{MCP}">MCP specification, version 2026-07-28</a>; Lesson 70 covers the protocol itself). Here is the schema for <code>set_param</code>, which changes a drone’s setting:</p>
   <pre><code>{{"type": "object",
  "properties": {{"drone": {{"type": "string", "enum": ["d1", "d2", "d3", "d4", "d5", "d6"]}},
                 "name":  {{"type": "string", "enum": ["max_tilt", "return_altitude"]}},
@@ -69,7 +69,7 @@ S.append(dict(id="measured", toc="Measured", h2="What the schema catches, and wh
   <ul>
    <li><b>The dangerous failure is the silent one.</b> Without a schema, {pc(GT["none"]["said_done_but_wrong"])} of setting changes ended with the model reporting success while drone memory held “40 m” or 400. The tool accepted whatever it was given. With the schema, none did: every bad value came back as an error the model fixed.</li>
    <li><b>Checking names is not checking values.</b> Lesson 60’s check of argument names caught nothing here, because the names were right.</li>
-   <li><b>A schema checks shape, not meaning.</b> Sums stayed at {pc(GT["schema"]["compute_ok"])} with or without it, against {pc(R["compute_ok_without_type_slips"])} when the stand-in makes no type slips. The difference is one slip: “300 -- 63” is a valid expression, so it passes every rule, and it means 300 + 63. Only a rule about meaning catches it, which is the second “Your turn” in the notebook.</li>
+   <li><b>A schema checks shape, not meaning.</b> Sums were {pc(GT["none"]["compute_ok"])} without it and {pc(GT["schema"]["compute_ok"])} with it, against {pc(R["compute_ok_without_type_slips"])} when the stand-in makes no type slips. The difference is one slip: “300 -- 63” is a valid expression, so it passes every rule, and it means 300 + 63. Only a rule about meaning catches it, which is the second “Your turn” in the notebook.</li>
   </ul>
   <p>Lookups barely move, because the log tool already checked its own arguments. That is the other half of the rule: the tool itself should check what it is given, and the MCP specification says servers MUST validate all tool inputs. Check at the gate and in the tool.</p>
 '''))
@@ -86,7 +86,7 @@ def crow(i, c):
 S.append(dict(id="sandbox", toc="Sandbox", h2="A tool that runs code must not run your code", body=f'''
   <p>The quickest calculator is one line: <code>eval(expression)</code>. It asks Python to run the text as code, so it computes 300 − 63, and it also runs anything else. We sent eight inputs to that calculator and to the course’s calculator, which parses the text into a tree and accepts only numbers and + − × ÷ and brackets. Each input ran in its own process with a 3-second limit:</p>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>input</th><th>what it tries</th><th>eval</th><th>parse-tree calculator</th></tr></thead><tbody>{"".join(crow(i, c) for i, c in enumerate(CALC))}</tbody></table></div>
-  <p>eval ran every one. The program it started printed that it was running as root, the administrator account of the course machine. The parse-tree calculator answered the two sums and refused the other six before anything ran. The rule: never turn a model’s text into code. Allow a small list of what is valid, an allowlist, rather than trying to list everything that is not.</p>
+  <p>eval ran seven of the eight; only the 3-second limit stopped the eighth. The program it started printed that it was running as root, the administrator account of the course machine. The parse-tree calculator answered the two sums and refused the other six before anything ran. The rule: never turn a model’s text into code. Allow a small list of what is valid, an allowlist, rather than trying to list everything that is not.</p>
   <p>When a tool must run real code, for example a coding agent running tests, contain it instead. Run it in a separate process with a time limit, as here, as a user that owns nothing, with no network, in a throw-away folder or container. Keep any secrets out of what that process can see.</p>
 '''))
 
@@ -239,7 +239,7 @@ LESSON = dict(
     prev=("Lesson 60 · The agent loop", "Observe, decide, act, repeat.", "../60-agent-loop/"),
     next=("Lesson 62 · The agent harness: budgets, compaction and skills", "Keep long runs bounded and short.", "../62-agent-harness/"),
     next_text="Each call is now safe to run. Lesson 62 looks after the run as a whole: budgets in steps, words and time, noticing a model that repeats itself, shrinking a long conversation without losing what matters, and loading instructions only when a task needs them.",
-    read=f'Infante, <i>AI Agents and Applications</i> (Manning, 2026), chapter 13, Building and consuming MCP servers; then the <a href="{MCP}">MCP specification’s Tools page</a> (2025-06-18), its Security considerations above all.',
+    read=f'Infante, <i>AI Agents and Applications</i> (Manning, 2026), chapter 13, Building and consuming MCP servers; then the <a href="{MCP}">MCP specification’s Tools page</a> (version 2026-07-28), its Security considerations above all.',
 )
 
 CHEAT = dict(
