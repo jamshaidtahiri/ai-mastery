@@ -136,7 +136,7 @@ STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic
 
 # Lessons whose notebook in Drive is older than the one in the repo. The user is asked once,
 # for the whole list, before new copies go up and the old ones go to Drive's bin.
-DRIVE_REFRESH = []
+DRIVE_REFRESH = ["lesson-55-rewrite-rerank", "lesson-58-information-extraction", "paper-graphrag", "project-stage-9-your-own-search"]   # Dec 28: Stage 9 review fixes changed a line of text, a quiz wording, a print label or a step title; Drive copies still run
 # Done: Lessons 1 to 6 (quiz answers re-ordered) were replaced in Drive on Dec 24 at the user's word; old copies trashed.
 # Done: Lessons 1 to 30 replaced in Drive on Dec 25 at the user's word ("Yes, update Drive"), 30 old copies trashed;
 # Lessons 31 to 44, both paper notebooks and the projects for Stages 1 to 7 added. Ids in copies.json.
