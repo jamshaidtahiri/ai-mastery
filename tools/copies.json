@@ -232,7 +232,8 @@
   "6": "1xH83eqsiIq-VmmYSXEjw8qnoDz85oHWk",
   "7": "1KaFjOYHK1V8TjmGGfx_PV1vM0dO91QXP",
   "8": "1EYJ02H4pZ1qX-dvkHBFzVrvR7yCLAolG",
-  "9": "1FyvbJ4HXzwubsONJH1tpLHD10XgGOGlw"
+  "9": "1FyvbJ4HXzwubsONJH1tpLHD10XgGOGlw",
+  "10": "1YvY_LC1QCQzKbEh4rSUJx7Ebb_NGC4DU"
  },
  "45": {
   "drive_folder": "1qQXMt6m7U_6mRD0XCyl5K7bY7nygrw8b",
@@ -320,5 +321,35 @@
   "drive_notebook": "1eVIbMuEaUJ7pYDzu___K42afUEf3aCmb",
   "drive_paper": "1V5A3kjEhxANO2k0ru9UC5LleCu95dOUs",
   "notion": "441f997bb0db81a3bca2d68ca23e73cf"
+ },
+ "60": {
+  "drive_folder": "116hqP9ucTmvuqlLbos0LB-ZBO44eUM16",
+  "drive_notebook": "1Q5yzwmT0irNWwRSbsn0Dpv7RTV2s1Suz"
+ },
+ "61": {
+  "drive_folder": "1pst2sDWVlpHDYGM5BNPQzZf-gQ59VTD-",
+  "drive_notebook": "1kl1yYsBRsELPwFcFlkfWQ9NpJusFM7Ce"
+ },
+ "62": {
+  "drive_folder": "1FXINJ48L7yOnBuw5qQBXZoZao8m5XpKL",
+  "drive_notebook": "1FItDNAC4b4H4xGnxh4sFdPpHD9YWXtUO"
+ },
+ "63": {
+  "drive_folder": "1fhxPce5oUjgc5DNffX_AoCddZVvIh8ZS",
+  "drive_notebook": "1_RTNV6mb-dpdSs6KVDjOR6G_k7Esdwjh"
+ },
+ "64": {
+  "drive_folder": "1nAVC-_y1OXZGepVqwHRyMrQkZ8e11dcM",
+  "drive_notebook": "1RjFtRcGCK6fJq0_v6wlsVOJ2ED60vkNA"
+ },
+ "65": {
+  "drive_folder": "1wHyB-Lj1L47YJHAR_eQk3Hle_gQKkk_0",
+  "drive_notebook": "1Qji86ohRxrZCmm8wQaamea4xjJBfgOCL",
+  "drive_paper": "1BDrunxGxeEuWel89w8Mic5FQbUa5DGzS",
+  "drive_paper_2": "1pHkRGrou85Zw0XRKWpNk13eMCdRG-chc"
+ },
+ "66": {
+  "drive_folder": "1IoqFFcVqO3xPwFDlYWPHVh99C7VXOv0E",
+  "drive_notebook": "1rJdAVmG0_Zj4zzHuE-zTZ_1smdNWX0zR"
  }
 }
