@@ -20,7 +20,7 @@ order = list(np.argsort(-bm.scores(q))); ss = []; used = 0
 for i in order:                                      # SS: search results until the same word budget as C0
     if used + len(T[i].split()) > budget: break
     ss.append(i); used += len(T[i].split())
-ROWS = {"SS: search, same budget as C0": (used, stages_in_chunks(ss), len(set().union(*[ments[i] for i in ss]))),
+ROWS = {"SS: search, up to C0's word budget": (used, stages_in_chunks(ss), len(set().union(*[ments[i] for i in ss]))),
         "C0: top-level summaries": (budget, stages_in_entities([e for x in LEVELS["C0"] for e in x["hubs"]]), len({e for x in LEVELS["C0"] for e in x["hubs"]})),
         "C1: lower-level summaries": (sum(len(x["summary"].split()) for x in LEVELS["C1"]), stages_in_entities([e for x in LEVELS["C1"] for e in x["hubs"]]), len({e for x in LEVELS["C1"] for e in x["hubs"]})),
         "TS: map over every chunk": (corpus_words, stages_in_chunks(range(len(T))), len(set().union(*ments)))}

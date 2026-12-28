@@ -103,7 +103,7 @@
    <tr><td>centre + 1 bit</td><td class="num">0.54 MB</td><td class="num">0.876</td><td class="num">79%</td><td class="num">60%</td><td class="num">87%</td></tr>
    <tr><td>centre + 2 bits</td><td class="num">1.04 MB</td><td class="num">0.944</td><td class="num">93%</td><td class="num">60%</td><td class="num">90%</td></tr>
   </tbody></table></div>
-  <p>The paper’s design holds up. The centre alone is not enough: it throws away which word inside the cluster this is, and search falls apart. Adding the residual at just 1 bit a number recovers almost everything, and 2 bits keep 93% of the original top ten at about a sixteenth of the size. Our vectors are not ColBERT’s contextual ones, and our collection is tiny, so the absolute scores say nothing about ColBERTv2’s quality; the shape of the table is what carries over.</p>
+  <p>The paper’s design holds up. The centre alone is not enough: it throws away which word inside the cluster this is, and search falls apart. Adding the residual at just 1 bit a number brings found first back to 60% (against 62%), though only 79% of the original top ten stay; 2 bits keep 93% of it at about a sixteenth of the size. The sizes count the stored vectors only (one byte for the centre number plus the residual bits); the table of 256 centres adds a fixed 0.13 MB on top. Our vectors are not ColBERT’s contextual ones, and our collection is tiny, so the absolute scores say nothing about ColBERTv2’s quality; the shape of the table is what carries over.</p>
   <div class="quiz" data-quiz="q2"></div>
 
  </div>

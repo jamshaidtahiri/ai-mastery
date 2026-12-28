@@ -86,7 +86,7 @@
   <div class="scroll-x"><table class="wtab"><thead><tr><th>method</th><th>found first</th><th>in the top 5</th><th>MRR</th></tr></thead><tbody>
    <tr><td>BM25 alone</td><td class="num">82%</td><td class="num">95%</td><td class="num">0.868</td></tr><tr><td>MaxSim over every chunk</td><td class="num">62%</td><td class="num">90%</td><td class="num">0.738</td></tr><tr><td>BM25 top 30, reranked by MaxSim</td><td class="num">62%</td><td class="num">88%</td><td class="num">0.741</td></tr><tr><td>BM25 top 30, BM25 and MaxSim fused</td><td class="num">73%</td><td class="num">93%</td><td class="num">0.816</td></tr><tr><td>BM25 top 30, learned reranker</td><td class="num">80%</td><td class="num">95%</td><td class="num">0.855</td></tr><tr><td>question expanded with neighbours</td><td class="num">58%</td><td class="num">85%</td><td class="num">0.698</td></tr>
   </tbody></table></div>
-  <p>The <b>learned reranker</b> is a small <a href="../../glossary/#learning-to-rank">learning-to-rank</a> model: Lesson 8’s logistic regression on four signals for each of BM25’s top 30 (the BM25 score, the LSA cosine, the MaxSim score, and the share of question words the chunk contains), trained to say “holds the answer” or not. Each question was scored by a model trained on the other 59, so it never saw its own answer. It came out level with BM25 (80% against 82%): it learned to lean on BM25 (weight 0.83) and word coverage (0.56), a little on LSA (0.55), and to ignore MaxSim (-0.12).</p>
+  <p>The <b>learned reranker</b> is a small <a href="../../glossary/#learning-to-rank">learning-to-rank</a> model: Lesson 8’s logistic regression on four signals for each of BM25’s top 30 (the BM25 score, the LSA cosine, the MaxSim score, and the share of question words the chunk contains), trained to say “holds the answer” or not. Each question was scored by a model trained on the other 59, so it never saw its own answer. It came out just below BM25 (80% against 82%): it learned to lean on BM25 (weight 0.83) and word coverage (0.56), a little on LSA (0.55), and to ignore MaxSim (-0.12).</p>
   <p>Once again the honest summary is that tools built from 72,705 words do not beat good word matching on these questions; MaxSim on LSA word vectors inherits LSA’s weakness. The research says the picture changes with trained neural models: in the BEIR study (Thakur and others, 2021), “re-ranking and late-interaction-based models on average achieve the best zero-shot performances”, at a high computing cost. The notebook’s last cell runs a small open cross-encoder, cross-encoder/ms-marco-MiniLM-L6-v2 (Apache-2.0, trained on Microsoft’s MS MARCO passage-ranking data), on the same top thirty in Colab. We could not run it here, so this page gives no number of our own for it.</p>
   <div class="quiz" data-quiz="q1"></div>
 
@@ -102,7 +102,7 @@
    <li><b><a href="../../papers/plaid/">PLAID</a></b> (Santhanam and others, 2022) speeds up the search: first score every chunk using only the centres of its word vectors, a cheap approximation, keep a shortlist, and run full MaxSim on the shortlist alone. The paper reports search up to 7 times faster on a GPU and 45 times on a CPU than plain ColBERTv2. On the course, a shortlist of 30 shared 64% of the full MaxSim top ten: a good first cut, not a lossless one at our small scale.</li>
   </ul>
   <h3>Searching pictures of pages</h3>
-  <p>Manuals put the answer in a table, a wiring diagram or a form as often as in sentences, and text extraction loses most of that (Lesson 51). ColPali (Faysse and others, 2024) applies late interaction to page images directly: a vision-language model (Lesson 37) turns each page into 1,024 patch vectors plus 6 for its prompt, about 1,030 vectors of 128 numbers, and questions are matched to patches with MaxSim, with no OCR. The cost is size: the paper reports 257.5 KB per page in 16-bit numbers, against 8.6 KB for a single-vector model; at 1 bit a number it would be about 16.5 KB. Use it for the pages whose meaning is in their layout.</p>
+  <p>Manuals put the answer in a table, a wiring diagram or a form as often as in sentences, and text extraction loses most of that (Lesson 51). ColPali (Faysse and others, 2024) applies late interaction to page images directly: a vision-language model (Lesson 37) turns each page into 1,024 patch vectors plus 6 for its prompt, about 1,030 vectors of 128 numbers, and questions are matched to patches with MaxSim, with no OCR. The cost is size: the paper reports 257.5 KB per page in 16-bit numbers (1,030 × 128 × 2 = 263,680 bytes, so these are binary kilobytes of 1,024 bytes), against 8.6 KB for a single-vector model; at 1 bit a number it would be about 16.1 KB (16,480 bytes). Use it for the pages whose meaning is in their layout.</p>
   <div class="quiz" data-quiz="q2"></div>
 
  </div>
@@ -129,7 +129,7 @@
   <ul>
    <li><b>Rerank only a few.</b> MaxSim over 30 candidates took 1.75 ms in Python on the course machine (an Intel Xeon at 2.10 GHz). A cross-encoder runs a transformer once per candidate: 30 model calls per question. Its model card reports 1,800 documents a second on a V100 graphics card; on a laptop or a small board it will be much slower, so measure there and choose how many candidates to rerank from that.</li>
    <li><b>Late interaction trades memory for speed:</b> no model runs per candidate, but every word vector must be stored. Compression to 2 bits (33 bytes a vector here; 36 bytes in ColBERTv2 with its 4-byte centre number) is what makes it fit.</li>
-   <li><b>Page images are big:</b> about 257 KB a page in 16-bit numbers means 1,000 pages take 257 MB. Index only the pages that need it, or store 1-bit vectors.</li>
+   <li><b>Page images are big:</b> 263,680 bytes a page in 16-bit numbers means 1,000 pages take about 264 MB. Index only the pages that need it, or store 1-bit vectors.</li>
   </ul>
 
  </div>
@@ -183,7 +183,7 @@ jupyter lab lesson-55-rewrite-rerank.ipynb</code></pre></details>
   <div class="am-pager">
    <a href="cheatsheet/"><small>Revise</small><b>Lesson 55 cheat sheet</b><span>Everything on one printable page.</span></a>
    <a href="../54-hybrid-retrieval/"><small>Before this</small><b>Lesson 54 · Hybrid retrieval</b><span>BM25, vectors and fusion, measured.</span></a>
-   <div aria-disabled="true"><small>Coming next</small><b>Lesson 56 · Retrieval evaluation</b><span>Recall@k, MRR, nDCG, and how sure a score is.</span></div>
+   <a href="../56-retrieval-evaluation/"><small>Next lesson</small><b>Lesson 56 · Retrieval evaluation</b><span>Recall@k, MRR, nDCG, and how sure a score is.</span></a>
   </div>
  </div>
 </section>

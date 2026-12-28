@@ -49,7 +49,7 @@ S.append(dict(id="link", toc="Linking", h2="Step 2: which bias is this?", body=f
   <ul>
    <li><b>Always first or most common</b> ignore the text: about a coin toss.</li>
    <li><b>Context:</b> compare the 600 characters around the mention with each candidate’s entry, as TF-IDF vectors (Lesson 52), and take the closest. With the definition alone, {pc(A["context, definition only"])}; adding the entry’s physical-meaning line, {pc(A["context"])}. More description gives the linker more to match.</li>
-   <li><b>None below a threshold:</b> if no candidate is similar enough, answer “none”, the NIL link. This caught most of the coffee filters: {pc(A["context, none below 0.1"])}.</li>
+   <li><b>None below a threshold:</b> if no candidate is similar enough, answer “none”, the NIL link. This caught most of the coffee filters and raised the overall score to {pc(A["context, none below 0.1"])}.</li>
    <li><b>Longer name first:</b> if the words just before are “Kalman” or “inductive”, the mention is part of a longer name: {pc(A["longer name first, then context"])}.</li>
   </ul>
   {STEPS}
@@ -110,7 +110,7 @@ S.append(dict(id="meaning", toc="Real world", h2="Where extraction and linking a
    <li><b>Medicine:</b> drug and disease mentions linked to standard codes, so records from different hospitals can be counted together.</li>
    <li><b>GraphRAG</b> (Lesson 59): a language model extracts entities and relations from every chunk to build the graph it searches.</li>
   </ul>
-  <p>Two cautions. Every step has an error rate, and errors multiply: 93% detection times 92% linking leaves about 85% of mentions right. And extraction encodes the text’s habits, like the drone-flavoured neurons above; check it on your own documents.</p>
+  <p>Two cautions. Every step has an error rate, and errors multiply: 92.7% detection times 92% linking leaves about 85% of mentions right. And extraction encodes the text’s habits, like the drone-flavoured neurons above; check it on your own documents.</p>
 '''))
 
 ROUTE = [("Mentions and links", "Sections 1–3 · why, finding mentions, which entry", ["why", "detect", "link"]),
@@ -145,7 +145,7 @@ QUIZ = {
    ["Patterns are written by hand.", None, "No.", "No."]],
   ["A planted page says a flight controller is a toy. What protects the graph?", ["Extracting more facts from the same page so the wrong one is outvoted", "Keeping each fact’s source and answering from trusted sources", "Longer names first", "A bigger dictionary"], 1, "Provenance, trust levels and corroboration.",
    ["They would come from the same page.", None, "Unrelated.", "Unrelated."]],
-  ["Detection is 93% and linking 92%. About how many mentions end up right?", ["93%", "85%", "92%", "99%"], 1, "Errors multiply: 0.93 × 0.92.",
+  ["Detection is 92.7% and linking 92%. About how many mentions end up right?", ["93%", "85%", "92%", "99%"], 1, "Errors multiply: 0.927 × 0.92 ≈ 0.85.",
    ["Linking loses some.", None, "Detection loses some.", "Lower, not higher."]],
  ],
 }
@@ -199,7 +199,7 @@ LESSON = dict(
 CHEAT = dict(
     lede="Mentions, linking, honest thresholds, relations and provenance. Prints on one sheet.",
     key_aria="a mention is linked to the entry whose description is most similar to its context, or to none below a threshold",
-    key=[(None, "link = argmax cos(context, entry) if ≥ θ else NIL", "Linking", "92.0% on 112 mentions"), ("Errors multiply", "0.93 × 0.92 ≈ 0.85", "Pipeline", "detect × link")],
+    key=[(None, "link = argmax cos(context, entry) if ≥ θ else NIL", "Linking", "92.0% on 112 mentions"), ("Errors multiply", "0.927 × 0.92 ≈ 0.85", "Pipeline", "detect × link")],
     boxes=[
      dict(wide=True, h="The big idea", body='<p><a href="../../../glossary/#information-extraction">Information extraction</a> finds mentions, <a href="../../../glossary/#entity-linking">links</a> each to an entry or to none, and pulls relations between them. Measure each step on facts you know, choose thresholds on held-out data, and keep every fact’s <a href="../../../glossary/#provenance">source</a>.</p>'),
      dict(h="Linking 112 mentions", body='<table><tr><td>always first</td><td class="eq">51.8%</td></tr><tr><td>context (definition)</td><td class="eq">67.0%</td></tr><tr><td>+ physical meaning</td><td class="eq">75.9%</td></tr><tr><td>+ NIL below 0.1</td><td class="eq">87.5%</td></tr><tr><td>+ longer name first</td><td class="eq">92.0%</td></tr></table>'),

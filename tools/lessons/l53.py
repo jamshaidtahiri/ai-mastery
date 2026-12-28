@@ -35,7 +35,7 @@ S.append(dict(id="ivf", toc="IVF", h2="IVF: sort the vectors into districts", bo
   <div class="scroll-x"><table class="wtab"><thead><tr><th>lists opened</th><th>vectors compared</th><th>share of all</th><th>recall@10</th></tr></thead><tbody>
    {"".join(f'<tr><td class="num">{k}</td><td class="num">{v["comps"]:,}</td><td class="num">{v["comps"] / R["N"] * 100:.1f}%</td><td class="num">{rc(v["recall"])}</td></tr>' for k, v in IV.items())}
   </tbody></table></div>
-  <p>Opening one list misses about one in six of the true neighbours: they sit just across a district boundary. Four lists catch 97% while comparing under 4% of the vectors; sixteen catch them all. Building took {R["ivf_build_s"]} s. IVF is simple, cheap in memory (one list number per vector) and easy to update, which is why it underlies many large systems.</p>
+  <p>Opening one list misses about one in six of the true neighbours: they sit just across a district boundary. Four lists catch 97% while comparing under 4% of the vectors; sixteen catch 99.9%, and 32 catch them all. Building took {R["ivf_build_s"]} s. IVF is simple, cheap in memory (one list number per vector) and easy to update, which is why it underlies many large systems.</p>
   {quizbox("q1")}
 '''))
 
@@ -55,13 +55,13 @@ S.append(dict(id="hnsw", toc="HNSW", h2="HNSW: a graph of neighbours, in layers"
 
 S.append(dict(id="data", toc="Data matters", h2="Indexes rely on structure in the data", body=f'''
   <p>Our test vectors were made to look like real embeddings in one important way: although each has 64 numbers, they really vary along only about a dozen directions, and they fall into loose groups. Lesson 52 saw why real embeddings are like that: 3,119 word slots squeezed into 128 numbers with little lost. Here is the same test on vectors with no such structure, random in all 64 directions:</p>
-  <div class="scroll-x"><table class="wtab"><thead><tr><th>index</th><th>setting</th><th>vectors compared</th><th>recall@10, structured</th><th>recall@10, no structure</th></tr></thead><tbody>
-   <tr><td>IVF</td><td>4 lists</td><td class="num">{UN["ivf_comps"]["4"]:,}</td><td class="num">{rc(IV["4"]["recall"])}</td><td class="num">{rc(UN["ivf"]["4"])}</td></tr>
-   <tr><td>IVF</td><td>32 lists</td><td class="num">{UN["ivf_comps"]["32"]:,}</td><td class="num">{rc(IV["32"]["recall"])}</td><td class="num">{rc(UN["ivf"]["32"])}</td></tr>
-   <tr><td>HNSW</td><td>ef 40</td><td class="num">{UN["hnsw_comps"]["40"]:,}</td><td class="num">{rc(HN["40"]["recall"])}</td><td class="num">{rc(UN["hnsw"]["40"])}</td></tr>
-   <tr><td>HNSW</td><td>ef 160</td><td class="num">{UN["hnsw_comps"]["160"]:,}</td><td class="num">{rc(HN["160"]["recall"])}</td><td class="num">{rc(UN["hnsw"]["160"])}</td></tr>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>index</th><th>setting</th><th>structured: compared, recall@10</th><th>no structure: compared, recall@10</th></tr></thead><tbody>
+   <tr><td>IVF</td><td>4 lists</td><td class="num">{IV["4"]["comps"]:,}, {rc(IV["4"]["recall"])}</td><td class="num">{UN["ivf_comps"]["4"]:,}, {rc(UN["ivf"]["4"])}</td></tr>
+   <tr><td>IVF</td><td>32 lists</td><td class="num">{IV["32"]["comps"]:,}, {rc(IV["32"]["recall"])}</td><td class="num">{UN["ivf_comps"]["32"]:,}, {rc(UN["ivf"]["32"])}</td></tr>
+   <tr><td>HNSW</td><td>ef 40</td><td class="num">{HN["40"]["comps"]:,}, {rc(HN["40"]["recall"])}</td><td class="num">{UN["hnsw_comps"]["40"]:,}, {rc(UN["hnsw"]["40"])}</td></tr>
+   <tr><td>HNSW</td><td>ef 160</td><td class="num">{HN["160"]["comps"]:,}, {rc(HN["160"]["recall"])}</td><td class="num">{UN["hnsw_comps"]["160"]:,}, {rc(UN["hnsw"]["160"])}</td></tr>
   </tbody></table></div>
-  <p>Without structure both indexes collapse: in 64 truly random directions, almost every point is about equally far from every other, so there are no districts and no useful neighbours. Real embeddings are kinder, but how kind depends on the model and the text. So never trust a recall figure measured on someone else’s data: work out the true top ten by brute force for a few hundred of your own questions and measure.</p>
+  <p>Each side is its own run: the same settings compare a different number of vectors on each data set, because the lists and links form differently. Without structure both indexes collapse: in 64 truly random directions, almost every point is about equally far from every other, so there are no districts and no useful neighbours. Real embeddings are kinder, but how kind depends on the model and the text. So never trust a recall figure measured on someone else’s data: work out the true top ten by brute force for a few hundred of your own questions and measure.</p>
   {quizbox("q2")}
 '''))
 

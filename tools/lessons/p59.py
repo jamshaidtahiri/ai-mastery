@@ -59,8 +59,8 @@ S.append(dict(id="reimpl", toc="Our re-implementation", h2="Re-implemented on th
   <div class="scroll-x"><table class="wtab"><thead><tr><th>approach</th><th>words read</th><th>stages covered</th><th>entities</th></tr></thead><tbody>
    {"".join(f'<tr><td>{k}</td><td class="num">{v["words"]:,}</td><td class="num">{v["stages"]} of 8</td><td class="num">{v["entities"]}</td></tr>' for k, v in RW.items())}
   </tbody></table></div>
-  <p>Search, given the same word budget as the C0 summaries, returned chunks from three stages: words like “main” and “topics” pulled up the reinforcement-learning lessons. The C0 summaries touched all eight stages in {RW["C0: top-level summaries"]["words"]:,} words, {RW["C0: top-level summaries"]["words"] / R["corpus"] * 100:.1f}% of what reading every chunk costs. That is the paper’s central claim, reproduced at toy size: for a whole-collection question, a few summaries of the right groups beat many passages, at a small fraction of the cost of reading everything.</p>
-  <p>The reduce step, ranking the ten partial answers by community size, gives this “answer”:</p>
+  <p>Search was given the C0 summaries’ budget: results were added in order until the next chunk would pass 1,088 words, so it read 957. Those chunks came from three stages: words like “main” and “topics” pulled up the reinforcement-learning lessons. The C0 summaries touched all eight stages in {RW["C0: top-level summaries"]["words"]:,} words, {RW["C0: top-level summaries"]["words"] / R["corpus"] * 100:.1f}% of what reading every chunk costs. That is the paper’s central claim, reproduced at toy size: for a whole-collection question, a few summaries of the right groups beat many passages, at a small fraction of the cost of reading everything.</p>
+  <p>For the reduce step we ranked the ten partial answers by community size, our own simple choice; the paper instead has the model give each partial answer a helpfulness score and keeps the most helpful. Ours gives this “answer”:</p>
   <ul>{"".join(f'<li>{p["theme"]} ({p["weight"]} entities, mostly Stage {p["stage"]})</li>' for p in R["answer"])}</ul>
   <p>Read it critically, as section 6.1 asks. It covers the course, but “Work (physics)” leads the largest theme only because the everyday word “work” matches that entry everywhere (a linking error from <a href="../../lessons/58-information-extraction/">Lesson 58</a> carried into the graph), and nothing here checks that a summary is faithful to the text. A real model writes better summaries, and can also invent things in them; measure both.</p>
   {quizbox("q1")}
@@ -74,7 +74,7 @@ QUIZ = {
  "q1": [
   ["What is a global sensemaking question?", ["A question whose answer is one exact fact in one passage of one single document", "A question about a whole collection, such as its main themes", "A question in another language", "A question about maps"], 1, "Search cannot cover a million words in five passages.",
    ["That is a local question.", None, "No.", "No."]],
-  ["In our test, why did search cover only 3 of 8 stages?", ["Because search was given far fewer words to read than the summaries were", "The question’s words matched a few lessons, not the course as a whole", "The chunks were too long", "A bug"], 1, "Similar word budgets: 957 against 1,088.",
+  ["In our test, why did search cover only 3 of 8 stages?", ["Because search was given far fewer words to read than the summaries were", "The question’s words matched a few lessons, not the course as a whole", "The chunks were too long", "A bug"], 1, "Similar word budgets: 957 words against 1,088.",
    ["The budgets were similar.", None, "Not the reason.", "It did what search does."]],
  ],
  "final": [

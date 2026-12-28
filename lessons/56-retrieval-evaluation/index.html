@@ -89,7 +89,7 @@
  <div class="wrap">
   <h2>5 · How sure is a score from 60 questions?</h2>
 
-  <p>Sixty questions are a sample. Ask another sixty and the scores would move. The <a href="../../glossary/#bootstrap">bootstrap</a> estimates how much: draw 60 questions at random from our 60, with repeats allowed, compute the score, and do it 10,000 times. The middle 95% of those scores is a 95% interval. For BM25’s MRR of 0.868 the interval runs from 0.789 to 0.938: about ±0.07. Any claim finer than that, from this set alone, is noise.</p>
+  <p>Sixty questions are a sample. Ask another sixty and the scores would move. The <a href="../../glossary/#bootstrap">bootstrap</a> estimates how much: draw 60 questions at random from our 60, with repeats allowed, compute the score, and do it 10,000 times. The middle 95% of those scores is a 95% interval. For BM25’s MRR of 0.868 the interval runs from 0.789 to 0.938: about ±0.07. So a single score from this set is good to about that much: an MRR of 0.87 cannot be told from 0.82 by itself. Comparing two systems on the same questions is a different, sharper test, as the next paragraph shows.</p>
   <p>Comparing two systems is sharper when it is <b>paired</b>: both answer the same questions, so look at the difference question by question. BM25’s MRR beat the hybrid’s by 0.044. The bootstrap interval of that difference runs from 0.003 to 0.090, just above zero. A permutation test asks how often a difference this large would appear if the labels “BM25” and “hybrid” were swapped at random on each question: 4.6% of the time, so p = 0.046. And the whole difference rests on 14 questions where the two disagree (10 for BM25, 4 for the hybrid); on the other 46 they scored the same. Honest summary: BM25 probably is better here, but not by much, and a few more questions could change it.</p>
   <div class="quiz" data-quiz="q2"></div>
 
@@ -187,7 +187,7 @@ jupyter lab lesson-56-retrieval-evaluation.ipynb</code></pre></details>
   <div class="am-pager">
    <a href="cheatsheet/"><small>Revise</small><b>Lesson 56 cheat sheet</b><span>Everything on one printable page.</span></a>
    <a href="../55-rewrite-rerank/"><small>Before this</small><b>Lesson 55 · Query rewriting and reranking</b><span>Looking again at the best few, carefully.</span></a>
-   <div aria-disabled="true"><small>Coming next</small><b>Lesson 57 · Ontologies and graph queries</b><span>Knowledge with structure: classes, relations and rules.</span></div>
+   <a href="../57-ontologies/"><small>Next lesson</small><b>Lesson 57 · Ontologies and graph queries</b><span>Knowledge with structure: classes, relations and rules.</span></a>
   </div>
  </div>
 </section>

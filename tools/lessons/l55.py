@@ -62,7 +62,7 @@ S.append(dict(id="measure", toc="Measured", h2="Measured: rerankers built from t
   <div class="scroll-x"><table class="wtab"><thead><tr><th>method</th><th>found first</th><th>in the top 5</th><th>MRR</th></tr></thead><tbody>
    {"".join(f'<tr><td>{n}</td><td class="num">{pc(R[k]["hit1"])}</td><td class="num">{pc(R[k]["hit5"])}</td><td class="num">{R[k]["mrr"]:.3f}</td></tr>' for n, k in ROWS)}
   </tbody></table></div>
-  <p>The <b>learned reranker</b> is a small <a href="{G}learning-to-rank">learning-to-rank</a> model: Lesson 8’s logistic regression on four signals for each of BM25’s top 30 (the BM25 score, the LSA cosine, the MaxSim score, and the share of question words the chunk contains), trained to say “holds the answer” or not. Each question was scored by a model trained on the other 59, so it never saw its own answer. It came out level with BM25 ({pc(R["learned"]["hit1"])} against {pc(R["bm25"]["hit1"])}): it learned to lean on BM25 (weight {LW["bm25"]}) and word coverage ({LW["coverage"]}), a little on LSA ({LW["lsa"]}), and to ignore MaxSim ({LW["maxsim"]}).</p>
+  <p>The <b>learned reranker</b> is a small <a href="{G}learning-to-rank">learning-to-rank</a> model: Lesson 8’s logistic regression on four signals for each of BM25’s top 30 (the BM25 score, the LSA cosine, the MaxSim score, and the share of question words the chunk contains), trained to say “holds the answer” or not. Each question was scored by a model trained on the other 59, so it never saw its own answer. It came out just below BM25 ({pc(R["learned"]["hit1"])} against {pc(R["bm25"]["hit1"])}): it learned to lean on BM25 (weight {LW["bm25"]}) and word coverage ({LW["coverage"]}), a little on LSA ({LW["lsa"]}), and to ignore MaxSim ({LW["maxsim"]}).</p>
   <p>Once again the honest summary is that tools built from 72,705 words do not beat good word matching on these questions; MaxSim on LSA word vectors inherits LSA’s weakness. The research says the picture changes with trained neural models: in the BEIR study (Thakur and others, 2021), “re-ranking and late-interaction-based models on average achieve the best zero-shot performances”, at a high computing cost. The notebook’s last cell runs a small open cross-encoder, cross-encoder/ms-marco-MiniLM-L6-v2 (Apache-2.0, trained on Microsoft’s MS MARCO passage-ranking data), on the same top thirty in Colab. We could not run it here, so this page gives no number of our own for it.</p>
   {quizbox("q1")}
 '''))
@@ -74,7 +74,7 @@ S.append(dict(id="colbert", toc="ColBERTv2 and PLAID", h2="Making late interacti
    <li><b><a href="{P2}">PLAID</a></b> (Santhanam and others, 2022) speeds up the search: first score every chunk using only the centres of its word vectors, a cheap approximation, keep a shortlist, and run full MaxSim on the shortlist alone. The paper reports search up to 7 times faster on a GPU and 45 times on a CPU than plain ColBERTv2. On the course, a shortlist of 30 shared {R["plaid_overlap10"] * 100:.0f}% of the full MaxSim top ten: a good first cut, not a lossless one at our small scale.</li>
   </ul>
   <h3>Searching pictures of pages</h3>
-  <p>Manuals put the answer in a table, a wiring diagram or a form as often as in sentences, and text extraction loses most of that (Lesson 51). ColPali (Faysse and others, 2024) applies late interaction to page images directly: a vision-language model (Lesson 37) turns each page into 1,024 patch vectors plus 6 for its prompt, about 1,030 vectors of 128 numbers, and questions are matched to patches with MaxSim, with no OCR. The cost is size: the paper reports 257.5 KB per page in 16-bit numbers, against 8.6 KB for a single-vector model; at 1 bit a number it would be about 16.5 KB. Use it for the pages whose meaning is in their layout.</p>
+  <p>Manuals put the answer in a table, a wiring diagram or a form as often as in sentences, and text extraction loses most of that (Lesson 51). ColPali (Faysse and others, 2024) applies late interaction to page images directly: a vision-language model (Lesson 37) turns each page into 1,024 patch vectors plus 6 for its prompt, about 1,030 vectors of 128 numbers, and questions are matched to patches with MaxSim, with no OCR. The cost is size: the paper reports 257.5 KB per page in 16-bit numbers (1,030 × 128 × 2 = 263,680 bytes, so these are binary kilobytes of 1,024 bytes), against 8.6 KB for a single-vector model; at 1 bit a number it would be about 16.1 KB (16,480 bytes). Use it for the pages whose meaning is in their layout.</p>
   {quizbox("q2")}
 '''))
 
@@ -93,7 +93,7 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the second stage se
   <ul>
    <li><b>Rerank only a few.</b> MaxSim over 30 candidates took {R["rerank_ms"]} ms in Python on the course machine (an Intel Xeon at 2.10 GHz). A cross-encoder runs a transformer once per candidate: 30 model calls per question. Its model card reports 1,800 documents a second on a V100 graphics card; on a laptop or a small board it will be much slower, so measure there and choose how many candidates to rerank from that.</li>
    <li><b>Late interaction trades memory for speed:</b> no model runs per candidate, but every word vector must be stored. Compression to 2 bits ({CP["bytes_per_vec_2bit"]} bytes a vector here; 36 bytes in ColBERTv2 with its 4-byte centre number) is what makes it fit.</li>
-   <li><b>Page images are big:</b> about 257 KB a page in 16-bit numbers means 1,000 pages take 257 MB. Index only the pages that need it, or store 1-bit vectors.</li>
+   <li><b>Page images are big:</b> 263,680 bytes a page in 16-bit numbers means 1,000 pages take about 264 MB. Index only the pages that need it, or store 1-bit vectors.</li>
   </ul>
 '''))
 
@@ -311,7 +311,7 @@ NOTEBOOK = [
  ("code", C4),
  ("md", "## 5. A real cross-encoder (Colab or your own computer)"),
  ("code", C5),
- ("md", "## Try changing this\n\n- Rerank the top 10 or the top 100 instead of 30. What happens to found first?\n- Drop the coverage signal from the learned reranker. Does it still match BM25?\n- Use 1-bit residuals (two levels) in section 4. How much cosine is lost?"),
+ ("md", "## Try changing this\n\n- Rerank the top 10 or the top 100 instead of 30. What happens to found first?\n- Drop the coverage signal from the learned reranker. Does it stay close to BM25?\n- Use 1-bit residuals (two levels) in section 4. How much cosine is lost?"),
 ]
 from lessonkit import add_your_turns
 NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(HERE, "l55_yt.py"))

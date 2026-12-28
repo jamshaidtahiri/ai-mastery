@@ -28,7 +28,7 @@ S.append(dict(id="why", toc="Why vectors", h2="Why turn text into vectors?", bod
 S.append(dict(id="tfidf", toc="TF-IDF", h2="From counts to vectors: TF-IDF", body=f'''
   <p>The simplest text vector has one slot per word in the vocabulary: {R["vocab"]:,} slots for the course (words that appear in at least two chunks). Put a number in the slot of each word the text uses. Which number? Two ideas, multiplied together, give <a href="{G}tf-idf">TF-IDF</a>:</p>
   <ul>
-   <li><b>Term frequency (TF):</b> a word used often in this text matters more. We use 1 + log(count), so the tenth use adds less than the second.</li>
+   <li><b>Term frequency (TF):</b> a word used often in this text matters more. We use 1 + log(count), so the tenth use adds less than the second. Every log on this page is a natural log (base e).</li>
    <li><b>Inverse document frequency (IDF):</b> a word found in every chunk tells you nothing. IDF = log(N ÷ df) + 1, where N is the number of chunks and df the number that contain the word.</li>
   </ul>
   <p><b>Worked example.</b> Of the 388 chunks, “drone” appears in 91, “filter” in 25 and “kalman” in 8. Their IDFs: log(388 ÷ 91) + 1 = 2.45, log(388 ÷ 25) + 1 = 3.74, log(388 ÷ 8) + 1 = 4.88. Rare words weigh more. The question “which spacecraft computer used a Kalman filter” becomes a vector with four non-zero slots: kalman 0.61, computer 0.51, filter 0.47, used 0.39 after scaling to length 1. (“Spacecraft” appears in only one chunk, so it is not in the vocabulary, a small loss to remember.)</p>
@@ -65,7 +65,7 @@ S.append(dict(id="measure", toc="Measured", h2="Measured: home-made vectors agai
   <div class="scroll-x"><table class="wtab"><thead><tr><th>search</th><th>found first</th><th>in the top 5</th><th>found first, questions in other words</th></tr></thead><tbody>
    {"".join(f'<tr><td>{n}</td><td class="num">{pc(v["hit1"])}</td><td class="num">{pc(v["hit5"])}</td><td class="num">{pc(v["hit1_meaning"])}</td></tr>' for n, v in ROWS)}
   </tbody></table></div>
-  <p>Read it plainly: on these questions, vectors learned from the course alone did not beat word matching, not even on the questions written in other words. More numbers helped (16 numbers find only {pc(L["16"]["hit1"])} first, 256 find {pc(L["256"]["hit1"])}), but never past BM25. Three reasons:</p>
+  <p>Read it plainly: on these questions, vectors learned from the course alone did not beat word matching, not even on the questions written in other words. More numbers helped overall (16 numbers find only {pc(L["16"]["hit1"])} first, 256 find {pc(L["256"]["hit1"])}), though not in a straight line: on the questions in other words, found first went {", ".join(pc(L[k]["hit1_meaning"]) for k in ["16", "32", "64", "128", "256"])} from 16 to 256 numbers, dipping at 32. It never got past BM25. Three reasons:</p>
   <ul>
    <li><b>Too little text to learn from.</b> 72,705 words teach LSA which words share lessons, not what words mean. Neural models learn from millions of times more.</li>
    <li><b>Squeezing blurs.</b> Squashing {R["vocab"]:,} slots into 128 merges rare, telling words like “Apollo” with their neighbours, and rare words are exactly what finds a specific passage.</li>

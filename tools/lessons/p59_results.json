@@ -10,7 +10,7 @@
   }
  },
  "rows": {
-  "SS: search, same budget as C0": {
+  "SS: search, up to C0's word budget": {
    "words": 957,
    "stages": 3,
    "entities": 41

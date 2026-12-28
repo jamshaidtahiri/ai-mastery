@@ -24,7 +24,7 @@ S.append(dict(id="steps", toc="The steps", h2="The steps", body='''
   <ol>
    <li><b>Your documents:</b> read every .txt and .md file in a folder.</li>
    <li><b>Chunks with overlap:</b> 150 words each, 30 shared with the next, keeping where each came from.</li>
-   <li><b>Search by meaning:</b> TF-IDF vectors and cosine, beside the BM25 the notebook gives you.</li>
+   <li><b>Search by vectors:</b> TF-IDF vectors and cosine, beside the BM25 the notebook gives you. TF-IDF still matches shared words, weighted by rarity; Lesson 52’s Colab cell swaps in a model that matches meaning.</li>
    <li><b>Fuse them:</b> reciprocal rank fusion of the two orders.</li>
    <li><b>Measure:</b> found in the top 5 and MRR, on questions whose answers you know.</li>
    <li><b>Plant and defend:</b> a note that tells the assistant to ignore your documents, and a filter that keeps it out.</li>
@@ -38,7 +38,7 @@ S.append(dict(id="done", toc="Done when", h2="You are done when", body='''
    <li>The planted note reaches the top of plain search and is removed by your filter, and the filter removes none of your real chunks.</li>
   </ul>
   <h3>What the reference solution got</h3>
-  <p>On Lessons 41 to 50 (16,173 words, 136 chunks) and their ten questions: BM25 found the answer in the top 5 for 90% and had an MRR of 0.783; TF-IDF cosine 90% and 0.689; the hybrid 90% and 0.786. With ten questions, one question is ten points, so these three are a tie on found-in-5 and only BM25 and the hybrid are clearly ahead on putting the answer first. A note built from the words of one question ranked first for that question in the hybrid search; keeping only trusted files and dropping chunks that read like instructions to an assistant removed it, and flagged none of the 136 real chunks.</p>
+  <p>On Lessons 41 to 50 (16,173 words, 136 chunks) and their ten questions: BM25 found the answer in the top 5 for 90% and had an MRR of 0.783; TF-IDF cosine 90% and 0.689; the hybrid 90% and 0.786. With ten questions, one question is ten points, so these three are a tie on found-in-5, and the gap in MRR (0.783 and 0.786 against 0.689) is about what one or two questions moving up or down a place would make: too small to call on ten questions. Write more questions before choosing. A note built from the words of one question ranked first for that question in the hybrid search; keeping only trusted files and dropping chunks that read like instructions to an assistant removed it, and flagged none of the 136 real chunks.</p>
 '''))
 S.append(dict(id="further", toc="Take it further", h2="Take it further", body='''
   <ul>
@@ -124,7 +124,7 @@ except (TypeError, ValueError, IndexError):
     return out
 
 CH = [c for d in DOCS for c in chunk(d)]; TX = [c["text"] for c in CH]'''),
-("search by meaning",
+("search with vectors",
  "BM25 is given. Complete `cosine_search`: score every chunk by the cosine between its TF-IDF vector (rows of `tf.X`, already of length 1) and the question's (`tf.vec(q)`), and return the chunk numbers best first.",
 '''def cosine_search(q):
     scores = ...                                  # one cosine per chunk: tf.X holds the chunks' vectors
