@@ -165,9 +165,10 @@ async function sidebar(){
  const c=await getJSON('assets/course.json');if(!c)return;
  const d=load(),here=rel(location.href.split(/[?#]/)[0]);
  const nav=document.createElement('nav');nav.className='am-side';nav.setAttribute('aria-label','All lessons');
- let h='<h2>Course</h2>';
+ nav.id='am-side';
+ let h='<div class="am-sidehead"><h2>Course</h2><button type="button" class="am-sidehide" aria-controls="am-side" aria-expanded="true" title="Hide the course panel (press [ )"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hide</span></button></div>';
  for(const st of c.stages){const live=st.lessons.filter(l=>l.url).length,mine=st.lessons.some(l=>l.url===here||l.papers.some(p=>p.url===here))||(st.project&&st.project.url===here);
-  h+=`<details${mine?' open':''}><summary>${st.n}. ${st.name}<small>${live}/${st.lessons.length}</small></summary><ol>`;
+  h+=`<details${mine?' open':''}><summary><span class="n">${st.n}.</span><span class="t">${st.name}</span><small aria-label="${live} of ${st.lessons.length} lessons live">${live}/${st.lessons.length}</small></summary><ol>`;
   for(const l of st.lessons){
    if(!l.url){h+=`<li class="soon"><span class="n">${l.n}</span><span>${l.title}</span></li>`;continue}
    const done=d.quiz&&d.quiz[l.slug];
@@ -176,7 +177,19 @@ async function sidebar(){
   if(st.project)h+=`<li class="proj"><a href="${root.href+st.project.url}"${st.project.url===here?' aria-current="page"':''}><span class="n">✦</span><span>Project: ${st.project.title}</span></a></li>`;
   h+='</ol></details>'}
  nav.innerHTML=h;document.querySelector('.am-top').after(nav);
- const cur=nav.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'center'});
+ const show=document.createElement('button');show.type='button';show.className='am-sideshow';show.setAttribute('aria-controls','am-side');show.setAttribute('aria-expanded','false');show.title='Show the course panel (press [ )';
+ show.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5h13M3.5 10h13M3.5 15h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Course</span>';
+ nav.after(show);
+ const hide=nav.querySelector('.am-sidehide');
+ const set=(off,focus)=>{doc.classList.toggle('side-off',off);try{localStorage.setItem('am.side',off?'off':'on')}catch(e){}
+  hide.setAttribute('aria-expanded',String(!off));show.setAttribute('aria-expanded',String(!off));
+  hide.setAttribute('aria-label','Hide the course panel');show.setAttribute('aria-label','Show the course panel');
+  if(focus)(off?show:hide).focus()};
+ set(doc.classList.contains('side-off'),false);
+ hide.addEventListener('click',()=>set(true,true));show.addEventListener('click',()=>set(false,true));
+ document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();if(e.key!=='['||e.ctrlKey||e.metaKey||e.altKey||tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable||!matchMedia('(min-width:1200px)').matches)return;
+  e.preventDefault();set(!doc.classList.contains('side-off'),true)});
+ const cur=nav.querySelector('[aria-current]');if(cur&&!doc.classList.contains('side-off')){const r=cur.getBoundingClientRect();nav.scrollTop+=r.top-nav.getBoundingClientRect().top-nav.clientHeight/2}
 }
 function rise(){
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;

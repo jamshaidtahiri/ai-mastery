@@ -287,7 +287,17 @@ kbd{font:600 12px var(--f-mono);padding:2px 7px;border-radius:6px;border:1px sol
  .js body[data-lesson] .am-side{display:block;position:fixed;z-index:30;top:var(--top-h);bottom:0;left:0;width:var(--side-w);overflow:auto;
   padding:22px 14px 40px 22px;border-right:1px solid var(--panel-line);background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:14px;scrollbar-width:thin}
  .js body[data-lesson] main,.js body[data-lesson] .am-foot,.js body[data-lesson] .am-offbar{margin-left:var(--side-w)}
+ .js.side-off body[data-lesson] .am-side{display:none}
+ .js.side-off body[data-lesson] main,.js.side-off body[data-lesson] .am-foot,.js.side-off body[data-lesson] .am-offbar{margin-left:0}
+ .js.side-off body[data-lesson] .am-sideshow{display:inline-flex}
 }
+.am-sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.am-sidehead h2{margin:0 8px!important}
+.am-sidehide,.am-sideshow{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid var(--panel-line);border-radius:8px;background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--mute);font:600 12.5px var(--f-body);cursor:pointer}
+.am-sidehide svg,.am-sideshow svg{width:15px;height:15px}
+.am-sidehide:hover,.am-sideshow:hover{color:var(--ink);border-color:var(--line2);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.am-sidehide:focus-visible,.am-sideshow:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.am-sideshow{display:none;position:fixed;z-index:30;top:calc(var(--top-h) + 16px);left:16px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
 .am-side h2{font:600 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 8px 8px}
 .am-side h2:first-child{margin-top:0}
 .am-side ol{list-style:none;margin:0;padding:0}
@@ -298,10 +308,11 @@ kbd{font:600 12px var(--f-mono);padding:2px 7px;border-radius:6px;border:1px sol
 .am-side a[aria-current]{color:var(--ink);font-weight:650;background:color-mix(in srgb,var(--acc) 12%,transparent);box-shadow:inset 2px 0 var(--acc)}
 .am-side .soon{display:grid;grid-template-columns:2.1em minmax(0,1fr);gap:4px;padding:6px 8px;color:color-mix(in srgb,var(--mute) 75%,transparent)}
 .am-side .soon .n{font:500 12px var(--f-mono)}
-.am-side details{margin:0 0 2px}.am-side summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:baseline;padding:7px 8px;border-radius:8px;color:var(--ink);font-weight:600}
+.am-side details{margin:0 0 2px}.am-side summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:.9em 1.7em minmax(0,1fr) 3.4em;column-gap:4px;align-items:baseline;padding:7px 8px;border-radius:8px;color:var(--ink);font-weight:600;line-height:1.35}
+.am-side summary .n{font-variant-numeric:tabular-nums;text-align:right;padding-right:.3em}
 .am-side summary::-webkit-details-marker{display:none}.am-side summary::before{content:"›";color:var(--mute);transition:transform .15s;display:inline-block;width:.8em}
 .am-side details[open]>summary::before{transform:rotate(90deg)}
-.am-side summary small{margin-left:auto;font:500 12px var(--f-mono);color:var(--mute)}
+.am-side summary small{justify-self:end;text-align:right;font:500 12px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
 .am-side summary:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .am-side details>ol{margin:2px 0 8px 10px;padding-left:8px;border-left:1px solid var(--line)}
 @media(min-width:1360px) and (max-width:1439px){:root{--rail-w:206px}}
@@ -322,7 +333,7 @@ kbd{font:600 12px var(--f-mono);padding:2px 7px;border-radius:6px;border:1px sol
  .js .am-rise.in{opacity:1;transform:none}
 }
 
-@media print{.am-side,.am-tools,.am-pal{display:none!important}.am-rise{opacity:1!important;transform:none!important}body::before{display:none}main,.am-foot{margin:0!important}}
+@media print{.am-side,.am-sideshow,.am-tools,.am-pal{display:none!important}.am-rise{opacity:1!important;transform:none!important}body::before{display:none}main,.am-foot{margin:0!important}}
 
 /* night lab: shared bits for page-local buttons and print */
 .btn.p{background:var(--grad);border-color:transparent;color:var(--on-acc);box-shadow:0 6px 24px color-mix(in srgb,var(--acc) 30%,transparent)}
