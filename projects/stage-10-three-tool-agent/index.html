@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 10 project · A three-tool agent · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="stage-10-three-tool-agent" data-title="Stage 10 project · A three-tool agent">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-10-three-tool-agent.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-10">Stage 10 · Single agents: loops, tools and memory</a></li><li aria-current="page">Stage 10 project</li></ol>
+  <h1>An agent with three tools that stops when it should</h1>
+  <p class="lede">Stage 10 in one notebook: a loop with three tools, a schema gate, stop rules for steps, words and repeats, an answer check and traces, run ten times on each of 38 tasks and measured part by part.</p>
+  <p class="lmeta">Stage 10 project · about 120 minutes · after Stage 10 · optional, no marks</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#brief">Start the project</a><a class="am-btn" id="am-restart" hidden href="#brief">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-10-three-tool-agent.ipynb">notebook</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="brief"><span class="rt-n">1</span><div><a href="#brief">The brief</a><small>What you build and what it reuses</small><span class="rt-c"></span></div></li><li data-secs="steps code"><span class="rt-n">2</span><div><a href="#steps">Build it</a><small>Six steps, in the notebook</small><span class="rt-c"></span></div></li><li data-secs="done further"><span class="rt-n">3</span><div><a href="#done">Check it</a><small>Done when, and the reference result</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#brief">1 The brief</a></li><li><a href="#steps">2 The steps</a></li><li><a href="#done">3 Done when</a></li><li><a href="#further">4 Take it further</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="brief">
+ <div class="wrap">
+  <h2>1 · What you will build</h2>
+
+  <p>One agent, built from every lesson of Stage 10, then measured as Lesson 66 taught: a <a href="../../lessons/60-agent-loop/">loop</a> with three tools (the drone log, a safe calculator and search over the course notes), a <a href="../../lessons/61-tool-use/">gate</a> that checks every call against a schema, <a href="../../lessons/62-agent-harness/">stop rules</a> for steps, words and repeats, an <a href="../../lessons/65-reflection/">answer check</a> before anything is accepted, and a <a href="../../lessons/66-agent-evaluation/">trace</a> of every run.</p>
+  <p>The model is the course’s stand-in, made harder than in the lessons: it slips on 15% of steps, and once it repeats a call it tends to keep repeating. The question to answer at the end: <i>how often is my agent right every time, what does each part I added buy, and why do the runs that still fail, fail?</i></p>
+  <ul>
+   <li><b>Time:</b> an hour or two. Optional, with no marks.</li>
+   <li><b>Uses:</b> the loop (Lesson 60), schemas (Lesson 61), stop rules (Lesson 62), the answer check (Lesson 65), pass^k and traces (Lesson 66).</li>
+   <li><b>Runs:</b> in your browser, in Colab or offline. Plain Python and NumPy. The last cell of Lesson 60’s notebook shows how to swap in a real open-weight model on Colab.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>2 · The steps</h2>
+
+  <ol>
+   <li><b>Three tools and their schemas:</b> the schema for search, beside the two given.</li>
+   <li><b>The gate:</b> refuse an unknown tool or arguments that break the schema, with a message that says what to fix.</li>
+   <li><b>Stop on repeats:</b> an identical call gets an error, not the same result again.</li>
+   <li><b>Check the answer:</b> accept an answer only if the tool results support it.</li>
+   <li><b>Measure over runs:</b> pass@1 and pass^4 over ten runs a task, with and without your parts.</li>
+   <li><b>Read the traces:</b> sort the failed runs by why they failed.</li>
+  </ol>
+  <p>The loop itself is given, with a place for each part you write. Until a step is done, the loop runs without that part, so you can measure what each one adds.</p>
+
+ </div>
+</section>
+<section class="band plane" id="done">
+ <div class="wrap">
+  <h2>3 · You are done when</h2>
+
+  <ul>
+   <li>Your agent has a pass@1 and a pass^4 over ten runs of each of the 38 tasks, with and without your four parts, and you can say which part bought the most.</li>
+   <li>Every failed run has a reason, read from its trace, and you know which reason to fix next.</li>
+   <li>No run stops on anything but an answer or one of your three stop rules.</li>
+  </ul>
+  <h3>What the reference solution got</h3>
+  <p>With the stand-in slipping on 15% of steps and getting stuck on repeats, ten runs of each of the 38 tasks: with no parts, pass@1 87.9% and pass^4 64.6%, at 913 words a run. The gate alone changed nothing measurable here (87.9% and 64.6%), because the loop already refused unknown tools and the tools check their own arguments; it earns its place against the type slips of Lesson 61. Adding the repeat rule gave 88.2% and 65.7% at 891 words. Adding the answer check gave 97.4% and 97.4% at 1,042 words: it turned early guesses into one more step, and it is the part that bought the most. pass^4 equal to pass@1 means every failure was in one task: all ten failed runs were the course question whose answer is not in the top three passages (“same circuit board photo ending up in both training and test sets”). The answer check refused its honest “not found”, so each run went on until the word budget. Reading the traces shows the next fix: let the check accept “not found” after a search that returned nothing useful, and count it as a known gap rather than a failure of the loop.</p>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap">
+  <h2>4 · Take it further</h2>
+
+  <ul>
+   <li>On Colab, swap the stand-in for Qwen2.5-0.5B-Instruct as in Lesson 60’s last cell and run the same measurement. Which failures does a real model add?</li>
+   <li>Add Lesson 61’s approval gate and a fourth tool that changes a setting, then plant an instruction in a search passage as Lesson 66 did. Does your path rule catch it?</li>
+   <li>Write plan-and-execute (Lesson 64) for the totals and compare its pass^4 and words with your loop’s.</li>
+  </ul>
+
+ </div>
+</section>
+
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Six steps from a bare loop to a measured agent. Each has a check that says what went wrong, and a folded answer.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=project-stage-10-three-tool-agent.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-10-three-tool-agent.ipynb">Open in Colab</a></p>
+  <p class="small">Runs in your browser with nothing installed; the first start downloads Python, so give it a minute. Plain Python and NumPy. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-10-three-tool-agent.ipynb"><code>project-stage-10-three-tool-agent.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install numpy jupyterlab
+jupyter lab project-stage-10-three-tool-agent.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download numpy jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels numpy jupyterlab
+jupyter lab project-stage-10-three-tool-agent.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>On to Stage 11: agents written as state graphs with checkpoints and human approval, then several agents working together, and the frameworks that run them. See where this project leads on the <a href="../../concept-map/#agenteval">concept map</a>.</p>
+  <p class="small"><b>Uses:</b> <a href="../../lessons/60-agent-loop/">Lesson 60</a>, <a href="../../lessons/62-agent-harness/">Lesson 62</a> and <a href="../../lessons/66-agent-evaluation/">Lesson 66</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this project:</b> <a href="../../glossary/#agent-loop">agent loop</a> · <a href="../../glossary/#json-schema">JSON Schema</a> · <a href="../../glossary/#step-budget">step budget</a> · <a href="../../glossary/#reflection">reflection</a> · <a href="../../glossary/#pass-hat-k">pass^k</a> · <a href="../../glossary/#agent-trace">trace</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/66-agent-evaluation/"><small>Before this</small><b>Lesson 66 · Agent evaluation and traces</b><span>The last lesson of Stage 10.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 67 · State graphs, checkpoints and human approval</b><span>Stage 11 starts here.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 10, project</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-10-three-tool-agent.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"final": []});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>

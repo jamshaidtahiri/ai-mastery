@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 59 of 87 lessons live.
+Progress: 66 of 87 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -115,13 +115,13 @@ Progress: 59 of 87 lessons live.
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 60 | The agent loop | Agent loop | Lessons 33 and 54 | Infante ch 11; Huyen, AI Engineering ch 6 (agents half) | edge sec | planned |
-| 61 | Tool use: schemas, validation, sandboxing | Tool use | Lesson 60 | Infante ch 11 | edge sec | planned |
-| 62 | The agent harness: budgets, compaction and skills | Agent harness | Lessons 60 and 61 | Huyen, AI Engineering ch 6 (agents half); Infante ch 14 | edge sec | planned |
-| 63 | Agent memory | Memory | Lessons 52 and 60 | Infante ch 14 | edge sec | planned |
-| 64 | Planning: ReAct and plan-and-execute | Planning | Lessons 17 and 60 | Huyen, AI Engineering ch 6 | edge sec | planned |
-| 65 | Reflection, Self-RAG and CRAG | Reflection | Lesson 64 | Self-RAG and CRAG papers | edge sec paper: Self-RAG paper: CRAG | planned |
-| 66 | Agent evaluation and traces | Agent evaluation | Lessons 9 and 60 | Huyen, AI Engineering ch 6 (agent evaluation) | edge sec | planned |
+| 60 | [The agent loop](https://jamshaidtahiri.github.io/ai-mastery/lessons/60-agent-loop/) | Agent loop | Lessons 33 and 54 | Infante ch 11; Huyen, AI Engineering ch 6 (agents half) | edge sec | live |
+| 61 | [Tool use: schemas, validation, sandboxing](https://jamshaidtahiri.github.io/ai-mastery/lessons/61-tool-use/) | Tool use | Lesson 60 | Infante ch 13; MCP specification, Tools page | edge sec | live |
+| 62 | [The agent harness: budgets, compaction and skills](https://jamshaidtahiri.github.io/ai-mastery/lessons/62-agent-harness/) | Agent harness | Lessons 60 and 61 | Huyen, AI Engineering ch 6 (agents half); Infante ch 14 | edge sec | live |
+| 63 | [Agent memory](https://jamshaidtahiri.github.io/ai-mastery/lessons/63-memory/) | Memory | Lessons 54 and 62 | Infante ch 14; CoALA section 4.1 | edge sec | live |
+| 64 | [Planning: ReAct and plan-and-execute](https://jamshaidtahiri.github.io/ai-mastery/lessons/64-planning/) | Planning | Lessons 17 and 60 | Huyen, AI Engineering ch 6 | edge sec | live |
+| 65 | [Reflection, Self-RAG and CRAG](https://jamshaidtahiri.github.io/ai-mastery/lessons/65-reflection/) | Reflection | Lesson 64 | Self-RAG and CRAG papers | edge sec paper: Self-RAG paper: CRAG | live |
+| 66 | [Agent evaluation and traces](https://jamshaidtahiri.github.io/ai-mastery/lessons/66-agent-evaluation/) | Agent evaluation | Lessons 9 and 60 | Huyen, AI Engineering ch 6 (agent evaluation) | edge sec | live |
 
 ## Stage 11 · Multi-agent systems and framework design
 
@@ -174,7 +174,7 @@ One small build at the end of each stage, an hour or two, unmarked, that reuses 
 | 7 | Teach a model with a reward you can check | a grid-world drone that learns to land with Q-learning, then a tiny reward-checked run on arithmetic | live |
 | 8 | Hold a simulated drone at a height | a PID loop fed by a Kalman filter, tested in simulation with noisy sensors | live |
 | 9 | Search over your own ten documents | chunk, embed and index ten of your own files, then measure recall at 5 on questions you write | live |
-| 10 | An agent with three tools that stops when it should | a loop with a budget, three tools and a stop rule, run several times on the same tasks | planned |
+| 10 | An agent with three tools that stops when it should | a loop with a budget, three tools and a stop rule, run several times on the same tasks | live |
 | 11 | Two agents that hand over work and survive a restart | a supervisor and a worker on your own runtime, stopped halfway and started again with nothing done twice | planned |
 | 12 | Pack the agent for an air-gapped machine | a signed model file, pinned packages, an offline install checklist and an audit log | planned |
 
@@ -213,4 +213,6 @@ From the Dec 24 review (review/modernise-plan.md, sections B5 and C). Figures an
 
 Notebooks already in Drive that were corrected later in the repo. The list is put to you once, as a batch, before new copies go up and the old ones go to Drive's bin.
 
-None. On Dec 25, at your word, Lessons 1 to 30 were replaced in Drive (30 old copies to the bin) and Lessons 31 to 44, both paper notebooks and the Stage 1 to 7 projects were added.
+| Lessons | Changed | What changed | Your answer |
+|---|---|---|---|
+| 55, 58, GraphRAG walk-through, Stage 9 project | Dec 28 | Stage 9 review fixes: a line of text, a quiz wording, a print label or a step title; the Drive copies still run | not asked yet |

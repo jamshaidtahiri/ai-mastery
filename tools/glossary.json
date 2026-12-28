@@ -124,6 +124,68 @@
   ]
  },
  {
+  "id": "agent-harness",
+  "name": "Agent harness",
+  "also": "scaffold, agent runtime",
+  "defn": "The program around an agent's model that decides what the model does not: when a run stops, what it reads at each step, which instructions and tools it has, and which calls need approval.",
+  "phys": "The same stuck stand-in was 81% to 97% right, at 872 to 4,423 words read a task, depending only on its harness.",
+  "first": [
+   "../lessons/62-agent-harness/#why",
+   "Lesson 62 · 1 The program around the model"
+  ],
+  "rel": [
+   "agent-loop",
+   "step-budget",
+   "compaction"
+  ]
+ },
+ {
+  "id": "agent-loop",
+  "name": "Agent loop",
+  "also": "observe, decide, act",
+  "defn": "The cycle around an agent's model: send it the conversation, check its reply, run the tool it asked for, add the result, repeat until an answer or a budget.",
+  "phys": "Our workshop loop takes about 10 microseconds a step; all the real cost is the model.",
+  "first": [
+   "../lessons/60-agent-loop/#loop",
+   "Lesson 60 · 2 Observe, decide, act, repeat"
+  ],
+  "rel": [
+   "agent",
+   "step-budget"
+  ]
+ },
+ {
+  "id": "agent-memory",
+  "name": "Agent memory",
+  "also": "long-term memory, memory store",
+  "defn": "Text an agent writes during one run and stores, so that some of it can be found and shown in its prompt in a later run; the model itself keeps nothing between runs.",
+  "phys": "Over 600 questions about 30 days of workshop notes, search showing 20 notes answered 93.3%; showing the newest 40 answered 20.2%.",
+  "first": [
+   "../lessons/63-memory/#why",
+   "Lesson 63 · 1 A model forgets everything between runs"
+  ],
+  "rel": [
+   "episodic-memory",
+   "bm25",
+   "compaction"
+  ]
+ },
+ {
+  "id": "agent-trace",
+  "name": "Trace",
+  "also": "agent log, run record",
+  "defn": "The record of one agent run: every model reply, tool call, argument, result and error, with times, kept as one line of JSON a step so failures can be explained afterwards.",
+  "phys": "About 460 bytes a run here; reading only the traces sorted 75 failures into 58 early guesses and 17 unanswerable questions.",
+  "first": [
+   "../lessons/66-agent-evaluation/#trace",
+   "Lesson 66 · 5 Traces"
+  ],
+  "rel": [
+   "agent-loop",
+   "trajectory"
+  ]
+ },
+ {
   "id": "alpha-beta-pruning",
   "name": "Alpha-beta pruning",
   "also": "alpha-beta search",
@@ -164,6 +226,21 @@
   ],
   "rel": [
    "cosine-similarity"
+  ]
+ },
+ {
+  "id": "approval-gate",
+  "name": "Approval gate",
+  "also": "human in the loop, confirmation",
+  "defn": "A check in the program that stops any tool call that changes the world until a person says yes.",
+  "phys": "A planted search result made the model set a drone's tilt to 90°; with the gate the person said no and it stayed 35°.",
+  "first": [
+   "../lessons/61-tool-use/#approval",
+   "Lesson 61 · 6 A person approves what changes the world"
+  ],
+  "rel": [
+   "prompt-injection",
+   "sandbox"
   ]
  },
  {
@@ -719,6 +796,21 @@
   "rel": [
    "knowledge-graph",
    "graphrag"
+  ]
+ },
+ {
+  "id": "compaction",
+  "name": "Compaction",
+  "also": "context compression, summarising history",
+  "defn": "Shortening an agent's conversation during a run by removing or summarising what has already been used, while keeping the instructions, the task and what was learned.",
+  "phys": "Keeping the model's short notes and dropping used search results cut words read from 4,302 to 2,664 a task with no answers lost; cutting results to 30 words lost 31 of 52.",
+  "first": [
+   "../lessons/62-agent-harness/#compaction",
+   "Lesson 62 · 3 Keep the conversation short"
+  ],
+  "rel": [
+   "agent-harness",
+   "kv-cache"
   ]
  },
  {
@@ -1486,6 +1578,20 @@
   "rel": [
    "agent",
    "state"
+  ]
+ },
+ {
+  "id": "episodic-memory",
+  "name": "Episodic memory",
+  "also": "event log, experience memory",
+  "defn": "An agent's record of what happened, one dated note per event, as opposed to semantic memory, its current facts about the world.",
+  "phys": "“Moved the spare pack of d4 to cabinet A” on day 17 is an event; “d4 spare battery: cabinet A” is the fact it leaves.",
+  "first": [
+   "../lessons/63-memory/#why",
+   "Lesson 63 · 1 A model forgets everything between runs"
+  ],
+  "rel": [
+   "agent-memory"
   ]
  },
  {
@@ -2419,6 +2525,21 @@
   ]
  },
  {
+  "id": "json-schema",
+  "name": "JSON Schema",
+  "also": "input schema, tool schema",
+  "defn": "A standard way to write down what valid JSON looks like (each field's type, allowed values, ranges, which fields are required), so a program can check data against it.",
+  "phys": "Without a schema, 8.7% of our setting changes ended “done” with “40 m” or 400 stored; with one, none did.",
+  "first": [
+   "../lessons/61-tool-use/#schema",
+   "Lesson 61 · 2 A schema says what each argument must be"
+  ],
+  "rel": [
+   "tool-call",
+   "constrained-decoding"
+  ]
+ },
+ {
   "id": "k-means",
   "name": "k-means",
   "also": "Lloyd’s algorithm",
@@ -2553,6 +2674,21 @@
   "rel": [
    "ontology",
    "triple"
+  ]
+ },
+ {
+  "id": "knowledge-refinement",
+  "name": "Knowledge refinement",
+  "also": "decompose-then-recompose, context filtering",
+  "defn": "Cutting retrieved passages into short strips, keeping the best-scoring ones and joining them in order, so the model reads less.",
+  "phys": "The best 12 sentences kept 46 of 60 answers in 261 words; the whole top three kept 52 in 576.",
+  "first": [
+   "../lessons/65-reflection/#refine",
+   "Lesson 65 · 5 Keep the sentences that matter"
+  ],
+  "rel": [
+   "retrieval-evaluator",
+   "chunking"
   ]
  },
  {
@@ -3469,6 +3605,34 @@
   ]
  },
  {
+  "id": "pass-at-k",
+  "name": "pass@k",
+  "also": "pass at k",
+  "defn": "The chance that at least one of k runs of a task is right, averaged over tasks; estimated from n runs with c right as 1 − C(n−c, k) / C(n, k). It measures whether an agent can do a task.",
+  "phys": "Every workshop agent reached about 97% at k = 8, however unreliable.",
+  "first": [
+   "../lessons/66-agent-evaluation/#passk",
+   "Lesson 66 · 2 Right once, or right every time?"
+  ],
+  "rel": [
+   "pass-hat-k"
+  ]
+ },
+ {
+  "id": "pass-hat-k",
+  "name": "pass^k",
+  "also": "pass hat k, reliability over k trials",
+  "defn": "The chance that all k runs of a task are right, averaged over tasks; estimated from n runs with c right as C(c, k) / C(n, k). It measures whether an agent can be relied on.",
+  "phys": "At k = 8 the workshop agents scored 53.2%, 41.1% and 30.2%; τ-bench reports gpt-4o-based agents below 25% in retail.",
+  "first": [
+   "../lessons/66-agent-evaluation/#passk",
+   "Lesson 66 · 2 Right once, or right every time?"
+  ],
+  "rel": [
+   "pass-at-k"
+  ]
+ },
+ {
   "id": "patch-embedding",
   "name": "Patch embedding",
   "also": "patchify, patch projection",
@@ -3555,6 +3719,21 @@
    "feedback-loop",
    "integral-windup",
    "steady-state-error"
+  ]
+ },
+ {
+  "id": "plan-and-execute",
+  "name": "Plan-and-execute",
+  "also": "plan first, planner–executor",
+  "defn": "An agent pattern in which one model call writes every step, a program checks and runs them without further model calls, one call answers, and the planner is called again only when a step fails or depends on results.",
+  "phys": "On the same tasks: 2.60 model calls and 554 words a task, 92.9% right, falling below ReAct once blind steps slip about 1.2 times as often.",
+  "first": [
+   "../lessons/64-planning/#why",
+   "Lesson 64 · 1 Decide as you go, or plan first"
+  ],
+  "rel": [
+   "react",
+   "classical-planning"
   ]
  },
  {
@@ -3962,6 +4141,21 @@
   ]
  },
  {
+  "id": "react",
+  "name": "ReAct",
+  "also": "reason and act",
+  "defn": "An agent pattern in which the model writes a short thought, then one action, reads the result, and repeats, so each step is chosen with everything seen so far (Yao and others, 2022).",
+  "phys": "On 32 workshop tasks ReAct made 4.64 model calls and read 995 words a task, 90.1% right at a slip rate of 0.10.",
+  "first": [
+   "../lessons/64-planning/#why",
+   "Lesson 64 · 1 Decide as you go, or plan first"
+  ],
+  "rel": [
+   "agent-loop",
+   "plan-and-execute"
+  ]
+ },
+ {
   "id": "reasoning-model",
   "name": "Reasoning model",
   "also": "thinking model, chain of thought",
@@ -4034,6 +4228,21 @@
    "hidden-state",
    "lstm",
    "backpropagation-through-time"
+  ]
+ },
+ {
+  "id": "reflection",
+  "name": "Reflection",
+  "also": "self-critique, self-check",
+  "defn": "An agent checking its own work before it is used, such as whether an answer is backed by the tool results or whether what search returned is useful.",
+  "phys": "A check that the answer is one of the tool results raised the workshop agent from 83.0% to 97.0% right at a slip rate of 0.20.",
+  "first": [
+   "../lessons/65-reflection/#why",
+   "Lesson 65 · 1 A second look"
+  ],
+  "rel": [
+   "retrieval-evaluator",
+   "agent-loop"
   ]
  },
  {
@@ -4156,6 +4365,22 @@
   "rel": [
    "vector-addition",
    "vector"
+  ]
+ },
+ {
+  "id": "retrieval-evaluator",
+  "name": "Retrieval evaluator",
+  "also": "relevance grader, CRAG evaluator",
+  "defn": "A model or rule that scores how useful each retrieved passage is for a question, so the system can use, discard or add to what search found.",
+  "phys": "CRAG's 0.77-billion-parameter evaluator judged 84.3% right on PopQA; ours, built from the same word evidence as BM25, could barely tell when search had failed.",
+  "first": [
+   "../lessons/65-reflection/#grade",
+   "Lesson 65 · 3 Did search find anything useful?"
+  ],
+  "rel": [
+   "reflection",
+   "bm25",
+   "reranking"
   ]
  },
  {
@@ -4353,6 +4578,21 @@
   "rel": [
    "inference",
    "probability"
+  ]
+ },
+ {
+  "id": "sandbox",
+  "name": "Sandbox",
+  "also": "containment, isolation",
+  "defn": "A restricted place to run code, such as a separate process with a time limit, no network and no access to secrets, so that the code can only do its one job.",
+  "phys": "eval ran all six harmful inputs; a parse-tree calculator in its own process with a 3-second limit refused them all.",
+  "first": [
+   "../lessons/61-tool-use/#sandbox",
+   "Lesson 61 · 4 A tool that runs code must not run your code"
+  ],
+  "rel": [
+   "tool-call",
+   "approval-gate"
   ]
  },
  {
@@ -4582,6 +4822,20 @@
   ]
  },
  {
+  "id": "skill",
+  "name": "Skill",
+  "also": "loadable instructions",
+  "defn": "A named set of instructions with a one-line description; the agent's prompt lists only the descriptions, and the full text is loaded by a tool call when a task needs it.",
+  "phys": "Four skills are 348 words in full but 35 as a list; loading on demand read 1,534 words a task against 1,988.",
+  "first": [
+   "../lessons/62-agent-harness/#skills",
+   "Lesson 62 · 4 Instructions loaded only when needed"
+  ],
+  "rel": [
+   "agent-harness"
+  ]
+ },
+ {
   "id": "skip-connection",
   "name": "Skip connection",
   "also": "shortcut, residual connection (when added rather than joined)",
@@ -4697,6 +4951,20 @@
   ],
   "rel": [
    "pid-controller"
+  ]
+ },
+ {
+  "id": "step-budget",
+  "name": "Step budget",
+  "also": "iteration limit, max steps",
+  "defn": "The most steps an agent loop may take before it is stopped, so it always ends and its cost is bounded.",
+  "phys": "With a stuck model, 12 steps gave 88% right at 1,564 words read; 50 steps gave 97% but one run read 750,575 words.",
+  "first": [
+   "../lessons/60-agent-loop/#budget",
+   "Lesson 60 · 5 What stops it"
+  ],
+  "rel": [
+   "agent-loop"
   ]
  },
  {

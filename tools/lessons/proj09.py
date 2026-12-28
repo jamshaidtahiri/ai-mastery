@@ -274,7 +274,7 @@ LESSON = dict(
     nb_intro="Six steps from a folder of files to a measured, defended search. Each has a check that says what went wrong, and a folded answer.",
     keyterms=[("chunking", "chunking"), ("hybrid-retrieval", "hybrid retrieval"), ("reciprocal-rank-fusion", "reciprocal rank fusion"), ("prompt-injection", "prompt injection")],
     prev=("Lesson 59 · Knowledge graphs and GraphRAG", "The last lesson of Stage 9.", "../../lessons/59-knowledge-graphs/"),
-    next=("Lesson 60 · The agent loop", "Stage 10 starts here.", None),
+    next=("Lesson 60 · The agent loop", "Stage 10 starts here.", "../../lessons/60-agent-loop/"),
     next_text="On to Stage 10, single agents: a model that decides what to do next, calls tools such as the search you just built, and knows when to stop.",
     read='<a href="../../lessons/51-ingestion-chunking/">Lesson 51</a>, <a href="../../lessons/54-hybrid-retrieval/">Lesson 54</a> and <a href="../../lessons/56-retrieval-evaluation/">Lesson 56</a>.',
 )

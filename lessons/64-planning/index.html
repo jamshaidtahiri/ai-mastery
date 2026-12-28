@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 64 · Planning · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="64-planning" data-title="Lesson 64 · Planning">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-64-planning.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-10">Stage 10 · Single agents: loops, tools and memory</a></li><li aria-current="page">Lesson 64</li></ol>
+  <h1>Planning: ReAct and plan-and-execute</h1>
+  <p class="lede">An agent can decide each step after seeing the last result, or write the whole plan first and run it. You will measure both on 32 workshop tasks, find the one number that decides between them, and check a plan the way Lesson 17’s classical planner does.</p>
+  <p class="lmeta">Stage 10 · Lesson 64 · about 45 minutes · needs Lessons 17 and 60</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-64-planning.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why calls measured"><span class="rt-n">1</span><div><a href="#why">Two ways</a><small>Sections 1–3 · ReAct, plan-and-execute, measured</small><span class="rt-c"></span></div></li><li data-secs="assume check"><span class="rt-n">2</span><div><a href="#assume">Choose and check</a><small>Sections 4–5 · the assumption, checking plans</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 6–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="64" data-stage="10" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Two ways</a></li><li><a href="#calls">2 Model calls</a></li><li><a href="#measured">3 Measured</a></li><li><a href="#assume">4 The assumption</a></li><li><a href="#check">5 Check the plan</a></li><li><a href="#lab">6 Plan lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#security">8 Security corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Decide as you go, or plan first</h2>
+
+  <p>Every agent so far chose its next step after seeing the last result. That is one way to plan. The other is to write the whole plan first, run it, and only then answer. A technician fixing one drone works the first way: look, decide, act. A crew servicing a fleet before a mission works the second: write the checklist, then go down it.</p>
+  <ul>
+   <li><b><a href="../../glossary/#react">ReAct</a></b> (<a href="https://arxiv.org/abs/2210.03629">Yao and others, 2022</a>) has the model write a short thought, then one action, then read the observation, and repeat. Each step is decided with everything seen so far. Our Lesson 60 loop is ReAct without the written thought.</li>
+   <li><b><a href="../../glossary/#plan-and-execute">Plan-and-execute</a></b> has a planner call write every step at once, refer to earlier results by place (“the result of step 1”), and hand the list to a program. The program checks it and runs it with no model calls in between. One last call writes the answer. If a step fails, the rest goes back to the planner.</li>
+  </ul>
+  <p>This lesson measures the trade on 32 workshop tasks, including six where a step cannot be chosen until earlier results are in. Then it links agent planning back to Lesson 17’s classical planner.</p>
+
+ </div>
+</section>
+<section class="band" id="calls">
+ <div class="wrap">
+  <h2>2 · Where the model is called</h2>
+
+  <p>Take a total over three drones. ReAct calls the model five times: three logs, one sum, one answer. Each call re-reads the growing conversation. Plan-and-execute calls it twice: once to write four steps, once to answer. The program runs the four tools in between.</p>
+  <div class="stepper" id="plsteps"><h3>Worked example: the same task, two ways</h3><p>“What is the total flight hours of drones d1, d2, d3?” Press Play to compare the model calls each way makes.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through comparing ReAct and plan-and-execute model calls"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>With no slips at all, over all 32 tasks, ReAct made 4.44 model calls a task and read 929 words. Plan-and-execute made 2.19 calls and read 450. Both ran the same 3.44 tools. Fewer model calls means fewer words read, and it also means fewer chances to slip.</p>
+
+ </div>
+</section>
+<section class="band plane" id="measured">
+ <div class="wrap">
+  <h2>3 · Measured, with slips</h2>
+
+  <p>Both stand-ins slip 0.10 a step, in Lesson 60’s five ways. In plan-and-execute a broken step is refused when the plan is checked and sent back for a new plan. A repeated step costs one extra tool call. A step silently left out is not caught, just as an early guess is not caught in ReAct. 200 runs a task:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>task</th><th>right, ReAct</th><th>right, plan first</th><th>model calls, ReAct</th><th>model calls, plan first</th><th>words read, ReAct</th><th>words read, plan first</th></tr></thead><tbody>
+   <tr><td>one lookup</td><td class="num">94.1%</td><td class="num">96.5%</td><td class="num">2.14</td><td class="num">2.17</td><td class="num">414</td><td class="num">415</td></tr><tr><td>lookup, then a sum</td><td class="num">92.0%</td><td class="num">96.7%</td><td class="num">3.19</td><td class="num">2.27</td><td class="num">654</td><td class="num">461</td></tr><tr><td>compare two drones</td><td class="num">92.0%</td><td class="num">94.5%</td><td class="num">3.19</td><td class="num">2.24</td><td class="num">642</td><td class="num">447</td></tr><tr><td>total over 2 to 6 drones</td><td class="num">88.7%</td><td class="num">89.7%</td><td class="num">6.04</td><td class="num">2.49</td><td class="num">1,321</td><td class="num">547</td></tr><tr><td>find, then look up (6 + 1 steps)</td><td class="num">85.3%</td><td class="num">87.0%</td><td class="num">8.22</td><td class="num">3.8</td><td class="num">1,844</td><td class="num">892</td></tr>
+  </tbody></table></div>
+  <p>Over all 32 tasks: ReAct 90.1% right at 995 words, plan-and-execute 92.9% at 554. The longer the task, the bigger the saving: totals over several drones read 59% fewer words. The find tasks show plan-and-execute’s limit. The planner cannot know which drone to look up until the six logs are back, so it needed a second planning call (3.8 calls a task, not 2).</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="assume">
+ <div class="wrap">
+  <h2>4 · The number that decides it</h2>
+
+  <p>The table above assumes something that may not be true: that a step written blind, as part of a whole plan, is as likely to be right as one written after seeing the last result. A real model writing seven steps at once has less to go on and more to keep straight. Here is plan-and-execute’s success as its planner slips more often, against ReAct’s 90.1% at 0.10:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>planner slip rate a step</th><th>0.10</th><th>0.15</th><th>0.20</th><th>0.25</th><th>0.30</th></tr></thead><tbody>
+   <tr><td>plan-and-execute right</td><td class="num">92.5%</td><td class="num">87.5%</td><td class="num">81.7%</td><td class="num">76.4%</td><td class="num">69.5%</td></tr></tbody></table></div>
+  <p>The two break even when blind steps slip about 1.2 times as often as ReAct’s steps. That ratio is a property of your model and your tasks, not of the method, so measure it: run both ways on your own task set (Lesson 66). A common middle way plans first and replans after each result that surprises the planner, which is what our find tasks did.</p>
+
+ </div>
+</section>
+<section class="band plane" id="check">
+ <div class="wrap">
+  <h2>5 · Check the whole plan before running any of it</h2>
+
+  <p>A written plan can be checked before anything runs, which ReAct cannot offer. Our plan-and-execute checks every step against the tool schemas (Lesson 61) first, and sends a plan with a broken step back for a new one. Without that check the success rate was much the same (93.4%), but 0.363 tool calls a task ran before the broken step was reached, and then the plan stopped halfway. With read-only tools that only wastes time. With tools that change the world, a half-run plan leaves the drone half-serviced.</p>
+  <p>Lesson 17 checked plans a stricter way: each action has preconditions that must hold, and facts it adds and removes. Here is battery swapping written that way:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>action</th><th>needs</th><th>adds</th><th>removes</th></tr></thead><tbody>
+   <tr><td>land</td><td>–</td><td>landed</td><td>flying</td></tr><tr><td>power_off</td><td>landed</td><td>off</td><td>armed</td></tr>
+   <tr><td>swap_battery</td><td>off</td><td>fresh</td><td>–</td></tr><tr><td>power_on</td><td>fresh</td><td>armed</td><td>off</td></tr>
+   <tr><td>take_off</td><td>armed, fresh</td><td>flying</td><td>landed</td></tr></tbody></table></div>
+  <p>Breadth-first search from “flying, armed” to “flying with a fresh battery” finds land, power_off, swap_battery, power_on, take_off. A plan that swaps the battery second, before powering off, fails the check at step 2: swap_battery needs “off”. A model is a fast, flexible planner that can be wrong. A precondition check is slow to write but never wrong about the rules it knows. Real systems combine them: the model proposes a plan, the checker refuses an unsafe one before it runs.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: write and check a plan</h2>
+
+  <p>Put the five maintenance actions in an order and press Check. The checker walks the plan from “flying, armed” and stops at the first action whose needs are not met.</p>
+  <div class="ctl" id="plsel"></div>
+  <div class="ctl"><button id="plgo" class="pri">Check</button><button id="plbfs">Show the planner’s plan</button></div>
+  <div class="res" id="plres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Find a plan that passes but does something pointless. Should a checker refuse it?</li>
+   <li>Put take_off first. Does the check stop it, and why?</li>
+   <li>Which one rule would you add so that a plan cannot swap a battery in the air?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: fewer calls, fewer words</h2>
+
+  <ul>
+   <li><b>Model calls are the cost.</b> Over all tasks plan-and-execute made 2.6 model calls and read 554 words a task, against ReAct’s 4.64 and 995. On a small board, where each call is seconds of reading, that is close to half the time.</li>
+   <li><b>Run independent steps together.</b> The six logs of a find task do not depend on each other. A program running a written plan can run them at once, which ReAct, deciding one at a time, cannot.</li>
+   <li><b>A small model may plan worse than it reacts.</b> If writing a long plan blind makes it slip 1.5 times as often, plan-and-execute falls below ReAct (section 4). Measure before choosing.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="security">
+ <div class="wrap">
+  <h2>8 · Security corner: approve the plan, not just the step</h2>
+
+  <ul>
+   <li><b>A plan can be approved as a whole.</b> Show the person every step before any of them runs, including those that change the world. One approval of a readable plan is often safer than ten approvals of single steps, which people stop reading.</li>
+   <li><b>Check plans against rules, not only schemas.</b> A plan for a read-only question must contain no set_param. A plan must not use a tool its task does not need. Refuse the plan, not just the step, when one rule fails.</li>
+   <li><b>Watch replanning.</b> A tool result that makes the planner replan can carry instructions (Lesson 61). Check every replanned plan as strictly as the first.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where each is used</h2>
+
+  <ul>
+   <li><b>ReAct</b> fits exploration, where each result changes what to do next: debugging, research, answering from search.</li>
+   <li><b>Plan-and-execute</b> fits procedures, where the steps are known and the results do not change them: fleet checks, report generation, data pipelines.</li>
+   <li><b>Classical planners</b> still run where the rules are exact and safety matters: robot task planning, logistics, spacecraft operations. Language models increasingly write the problem for them, and the planner finds the plan.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build both planners: ReAct from Lesson 60, plan-and-execute with a checked plan, the comparison by kind of task, the planner slip rate that decides it, and a STRIPS check of a maintenance plan.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-64-planning.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-64-planning.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-64-planning.ipynb"><code>lesson-64-planning.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-64-planning.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-64-planning.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Plans and actions can still go wrong quietly. Lesson 65 gives the agent a second look: grading what search returned before using it, retrying with other words when it is poor, and checking an answer against its sources. See where this lesson leads on the <a href="../../concept-map/#planning">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Huyen, <i>AI Engineering</i> (O’Reilly, 2025), chapter 6, RAG and Agents, the agents half, on planning; then the <a href="https://arxiv.org/abs/2210.03629">ReAct paper</a>, sections 1 and 2.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#react">ReAct</a> · <a href="../../glossary/#plan-and-execute">plan-and-execute</a> · <a href="../../glossary/#strips">STRIPS</a> · <a href="../../glossary/#classical-planning">classical planning</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 64 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../63-memory/"><small>Before this</small><b>Lesson 63 · Agent memory</b><span>What an agent keeps between runs.</span></a>
+   <a href="../65-reflection/"><small>Next lesson</small><b>Lesson 65 · Reflection, Self-RAG and CRAG</b><span>Check the work, and the sources.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 10, Lesson 64</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-64-planning.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["How many model calls does ReAct make for a total over three drones?", ["Two: one call to write the plan and one call to give the final answer", "One", "Five: three logs, one sum, one answer", "Three"], 2, "One call a step.", ["That is plan-and-execute.", "It needs results first.", null, "It also sums and answers."]], ["Why did find tasks need a second planning call?", ["Because the first plan always contains a broken step that must be refused", "The last step depends on which drone the six logs pick", "The budget ran out", "Search failed"], 1, "A step that depends on results cannot be written blind.", ["Only sometimes.", null, "Not the cause.", "No search here."]]], "q2": [["What does checking the plan before running it prevent?", ["Half-run plans: 0.363 tool calls a task ran before a broken step was found", "It prevents every kind of slip, including steps that are silently left out", "Repeats", "Slow plans"], 0, "With tools that change things, a half-run plan matters.", [null, "Missing steps pass.", "Repeats pass.", "Speed is about the same."]], ["Why does swap_battery fail at step 2 of the bad plan?", ["Because the battery has already been swapped once in the step before it", "Search found no plan", "It is not an action", "It needs “off”, and the drone is only landed"], 3, "Preconditions must hold before the action.", ["It has not.", "Search found one.", "It is one of the five.", null]]], "final": [["What does ReAct interleave?", ["Two different language models, which take turns answering the user’s question", "Search and generation", "Reasoning and actions: thought, action, observation, repeat", "Planning and learning"], 2, "Each step is chosen after seeing the last result.", ["One model.", "That is RAG.", null, "No learning."]], ["Over all tasks, how did plan-and-execute compare on words read?", ["It read far more words, because it must write out the whole plan first", "Twice as many", "The same", "554 against 995 words a task"], 3, "Fewer model calls, each re-reading less.", ["The plan is short.", "Fewer.", "It saved about 44%.", null]], ["What did the planner slip table show?", ["It falls below ReAct once blind steps slip about 1.2 times as often", "That plan-and-execute always wins, whatever the model and the task", "Slips do not matter", "ReAct always wins"], 0, "Measure that ratio on your own model.", [null, "Not at 0.15.", "They do.", "Not at 0.10."]], ["Which kind of task suits plan-and-execute best?", ["Exploration, where each result changes what the agent needs to do next", "Procedures whose steps do not depend on results", "Search tasks", "One-step lookups"], 1, "Totals over six drones read 59% fewer words.", ["That suits ReAct.", null, "Search is exploration.", "Little to gain."]], ["What can a program do with a written plan that ReAct cannot offer?", ["Check every step, and run independent ones at once, before acting", "Make the model’s answers more creative by letting it think for longer", "Skip the tools", "Remove the budget"], 0, "The plan is data you can inspect.", [null, "Not the point.", "It still runs tools.", "Budgets still apply."]], ["What does breadth-first search find for the battery swap?", ["Power off first, then land, then swap, then power on, and then take off", "Land, power off, swap, power on, take off", "Swap, then land", "No plan"], 1, "The shortest sequence whose preconditions all hold.", ["Power off needs landed.", null, "Swap needs off.", "It finds one."]], ["A model plan and a STRIPS check: who does what?", ["The checker writes the plan, and the language model checks that it is safe", "Both write plans", "Neither", "The model proposes; the checker refuses unsafe plans before they run"], 3, "Flexible proposer, exact checker.", ["The other way round.", "One proposes, one checks.", "They combine.", null]], ["Why approve a plan as a whole?", ["Because the person can then skip reading the steps one at a time later on", "It is faster to run", "People see every step before any runs, instead of approving one at a time", "Required by ReAct"], 2, "One readable approval beats ten unread ones.", ["They should read it.", "Not the reason.", null, "No."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const PS=[['The task','Total flight hours of d1, d2, d3. Left: ReAct. Right: plan-and-execute.',0],
+ ['Call 1','ReAct: log d1. Plan first: the planner writes all four steps.',1],['Call 2','ReAct: log d2. Plan first: the program runs log d1, log d2, log d3 and the sum, with no model call.',2],
+ ['Call 3','ReAct: log d3.',3],['Call 4','ReAct: calc the sum.',4],['Call 5','ReAct answers 697.5. Plan first answered at its second call.',5]];
+function drawP(st){let h='';const L=['log d1','log d2','log d3','calc sum','answer'];const n=PS[Math.max(0,Math.min(st,PS.length-1))][2];
+ for(let i=0;i<Math.min(n,5);i++)h+=`<rect x="20" y="${20+i*50}" width="180" height="38" rx="8" style="fill:color-mix(in srgb,var(--acc) 18%,transparent);stroke:var(--acc)"/><text x="32" y="${44+i*50}" style="font:13px var(--f-body);fill:var(--ink)">model call ${i+1}: ${L[i]}</text>`;
+ if(n>=1)h+=`<rect x="220" y="20" width="180" height="38" rx="8" style="fill:color-mix(in srgb,var(--acc) 18%,transparent);stroke:var(--acc)"/><text x="232" y="44" style="font:13px var(--f-body);fill:var(--ink)">model call 1: plan</text>`;
+ if(n>=2){h+=`<rect x="220" y="70" width="180" height="88" rx="8" style="fill:color-mix(in srgb,var(--ok) 15%,transparent);stroke:var(--ok)"/><text x="232" y="92" style="font:12.5px var(--f-mono);fill:var(--ink)">program runs:</text><text x="232" y="112" style="font:12.5px var(--f-mono);fill:var(--ink)">log d1, d2, d3</text><text x="232" y="132" style="font:12.5px var(--f-mono);fill:var(--ink)">calc 212.5 + 388 + 97</text>`;
+  h+=`<rect x="220" y="170" width="180" height="38" rx="8" style="fill:color-mix(in srgb,var(--acc) 18%,transparent);stroke:var(--acc)"/><text x="232" y="194" style="font:13px var(--f-body);fill:var(--ink)">model call 2: answer</text>`}
+ return h}
+AM.stepper('plsteps',{steps:PS.map(x=>[x[0],x[1],'']),draw:drawP});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const A={land:[[],['landed'],['flying']],power_off:[['landed'],['off'],['armed']],swap_battery:[['off'],['fresh'],[]],power_on:[['fresh'],['armed'],['off']],take_off:[['armed','fresh'],['flying'],['landed']]};
+const NAMES=Object.keys(A),START=['flying','armed'],GOAL=['flying','fresh'];
+const init=['land','swap_battery','power_off','power_on','take_off'];
+init.forEach((v,i)=>{const s=document.createElement('select');s.id='pl'+i;s.setAttribute('aria-label','Step '+(i+1));NAMES.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=(i+1)+'. '+n;if(n===v)o.selected=true;s.appendChild(o)});$('plsel').appendChild(s)});
+function check(plan){let s=new Set(START);for(let i=0;i<plan.length;i++){const[pre,add,del]=A[plan[i]];const miss=pre.filter(x=>!s.has(x));if(miss.length)return{i,miss,s:[...s]};del.forEach(x=>s.delete(x));add.forEach(x=>s.add(x))}return{i:-1,s:[...s]}}
+function bfs(){const key=s=>[...s].sort().join(',');const q=[[new Set(START),[]]],seen=new Set([key(START)]);while(q.length){const[s,p]=q.shift();if(p.length&&GOAL.every(g=>s.has(g)))return p;for(const n of NAMES){const[pre,add,del]=A[n];if(pre.every(x=>s.has(x))){const t=new Set(s);del.forEach(x=>t.delete(x));add.forEach(x=>t.add(x));if(!seen.has(key(t))){seen.add(key(t));q.push([t,p.concat([n])])}}}}}
+function show(plan){const r=check(plan);const goal=r.i<0&&GOAL.every(g=>r.s.includes(g));
+ $('plres').innerHTML=r.i>=0?`<div><span>Stops at step ${r.i+1}</span><b>${plan[r.i]} needs ${r.miss.join(', ')}</b></div><div><span>True then</span><b>${r.s.join(', ')||'nothing'}</b></div>`:`<div><span>All steps allowed</span><b>ends ${r.s.join(', ')}</b></div><div><span>Goal (flying, fresh battery)</span><b>${goal?'reached':'not reached'}</b></div>`}
+$('plgo').onclick=()=>show(init.map((_,i)=>$('pl'+i).value));
+$('plbfs').onclick=()=>{const p=bfs();p.forEach((v,i)=>$('pl'+i).value=v);show(p)};
+show(init);
+
+}
+</script>
+</body>
+</html>

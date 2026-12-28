@@ -1,0 +1,154 @@
+{
+ "stops": {
+  "12 steps": {
+   "ok": 0.881,
+   "read": 1564,
+   "read_max": 42198,
+   "p95": 2856,
+   "steps": 4.19,
+   "why": {
+    "answer": 0.906,
+    "budget": 0.094,
+    "words": 0.0,
+    "repeat": 0.0
+   }
+  },
+  "50 steps": {
+   "ok": 0.97,
+   "read": 4423,
+   "read_max": 750575,
+   "p95": 7316,
+   "steps": 5.32,
+   "why": {
+    "answer": 0.996,
+    "budget": 0.004,
+    "words": 0.0,
+    "repeat": 0.0
+   }
+  },
+  "50 steps + 5,000 words": {
+   "ok": 0.909,
+   "read": 1236,
+   "read_max": 4999,
+   "p95": 4680,
+   "steps": 4.46,
+   "why": {
+    "answer": 0.933,
+    "budget": 0.0,
+    "words": 0.067,
+    "repeat": 0.0
+   }
+  },
+  "50 steps + tell it": {
+   "ok": 0.974,
+   "read": 939,
+   "read_max": 5281,
+   "p95": 1934,
+   "steps": 3.51,
+   "why": {
+    "answer": 1.0,
+    "budget": 0.0,
+    "words": 0.0,
+    "repeat": 0.0
+   }
+  },
+  "50 steps + stop at 3rd repeat": {
+   "ok": 0.812,
+   "read": 872,
+   "read_max": 2866,
+   "p95": 1784,
+   "steps": 3.21,
+   "why": {
+    "answer": 0.835,
+    "budget": 0.0,
+    "words": 0.0,
+    "repeat": 0.165
+   }
+  },
+  "12 steps + tell it": {
+   "ok": 0.973,
+   "read": 939,
+   "read_max": 5281,
+   "p95": 1956,
+   "steps": 3.51,
+   "why": {
+    "answer": 0.999,
+    "budget": 0.001,
+    "words": 0.0,
+    "repeat": 0.0
+   }
+  }
+ },
+ "ordinary": {
+  "12 steps": {
+   "ok": 0.9,
+   "read": 861
+  },
+  "50 steps": {
+   "ok": 0.901,
+   "read": 861
+  },
+  "50 steps + 5,000 words": {
+   "ok": 0.901,
+   "read": 861
+  },
+  "50 steps + tell it": {
+   "ok": 0.901,
+   "read": 859
+  },
+  "50 steps + stop at 3rd repeat": {
+   "ok": 0.901,
+   "read": 861
+  },
+  "12 steps + tell it": {
+   "ok": 0.901,
+   "read": 859
+  }
+ },
+ "compaction": {
+  "full": {
+   "right": 52,
+   "of": 60,
+   "read": 4302
+  },
+  "summary-30": {
+   "right": 21,
+   "of": 60,
+   "read": 2901
+  },
+  "summary-80": {
+   "right": 29,
+   "of": 60,
+   "read": 3347
+  },
+  "notes": {
+   "right": 52,
+   "of": 60,
+   "read": 2664
+  }
+ },
+ "findable": 52,
+ "passage_words": 562,
+ "skills_words": {
+  "index": 35,
+  "full": 348,
+  "each": {
+   "fleet-logs": 112,
+   "maintenance-maths": 82,
+   "course-search": 76,
+   "settings": 74
+  }
+ },
+ "skills": {
+  "all in the prompt": {
+   "ok": 0.889,
+   "read": 1988,
+   "steps": 3.25
+  },
+  "loaded on demand": {
+   "ok": 0.88,
+   "read": 1534,
+   "steps": 4.31
+  }
+ }
+}

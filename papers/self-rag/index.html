@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper · Self-RAG · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="self-rag" data-title="Paper · Self-RAG">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=paper-self-rag.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-10">Stage 10 · Single agents: loops, tools and memory</a></li><li aria-current="page">Paper walk-through</li></ol>
+  <h1>Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection (2023)</h1>
+  <p class="lede">The 2023 paper that trained one model to decide when to search and to judge, as it writes, its passages and its own answer. Read it section by section, then test its core idea, candidates chosen by critics, on the course and the workshop.</p>
+  <p class="lmeta">Stage 10 · Paper walk-through · about 25 minutes · read after Lesson 65</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#problem">Start reading</a><a class="am-btn" id="am-restart" hidden href="#problem">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-self-rag.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="problem"><span class="rt-n">1</span><div><a href="#problem">The paper’s question</a><small>Section 1 · the problem and how to read it</small><span class="rt-c"></span></div></li><li data-secs="tokens results"><span class="rt-n">2</span><div><a href="#tokens">The method and results</a><small>Sections 2–3 · reflection tokens, what it achieved</small><span class="rt-c"></span></div></li><li data-secs="reimpl quiz code"><span class="rt-n">3</span><div><a href="#reimpl">Our test</a><small>Section 4, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#problem">1 The problem</a></li><li><a href="#tokens">2 Reflection tokens</a></li><li><a href="#results">3 Results</a></li><li><a href="#reimpl">4 Our re-implementation</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="problem">
+ <div class="wrap">
+  <h2>1 · The problem in 2023</h2>
+
+  <p>Retrieval-augmented generation (RAG) as Stage 9 built it searches for every question and pastes in a fixed number of passages, whether or not search was needed and whether or not what came back is any good. The abstract puts it plainly: this can make a model less versatile or lead to unhelpful answers.</p>
+  <p>Self-RAG (Akari Asai, Zeqiu Wu, Yizhong Wang, Avirup Sil and Hannaneh Hajishirzi, <a href="https://arxiv.org/abs/2310.11511">arXiv 2310.11511</a>) trains one model to decide when to search and to judge, as it writes, both the passages and its own output. It does this by writing special words, reflection tokens, alongside its text.</p>
+  <h3>How to read it</h3>
+  <p>Read the abstract and section 1, then section 3 with Table 1 (the tokens) and Figure 1 (the flow). Section 3.2 is how the critic and the generator are trained, 3.3 how they are used. Table 2 in section 5 has the main results. <a href="../../lessons/65-reflection/#selfrag">Lesson 65, section 6</a> is the short version.</p>
+
+ </div>
+</section>
+<section class="band" id="tokens">
+ <div class="wrap">
+  <h2>2 · Section 3: four questions the model asks itself</h2>
+
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>token</th><th>reads</th><th>asks</th><th>values</th></tr></thead><tbody>
+   <tr><td>Retrieve</td><td>the question, and what is written so far</td><td>Should I search now?</td><td>yes, no, continue</td></tr>
+   <tr><td>IsRel</td><td>the question and one passage</td><td>Does this passage help?</td><td>relevant, irrelevant</td></tr>
+   <tr><td>IsSup</td><td>the question, the passage and the new text</td><td>Is what I wrote backed by the passage?</td><td>fully, partially, no support</td></tr>
+   <tr><td>IsUse</td><td>the question and the answer</td><td>Is the answer useful?</td><td>5 down to 1</td></tr>
+  </tbody></table></div>
+  <p><b>Training (3.2).</b> Labelling text with these tokens by hand would be slow, so GPT-4 labels between about 4,000 and 20,000 examples for each kind of token. Those train a <b>critic</b>, initialised from Llama 2 7B. The critic then labels about 150,000 instruction-and-answer examples, with passages, and those train the <b>generator</b> at 7B and 13B. The finished generator writes the tokens itself, so no critic is needed when it is used.</p>
+  <p><b>Using it (3.3).</b> At each segment of the answer the model first judges Retrieve. If the probability of “yes” passes a threshold (0.2 by default), it searches and writes one continuation for each passage, in parallel. Each continuation is scored by its own probability plus a weighted sum of the critique probabilities: 1.0 for IsRel, 1.0 for IsSup and 0.5 for IsUse by default. The best two are kept (a beam of width 2). Because the weights are applied when answering, not when training, a user can ask for more caution, such as more weight on IsSup, without retraining.</p>
+
+ </div>
+</section>
+<section class="band plane" id="results">
+ <div class="wrap">
+  <h2>3 · Section 5: what it achieved</h2>
+
+  <ul>
+   <li><b>Short answers.</b> On PopQA, questions about less-known people and things, Self-RAG scored 54.9% (7B) and 55.8% (13B), against 51.8% for Llama2-chat 13B given the same passages and 50.8% for ChatGPT given them (Table 2). Without passages those two scored 20.0% and 29.3%.</li>
+   <li><b>Fact checking.</b> On PubHealth, 72.4% and 74.5%, against 52.1% for Llama2-chat with passages and 54.7% for ChatGPT with them.</li>
+   <li><b>Also measured:</b> ARC-Challenge, TriviaQA, biographies scored by FactScore and ASQA, with gains in factuality and in how often citations support the text.</li>
+  </ul>
+  <p>Two cautions when you read Table 2. The numbers compare against particular versions of other models in 2023. And the critic’s training labels came from GPT-4, a closed model, so the open weights of Self-RAG carry that teacher’s judgement.</p>
+
+ </div>
+</section>
+<section class="band" id="reimpl">
+ <div class="wrap">
+  <h2>4 · Re-tested on the course: the critic decides</h2>
+
+  <p>With no language model we cannot train reflection tokens, but we can test the idea underneath: write several candidates, score each with critiques, keep the best. We tried it twice, with a weak critic and with an exact one.</p>
+  <p><b>Course questions, weak critics.</b> For each question we took one candidate sentence from each of the top five passages and scored it with stand-ins for the tokens: IsRel from Lesson 65’s passage evaluator, IsSup from its sentence evaluator, IsUse as the share of question words in the sentence, and 1 ÷ rank in place of the model’s own probability. A right candidate existed for 35 of 60 questions. Taking the first passage’s candidate got 32. The paper’s weights got 32. All 48 weight settings we tried got 31 or 32. The critics knew nothing the ranking did not, so weighting them changed nothing.</p>
+  <p><b>The workshop, an exact critic.</b> Here IsSup can be checked exactly: is the answer one of the tool results (Lesson 65)? We ran each task n times as n candidates and kept the first answer the critic accepted, against a majority vote of the n answers. 40 trials a task, all 38 tasks:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>slip</th><th>candidates</th><th>kept by the critic</th><th>majority vote</th></tr></thead><tbody>
+   <tr><td class="num">0.10</td><td class="num">1</td><td class="num">89.7%</td><td class="num">89.7%</td></tr><tr><td class="num">0.10</td><td class="num">3</td><td class="num">97.3%</td><td class="num">95.5%</td></tr><tr><td class="num">0.10</td><td class="num">5</td><td class="num">97.4%</td><td class="num">97.2%</td></tr><tr><td class="num">0.20</td><td class="num">1</td><td class="num">81.4%</td><td class="num">81.4%</td></tr><tr><td class="num">0.20</td><td class="num">3</td><td class="num">96.8%</td><td class="num">91.1%</td></tr><tr><td class="num">0.20</td><td class="num">5</td><td class="num">97.2%</td><td class="num">95.2%</td></tr>
+  </tbody></table></div>
+  <p>Three candidates and an exact critic took a slip-0.20 agent from 81.4% to 96.8%, well ahead of voting. And the Retrieve decision was easy here: a classifier on question words, trained leaving each one out, told the 86 workshop and course questions apart 86 times in 86. The paper’s method is only as good as its critic, which is why it spends most of its effort, and GPT-4’s labels, on training one.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Paper quiz</h2>
+  <p>Six questions across the whole walk-through. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Re-test the paper's idea at toy size: candidates scored with critique scores, a Retrieve decision, and candidates chosen by an exact critic against a majority vote.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=paper-self-rag.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-self-rag.ipynb">Open in Colab</a></p>
+  <p class="small">This notebook is plain Python and NumPy, so it runs in the browser lab or anywhere else; it fetches the course text on first run. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/paper-self-rag.ipynb"><code>paper-self-rag.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab paper-self-rag.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab paper-self-rag.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Back to Lesson 65, or on to the CRAG walk-through, which puts the judge outside the model. See where this walk-through leads on the <a href="../../concept-map/#reflection">concept map</a>.</p>
+  <p class="small"><b>The paper itself:</b> Asai, Wu, Wang, Sil and Hajishirzi, <a href="https://arxiv.org/abs/2310.11511">Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection</a> (arXiv 2310.11511). Free to read.</p>
+  <p class="small" id="keyterms"><b>Words from this walk-through:</b> <a href="../../glossary/#reflection">reflection</a> · <a href="../../glossary/#retrieval-evaluator">retrieval evaluator</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/65-reflection/"><small>Back to the lesson</small><b>Lesson 65 · Reflection, Self-RAG and CRAG</b><span>Back to the lesson this paper belongs to.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 10, paper walk-through</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=paper-self-rag.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["Why did critique weights change nothing on the course questions?", ["Because the weights used in the paper are wrong for very small models", "Our critics knew nothing the search ranking did not", "There were no candidates", "The beam was too wide"], 1, "A right candidate existed for 35, and every weighting found 31 or 32.", ["The weights were not the issue.", null, "Five a question.", "No beam here."]], ["With an exact critic, what did three candidates do at slip 0.20?", ["Nothing, because the extra candidates make exactly the same mistakes again", "Only helped voting", "Made it worse", "Raised it from 81.4% to 96.8%, ahead of a 91.1% vote"], 3, "The critic picks the supported answer.", ["Slips are independent between runs.", "The critic helped more.", "Better.", null]]], "final": [["What does the IsSup token judge?", ["Whether the text just written is backed by the passage", "Whether the passage is relevant to the question that was asked", "Whether to search", "How useful the answer is"], 0, "Fully, partially or no support.", [null, "That is IsRel.", "That is Retrieve.", "That is IsUse."]], ["Who labelled the critic’s training data?", ["People hired to read every example and label each kind of token", "GPT-4", "The generator itself", "Nobody; it is unsupervised"], 1, "About 4,000 to 20,000 examples per token type.", ["Too slow at that scale.", null, "The critic labels the generator’s data.", "It is supervised."]], ["What does the retrieval threshold control?", ["How many passages are pasted in for every single question that is asked", "The critique weights", "The beam width", "When the model searches: if P(Retrieve = yes) passes it (0.2 by default)"], 3, "Search only when needed.", ["The point is not to search every time.", "Those are 1.0, 1.0 and 0.5.", "That is 2.", null]], ["Why can a user change Self-RAG’s caution without retraining?", ["Because the model is retrained quickly on the user’s own device", "It has no weights", "The critique weights are applied when answering, not when training", "It asks the user"], 2, "More weight on IsSup means more caution.", ["No retraining is needed.", "It has three weights.", null, "No."]], ["On PopQA, how did Self-RAG 13B compare with ChatGPT given the same passages?", ["55.8% against 50.8%", "ChatGPT did better, because it is a much larger and newer model", "They were equal", "Not compared"], 0, "Table 2, 2023 versions.", [null, "Not in Table 2.", "No.", "Compared."]], ["What is the generator initialised from?", ["A model trained from nothing on Wikipedia alone for this one paper", "GPT-4", "Llama 2, at 7B and 13B", "T5"], 2, "Trained on about 150,000 critic-labelled examples.", ["No.", "GPT-4 labelled the critic’s data.", null, "That is CRAG’s evaluator."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>

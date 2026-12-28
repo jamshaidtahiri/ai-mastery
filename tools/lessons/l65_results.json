@@ -1,0 +1,728 @@
+{
+ "pairs": {
+  "n": 600,
+  "relevant": 55
+ },
+ "evaluator": {
+  "accuracy": 0.967,
+  "always_no": 0.908,
+  "top1_rule": 0.965
+ },
+ "strips": {
+  "n": 8422,
+  "with_answer": 54
+ },
+ "detect": {
+  "misses": 8,
+  "auc": 0.642,
+  "miss_scores": [
+   0.28,
+   0.67,
+   0.7,
+   0.72,
+   0.73,
+   0.74,
+   0.83,
+   0.94
+  ],
+  "lowest_hit_scores": [
+   0.54,
+   0.56,
+   0.58,
+   0.6,
+   0.62,
+   0.64,
+   0.64,
+   0.67
+  ]
+ },
+ "modes": {
+  "top 3": {
+   "right": 52,
+   "words": 576,
+   "acts": {
+    "-": 60
+   }
+  },
+  "top 10": {
+   "right": 55,
+   "words": 1932,
+   "acts": {
+    "-": 60
+   }
+  },
+  "three actions, our evaluator": {
+   "right": 52,
+   "words": 600,
+   "acts": {
+    "ambiguous": 3,
+    "correct": 56,
+    "incorrect": 1
+   }
+  },
+  "three actions, a perfect evaluator": {
+   "right": 54,
+   "words": 573,
+   "acts": {
+    "correct": 55,
+    "incorrect": 5
+   }
+  },
+  "refined: best 6 strips": {
+   "right": 37,
+   "words": 140,
+   "acts": {
+    "-": 60
+   }
+  },
+  "refined: best 12 strips": {
+   "right": 46,
+   "words": 261,
+   "acts": {
+    "-": 60
+   }
+  },
+  "refined: best 20 strips": {
+   "right": 47,
+   "words": 401,
+   "acts": {
+    "-": 60
+   }
+  }
+ },
+ "second_alone": 48,
+ "thresholds": {
+  "up": 0.6,
+  "low": 0.4
+ },
+ "check": {
+  "0.10 none": {
+   "ok": 0.899,
+   "steps": 3.28,
+   "read": 860
+  },
+  "0.10 check": {
+   "ok": 0.973,
+   "steps": 3.7,
+   "read": 1099
+  },
+  "0.20 none": {
+   "ok": 0.83,
+   "steps": 3.48,
+   "read": 920
+  },
+  "0.20 check": {
+   "ok": 0.97,
+   "steps": 4.04,
+   "read": 1210
+  }
+ },
+ "check_clean": {
+  "ok": 0.974,
+  "n": 38
+ },
+ "lab": [
+  {
+   "q": "how well does a flashlight point at its target",
+   "best": 0.56,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 597,
+   "both": true
+  },
+  {
+   "q": "a signal with the right shape but ten times too big",
+   "best": 0.73,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 442,
+   "both": true
+  },
+  {
+   "q": "what is entry i when a matrix multiplies a vector",
+   "best": 0.825,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 469,
+   "both": true
+  },
+  {
+   "q": "gradient of the function at the point (2, 1)",
+   "best": 0.74,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 465,
+   "both": true
+  },
+  {
+   "q": "rice receipts used to fit a price per kilogram",
+   "best": 0.778,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 529,
+   "both": true
+  },
+  {
+   "q": "why does plain descent crawl along a narrow valley",
+   "best": 0.87,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 462,
+   "both": true
+  },
+  {
+   "q": "what range can a probability take",
+   "best": 0.538,
+   "perfect": 1,
+   "top3": true,
+   "w3": 460,
+   "second": false,
+   "w2": 398,
+   "both": true
+  },
+  {
+   "q": "how many bits for a fair coin toss",
+   "best": 0.889,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 384,
+   "both": true
+  },
+  {
+   "q": "cost of using a code built for the wrong weather",
+   "best": 0.671,
+   "perfect": 1,
+   "top3": true,
+   "w3": 576,
+   "second": false,
+   "w2": 448,
+   "both": true
+  },
+  {
+   "q": "squash a score into a number between zero and one",
+   "best": 0.788,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 369,
+   "both": true
+  },
+  {
+   "q": "what do doctors call recall",
+   "best": 0.842,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 328,
+   "both": true
+  },
+  {
+   "q": "same circuit board photo ending up in both training and test sets",
+   "best": 0.735,
+   "perfect": 0,
+   "top3": false,
+   "w3": 400,
+   "second": false,
+   "w2": 473,
+   "both": false
+  },
+  {
+   "q": "why does averaging many trees help",
+   "best": 0.842,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 440,
+   "both": true
+  },
+  {
+   "q": "how many restarts does k-means use in the notebook",
+   "best": 0.691,
+   "perfect": 1,
+   "top3": true,
+   "w3": 557,
+   "second": true,
+   "w2": 419,
+   "both": true
+  },
+  {
+   "q": "drawing causes as arrows between nodes",
+   "best": 0.803,
+   "perfect": 1,
+   "top3": true,
+   "w3": 590,
+   "second": true,
+   "w2": 317,
+   "both": true
+  },
+  {
+   "q": "reusing the best partial answer",
+   "best": 0.717,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 466,
+   "both": true
+  },
+  {
+   "q": "number of calm and windy sequences for six minutes",
+   "best": 0.923,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 432,
+   "both": true
+  },
+  {
+   "q": "how a web crawler explores pages closest first",
+   "best": 0.896,
+   "perfect": 1,
+   "top3": true,
+   "w3": 516,
+   "second": true,
+   "w2": 475,
+   "both": true
+  },
+  {
+   "q": "the list of places reached but not yet explored",
+   "best": 0.777,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 561,
+   "both": true
+  },
+  {
+   "q": "why is the grid step count heuristic never too optimistic",
+   "best": 0.644,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": false,
+   "w2": 621,
+   "both": true
+  },
+  {
+   "q": "sudoku with 24 given digits, how many guesses",
+   "best": 0.689,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 609,
+   "both": true
+  },
+  {
+   "q": "what is a state in a STRIPS planner",
+   "best": 0.831,
+   "perfect": 1,
+   "top3": true,
+   "w3": 563,
+   "second": false,
+   "w2": 435,
+   "both": true
+  },
+  {
+   "q": "piece values for a chess evaluation",
+   "best": 0.638,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 382,
+   "both": true
+  },
+  {
+   "q": "open chess engines that run without internet",
+   "best": 0.602,
+   "perfect": 1,
+   "top3": true,
+   "w3": 481,
+   "second": true,
+   "w2": 434,
+   "both": true
+  },
+  {
+   "q": "derivative of the loss with respect to the bias",
+   "best": 0.72,
+   "perfect": 1,
+   "top3": false,
+   "w3": 600,
+   "second": false,
+   "w2": 560,
+   "both": false
+  },
+  {
+   "q": "can the browser lab run PyTorch",
+   "best": 0.803,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 715,
+   "both": true
+  },
+  {
+   "q": "where do the digit pictures for the MLP come from",
+   "best": 0.828,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 478,
+   "both": true
+  },
+  {
+   "q": "why can float32 not store 0.1 exactly",
+   "best": 0.824,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 480,
+   "both": true
+  },
+  {
+   "q": "formula for the output size of a convolution",
+   "best": 0.801,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 562,
+   "both": true
+  },
+  {
+   "q": "overlap threshold in non-maximum suppression",
+   "best": 0.919,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 545,
+   "both": true
+  },
+  {
+   "q": "spraying only weeds using pixel labels",
+   "best": 0.72,
+   "perfect": 1,
+   "top3": true,
+   "w3": 554,
+   "second": true,
+   "w2": 297,
+   "both": true
+  },
+  {
+   "q": "time for 4,096 steps against 1,024 in attention",
+   "best": 0.887,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 688,
+   "both": true
+  },
+  {
+   "q": "how many samples in a typical spoken digit clip",
+   "best": 0.892,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 479,
+   "both": true
+  },
+  {
+   "q": "turning repeated frame symbols into one word",
+   "best": 0.754,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 653,
+   "both": true
+  },
+  {
+   "q": "recording your own voice before losing it",
+   "best": 0.845,
+   "perfect": 1,
+   "top3": true,
+   "w3": 324,
+   "second": true,
+   "w2": 463,
+   "both": true
+  },
+  {
+   "q": "formant frequencies of an adult male vowel",
+   "best": 0.914,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 355,
+   "both": true
+  },
+  {
+   "q": "number of weights in the attention part of a 512 wide block",
+   "best": 0.808,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 408,
+   "both": true
+  },
+  {
+   "q": "how many rows in the Qwen3 embedding table",
+   "best": 0.58,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 540,
+   "both": true
+  },
+  {
+   "q": "which tags wrap a tool call in Qwen3's template",
+   "best": 0.905,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 583,
+   "both": true
+  },
+  {
+   "q": "one base model with a different small add-on for each job",
+   "best": 0.675,
+   "perfect": 1,
+   "top3": true,
+   "w3": 536,
+   "second": false,
+   "w2": 704,
+   "both": true
+  },
+  {
+   "q": "how far are 4-bit weights from the originals after decoding",
+   "best": 0.701,
+   "perfect": 0,
+   "top3": false,
+   "w3": 598,
+   "second": true,
+   "w2": 600,
+   "both": true
+  },
+  {
+   "q": "do neighbouring position embeddings in our small ViT look alike",
+   "best": 0.799,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 457,
+   "both": true
+  },
+  {
+   "q": "can picture tokens see each other in a vision-language model",
+   "best": 0.94,
+   "perfect": 0,
+   "top3": false,
+   "w3": 594,
+   "second": true,
+   "w2": 529,
+   "both": true
+  },
+  {
+   "q": "size of the denoising network",
+   "best": 0.276,
+   "perfect": 0,
+   "top3": false,
+   "w3": 600,
+   "second": false,
+   "w2": 552,
+   "both": false
+  },
+  {
+   "q": "deciding each month whether to replace a worn part",
+   "best": 0.615,
+   "perfect": 1,
+   "top3": true,
+   "w3": 561,
+   "second": false,
+   "w2": 565,
+   "both": true
+  },
+  {
+   "q": "the paper where one network learned Atari games from pixels",
+   "best": 0.872,
+   "perfect": 1,
+   "top3": true,
+   "w3": 532,
+   "second": true,
+   "w2": 509,
+   "both": true
+  },
+  {
+   "q": "what is the baseline in policy gradients",
+   "best": 0.83,
+   "perfect": 1,
+   "top3": false,
+   "w3": 522,
+   "second": false,
+   "w2": 201,
+   "both": false
+  },
+  {
+   "q": "a reply that is only good good good",
+   "best": 0.786,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 678,
+   "both": true
+  },
+  {
+   "q": "how many arithmetic problems were held out for testing",
+   "best": 0.666,
+   "perfect": 1,
+   "top3": false,
+   "w3": 587,
+   "second": true,
+   "w2": 779,
+   "both": true
+  },
+  {
+   "q": "two learners both stuck on the safe but poor choice",
+   "best": 0.82,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 354,
+   "both": true
+  },
+  {
+   "q": "turn left at the petrol pump",
+   "best": 0.85,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 493,
+   "both": true
+  },
+  {
+   "q": "why attitude loops run hundreds of times a second",
+   "best": 0.91,
+   "perfect": 1,
+   "top3": true,
+   "w3": 561,
+   "second": true,
+   "w2": 406,
+   "both": true
+  },
+  {
+   "q": "which spacecraft computer used a Kalman filter",
+   "best": 0.889,
+   "perfect": 1,
+   "top3": true,
+   "w3": 561,
+   "second": true,
+   "w2": 339,
+   "both": true
+  },
+  {
+   "q": "drone speed and acceleration limits for timing a path",
+   "best": 0.739,
+   "perfect": 1,
+   "top3": true,
+   "w3": 542,
+   "second": false,
+   "w2": 378,
+   "both": true
+  },
+  {
+   "q": "what does the companion computer do on a drone",
+   "best": 0.81,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 502,
+   "both": true
+  },
+  {
+   "q": "how fast does the learned controller settle compared with PID",
+   "best": 0.815,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 335,
+   "both": true
+  },
+  {
+   "q": "comparing the question with every stored vector is too slow",
+   "best": 0.781,
+   "perfect": 1,
+   "top3": true,
+   "w3": 516,
+   "second": true,
+   "w2": 446,
+   "both": true
+  },
+  {
+   "q": "why 4-bit files are normal on laptops",
+   "best": 0.721,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 423,
+   "both": true
+  },
+  {
+   "q": "measure how a layer is implemented, not just its textbook cost",
+   "best": 0.709,
+   "perfect": 1,
+   "top3": true,
+   "w3": 600,
+   "second": true,
+   "w2": 689,
+   "both": true
+  },
+  {
+   "q": "the machine the course measured speeds on",
+   "best": 0.727,
+   "perfect": 0,
+   "top3": false,
+   "w3": 600,
+   "second": false,
+   "w2": 499,
+   "both": false
+  }
+ ],
+ "evaluator_ms": 6.92,
+ "search_ms": 0.17
+}

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 62 · The agent harness · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="62-agent-harness" data-title="Lesson 62 · The agent harness">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-62-agent-harness.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-10">Stage 10 · Single agents: loops, tools and memory</a></li><li aria-current="page">Lesson 62</li></ol>
+  <h1>The agent harness: budgets, compaction and skills</h1>
+  <p class="lede">The same model can look careless or careful depending on the program around it. You will build that program’s three main parts, stop rules, compaction and skills loaded on demand, and measure each against a model that gets stuck and tasks that read long passages.</p>
+  <p class="lmeta">Stage 10 · Lesson 62 · about 50 minutes · needs Lessons 60 and 61</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-62-agent-harness.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why stops"><span class="rt-n">1</span><div><a href="#why">Stop</a><small>Sections 1–2 · the harness, stop rules</small><span class="rt-c"></span></div></li><li data-secs="compaction skills"><span class="rt-n">2</span><div><a href="#compaction">Shrink</a><small>Sections 3–4 · compaction, skills</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 5–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="62" data-stage="10" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 The harness</a></li><li><a href="#stops">2 Stop rules</a></li><li><a href="#compaction">3 Compaction</a></li><li><a href="#skills">4 Skills</a></li><li><a href="#lab">5 Harness lab</a></li><li><a href="#edge">6 Edge corner</a></li><li><a href="#security">7 Security corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · The program around the model</h2>
+
+  <p>Lesson 60’s loop and Lesson 61’s gate are the start of a <a href="../../glossary/#agent-harness">harness</a>: the program that wraps the model and decides everything the model does not. When a run stops, what the model gets to read at each step, which instructions it sees. The model is the same in every row of this lesson’s tables; only the harness changes, and the results move from 81% to 97% right and from 872 to 4,423 words read a task.</p>
+  <p>Think of a flight controller with an autopilot. The autopilot flies, but the flight controller sets the geofence, the battery reserve that forces a landing, and what the autopilot is allowed to see and change. A harness does that for a model.</p>
+  <p>Three parts are built and measured here: rules that stop a run, <a href="../../glossary/#compaction">compaction</a> that keeps a long conversation short, and <a href="../../glossary/#skill">skills</a> that load instructions only when a task needs them.</p>
+
+ </div>
+</section>
+<section class="band" id="stops">
+ <div class="wrap">
+  <h2>2 · Rules that stop a run</h2>
+
+  <p>Lesson 60 gave the stand-in a habit: once it repeats a call, it repeats again with probability 0.9. A step budget alone was a poor trade there. 12 steps lost answers, 50 steps let one run read three quarters of a million words. Here are five harnesses around the same stuck model, all 38 tasks, 50 runs each:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>stop rules</th><th>right</th><th>words read, average</th><th>95% of runs read at most</th><th>worst run</th></tr></thead><tbody>
+   <tr><td>12 steps</td><td class="num">88.1%</td><td class="num">1,564</td><td class="num">2,856</td><td class="num">42,198</td></tr><tr><td>50 steps</td><td class="num">97.0%</td><td class="num">4,423</td><td class="num">7,316</td><td class="num">750,575</td></tr><tr><td>50 steps + 5,000 words</td><td class="num">90.9%</td><td class="num">1,236</td><td class="num">4,680</td><td class="num">4,999</td></tr><tr><td>50 steps + stop at 3rd repeat</td><td class="num">81.2%</td><td class="num">872</td><td class="num">1,784</td><td class="num">2,866</td></tr><tr><td>50 steps + tell it</td><td class="num">97.4%</td><td class="num">939</td><td class="num">1,934</td><td class="num">5,281</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li><b>A word budget caps the worst case exactly.</b> No run read more than 5,000 words, but 6.7% of runs were cut off before they answered, so fewer were right than with 50 steps alone.</li>
+   <li><b>Stopping at the third identical call is cheap and blunt.</b> It ended 16.5% of runs that might have recovered.</li>
+   <li><b>Telling the model works best here.</b> When a call is identical to an earlier one, the harness does not run it again. It replies “You already made this exact call; its result is above. Do something different.” With that rule 97.4% were right at 939 words on average. The gain rests on one stated assumption: told plainly, the stand-in breaks out of its loop 70% of the time. Measure it on your own model before relying on it.</li>
+  </ul>
+  <p>Do the rules cost anything when the model is not stuck? On an ordinary stand-in (all five slips, nothing sticky) every row gave 90.0% to 90.1% right and about 861 words. Good stop rules are free when nothing goes wrong, which is why every harness should have all of them: a step budget, a word budget as the hard ceiling, and repeat detection.</p>
+  <p>A <b>time budget</b> belongs on the list too. It is the same idea in seconds, for the whole run and for each tool call (Lesson 61’s 3-second limit). With a stand-in that answers in microseconds there is nothing to measure here. With a real model on a small board it is often the limit you hit first.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="compaction">
+ <div class="wrap">
+  <h2>3 · Keep the conversation short without losing what matters</h2>
+
+  <p>Each step re-reads the whole conversation (Lesson 60), and search results are long: three passages come to about 562 words. We made 20 research tasks of three course questions each. The model searches each question in turn, then gives all three answers, and the harness compacts the conversation after every search, keeping the newest result whole. 52 of the 60 questions have their answer somewhere in the top three passages, so 52 is the most any rule can reach:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>what happens to older results</th><th>right answers</th><th>words read a task</th></tr></thead><tbody>
+   <tr><td>kept whole</td><td class="num">52 of 60</td><td class="num">4,302</td></tr><tr><td>cut to each passage’s lesson and first 80 words</td><td class="num">29 of 60</td><td class="num">3,347</td></tr><tr><td>cut to each passage’s lesson and first 30 words</td><td class="num">21 of 60</td><td class="num">2,901</td></tr><tr><td>removed; the model’s own short notes kept</td><td class="num">52 of 60</td><td class="num">2,664</td></tr>
+  </tbody></table></div>
+  <p>Cutting results to their first words saved words and lost answers, many of them. The summary does not know the question, and the answer is usually further into the passage. Keeping the model’s notes saved more words and lost nothing, because each note was written while the whole result was still in view, by the one reader who knew what mattered: “q1: cosine similarity”.</p>
+  <div class="stepper" id="hcsteps"><h3>Worked example: compacting with notes</h3><p>A research task with three course questions. Press Play to watch the conversation grow with each search and shrink when older results are replaced by the model’s own notes.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of a conversation being compacted"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>So the rule is: compact what has already been used, and keep what was learned from it. Three things are never compacted: the instructions, the user’s task in their own words, and anything still pending, such as a question waiting for an answer. Real harnesses also compact when the conversation passes a size, not at every step, because each compaction changes the start of the conversation and so throws away the model’s cache of it (edge corner).</p>
+
+ </div>
+</section>
+<section class="band" id="skills">
+ <div class="wrap">
+  <h2>4 · Instructions loaded only when needed</h2>
+
+  <p>Instructions grow. Our workshop has four sets: how to read the logs, the maintenance arithmetic, how to answer from the course notes, and how to change settings safely. They come to 348 words, 74 to 112 each. Put all of them in the prompt and every step of every task re-reads all of them.</p>
+  <p>A <b>skill</b> is one set of instructions with a one-line description. The prompt carries only the list of descriptions (35 words for all four), and a <code>load_skill</code> tool brings in the full text when a task needs it. That costs one step. Over all 38 tasks, 50 runs each, with the ordinary stand-in:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>instructions</th><th>right</th><th>words read a task</th><th>steps a task</th></tr></thead><tbody>
+   <tr><td>all in the prompt</td><td class="num">88.9%</td><td class="num">1,988</td><td class="num">3.25</td></tr><tr><td>loaded on demand</td><td class="num">88.0%</td><td class="num">1,534</td><td class="num">4.31</td></tr>
+  </tbody></table></div>
+  <p>Loading on demand read 23% fewer words and cost one more step, which with a 10% slip rate costs about a point of accuracy. The trade gets better as the number of skills grows: twenty skills in the prompt would be thousands of words a step. It gets worse if the model picks the wrong skill. Our stand-in always picks the right one, so test that on your own model.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>5 · Try it: stop rules</h2>
+
+  <p>The stuck stand-in on the 26 workshop tasks that need no search, 50 runs each. Choose the stop rules and see what each costs and catches.</p>
+  <div class="ctl"><label for="hbud">Step budget</label><input type="number" id="hbud" min="1" max="80" value="50" style="width:4em">
+   <label for="hwords">Word budget</label><input type="number" id="hwords" min="0" max="100000" step="500" value="0" style="width:6em">
+   <label for="hrep">Repeats</label><select id="hrep"><option value="none">ignore</option><option value="tell">tell the model</option><option value="stop">stop at the 3rd</option></select>
+   <label for="hlis">Listens when told</label><input type="range" id="hlis" min="0" max="1" step="0.05" value="0.7"><b id="hlisv" class="num">0.70</b>
+   <button id="hgo" class="pri">Run</button></div>
+  <div class="res" id="hres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Set “Listens when told” to 0. Is telling the model still better than stopping it?</li>
+   <li>Find the smallest word budget that keeps 95% right with repeats ignored.</li>
+   <li>With repeats told, does the step budget matter any more?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>6 · Edge corner: words are seconds</h2>
+
+  <ul>
+   <li><b>Words read is the cost.</b> On a small board the model reads its prompt at a fixed rate, so every row of these tables is also a time. Telling a stuck model it is repeating cut the average from 4,423 to 939 words, and the worst run from 750,575 to 5,281.</li>
+   <li><b>Compaction and the cache pull against each other.</b> A model runner with a prompt cache (llama.cpp has one) skips the part of the conversation it has already processed, as long as that part has not changed. Compacting changes it, so the next step processes everything after the change again. Compact rarely and in large steps, such as when the conversation passes half of the context window, not after every result.</li>
+   <li><b>Put fixed text first.</b> Instructions and the skill index never change during a run. Keep them at the very start so the cache always covers them, and put what changes at the end.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>7 · Security corner: limits, pins and trusted skills</h2>
+
+  <ul>
+   <li><b>Budgets are a defence.</b> A planted passage can try to make an agent spin, calling tools or a paid service until someone notices. A word budget is the hard ceiling that no text can talk its way past.</li>
+   <li><b>Pin what must not be compacted.</b> If compaction can remove the instructions, a long enough conversation removes the safety rules with them. Keep the instructions and the user’s task outside anything compaction touches.</li>
+   <li><b>Skills are code you load.</b> A skill’s text becomes instructions with the same authority as your prompt. Load skills only from your own folder, keep them under version control, and in an air-gapped system check each skill file’s hash (Lesson 37’s supply-chain check) before it can be loaded. Never let a tool result name a skill to load.</li>
+   <li><b>Notes can carry an attack forward.</b> A note copied from a poisoned passage survives compaction, while the passage that would have shown where it came from does not. Record in each note which result it came from, so the trace can still show the source.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where harnesses matter</h2>
+
+  <ul>
+   <li><b>Coding agents</b> run for hundreds of steps. Without compaction their conversation would outgrow any context window within an hour of work.</li>
+   <li><b>Assistants with many abilities</b> keep a short list of skills in the prompt and load the full instructions when one is needed.</li>
+   <li><b>Unattended agents</b>, such as a nightly maintenance report, need a word budget and a time budget, because nobody is there to press stop.</li>
+  </ul>
+  <p>The same model can look careless or careful depending on its harness. When you compare agents, compare harnesses too.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build the harness: stop rules against a stuck model, the same rules on an ordinary one, four ways to compact a research conversation, and skills loaded on demand.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-62-agent-harness.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-62-agent-harness.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-62-agent-harness.ipynb"><code>lesson-62-agent-harness.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-62-agent-harness.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-62-agent-harness.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Compaction keeps one run short. Lesson 63 is about what lasts beyond a run: memories stored as text and found again by search, which to keep, which to trust, and how a planted memory can mislead every future run. See where this lesson leads on the <a href="../../concept-map/#harness">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Huyen, <i>AI Engineering</i> (O’Reilly, 2025), chapter 6, RAG and Agents, the agents half; then Infante, <i>AI Agents and Applications</i> (Manning, 2026), chapter 14, Productionizing AI agents: Memory, guardrails, and beyond.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#agent-harness">agent harness</a> · <a href="../../glossary/#step-budget">step budget</a> · <a href="../../glossary/#compaction">compaction</a> · <a href="../../glossary/#skill">skill</a> · <a href="../../glossary/#kv-cache">KV cache</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 62 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../61-tool-use/"><small>Before this</small><b>Lesson 61 · Tool use: schemas, validation, sandboxing</b><span>A gate in front of every tool.</span></a>
+   <a href="../63-memory/"><small>Next lesson</small><b>Lesson 63 · Agent memory</b><span>What an agent keeps between runs.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 10, Lesson 62</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-62-agent-harness.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["Which rule capped the worst run exactly?", ["Stopping the run at the third identical call", "A 5,000-word budget", "A 50-step budget", "Telling the model"], 1, "No run could read more than the budget.", ["The worst run there read 2,866, but that cap is not exact.", null, "One run read 750,575.", "Its worst run read 5,281."]], ["Did the stop rules cost an ordinary model anything?", ["Yes: each rule took about ten points of accuracy off an ordinary model", "Only the word budget did", "No: about 90% right and 860 words with every rule", "They made it better"], 2, "Good stop rules are free when nothing is stuck.", ["The numbers barely moved.", "Same 90.1%.", null, "Not measurably."]]], "q2": [["Why did keeping the model’s notes lose no answers?", ["The notes copied each passage in full, word for word, into the conversation", "Search improved", "The questions were easy", "Each note was written while the whole result was in view"], 3, "The one reader who knew the question wrote the note.", ["Notes are a few words.", "Search was the same.", "Summaries lost many on the same questions.", null]], ["What does loading skills on demand cost?", ["One more step a task", "Nothing at all, because the full instructions are never needed by any task", "More words read", "Accuracy halves"], 0, "One load step, and the model must pick the right skill.", [null, "Tasks need their skill.", "Fewer words: 1,534 against 1,988.", "About one point."]]], "final": [["What is an agent harness?", ["The language model itself, together with all of the weights that it was trained to use", "A tool", "The program around the model: stop rules, what it reads, which instructions", "A dataset"], 2, "Same model, different harness: 81% to 97% right.", ["The model is inside it.", "Tools are one part.", null, "No."]], ["Why is a step budget alone a poor trade with a stuck model?", ["Because a step budget makes every single run take much longer than needed", "It is hard to code", "It never ends a run", "Small budgets lose answers; large ones allow huge runs"], 3, "12 steps: 88%; 50 steps: one run read 750,575 words.", ["Most runs end early.", "One line.", "It always ends a run.", null]], ["What does the “tell it” rule do with an identical call?", ["Returns an error saying so instead of running it again", "It runs the call again and sends the same result back to the model", "Ends the run", "Deletes the conversation"], 0, "97.4% right at 939 words, if the model listens.", [null, "That feeds the loop.", "That is the stop rule.", "No."]], ["Why did cutting results to their first 30 words lose answers?", ["Because 30 words is too few for the model to read any result at all", "The cut did not know the question, and answers sit further in", "Search changed", "The notes were wrong"], 1, "21 of 60 kept against 52.", ["It can read them.", null, "Same search.", "No notes in that rule."]], ["What must compaction never remove?", ["The oldest tool results, because the model may want to read them again later", "The model’s notes only", "The newest result", "The instructions, the user’s task and anything pending"], 3, "Otherwise a long conversation can remove the safety rules.", ["Those are the first to go.", "Not only.", "Also kept, but not the full list.", null]], ["Why compact rarely and in large steps on a small board?", ["Because compaction itself needs a lot of arithmetic on every single step", "Each compaction changes the start, so the cache must be rebuilt", "It saves battery directly", "To keep the notes"], 1, "Unchanged text at the start stays cached.", ["It is cheap to do.", null, "Only through fewer words.", "Notes are kept anyway."]], ["Four skills come to 348 words; their index is 35. Why load on demand?", ["Because the model cannot read more than three hundred words of instructions", "It is more accurate", "Every step re-reads the prompt: 1,534 words a task against 1,988", "It is required"], 2, "The gain grows with the number of skills.", ["It can.", "About one point less.", null, "A choice."]], ["Where should skills be loaded from in a secure system?", ["Only your own folder, version-controlled, with each file’s hash checked", "From wherever a search result or tool output says the right skill can be found", "Any website", "The model’s memory"], 0, "A skill has the authority of your prompt.", [null, "That lets an attacker choose.", "No.", "No."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const HS=[['Start','Instructions (pinned) and the task: three course questions.',[['instructions + task',220,'pin']]],
+ ['Search q1','The first result comes back whole: about 560 words.',[['instructions + task',220,'pin'],['result 1',560,'res']]],
+ ['Search q2, note q1','The model notes “q1: cosine similarity” while result 1 is in view; result 1 is then removed.',[['instructions + task',220,'pin'],['note q1',4,'note'],['result 2',560,'res']]],
+ ['Search q3, note q2','Same again: one note kept, one result removed.',[['instructions + task',220,'pin'],['note q1',4,'note'],['note q2',4,'note'],['result 3',560,'res']]],
+ ['Answer','The model answers all three from its notes and the newest result. Nothing it needed was lost.',[['instructions + task',220,'pin'],['note q1',4,'note'],['note q2',4,'note'],['note q3',4,'note']]]];
+function drawH(st){const s=HS[Math.max(0,Math.min(st,HS.length-1))][2];let y=14,h='';
+ for(const[l,w,k]of s){const hh=Math.max(14,w/4);const c=k==='pin'?'var(--acc)':k==='note'?'var(--ok)':'var(--hot)';
+  h+=`<rect x="40" y="${y}" width="340" height="${hh}" rx="6" style="fill:color-mix(in srgb,${c} 20%,transparent);stroke:${c}"/><text x="52" y="${y+Math.min(hh,24)-5}" style="font:12.5px var(--f-body);fill:var(--ink)">${l} · ${w} words</text>`;y+=hh+6}
+ return h}
+AM.stepper('hcsteps',{steps:HS.map(x=>[x[0],x[1],'']),draw:drawH});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const FLEET={d1:{hours:212.5,cycles:148,motor_temp:61},d2:{hours:388.0,cycles:271,motor_temp:74},d3:{hours:97.0,cycles:63,motor_temp:58},d4:{hours:301.5,cycles:226,motor_temp:69},d5:{hours:455.0,cycles:294,motor_temp:77},d6:{hours:19.5,cycles:12,motor_temp:55}};
+const DS=Object.keys(FLEET);
+function mk(){const T=[];const F=["hours","cycles","motor_temp"];
+ DS.forEach((d,i)=>{const f=F[i%3];T.push({text:`What is the ${f} of drone ${d}?`,plan:[["log",{drone:d,field:f}]],ans:o=>o[0],truth:FLEET[d][f]})});
+ DS.forEach(d=>T.push({text:`Cycles left on ${d}?`,plan:[["log",{drone:d,field:"cycles"}],["calc",o=>({expression:`300 - ${o[0]}`})]],ans:o=>o[1],truth:300-FLEET[d].cycles}));
+ [["d1","d2"],["d3","d4"],["d5","d6"],["d2","d4"],["d1","d5"],["d3","d6"]].forEach(([a,b])=>T.push({text:`More hours, ${a} or ${b}?`,plan:[["log",{drone:a,field:"hours"}],["log",{drone:b,field:"hours"}]],ans:o=>o[0]>o[1]?a:b,truth:FLEET[a].hours>FLEET[b].hours?a:b}));
+ [2,3,4,6].forEach(k=>[0,2].forEach(st=>{const g=[...Array(k)].map((_,i)=>DS[(st+i)%6]);T.push({text:`Total hours of ${g.join(', ')}?`,plan:g.map(d=>["log",{drone:d,field:"hours"}]).concat([["calc",o=>({expression:o.slice(0,k).join(' + ')})]]),ans:o=>o[k],truth:+g.reduce((a,d)=>a+FLEET[d].hours,0).toFixed(6)})}));return T}
+const TASKS=mk(),W=x=>String(x).split(/\s+/).filter(Boolean).length;
+const TOOLS={log:a=>FLEET[a.drone][a.field],calc:a=>+Function('return ('+a.expression+')')().toFixed(6)};
+function Stuck(listen){let t,k,obs,lastOk,lastCall,looping;const r=Math.random;
+ return{start(x){t=x;k=0;obs=[];lastOk=null;lastCall=null;looping=false},
+ step(res,err){if(err&&err.startsWith('You already')&&r()<listen)looping=false;
+  if(res!==null&&lastOk){obs.push(res);k++}
+  if(looping&&r()<.9){lastOk=false;return lastCall}looping=false;
+  let sp=.1;if(err!==null)sp=.1;
+  if(r()<sp&&lastCall){lastOk=false;looping=true;return lastCall}
+  lastOk=true;if(k<t.plan.length){let[n,a]=t.plan[k];a=typeof a==='function'?a(obs):{...a};lastCall=JSON.stringify({tool:n,args:a});return lastCall}
+  return JSON.stringify({answer:t.ans(obs)})}}}
+function same(t,g){return typeof t==='number'?Math.abs(+g-t)<1e-6:String(g)===String(t)}
+function run(task,m,steps,words,rep){m.start(task);let ctx=180+W(task.text),read=0,res=null,err=null;const seen={};
+ for(let s=1;s<=steps;s++){if(words&&read+ctx>words)return{ok:false,read,why:'words'};
+  read+=ctx;const out=m.step(res,err);ctx+=W(out);res=err=null;const msg=JSON.parse(out);
+  if('answer' in msg)return{ok:same(task.truth,msg.answer),read,why:'answer'};
+  seen[out]=(seen[out]||0)+1;
+  if(rep==='stop'&&seen[out]>=3)return{ok:false,read,why:'repeat'};
+  if(rep==='tell'&&seen[out]>=2){err='You already made this exact call; its result is above. Do something different.';ctx+=W(err);continue}
+  res=TOOLS[msg.tool](msg.args);ctx+=W(JSON.stringify(res))}
+ return{ok:false,read,why:'budget'}}
+function go(){const b=+$('hbud').value,w=+$('hwords').value,rep=$('hrep').value,l=+$('hlis').value;$('hlisv').textContent=l.toFixed(2);
+ const m=Stuck(l);let ok=0,n=0,rd=[],why={};for(const t of TASKS)for(let i=0;i<50;i++){const r=run(t,m,b,w,rep);n++;ok+=r.ok;rd.push(r.read);why[r.why]=(why[r.why]||0)+1}
+ rd.sort((a,b)=>a-b);const avg=rd.reduce((a,b)=>a+b,0)/n;
+ $('hres').innerHTML=`<div><span>Right</span><b class="num">${(100*ok/n).toFixed(1)}%</b></div><div><span>Words read, average</span><b class="num">${Math.round(avg).toLocaleString()}</b></div><div><span>Worst run</span><b class="num">${rd[n-1].toLocaleString()}</b></div><div><span>Stopped by budget / words / repeat</span><b class="num">${((why.budget||0)*100/n).toFixed(1)}% / ${((why.words||0)*100/n).toFixed(1)}% / ${((why.repeat||0)*100/n).toFixed(1)}%</b></div>`}
+['hbud','hwords','hrep','hlis'].forEach(i=>$(i).oninput=go);$('hgo').onclick=go;go();
+
+}
+</script>
+</body>
+</html>

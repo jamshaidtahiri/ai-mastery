@@ -152,6 +152,30 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/39-mdp/#why">Lesson 39 · 1 From predicting to acting</a></p>
  <div class="rel"><a class="chip" href="#environment">Environment</a> <a class="chip" href="#policy">Policy</a></div>
 </article>
+<article class="term" id="agent-harness" data-text="agent harness scaffold, agent runtime the program around an agent&#x27;s model that decides what the model does not: when a run stops, what it reads at each step, which instructions and tools it has, and which calls need approval. the same stuck stand-in was 81% to 97% right, at 872 to 4,423 words read a task, depending only on its harness.">
+ <h2><a href="#agent-harness">Agent harness</a></h2>
+ <p class="also">Also called: scaffold, agent runtime</p>
+ <p>The program around an agent's model that decides what the model does not: when a run stops, what it reads at each step, which instructions and tools it has, and which calls need approval.</p>
+ <p class="phys"><b>What it means in the real world:</b> The same stuck stand-in was 81% to 97% right, at 872 to 4,423 words read a task, depending only on its harness.</p>
+ <p class="meta">First seen in <a href="../lessons/62-agent-harness/#why">Lesson 62 · 1 The program around the model</a></p>
+ <div class="rel"><a class="chip" href="#agent-loop">Agent loop</a> <a class="chip" href="#step-budget">Step budget</a> <a class="chip" href="#compaction">Compaction</a></div>
+</article>
+<article class="term" id="agent-loop" data-text="agent loop observe, decide, act the cycle around an agent&#x27;s model: send it the conversation, check its reply, run the tool it asked for, add the result, repeat until an answer or a budget. our workshop loop takes about 10 microseconds a step; all the real cost is the model.">
+ <h2><a href="#agent-loop">Agent loop</a></h2>
+ <p class="also">Also called: observe, decide, act</p>
+ <p>The cycle around an agent's model: send it the conversation, check its reply, run the tool it asked for, add the result, repeat until an answer or a budget.</p>
+ <p class="phys"><b>What it means in the real world:</b> Our workshop loop takes about 10 microseconds a step; all the real cost is the model.</p>
+ <p class="meta">First seen in <a href="../lessons/60-agent-loop/#loop">Lesson 60 · 2 Observe, decide, act, repeat</a></p>
+ <div class="rel"><a class="chip" href="#agent">Agent</a> <a class="chip" href="#step-budget">Step budget</a></div>
+</article>
+<article class="term" id="agent-memory" data-text="agent memory long-term memory, memory store text an agent writes during one run and stores, so that some of it can be found and shown in its prompt in a later run; the model itself keeps nothing between runs. over 600 questions about 30 days of workshop notes, search showing 20 notes answered 93.3%; showing the newest 40 answered 20.2%.">
+ <h2><a href="#agent-memory">Agent memory</a></h2>
+ <p class="also">Also called: long-term memory, memory store</p>
+ <p>Text an agent writes during one run and stores, so that some of it can be found and shown in its prompt in a later run; the model itself keeps nothing between runs.</p>
+ <p class="phys"><b>What it means in the real world:</b> Over 600 questions about 30 days of workshop notes, search showing 20 notes answered 93.3%; showing the newest 40 answered 20.2%.</p>
+ <p class="meta">First seen in <a href="../lessons/63-memory/#why">Lesson 63 · 1 A model forgets everything between runs</a></p>
+ <div class="rel"><a class="chip" href="#episodic-memory">Episodic memory</a> <a class="chip" href="#bm25">BM25</a> <a class="chip" href="#compaction">Compaction</a></div>
+</article>
 <article class="term" id="alpha-beta-pruning" data-text="alpha-beta pruning alpha-beta search minimax that skips branches which cannot change the decision, by tracking the best score each side is already sure of (α for max, β for min). it returns the same move as minimax. tic-tac-toe solved after visiting 18,297 positions instead of 549,946.">
  <h2><a href="#alpha-beta-pruning">Alpha-beta pruning</a></h2>
  <p class="also">Also called: alpha-beta search</p>
@@ -175,6 +199,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> How far apart two directions are: 0° same way, 90° unrelated, 180° opposite. The rope angle when pulling a trolley; the sun's angle on a panel.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · 7 The angle</a></p>
  <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
+</article>
+<article class="term" id="approval-gate" data-text="approval gate human in the loop, confirmation a check in the program that stops any tool call that changes the world until a person says yes. a planted search result made the model set a drone&#x27;s tilt to 90°; with the gate the person said no and it stayed 35°.">
+ <h2><a href="#approval-gate">Approval gate</a></h2>
+ <p class="also">Also called: human in the loop, confirmation</p>
+ <p>A check in the program that stops any tool call that changes the world until a person says yes.</p>
+ <p class="phys"><b>What it means in the real world:</b> A planted search result made the model set a drone's tilt to 90°; with the gate the person said no and it stayed 35°.</p>
+ <p class="meta">First seen in <a href="../lessons/61-tool-use/#approval">Lesson 61 · 6 A person approves what changes the world</a></p>
+ <div class="rel"><a class="chip" href="#prompt-injection">Prompt injection</a> <a class="chip" href="#sandbox">Sandbox</a></div>
 </article>
 <article class="term" id="approximate-nearest-neighbour" data-text="approximate nearest-neighbour search ann search finding vectors close to a query quickly, accepting that a few of the truly nearest may be missed; judged by recall against exact search. ivf opening one district out of 141 missed about one true neighbour in six.">
  <h2><a href="#approximate-nearest-neighbour">Approximate nearest-neighbour search</a></h2>
@@ -479,6 +511,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The course graph splits into 10 communities, such as search, speech, PID control and diffusion.</p>
  <p class="meta">First seen in <a href="../lessons/59-knowledge-graphs/#comm">Lesson 59 · 3 Natural groups</a></p>
  <div class="rel"><a class="chip" href="#knowledge-graph">Knowledge graph</a> <a class="chip" href="#graphrag">GraphRAG</a></div>
+</article>
+<article class="term" id="compaction" data-text="compaction context compression, summarising history shortening an agent&#x27;s conversation during a run by removing or summarising what has already been used, while keeping the instructions, the task and what was learned. keeping the model&#x27;s short notes and dropping used search results cut words read from 4,302 to 2,664 a task with no answers lost; cutting results to 30 words lost 31 of 52.">
+ <h2><a href="#compaction">Compaction</a></h2>
+ <p class="also">Also called: context compression, summarising history</p>
+ <p>Shortening an agent's conversation during a run by removing or summarising what has already been used, while keeping the instructions, the task and what was learned.</p>
+ <p class="phys"><b>What it means in the real world:</b> Keeping the model's short notes and dropping used search results cut words read from 4,302 to 2,664 a task with no answers lost; cutting results to 30 words lost 31 of 52.</p>
+ <p class="meta">First seen in <a href="../lessons/62-agent-harness/#compaction">Lesson 62 · 3 Keep the conversation short</a></p>
+ <div class="rel"><a class="chip" href="#agent-harness">Agent harness</a> <a class="chip" href="#kv-cache">Key-value cache</a></div>
 </article>
 <article class="term" id="companion-computer" data-text="companion computer mission computer, onboard computer a second, more powerful computer on a robot that runs slower, heavier work such as vision, mapping, planning and ai, and talks to the flight controller. a raspberry pi or jetson class board running ros 2 beside the flight controller.">
  <h2><a href="#companion-computer">Companion computer</a></h2>
@@ -863,6 +903,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The windy field is the environment: it moves the drone, sometimes sideways, and scores each move.</p>
  <p class="meta">First seen in <a href="../lessons/39-mdp/#why">Lesson 39 · 1 From predicting to acting</a></p>
  <div class="rel"><a class="chip" href="#agent">Agent</a> <a class="chip" href="#state">State</a></div>
+</article>
+<article class="term" id="episodic-memory" data-text="episodic memory event log, experience memory an agent&#x27;s record of what happened, one dated note per event, as opposed to semantic memory, its current facts about the world. “moved the spare pack of d4 to cabinet a” on day 17 is an event; “d4 spare battery: cabinet a” is the fact it leaves.">
+ <h2><a href="#episodic-memory">Episodic memory</a></h2>
+ <p class="also">Also called: event log, experience memory</p>
+ <p>An agent's record of what happened, one dated note per event, as opposed to semantic memory, its current facts about the world.</p>
+ <p class="phys"><b>What it means in the real world:</b> “Moved the spare pack of d4 to cabinet A” on day 17 is an event; “d4 spare battery: cabinet A” is the fact it leaves.</p>
+ <p class="meta">First seen in <a href="../lessons/63-memory/#why">Lesson 63 · 1 A model forgets everything between runs</a></p>
+ <div class="rel"><a class="chip" href="#agent-memory">Agent memory</a></div>
 </article>
 <article class="term" id="epoch" data-text="epoch pass one full pass through all the training examples, usually made of many mini-batch steps. reading every page of the textbook once.">
  <h2><a href="#epoch">Epoch</a></h2>
@@ -1368,6 +1416,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#ik">Lesson 45 · 6 Inverse kinematics</a></p>
  <div class="rel"><a class="chip" href="#inverse-kinematics">Inverse kinematics</a> <a class="chip" href="#partial-derivative">Partial derivative</a> <a class="chip" href="#kinematic-singularity">Kinematic singularity</a></div>
 </article>
+<article class="term" id="json-schema" data-text="json schema input schema, tool schema a standard way to write down what valid json looks like (each field&#x27;s type, allowed values, ranges, which fields are required), so a program can check data against it. without a schema, 8.7% of our setting changes ended “done” with “40 m” or 400 stored; with one, none did.">
+ <h2><a href="#json-schema">JSON Schema</a></h2>
+ <p class="also">Also called: input schema, tool schema</p>
+ <p>A standard way to write down what valid JSON looks like (each field's type, allowed values, ranges, which fields are required), so a program can check data against it.</p>
+ <p class="phys"><b>What it means in the real world:</b> Without a schema, 8.7% of our setting changes ended “done” with “40 m” or 400 stored; with one, none did.</p>
+ <p class="meta">First seen in <a href="../lessons/61-tool-use/#schema">Lesson 61 · 2 A schema says what each argument must be</a></p>
+ <div class="rel"><a class="chip" href="#tool-call">Tool call</a> <a class="chip" href="#constrained-decoding">Constrained decoding</a></div>
+</article>
 <article class="term" id="k-means" data-text="k-means lloyd’s algorithm clustering by repeating two steps: assign each point to its nearest centre, then move each centre to the average of its points. three centres settling on the pump’s idle, normal and overloaded modes.">
  <h2><a href="#k-means">k-means</a></h2>
  <p class="also">Also called: Lloyd’s algorithm</p>
@@ -1447,6 +1503,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The course’s glossary terms and their links form a graph of 322 nodes that Lesson 59 searches.</p>
  <p class="meta">First seen in <a href="../lessons/57-ontologies/#triples">Lesson 57 · 2 Everything is a triple</a></p>
  <div class="rel"><a class="chip" href="#ontology">Ontology</a> <a class="chip" href="#triple">Triple</a></div>
+</article>
+<article class="term" id="knowledge-refinement" data-text="knowledge refinement decompose-then-recompose, context filtering cutting retrieved passages into short strips, keeping the best-scoring ones and joining them in order, so the model reads less. the best 12 sentences kept 46 of 60 answers in 261 words; the whole top three kept 52 in 576.">
+ <h2><a href="#knowledge-refinement">Knowledge refinement</a></h2>
+ <p class="also">Also called: decompose-then-recompose, context filtering</p>
+ <p>Cutting retrieved passages into short strips, keeping the best-scoring ones and joining them in order, so the model reads less.</p>
+ <p class="phys"><b>What it means in the real world:</b> The best 12 sentences kept 46 of 60 answers in 261 words; the whole top three kept 52 in 576.</p>
+ <p class="meta">First seen in <a href="../lessons/65-reflection/#refine">Lesson 65 · 5 Keep the sentences that matter</a></p>
+ <div class="rel"><a class="chip" href="#retrieval-evaluator">Retrieval evaluator</a> <a class="chip" href="#chunking">Chunking</a></div>
 </article>
 <article class="term" id="label-smoothing" data-text="label smoothing smoothed targets training against a target that puts most of the probability on the right answer and spreads a little over all the others, which keeps a model from becoming overconfident. with smoothing 0.1 the right word gets 0.9 and the rest share 0.1; attention is all you need used it.">
  <h2><a href="#label-smoothing">Label smoothing</a></h2>
@@ -1920,6 +1984,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/03-derivatives/#partial">Lesson 3 · 5 Many inputs</a></p>
  <div class="rel"><a class="chip" href="#derivative">Derivative</a> <a class="chip" href="#gradient">Gradient</a></div>
 </article>
+<article class="term" id="pass-at-k" data-text="pass@k pass at k the chance that at least one of k runs of a task is right, averaged over tasks; estimated from n runs with c right as 1 − c(n−c, k) / c(n, k). it measures whether an agent can do a task. every workshop agent reached about 97% at k = 8, however unreliable.">
+ <h2><a href="#pass-at-k">pass@k</a></h2>
+ <p class="also">Also called: pass at k</p>
+ <p>The chance that at least one of k runs of a task is right, averaged over tasks; estimated from n runs with c right as 1 − C(n−c, k) / C(n, k). It measures whether an agent can do a task.</p>
+ <p class="phys"><b>What it means in the real world:</b> Every workshop agent reached about 97% at k = 8, however unreliable.</p>
+ <p class="meta">First seen in <a href="../lessons/66-agent-evaluation/#passk">Lesson 66 · 2 Right once, or right every time?</a></p>
+ <div class="rel"><a class="chip" href="#pass-hat-k">pass^k</a></div>
+</article>
+<article class="term" id="pass-hat-k" data-text="pass^k pass hat k, reliability over k trials the chance that all k runs of a task are right, averaged over tasks; estimated from n runs with c right as c(c, k) / c(n, k). it measures whether an agent can be relied on. at k = 8 the workshop agents scored 53.2%, 41.1% and 30.2%; τ-bench reports gpt-4o-based agents below 25% in retail.">
+ <h2><a href="#pass-hat-k">pass^k</a></h2>
+ <p class="also">Also called: pass hat k, reliability over k trials</p>
+ <p>The chance that all k runs of a task are right, averaged over tasks; estimated from n runs with c right as C(c, k) / C(n, k). It measures whether an agent can be relied on.</p>
+ <p class="phys"><b>What it means in the real world:</b> At k = 8 the workshop agents scored 53.2%, 41.1% and 30.2%; τ-bench reports gpt-4o-based agents below 25% in retail.</p>
+ <p class="meta">First seen in <a href="../lessons/66-agent-evaluation/#passk">Lesson 66 · 2 Right once, or right every time?</a></p>
+ <div class="rel"><a class="chip" href="#pass-at-k">pass@k</a></div>
+</article>
 <article class="term" id="patch-embedding" data-text="patch embedding patchify, patch projection cutting a picture into square patches, flattening each one, and turning it into a vector of the model’s width with one shared linear projection. a 224 × 224 picture in 16 × 16 patches gives 196 patch tokens.">
  <h2><a href="#patch-embedding">Patch embedding</a></h2>
  <p class="also">Also called: patchify, patch projection</p>
@@ -1959,6 +2039,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Gains 10, 6 and 6 lift the 1.2 kg drone to 2 m with 1.7% overshoot in 2.4 s.</p>
  <p class="meta">First seen in <a href="../lessons/46-pid/#pid">Lesson 46 · 3 I remembers, D looks ahead</a></p>
  <div class="rel"><a class="chip" href="#feedback-loop">Feedback loop</a> <a class="chip" href="#integral-windup">Integral windup</a> <a class="chip" href="#steady-state-error">Steady-state error</a></div>
+</article>
+<article class="term" id="plan-and-execute" data-text="plan-and-execute plan first, planner–executor an agent pattern in which one model call writes every step, a program checks and runs them without further model calls, one call answers, and the planner is called again only when a step fails or depends on results. on the same tasks: 2.60 model calls and 554 words a task, 92.9% right, falling below react once blind steps slip about 1.2 times as often.">
+ <h2><a href="#plan-and-execute">Plan-and-execute</a></h2>
+ <p class="also">Also called: plan first, planner–executor</p>
+ <p>An agent pattern in which one model call writes every step, a program checks and runs them without further model calls, one call answers, and the planner is called again only when a step fails or depends on results.</p>
+ <p class="phys"><b>What it means in the real world:</b> On the same tasks: 2.60 model calls and 554 words a task, 92.9% right, falling below ReAct once blind steps slip about 1.2 times as often.</p>
+ <p class="meta">First seen in <a href="../lessons/64-planning/#why">Lesson 64 · 1 Decide as you go, or plan first</a></p>
+ <div class="rel"><a class="chip" href="#react">ReAct</a> <a class="chip" href="#classical-planning">Classical planning</a></div>
 </article>
 <article class="term" id="policy" data-text="policy π, strategy, controller a rule that gives the action to take in each state (or a chance for each action). in calm air the best policy flies through the gap; in wind slip 0.2 it goes round the edge.">
  <h2><a href="#policy">Policy</a></h2>
@@ -2200,6 +2288,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/48-motion-planning/#rrt">Lesson 48 · 4 Sampling</a></p>
  <div class="rel"><a class="chip" href="#motion-planning">Motion planning</a> <a class="chip" href="#configuration-space">Configuration space</a></div>
 </article>
+<article class="term" id="react" data-text="react reason and act an agent pattern in which the model writes a short thought, then one action, reads the result, and repeats, so each step is chosen with everything seen so far (yao and others, 2022). on 32 workshop tasks react made 4.64 model calls and read 995 words a task, 90.1% right at a slip rate of 0.10.">
+ <h2><a href="#react">ReAct</a></h2>
+ <p class="also">Also called: reason and act</p>
+ <p>An agent pattern in which the model writes a short thought, then one action, reads the result, and repeats, so each step is chosen with everything seen so far (Yao and others, 2022).</p>
+ <p class="phys"><b>What it means in the real world:</b> On 32 workshop tasks ReAct made 4.64 model calls and read 995 words a task, 90.1% right at a slip rate of 0.10.</p>
+ <p class="meta">First seen in <a href="../lessons/64-planning/#why">Lesson 64 · 1 Decide as you go, or plan first</a></p>
+ <div class="rel"><a class="chip" href="#agent-loop">Agent loop</a> <a class="chip" href="#plan-and-execute">Plan-and-execute</a></div>
+</article>
 <article class="term" id="reasoning-model" data-text="reasoning model thinking model, chain of thought a language model that writes out intermediate working before its final answer, usually trained with reinforcement learning on tasks whose answers a program can check. a 103,438-weight model got 23% of unseen multiplications right answering directly, and 100% once it wrote its working.">
  <h2><a href="#reasoning-model">Reasoning model</a></h2>
  <p class="also">Also called: thinking model, chain of thought</p>
@@ -2239,6 +2335,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A one-number RNN with weight 0.5 remembers an input as 0.762, then 0.363, then 0.180.</p>
  <p class="meta">First seen in <a href="../lessons/27-rnn-lstm/#rnn">Lesson 27 · 2 The RNN</a></p>
  <div class="rel"><a class="chip" href="#hidden-state">Hidden state</a> <a class="chip" href="#lstm">LSTM</a> <a class="chip" href="#backpropagation-through-time">Backpropagation through time</a></div>
+</article>
+<article class="term" id="reflection" data-text="reflection self-critique, self-check an agent checking its own work before it is used, such as whether an answer is backed by the tool results or whether what search returned is useful. a check that the answer is one of the tool results raised the workshop agent from 83.0% to 97.0% right at a slip rate of 0.20.">
+ <h2><a href="#reflection">Reflection</a></h2>
+ <p class="also">Also called: self-critique, self-check</p>
+ <p>An agent checking its own work before it is used, such as whether an answer is backed by the tool results or whether what search returned is useful.</p>
+ <p class="phys"><b>What it means in the real world:</b> A check that the answer is one of the tool results raised the workshop agent from 83.0% to 97.0% right at a slip rate of 0.20.</p>
+ <p class="meta">First seen in <a href="../lessons/65-reflection/#why">Lesson 65 · 1 A second look</a></p>
+ <div class="rel"><a class="chip" href="#retrieval-evaluator">Retrieval evaluator</a> <a class="chip" href="#agent-loop">Agent loop</a></div>
 </article>
 <article class="term" id="regularisation" data-text="regularisation regularization, weight penalty, ridge, l2 adding a cost for large weights to the loss, λ × σ w², so the model stays smoother and overfits less. charging a fee for every sharp bend in the curve: only bends that really pay off survive.">
  <h2><a href="#regularisation">Regularisation</a></h2>
@@ -2303,6 +2407,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Where your motorbike really goes when the engine pushes forward and a crosswind pushes sideways: 40 km/h forward and 30 km/h sideways give 50 km/h.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#arrows">Lesson 1 · 2 Everyday arrows</a></p>
  <div class="rel"><a class="chip" href="#vector-addition">Vector addition</a> <a class="chip" href="#vector">Vector</a></div>
+</article>
+<article class="term" id="retrieval-evaluator" data-text="retrieval evaluator relevance grader, crag evaluator a model or rule that scores how useful each retrieved passage is for a question, so the system can use, discard or add to what search found. crag&#x27;s 0.77-billion-parameter evaluator judged 84.3% right on popqa; ours, built from the same word evidence as bm25, could barely tell when search had failed.">
+ <h2><a href="#retrieval-evaluator">Retrieval evaluator</a></h2>
+ <p class="also">Also called: relevance grader, CRAG evaluator</p>
+ <p>A model or rule that scores how useful each retrieved passage is for a question, so the system can use, discard or add to what search found.</p>
+ <p class="phys"><b>What it means in the real world:</b> CRAG's 0.77-billion-parameter evaluator judged 84.3% right on PopQA; ours, built from the same word evidence as BM25, could barely tell when search had failed.</p>
+ <p class="meta">First seen in <a href="../lessons/65-reflection/#grade">Lesson 65 · 3 Did search find anything useful?</a></p>
+ <div class="rel"><a class="chip" href="#reflection">Reflection</a> <a class="chip" href="#bm25">BM25</a> <a class="chip" href="#reranking">Reranking</a></div>
 </article>
 <article class="term" id="return" data-text="return discounted return, g the sum of the rewards from now on, each later one multiplied by one more factor of the discount. the calm flight, five moves at −1 then +10, has a return of 1.81 with discount 0.9.">
  <h2><a href="#return">Return</a></h2>
@@ -2391,6 +2503,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Simulating 100,000 flights and counting how many with a dropped feed had a low battery: about 34%.</p>
  <p class="meta">First seen in <a href="../lessons/12-bayesian-networks/#learn">Lesson 12 · 7 Where numbers come from</a></p>
  <div class="rel"><a class="chip" href="#inference">Inference</a> <a class="chip" href="#probability">Probability</a></div>
+</article>
+<article class="term" id="sandbox" data-text="sandbox containment, isolation a restricted place to run code, such as a separate process with a time limit, no network and no access to secrets, so that the code can only do its one job. eval ran all six harmful inputs; a parse-tree calculator in its own process with a 3-second limit refused them all.">
+ <h2><a href="#sandbox">Sandbox</a></h2>
+ <p class="also">Also called: containment, isolation</p>
+ <p>A restricted place to run code, such as a separate process with a time limit, no network and no access to secrets, so that the code can only do its one job.</p>
+ <p class="phys"><b>What it means in the real world:</b> eval ran all six harmful inputs; a parse-tree calculator in its own process with a 3-second limit refused them all.</p>
+ <p class="meta">First seen in <a href="../lessons/61-tool-use/#sandbox">Lesson 61 · 4 A tool that runs code must not run your code</a></p>
+ <div class="rel"><a class="chip" href="#tool-call">Tool call</a> <a class="chip" href="#approval-gate">Approval gate</a></div>
 </article>
 <article class="term" id="scalar" data-text="scalar plain number, quantity a single number that says only how much, with no direction. 5 kg of flour, 30 °c, 12 volts. one number tells the whole story; compare a vector, which also needs a direction.">
  <h2><a href="#scalar">Scalar</a></h2>
@@ -2512,6 +2632,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/50-learned-control/#why">Lesson 50 · 1 Can a controller be learned?</a></p>
  <div class="rel"><a class="chip" href="#domain-randomisation">Domain randomisation</a> <a class="chip" href="#software-in-the-loop">Software in the loop</a></div>
 </article>
+<article class="term" id="skill" data-text="skill loadable instructions a named set of instructions with a one-line description; the agent&#x27;s prompt lists only the descriptions, and the full text is loaded by a tool call when a task needs it. four skills are 348 words in full but 35 as a list; loading on demand read 1,534 words a task against 1,988.">
+ <h2><a href="#skill">Skill</a></h2>
+ <p class="also">Also called: loadable instructions</p>
+ <p>A named set of instructions with a one-line description; the agent's prompt lists only the descriptions, and the full text is loaded by a tool call when a task needs it.</p>
+ <p class="phys"><b>What it means in the real world:</b> Four skills are 348 words in full but 35 as a list; loading on demand read 1,534 words a task against 1,988.</p>
+ <p class="meta">First seen in <a href="../lessons/62-agent-harness/#skills">Lesson 62 · 4 Instructions loaded only when needed</a></p>
+ <div class="rel"><a class="chip" href="#agent-harness">Agent harness</a></div>
+</article>
 <article class="term" id="skip-connection" data-text="skip connection shortcut, residual connection (when added rather than joined) a path that carries a layer’s output past later layers to be joined or added further on. in a u-net it brings full-detail encoder maps to the decoder; in residual networks and transformers it adds a layer’s input to its output. skips lifted the u-net’s accuracy on boundary pixels from 86.0% to 91.5%.">
  <h2><a href="#skip-connection">Skip connection</a></h2>
  <p class="also">Also called: shortcut, residual connection (when added rather than joined)</p>
@@ -2575,6 +2703,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> P alone with gain 7 lets the drone settle 1.68 m short of 2 m (11.77 N ÷ 7); higher gains never settle.</p>
  <p class="meta">First seen in <a href="../lessons/46-pid/#p">Lesson 46 · 2 P: push in proportion</a></p>
  <div class="rel"><a class="chip" href="#pid-controller">PID controller</a></div>
+</article>
+<article class="term" id="step-budget" data-text="step budget iteration limit, max steps the most steps an agent loop may take before it is stopped, so it always ends and its cost is bounded. with a stuck model, 12 steps gave 88% right at 1,564 words read; 50 steps gave 97% but one run read 750,575 words.">
+ <h2><a href="#step-budget">Step budget</a></h2>
+ <p class="also">Also called: iteration limit, max steps</p>
+ <p>The most steps an agent loop may take before it is stopped, so it always ends and its cost is bounded.</p>
+ <p class="phys"><b>What it means in the real world:</b> With a stuck model, 12 steps gave 88% right at 1,564 words read; 50 steps gave 97% but one run read 750,575 words.</p>
+ <p class="meta">First seen in <a href="../lessons/60-agent-loop/#budget">Lesson 60 · 5 What stops it</a></p>
+ <div class="rel"><a class="chip" href="#agent-loop">Agent loop</a></div>
 </article>
 <article class="term" id="strips" data-text="strips precondition–add–delete actions a way of writing actions by their preconditions (facts that must be true), add list (facts made true) and delete list (facts made false). named after the 1971 stanford research institute problem solver. “pick med at depot” needs the drone at the depot, the med there and an empty hook; it adds “holding med” and removes the other two.">
  <h2><a href="#strips">STRIPS</a></h2>
@@ -2703,6 +2839,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> PX4’s data appears on topics such as /fmu/out/sensor_combined.</p>
  <p class="meta">First seen in <a href="../lessons/49-ros2-px4-sim/#ros">Lesson 49 · 2 ROS 2</a></p>
  <div class="rel"><a class="chip" href="#ros-node">Node (ROS 2)</a> <a class="chip" href="#quality-of-service">Quality of service</a></div>
+</article>
+<article class="term" id="agent-trace" data-text="trace agent log, run record the record of one agent run: every model reply, tool call, argument, result and error, with times, kept as one line of json a step so failures can be explained afterwards. about 460 bytes a run here; reading only the traces sorted 75 failures into 58 early guesses and 17 unanswerable questions.">
+ <h2><a href="#agent-trace">Trace</a></h2>
+ <p class="also">Also called: agent log, run record</p>
+ <p>The record of one agent run: every model reply, tool call, argument, result and error, with times, kept as one line of JSON a step so failures can be explained afterwards.</p>
+ <p class="phys"><b>What it means in the real world:</b> About 460 bytes a run here; reading only the traces sorted 75 failures into 58 early guesses and 17 unanswerable questions.</p>
+ <p class="meta">First seen in <a href="../lessons/66-agent-evaluation/#trace">Lesson 66 · 5 Traces</a></p>
+ <div class="rel"><a class="chip" href="#agent-loop">Agent loop</a> <a class="chip" href="#trajectory">Trajectory</a></div>
 </article>
 <article class="term" id="training-loop" data-text="training loop train loop the repeated cycle that trains a network: for each mini-batch, forward pass, loss, clear old slopes, backward pass, optimiser step; usually with a validation check after each epoch. five lines run 1,020 times turn a digit reader that guesses at random into one that is right 97% of the time.">
  <h2><a href="#training-loop">Training loop</a></h2>

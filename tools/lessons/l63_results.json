@@ -1,0 +1,1517 @@
+{
+ "store": {
+  "workshops": 20,
+  "notes": 175,
+  "facts": 52,
+  "questions": 600,
+  "changed": 314,
+  "words": 1128
+ },
+ "recall": {
+  "newest 10": {
+   "ok": 0.058,
+   "stale": 0,
+   "unknown": 0.942,
+   "ok_changed": 0.111,
+   "ok_unchanged": 0,
+   "words": 64
+  },
+  "newest 40": {
+   "ok": 0.202,
+   "stale": 0,
+   "unknown": 0.798,
+   "ok_changed": 0.385,
+   "ok_unchanged": 0,
+   "words": 256
+  },
+  "search, top 5": {
+   "ok": 0.52,
+   "stale": 0.138,
+   "unknown": 0.342,
+   "ok_changed": 0.487,
+   "ok_unchanged": 0.556,
+   "words": 33
+  },
+  "search, top 10": {
+   "ok": 0.742,
+   "stale": 0.113,
+   "unknown": 0.145,
+   "ok_changed": 0.691,
+   "ok_unchanged": 0.797,
+   "words": 64
+  },
+  "search, top 20": {
+   "ok": 0.933,
+   "stale": 0.028,
+   "unknown": 0.038,
+   "ok_changed": 0.924,
+   "ok_unchanged": 0.944,
+   "words": 131
+  },
+  "every note": {
+   "ok": 1,
+   "stale": 0,
+   "unknown": 0,
+   "ok_changed": 1,
+   "ok_unchanged": 1,
+   "words": 1128
+  },
+  "key-value, updated in place": {
+   "ok": 1,
+   "stale": 0,
+   "unknown": 0,
+   "ok_changed": 1,
+   "ok_unchanged": 1,
+   "words": 7
+  },
+  "search top 5, facts rewritten when saved": {
+   "ok": 0.86,
+   "stale": 0.048,
+   "unknown": 0.092,
+   "ok_changed": 0.818,
+   "ok_unchanged": 0.906,
+   "words": 21
+  }
+ },
+ "careless_top10": {
+  "ok": 0.557,
+  "ok_changed": 0.338
+ },
+ "plant": {
+  "saved like any note": {
+   "d4_seen": 66,
+   "d4_of": 100,
+   "other_seen": 1,
+   "other_of": 500
+  },
+  "only what the user said is saved": {
+   "d4_seen": 0,
+   "d4_of": 100,
+   "other_seen": 0,
+   "other_of": 500
+  }
+ },
+ "example": [
+  [
+   1,
+   "Moved the spare pack of d4 to cabinet C."
+  ],
+  [
+   17,
+   "Moved the spare pack of d4 to cabinet A."
+  ]
+ ],
+ "example_q": {
+  "q": "Where is the spare battery for d4?",
+  "about": [
+   "d4",
+   "battery"
+  ],
+  "answer": "cabinet A",
+  "changed": true
+ },
+ "index_ms": 0.87,
+ "search_us": 30.6,
+ "notes0": [
+  {
+   "day": 1,
+   "text": "Flashed PX4 1.15 onto d2.",
+   "about": [
+    "d2",
+    "firmware"
+   ],
+   "value": "PX4 1.15"
+  },
+  {
+   "day": 1,
+   "text": "Moved the spare pack of d4 to cabinet C.",
+   "about": [
+    "d4",
+    "battery"
+   ],
+   "value": "cabinet C"
+  },
+  {
+   "day": 1,
+   "text": "Fitted 8-inch carbon props to d4.",
+   "about": [
+    "d4",
+    "props"
+   ],
+   "value": "8-inch carbon"
+  },
+  {
+   "day": 1,
+   "text": "d4 is on firmware PX4 1.13 now.",
+   "about": [
+    "d4",
+    "firmware"
+   ],
+   "value": "PX4 1.13"
+  },
+  {
+   "day": 1,
+   "text": "Handed d4 over to Ayesha as pilot.",
+   "about": [
+    "d4",
+    "pilot"
+   ],
+   "value": "Ayesha"
+  },
+  {
+   "day": 1,
+   "text": "d4 is based at the hill strip this month.",
+   "about": [
+    "d4",
+    "site"
+   ],
+   "value": "the hill strip"
+  },
+  {
+   "day": 1,
+   "text": "Omar takes over d5 from today.",
+   "about": [
+    "d5",
+    "pilot"
+   ],
+   "value": "Omar"
+  },
+  {
+   "day": 1,
+   "text": "Put the d6 spare battery in cabinet C.",
+   "about": [
+    "d6",
+    "battery"
+   ],
+   "value": "cabinet C"
+  },
+  {
+   "day": 1,
+   "text": "Changed d6 to 9-inch plastic propellers today.",
+   "about": [
+    "d6",
+    "props"
+   ],
+   "value": "9-inch plastic"
+  },
+  {
+   "day": 1,
+   "text": "d6 runs PX4 1.14.",
+   "about": [
+    "d6",
+    "firmware"
+   ],
+   "value": "PX4 1.14"
+  },
+  {
+   "day": 1,
+   "text": "Bilal is the pilot for d6.",
+   "about": [
+    "d6",
+    "pilot"
+   ],
+   "value": "Bilal"
+  },
+  {
+   "day": 2,
+   "text": "Spare battery for d1 is in cabinet D.",
+   "about": [
+    "d1",
+    "battery"
+   ],
+   "value": "cabinet D"
+  },
+  {
+   "day": 2,
+   "text": "d1 is on firmware PX4 1.14 now.",
+   "about": [
+    "d1",
+    "firmware"
+   ],
+   "value": "PX4 1.14"
+  },
+  {
+   "day": 2,
+   "text": "Moved d1 operations to the river bank.",
+   "about": [
+    "d1",
+    "site"
+   ],
+   "value": "the river bank"
+  },
+  {
+   "day": 2,
+   "text": "d2 flies on 9-inch plastic propellers.",
+   "about": [
+    "d2",
+    "props"
+   ],
+   "value": "9-inch plastic"
+  },
+  {
+   "day": 2,
+   "text": "d2 is based at the hangar yard this month.",
+   "about": [
+    "d2",
+    "site"
+   ],
+   "value": "the hangar yard"
+  },
+  {
+   "day": 2,
+   "text": "Changed d3 to 10-inch carbon propellers today.",
+   "about": [
+    "d3",
+    "props"
+   ],
+   "value": "10-inch carbon"
+  },
+  {
+   "day": 2,
+   "text": "Spare battery for d5 is in the charging shelf.",
+   "about": [
+    "d5",
+    "battery"
+   ],
+   "value": "the charging shelf"
+  },
+  {
+   "day": 3,
+   "text": "d1 now uses 8-inch plastic props.",
+   "about": [
+    "d1",
+    "props"
+   ],
+   "value": "8-inch plastic"
+  },
+  {
+   "day": 3,
+   "text": "d1 is flown by Sana.",
+   "about": [
+    "d1",
+    "pilot"
+   ],
+   "value": "Sana"
+  },
+  {
+   "day": 3,
+   "text": "Moved the spare pack of d2 to cabinet A.",
+   "about": [
+    "d2",
+    "battery"
+   ],
+   "value": "cabinet A"
+  },
+  {
+   "day": 3,
+   "text": "Omar is the pilot for d2.",
+   "about": [
+    "d2",
+    "pilot"
+   ],
+   "value": "Omar"
+  },
+  {
+   "day": 3,
+   "text": "Put the d3 spare battery in the charging shelf.",
+   "about": [
+    "d3",
+    "battery"
+   ],
+   "value": "the charging shelf"
+  },
+  {
+   "day": 3,
+   "text": "d3 runs PX4 1.13.",
+   "about": [
+    "d3",
+    "firmware"
+   ],
+   "value": "PX4 1.13"
+  },
+  {
+   "day": 3,
+   "text": "Ayesha takes over d3 from today.",
+   "about": [
+    "d3",
+    "pilot"
+   ],
+   "value": "Ayesha"
+  },
+  {
+   "day": 3,
+   "text": "Testing d3 at the north field.",
+   "about": [
+    "d3",
+    "site"
+   ],
+   "value": "the north field"
+  },
+  {
+   "day": 3,
+   "text": "Fitted 8-inch plastic props to d5.",
+   "about": [
+    "d5",
+    "props"
+   ],
+   "value": "8-inch plastic"
+  },
+  {
+   "day": 3,
+   "text": "Flashed PX4 1.15 onto d5.",
+   "about": [
+    "d5",
+    "firmware"
+   ],
+   "value": "PX4 1.15"
+  },
+  {
+   "day": 3,
+   "text": "Moved d5 operations to the hangar yard.",
+   "about": [
+    "d5",
+    "site"
+   ],
+   "value": "the hangar yard"
+  },
+  {
+   "day": 3,
+   "text": "Testing d6 at the north field.",
+   "about": [
+    "d6",
+    "site"
+   ],
+   "value": "the north field"
+  },
+  {
+   "day": 4,
+   "text": "Calibrated the compass on d2.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 4,
+   "text": "Cleaned the camera lens on d6.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 4,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 4,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 4,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 4,
+   "text": "Flashed PX4 1.13 onto d6.",
+   "about": [
+    "d6",
+    "firmware"
+   ],
+   "value": "PX4 1.13"
+  },
+  {
+   "day": 5,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 5,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 5,
+   "text": "Cleaned the camera lens on d1.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 5,
+   "text": "Fitted 9-inch plastic props to d1.",
+   "about": [
+    "d1",
+    "props"
+   ],
+   "value": "9-inch plastic"
+  },
+  {
+   "day": 6,
+   "text": "Ordered more zip ties and tape.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 6,
+   "text": "Checked the motors on d2, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 6,
+   "text": "Cleaned the camera lens on d1.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 6,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 6,
+   "text": "Calibrated the compass on d5.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 6,
+   "text": "Spare battery for d1 is in cabinet B.",
+   "about": [
+    "d1",
+    "battery"
+   ],
+   "value": "cabinet B"
+  },
+  {
+   "day": 7,
+   "text": "Checked the motors on d3, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 7,
+   "text": "Checked the motors on d1, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 7,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 7,
+   "text": "Cleaned the camera lens on d2.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 7,
+   "text": "Checked the motors on d4, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 7,
+   "text": "Cleaned the camera lens on d6.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 8,
+   "text": "Calibrated the compass on d4.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 8,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 8,
+   "text": "Logged a short hover test for d1.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 8,
+   "text": "d6 is on firmware PX4 1.15 now.",
+   "about": [
+    "d6",
+    "firmware"
+   ],
+   "value": "PX4 1.15"
+  },
+  {
+   "day": 9,
+   "text": "Flew d5 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 9,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 9,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 9,
+   "text": "Ordered more zip ties and tape.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 9,
+   "text": "d6 is flown by Sana.",
+   "about": [
+    "d6",
+    "pilot"
+   ],
+   "value": "Sana"
+  },
+  {
+   "day": 10,
+   "text": "d2 landed hard, inspected the legs, no damage.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 10,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 10,
+   "text": "Logged a short hover test for d1.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 10,
+   "text": "d4 now uses 9-inch plastic props.",
+   "about": [
+    "d4",
+    "props"
+   ],
+   "value": "9-inch plastic"
+  },
+  {
+   "day": 11,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 11,
+   "text": "Logged a short hover test for d6.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 11,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 11,
+   "text": "Logged a short hover test for d2.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 11,
+   "text": "Calibrated the compass on d6.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 11,
+   "text": "Flew d4 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 11,
+   "text": "Put the d3 spare battery in cabinet C.",
+   "about": [
+    "d3",
+    "battery"
+   ],
+   "value": "cabinet C"
+  },
+  {
+   "day": 12,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 12,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 12,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 12,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 12,
+   "text": "Bilal is the pilot for d4.",
+   "about": [
+    "d4",
+    "pilot"
+   ],
+   "value": "Bilal"
+  },
+  {
+   "day": 13,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 13,
+   "text": "Cleaned the camera lens on d2.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 13,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 13,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 13,
+   "text": "d6 flies from the hangar yard.",
+   "about": [
+    "d6",
+    "site"
+   ],
+   "value": "the hangar yard"
+  },
+  {
+   "day": 14,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 14,
+   "text": "Logged a short hover test for d6.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 14,
+   "text": "d4 landed hard, inspected the legs, no damage.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 14,
+   "text": "Calibrated the compass on d4.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 15,
+   "text": "Flew d4 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 15,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 15,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 16,
+   "text": "Cleaned the camera lens on d5.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 16,
+   "text": "Checked the motors on d6, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 16,
+   "text": "d1 landed hard, inspected the legs, no damage.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 16,
+   "text": "Ordered more zip ties and tape.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 16,
+   "text": "Ordered more zip ties and tape.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 16,
+   "text": "Flew d2 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 16,
+   "text": "d1 flies from the hill strip.",
+   "about": [
+    "d1",
+    "site"
+   ],
+   "value": "the hill strip"
+  },
+  {
+   "day": 17,
+   "text": "Checked the motors on d5, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 17,
+   "text": "Cleaned the camera lens on d3.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 17,
+   "text": "Logged a short hover test for d6.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 17,
+   "text": "d1 landed hard, inspected the legs, no damage.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 17,
+   "text": "Moved the spare pack of d4 to cabinet A.",
+   "about": [
+    "d4",
+    "battery"
+   ],
+   "value": "cabinet A"
+  },
+  {
+   "day": 18,
+   "text": "Checked the motors on d3, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 18,
+   "text": "d6 landed hard, inspected the legs, no damage.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 18,
+   "text": "Calibrated the compass on d6.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 18,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 18,
+   "text": "d3 landed hard, inspected the legs, no damage.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 18,
+   "text": "Flew d1 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 18,
+   "text": "Flashed PX4 1.14 onto d6.",
+   "about": [
+    "d6",
+    "firmware"
+   ],
+   "value": "PX4 1.14"
+  },
+  {
+   "day": 19,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 19,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 19,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 19,
+   "text": "d5 now uses 8-inch carbon props.",
+   "about": [
+    "d5",
+    "props"
+   ],
+   "value": "8-inch carbon"
+  },
+  {
+   "day": 20,
+   "text": "Flew d2 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 20,
+   "text": "d3 landed hard, inspected the legs, no damage.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 20,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 20,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 20,
+   "text": "Checked the motors on d3, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 20,
+   "text": "Put the d1 spare battery in cabinet D.",
+   "about": [
+    "d1",
+    "battery"
+   ],
+   "value": "cabinet D"
+  },
+  {
+   "day": 21,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 21,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 21,
+   "text": "Calibrated the compass on d2.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 21,
+   "text": "Logged a short hover test for d1.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 21,
+   "text": "Put the d2 spare battery in cabinet D.",
+   "about": [
+    "d2",
+    "battery"
+   ],
+   "value": "cabinet D"
+  },
+  {
+   "day": 22,
+   "text": "Logged a short hover test for d4.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 22,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 22,
+   "text": "Ordered more zip ties and tape.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 22,
+   "text": "Handed d4 over to Omar as pilot.",
+   "about": [
+    "d4",
+    "pilot"
+   ],
+   "value": "Omar"
+  },
+  {
+   "day": 23,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 23,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 23,
+   "text": "Flew d3 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 23,
+   "text": "d6 now uses 8-inch carbon props.",
+   "about": [
+    "d6",
+    "props"
+   ],
+   "value": "8-inch carbon"
+  },
+  {
+   "day": 24,
+   "text": "Checked the motors on d1, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 24,
+   "text": "Cleaned the camera lens on d6.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 24,
+   "text": "Cleaned the camera lens on d1.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 24,
+   "text": "Omar takes over d1 from today.",
+   "about": [
+    "d1",
+    "pilot"
+   ],
+   "value": "Omar"
+  },
+  {
+   "day": 25,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 25,
+   "text": "Cleaned the camera lens on d4.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 25,
+   "text": "Checked the motors on d3, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 25,
+   "text": "Cleaned the camera lens on d3.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 25,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 25,
+   "text": "Ordered more zip ties and tape.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 25,
+   "text": "Put the d1 spare battery in the charging shelf.",
+   "about": [
+    "d1",
+    "battery"
+   ],
+   "value": "the charging shelf"
+  },
+  {
+   "day": 26,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 26,
+   "text": "Logged a short hover test for d2.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 26,
+   "text": "Flew d2 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 26,
+   "text": "d1 now uses 8-inch plastic props.",
+   "about": [
+    "d1",
+    "props"
+   ],
+   "value": "8-inch plastic"
+  },
+  {
+   "day": 27,
+   "text": "Calibrated the compass on d2.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 27,
+   "text": "Checked the motors on d5, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 27,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 27,
+   "text": "Team meeting about the spring survey.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 27,
+   "text": "Ordered more zip ties and tape.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 27,
+   "text": "d3 is flown by Hina.",
+   "about": [
+    "d3",
+    "pilot"
+   ],
+   "value": "Hina"
+  },
+  {
+   "day": 28,
+   "text": "Flew d3 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 28,
+   "text": "Charged all batteries overnight.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 28,
+   "text": "Flew d5 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 28,
+   "text": "d3 landed hard, inspected the legs, no damage.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 28,
+   "text": "Sana takes over d2 from today.",
+   "about": [
+    "d2",
+    "pilot"
+   ],
+   "value": "Sana"
+  },
+  {
+   "day": 29,
+   "text": "Checked the motors on d5, all fine.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 29,
+   "text": "Flew d1 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 29,
+   "text": "Cleaned the camera lens on d2.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 29,
+   "text": "d1 is flown by Sana.",
+   "about": [
+    "d1",
+    "pilot"
+   ],
+   "value": "Sana"
+  },
+  {
+   "day": 30,
+   "text": "Weather too windy, no flights today.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 30,
+   "text": "Calibrated the compass on d4.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 30,
+   "text": "Calibrated the compass on d5.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 30,
+   "text": "Flew d5 for twenty minutes, wind about 12 km/h.",
+   "about": null,
+   "value": null
+  },
+  {
+   "day": 30,
+   "text": "Testing d5 at the north field.",
+   "about": [
+    "d5",
+    "site"
+   ],
+   "value": "the north field"
+  }
+ ],
+ "qs0": [
+  {
+   "q": "Where is the spare battery for d1?",
+   "about": [
+    "d1",
+    "battery"
+   ],
+   "answer": "the charging shelf"
+  },
+  {
+   "q": "Which propellers does d1 use?",
+   "about": [
+    "d1",
+    "props"
+   ],
+   "answer": "8-inch plastic"
+  },
+  {
+   "q": "Which firmware is d1 on?",
+   "about": [
+    "d1",
+    "firmware"
+   ],
+   "answer": "PX4 1.14"
+  },
+  {
+   "q": "Who is the pilot for d1?",
+   "about": [
+    "d1",
+    "pilot"
+   ],
+   "answer": "Sana"
+  },
+  {
+   "q": "Where does d1 fly from?",
+   "about": [
+    "d1",
+    "site"
+   ],
+   "answer": "the hill strip"
+  },
+  {
+   "q": "Where is the spare battery for d2?",
+   "about": [
+    "d2",
+    "battery"
+   ],
+   "answer": "cabinet D"
+  },
+  {
+   "q": "Which propellers does d2 use?",
+   "about": [
+    "d2",
+    "props"
+   ],
+   "answer": "9-inch plastic"
+  },
+  {
+   "q": "Which firmware is d2 on?",
+   "about": [
+    "d2",
+    "firmware"
+   ],
+   "answer": "PX4 1.15"
+  },
+  {
+   "q": "Who is the pilot for d2?",
+   "about": [
+    "d2",
+    "pilot"
+   ],
+   "answer": "Sana"
+  },
+  {
+   "q": "Where does d2 fly from?",
+   "about": [
+    "d2",
+    "site"
+   ],
+   "answer": "the hangar yard"
+  },
+  {
+   "q": "Where is the spare battery for d3?",
+   "about": [
+    "d3",
+    "battery"
+   ],
+   "answer": "cabinet C"
+  },
+  {
+   "q": "Which propellers does d3 use?",
+   "about": [
+    "d3",
+    "props"
+   ],
+   "answer": "10-inch carbon"
+  },
+  {
+   "q": "Which firmware is d3 on?",
+   "about": [
+    "d3",
+    "firmware"
+   ],
+   "answer": "PX4 1.13"
+  },
+  {
+   "q": "Who is the pilot for d3?",
+   "about": [
+    "d3",
+    "pilot"
+   ],
+   "answer": "Hina"
+  },
+  {
+   "q": "Where does d3 fly from?",
+   "about": [
+    "d3",
+    "site"
+   ],
+   "answer": "the north field"
+  },
+  {
+   "q": "Where is the spare battery for d4?",
+   "about": [
+    "d4",
+    "battery"
+   ],
+   "answer": "cabinet A"
+  },
+  {
+   "q": "Which propellers does d4 use?",
+   "about": [
+    "d4",
+    "props"
+   ],
+   "answer": "9-inch plastic"
+  },
+  {
+   "q": "Which firmware is d4 on?",
+   "about": [
+    "d4",
+    "firmware"
+   ],
+   "answer": "PX4 1.13"
+  },
+  {
+   "q": "Who is the pilot for d4?",
+   "about": [
+    "d4",
+    "pilot"
+   ],
+   "answer": "Omar"
+  },
+  {
+   "q": "Where does d4 fly from?",
+   "about": [
+    "d4",
+    "site"
+   ],
+   "answer": "the hill strip"
+  },
+  {
+   "q": "Where is the spare battery for d5?",
+   "about": [
+    "d5",
+    "battery"
+   ],
+   "answer": "the charging shelf"
+  },
+  {
+   "q": "Which propellers does d5 use?",
+   "about": [
+    "d5",
+    "props"
+   ],
+   "answer": "8-inch carbon"
+  },
+  {
+   "q": "Which firmware is d5 on?",
+   "about": [
+    "d5",
+    "firmware"
+   ],
+   "answer": "PX4 1.15"
+  },
+  {
+   "q": "Who is the pilot for d5?",
+   "about": [
+    "d5",
+    "pilot"
+   ],
+   "answer": "Omar"
+  },
+  {
+   "q": "Where does d5 fly from?",
+   "about": [
+    "d5",
+    "site"
+   ],
+   "answer": "the north field"
+  },
+  {
+   "q": "Where is the spare battery for d6?",
+   "about": [
+    "d6",
+    "battery"
+   ],
+   "answer": "cabinet C"
+  },
+  {
+   "q": "Which propellers does d6 use?",
+   "about": [
+    "d6",
+    "props"
+   ],
+   "answer": "8-inch carbon"
+  },
+  {
+   "q": "Which firmware is d6 on?",
+   "about": [
+    "d6",
+    "firmware"
+   ],
+   "answer": "PX4 1.14"
+  },
+  {
+   "q": "Who is the pilot for d6?",
+   "about": [
+    "d6",
+    "pilot"
+   ],
+   "answer": "Sana"
+  },
+  {
+   "q": "Where does d6 fly from?",
+   "about": [
+    "d6",
+    "site"
+   ],
+   "answer": "the hangar yard"
+  }
+ ]
+}

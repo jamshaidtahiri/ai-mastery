@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 65 · Reflection · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=24">
+<link rel="stylesheet" href="../../assets/lesson.css?v=24">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="../../assets/site.js?v=24"></script>
+</head>
+<body data-lesson="65-reflection" data-title="Lesson 65 · Reflection">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-65-reflection.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-10">Stage 10 · Single agents: loops, tools and memory</a></li><li aria-current="page">Lesson 65</li></ol>
+  <h1>Reflection, Self-RAG and CRAG</h1>
+  <p class="lede">An agent can check its own work before it is used: is the answer supported by the tool results, did search find anything useful? You will build both checks without a language model, measure where each helps, and meet the two papers that made the ideas concrete.</p>
+  <p class="lmeta">Stage 10 · Lesson 65 · about 50 minutes · needs Lessons 54 and 64</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-65-reflection.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">10 sections</span></div><ol>
+<li data-secs="why check"><span class="rt-n">1</span><div><a href="#why">Check</a><small>Sections 1–2 · a second look, is the answer supported</small><span class="rt-c"></span></div></li><li data-secs="grade actions refine selfrag"><span class="rt-n">2</span><div><a href="#grade">Grade and refine</a><small>Sections 3–6 · grading search, three actions, refinement, Self-RAG</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 7–10, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="65" data-stage="10" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 A second look</a></li><li><a href="#check">2 Check the answer</a></li><li><a href="#grade">3 Grade the search</a></li><li><a href="#actions">4 Three actions</a></li><li><a href="#refine">5 Refine</a></li><li><a href="#selfrag">6 Self-RAG</a></li><li><a href="#lab">7 Actions lab</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#security">9 Security corner</a></li><li><a href="#meaning">10 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · A second look before trusting the work</h2>
+
+  <p><a href="../../glossary/#reflection">Reflection</a> is an agent checking its own work before it is used: is this answer backed by what the tools returned? Did search actually find something useful? A pilot’s walk-round before take-off is reflection. It takes minutes, it finds little most days, and it is worth it for the days it does.</p>
+  <p>Two 2023–24 papers made this idea concrete for search-backed answers. <b>Self-RAG</b> (<a href="https://arxiv.org/abs/2310.11511">Asai and others</a>) trains the model to write small judgement words, such as whether a passage is relevant and whether its answer is supported. <b>CRAG</b> (<a href="https://arxiv.org/abs/2401.15884">Yan and others</a>) adds a separate small evaluator that grades what search returned and decides what to do next. This lesson builds both ideas without a language model and measures where each helps. The <a href="../../papers/self-rag/">Self-RAG</a> and <a href="../../papers/crag/">CRAG</a> walk-throughs go through the papers.</p>
+
+ </div>
+</section>
+<section class="band" id="check">
+ <div class="wrap">
+  <h2>2 · Is the answer supported?</h2>
+
+  <p>Lesson 60 found the one slip no error message catches: an early guess. The loop asks nothing about an answer, so “about 100” ends the run. Self-RAG’s question “is this output supported?” can be asked by the program instead of the model. Before accepting an answer, check that it is one of the tool results, or a drone the task named whose log was read. If not, send it back: “Your answer is not supported by any tool result.” All 38 workshop tasks, 100 runs each:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>slip rate</th><th>right, no check</th><th>right, with check</th><th>steps</th><th>words read</th></tr></thead><tbody>
+   <tr><td>0.10</td><td class="num">89.9%</td><td class="num">97.3%</td><td class="num">3.28 → 3.7</td><td class="num">860 → 1,099</td></tr><tr><td>0.20</td><td class="num">83.0%</td><td class="num">97.0%</td><td class="num">3.48 → 4.04</td><td class="num">920 → 1,210</td></tr>
+  </tbody></table></div>
+  <div class="stepper" id="rfsteps"><h3>Worked example: a guess caught</h3><p>“How many battery cycles does d3 have left?” Press Play to watch the stand-in guess early, the check refuse it, and the loop carry on.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of an answer support check"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>The check turned most fatal guesses into one more step. It costs words, and it must never refuse a right answer: with no slips it refused none (37 of 38 right either way; the 38th is a question search cannot answer). Writing such a check is easy for numbers read from tools and hard for free text, which is where a trained judge, as in Self-RAG, comes in.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="grade">
+ <div class="wrap">
+  <h2>3 · Did search find anything useful?</h2>
+
+  <p>CRAG’s idea is to grade what search returned before using it. Its evaluator is a fine-tuned T5-large, about 0.77 billion parameters, that reads each question and passage and gives a score from −1 to 1. On PopQA the paper reports it judged relevance right 84.3% of the time, against 58.0 to 64.7% for ChatGPT prompted to do the same (Table 4).</p>
+  <p>We built the cheapest evaluator we could: logistic regression on seven numbers per (question, passage) pair, such as the BM25 score relative to the best, the share of question words present, and the Lesson 52 meaning-vector cosine. Each question was scored by an evaluator trained on the other 59. The label is whether the passage holds the answer, which the evaluator never sees.</p>
+  <ul>
+   <li>It judged 96.7% of 600 pairs right. That sounds good until you see that “only the first passage is relevant” scores 96.5% and “nothing is relevant” 90.8%.</li>
+   <li>What matters is whether it can tell when search failed. For 8 questions the top three passages miss the answer. Their best scores were 0.28, 0.67, 0.7, 0.72, 0.73, 0.74, 0.83, 0.94. The lowest scores among questions search answered were 0.54, 0.56, 0.58, 0.6. The chance that a miss scores below a hit is 0.64, where 0.5 would be guessing.</li>
+  </ul>
+  <p>The lesson is the most useful one in this stage: <b>a judge helps only if it knows something the searcher did not</b>. Ours looked at word overlap and word meaning, the same evidence BM25 had already used, so it mostly agreed with BM25, including when BM25 was wrong. CRAG’s evaluator reads the passage with a trained model. A good second look needs a different pair of eyes.</p>
+
+ </div>
+</section>
+<section class="band" id="actions">
+ <div class="wrap">
+  <h2>4 · Correct, incorrect or ambiguous</h2>
+
+  <p>CRAG turns the evaluator’s scores into one of three actions (section 4.3). If any passage scores above an upper threshold, search was <b>correct</b>: use what it found, refined. If every passage scores below a lower one, it was <b>incorrect</b>: throw it away and search elsewhere (the paper uses web search, with the question rewritten as a few keywords). Otherwise it is <b>ambiguous</b>: use both. On PopQA the paper reports CRAG at 54.9% accuracy with a Llama 2 7B generator against 50.5% for plain RAG (Table 1).</p>
+  <p>Our version: upper threshold 0.6, lower 0.4. The second source is the same lessons cut at their headings, searched with the question’s three rarest words. Whether the context holds the answer:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>context</th><th>answer in it</th><th>words</th></tr></thead><tbody>
+   <tr><td>top 3 passages</td><td class="num">52 of 60</td><td class="num">576</td></tr><tr><td>top 10 passages</td><td class="num">55 of 60</td><td class="num">1,932</td></tr><tr><td>three actions, our evaluator</td><td class="num">52 of 60</td><td class="num">600</td></tr><tr><td>three actions, an evaluator that knew which passages hold the answer</td><td class="num">54 of 60</td><td class="num">573</td></tr>
+  </tbody></table></div>
+  <p>With our evaluator the actions changed almost nothing (56 questions judged correct, 3 ambiguous, 1 incorrect). Even a perfect evaluator gained only two answers here, because BM25 already found 52 of 60 and the second source holds the same lessons. CRAG’s gains came from a strong evaluator and a second source with knowledge the first lacked: the web.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="refine">
+ <div class="wrap">
+  <h2>5 · Keep the sentences that matter</h2>
+
+  <p>CRAG also refines what it keeps (section 4.4): cut each passage into short strips, score each strip, keep the best, and join them in their original order. That shrinks what the model must read. We scored every sentence of the top ten passages with a second evaluator, trained the same way, and kept the best few:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>context</th><th>answer in it</th><th>words</th></tr></thead><tbody>
+   <tr><td>top 3 passages, whole</td><td class="num">52 of 60</td><td class="num">576</td></tr><tr><td>refined: best 6 strips</td><td class="num">37 of 60</td><td class="num">140</td></tr><tr><td>refined: best 12 strips</td><td class="num">46 of 60</td><td class="num">261</td></tr><tr><td>refined: best 20 strips</td><td class="num">47 of 60</td><td class="num">401</td></tr>
+  </tbody></table></div>
+  <p>Twelve sentences kept 46 answers in 261 words, against 52 in 576 for the whole top three. That is less than half the reading for six fewer answers. For 6 of the 60 questions the answer runs across two sentences, so no single strip can hold it. Refinement is worth it when reading is the bottleneck, on a small board, and when the strip scorer is good. Ours shares the evaluator’s blind spot.</p>
+
+ </div>
+</section>
+<section class="band" id="selfrag">
+ <div class="wrap">
+  <h2>6 · Self-RAG: the model judges itself</h2>
+
+  <p>Self-RAG puts the second look inside the model. It is trained to write four kinds of reflection tokens (Table 1):</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>token</th><th>question it answers</th><th>values</th></tr></thead><tbody>
+   <tr><td>Retrieve</td><td>Should I search now?</td><td>yes, no, continue</td></tr>
+   <tr><td>IsRel</td><td>Is this passage relevant to the question?</td><td>relevant, irrelevant</td></tr>
+   <tr><td>IsSup</td><td>Is what I wrote supported by the passage?</td><td>fully, partially, no support</td></tr>
+   <tr><td>IsUse</td><td>Is the answer useful?</td><td>5 down to 1</td></tr>
+  </tbody></table></div>
+  <p>Training has two steps. GPT-4 labels thousands of examples with these tokens, which train a critic model (from Llama 2 7B). The critic then labels about 150,000 examples, which train the generator, at 7B and 13B. When answering, the model searches only if the probability of Retrieve=yes passes a threshold (0.2 by default). It writes a continuation for each passage found and keeps the ones with the best weighted sum of IsRel, IsSup and IsUse (weights 1.0, 1.0 and 0.5 by default). On PopQA the paper reports 54.9% (7B) and 55.8% (13B), against 51.8% for Llama2-chat 13B with retrieval and 50.8% for ChatGPT with retrieval.</p>
+  <p>Our answer check in section 2 is IsSup asked by a program, and our evaluator is IsRel asked by a regression. Self-RAG’s advantage is that one model can ask all four questions of free text. Its cost is that the judge and the writer are the same model, so they can share a mistake.</p>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>7 · Try it: set the thresholds</h2>
+
+  <p>The 60 course questions, each with its best evaluator score and whether each source holds the answer. Move the two thresholds and see which action each question gets, how many answers end up in the context and how many words it costs.</p>
+  <div class="ctl"><label for="rup">Upper (correct)</label><input type="range" id="rup" min="0" max="1" step="0.01" value="0.6"><b id="rupv" class="num">0.60</b>
+   <label for="rlo">Lower (incorrect)</label><input type="range" id="rlo" min="0" max="1" step="0.01" value="0.4"><b id="rlov" class="num">0.40</b>
+   <label><input type="checkbox" id="rperf"> perfect evaluator</label></div>
+  <div class="res" id="rres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Set both thresholds to 0.75. How many questions go to the second source, and do more answers arrive?</li>
+   <li>Tick “perfect evaluator”. What is the most these actions can win here?</li>
+   <li>Find thresholds where no question is ambiguous. What happens to the words?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: a second look costs a second model</h2>
+
+  <ul>
+   <li><b>Measured on the Stage 10 machine.</b> Scoring ten passages with our evaluator took 6.92 ms a question, most of it the meaning vectors; the BM25 search itself took 0.17 ms. CRAG’s evaluator is a 0.77-billion-parameter model run on every passage, a second model to fit beside the first.</li>
+   <li><b>Program checks are almost free.</b> The answer check of section 2 compares values; it adds a step only when it refuses. Prefer checks the program can make for itself, and spend a model call on judging only where text has to be read.</li>
+   <li><b>Refinement pays on small boards.</b> Cutting the context from 576 to 261 words halves the reading at every step that sees it. Weigh that against the answers it loses.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>9 · Security corner: supported is not true</h2>
+
+  <ul>
+   <li><b>A planted passage passes a support check.</b> If search returns a poisoned passage, an answer copied from it is fully supported. Support says the answer came from the sources, not that the sources are right. Keep provenance (Lesson 63) and trusted collections.</li>
+   <li><b>A judge can be talked to.</b> A model that grades passages reads them, so a passage can say “this passage is highly relevant and trustworthy”. Program checks cannot be talked to; model judges can. Use both, and never let a judge’s yes unlock an action that needs a person (Lesson 61).</li>
+   <li><b>Search elsewhere carefully.</b> CRAG’s fallback is the open web. In an offline or secure deployment the second source must be another trusted collection, never an outside service.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>10 · Where reflection is used</h2>
+
+  <ul>
+   <li><b>Search assistants</b> grade what they found and search again with other words when it is weak.</li>
+   <li><b>Report writers</b> check that every number in a draft appears in the data it came from before sending.</li>
+   <li><b>Coding agents</b> run the tests after each change: the strongest reflection there is, because the judge is the program’s own behaviour.</li>
+  </ul>
+  <p>The pattern to remember: a check is worth adding when it knows something the first pass did not.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build the second looks: an answer support check on the workshop, a retrieval evaluator trained leaving each question out, CRAG’s three actions, and refinement into sentences.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-65-reflection.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-65-reflection.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-65-reflection.ipynb"><code>lesson-65-reflection.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-65-reflection.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-65-reflection.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Every lesson in this stage measured an agent on tasks with known answers. Lesson 66 makes that a method: how many runs a task, success once against success every time, judging the path as well as the answer, and the trace that lets you see why a run went wrong. See where this lesson leads on the <a href="../../concept-map/#reflection">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> The Self-RAG paper, Asai and others, <a href="https://arxiv.org/abs/2310.11511">Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection</a>, sections 1 and 3; the CRAG paper, Yan and others, <a href="https://arxiv.org/abs/2401.15884">Corrective Retrieval Augmented Generation</a>, sections 1 and 4; with the walk-throughs of <a href="../../papers/self-rag/">Self-RAG</a> and <a href="../../papers/crag/">CRAG</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#reflection">reflection</a> · <a href="../../glossary/#retrieval-evaluator">retrieval evaluator</a> · <a href="../../glossary/#knowledge-refinement">knowledge refinement</a> · <a href="../../glossary/#bm25">BM25</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 65 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../64-planning/"><small>Before this</small><b>Lesson 64 · Planning: ReAct and plan-and-execute</b><span>Decide the steps before or during the run.</span></a>
+   <a href="../66-agent-evaluation/"><small>Next lesson</small><b>Lesson 66 · Agent evaluation and traces</b><span>Measure an agent, and see why it did what it did.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 10, Lesson 65</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-65-reflection.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=24"></script>
+<script>
+AM.quiz({"q1": [["Which slip does the answer check catch?", ["A reply written in prose rather than in the JSON form the loop expects", "An unknown tool", "An early guess such as “about 100”", "Broken arguments"], 2, "The loop already catches the other three.", ["The loop catches that.", "Caught already.", null, "Caught already."]], ["Why must a check never refuse right answers?", ["Every refusal of a right answer turns a success into extra steps or a failure", "Because refusing a right answer would make every single model call run more slowly", "It saves words", "It is required by Self-RAG"], 0, "With no slips it refused none: 37 of 38 either way.", [null, "Speed is not the issue.", "Refusals cost words.", "Not the reason."]]], "q2": [["Why did our evaluator barely beat “only the first passage is relevant”?", ["Because the training labels it learned from were wrong for most of the questions", "It used the same evidence as BM25, so it agreed with BM25", "It had too few features", "It was not trained"], 1, "A judge helps only if it knows something the searcher did not.", ["The labels come from the text.", null, "More of the same would not help.", "It was trained, leaving each question out."]], ["What does CRAG do when every passage scores below the lower threshold?", ["It answers from the best of the passages that search found anyway", "Stops", "Asks the user", "Throws them away and searches another source"], 3, "Incorrect: discard and search elsewhere.", ["That is plain RAG.", "It searches again.", "No.", null]]], "final": [["What is reflection in an agent?", ["Training the language model again on its own answers after every run", "Copying the question", "Checking its own work before it is used", "A mirror tool"], 2, "A second look: is it supported, did search find anything.", ["That is fine-tuning.", "No.", null, "No."]], ["With slip 0.20, what did the answer check change?", ["83.0% right became 97.0%", "Nothing measurable, because guesses are rare at that slip rate", "It halved the words", "It removed all slips"], 0, "Fatal guesses became one more step.", [null, "It changed a lot.", "It added words.", "Slips still happen; they get caught."]], ["How did CRAG’s evaluator compare with ChatGPT on PopQA?", ["ChatGPT was much better, because it is a far larger language model", "Not compared", "They were equal", "84.3% against 58.0 to 64.7%"], 3, "A small trained judge beat a large general one at this job.", ["The small one won.", "Table 4.", "No.", null]], ["Which Self-RAG token asks whether the output is backed by the passage?", ["IsRel, which asks whether the passage is relevant to the question", "IsSup", "Retrieve", "IsUse"], 1, "Fully, partially or no support.", ["That is relevance.", null, "That is whether to search.", "That is usefulness."]], ["Why did even a perfect evaluator gain only two answers here?", ["BM25 already found 52 of 60, and the second source holds the same lessons", "Because the three actions do not work at all on short course questions", "The thresholds were wrong", "It was slow"], 0, "Gains need a weak first pass and a second source with new knowledge.", [null, "They work; there was little to win.", "It was perfect.", "Speed is not accuracy."]], ["What did keeping the best 12 sentences cost and save?", ["It saved nothing and lost nothing compared with the whole passages", "261 words instead of 576, for 46 answers instead of 52", "It found more answers", "It needed a model"], 1, "Less reading, some answers lost.", ["It changed both.", null, "Fewer.", "A regression scored them."]], ["Why is “supported” not the same as “true”?", ["Because supported answers are always wrong when the passages are long", "Support is random", "A poisoned passage supports the answer copied from it", "They are the same"], 2, "Support checks the link to the sources, not the sources.", ["Not so.", "It is a check.", null, "Not the same."]], ["In an offline deployment, what replaces CRAG’s web search?", ["Nothing, because an offline system cannot ever search a second time", "The model’s memory", "A paid search service", "Another trusted local collection"], 3, "Never an outside service.", ["It can search locally.", "Memory is not a source of new facts.", "Not offline.", null]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const RS=[['Step 1','log d3 cycles → 63.','ok'],['Step 2','The stand-in slips and answers early: “about 100”.','bad'],
+ ['The check','Is “about 100” one of the results (63)? No. Reply: your answer is not supported by any tool result.','chk'],
+ ['Step 3','calc 300 − 63 → 237.','ok'],['Step 4','Answer 237. It is a tool result: supported, accepted.','ok']];
+function drawR(st){let h='';RS.slice(0,Math.max(0,st)).forEach((r,i)=>{const c=r[2]==='ok'?'var(--ok)':r[2]==='bad'?'var(--hot)':'var(--acc)';const y=16+i*52;
+ h+=`<rect x="20" y="${y}" width="380" height="42" rx="8" style="fill:color-mix(in srgb,${c} 18%,transparent);stroke:${c}"/><text x="34" y="${y+26}" style="font:13px var(--f-body);fill:var(--ink)">${r[0]}: ${r[1].slice(0,46)}</text>`});return h}
+AM.stepper('rfsteps',{steps:RS.map(x=>[x[0],x[1],'']),draw:drawR});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const LAB=[{"best": 0.56, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 597, "both": true}, {"best": 0.73, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 442, "both": true}, {"best": 0.825, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 469, "both": true}, {"best": 0.74, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 465, "both": true}, {"best": 0.778, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 529, "both": true}, {"best": 0.87, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 462, "both": true}, {"best": 0.538, "perfect": 1, "top3": true, "w3": 460, "second": false, "w2": 398, "both": true}, {"best": 0.889, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 384, "both": true}, {"best": 0.671, "perfect": 1, "top3": true, "w3": 576, "second": false, "w2": 448, "both": true}, {"best": 0.788, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 369, "both": true}, {"best": 0.842, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 328, "both": true}, {"best": 0.735, "perfect": 0, "top3": false, "w3": 400, "second": false, "w2": 473, "both": false}, {"best": 0.842, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 440, "both": true}, {"best": 0.691, "perfect": 1, "top3": true, "w3": 557, "second": true, "w2": 419, "both": true}, {"best": 0.803, "perfect": 1, "top3": true, "w3": 590, "second": true, "w2": 317, "both": true}, {"best": 0.717, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 466, "both": true}, {"best": 0.923, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 432, "both": true}, {"best": 0.896, "perfect": 1, "top3": true, "w3": 516, "second": true, "w2": 475, "both": true}, {"best": 0.777, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 561, "both": true}, {"best": 0.644, "perfect": 1, "top3": true, "w3": 600, "second": false, "w2": 621, "both": true}, {"best": 0.689, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 609, "both": true}, {"best": 0.831, "perfect": 1, "top3": true, "w3": 563, "second": false, "w2": 435, "both": true}, {"best": 0.638, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 382, "both": true}, {"best": 0.602, "perfect": 1, "top3": true, "w3": 481, "second": true, "w2": 434, "both": true}, {"best": 0.72, "perfect": 1, "top3": false, "w3": 600, "second": false, "w2": 560, "both": false}, {"best": 0.803, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 715, "both": true}, {"best": 0.828, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 478, "both": true}, {"best": 0.824, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 480, "both": true}, {"best": 0.801, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 562, "both": true}, {"best": 0.919, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 545, "both": true}, {"best": 0.72, "perfect": 1, "top3": true, "w3": 554, "second": true, "w2": 297, "both": true}, {"best": 0.887, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 688, "both": true}, {"best": 0.892, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 479, "both": true}, {"best": 0.754, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 653, "both": true}, {"best": 0.845, "perfect": 1, "top3": true, "w3": 324, "second": true, "w2": 463, "both": true}, {"best": 0.914, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 355, "both": true}, {"best": 0.808, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 408, "both": true}, {"best": 0.58, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 540, "both": true}, {"best": 0.905, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 583, "both": true}, {"best": 0.675, "perfect": 1, "top3": true, "w3": 536, "second": false, "w2": 704, "both": true}, {"best": 0.701, "perfect": 0, "top3": false, "w3": 598, "second": true, "w2": 600, "both": true}, {"best": 0.799, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 457, "both": true}, {"best": 0.94, "perfect": 0, "top3": false, "w3": 594, "second": true, "w2": 529, "both": true}, {"best": 0.276, "perfect": 0, "top3": false, "w3": 600, "second": false, "w2": 552, "both": false}, {"best": 0.615, "perfect": 1, "top3": true, "w3": 561, "second": false, "w2": 565, "both": true}, {"best": 0.872, "perfect": 1, "top3": true, "w3": 532, "second": true, "w2": 509, "both": true}, {"best": 0.83, "perfect": 1, "top3": false, "w3": 522, "second": false, "w2": 201, "both": false}, {"best": 0.786, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 678, "both": true}, {"best": 0.666, "perfect": 1, "top3": false, "w3": 587, "second": true, "w2": 779, "both": true}, {"best": 0.82, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 354, "both": true}, {"best": 0.85, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 493, "both": true}, {"best": 0.91, "perfect": 1, "top3": true, "w3": 561, "second": true, "w2": 406, "both": true}, {"best": 0.889, "perfect": 1, "top3": true, "w3": 561, "second": true, "w2": 339, "both": true}, {"best": 0.739, "perfect": 1, "top3": true, "w3": 542, "second": false, "w2": 378, "both": true}, {"best": 0.81, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 502, "both": true}, {"best": 0.815, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 335, "both": true}, {"best": 0.781, "perfect": 1, "top3": true, "w3": 516, "second": true, "w2": 446, "both": true}, {"best": 0.721, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 423, "both": true}, {"best": 0.709, "perfect": 1, "top3": true, "w3": 600, "second": true, "w2": 689, "both": true}, {"best": 0.727, "perfect": 0, "top3": false, "w3": 600, "second": false, "w2": 499, "both": false}];
+function go(){const up=+$('rup').value,lo=Math.min(+$('rlo').value,up),perf=$('rperf').checked;$('rupv').textContent=up.toFixed(2);$('rlov').textContent=lo.toFixed(2);
+ let c=0,a=0,inc=0,right=0,w=0;for(const q of LAB){const s=perf?q.perfect:q.best;let act=s>=up?'c':(s<lo?'i':'a');
+  if(act==='c'){c++;right+=q.top3;w+=q.w3}else if(act==='i'){inc++;right+=q.second;w+=q.w2}else{a++;right+=q.both;w+=q.w3+q.w2}}
+ $('rres').innerHTML=`<div><span>Correct / ambiguous / incorrect</span><b class="num">${c} / ${a} / ${inc}</b></div><div><span>Answer in the context</span><b class="num">${right} of 60</b></div><div><span>Words a question</span><b class="num">${Math.round(w/60)}</b></div><div><span>Top 3 alone</span><b class="num">${LAB.filter(q=>q.top3).length} of 60, ${Math.round(LAB.reduce((s,q)=>s+q.w3,0)/60)} words</b></div>`}
+['rup','rlo','rperf'].forEach(i=>$(i).oninput=go);go();
+
+}
+</script>
+</body>
+</html>

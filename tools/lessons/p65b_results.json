@@ -1,0 +1,282 @@
+{
+ "grid": [
+  {
+   "up": 0.3,
+   "low": 0.3,
+   "right": 52,
+   "words": 575,
+   "incorrect": 1,
+   "ambiguous": 0
+  },
+  {
+   "up": 0.4,
+   "low": 0.3,
+   "right": 52,
+   "words": 575,
+   "incorrect": 1,
+   "ambiguous": 0
+  },
+  {
+   "up": 0.4,
+   "low": 0.4,
+   "right": 52,
+   "words": 575,
+   "incorrect": 1,
+   "ambiguous": 0
+  },
+  {
+   "up": 0.5,
+   "low": 0.3,
+   "right": 52,
+   "words": 575,
+   "incorrect": 1,
+   "ambiguous": 0
+  },
+  {
+   "up": 0.5,
+   "low": 0.4,
+   "right": 52,
+   "words": 575,
+   "incorrect": 1,
+   "ambiguous": 0
+  },
+  {
+   "up": 0.5,
+   "low": 0.5,
+   "right": 52,
+   "words": 575,
+   "incorrect": 1,
+   "ambiguous": 0
+  },
+  {
+   "up": 0.6,
+   "low": 0.3,
+   "right": 52,
+   "words": 600,
+   "incorrect": 1,
+   "ambiguous": 3
+  },
+  {
+   "up": 0.6,
+   "low": 0.4,
+   "right": 52,
+   "words": 600,
+   "incorrect": 1,
+   "ambiguous": 3
+  },
+  {
+   "up": 0.6,
+   "low": 0.5,
+   "right": 52,
+   "words": 600,
+   "incorrect": 1,
+   "ambiguous": 3
+  },
+  {
+   "up": 0.6,
+   "low": 0.6,
+   "right": 51,
+   "words": 573,
+   "incorrect": 4,
+   "ambiguous": 0
+  },
+  {
+   "up": 0.7,
+   "low": 0.3,
+   "right": 53,
+   "words": 683,
+   "incorrect": 1,
+   "ambiguous": 12
+  },
+  {
+   "up": 0.7,
+   "low": 0.4,
+   "right": 53,
+   "words": 683,
+   "incorrect": 1,
+   "ambiguous": 12
+  },
+  {
+   "up": 0.7,
+   "low": 0.5,
+   "right": 53,
+   "words": 683,
+   "incorrect": 1,
+   "ambiguous": 12
+  },
+  {
+   "up": 0.7,
+   "low": 0.6,
+   "right": 52,
+   "words": 655,
+   "incorrect": 4,
+   "ambiguous": 9
+  },
+  {
+   "up": 0.7,
+   "low": 0.7,
+   "right": 48,
+   "words": 570,
+   "incorrect": 13,
+   "ambiguous": 0
+  },
+  {
+   "up": 0.8,
+   "low": 0.3,
+   "right": 54,
+   "words": 833,
+   "incorrect": 1,
+   "ambiguous": 30
+  },
+  {
+   "up": 0.8,
+   "low": 0.4,
+   "right": 54,
+   "words": 833,
+   "incorrect": 1,
+   "ambiguous": 30
+  },
+  {
+   "up": 0.8,
+   "low": 0.5,
+   "right": 54,
+   "words": 833,
+   "incorrect": 1,
+   "ambiguous": 30
+  },
+  {
+   "up": 0.8,
+   "low": 0.6,
+   "right": 53,
+   "words": 805,
+   "incorrect": 4,
+   "ambiguous": 27
+  },
+  {
+   "up": 0.8,
+   "low": 0.7,
+   "right": 49,
+   "words": 720,
+   "incorrect": 13,
+   "ambiguous": 18
+  },
+  {
+   "up": 0.8,
+   "low": 0.8,
+   "right": 48,
+   "words": 547,
+   "incorrect": 31,
+   "ambiguous": 0
+  },
+  {
+   "up": 0.9,
+   "low": 0.3,
+   "right": 54,
+   "words": 1005,
+   "incorrect": 1,
+   "ambiguous": 53
+  },
+  {
+   "up": 0.9,
+   "low": 0.4,
+   "right": 54,
+   "words": 1005,
+   "incorrect": 1,
+   "ambiguous": 53
+  },
+  {
+   "up": 0.9,
+   "low": 0.5,
+   "right": 54,
+   "words": 1005,
+   "incorrect": 1,
+   "ambiguous": 53
+  },
+  {
+   "up": 0.9,
+   "low": 0.6,
+   "right": 53,
+   "words": 977,
+   "incorrect": 4,
+   "ambiguous": 50
+  },
+  {
+   "up": 0.9,
+   "low": 0.7,
+   "right": 49,
+   "words": 892,
+   "incorrect": 13,
+   "ambiguous": 41
+  },
+  {
+   "up": 0.9,
+   "low": 0.8,
+   "right": 48,
+   "words": 719,
+   "incorrect": 31,
+   "ambiguous": 23
+  },
+  {
+   "up": 0.9,
+   "low": 0.9,
+   "right": 47,
+   "words": 498,
+   "incorrect": 54,
+   "ambiguous": 0
+  }
+ ],
+ "rewrite": {
+  "whole question": 52,
+  "1 rarest words": 38,
+  "2 rarest words": 39,
+  "3 rarest words": 48,
+  "5 rarest words": 50
+ },
+ "rewrite_on_misses": {
+  "whole question": 3,
+  "1 rarest words": 2,
+  "2 rarest words": 1,
+  "3 rarest words": 3,
+  "5 rarest words": 3
+ },
+ "keep": {
+  "3": {
+   "right": 34,
+   "words": 71
+  },
+  "6": {
+   "right": 37,
+   "words": 140
+  },
+  "12": {
+   "right": 46,
+   "words": 261
+  },
+  "20": {
+   "right": 47,
+   "words": 401
+  },
+  "30": {
+   "right": 49,
+   "words": 594
+  },
+  "50": {
+   "right": 52,
+   "words": 1020
+  }
+ },
+ "features": {
+  "word overlap only (5)": [
+   0.615,
+   0.967
+  ],
+  "all seven": [
+   0.642,
+   0.967
+  ],
+  "meaning only (2)": [
+   0.731,
+   0.92
+  ]
+ }
+}

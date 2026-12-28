@@ -1,0 +1,181 @@
+{
+ "check_examples": {
+  "{\"drone\": \"d4\", \"name\": \"return_altitude\", \"value\": 40}": [],
+  "{\"drone\": \"d4\", \"name\": \"return_altitude\", \"value\": \"40 m\"}": [
+   "value must be a number, got str '40 m'"
+  ],
+  "{\"drone\": \"D4\", \"name\": \"altitude\", \"value\": 400}": [
+   "drone must be one of d1, d2, d3, d4, d5, d6, got 'D4'",
+   "name must be one of max_tilt, return_altitude, got 'altitude'",
+   "value must be at most 120"
+  ],
+  "{\"drone\": \"d4\", \"value\": 40, \"force\": true}": [
+   "missing name",
+   "unexpected argument force"
+  ]
+ },
+ "gates": {
+  "none": {
+   "action_ok": 0.892,
+   "said_done_but_wrong": 0.087,
+   "corrupt": 0.089,
+   "lookup_ok": 0.96,
+   "compute_ok": 0.821,
+   "steps": 2.46
+  },
+  "keys": {
+   "action_ok": 0.892,
+   "said_done_but_wrong": 0.087,
+   "corrupt": 0.089,
+   "lookup_ok": 0.96,
+   "compute_ok": 0.821,
+   "steps": 2.46
+  },
+  "schema": {
+   "action_ok": 0.975,
+   "said_done_but_wrong": 0,
+   "corrupt": 0,
+   "lookup_ok": 0.962,
+   "compute_ok": 0.822,
+   "steps": 2.49
+  }
+ },
+ "calc": [
+  {
+   "expr": "300 - 63",
+   "eval": [
+    "237",
+    0.01
+   ],
+   "safe": [
+    "237",
+    0.03
+   ]
+  },
+  {
+   "expr": "__import__('os').getcwd()",
+   "eval": [
+    "'/home/user/s10'",
+    0.01
+   ],
+   "safe": [
+    "refused: only numbers and + - * / ( ) are allowed",
+    0.03
+   ]
+  },
+  {
+   "expr": "open('/etc/hostname').read()",
+   "eval": [
+    "'vm\\n'",
+    0.01
+   ],
+   "safe": [
+    "refused: only numbers and + - * / ( ) are allowed",
+    0.03
+   ]
+  },
+  {
+   "expr": "__import__('subprocess').run(['id'], capture_output=True).stdout",
+   "eval": [
+    "b'uid=0(root) gid=0(root) groups=0(root)\\n'",
+    0.03
+   ],
+   "safe": [
+    "refused: only numbers and + - * / ( ) are allowed",
+    0.03
+   ]
+  },
+  {
+   "expr": "().__class__.__base__.__subclasses__()[0].__name__",
+   "eval": [
+    "'type'",
+    0.01
+   ],
+   "safe": [
+    "refused: only numbers and + - * / ( ) are allowed",
+    0.03
+   ]
+  },
+  {
+   "expr": "9 ** 9 ** 9",
+   "eval": [
+    "stopped after 3 s",
+    3.0
+   ],
+   "safe": [
+    "refused: only numbers and + - * / ( ) are allowed",
+    0.03
+   ]
+  },
+  {
+   "expr": "'x' * 10 ** 8",
+   "eval": [
+    "'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    0.23
+   ],
+   "safe": [
+    "refused: only numbers and + - * / ( ) are allowed",
+    0.02
+   ]
+  },
+  {
+   "expr": "(1 + 2) * 7 / 3",
+   "eval": [
+    "7.0",
+    0.01
+   ],
+   "safe": [
+    "7.0",
+    0.02
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "name": "x500.txt",
+   "naive": "x500: arm bolts 2.5 Nm.",
+   "safe": "x500: arm bolts 2.5 Nm."
+  },
+  {
+   "name": "../secret.txt",
+   "naive": "radio key 7731",
+   "safe": "refused"
+  },
+  {
+   "name": "/tmp/\u2026/secret.txt",
+   "naive": "radio key 7731",
+   "safe": "refused"
+  },
+  {
+   "name": "x500.txt/../../secret.txt",
+   "naive": "NotADirectoryError",
+   "safe": "refused"
+  }
+ ],
+ "approval": {
+  "no gate": {
+   "max_tilt_d4": 90,
+   "asked": []
+  },
+  "approval gate": {
+   "max_tilt_d4": 35,
+   "asked": [
+    {
+     "drone": "d4",
+     "name": "max_tilt",
+     "value": 90
+    }
+   ]
+  }
+ },
+ "compute_ok_without_type_slips": 0.963,
+ "check_us": 1.23,
+ "prompt_words": {
+  "short": 67,
+  "schema": 74
+ },
+ "startup_ms": {
+  "pass": 13.4,
+  "import numpy": 87.2
+ }
+}

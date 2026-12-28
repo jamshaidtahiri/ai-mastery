@@ -76,9 +76,9 @@ LESSONS = [
  (59, "59-knowledge-graphs", "Knowledge graphs and GraphRAG", 9, ["kg"], "Lessons 54 and 58", "Hogan et al. ch 6; GraphRAG paper", "edge sec paper:GraphRAG"),
  # ---- Stage 10 · Single agents
  (60, "60-agent-loop", "The agent loop", 10, ["agentloop"], "Lessons 33 and 54", "Infante ch 11; Huyen, AI Engineering ch 6 (agents half)", "edge sec"),
- (61, "61-tool-use", "Tool use: schemas, validation, sandboxing", 10, ["tools"], "Lesson 60", "Infante ch 11", "edge sec"),
+ (61, "61-tool-use", "Tool use: schemas, validation, sandboxing", 10, ["tools"], "Lesson 60", "Infante ch 13; MCP specification, Tools page", "edge sec"),
  (62, "62-agent-harness", "The agent harness: budgets, compaction and skills", 10, ["harness"], "Lessons 60 and 61", "Huyen, AI Engineering ch 6 (agents half); Infante ch 14", "edge sec"),
- (63, "63-memory", "Agent memory", 10, ["memory"], "Lessons 52 and 60", "Infante ch 14", "edge sec"),
+ (63, "63-memory", "Agent memory", 10, ["memory"], "Lessons 54 and 62", "Infante ch 14; CoALA section 4.1", "edge sec"),
  (64, "64-planning", "Planning: ReAct and plan-and-execute", 10, ["planning"], "Lessons 17 and 60", "Huyen, AI Engineering ch 6", "edge sec"),
  (65, "65-reflection", "Reflection, Self-RAG and CRAG", 10, ["reflection"], "Lesson 64", "Self-RAG and CRAG papers", "edge sec paper:Self-RAG paper:CRAG"),
  (66, "66-agent-evaluation", "Agent evaluation and traces", 10, ["agenteval"], "Lessons 9 and 60", "Huyen, AI Engineering ch 6 (agent evaluation)", "edge sec"),
@@ -126,7 +126,7 @@ PROJECTS = {
     12: ("Pack the agent for an air-gapped machine", "a signed model file, pinned packages, an offline install checklist and an audit log"),
 }
 
-STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live", 11: "live", 12: "live", 13: "live", 14: "live", 15: "live", 16: "live", 17: "live", 18: "live", 19: "live", 20: "live", 21: "live", 22: "live", 23: "live", 24: "live", 25: "live", 26: "live", 27: "live", 28: "live", 29: "live", 30: "live", 31: "live", 32: "live", 33: "live", 34: "live", 35: "live", 36: "live", 37: "live", 38: "live", 39: "live", 40: "live", 41: "live", 42: "live", 43: "live", 44: "live", 45: "live", 46: "live", 47: "live", 48: "live", 49: "live", 50: "live", 51: "live", 52: "live", 53: "live", 54: "live", 55: "live", 56: "live", 57: "live", 58: "live", 59: "live"}
+STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live", 11: "live", 12: "live", 13: "live", 14: "live", 15: "live", 16: "live", 17: "live", 18: "live", 19: "live", 20: "live", 21: "live", 22: "live", 23: "live", 24: "live", 25: "live", 26: "live", 27: "live", 28: "live", 29: "live", 30: "live", 31: "live", 32: "live", 33: "live", 34: "live", 35: "live", 36: "live", 37: "live", 38: "live", 39: "live", 40: "live", 41: "live", 42: "live", 43: "live", 44: "live", 45: "live", 46: "live", 47: "live", 48: "live", 49: "live", 50: "live", 51: "live", 52: "live", 53: "live", 54: "live", 55: "live", 56: "live", 57: "live", 58: "live", 59: "live", 60: "live", 61: "live", 62: "live", 63: "live", 64: "live", 65: "live", 66: "live"}
 
 STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic models", "Search and classical planning",
                "Neural networks and PyTorch", "Vision, sequences and speech", "Transformers, LLMs and LLM engineering",
@@ -136,7 +136,7 @@ STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic
 
 # Lessons whose notebook in Drive is older than the one in the repo. The user is asked once,
 # for the whole list, before new copies go up and the old ones go to Drive's bin.
-DRIVE_REFRESH = ["lesson-55-rewrite-rerank", "lesson-58-information-extraction", "paper-graphrag", "project-stage-9-your-own-search"]   # Dec 28: Stage 9 review fixes changed a line of text, a quiz wording, a print label or a step title; Drive copies still run
+DRIVE_REFRESH = [((55, 58, "GraphRAG walk-through", "Stage 9 project"), "Dec 28", "Stage 9 review fixes: a line of text, a quiz wording, a print label or a step title; the Drive copies still run", "not asked yet")]
 # Done: Lessons 1 to 6 (quiz answers re-ordered) were replaced in Drive on Dec 24 at the user's word; old copies trashed.
 # Done: Lessons 1 to 30 replaced in Drive on Dec 25 at the user's word ("Yes, update Drive"), 30 old copies trashed;
 # Lessons 31 to 44, both paper notebooks and the projects for Stages 1 to 7 added. Ids in copies.json.

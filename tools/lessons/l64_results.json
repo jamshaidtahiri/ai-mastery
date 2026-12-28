@@ -1,0 +1,150 @@
+{
+ "tasks": {
+  "lookup": 6,
+  "compute": 6,
+  "compare": 6,
+  "aggregate": 8,
+  "find": 6
+ },
+ "by_kind": {
+  "lookup": {
+   "ReAct": {
+    "ok": 0.941,
+    "calls": 2.14,
+    "tools": 1.0,
+    "read": 414
+   },
+   "plan-and-execute": {
+    "ok": 0.965,
+    "calls": 2.17,
+    "tools": 1.0,
+    "read": 415
+   }
+  },
+  "compute": {
+   "ReAct": {
+    "ok": 0.92,
+    "calls": 3.19,
+    "tools": 1.98,
+    "read": 654
+   },
+   "plan-and-execute": {
+    "ok": 0.967,
+    "calls": 2.27,
+    "tools": 2.02,
+    "read": 461
+   }
+  },
+  "compare": {
+   "ReAct": {
+    "ok": 0.92,
+    "calls": 3.19,
+    "tools": 1.98,
+    "read": 642
+   },
+   "plan-and-execute": {
+    "ok": 0.945,
+    "calls": 2.24,
+    "tools": 2.0,
+    "read": 447
+   }
+  },
+  "aggregate": {
+   "ReAct": {
+    "ok": 0.887,
+    "calls": 6.04,
+    "tools": 4.62,
+    "read": 1321
+   },
+   "plan-and-execute": {
+    "ok": 0.897,
+    "calls": 2.49,
+    "tools": 4.65,
+    "read": 547
+   }
+  },
+  "find": {
+   "ReAct": {
+    "ok": 0.853,
+    "calls": 8.22,
+    "tools": 6.64,
+    "read": 1844
+   },
+   "plan-and-execute": {
+    "ok": 0.87,
+    "calls": 3.8,
+    "tools": 6.83,
+    "read": 892
+   }
+  }
+ },
+ "all": {
+  "ReAct": {
+   "ok": 0.901,
+   "calls": 4.64,
+   "tools": 3.33,
+   "read": 995
+  },
+  "plan-and-execute": {
+   "ok": 0.929,
+   "calls": 2.6,
+   "tools": 3.38,
+   "read": 554,
+   "wasted": 0
+  },
+  "plan-and-execute, no check before running": {
+   "ok": 0.934,
+   "calls": 2.56,
+   "tools": 3.43,
+   "read": 540,
+   "wasted": 0.363
+  }
+ },
+ "clean": {
+  "ReAct": {
+   "ok": 1,
+   "calls": 4.44,
+   "tools": 3.44,
+   "read": 929
+  },
+  "plan-and-execute": {
+   "ok": 1,
+   "calls": 2.19,
+   "tools": 3.44,
+   "read": 450
+  }
+ },
+ "classical": {
+  "found": [
+   "land",
+   "power_off",
+   "swap_battery",
+   "power_on",
+   "take_off"
+  ],
+  "bad": [
+   "land",
+   "swap_battery",
+   "power_off",
+   "power_on",
+   "take_off"
+  ],
+  "bad_check": [
+   1,
+   [
+    "off"
+   ]
+  ],
+  "good_check": [
+   null,
+   []
+  ]
+ },
+ "planner_slip": {
+  "0.1": 0.925,
+  "0.15": 0.875,
+  "0.2": 0.817,
+  "0.25": 0.764,
+  "0.3": 0.695
+ }
+}

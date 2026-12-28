@@ -1,0 +1,162 @@
+{
+ "tasks": 38,
+ "kinds": {
+  "lookup": 6,
+  "compute": 6,
+  "compare": 6,
+  "aggregate": 8,
+  "search": 12
+ },
+ "by_calls": {
+  "1": {
+   "clear": 0.953,
+   "bare": 0.922,
+   "no_recovery": 0.81,
+   "steps": 2.14,
+   "runs": 1200
+  },
+  "2": {
+   "clear": 0.93,
+   "bare": 0.894,
+   "no_recovery": 0.729,
+   "steps": 3.2,
+   "runs": 2400
+  },
+  "3": {
+   "clear": 0.907,
+   "bare": 0.882,
+   "no_recovery": 0.656,
+   "steps": 4.33,
+   "runs": 400
+  },
+  "4": {
+   "clear": 0.9,
+   "bare": 0.87,
+   "no_recovery": 0.59,
+   "steps": 5.24,
+   "runs": 400
+  },
+  "5": {
+   "clear": 0.87,
+   "bare": 0.828,
+   "no_recovery": 0.531,
+   "steps": 6.26,
+   "runs": 400
+  },
+  "7": {
+   "clear": 0.84,
+   "bare": 0.765,
+   "no_recovery": 0.43,
+   "steps": 8.13,
+   "runs": 400
+  }
+ },
+ "by_slip": {
+  "0.0": {
+   "ok": 0.974,
+   "steps": 3.11,
+   "read": 807
+  },
+  "0.05": {
+   "ok": 0.935,
+   "steps": 3.18,
+   "read": 834
+  },
+  "0.1": {
+   "ok": 0.898,
+   "steps": 3.26,
+   "read": 859
+  },
+  "0.2": {
+   "ok": 0.828,
+   "steps": 3.44,
+   "read": 919
+  }
+ },
+ "search_perfect": "11 of 12",
+ "stuck": {
+  "6": {
+   "ok": 0.794,
+   "budget": 0.182,
+   "steps": 3.47,
+   "read": 1129,
+   "read_max": 10209
+  },
+  "12": {
+   "ok": 0.881,
+   "budget": 0.094,
+   "steps": 4.19,
+   "read": 1564,
+   "read_max": 42198
+  },
+  "50": {
+   "ok": 0.97,
+   "budget": 0.004,
+   "steps": 5.32,
+   "read": 4423,
+   "read_max": 750575
+  }
+ },
+ "growth": [
+  {
+   "calls": 3,
+   "steps": 4,
+   "read": 808,
+   "context": 216
+  },
+  {
+   "calls": 4,
+   "steps": 5,
+   "read": 1037,
+   "context": 227
+  },
+  {
+   "calls": 5,
+   "steps": 6,
+   "read": 1276,
+   "context": 238
+  },
+  {
+   "calls": 7,
+   "steps": 8,
+   "read": 1784,
+   "context": 260
+  }
+ ],
+ "loop_us_per_step": 10.4,
+ "example": {
+  "task": "How many battery cycles does drone d3 have left before the limit of 300?",
+  "trace": [
+   [
+    "unknown tool",
+    "lookup"
+   ],
+   [
+    "not JSON",
+    "I will look that up in the log now."
+   ],
+   [
+    "log",
+    {
+     "drone": "d3",
+     "field": "cycles"
+    }
+   ],
+   [
+    "calc",
+    {
+     "expression": "300 - 63"
+    }
+   ],
+   [
+    "not JSON",
+    "I will look that up in the log now."
+   ],
+   [
+    "answer",
+    237
+   ]
+  ],
+  "ok": true
+ }
+}
