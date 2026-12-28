@@ -10,10 +10,10 @@
 <meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=25">
-<link rel="stylesheet" href="../../assets/lesson.css?v=25">
+<link rel="stylesheet" href="../../assets/site.css?v=26">
+<link rel="stylesheet" href="../../assets/lesson.css?v=26">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
-<script defer src="../../assets/site.js?v=25"></script>
+<script defer src="../../assets/site.js?v=26"></script>
 </head>
 <body data-lesson="crag" data-title="Paper · CRAG">
 <a class="skip" href="#main">Skip to content</a>
@@ -120,7 +120,7 @@ jupyter lab paper-crag.ipynb</code></pre></details>
 </section>
 </main>
 <footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 10, paper walk-through</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=paper-crag.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
-<script src="../../assets/lesson.js?v=25"></script>
+<script src="../../assets/lesson.js?v=26"></script>
 <script>
 AM.quiz({"q1": [["Why did the meaning features spot search failures best?", ["Because they judged each single pair more accurately than all seven together", "They were trained longer", "They are faster", "They were the only evidence BM25 had not already used"], 3, "Different evidence catches the other method’s mistakes.", ["They judged pairs worse: 92.0% against 96.7%.", "Same training.", "Not the point.", null]], ["Why did the whole question beat three keywords in our second search?", ["Because three keywords is too long for BM25 to handle in a single search", "BM25 uses every word it is given; keyword queries suit web engines", "The index was different", "By chance"], 1, "52 of 60 against 48.", ["BM25 takes any length.", null, "Same index.", "Consistent across rows."]]], "final": [["What is CRAG’s retrieval evaluator?", ["The generator model itself, asked to grade every passage it reads", "Google Search", "A fine-tuned T5-large, about 0.77B, scoring each question-document pair", "BM25"], 2, "Small, separate, trained for one job.", ["That is closer to Self-RAG.", "That is the fallback.", null, "That is a retriever."]], ["What does CRAG do when every document scores below the lower threshold?", ["It refines the documents into strips and answers from the best of them", "Discards them and searches the web", "Answers from memory", "Stops"], 1, "Incorrect: search elsewhere.", ["That is Correct.", null, "No.", "No."]], ["What is decompose-then-recompose?", ["Splitting the question into parts and answering each of them one by one", "Training the evaluator", "Rewriting the query", "Cutting documents into strips, keeping the best-scored, joining them in order"], 3, "Refinement of what is kept.", ["That is a different method.", "That is 4.2.", "That is 4.5.", null]], ["How did the T5 evaluator compare with ChatGPT on PopQA relevance?", ["84.3% against 58.0 to 64.7%", "ChatGPT was better, because it is a far larger general model", "Equal", "Not compared"], 0, "Table 4.", [null, "The small one won.", "No.", "Compared."]], ["With the Self-RAG 7B generator, how much did CRAG add over plain RAG on PopQA?", ["Nothing, because Self-RAG already grades passages for itself", "7.0 points: 59.8% against 52.8%", "20 points", "It lowered accuracy"], 1, "Plug-and-play in front of any generator.", ["It still helped.", null, "Too much.", "It helped."]], ["What must change to run CRAG offline?", ["The fallback and query rewriter, which are closed online services", "Nothing, because every part of CRAG runs on a single local machine already", "The thresholds only", "The datasets"], 0, "Use a trusted local collection and a local rewriter.", [null, "ChatGPT and Google Search are online.", "Not only.", "No."]]]});
 AM.review(document.getElementById("am-review"));

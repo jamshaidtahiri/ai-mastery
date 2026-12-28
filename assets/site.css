@@ -288,7 +288,7 @@ kbd{font:600 12px var(--f-mono);padding:2px 7px;border-radius:6px;border:1px sol
   padding:22px 14px 40px 22px;border-right:1px solid var(--panel-line);background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:14px;scrollbar-width:thin}
  .js body[data-lesson] main,.js body[data-lesson] .am-foot,.js body[data-lesson] .am-offbar{margin-left:var(--side-w)}
  .js.side-off body[data-lesson] .am-side{display:none}
- .js.side-off body[data-lesson] main,.js.side-off body[data-lesson] .am-foot,.js.side-off body[data-lesson] .am-offbar{margin-left:0}
+ .js.side-off body[data-lesson] main,.js.side-off body[data-lesson] .am-foot,.js.side-off body[data-lesson] .am-offbar{margin-left:var(--side-off-w)}
  .js.side-off body[data-lesson] .am-sideshow{display:inline-flex}
 }
 .am-sidehead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
@@ -297,7 +297,9 @@ kbd{font:600 12px var(--f-mono);padding:2px 7px;border-radius:6px;border:1px sol
 .am-sidehide svg,.am-sideshow svg{width:15px;height:15px}
 .am-sidehide:hover,.am-sideshow:hover{color:var(--ink);border-color:var(--line2);background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .am-sidehide:focus-visible,.am-sideshow:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.am-sideshow{display:none;position:fixed;z-index:30;top:calc(var(--top-h) + 16px);left:16px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
+:root{--side-off-w:64px}
+.am-sideshow{display:none;position:fixed;z-index:30;top:calc(var(--top-h) + 16px);left:10px;width:44px;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:6px 0;font-size:11px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.am-sideshow svg{width:17px;height:17px}
 .am-side h2{font:600 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 8px 8px}
 .am-side h2:first-child{margin-top:0}
 .am-side ol{list-style:none;margin:0;padding:0}
