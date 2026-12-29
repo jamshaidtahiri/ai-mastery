@@ -201,7 +201,7 @@ LESSON = dict(
     nb_intro="Now run your runtime: a journal you can read, crashes in the middle of steps, an approval that waits across restarts, a torn last line, and real kill -9.",
     keyterms=[("agent-runtime", "agent runtime"), ("event-journal", "journal"), ("idempotency-key", "idempotency key")],
     prev=("Lesson 71 · Agent factories", "Agents from specs.", "../71-agent-factories/"),
-    next=("Lesson 73 · The LLM threat model", "Stage 12 begins.", "../73-threat-model/"),
+    next=("Stage 11 project · Two agents that hand over work and survive a restart", "Put the stage together.", "../../projects/stage-11-two-agent-handover/"),
     next_text="Stage 11 ends here, with an optional project: two agents that hand over work and survive a restart. Stage 12 takes the whole system to small boards and air-gapped machines, starting with what can attack it.",
     read=f'Infante, <i>AI Agents and Applications</i> (Manning, 2026), chapters 5 and 12, for the LangGraph way of doing what you build here; LangGraph’s <a href="{LG}">persistence page</a> and Pydantic AI’s <a href="{PY}">durable execution page</a>.',
 )
