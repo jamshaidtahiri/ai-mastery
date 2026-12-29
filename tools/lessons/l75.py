@@ -118,6 +118,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where the same budget appears"
   </ul>
 '''))
 
+for _s in S: _s["body"] = _s["body"].replace("{STEPS}", STEPS)
+
 ROUTE = [("The budget", "Sections 1–2 · two limits, what sets speed", ["why", "speed"]),
          ("Fit and choose", "Sections 3–4 · what fits, two boards", ["memory", "boards"]),
          ("Plan your own", "Sections 5–8, the quiz, then the notebook", ["lab", "edge", "security", "meaning", "quiz", "code"])]

@@ -104,6 +104,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where you meet the same idea",
   </ul>
 '''))
 
+for _s in S: _s["body"] = _s["body"].replace("{STEPS}", STEPS)
+
 ROUTE = [("Pack it", "Sections 1–2 · what an air gap is, the bundle", ["why", "bundle"]),
          ("Install it", "Sections 3–4 · with no network, for the right machine", ["install", "platform"]),
          ("Carry and keep it", "Sections 5–8, the quiz, then the notebook", ["lab", "edge", "security", "meaning", "quiz", "code"])]

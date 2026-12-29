@@ -141,6 +141,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where threat models are used",
   </ul>
 '''))
 
+for _s in S: _s["body"] = _s["body"].replace("{STEPS}", STEPS)
+
 ROUTE = [("Map the threats", "Sections 1–2 · the threat model, the 2026 lists", ["why", "lists"]),
          ("Stop them", "Sections 3–4 · fixed controls against a filter, the dangerous combination", ["controls", "combo"]),
          ("Try and keep it", "Sections 5–8, the quiz, then the notebook", ["lab", "edge", "security", "meaning", "quiz", "code"])]

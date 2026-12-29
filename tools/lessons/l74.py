@@ -135,6 +135,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where you meet quantisation", 
   </ul>
 '''))
 
+for _s in S: _s["body"] = _s["body"].replace("{STEPS}", STEPS)
+
 ROUTE = [("Shrink", "Sections 1–3 · why, GPTQ, AWQ", ["why", "gptq", "awq"]),
          ("Check", "Sections 4–5 · what llama.cpp wrote, the key-value cache", ["gguf", "kv"]),
          ("Try and deploy", "Sections 6–9, the quiz, then the notebook", ["lab", "edge", "security", "meaning", "quiz", "code"])]

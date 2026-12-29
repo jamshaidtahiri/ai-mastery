@@ -102,6 +102,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where you meet the same idea",
   </ul>
 '''))
 
+for _s in S: _s["body"] = _s["body"].replace("{STEPS}", STEPS)
+
 ROUTE = [("Make it show", "Sections 1–3 · what to log, hash chain, keys and heads", ["why", "chain", "keys"]),
          ("Prove one entry", "Section 4 · Merkle proofs", ["merkle"]),
          ("Try and keep it", "Sections 5–8, the quiz, then the notebook", ["lab", "edge", "security", "meaning", "quiz", "code"])]

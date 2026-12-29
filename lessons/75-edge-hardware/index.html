@@ -48,7 +48,7 @@
   <p>Think of a cook who must walk to the store room for every ingredient of every dish. A faster cook does not help if the walk takes most of the time. To write one token, a language model must read <b>every weight once</b>: hundreds of millions of numbers, carried from memory to the processor. The multiplying is quick; the carrying is slow.</p>
   <h3>The sum, once</h3>
   <p>A model with 600 million weights at 4.5 bits a weight is 600 × 10⁶ × 4.5 / 8 ≈ 338 MB. A board that can read 34 GB a second could, at best, read those weights 34,000 / 338 ≈ 100 times a second: at most about 100 tokens a second, whatever its processor. Halve the bits and you double that ceiling; that is the main reason edge models are quantised (Lesson 74).</p>
-  {STEPS}
+  <div class="stepper" id="bsteps"><h3>Worked example: will it fit, and how fast?</h3><p>Qwen3-0.6B on a board with 8 GB and 102 GB/s. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 460 280" role="img" aria-label="Step-through of a memory and speed budget for a small model on a board"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
 
  </div>
 </section>
