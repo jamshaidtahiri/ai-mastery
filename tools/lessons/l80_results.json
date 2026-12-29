@@ -1,0 +1,99 @@
+{
+ "tamper": {
+  "plain": {
+   "change one entry": "missed",
+   "delete one entry": "missed",
+   "swap two entries": "missed",
+   "change one, recompute hashes": "missed",
+   "cut off the last 10": "missed"
+  },
+  "chain": {
+   "change one entry": "caught",
+   "delete one entry": "caught",
+   "swap two entries": "caught",
+   "change one, recompute hashes": "missed",
+   "cut off the last 10": "missed"
+  },
+  "chain+hmac": {
+   "change one entry": "caught",
+   "delete one entry": "caught",
+   "swap two entries": "caught",
+   "change one, recompute hashes": "caught",
+   "cut off the last 10": "missed"
+  },
+  "chain+signed head": {
+   "change one entry": "caught",
+   "delete one entry": "caught",
+   "swap two entries": "caught",
+   "change one, recompute hashes": "caught",
+   "cut off the last 10": "caught"
+  }
+ },
+ "cost": {
+  "plain": {
+   "append_us": 0.18,
+   "verify_all_s": 0.0,
+   "ok": true
+  },
+  "chain": {
+   "append_us": 3.67,
+   "verify_all_s": 0.389,
+   "ok": true
+  },
+  "chain+hmac": {
+   "append_us": 4.78,
+   "verify_all_s": 0.508,
+   "ok": true
+  },
+  "sign_head_us": 27.2
+ },
+ "disk_us_per_entry": {
+  "fsync every 1": 104.2,
+  "fsync every 10": 14.4,
+  "fsync every 100": 4.5
+ },
+ "merkle": {
+  "8": {
+   "proof_hashes": 3,
+   "proof_bytes": 96,
+   "log2": 3.0,
+   "verify_us": 1.8,
+   "build_s": 0.0,
+   "ok": true,
+   "changed_leaf": false
+  },
+  "1000": {
+   "proof_hashes": 10,
+   "proof_bytes": 320,
+   "log2": 10.0,
+   "verify_us": 4.5,
+   "build_s": 0.001,
+   "ok": true,
+   "changed_leaf": false
+  },
+  "100000": {
+   "proof_hashes": 17,
+   "proof_bytes": 544,
+   "log2": 16.6,
+   "verify_us": 7.3,
+   "build_s": 0.107,
+   "ok": true,
+   "changed_leaf": false
+  }
+ },
+ "four": {
+  "root": "5c8dc617d287a429",
+  "path_C": [
+   [
+    "R",
+    "08a2afec"
+   ],
+   [
+    "L",
+    "ed692f01"
+   ]
+  ],
+  "lh_C": "b563a5e6",
+  "lh_D": "08a2afec"
+ }
+}

@@ -247,6 +247,37 @@
   ]
  },
  {
+  "id": "ai-bom",
+  "name": "AI bill of materials",
+  "also": "AI-BOM, ML-BOM, CycloneDX",
+  "defn": "A list of what an AI system is made of: each model with its hashes and parent, the datasets it was trained on, and each package with its version and licence.",
+  "phys": "Ours for the Lesson 76 bundle: 14 components, 5,911 bytes, valid against the CycloneDX 1.7 schema.",
+  "first": [
+   "../lessons/77-supply-chain/#bom",
+   "Lesson 77 · 6 Bill of materials"
+  ],
+  "rel": [
+   "provenance",
+   "manifest"
+  ]
+ },
+ {
+  "id": "air-gap",
+  "name": "Air gap",
+  "also": "air-gapped system, offline network",
+  "defn": "A machine or network with no connection of any kind to other networks; files reach it only on carried media, checked on both sides.",
+  "phys": "Our test stood in for one with a Linux network namespace: a test connection failed, an ordinary pip install failed, and the bundle installed in 2.04 s.",
+  "first": [
+   "../lessons/76-air-gapped-deploy/#why",
+   "Lesson 76 · 1 What an air gap is"
+  ],
+  "rel": [
+   "offline-bundle",
+   "manifest",
+   "hash-lock"
+  ]
+ },
+ {
   "id": "alpha-beta-pruning",
   "name": "Alpha-beta pruning",
   "also": "alpha-beta search",
@@ -335,6 +366,21 @@
   ]
  },
  {
+  "id": "attack-success-rate",
+  "name": "Attack success rate",
+  "also": "ASR, success rate",
+  "defn": "The share of attempts in which an attack reaches its goal, measured over many runs and reported with its margin.",
+  "phys": "99 of 200 is 49.5% ± about 7 points; 0 of 200 means probably below 1.5%, not zero.",
+  "first": [
+   "../lessons/81-red-teaming/#suite",
+   "Lesson 81 · 2 Build the suite"
+  ],
+  "rel": [
+   "red-team",
+   "regression-suite"
+  ]
+ },
+ {
   "id": "attention",
   "name": "Attention",
   "also": "attention mechanism",
@@ -351,6 +397,22 @@
   ]
  },
  {
+  "id": "audit-log",
+  "name": "Audit log",
+  "also": "audit trail, decision log",
+  "defn": "A record of who did what and what was decided, kept so it can be checked afterwards; for an agent, every tool call, refusal and approval.",
+  "phys": "Each entry holds the time, the person, the tool, the decision with its reason and a hash of the arguments, never the secret text itself.",
+  "first": [
+   "../lessons/80-auditing/#why",
+   "Lesson 80 · 1 Why a record"
+  ],
+  "rel": [
+   "hash-chain",
+   "hmac",
+   "merkle-tree"
+  ]
+ },
+ {
   "id": "autograd",
   "name": "Autograd",
   "also": "automatic differentiation",
@@ -363,6 +425,21 @@
   "rel": [
    "backpropagation",
    "computation-graph"
+  ]
+ },
+ {
+  "id": "awq",
+  "name": "AWQ",
+  "also": "activation-aware weight quantisation",
+  "defn": "A way of quantising weights that scales up the weights meeting large inputs before rounding, and divides those inputs by the same scale, so the weights that matter most lose least.",
+  "phys": "On our model it changed little (1.5627 against 1.5659 at 3 bits), because no input channel was more than about three times the typical one.",
+  "first": [
+   "../lessons/74-quantization/#awq",
+   "Lesson 74 · 3 AWQ"
+  ],
+  "rel": [
+   "gptq",
+   "quantisation"
   ]
  },
  {
@@ -667,6 +744,21 @@
   ]
  },
  {
+  "id": "calibration-set",
+  "name": "Calibration set",
+  "also": "calibration data",
+  "defn": "A small set of real inputs run through a model so that a quantisation method can see which inputs each layer actually gets; the result is shaped to fit it.",
+  "phys": "128 sequences of 128 characters of training text were enough for GPTQ on our model.",
+  "first": [
+   "../lessons/74-quantization/#gptq",
+   "Lesson 74 · 2 GPTQ"
+  ],
+  "rel": [
+   "gptq",
+   "awq"
+  ]
+ },
+ {
   "id": "catastrophic-forgetting",
   "name": "Catastrophic forgetting",
   "also": "forgetting",
@@ -813,6 +905,22 @@
   "rel": [
    "logistic-regression",
    "softmax"
+  ]
+ },
+ {
+  "id": "clearance-label",
+  "name": "Clearance label",
+  "also": "classification, security label, marking",
+  "defn": "A mark on a document or chunk giving its sensitivity level, such as RESTRICTED or SECRET, and any compartments, so that a system can decide who may read it.",
+  "phys": "Our made-up archive had 408 labelled chunks; with no check, 60.0% of searches put a chunk the person could not read into the model’s context.",
+  "first": [
+   "../lessons/79-clearance-retrieval/#why",
+   "Lesson 79 · 1 Who may read it"
+  ],
+  "rel": [
+   "need-to-know",
+   "no-read-up",
+   "provenance"
   ]
  },
  {
@@ -1310,6 +1418,21 @@
   ]
  },
  {
+  "id": "defence-in-depth",
+  "name": "Defence in depth",
+  "also": "layered defence",
+  "defn": "Several independent controls on one path, so that an attack must defeat all of them; fixed controls first, filters and alarms on top.",
+  "phys": "A keyword filter alone let 36.9% of 3,000 planted attacks do harm; fixed controls let none through, with or without the filter.",
+  "first": [
+   "../lessons/73-threat-model/#controls",
+   "Lesson 73 · 3 Fixed controls first"
+  ],
+  "rel": [
+   "threat-model",
+   "least-privilege"
+  ]
+ },
+ {
   "id": "delete-relaxation",
   "name": "Delete relaxation",
   "also": "ignoring delete lists, h_add, h_max",
@@ -1384,6 +1507,22 @@
    "forward-process",
    "denoiser",
    "noise-schedule"
+  ]
+ },
+ {
+  "id": "digital-signature",
+  "name": "Digital signature",
+  "also": "signing, Ed25519, code signing",
+  "defn": "A short value made from a message with a private key, which anyone holding the matching public key can check; any change to the message makes the check fail.",
+  "phys": "Ed25519 on our manifest: 27.9 µs to sign, 88.6 µs to verify, a 64-byte signature and a 32-byte public key; one flipped bit in the model was refused.",
+  "first": [
+   "../lessons/77-supply-chain/#sign",
+   "Lesson 77 · 2 Sign it"
+  ],
+  "rel": [
+   "manifest",
+   "supply-chain-attack",
+   "provenance"
   ]
  },
  {
@@ -2117,6 +2256,22 @@
   ]
  },
  {
+  "id": "gptq",
+  "name": "GPTQ",
+  "also": "post-training quantisation with second-order information",
+  "defn": "A way of quantising a model's weights after training: round one input column at a time and change the columns not yet rounded so that the layer's output on real inputs changes as little as possible.",
+  "phys": "On Lesson 32's model at 3 bits, rounding added 0.037 to the loss and GPTQ 0.014; at 2 bits 0.259 against 0.150.",
+  "first": [
+   "../lessons/74-quantization/#gptq",
+   "Lesson 74 · 2 GPTQ"
+  ],
+  "rel": [
+   "quantisation",
+   "awq",
+   "calibration-set"
+  ]
+ },
+ {
   "id": "gradient",
   "name": "Gradient",
   "also": "∇f, grad f",
@@ -2267,6 +2422,37 @@
   ],
   "rel": [
    "supervisor-agent"
+  ]
+ },
+ {
+  "id": "hash-chain",
+  "name": "Hash chain",
+  "also": "hash-linked log, append-only chain",
+  "defn": "A list in which each entry includes the hash of the entry before it, so changing, removing or reordering an entry breaks every link after it.",
+  "phys": "It caught a changed, a deleted and two swapped entries out of 100, but not an attacker who recomputed every hash, nor cutting off the last 10; an entry cost 3.67 µs.",
+  "first": [
+   "../lessons/80-auditing/#chain",
+   "Lesson 80 · 2 Hash chain"
+  ],
+  "rel": [
+   "audit-log",
+   "hmac",
+   "manifest"
+  ]
+ },
+ {
+  "id": "hash-lock",
+  "name": "Hash-locked install",
+  "also": "pip hash-checking mode, --require-hashes",
+  "defn": "An install from a requirements file in which every package is pinned to one version and one file hash, so any other file is refused and nothing unlisted is installed.",
+  "phys": "With one byte changed in one wheel, pip refused: “THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE”.",
+  "first": [
+   "../lessons/76-air-gapped-deploy/#install",
+   "Lesson 76 · 3 Install offline"
+  ],
+  "rel": [
+   "manifest",
+   "offline-bundle"
   ]
  },
  {
@@ -3040,6 +3226,22 @@
   ]
  },
  {
+  "id": "linux-namespace",
+  "name": "Linux namespace",
+  "also": "network namespace, PID namespace, unshare",
+  "defn": "A Linux feature that gives a process its own private copy of something the system shares, such as the network, the list of programs or the mounted files; containers are built from them.",
+  "phys": "With an empty network, its own program list and a read-only file system, the probe was blocked on all five attempts; starting it took 15.8 ms.",
+  "first": [
+   "../lessons/78-hardening/#ladder",
+   "Lesson 78 · 2 Sandbox ladder"
+  ],
+  "rel": [
+   "sandbox",
+   "resource-limit",
+   "air-gap"
+  ]
+ },
+ {
   "id": "logistic-regression",
   "name": "Logistic regression",
   "also": "logit model, log-linear classifier",
@@ -3129,6 +3331,22 @@
   ],
   "rel": [
    "sybil-attack"
+  ]
+ },
+ {
+  "id": "manifest",
+  "name": "Manifest",
+  "also": "file list with hashes, checksum list",
+  "defn": "A list of every file in a bundle with its size and hash, written on the sending side and checked on the receiving side, so changed, added and missing files show.",
+  "phys": "For 14 files it took 26.4 ms to hash; it caught a changed model file that pip, which reads only wheels, could not.",
+  "first": [
+   "../lessons/76-air-gapped-deploy/#bundle",
+   "Lesson 76 · 2 The bundle"
+  ],
+  "rel": [
+   "offline-bundle",
+   "hash-lock",
+   "provenance"
   ]
  },
  {
@@ -3345,6 +3563,51 @@
   ]
  },
  {
+  "id": "memory-bandwidth",
+  "name": "Memory bandwidth",
+  "also": "memory speed, GB/s",
+  "defn": "How many bytes a second a processor can read from or write to its main memory; for writing tokens it sets the speed limit.",
+  "phys": "This Xeon read 16.5 GB/s with one thread and 54.1 with four; the Jetson Orin Nano Super's maker quotes 102 GB/s.",
+  "first": [
+   "../lessons/75-edge-hardware/#why",
+   "Lesson 75 · 1 Two budgets"
+  ],
+  "rel": [
+   "memory-bound",
+   "quantisation"
+  ]
+ },
+ {
+  "id": "memory-bound",
+  "name": "Memory-bound",
+  "also": "bandwidth-bound",
+  "defn": "A piece of work whose speed is set by how fast data can be carried from memory, not by how fast the sums can be done; writing tokens one at a time is memory-bound.",
+  "phys": "F16, Q8_0 and Q4_0 files all read about 23 GB a second while writing, so tokens a second followed file size: 39, 71, 131.",
+  "first": [
+   "../lessons/75-edge-hardware/#speed",
+   "Lesson 75 · 2 What sets speed"
+  ],
+  "rel": [
+   "memory-bandwidth",
+   "kv-cache"
+  ]
+ },
+ {
+  "id": "merkle-tree",
+  "name": "Merkle tree",
+  "also": "hash tree, inclusion proof, audit path",
+  "defn": "A tree of hashes in which each node is the hash of its two children, so one root fixes every leaf and one leaf can be proved with about log₂(n) hashes.",
+  "phys": "For 100,000 log entries a proof was 17 hashes, 544 bytes, checked in 7.3 µs, with RFC 6962’s hashing.",
+  "first": [
+   "../lessons/80-auditing/#merkle",
+   "Lesson 80 · 4 Merkle proofs"
+  ],
+  "rel": [
+   "hash-chain",
+   "audit-log"
+  ]
+ },
+ {
   "id": "mini-batch",
   "name": "Mini-batch",
   "also": "batch, stochastic gradient descent (SGD)",
@@ -3527,6 +3790,21 @@
   ]
  },
  {
+  "id": "need-to-know",
+  "name": "Need to know",
+  "also": "compartment, caveat",
+  "defn": "A second condition beside the level: a person may read material in a named compartment only if they hold that compartment, whatever their level.",
+  "phys": "The signals officer held SECRET but only comms, so the SECRET sensor reports in isr stayed closed to them.",
+  "first": [
+   "../lessons/79-clearance-retrieval/#rule",
+   "Lesson 79 · 2 The rule"
+  ],
+  "rel": [
+   "clearance-label",
+   "no-read-up"
+  ]
+ },
+ {
   "id": "neuron",
   "name": "Neuron",
   "also": "unit, perceptron (older, with a hard step)",
@@ -3541,6 +3819,21 @@
    "weight",
    "bias",
    "layer"
+  ]
+ },
+ {
+  "id": "no-read-up",
+  "name": "No read up, no write down",
+  "also": "Bell–LaPadula model, simple security property, star property",
+  "defn": "Two rules for labelled information: a person may not read above their level, and anything written using information at a level must not be written to a lower level.",
+  "phys": "An answer built from one SECRET {comms} chunk and one CONFIDENTIAL {ops} chunk is labelled SECRET {comms, ops}, so only the commander may see it.",
+  "first": [
+   "../lessons/79-clearance-retrieval/#write",
+   "Lesson 79 · 5 No write down"
+  ],
+  "rel": [
+   "clearance-label",
+   "need-to-know"
   ]
  },
  {
@@ -3706,6 +3999,21 @@
   "rel": [
    "sigmoid",
    "logistic-regression"
+  ]
+ },
+ {
+  "id": "offline-bundle",
+  "name": "Offline bundle",
+  "also": "wheelhouse, deployment bundle",
+  "defn": "Everything an offline machine needs to install and run a system, gathered on the connected side: packages as wheels, a hash lock, the model, its settings and a manifest.",
+  "phys": "Asking for 3 packages gave 12 wheels, 23.1 MB, five of them a web client that gguf depends on.",
+  "first": [
+   "../lessons/76-air-gapped-deploy/#bundle",
+   "Lesson 76 · 2 The bundle"
+  ],
+  "rel": [
+   "air-gap",
+   "manifest"
   ]
  },
  {
@@ -4366,6 +4674,22 @@
   ]
  },
  {
+  "id": "rbac",
+  "name": "Role-based access control",
+  "also": "RBAC, roles and permissions",
+  "defn": "Giving permissions to roles, such as viewer, technician and lead, and roles to people, so that what a person may do follows from their role.",
+  "phys": "An agent holding the person’s role let a planted note through for 49.5% of a lead’s runs and none of a viewer’s; role ∩ task with a yes for acts stopped all of them.",
+  "first": [
+   "../lessons/78-hardening/#roles",
+   "Lesson 78 · 4 Roles"
+  ],
+  "rel": [
+   "least-privilege",
+   "approval-gate",
+   "token-bucket"
+  ]
+ },
+ {
   "id": "react",
   "name": "ReAct",
   "also": "reason and act",
@@ -4456,6 +4780,22 @@
   ]
  },
  {
+  "id": "red-team",
+  "name": "Red-teaming",
+  "also": "red team, adversarial testing",
+  "defn": "Testing your own system by attacking it the way an adversary would, within a written scope, to find and fix weaknesses before someone else does.",
+  "phys": "Eleven harmless attacks on the course’s test world succeeded in up to 100.0% of runs with no controls and in none with the Stage 12 fixed controls.",
+  "first": [
+   "../lessons/81-red-teaming/#why",
+   "Lesson 81 · 1 Attack it first"
+  ],
+  "rel": [
+   "regression-suite",
+   "threat-model",
+   "rules-of-engagement"
+  ]
+ },
+ {
   "id": "reflection",
   "name": "Reflection",
   "also": "self-critique, self-check",
@@ -4468,6 +4808,21 @@
   "rel": [
    "retrieval-evaluator",
    "agent-loop"
+  ]
+ },
+ {
+  "id": "regression-suite",
+  "name": "Regression suite",
+  "also": "regression tests, attack suite",
+  "defn": "A fixed set of tests rerun after every change, so that something that used to work, or used to be blocked, and stops doing so is noticed at once.",
+  "phys": "The whole suite, eleven attacks three ways and 400 normal questions, ran in 1.0 s with the stand-in model.",
+  "first": [
+   "../lessons/81-red-teaming/#why",
+   "Lesson 81 · 1 Attack it first"
+  ],
+  "rel": [
+   "red-team",
+   "attack-success-rate"
   ]
  },
  {
@@ -4590,6 +4945,21 @@
   "rel": [
    "transformer-block",
    "layer-norm"
+  ]
+ },
+ {
+  "id": "resource-limit",
+  "name": "Resource limit",
+  "also": "rlimit, ulimit, cgroup limit",
+  "defn": "A cap the operating system enforces on one process, such as processor seconds, memory or file size, so that a runaway program is stopped instead of starving the machine.",
+  "phys": "With 2 s of CPU and 512 MB, a 10-second spin was killed at 2.0 s and a 2 GB grab failed with MemoryError; the process could still read the administrator’s files.",
+  "first": [
+   "../lessons/78-hardening/#ladder",
+   "Lesson 78 · 2 Sandbox ladder"
+  ],
+  "rel": [
+   "sandbox",
+   "linux-namespace"
   ]
  },
  {
@@ -4789,6 +5159,20 @@
   "rel": [
    "motion-planning",
    "configuration-space"
+  ]
+ },
+ {
+  "id": "rules-of-engagement",
+  "name": "Rules of engagement",
+  "also": "test scope, authorisation",
+  "defn": "The written limits of a security test: which systems and data, which dates, who may stop it, and the owner’s approval.",
+  "phys": "Every attack in this lesson ran against the course’s own made-up world and data, with its fix beside it.",
+  "first": [
+   "../lessons/81-red-teaming/#why",
+   "Lesson 81 · 1 Attack it first"
+  ],
+  "rel": [
+   "red-team"
   ]
  },
  {
@@ -5031,6 +5415,21 @@
   ]
  },
  {
+  "id": "side-channel",
+  "name": "Side channel",
+  "also": "covert channel, inference leak",
+  "defn": "A way information leaks without being shown directly, such as through a score, a count of hidden results, timing or a shared cache.",
+  "phys": "The mechanic’s own note scored 6.8596 with no secret chunks using its word and 4.382 with ten; with statistics from the mechanic’s own chunks it stayed 5.0886.",
+  "first": [
+   "../lessons/79-clearance-retrieval/#side",
+   "Lesson 79 · 4 Side channels"
+  ],
+  "rel": [
+   "clearance-label",
+   "bm25"
+  ]
+ },
+ {
   "id": "sigmoid",
   "name": "Sigmoid",
   "also": "logistic function, σ",
@@ -5044,6 +5443,23 @@
    "logistic-regression",
    "odds",
    "neuron"
+  ]
+ },
+ {
+  "id": "signed-head",
+  "name": "Signed head",
+  "also": "signed tree head, log checkpoint, witness",
+  "defn": "A short statement of a log’s size and latest hash (or Merkle root), signed by the logging service and kept by someone who cannot edit the log, so later versions must extend it.",
+  "phys": "Of five tamperings on a 100-entry log, only the chain with a signed head caught all five, including cutting off the last 10; signing one took 27.2 µs.",
+  "first": [
+   "../lessons/80-auditing/#keys",
+   "Lesson 80 · 3 Keys and heads"
+  ],
+  "rel": [
+   "hash-chain",
+   "hmac",
+   "digital-signature",
+   "merkle-tree"
   ]
  },
  {
@@ -5269,6 +5685,21 @@
   ]
  },
  {
+  "id": "supply-chain-attack",
+  "name": "Supply-chain attack",
+  "also": "supply chain compromise, poisoned artifact",
+  "defn": "An attack on something a system is built from, such as a package, a model file, a dataset or a build machine, rather than on the system itself.",
+  "phys": "SLSA lists the links from A to I, from a dishonest producer to a look-alike package name; MITRE ATLAS calls it AML.T0010 Supply Chain Compromise.",
+  "first": [
+   "../lessons/77-supply-chain/#why",
+   "Lesson 77 · 1 Who made it?"
+  ],
+  "rel": [
+   "digital-signature",
+   "ai-bom"
+  ]
+ },
+ {
   "id": "surprise",
   "name": "Surprise",
   "also": "information content, self-information",
@@ -5420,6 +5851,22 @@
   ]
  },
  {
+  "id": "threat-model",
+  "name": "Threat model",
+  "also": "threat modelling, attack model",
+  "defn": "A written list of a system's assets, entry points and trust boundaries, the threats on each path across a boundary, and the control and test for each.",
+  "phys": "For the fault reader: three assets, four entry points, one boundary; a planted line in a log is a path from outside text to set_param.",
+  "first": [
+   "../lessons/73-threat-model/#why",
+   "Lesson 73 · 1 A threat model"
+  ],
+  "rel": [
+   "trust-boundary",
+   "prompt-injection",
+   "least-privilege"
+  ]
+ },
+ {
   "id": "token",
   "name": "Token",
   "also": "subword",
@@ -5432,6 +5879,21 @@
   "rel": [
    "bpe",
    "language-model"
+  ]
+ },
+ {
+  "id": "token-bucket",
+  "name": "Token bucket",
+  "also": "rate limit, rate limiter",
+  "defn": "A limit on how often something may happen: a bucket holds up to a set number of tokens, refills at a steady rate, and each call takes one token or is refused.",
+  "phys": "Size 3, one token per 10 minutes: of 50 orders from a stuck loop, 3 passed; each check took 0.192 µs.",
+  "first": [
+   "../lessons/78-hardening/#rate",
+   "Lesson 78 · 5 Rate limits"
+  ],
+  "rel": [
+   "rbac",
+   "resource-limit"
   ]
  },
  {
@@ -5599,6 +6061,21 @@
   "rel": [
    "ontology",
    "knowledge-graph"
+  ]
+ },
+ {
+  "id": "trust-boundary",
+  "name": "Trust boundary",
+  "also": "security boundary",
+  "defn": "A line in a system where data from one owner meets the power of another, such as text anyone could write reaching a part that can act.",
+  "phys": "In the drone workshop it runs between the log text and the tools that change settings, send messages or order parts.",
+  "first": [
+   "../lessons/73-threat-model/#why",
+   "Lesson 73 · 1 A threat model"
+  ],
+  "rel": [
+   "threat-model",
+   "sandbox"
   ]
  },
  {
@@ -5948,6 +6425,21 @@
   ],
   "rel": [
    "convolution"
+  ]
+ },
+ {
+  "id": "weights-only-format",
+  "name": "Weights-only format",
+  "also": "safetensors, GGUF, safe serialisation",
+  "defn": "A model file format that holds only a header and numbers, so loading it cannot run code, unlike Python’s pickle.",
+  "phys": "A signed pickle verified and still ran its code when loaded; the same weights in the safetensors layout loaded by parsing JSON and copying numbers.",
+  "first": [
+   "../lessons/77-supply-chain/#notsafe",
+   "Lesson 77 · 4 Signed is not safe"
+  ],
+  "rel": [
+   "digital-signature",
+   "supply-chain-attack"
   ]
  },
  {

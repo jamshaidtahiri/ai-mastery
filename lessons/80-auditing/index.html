@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 80 · Auditing and tamper-evident logs · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="80-auditing" data-title="Lesson 80 · Auditing and tamper-evident logs">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-80-auditing.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-12">Stage 12 · Edge and secure deployment</a></li><li aria-current="page">Lesson 80</li></ol>
+  <h1>Auditing and tamper-evident logs</h1>
+  <p class="lede">A log is only useful if it tells the truth afterwards. You will chain entries by their hashes, key the chain, sign its head, test each against five tamperings, and prove one entry with a Merkle proof of 17 hashes.</p>
+  <p class="lmeta">Stage 12 · Lesson 80 · about 45 minutes · needs Lesson 78</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-80-auditing.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why chain keys"><span class="rt-n">1</span><div><a href="#why">Make it show</a><small>Sections 1–3 · what to log, hash chain, keys and heads</small><span class="rt-c"></span></div></li><li data-secs="merkle"><span class="rt-n">2</span><div><a href="#merkle">Prove one entry</a><small>Section 4 · Merkle proofs</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and keep it</a><small>Sections 5–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="80" data-stage="12" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why a record</a></li><li><a href="#chain">2 Hash chain</a></li><li><a href="#keys">3 Keys and heads</a></li><li><a href="#merkle">4 Merkle proofs</a></li><li><a href="#lab">5 Tamper lab</a></li><li><a href="#edge">6 Edge corner</a></li><li><a href="#security">7 Security corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · A record you can trust afterwards</h2>
+
+  <p>Lessons 77 to 79 decided what the agent may load, call and read. Each of those decisions should leave a line in an <a href="../../glossary/#audit-log">audit log</a>: who asked, which tool, what was decided and why. When something goes wrong, or when an inspector asks, the log is how you find out what happened.</p>
+  <p>That only works if the log tells the truth. The person most likely to want a line changed is the one whose mistake it records, or an attacker covering their tracks, and both may be able to edit the file. A plain text file can be changed without a trace. A <b>tamper-evident</b> log cannot stop the change, but makes it show. This lesson builds one step by step and tests each step against five kinds of tampering.</p>
+  <p>What goes in each line: the time, the person, the tool, the decision with its reason (Lesson 78’s “deny: not in role” or “ask a person: no”), the model file’s hash (Lesson 77), and a <b>hash</b> of the arguments and results rather than the text itself. The log must not become a copy of the secrets it watches: a SECRET answer written into a log that mechanics read is a write down (Lesson 79).</p>
+
+ </div>
+</section>
+<section class="band" id="chain">
+ <div class="wrap">
+  <h2>2 · Build it: a hash chain, and what it misses</h2>
+
+  <p>Start with what a hash gives you (Lesson 76): change one bit of a line and its SHA-256 changes completely. Now put into each entry the hash of the entry before it, called <code>prev</code>, and then hash the whole entry, <code>prev</code> included. That is a <a href="../../glossary/#hash-chain">hash chain</a>.</p>
+  <div class="note"><b>Worked example.</b> Entry 1 has prev = 000…0 and its hash is a1. Entry 2 has prev = a1 and its hash is b2. Entry 3 has prev = b2 and its hash is c3.<br>
+   Change a word in entry 2: its hash is no longer b2. Either you leave the stored b2, and checking entry 2 fails, or you write the new hash, and entry 3’s prev (still b2) no longer matches. Delete entry 2: entry 3’s prev points at a missing hash. Either way the check stops at the change.</div>
+  {STEPS}
+  <p>We built four logs of 100 entries and tried five tamperings on each:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>log</th><th>change one entry</th><th>delete one entry</th><th>swap two entries</th><th>change one, recompute hashes</th><th>cut off the last 10</th></tr></thead><tbody><tr><td>plain</td><td>missed</td><td>missed</td><td>missed</td><td>missed</td><td>missed</td></tr><tr><td>chain</td><td><b>caught</b></td><td><b>caught</b></td><td><b>caught</b></td><td>missed</td><td>missed</td></tr><tr><td>chain+hmac</td><td><b>caught</b></td><td><b>caught</b></td><td><b>caught</b></td><td><b>caught</b></td><td>missed</td></tr><tr><td>chain+signed head</td><td><b>caught</b></td><td><b>caught</b></td><td><b>caught</b></td><td><b>caught</b></td><td><b>caught</b></td></tr></tbody></table></div>
+  <p>A plain chain catches every clumsy edit. But it has two holes. Someone who can edit the file can also <b>recompute</b> every hash after their change, and the chain is perfect again. And cutting off the newest entries leaves a shorter chain that is still perfect. The next two rows close one hole each.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="keys">
+ <div class="wrap">
+  <h2>3 · Close the holes: a key for the chain, a signature for the head</h2>
+
+  <ul>
+   <li><b>HMAC.</b> Instead of a plain hash, each entry gets a hash mixed with a secret key, an <a href="../../glossary/#hmac">HMAC</a>. Without the key nobody can compute a valid one, so recomputing the chain after an edit fails. The key must belong to the logging service, never to the agent or to whoever might tamper. It did not help with cutting the end off: a shorter chain of valid HMACs is still valid.</li>
+   <li><b>A <a href="../../glossary/#signed-head">signed head</a>.</b> Every so often the logging service signs a small statement, the head: how many entries there are and the last hash. A shorter log no longer matches the count, and a recomputed one no longer matches the last hash; nobody without the private key can sign a new head. This caught all five.</li>
+   <li><b>Give the head away.</b> A signed head kept only in the same place as the log can be replaced together with the log, by someone who also has the key. Send each head to someone who cannot edit the log, such as a second machine, a security officer, or a printout in a safe. That copy is the <b>witness</b>. Tomorrow’s log must extend yesterday’s head: same entries up to yesterday’s count, then more.</li>
+  </ul>
+  <p>The costs are small. On our Xeon, adding an entry to a plain log took 0.18 µs, to a hash chain 3.67 µs and to an HMAC chain 4.78 µs. Signing a head took 27.2 µs. Checking a whole chain of 100,000 entries took 0.389 s. The real cost is the disk: writing an entry and forcing it to disk (fsync) every time cost 104.2 µs an entry, every 10 entries 14.4 µs, and every 100 entries 4.5 µs. Forcing less often is faster, but a power cut loses the entries since the last force; choose by how many decisions you can afford to lose.</p>
+
+ </div>
+</section>
+<section class="band" id="merkle">
+ <div class="wrap">
+  <h2>4 · Prove one entry without handing over the log</h2>
+
+  <p>An inspector asks: “Was the order refused at 10:41 really logged?” With a chain, proving it means handing over and checking every entry up to then. A <a href="../../glossary/#merkle-tree">Merkle tree</a> answers with a handful of hashes. Pair up the entries’ hashes, hash each pair, pair up those, and so on, until one hash is left: the root. Sign the root instead of the last hash.</p>
+  <div class="note"><b>Worked example with four entries A, B, C, D.</b> Leaves: h(A), h(B), h(C), h(D). Next level: h(A,B) and h(C,D). Root: h(h(A,B), h(C,D)).<br>
+   To prove C is in the log, hand over C and two hashes: h(D) and h(A,B). The inspector computes h(C), then h(C,D) from h(C) and h(D), then the root from h(A,B) and h(C,D), and compares it with the signed root. Change C and the root comes out different.<br>
+   Each level halves the count, so a proof needs about log₂(n) hashes: 2 for 4 entries, 10 for 1,000, 17 for 100,000.</div>
+  <p>We used the hashing from <a href="https://www.rfc-editor.org/rfc/rfc6962">RFC 6962</a>, the Certificate Transparency standard that public web certificates are logged with: a leaf is hashed with a 0x00 byte in front and a pair with 0x01 in front, so a leaf can never be passed off as a pair. For 100,000 entries the proof was 17 hashes, 544 bytes, and checking it took 7.3 µs; building the whole tree took 0.107 s. A changed entry failed its proof every time.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>5 · Try it: tamper with the log</h2>
+
+  <p>Pick a log and a tampering, then run the checks a reviewer would run.</p>
+  <div class="ctl">
+   <label>log <select id="ak"><option value="plain">plain lines</option><option value="chain">hash chain</option><option value="hmac">chain + HMAC</option><option value="head" selected>chain + signed head</option></select></label>
+   <label>tampering <select id="aa"><option value="change">change entry 40</option><option value="delete">delete entry 40</option><option value="swap">swap 40 and 41</option><option value="recompute">change 40, recompute hashes</option><option value="cut">cut off the last 10</option></select></label>
+   <label><input type="checkbox" id="aw" checked> a witness has yesterday’s head</label>
+   <button id="ago" class="pri">Check the log</button></div>
+  <div class="res" id="ares" aria-live="polite"></div>
+  <pre id="alog" class="small" style="max-height:16rem;overflow:auto"></pre>
+  <ol class="try">
+   <li>With a hash chain, which tampering gets through? What would the attacker need to be able to do?</li>
+   <li>With chain + HMAC, cut off the last 10. Why does the key not help?</li>
+   <li>With a signed head but no witness, could someone who also has the signing key hide a deletion?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>6 · Edge corner: logging on a small device</h2>
+
+  <ul>
+   <li><b>The hashing is cheap; the disk is not.</b> A chain entry cost 3.67 µs of processor time on our Xeon, while forcing every entry to disk cost 104.2 µs. We did not measure a board; on SD cards and small flash drives forcing is usually much slower, and every write wears the card a little. Force in small batches.</li>
+   <li><b>Ship heads, not logs.</b> A drone in the field can send a signed head of 104 bytes or so (a hash, a count and a signature) over a thin radio link, and the full log when it is back at base. The base checks the log extends every head it received.</li>
+   <li><b>Keep the key off the device if you can.</b> A captured device with its HMAC key or signing key can forge its own past. A hardware security chip that signs but never reveals the key is the usual answer.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>7 · Security corner: what the log is for</h2>
+
+  <ul>
+   <li><b>OWASP Top 10 for Agentic Applications</b>: after ASI08 Cascading Failures or ASI10 Rogue Agents the first question is which agent did what, in what order, on whose authority. A log you can trust is how you answer it, and how you notice what the other controls missed.</li>
+   <li><b>Log decisions, not secrets.</b> Hash arguments and results; keep the text in its own labelled store. A log of SECRET answers is itself SECRET.</li>
+   <li><b>Separate the duties.</b> The agent writes entries; only the logging service holds the key; a third party keeps the heads; a fourth reviews. No one person can both act and erase the record of acting.</li>
+   <li><b>A log nobody reads protects nothing.</b> Decide in advance who reviews which entries, how often, and what a refusal spike or a sudden quiet period means.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where you meet the same idea</h2>
+
+  <ul>
+   <li><b>A bound, numbered logbook.</b> Ships, aircraft and pharmacies keep logs in bound books with numbered pages, written in ink. A torn-out page shows as a gap in the numbers. That is the hash chain’s idea in paper.</li>
+   <li><b>The ship’s log countersigned by the captain each day.</b> The signature at the bottom of a page is a signed head: later pages cannot quietly replace that one.</li>
+   <li><b>Certificate Transparency.</b> Every certificate your browser trusts for a website is recorded in public Merkle-tree logs (RFC 6962), so a wrongly issued certificate cannot be hidden.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: find the first bad entry, check that today’s log extends yesterday’s signed head, and write the Merkle proof.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-80-auditing.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-80-auditing.ipynb">Open in Colab</a></p>
+  <p class="small">Everything runs in the browser version; the first start downloads Python and the cryptography library, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-80-auditing.ipynb"><code>lesson-80-auditing.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-80-auditing.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-80-auditing.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Every control in this stage was tested one at a time. Lesson 81 attacks the whole system at once, with every attack named from the 2026 lists, and the log from this lesson shows what each one did. See where this lesson leads on the <a href="../../concept-map/#audit">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> <a href="https://www.rfc-editor.org/rfc/rfc6962">RFC 6962</a>, section 2.1 (Merkle hash trees), short and readable; then <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST AI 600-1</a>, the actions under Information Integrity and Information Security, for what an organisation is expected to record.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#audit-log">audit log</a> · <a href="../../glossary/#hash-chain">hash chain</a> · <a href="../../glossary/#hmac">HMAC</a> · <a href="../../glossary/#signed-head">signed head</a> · <a href="../../glossary/#merkle-tree">Merkle tree</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 80 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../79-clearance-retrieval/"><small>Before this</small><b>Lesson 79 · Clearance-aware retrieval</b><span>Only the documents this person may read.</span></a>
+   <a href="../81-red-teaming/"><small>Next lesson</small><b>Lesson 81 · Red-teaming your own system</b><span>Attack it before someone else does.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 12, Lesson 80</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-80-auditing.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["In a hash chain, what does each entry contain besides its own data?", ["The whole previous entry, copied in full", "The hash of the entry before it", "A timestamp from the internet", "The private key"], 1, "That link is what makes a gap or edit show.", ["Only its hash.", null, "Time is local data.", "Keys never go in the log."]], ["Which tampering did a plain hash chain miss?", ["Deleting one entry from the middle of the log, then saving it", "Swapping two entries", "Changing one entry and recomputing all later hashes", "Changing one entry and nothing else"], 2, "Anyone can recompute plain hashes.", ["The next prev no longer matched.", "The prev links broke.", null, "Its hash no longer matched."]]], "q2": [["How many hashes did the proof for one of 100,000 entries need?", ["17", "100,000, one for each entry in the whole log", "1", "50,000"], 0, "About log₂(n).", [null, "That is the whole log.", "One is the root only.", "Half the log is far too many."]], ["Why does RFC 6962 hash a leaf with 0x00 in front and a pair with 0x01?", ["To make hashing faster on small devices", "To save space", "To sort the leaves", "So a leaf can never pass as a pair"], 3, "Different prefixes, different kinds.", ["It is the same speed.", "It adds a byte.", "Order comes from position.", null]]], "final": [["What does a tamper-evident log do?", ["Stops anyone writing to it", "Makes changes show", "Encrypts the entries", "Deletes old entries"], 1, "It cannot prevent, only reveal.", ["The agent must write to it.", null, "That is a different property.", "Retention is a separate choice."]], ["Why did HMAC catch “change one, recompute hashes”?", ["HMAC is longer than SHA-256, so it is much harder for anyone to forge", "HMAC entries cannot be read", "The chain was shorter", "The attacker could not compute valid HMACs without the key"], 3, "The key belongs only to the logging service.", ["Same length.", "They are readable.", "Length did not change.", null]], ["Which log caught cutting off the last 10 entries?", ["Plain lines", "Hash chain, checked from the first entry", "Chain + signed head", "Chain + HMAC"], 2, "The head records the count.", ["Nothing checks it.", "A shorter chain is still a chain.", null, "A shorter chain of valid HMACs is valid."]], ["Why send each signed head to a witness?", ["So someone who also has the key cannot replace log and head together", "To make the log faster to write and to check later", "To save disk", "To encrypt it"], 0, "The witness cannot edit the log.", [null, "Speed is not the point.", "Heads are tiny anyway.", "Heads are not secret."]], ["Forcing every entry to disk cost about 104 µs; every 100 entries, about 4.5 µs. What is the trade?", ["Batching needs a network", "No trade: batching is always better in every possible way", "Batching breaks the hash chain", "Faster, but a power cut loses the last batch"], 3, "Choose by what you can afford to lose.", ["It is all local.", "It risks recent entries.", "The chain is unchanged.", null]], ["What should the log hold for a tool call’s arguments?", ["The full text, including any secrets", "A hash of them", "Nothing", "The model’s weights"], 1, "Record that it happened, not the secret itself.", ["The log would become secret.", null, "Then nothing can be checked.", "Unrelated."]], ["An inspector wants proof that one entry is in a 100,000-entry log. What do you give?", ["The entry, its Merkle proof and the signed root", "The whole log", "Only the root, signed by the logging service’s key", "The private key"], 0, "About 17 hashes and a signature.", [null, "Far more than needed.", "The root alone proves nothing about one entry.", "Never."]], ["Who should hold the HMAC key?", ["The agent, since it writes the entries", "Everyone, for convenience", "Only the logging service", "Nobody; it is thrown away"], 2, "The one that might tamper must not hold it.", ["Then it could forge entries.", "Then anyone could forge.", null, "Then nothing can be checked."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const AS=[['entry 1','Entry 1: prev = 000…0. Hash the entry: a1.',0],['entry 2','Entry 2: prev = a1. Hash it: b2.',0],['entry 3','Entry 3: prev = b2. Hash it: c3. The chain is complete.',0],
+ ['edit 2','Someone changes a word in entry 2. Its hash is now x9, not b2.',1],['check','Checking: entry 1 fine; entry 2’s stored hash b2 ≠ x9, or if they wrote x9, entry 3’s prev b2 ≠ x9. The check stops at the change.',2]];
+function drawA(st,i){i=Math.max(0,Math.min(i,AS.length-1));const s=AS[i];let h='';const n=Math.min(i+1,3);
+ for(let j=0;j<n;j++){const bad=s[2]>0&&j===1,warn=s[2]===2&&j>=1;const x=20+j*150;
+  h+=`<rect x="${x}" y="60" width="130" height="90" rx="8" style="fill:var(--card);stroke:var(--${warn?'hot':bad?'hot':'acc'})"/>`;
+  h+=`<text x="${x+10}" y="82" style="font:600 12px var(--f-mono);fill:var(--ink)">entry ${j+1}</text>`;
+  h+=`<text x="${x+10}" y="104" style="font:12px var(--f-mono);fill:var(--mute)">prev ${['000…0','a1','b2'][j]}</text>`;
+  h+=`<text x="${x+10}" y="126" style="font:12px var(--f-mono);fill:var(--${bad?'hot':'ink'})">hash ${bad?'x9':['a1','b2','c3'][j]}</text>`;
+  if(j<n-1)h+=`<line x1="${x+130}" y1="105" x2="${x+150}" y2="105" style="stroke:var(--mute)"/>`}
+ if(s[2]===2)h+=`<text x="20" y="190" style="font:600 13px var(--f-body);fill:var(--hot)">check fails at entry 2</text>`;return h}
+AM.stepper('asteps',{steps:AS.map(x=>[x[0],x[1],'']),draw:drawA});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const TBL={plain:{change:0,delete:0,swap:0,recompute:0,cut:0},chain:{change:1,delete:1,swap:1,recompute:0,cut:0},hmac:{change:1,delete:1,swap:1,recompute:1,cut:0},head:{change:1,delete:1,swap:1,recompute:1,cut:1}};
+const WHY={change:'entry 40’s hash no longer matches its contents',delete:'entry 41’s prev points at a hash that is gone',swap:'entry 40’s prev no longer matches the entry before it',
+ recompute:{chain:'every hash was recomputed, so the chain is perfect again',hmac:'the attacker has no key, so the recomputed HMACs are wrong',head:'the new last hash does not match the signed head'},
+ cut:{plain:'',chain:'a shorter chain is still a perfect chain',hmac:'a shorter chain of valid HMACs is still valid',head:'the signed head says 100 entries; there are 90'}};
+function go(){const k=$('ak').value,a=$('aa').value,w=$('aw').checked;const hit=TBL[k][a];const log=[];
+ log.push('log: '+$('ak').selectedOptions[0].text+'\ntampering: '+$('aa').selectedOptions[0].text+'\n');
+ if(k==='plain')log.push('plain lines: there is nothing to check, so every edit is invisible.');
+ else{const why=typeof WHY[a]==='string'?WHY[a]:WHY[a][k];log.push((hit?'CAUGHT: ':'missed: ')+why)}
+ if(k==='head')log.push(w?'witness: yesterday’s head is held elsewhere, so even someone with the signing key cannot rewrite what it covers.':'no witness: someone who also holds the signing key could replace the log and its head together.');
+ $('ares').innerHTML=`<div><span>Tampering</span><b>${hit?'caught':'missed'}</b></div><div><span>Witness</span><b>${k==='head'?(w?'yes':'no'):'–'}</b></div>`;
+ $('alog').textContent=log.join('\n')}
+['ak','aa','aw'].forEach(i=>$(i).oninput=go);$('ago').onclick=go;go();
+
+}
+</script>
+</body>
+</html>

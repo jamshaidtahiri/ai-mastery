@@ -1,0 +1,58 @@
+{
+ "network_in_namespace": "none",
+ "network_error": "socket.gaierror: [Errno -3] Temporary failure in name resolution",
+ "install": {
+  "rc": 0,
+  "seconds": 2.04,
+  "imports": "2.3.5 46.0.3"
+ },
+ "ordinary_install": {
+  "rc": 1,
+  "seconds": 0.41,
+  "last": "hint: Are you connected to the Internet? If so, check whether your system can connect to files.pythonhosted.org before trying again. There may be a firewall or "
+ },
+ "changed_wheel": {
+  "rc": 1,
+  "says": [
+   "ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them."
+  ]
+ },
+ "missing_wheel": {
+  "rc": 1,
+  "says": [
+   "ERROR: Could not find a version that satisfies the requirement pycparser==3.12 (from versions: none)",
+   "ERROR: No matching distribution found for pycparser==3.12"
+  ]
+ },
+ "bundle": {
+  "wheels": {
+   "files": 12,
+   "bytes": 23066901
+  },
+  "model": {
+   "files": 1,
+   "bytes": 715616
+  }
+ },
+ "hash": {
+  "hash_ms": 26.4,
+  "files": 14
+ },
+ "asked": [
+  "numpy==2.3.5",
+  "gguf==0.19.0",
+  "cryptography==46.0.3"
+ ],
+ "got": 12,
+ "http_stack": [
+  "requests",
+  "urllib3",
+  "certifi",
+  "idna",
+  "charset-normalizer"
+ ],
+ "aarch64": {
+  "manylinux2014": "no numpy 2.3.5 wheel for cp312 aarch64 with this tag",
+  "manylinux_2_28": "numpy-2.3.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl"
+ }
+}

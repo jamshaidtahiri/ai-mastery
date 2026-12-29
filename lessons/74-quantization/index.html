@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 74 · Quantisation in depth · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="74-quantization" data-title="Lesson 74 · Quantisation in depth">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-74-quantization.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-12">Stage 12 · Edge and secure deployment</a></li><li aria-current="page">Lesson 74</li></ol>
+  <h1>Quantisation in depth: GGUF, GPTQ, AWQ</h1>
+  <p class="lede">To fit a board, a model’s weights and its key-value cache must shrink. You will write GPTQ and AWQ yourself, quantise the course’s own model down to 2 bits, read back what llama.cpp really wrote, and store the cache at 8 and 4 bits.</p>
+  <p class="lmeta">Stage 12 · Lesson 74 · about 55 minutes · needs Lessons 23 and 35</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-74-quantization.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why gptq awq"><span class="rt-n">1</span><div><a href="#why">Shrink</a><small>Sections 1–3 · why, GPTQ, AWQ</small><span class="rt-c"></span></div></li><li data-secs="gguf kv"><span class="rt-n">2</span><div><a href="#gguf">Check</a><small>Sections 4–5 · what llama.cpp wrote, the key-value cache</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and deploy</a><small>Sections 6–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="74" data-stage="12" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why shrink</a></li><li><a href="#gptq">2 GPTQ</a></li><li><a href="#awq">3 AWQ</a></li><li><a href="#gguf">4 What llama.cpp did</a></li><li><a href="#kv">5 KV cache</a></li><li><a href="#lab">6 Rounding lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#security">8 Security corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Why shrink a model, and what it costs</h2>
+
+  <p>A model’s weights are just numbers. Stored as 16-bit numbers, a model with 600 million weights needs about 1.2 GB; a small board may have 8 GB for everything. <a href="../../glossary/#quantisation">Quantisation</a> stores each weight with fewer bits, and Lesson 35 showed the plain way: 8 or 4 bits with one scale for each block of 32 numbers. This lesson goes further down, to 3 and 2 bits, where plain rounding starts to hurt, and tries two smarter methods that real model files use, GPTQ and AWQ.</p>
+  <p>Think of measuring a room with a tape marked only every 10 cm. Every length is rounded to the nearest mark, so each is a little wrong. Round once, and the error is small. But if you lay twenty measured planks end to end, the errors can add up. The smarter methods do not get better marks; they choose the roundings so that the errors cancel instead of adding up.</p>
+  <h3>The numbers, worked once</h3>
+  <p>Take one group of four weights: 0.10, −0.30, 0.25, 0.05, and 2 bits, so 4 levels. The smallest is −0.30 and the largest 0.25, so the step is (0.25 − (−0.30)) / 3 ≈ 0.183 and the levels are −0.30, −0.117, 0.067, 0.25. Round each weight to the nearest level: 0.10 → 0.067, −0.30 → −0.30, 0.25 → 0.25, 0.05 → 0.067. Errors: −0.033, 0, 0, +0.017. The group stores 2 bits a weight, plus a 16-bit step and a 16-bit lowest level for the whole group.</p>
+  <p>So a group of 32 at <i>b</i> bits costs <i>b</i> + 32 / 32 = <b><i>b</i> + 1 bits a weight</b> with this layout; a group of 128 costs <i>b</i> + 0.25. Bigger groups are cheaper but share one step among more weights, so the step fits each weight less well.</p>
+
+ </div>
+</section>
+<section class="band" id="gptq">
+ <div class="wrap">
+  <h2>2 · GPTQ: round one column, fix the rest</h2>
+
+  <p><a href="../../glossary/#gptq">GPTQ</a> (<a href="https://arxiv.org/abs/2210.17323">Frantar and others, 2022</a>) quantises a layer one input column at a time. After rounding a column it looks at the error it just made and changes the columns not yet rounded so that the layer’s <b>output</b> on real inputs stays as close as possible to the original. It needs a small calibration set: some real text to run through the model, so that it knows which inputs the layer actually sees.</p>
+  <p>The weighting comes from H = XᵀX, built from the layer’s inputs X. If two inputs usually move together, an error on one can be cancelled by a change on the other. The paper calls this using approximate second-order information; in plain words, it knows which mistakes the next weights can make up for.</p>
+  {STEPS}
+  <p>We wrote GPTQ in about 20 lines (the plain version, without the paper’s speed tricks) and ran it on Lesson 32’s model, block by block, with 128 sequences of training text for calibration. Loss on held-out text, lower is better:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>bits a weight (+1 for scales)</th><th>round to nearest</th><th>GPTQ</th><th>AWQ</th></tr></thead><tbody>
+   <tr><td>32-bit original</td><td class="num" colspan="3">1.5287</td></tr>
+   <tr><td class="num">8</td><td class="num">1.5288</td><td class="num">1.5288</td><td class="num">1.5287</td></tr><tr><td class="num">4</td><td class="num">1.5323</td><td class="num">1.5311</td><td class="num">1.5324</td></tr><tr><td class="num">3</td><td class="num">1.5659</td><td class="num">1.5431</td><td class="num">1.5627</td></tr><tr><td class="num">2</td><td class="num">1.7876</td><td class="num">1.6791</td><td class="num">1.7774</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li><b>At 8 and 4 bits, method hardly matters.</b> The loss moved by 0.004 at most. For this model, plain 4-bit rounding in groups of 32 is already enough.</li>
+   <li><b>At 3 bits, GPTQ kept two thirds of what rounding lost.</b> Rounding added 0.037 to the loss, GPTQ 0.014.</li>
+   <li><b>At 2 bits, both hurt</b>, but GPTQ much less: a loss of 1.679 against 1.788. As perplexity, the number of characters the model is choosing between, that is 5.36 against 5.98, from 4.61.</li>
+  </ul>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="awq">
+ <div class="wrap">
+  <h2>3 · AWQ: protect the weights that meet big inputs</h2>
+
+  <p><a href="../../glossary/#awq">AWQ</a> (<a href="https://arxiv.org/abs/2306.00978">Lin and others, 2023</a>) starts from an observation: a weight matters more when the input it multiplies is large. The paper finds that protecting about 1% of the weights greatly cuts the error, and that you find them by looking at the <b>activations</b>, not the weights. Rather than keep them at higher precision, AWQ multiplies each input channel’s weights by a scale before rounding and divides the input by the same scale, which gives the same answer before rounding and a smaller error after. It needs no backpropagation, only a calibration set.</p>
+  <p>On our model AWQ did almost nothing: 1.5627 against 1.5659 at 3 bits. The reason is in the activations. In block 1 the largest input channel is only 1.7 to 3.1 times the typical one, so there are no big inputs to protect. The paper’s gains come from large models whose activations have a few channels far larger than the rest. That is the honest lesson: <b>measure on your own model</b>; a method that wins on one model may do nothing on another.</p>
+
+ </div>
+</section>
+<section class="band" id="gguf">
+ <div class="wrap">
+  <h2>4 · What llama.cpp’s quantiser really did</h2>
+
+  <p>llama.cpp has its own formats: Q8_0 and Q4_0 from Lesson 35, and the “K-quants” such as Q4_K_M, which pack blocks of 256 numbers with a second level of scales. We asked its quantiser for each type on the same model and then read back the type of every tensor in the file:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>asked for</th><th>file bytes</th><th>loss</th><th>types it actually wrote, for the 36 tensors in the blocks</th></tr></thead><tbody>
+   <tr><td>F16</td><td class="num">1,606,592</td><td class="num">1.5181</td><td>F16 28, F32 8</td></tr><tr><td>Q8_0</td><td class="num">1,022,816</td><td class="num">1.5180</td><td>Q8_0 24, F32 8, F16 4</td></tr><tr><td>Q4_0</td><td class="num">715,616</td><td class="num">1.5188</td><td>Q4_0 24, F32 8, F16 4</td></tr><tr><td>Q4_K_M</td><td class="num">804,704</td><td class="num">1.5206</td><td>Q5_0 22, F32 8, F16 4, Q8_0 2</td></tr><tr><td>Q3_K_M</td><td class="num">734,048</td><td class="num">1.5188</td><td>Q4_0 16, F32 8, Q5_0 6, F16 4, Q5_1 2</td></tr><tr><td>Q2_K</td><td class="num">715,616</td><td class="num">1.5188</td><td>Q4_0 24, F32 8, F16 4</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li><b>Ask for Q2_K, get Q4_0.</b> K-quants need rows that divide by 256; ours have 128 or 344 numbers, so llama.cpp fell back to other types without stopping. The Q2_K file is byte for byte the size of the Q4_0 one. Always read back what you got.</li>
+   <li><b>Some tensors stayed at 16 bits.</b> The four <code>ffn_down</code> layers have rows of 344, which do not divide even by 32, so they were never quantised.</li>
+   <li><b>The losses here are on a different set of windows</b> from the table above, so compare within each table, not across them.</li>
+  </ul>
+  <p>A model built for llama.cpp, with widths such as 1,024 or 4,096, has none of these problems. A small model of your own may, and the fall-back is silent.</p>
+
+ </div>
+</section>
+<section class="band plane" id="kv">
+ <div class="wrap">
+  <h2>5 · Shrink the key-value cache too</h2>
+
+  <p>The weights are not the only thing in memory. Lesson 35’s <a href="../../glossary/#kv-cache">key-value cache</a> keeps, for every token so far, a key and a value in every layer, and it grows with the length of the text. llama.cpp can store it at 8 or 4 bits as well (with flash attention turned on for the values). On our model, loss on the same windows:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>keys and values stored as</th><th>loss</th><th>bytes a token, our model</th><th>KiB a token, Qwen3-0.6B (by our sums)</th></tr></thead><tbody>
+   <tr><td>16-bit</td><td class="num">1.5181</td><td class="num">2,048</td><td class="num">112.0</td></tr>
+   <tr><td>8-bit (q8_0)</td><td class="num">1.5180</td><td class="num">1,088</td><td class="num">59.5</td></tr>
+   <tr><td>4-bit (q4_0)</td><td class="num">1.5256</td><td class="num">576</td><td class="num">31.5</td></tr>
+   <tr><td>keys 8-bit, values 4-bit</td><td class="num">1.5205</td><td class="num">832</td><td class="num">45.5</td></tr>
+  </tbody></table></div>
+  <p>An 8-bit cache cost nothing we could measure and halves the cache. A 4-bit cache cost more than 4-bit weights did (0.0075 against 0.0007), because every attention step reads every stored key. Keeping keys at 8 bits and values at 4 sat in between. For Qwen3-0.6B (Lesson 35: 112 KiB a token at 16 bits), 4,096 tokens of context take 448 MiB at 16 bits and 238 MiB at 8 bits, by the same arithmetic; on a board with a few GB, that is the difference between one long conversation and two.</p>
+  <p><b>TurboQuant</b>, a newer way of compressing the cache, is talked about widely. We checked: it is not in upstream llama.cpp (<a href="https://github.com/ggml-org/llama.cpp/discussions/20969">llama.cpp discussion 20969</a>, where it lives in forks), and the llama-cpp-python 0.3.38 we use has no such type. Use what your runtime ships, and check again when you build.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: round a row of weights</h2>
+
+  <p>Sixteen weights from one row of our model. Choose the bits and the group size, and compare plain rounding with GPTQ-style error passing, where each rounding error is passed on to the next weight in the group.</p>
+  <div class="ctl"><label for="qb">Bits</label><input type="range" id="qb" min="2" max="8" step="1" value="3"><b id="qbv" class="num">3</b>
+   <label for="qg">Group size</label><select id="qg"><option>4</option><option selected>8</option><option>16</option></select>
+   <label><input type="checkbox" id="qe"> pass each error on to the next weight</label></div>
+  <svg id="qsvg" viewBox="0 0 460 200" role="img" aria-label="The weights and their rounded values"></svg>
+  <div class="res" id="qres" aria-live="polite"></div>
+  <ol class="try">
+   <li>At 8 bits, how big is the worst error? Now go to 2.</li>
+   <li>At 3 bits, change the group size from 16 to 4. Why does the error fall, and what does it cost in bits a weight?</li>
+   <li>Tick “pass each error on”. The single errors do not shrink, but look at the sum of the row. Why does that matter for the layer’s output?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: choosing bits for a board</h2>
+
+  <ul>
+   <li><b>Start at Q8_0 for anything small.</b> Our file went from 1,606,592 to 1,022,816 bytes with no change in loss we could measure.</li>
+   <li><b>Q4 is the usual step for a board.</b> For our model 715,616 bytes and a loss change of 0.0007. On a model built for llama.cpp, pick a K-quant such as Q4_K_M and read back the tensor types.</li>
+   <li><b>Below 4 bits, use GPTQ or a method like it</b>, and measure on text like yours: 3-bit rounding cost 0.037 in loss here, GPTQ 0.014.</li>
+   <li><b>Quantise the cache to 8 bits before you shorten the context.</b> It halves the cache and cost nothing we could see.</li>
+   <li><b>Speed is not the point here.</b> Our model is so small that its speed is set by the overheads, not the bits. Lesson 75 measures what sets speed for a model big enough to matter.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="security">
+ <div class="wrap">
+  <h2>8 · Security corner: a quantised file is a new file</h2>
+
+  <ul>
+   <li><b>Converted and quantised weights are new items.</b> A Q4 file is not the model you checked; it has a new hash and new behaviour. Record which file it came from, with which tool and version and which settings, and check it again (Lesson 77).</li>
+   <li><b>Quantisation can change behaviour, not only the loss.</b> Egashira and others (<a href="https://arxiv.org/abs/2405.18137">Exploiting LLM Quantization</a>, 2024) built models that look harmless at full precision and turn harmful once quantised with widely used methods. Test the file you will deploy, with your attack suite (Lesson 81), not only the original.</li>
+   <li><b>The calibration set is input too.</b> GPTQ and AWQ shape the weights to fit it. Use your own trusted text, and keep it with the record of the file.</li>
+   <li><b>Read back what you got.</b> A silent fall-back, as with Q2_K here, means the file is not what its name says. Check tensor types and sizes before you sign a file.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where you meet quantisation</h2>
+
+  <ul>
+   <li><b>Model downloads.</b> Open models are shared in GGUF files named by their type, such as Q4_K_M, and in GPTQ and AWQ versions for graphics cards. The name tells you the method, never the quality on your task.</li>
+   <li><b>Photos and music.</b> JPEG and MP3 also store fewer bits where the eye and ear notice least. AWQ’s idea, protect what matters most to the output, is the same idea.</li>
+   <li><b>Phones.</b> The models in a phone’s keyboard and camera run at 8 bits or fewer, so they fit beside everything else and use less battery.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now quantise the model yourself: round to nearest at 4, 3 and 2 bits, GPTQ block by block, AWQ on one layer, and ask llama.cpp for a type it cannot give.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-74-quantization.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-74-quantization.ipynb">Open in Colab</a></p>
+  <p class="small">Sections 1 to 4 are NumPy and run in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. Section 5 runs llama.cpp’s own quantiser and needs <code>pip install llama-cpp-python gguf</code>, so run it in Colab or on your own computer. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-74-quantization.ipynb"><code>lesson-74-quantization.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-74-quantization.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-74-quantization.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>A smaller file is only half the answer. Lesson 75 works out what a board’s memory and memory speed allow, and measures why the speed of a model is set by how fast its weights can be read. See where this lesson leads on the <a href="../../concept-map/#quant">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Huyen, <i>AI Engineering</i> (O’Reilly, 2025), chapter 9, Inference Optimization, the quantisation part; then the abstracts and method sections of <a href="https://arxiv.org/abs/2210.17323">GPTQ</a> (section 3) and <a href="https://arxiv.org/abs/2306.00978">AWQ</a> (section 3).</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#quantisation">quantisation</a> · <a href="../../glossary/#gptq">GPTQ</a> · <a href="../../glossary/#awq">AWQ</a> · <a href="../../glossary/#calibration-set">calibration set</a> · <a href="../../glossary/#kv-cache">key-value cache</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 74 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../73-threat-model/"><small>Before this</small><b>Lesson 73 · The LLM threat model</b><span>What can attack it.</span></a>
+   <a href="../75-edge-hardware/"><small>Next lesson</small><b>Lesson 75 · Edge hardware budgets</b><span>What fits, and how fast.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 12, Lesson 74</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-74-quantization.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["A group of 32 weights at 3 bits, with a 16-bit step and a 16-bit lowest level. How many bits is that a weight?", ["3, because the scales are too small to count", "35, because each group holds 32 weights", "6, because each group has two extra numbers", "4"], 3, "3 + 32 / 32 = 4.", ["32 bits shared by 32 weights is 1 more each.", "That is the group size plus three.", "The two extra numbers are shared by all 32 weights.", null]], ["What does GPTQ do after it rounds one column of a layer?", ["It changes the columns not yet rounded, to make up", "It rounds the same column again with a much finer step size", "It trains the whole model again", "It throws the error away"], 0, "Errors cancel instead of adding up.", [null, "The levels stay the same.", "No training, only one pass.", "That is plain rounding."]]], "q2": [["You asked llama.cpp for Q2_K and the file is the size of a Q4_0 one. What happened?", ["The file was damaged on its way to the disk and is now unreadable", "Q2_K is the same thing as Q4_0", "The rows did not divide by 256, so it fell back", "The model was too small to store"], 2, "Read back the tensor types.", ["The file loads and runs.", "They are different formats.", null, "Size was not the problem."]], ["Which cut cost nothing measurable on our model?", ["Keeping only every second key in the cache and dropping the rest", "Storing the cache at 8 bits", "Storing the cache at 4 bits", "Dropping the cache altogether"], 1, "Half the memory, the same loss.", ["That throws information away.", null, "That cost more than 4-bit weights.", "Then every step recomputes everything (Lesson 35)."]]], "final": [["Why can plain rounding at 2 bits hurt a model so much more than at 4?", ["Two bits give 4 levels, so each error is large", "Two-bit numbers cannot be stored in any GGUF file at all", "The model forgets its vocabulary", "Rounding at 2 bits is slower"], 0, "Fewer levels, bigger steps.", [null, "Several 2-bit formats exist.", "The embedding was kept in 32-bit.", "Speed was not measured here."]], ["What does GPTQ need besides the weights?", ["The training code of the original model, to run it again", "Real text, to see the inputs each layer gets", "A graphics card", "The model's licence key"], 1, "A calibration set.", ["It never trains.", null, "Ours ran on a processor.", "There is none."]], ["Why did AWQ hardly help our model?", ["Our calibration set was far too small to show anything", "AWQ does not work on character models", "It was run at the wrong number of bits", "Its input channels were all of similar size"], 3, "Nothing big to protect.", ["GPTQ used the same set and helped.", "It works on any linear layer.", "We tried 8, 4, 3 and 2.", null]], ["At 3 bits, what did a larger group size do to the loss?", ["Nothing", "It made it go down, because the bigger groups held more numbers", "It made it go up", "It made the file larger"], 2, "One step shared by more weights fits each less well.", ["16 to 128 changed it.", "Fewer scales, worse fit.", null, "Larger groups store fewer scales."]], ["Why did a 4-bit cache cost more than 4-bit weights here?", ["Values are much larger numbers than the weights are", "Every attention step reads every stored key", "The cache is stored on the disk", "It was not really 4-bit"], 1, "Small errors in many keys move every attention score.", ["Size is not the issue.", null, "It is in memory.", "We set it to q4_0."]], ["A quantised file passed your tests at 16 bits. What should you do before you deploy the Q4 file?", ["Nothing, because it is the same model in a smaller file", "Rename it to match the original", "Delete the 16-bit file", "Record where it came from and test the Q4 file itself"], 3, "A new file is a new item.", ["It can behave differently.", "That hides what it is.", "You need it to check against.", null]], ["What is the safe way to know which types a GGUF file holds?", ["Trust the type that is written in the file name", "Look at its size", "Read back the tensor table and count", "Ask the model"], 2, "Names and sizes can mislead.", ["The Q2_K file held Q4_0.", "Two types gave the same size here.", null, "It does not know."]], ["Is TurboQuant a key-value cache type in the llama.cpp we used?", ["No; it lives in forks of llama.cpp", "Yes, but only for the keys and never for the values", "Only on graphics cards", "Yes, as q3_t"], 0, "Check what your runtime ships.", [null, "Not in upstream.", "Not in upstream at all.", "There is no such type there."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const QS=[['start','Three weights in a row: 0.30, 0.35, 0.35. The levels are 0.0, 0.5, 1.0. Take the three inputs as equal, so the layer’s output moves by the sum of the errors.',[0.30,0.35,0.35],[null,null,null],''],
+ ['round 1','Round the first: 0.30 → 0.5. Error +0.20.',[0.30,0.35,0.35],[0.5,null,null],'+0.20'],
+ ['pass on','GPTQ passes the error on: the next weight changes to make up for it, 0.35 → 0.15.',[0.30,0.15,0.35],[0.5,null,null],'+0.20'],
+ ['round 2','Round it: 0.15 → 0.0. Pass that error on too: the third weight becomes 0.35 + 0.15 = 0.50.',[0.30,0.15,0.50],[0.5,0.0,null],'+0.20 −0.15'],
+ ['round 3','Round the third: 0.50 → 0.5. Against the original row, the errors are +0.20, −0.35, +0.15: the sum is 0.00.',[0.30,0.15,0.50],[0.5,0.0,0.5],'sum 0.00'],
+ ['compare','Plain rounding gives 0.5, 0.5, 0.5: errors +0.20, +0.15, +0.15, which add up to +0.50. Real GPTQ weights the passing by H = XᵀX, so it knows how much each input matters.',[0.30,0.35,0.35],[0.5,0.5,0.5],'plain: +0.50']];
+function drawQ(st,i){i=Math.max(0,Math.min(i,QS.length-1));const s=QS[i];let h='';
+ [0,0.5,1].forEach(v=>{const y=230-v*180;h+=`<line x1="40" x2="420" y1="${y}" y2="${y}" style="stroke:var(--line);stroke-dasharray:4 4"/><text x="30" y="${y+4}" text-anchor="end" style="font:11px var(--f-mono);fill:var(--mute)">${v.toFixed(1)}</text>`});
+ s[2].forEach((v,j)=>{const x=100+j*120;h+=`<circle cx="${x}" cy="${230-v*180}" r="7" style="fill:var(--acc)"/><text x="${x}" y="262" text-anchor="middle" style="font:12px var(--f-mono);fill:var(--ink)">w${j+1}=${v.toFixed(2)}</text>`;
+  if(s[3][j]!==null)h+=`<rect x="${x-9}" y="${230-s[3][j]*180-9}" width="18" height="18" style="fill:none;stroke:var(--hot);stroke-width:2"/>`});
+ h+=`<text x="440" y="24" text-anchor="end" style="font:600 12px var(--f-mono);fill:var(--hot)">${s[4]}</text>`;return h}
+AM.stepper('qsteps',{steps:QS.map(x=>[x[0],x[1],'']),draw:drawQ});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const WR=[0.12,-0.31,0.07,0.22,-0.05,0.18,-0.27,0.03,0.29,-0.14,0.09,-0.02,0.25,-0.19,0.11,0.04];
+function quant(ws,bits,gs,pass){const n=2**bits-1,out=[];for(let a=0;a<ws.length;a+=gs){const g=ws.slice(a,a+gs);const lo=Math.min(...g),hi=Math.max(...g),s=Math.max(hi-lo,1e-8)/n,z=Math.round(-lo/s);let carry=0;
+ g.forEach(w=>{const t=pass?w-carry:w;let q=(Math.min(n,Math.max(0,Math.round(t/s)+z))-z)*s;carry=pass?q-t:0;out.push(q)})}return out}
+function go(){const b=+$('qb').value,gs=+$('qg').value,P=$('qe').checked;$('qbv').textContent=b;const q=quant(WR,b,gs,P);
+ let h='';const y=v=>100-v*250;h+=`<line x1="10" x2="450" y1="100" y2="100" style="stroke:var(--line)"/>`;
+ WR.forEach((w,i)=>{const x=20+i*27;h+=`<line x1="${x}" x2="${x}" y1="${y(w)}" y2="${y(q[i])}" style="stroke:var(--hot)"/><circle cx="${x}" cy="${y(w)}" r="4" style="fill:var(--acc)"/><rect x="${x-4}" y="${y(q[i])-4}" width="8" height="8" style="fill:none;stroke:var(--ink)"/>`});
+ $('qsvg').innerHTML=h;const e=WR.map((w,i)=>q[i]-w);const worst=Math.max(...e.map(Math.abs)),sum=e.reduce((a,b)=>a+b,0);
+ $('qres').innerHTML=`<div><span>Worst single error</span><b class="num">${worst.toFixed(3)}</b></div><div><span>Sum of the row’s errors</span><b class="num">${sum.toFixed(3)}</b></div><div><span>Bits a weight with scales</span><b class="num">${(b+32/gs).toFixed(2)}</b></div>`}
+['qb','qg','qe'].forEach(i=>$(i).oninput=go);go();
+
+}
+</script>
+</body>
+</html>

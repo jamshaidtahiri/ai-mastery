@@ -1,0 +1,155 @@
+{
+ "bench": {
+  "machine": "Intel Xeon 2.10 GHz, 4 cores",
+  "files": {
+   "q4_0": {
+    "bytes": 173678560,
+    "tg": {
+     "2": 96.6,
+     "4": 131.4,
+     "1": 48.8
+    },
+    "pp": {
+     "2": 511.2,
+     "4": 722.0,
+     "1": 316.7
+    },
+    "tg_range": {
+     "2": [
+      92.1,
+      105.0
+     ],
+     "4": [
+      124.9,
+      160.9
+     ],
+     "1": [
+      48.0,
+      50.1
+     ]
+    }
+   },
+   "f16": {
+    "bytes": 616911456,
+    "tg": {
+     "1": 16.0,
+     "2": 20.8,
+     "4": 38.9
+    },
+    "pp": {
+     "1": 123.5,
+     "2": 230.5,
+     "4": 328.7
+    },
+    "tg_range": {
+     "1": [
+      14.0,
+      16.3
+     ],
+     "2": [
+      19.7,
+      29.3
+     ],
+     "4": [
+      37.4,
+      39.2
+     ]
+    }
+   },
+   "q4_k_m": {
+    "bytes": 185843680,
+    "tg": {
+     "2": 49.4,
+     "4": 78.1,
+     "1": 32.8
+    },
+    "pp": {
+     "2": 486.2,
+     "4": 702.9,
+     "1": 279.9
+    },
+    "tg_range": {
+     "2": [
+      39.4,
+      57.6
+     ],
+     "4": [
+      76.1,
+      99.3
+     ],
+     "1": [
+      30.9,
+      34.3
+     ]
+    }
+   },
+   "q8_0": {
+    "bytes": 327835328,
+    "tg": {
+     "2": 59.8,
+     "4": 71.2,
+     "1": 34.0
+    },
+    "pp": {
+     "2": 574.4,
+     "4": 773.7,
+     "1": 329.7
+    },
+    "tg_range": {
+     "2": [
+      54.9,
+      67.9
+     ],
+     "4": [
+      69.2,
+      73.6
+     ],
+     "1": [
+      30.2,
+      35.9
+     ]
+    }
+   }
+  },
+  "rounds": 5,
+  "read_GBps_1": 16.5,
+  "read_GBps_4": 54.1
+ },
+ "mem": {
+  "python_and_llama_cpp_kib": 41536,
+  "runs": {
+   "f16 ctx 512": 707888,
+   "f16 ctx 2048": 855660,
+   "q8_0 ctx 512": 463204,
+   "q8_0 ctx 2048": 611156,
+   "q4_0 ctx 512": 274764,
+   "q4_0 ctx 2048": 422688
+  }
+ },
+ "model": {
+  "weights": 308347904,
+  "d": 1024,
+  "layers": 24,
+  "ff": 2816,
+  "heads": 16,
+  "kv_kib_token_f16": 96
+ },
+ "boards": {
+  "Raspberry Pi 5": {
+   "cpu": "Broadcom BCM2712 2.4GHz quad-core 64-bit Arm Cortex-A76",
+   "ram": "LPDDR4X-4267, 1, 2, 4, 8 or 16 GB",
+   "bandwidth": null,
+   "power": "5V/5A DC via USB-C (supply rating)",
+   "src": "https://www.raspberrypi.com/products/raspberry-pi-5/"
+  },
+  "Jetson Orin Nano Super": {
+   "cpu": "6-core Arm Cortex-A78AE",
+   "ram": "8GB 128-bit LPDDR5",
+   "bandwidth": 102,
+   "power": "7W\u201325W",
+   "ai": "67 INT8 TOPS",
+   "gpu": "Ampere, 1024 CUDA cores, 32 tensor cores",
+   "src": "https://www.nvidia.com/en-gb/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/"
+  }
+ }
+}

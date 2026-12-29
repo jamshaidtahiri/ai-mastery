@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 75 · Edge hardware · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="75-edge-hardware" data-title="Lesson 75 · Edge hardware">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-75-edge-hardware.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-12">Stage 12 · Edge and secure deployment</a></li><li aria-current="page">Lesson 75</li></ol>
+  <h1>Edge hardware budgets</h1>
+  <p class="lede">A board has two limits: how much memory it has, and how fast it can read it. You will measure why a model’s writing speed follows the size of its file, what really fills memory, and turn two makers’ spec sheets into a plan.</p>
+  <p class="lmeta">Stage 12 · Lesson 75 · about 45 minutes · needs Lesson 74</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-75-edge-hardware.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why speed"><span class="rt-n">1</span><div><a href="#why">The budget</a><small>Sections 1–2 · two limits, what sets speed</small><span class="rt-c"></span></div></li><li data-secs="memory boards"><span class="rt-n">2</span><div><a href="#memory">Fit and choose</a><small>Sections 3–4 · what fits, two boards</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Plan your own</a><small>Sections 5–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="75" data-stage="12" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Two budgets</a></li><li><a href="#speed">2 What sets speed</a></li><li><a href="#memory">3 What fits</a></li><li><a href="#boards">4 Two boards</a></li><li><a href="#lab">5 Budget lab</a></li><li><a href="#edge">6 Edge corner</a></li><li><a href="#security">7 Security corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Two budgets: memory and memory speed</h2>
+
+  <p>A small board has two limits that decide which model it can run. <b>Memory</b> decides whether the model fits at all. <b>Memory speed</b>, called <a href="../../glossary/#memory-bandwidth">memory bandwidth</a>, decides how fast it answers. Compute, the number of sums a second, matters less than you would think, for a reason this lesson measures.</p>
+  <p>Think of a cook who must walk to the store room for every ingredient of every dish. A faster cook does not help if the walk takes most of the time. To write one token, a language model must read <b>every weight once</b>: hundreds of millions of numbers, carried from memory to the processor. The multiplying is quick; the carrying is slow.</p>
+  <h3>The sum, once</h3>
+  <p>A model with 600 million weights at 4.5 bits a weight is 600 × 10⁶ × 4.5 / 8 ≈ 338 MB. A board that can read 34 GB a second could, at best, read those weights 34,000 / 338 ≈ 100 times a second: at most about 100 tokens a second, whatever its processor. Halve the bits and you double that ceiling; that is the main reason edge models are quantised (Lesson 74).</p>
+  {STEPS}
+
+ </div>
+</section>
+<section class="band" id="speed">
+ <div class="wrap">
+  <h2>2 · Measured: speed follows the size of the file</h2>
+
+  <p>We built a Llama-type model with the shape of a small real one, 308 million weights, filled them with random numbers, and let llama.cpp quantise it. The text it writes is nonsense, but its speed is real, because speed does not depend on the values. Then we timed it on this Intel Xeon 2.10 GHz with 4 threads, 5 rounds in shuffled order. This machine reads memory at 16.5 GB/s with one thread and 54.1 GB/s with four.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>file</th><th>MB</th><th>tokens a second, writing</th><th>GB read a second (MB × tokens)</th><th>tokens a second, reading a prompt</th></tr></thead><tbody>
+   <tr><td>16-bit (F16)</td><td class="num">617</td><td class="num">38.9</td><td class="num">24.0</td><td class="num">329</td></tr><tr><td>8-bit (Q8_0)</td><td class="num">328</td><td class="num">71.2</td><td class="num">23.3</td><td class="num">774</td></tr><tr><td>4-bit (Q4_K_M)</td><td class="num">186</td><td class="num">78.1</td><td class="num">14.5</td><td class="num">703</td></tr><tr><td>4-bit (Q4_0)</td><td class="num">174</td><td class="num">131.4</td><td class="num">22.8</td><td class="num">722</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li><b>Writing speed is set by bytes.</b> F16, Q8_0 and Q4_0 all read about 23 GB a second, so halving the file nearly doubled the speed: 39, 71 and 131 tokens a second. That is about 43% of what this machine can read, a fair rule of thumb for a processor.</li>
+   <li><b>Q4_K_M was slower than Q4_0</b> although it is almost the same size: its blocks take more work to unpack, so on this processor it ran out of compute before memory. On another board the order can change. Measure.</li>
+   <li><b>Reading a prompt is different.</b> Then all 256 tokens use each weight while it is in the processor, so it ran 5 times faster than writing, and the bits matter much less. Here compute is the limit.</li>
+  </ul>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="memory">
+ <div class="wrap">
+  <h2>3 · Measured: what fits in memory</h2>
+
+  <p>The memory a model needs is its weights, plus its <a href="../../glossary/#kv-cache">key-value cache</a>, which grows with every token of context, plus the program around it. We measured the peak memory of the whole process, with the file loaded into memory:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>file</th><th>context 512</th><th>context 2,048</th></tr></thead><tbody>
+   <tr><td>16-bit</td><td class="num">691 MiB</td><td class="num">836 MiB</td></tr><tr><td>8-bit</td><td class="num">452 MiB</td><td class="num">597 MiB</td></tr><tr><td>4-bit</td><td class="num">268 MiB</td><td class="num">413 MiB</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li><b>The cache is the same size whatever the weights.</b> Going from 512 to 2,048 tokens added 144 MiB in every row: 1,536 tokens × 96 KiB, exactly what the model’s shape predicts (2 × 24 layers × 1,024 numbers × 2 bytes a token).</li>
+   <li><b>Weights shrink with bits.</b> The 4-bit process at 512 tokens took 268 MiB, the 16-bit one 691 MiB.</li>
+   <li><b>The program costs something too.</b> Python with llama.cpp loaded took 41 MiB before any model, and llama.cpp keeps working buffers beside the cache. Leave room for the operating system and the rest of your agent.</li>
+  </ul>
+  <p>So the budget is: <b>memory ≈ weights + tokens × cache per token + program</b>, and <b>writing speed ≤ bandwidth ÷ bytes of weights</b>.</p>
+
+ </div>
+</section>
+<section class="band" id="boards">
+ <div class="wrap">
+  <h2>4 · Two boards, by their makers’ numbers</h2>
+
+  <p>We did not have either board, so these are their makers’ figures and our arithmetic, not measurements.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th></th><th><a href="https://www.raspberrypi.com/products/raspberry-pi-5/">Raspberry Pi 5</a></th><th><a href="https://www.nvidia.com/en-gb/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/">Jetson Orin Nano Super</a></th></tr></thead><tbody>
+   <tr><td>processor</td><td>Broadcom BCM2712 2.4GHz quad-core 64-bit Arm Cortex-A76</td><td>6-core Arm Cortex-A78AE, and a GPU: Ampere, 1024 CUDA cores, 32 tensor cores</td></tr>
+   <tr><td>memory</td><td>LPDDR4X-4267, 1, 2, 4, 8 or 16 GB</td><td>8GB 128-bit LPDDR5</td></tr>
+   <tr><td>memory speed</td><td>not published</td><td>102 GB/s</td></tr>
+   <tr><td>power</td><td>5V/5A DC via USB-C (supply rating)</td><td>7W–25W</td></tr>
+  </tbody></table></div>
+  <p>For Qwen3-0.6B at 4.5 bits a weight (about 335 MB), the Orin’s ceiling is 102,000 / 335 ≈ 304 tokens a second; if it reached the share this Xeon did, about 132. For the Pi 5 we cannot do the sum, because Raspberry Pi does not publish the memory speed; run the notebook’s read test on the board and use the same formula. Both boards hold that model easily in 8 GB: about 320 MiB of weights and 238 MiB of 8-bit cache for 4,096 tokens (Lesson 74).</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>5 · Try it: plan a model for a board</h2>
+
+  <p>Set the model, the bits, the context and the board. The page works out the memory and the most tokens a second the board could give, and an estimate at the share this Xeon reached.</p>
+  <div class="ctl"><label for="bw">Weights (millions)</label><input type="range" id="bw" min="100" max="8000" step="100" value="600"><b id="bwv" class="num">600</b>
+   <label for="bb">Bits a weight</label><select id="bb"><option>16</option><option>8.5</option><option selected>4.5</option><option>3.5</option></select>
+   <label for="bc">Context tokens</label><input type="range" id="bc" min="512" max="32768" step="512" value="4096"><b id="bcv" class="num">4096</b>
+   <label for="bk">Cache KiB a token at 16 bits</label><input type="number" id="bk" value="112" min="8" max="1024" style="width:5rem">
+   <label for="bs">Board</label><select id="bs"><option value="8,102">Orin Nano Super (8 GB, 102 GB/s)</option><option value="8,0">Raspberry Pi 5, 8 GB (speed: measure it)</option><option value="16,54">this Xeon (16 GB, 54 GB/s)</option></select></div>
+  <div class="res" id="bres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Raise the weights until the model no longer fits the Orin at 4.5 bits with 4,096 tokens. Now try 3.5 bits.</li>
+   <li>Set 32,768 tokens of context. Which part of the memory is biggest now?</li>
+   <li>Compare 16 and 4.5 bits on the Orin. How much faster is the ceiling, and why exactly that much?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>6 · Edge corner: measuring a board of your own</h2>
+
+  <ul>
+   <li><b>Measure three numbers on the board:</b> memory read speed (the notebook’s first cell), tokens a second while writing, and peak memory. Those three tell you more than any spec sheet.</li>
+   <li><b>Use all the cores, and only the real ones.</b> Here writing went from 49 tokens a second on 1 thread to 131 on 4. More threads than cores usually makes it slower.</li>
+   <li><b>Heat and power change the answer.</b> A board in a closed box slows itself down when hot, and many boards have power modes (the Orin’s run from 7 W to 25 W). Measure in the case, in the power mode, at the temperature you will deploy in, for several minutes, not a few seconds.</li>
+   <li><b>Watch the other work.</b> On a drone the same memory carries camera frames and flight logs. The agent gets what is left.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>7 · Security corner: limits are a defence</h2>
+
+  <ul>
+   <li><b>Unbounded consumption</b> (OWASP LLM06) on a board means running out of memory or heat. A request that asks for a huge context or a never-ending answer can stop everything else on it. Set a maximum context and a maximum answer length in the runtime, not in the prompt.</li>
+   <li><b>Keep memory for the flight software.</b> Run the model in its own process with a memory limit (Lesson 78), so that if it grows, it is the model that stops, not the autopilot.</li>
+   <li><b>Timing can leak.</b> On a shared board, how long an answer takes can tell another process something about it. Where that matters, keep sensitive work on its own hardware.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where the same budget appears</h2>
+
+  <ul>
+   <li><b>Phones.</b> Phone makers quote memory bandwidth for their chips because on-device models live or die by it, exactly as here.</li>
+   <li><b>Graphics cards.</b> A card with more memory bandwidth writes tokens faster even with the same number of cores; a card with more memory fits a bigger model. Buyers compare both.</li>
+   <li><b>Road trips.</b> How far you get depends on the tank (memory) and how fast you can refuel (bandwidth), not only on the engine.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now measure your own machine: memory read speed, the time a token takes as the weights grow, a budget for a real model, and llama.cpp itself.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-75-edge-hardware.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-75-edge-hardware.ipynb">Open in Colab</a></p>
+  <p class="small">Sections 1 to 3 are NumPy and run in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. Section 4 builds and times a llama.cpp model and needs <code>pip install llama-cpp-python gguf</code>, so run it in Colab, on your own computer or on the board itself. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-75-edge-hardware.ipynb"><code>lesson-75-edge-hardware.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-75-edge-hardware.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-75-edge-hardware.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>You know what fits and how fast. Lesson 76 puts it on a machine that is never connected to any network, with every file carried in and checked. See where this lesson leads on the <a href="../../concept-map/#edgehw">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Huyen, <i>Designing Machine Learning Systems</i> (O’Reilly, 2022), chapter 7, Model Deployment and Prediction Service, the part on machine learning on the edge; then your board maker’s own data sheet.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#memory-bandwidth">memory bandwidth</a> · <a href="../../glossary/#memory-bound">memory-bound</a> · <a href="../../glossary/#kv-cache">key-value cache</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 75 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../74-quantization/"><small>Before this</small><b>Lesson 74 · Quantisation in depth: GGUF, GPTQ, AWQ</b><span>Make the model fit.</span></a>
+   <a href="../76-air-gapped-deploy/"><small>Next lesson</small><b>Lesson 76 · Air-gapped deployment</b><span>No network at all.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 12, Lesson 75</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-75-edge-hardware.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["Why is writing one token limited by memory speed rather than compute?", ["Each token is saved to the disk", "The processor is switched off for most of the time it runs", "Every weight is read from memory once a token", "The model sleeps between tokens"], 2, "The carrying is slow; the sums are quick.", ["Nothing is written to disk.", "It is busy waiting for data.", null, "It does not wait on purpose."]], ["Our Q4_0 file was about a third of the F16 one. What happened to writing speed?", ["It stayed the same, because the model has the same shape", "It went up about three and a half times", "It went down", "It doubled exactly"], 1, "Fewer bytes to read per token.", ["Speed follows bytes, not shape.", null, "Smaller is faster here.", "The ratio of sizes was about 3.5."]]], "q2": [["What did going from 512 to 2,048 tokens of context add to memory?", ["Half the weights again", "Nothing at all, because the weights did not change in size", "More for the 16-bit file", "The same 144 MiB in every row: the cache"], 3, "The cache depends on tokens, not on the weights' bits.", ["Weights are loaded once.", "The cache grows with tokens.", "It was the same in every row.", null]], ["Why can we not give a tokens-a-second ceiling for the Raspberry Pi 5?", ["Its maker does not publish its memory speed", "It cannot run llama.cpp at all, even in a slow way", "It has no memory", "It is too fast to measure"], 0, "Measure it on the board.", [null, "It can.", "It has up to 16 GB.", "Nothing is too fast to measure."]]], "final": [["A board reads 50 GB a second. What is the most a 500 MB model can write?", ["It depends only on the cores", "About 1,000 tokens a second", "About 10 tokens a second", "About 100 tokens a second"], 3, "50,000 / 500 = 100.", ["Memory speed sets the ceiling.", "Ten times too many.", "Ten times too few.", null]], ["Reading a prompt ran much faster than writing. Why?", ["The prompt was shorter than the answer that came after it", "Prompts skip the key-value cache", "All prompt tokens share each trip for the weights", "Prompts are read from the disk"], 2, "Many tokens share one trip for the weights, so compute limits.", ["Both were timed per token.", "They fill it.", null, "Everything is in memory."]], ["Q4_K_M and Q4_0 are about the same size. Why was Q4_K_M slower here?", ["Its blocks take more work to unpack", "It was larger", "It used fewer threads", "Its file was damaged on the way and had to be read twice"], 0, "Compute ran out before memory.", [null, "Only 7% larger.", "Same threads.", "It loaded and ran."]], ["Which formula gives the memory a model needs?", ["Weights only, since the rest is too small to count at all", "Weights + tokens × cache per token + the program", "Cores × clock speed", "Bandwidth ÷ bytes"], 1, "Three parts.", ["The cache and program count.", null, "That is compute.", "That is the speed ceiling."]], ["What should you measure on a board before you choose a model?", ["Only the size of the model file", "Only its price, compared with the other boards on sale", "Only its number of cores", "Memory read speed, writing speed and peak memory"], 3, "Three numbers beat a spec sheet.", ["One part of the budget.", "Price says nothing about speed.", "Cores matter less than memory.", null]], ["Why measure in the box, in the power mode you will use, for minutes?", ["Boxes make boards faster by keeping out the dust and the wind", "Heat and power modes slow a board down", "To keep the fan quiet", "To use up the battery"], 1, "Short tests on a bench flatter it.", ["They trap heat.", null, "Not the aim.", "Not the aim."]], ["A request asks for a 100,000-token answer on a drone's board. What should stop it?", ["The prompt asking politely for shorter answers", "The model noticing it is too long", "A maximum answer length set in the runtime", "Nothing; let it run"], 2, "Limits in code, not in text (OWASP LLM06).", ["Text cannot limit itself.", "It may not.", null, "It could starve the flight software."]], ["The Orin Nano Super quotes 67 INT8 TOPS. Why is that not the number that sets writing speed?", ["Writing reads every weight, so memory speed limits", "Because it has no INT8 units", "Because TOPS are only marketing words with no real meaning", "Because llama.cpp ignores the GPU"], 0, "Compute is rarely the limit when writing.", [null, "It does.", "It is a real figure, for compute.", "It can use it."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const BS=[['model','Qwen3-0.6B: 596 million weights. At 4.5 bits a weight that is about 335 MB.',[335,0,0],0],
+ ['cache','4,096 tokens of context, cache at 8 bits: 112 KiB × 4,096 × 8.5/16 ≈ 238 MiB.',[335,238,0],0],
+ ['program','The program and its buffers: say 60 MiB. Total about 630 MB, well under 8 GB.',[335,238,60],0],
+ ['speed','Each token reads all 335 MB. 102 GB/s ÷ 335 MB ≈ 304 tokens a second at most.',[335,238,60],304],
+ ['real','A processor reached about 43% of its read speed here, so expect less than the ceiling: measure.',[335,238,60],130]];
+function drawB(st,i){i=Math.max(0,Math.min(i,BS.length-1));const s=BS[i];let h='',x=40;const sc=380/8000;
+ h+=`<rect x="40" y="60" width="380" height="40" rx="6" style="fill:none;stroke:var(--line)"/><text x="40" y="50" style="font:600 12px var(--f-mono);fill:var(--mute)">8 GB of memory</text>`;
+ const col=['--acc','--hot','--ok'];['weights','cache','program'].forEach((n,j)=>{const w=Math.max(s[2][j]*sc*1.05,0);if(w>0){h+=`<rect x="${x}" y="60" width="${w}" height="40" style="fill:var(${col[j]})"/>`;h+=`<text x="${x}" y="${120+j*16}" style="font:11px var(--f-mono);fill:var(--ink)">${n} ${s[2][j]} MB</text>`;x+=w}});
+ if(s[3])h+=`<text x="40" y="200" style="font:700 16px var(--f-body);fill:var(--ink)">${i<4?'at most':'about'} ${s[3]} tokens a second</text>`;return h}
+AM.stepper('bsteps',{steps:BS.map(x=>[x[0],x[1],'']),draw:drawB});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+function go(){const W=+$('bw').value,b=+$('bb').value,c=+$('bc').value,k=+$('bk').value;const [mem,bw]=$('bs').value.split(',').map(Number);
+ $('bwv').textContent=W;$('bcv').textContent=c;
+ const wm=W*1e6*b/8/2**20,kv=c*k*8.5/16/1024,tot=wm+kv+60,fits=tot<mem*1024*0.8;const mb=W*b/8;
+ const ceil=bw?bw*1000/mb:null;
+ $('bres').innerHTML=`<div><span>Weights</span><b class="num">${wm.toFixed(0)} MiB</b></div><div><span>Cache, 8-bit</span><b class="num">${kv.toFixed(0)} MiB</b></div><div><span>Total with program</span><b class="num">${tot.toFixed(0)} MiB ${fits?'fits':'too big'}</b></div><div><span>Most tokens a second</span><b class="num">${ceil?ceil.toFixed(0):'measure the board'}</b></div><div><span>At 43% of that</span><b class="num">${ceil?(ceil*0.43).toFixed(0):'–'}</b></div>`}
+['bw','bb','bc','bk','bs'].forEach(i=>$(i).oninput=go);go();
+
+}
+</script>
+</body>
+</html>

@@ -94,10 +94,10 @@ LESSONS = [
  (74, "74-quantization", "Quantisation in depth: GGUF, GPTQ, AWQ", 12, ["quant"], "Lessons 23 and 35", "Huyen, AI Engineering ch 9; quantisation survey", "edge sec"),
  (75, "75-edge-hardware", "Edge hardware budgets", 12, ["edgehw"], "Lesson 74", "Huyen, Designing ML Systems ch 7", "edge sec"),
  (76, "76-air-gapped-deploy", "Air-gapped deployment", 12, ["airgap"], "Lesson 75", "LLM Engineer's Handbook ch 10 and 11", "edge sec"),
- (77, "77-supply-chain", "Supply-chain integrity", 12, ["supply"], "Lesson 76", "SLSA levels and threats", "edge sec"),
+ (77, "77-supply-chain", "Supply-chain integrity", 12, ["supply"], "Lesson 76", "SLSA threats and Build track; CycloneDX AI models page; safetensors README", "edge sec"),
  (78, "78-hardening", "Hardening and access control", 12, ["hardening"], "Lesson 76", "NIST AI 600-1; Huyen, AI Engineering ch 10", "edge sec"),
  (79, "79-clearance-retrieval", "Clearance-aware retrieval", 12, ["clearance"], "Lessons 54 and 78", "OWASP LLM Top 10 (sensitive information disclosure)", "edge sec"),
- (80, "80-auditing", "Auditing and tamper-evident logs", 12, ["audit"], "Lesson 78", "NIST AI 600-1", "edge sec"),
+ (80, "80-auditing", "Auditing and tamper-evident logs", 12, ["audit"], "Lesson 78", "RFC 6962 section 2.1; NIST AI 600-1", "edge sec"),
  (81, "81-red-teaming", "Red-teaming your own system", 12, ["redteam"], "Lesson 73", "MITRE ATLAS; OWASP LLM Top 10", "edge sec"),
  # ---- Stage 13 · Build agentRAG end to end
  (82, "82-synthesis-citations", "Grounded answers with citations", 13, ["synthesis"], "Lessons 55 and 60", "Huyen, AI Engineering ch 6", "edge sec"),
@@ -126,7 +126,7 @@ PROJECTS = {
     12: ("Pack the agent for an air-gapped machine", "a signed model file, pinned packages, an offline install checklist and an audit log"),
 }
 
-STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live", 11: "live", 12: "live", 13: "live", 14: "live", 15: "live", 16: "live", 17: "live", 18: "live", 19: "live", 20: "live", 21: "live", 22: "live", 23: "live", 24: "live", 25: "live", 26: "live", 27: "live", 28: "live", 29: "live", 30: "live", 31: "live", 32: "live", 33: "live", 34: "live", 35: "live", 36: "live", 37: "live", 38: "live", 39: "live", 40: "live", 41: "live", 42: "live", 43: "live", 44: "live", 45: "live", 46: "live", 47: "live", 48: "live", 49: "live", 50: "live", 51: "live", 52: "live", 53: "live", 54: "live", 55: "live", 56: "live", 57: "live", 58: "live", 59: "live", 60: "live", 61: "live", 62: "live", 63: "live", 64: "live", 65: "live", 66: "live", 67: "live", 68: "live", 69: "live", 70: "live", 71: "live", 72: "live"}
+STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live", 11: "live", 12: "live", 13: "live", 14: "live", 15: "live", 16: "live", 17: "live", 18: "live", 19: "live", 20: "live", 21: "live", 22: "live", 23: "live", 24: "live", 25: "live", 26: "live", 27: "live", 28: "live", 29: "live", 30: "live", 31: "live", 32: "live", 33: "live", 34: "live", 35: "live", 36: "live", 37: "live", 38: "live", 39: "live", 40: "live", 41: "live", 42: "live", 43: "live", 44: "live", 45: "live", 46: "live", 47: "live", 48: "live", 49: "live", 50: "live", 51: "live", 52: "live", 53: "live", 54: "live", 55: "live", 56: "live", 57: "live", 58: "live", 59: "live", 60: "live", 61: "live", 62: "live", 63: "live", 64: "live", 65: "live", 66: "live", 67: "live", 68: "live", 69: "live", 70: "live", 71: "live", 72: "live", 73: "live", 74: "live", 75: "live", 76: "live", 77: "live", 78: "live", 79: "live", 80: "live", 81: "live"}
 
 STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic models", "Search and classical planning",
                "Neural networks and PyTorch", "Vision, sequences and speech", "Transformers, LLMs and LLM engineering",

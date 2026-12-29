@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 72 of 87 lessons live.
+Progress: 81 of 87 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -138,15 +138,15 @@ Progress: 72 of 87 lessons live.
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 73 | The LLM threat model | LLM threat model | Lesson 33 | OWASP Top 10 for LLM Applications; MITRE ATLAS | edge sec | planned |
-| 74 | Quantisation in depth: GGUF, GPTQ, AWQ | Quantization | Lessons 23 and 35 | Huyen, AI Engineering ch 9; quantisation survey | edge sec | planned |
-| 75 | Edge hardware budgets | Edge hardware | Lesson 74 | Huyen, Designing ML Systems ch 7 | edge sec | planned |
-| 76 | Air-gapped deployment | Air-gapped deploy | Lesson 75 | LLM Engineer's Handbook ch 10 and 11 | edge sec | planned |
-| 77 | Supply-chain integrity | Supply-chain integrity | Lesson 76 | SLSA levels and threats | edge sec | planned |
-| 78 | Hardening and access control | Hardening & access | Lesson 76 | NIST AI 600-1; Huyen, AI Engineering ch 10 | edge sec | planned |
-| 79 | Clearance-aware retrieval | Clearance-aware retrieval | Lessons 54 and 78 | OWASP LLM Top 10 (sensitive information disclosure) | edge sec | planned |
-| 80 | Auditing and tamper-evident logs | Auditing | Lesson 78 | NIST AI 600-1 | edge sec | planned |
-| 81 | Red-teaming your own system | Red-teaming | Lesson 73 | MITRE ATLAS; OWASP LLM Top 10 | edge sec | planned |
+| 73 | [The LLM threat model](https://jamshaidtahiri.github.io/ai-mastery/lessons/73-threat-model/) | LLM threat model | Lesson 33 | OWASP Top 10 for LLM Applications; MITRE ATLAS | edge sec | live |
+| 74 | [Quantisation in depth: GGUF, GPTQ, AWQ](https://jamshaidtahiri.github.io/ai-mastery/lessons/74-quantization/) | Quantization | Lessons 23 and 35 | Huyen, AI Engineering ch 9; quantisation survey | edge sec | live |
+| 75 | [Edge hardware budgets](https://jamshaidtahiri.github.io/ai-mastery/lessons/75-edge-hardware/) | Edge hardware | Lesson 74 | Huyen, Designing ML Systems ch 7 | edge sec | live |
+| 76 | [Air-gapped deployment](https://jamshaidtahiri.github.io/ai-mastery/lessons/76-air-gapped-deploy/) | Air-gapped deploy | Lesson 75 | LLM Engineer's Handbook ch 10 and 11 | edge sec | live |
+| 77 | [Supply-chain integrity](https://jamshaidtahiri.github.io/ai-mastery/lessons/77-supply-chain/) | Supply-chain integrity | Lesson 76 | SLSA threats and Build track; CycloneDX AI models page; safetensors README | edge sec | live |
+| 78 | [Hardening and access control](https://jamshaidtahiri.github.io/ai-mastery/lessons/78-hardening/) | Hardening & access | Lesson 76 | NIST AI 600-1; Huyen, AI Engineering ch 10 | edge sec | live |
+| 79 | [Clearance-aware retrieval](https://jamshaidtahiri.github.io/ai-mastery/lessons/79-clearance-retrieval/) | Clearance-aware retrieval | Lessons 54 and 78 | OWASP LLM Top 10 (sensitive information disclosure) | edge sec | live |
+| 80 | [Auditing and tamper-evident logs](https://jamshaidtahiri.github.io/ai-mastery/lessons/80-auditing/) | Auditing | Lesson 78 | RFC 6962 section 2.1; NIST AI 600-1 | edge sec | live |
+| 81 | [Red-teaming your own system](https://jamshaidtahiri.github.io/ai-mastery/lessons/81-red-teaming/) | Red-teaming | Lesson 73 | MITRE ATLAS; OWASP LLM Top 10 | edge sec | live |
 
 ## Stage 13 · Build agentRAG end to end
 
@@ -176,7 +176,7 @@ One small build at the end of each stage, an hour or two, unmarked, that reuses 
 | 9 | Search over your own ten documents | chunk, embed and index ten of your own files, then measure recall at 5 on questions you write | live |
 | 10 | An agent with three tools that stops when it should | a loop with a budget, three tools and a stop rule, run several times on the same tasks | live |
 | 11 | Two agents that hand over work and survive a restart | a supervisor and a worker on your own runtime, stopped halfway and started again with nothing done twice | live |
-| 12 | Pack the agent for an air-gapped machine | a signed model file, pinned packages, an offline install checklist and an audit log | planned |
+| 12 | Pack the agent for an air-gapped machine | a signed model file, pinned packages, an offline install checklist and an audit log | live |
 
 ## Changes for planned lessons, from the course review
 

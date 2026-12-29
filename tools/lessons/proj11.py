@@ -263,7 +263,7 @@ LESSON = dict(
     nb_intro="Six steps from two bare agents to a pair that survives crashes and refuses forged orders. Each has a check that says what went wrong, and a folded answer.",
     keyterms=[("least-privilege", "least privilege"), ("hmac", "HMAC"), ("nonce", "nonce"), ("idempotency-key", "idempotency key"), ("event-journal", "journal"), ("supervisor-agent", "supervisor")],
     prev=("Lesson 72 · Your own agent runtime", "The last lesson of Stage 11.", "../../lessons/72-agent-runtime/"),
-    next=("Lesson 73 · The LLM threat model", "Stage 12 starts here.", None),
+    next=("Lesson 73 · The LLM threat model", "Stage 12 starts here.", "../../lessons/73-threat-model/"),
     next_text="On to Stage 12: running all of this on small boards, offline and air-gapped, with hardening, signed models and audits.",
     read=f'<a href="{L67}">Lesson 67</a>, <a href="{L70}">Lesson 70</a>, <a href="{L71}">Lesson 71</a> and <a href="{L72}">Lesson 72</a>.',
 )

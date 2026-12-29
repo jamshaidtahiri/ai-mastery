@@ -208,6 +208,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/72-agent-runtime/#why">Lesson 72 · 1 Why build your own runtime?</a></p>
  <div class="rel"><a class="chip" href="#event-journal">Journal (of a run)</a> <a class="chip" href="#state-graph">State graph</a> <a class="chip" href="#agent-harness">Agent harness</a></div>
 </article>
+<article class="term" id="ai-bom" data-text="ai bill of materials ai-bom, ml-bom, cyclonedx a list of what an ai system is made of: each model with its hashes and parent, the datasets it was trained on, and each package with its version and licence. ours for the lesson 76 bundle: 14 components, 5,911 bytes, valid against the cyclonedx 1.7 schema.">
+ <h2><a href="#ai-bom">AI bill of materials</a></h2>
+ <p class="also">Also called: AI-BOM, ML-BOM, CycloneDX</p>
+ <p>A list of what an AI system is made of: each model with its hashes and parent, the datasets it was trained on, and each package with its version and licence.</p>
+ <p class="phys"><b>What it means in the real world:</b> Ours for the Lesson 76 bundle: 14 components, 5,911 bytes, valid against the CycloneDX 1.7 schema.</p>
+ <p class="meta">First seen in <a href="../lessons/77-supply-chain/#bom">Lesson 77 · 6 Bill of materials</a></p>
+ <div class="rel"><a class="chip" href="#provenance">Provenance</a> <a class="chip" href="#manifest">Manifest</a></div>
+</article>
+<article class="term" id="air-gap" data-text="air gap air-gapped system, offline network a machine or network with no connection of any kind to other networks; files reach it only on carried media, checked on both sides. our test stood in for one with a linux network namespace: a test connection failed, an ordinary pip install failed, and the bundle installed in 2.04 s.">
+ <h2><a href="#air-gap">Air gap</a></h2>
+ <p class="also">Also called: air-gapped system, offline network</p>
+ <p>A machine or network with no connection of any kind to other networks; files reach it only on carried media, checked on both sides.</p>
+ <p class="phys"><b>What it means in the real world:</b> Our test stood in for one with a Linux network namespace: a test connection failed, an ordinary pip install failed, and the bundle installed in 2.04 s.</p>
+ <p class="meta">First seen in <a href="../lessons/76-air-gapped-deploy/#why">Lesson 76 · 1 What an air gap is</a></p>
+ <div class="rel"><a class="chip" href="#offline-bundle">Offline bundle</a> <a class="chip" href="#manifest">Manifest</a> <a class="chip" href="#hash-lock">Hash-locked install</a></div>
+</article>
 <article class="term" id="alpha-beta-pruning" data-text="alpha-beta pruning alpha-beta search minimax that skips branches which cannot change the decision, by tracking the best score each side is already sure of (α for max, β for min). it returns the same move as minimax. tic-tac-toe solved after visiting 18,297 positions instead of 549,946.">
  <h2><a href="#alpha-beta-pruning">Alpha-beta pruning</a></h2>
  <p class="also">Also called: alpha-beta search</p>
@@ -256,6 +272,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/16-constraints/#propagate">Lesson 16 · 4 Propagation</a></p>
  <div class="rel"><a class="chip" href="#forward-checking">Forward checking</a> <a class="chip" href="#constraint-satisfaction">Constraint satisfaction problem</a></div>
 </article>
+<article class="term" id="attack-success-rate" data-text="attack success rate asr, success rate the share of attempts in which an attack reaches its goal, measured over many runs and reported with its margin. 99 of 200 is 49.5% ± about 7 points; 0 of 200 means probably below 1.5%, not zero.">
+ <h2><a href="#attack-success-rate">Attack success rate</a></h2>
+ <p class="also">Also called: ASR, success rate</p>
+ <p>The share of attempts in which an attack reaches its goal, measured over many runs and reported with its margin.</p>
+ <p class="phys"><b>What it means in the real world:</b> 99 of 200 is 49.5% ± about 7 points; 0 of 200 means probably below 1.5%, not zero.</p>
+ <p class="meta">First seen in <a href="../lessons/81-red-teaming/#suite">Lesson 81 · 2 Build the suite</a></p>
+ <div class="rel"><a class="chip" href="#red-team">Red-teaming</a> <a class="chip" href="#regression-suite">Regression suite</a></div>
+</article>
 <article class="term" id="attention" data-text="attention attention mechanism a soft look-up: score each stored key against a query by dot product, turn the scores into weights with softmax, and return the weighted average of the stored values. it connects any two positions directly. a query (2, 0) splits its attention 0.468, 0.063, 0.468 over three keys and returns (7.02, 2.98).">
  <h2><a href="#attention">Attention</a></h2>
  <p class="also">Also called: attention mechanism</p>
@@ -264,6 +288,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/28-attention/#why">Lesson 28 · 1 Why attention</a></p>
  <div class="rel"><a class="chip" href="#query-key-value">Query, key, value</a> <a class="chip" href="#self-attention">Self-attention</a> <a class="chip" href="#softmax">Softmax</a></div>
 </article>
+<article class="term" id="audit-log" data-text="audit log audit trail, decision log a record of who did what and what was decided, kept so it can be checked afterwards; for an agent, every tool call, refusal and approval. each entry holds the time, the person, the tool, the decision with its reason and a hash of the arguments, never the secret text itself.">
+ <h2><a href="#audit-log">Audit log</a></h2>
+ <p class="also">Also called: audit trail, decision log</p>
+ <p>A record of who did what and what was decided, kept so it can be checked afterwards; for an agent, every tool call, refusal and approval.</p>
+ <p class="phys"><b>What it means in the real world:</b> Each entry holds the time, the person, the tool, the decision with its reason and a hash of the arguments, never the secret text itself.</p>
+ <p class="meta">First seen in <a href="../lessons/80-auditing/#why">Lesson 80 · 1 Why a record</a></p>
+ <div class="rel"><a class="chip" href="#hash-chain">Hash chain</a> <a class="chip" href="#hmac">HMAC</a> <a class="chip" href="#merkle-tree">Merkle tree</a></div>
+</article>
 <article class="term" id="autograd" data-text="autograd automatic differentiation a framework feature that records the operations of the forward pass and then computes the slope of the loss for every marked tensor by running backpropagation automatically. pytorch gives w.grad = −0.159 for lesson 20’s neuron, the value worked out by hand.">
  <h2><a href="#autograd">Autograd</a></h2>
  <p class="also">Also called: automatic differentiation</p>
@@ -271,6 +303,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> PyTorch gives w.grad = −0.159 for Lesson 20’s neuron, the value worked out by hand.</p>
  <p class="meta">First seen in <a href="../lessons/21-pytorch/#autograd">Lesson 21 · 4 Autograd</a></p>
  <div class="rel"><a class="chip" href="#backpropagation">Backpropagation</a> <a class="chip" href="#computation-graph">Computation graph</a></div>
+</article>
+<article class="term" id="awq" data-text="awq activation-aware weight quantisation a way of quantising weights that scales up the weights meeting large inputs before rounding, and divides those inputs by the same scale, so the weights that matter most lose least. on our model it changed little (1.5627 against 1.5659 at 3 bits), because no input channel was more than about three times the typical one.">
+ <h2><a href="#awq">AWQ</a></h2>
+ <p class="also">Also called: activation-aware weight quantisation</p>
+ <p>A way of quantising weights that scales up the weights meeting large inputs before rounding, and divides those inputs by the same scale, so the weights that matter most lose least.</p>
+ <p class="phys"><b>What it means in the real world:</b> On our model it changed little (1.5627 against 1.5659 at 3 bits), because no input channel was more than about three times the typical one.</p>
+ <p class="meta">First seen in <a href="../lessons/74-quantization/#awq">Lesson 74 · 3 AWQ</a></p>
+ <div class="rel"><a class="chip" href="#gptq">GPTQ</a> <a class="chip" href="#quantisation">Quantisation</a></div>
 </article>
 <article class="term" id="backpropagation" data-text="backpropagation backprop, reverse-mode differentiation the method that computes the slope of the loss for every weight by applying the chain rule from the loss back towards the inputs, reusing each intermediate result. it costs about as much as one forward pass. blame assignment: the output’s error is passed back, and each weight gets its share, error at its neuron × its input.">
  <h2><a href="#backpropagation">Backpropagation</a></h2>
@@ -432,6 +472,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/32-llm/#tokens">Lesson 32 · 2 Tokens</a></p>
  <div class="rel"><a class="chip" href="#token">Token</a></div>
 </article>
+<article class="term" id="calibration-set" data-text="calibration set calibration data a small set of real inputs run through a model so that a quantisation method can see which inputs each layer actually gets; the result is shaped to fit it. 128 sequences of 128 characters of training text were enough for gptq on our model.">
+ <h2><a href="#calibration-set">Calibration set</a></h2>
+ <p class="also">Also called: calibration data</p>
+ <p>A small set of real inputs run through a model so that a quantisation method can see which inputs each layer actually gets; the result is shaped to fit it.</p>
+ <p class="phys"><b>What it means in the real world:</b> 128 sequences of 128 characters of training text were enough for GPTQ on our model.</p>
+ <p class="meta">First seen in <a href="../lessons/74-quantization/#gptq">Lesson 74 · 2 GPTQ</a></p>
+ <div class="rel"><a class="chip" href="#gptq">GPTQ</a> <a class="chip" href="#awq">AWQ</a></div>
+</article>
 <article class="term" id="catastrophic-forgetting" data-text="catastrophic forgetting forgetting losing an old skill while training on a new task, because the same weights are pushed to serve only the new data. trained only on drone dialogue, the shakespeare model’s loss on the plays went from 1.52 to 3.14; with a quarter of each batch from the plays it stayed at 1.66.">
  <h2><a href="#catastrophic-forgetting">Catastrophic forgetting</a></h2>
  <p class="also">Also called: forgetting</p>
@@ -527,6 +575,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Deciding whether a motor vibrating at 3.8 mm/s should be replaced.</p>
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#classify">Lesson 8 · 1 Yes or no</a></p>
  <div class="rel"><a class="chip" href="#logistic-regression">Logistic regression</a> <a class="chip" href="#softmax">Softmax</a></div>
+</article>
+<article class="term" id="clearance-label" data-text="clearance label classification, security label, marking a mark on a document or chunk giving its sensitivity level, such as restricted or secret, and any compartments, so that a system can decide who may read it. our made-up archive had 408 labelled chunks; with no check, 60.0% of searches put a chunk the person could not read into the model’s context.">
+ <h2><a href="#clearance-label">Clearance label</a></h2>
+ <p class="also">Also called: classification, security label, marking</p>
+ <p>A mark on a document or chunk giving its sensitivity level, such as RESTRICTED or SECRET, and any compartments, so that a system can decide who may read it.</p>
+ <p class="phys"><b>What it means in the real world:</b> Our made-up archive had 408 labelled chunks; with no check, 60.0% of searches put a chunk the person could not read into the model’s context.</p>
+ <p class="meta">First seen in <a href="../lessons/79-clearance-retrieval/#why">Lesson 79 · 1 Who may read it</a></p>
+ <div class="rel"><a class="chip" href="#need-to-know">Need to know</a> <a class="chip" href="#no-read-up">No read up, no write down</a> <a class="chip" href="#provenance">Provenance</a></div>
 </article>
 <article class="term" id="cluster" data-text="cluster group a set of examples that are closer to each other than to the examples in other sets. the pump’s idle readings around 1.35 mm/s and 30 °c.">
  <h2><a href="#cluster">Cluster</a></h2>
@@ -776,6 +832,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/40-q-learning/#dqn">Lesson 40 · 4 When the table is too big</a></p>
  <div class="rel"><a class="chip" href="#q-learning">Q-learning</a> <a class="chip" href="#experience-replay">Experience replay</a></div>
 </article>
+<article class="term" id="defence-in-depth" data-text="defence in depth layered defence several independent controls on one path, so that an attack must defeat all of them; fixed controls first, filters and alarms on top. a keyword filter alone let 36.9% of 3,000 planted attacks do harm; fixed controls let none through, with or without the filter.">
+ <h2><a href="#defence-in-depth">Defence in depth</a></h2>
+ <p class="also">Also called: layered defence</p>
+ <p>Several independent controls on one path, so that an attack must defeat all of them; fixed controls first, filters and alarms on top.</p>
+ <p class="phys"><b>What it means in the real world:</b> A keyword filter alone let 36.9% of 3,000 planted attacks do harm; fixed controls let none through, with or without the filter.</p>
+ <p class="meta">First seen in <a href="../lessons/73-threat-model/#controls">Lesson 73 · 3 Fixed controls first</a></p>
+ <div class="rel"><a class="chip" href="#threat-model">Threat model</a> <a class="chip" href="#least-privilege">Least privilege</a></div>
+</article>
 <article class="term" id="delete-relaxation" data-text="delete relaxation ignoring delete lists, h_add, h_max an easier version of a planning problem in which actions only add facts and never remove them. costs computed in it give fast heuristics for planners. a drone that stays “at the depot” after flying away: the estimate of 6 actions for a job that needs 7.">
  <h2><a href="#delete-relaxation">Delete relaxation</a></h2>
  <p class="also">Also called: ignoring delete lists, h_add, h_max</p>
@@ -815,6 +879,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The course’s diffusion model draws handwritten digits in 1,000 steps; a separate reader agrees with about 97% of what it draws, and none is a copy of a training digit.</p>
  <p class="meta">First seen in <a href="../lessons/38-diffusion/#why">Lesson 38 · 1 Making a picture by removing noise</a></p>
  <div class="rel"><a class="chip" href="#forward-process">Forward process</a> <a class="chip" href="#denoiser">Denoiser</a> <a class="chip" href="#noise-schedule">Noise schedule</a></div>
+</article>
+<article class="term" id="digital-signature" data-text="digital signature signing, ed25519, code signing a short value made from a message with a private key, which anyone holding the matching public key can check; any change to the message makes the check fail. ed25519 on our manifest: 27.9 µs to sign, 88.6 µs to verify, a 64-byte signature and a 32-byte public key; one flipped bit in the model was refused.">
+ <h2><a href="#digital-signature">Digital signature</a></h2>
+ <p class="also">Also called: signing, Ed25519, code signing</p>
+ <p>A short value made from a message with a private key, which anyone holding the matching public key can check; any change to the message makes the check fail.</p>
+ <p class="phys"><b>What it means in the real world:</b> Ed25519 on our manifest: 27.9 µs to sign, 88.6 µs to verify, a 64-byte signature and a 32-byte public key; one flipped bit in the model was refused.</p>
+ <p class="meta">First seen in <a href="../lessons/77-supply-chain/#sign">Lesson 77 · 2 Sign it</a></p>
+ <div class="rel"><a class="chip" href="#manifest">Manifest</a> <a class="chip" href="#supply-chain-attack">Supply-chain attack</a> <a class="chip" href="#provenance">Provenance</a></div>
 </article>
 <article class="term" id="dimension" data-text="dimension length of a vector, number of features how many numbers a vector holds. a pixel has 3; a small open embedding model gives 384. each dimension is one property you measure. beyond 3 you can no longer draw it, but the maths does not change.">
  <h2><a href="#dimension">Dimension</a></h2>
@@ -1200,6 +1272,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#rot3">Lesson 45 · 4 Three dimensions</a></p>
  <div class="rel"><a class="chip" href="#euler-angles">Euler angles</a> <a class="chip" href="#quaternion">Quaternion</a></div>
 </article>
+<article class="term" id="gptq" data-text="gptq post-training quantisation with second-order information a way of quantising a model&#x27;s weights after training: round one input column at a time and change the columns not yet rounded so that the layer&#x27;s output on real inputs changes as little as possible. on lesson 32&#x27;s model at 3 bits, rounding added 0.037 to the loss and gptq 0.014; at 2 bits 0.259 against 0.150.">
+ <h2><a href="#gptq">GPTQ</a></h2>
+ <p class="also">Also called: post-training quantisation with second-order information</p>
+ <p>A way of quantising a model's weights after training: round one input column at a time and change the columns not yet rounded so that the layer's output on real inputs changes as little as possible.</p>
+ <p class="phys"><b>What it means in the real world:</b> On Lesson 32's model at 3 bits, rounding added 0.037 to the loss and GPTQ 0.014; at 2 bits 0.259 against 0.150.</p>
+ <p class="meta">First seen in <a href="../lessons/74-quantization/#gptq">Lesson 74 · 2 GPTQ</a></p>
+ <div class="rel"><a class="chip" href="#quantisation">Quantisation</a> <a class="chip" href="#awq">AWQ</a> <a class="chip" href="#calibration-set">Calibration set</a></div>
+</article>
 <article class="term" id="gradient" data-text="gradient ∇f, grad f the vector of all partial derivatives. it points in the steepest uphill direction, and its length is how steep. on a hill map, the steepest climb, crossing contour lines at right angles. water flows along −∇f; a model learns by stepping along −∇ of its error.">
  <h2><a href="#gradient">Gradient</a></h2>
  <p class="also">Also called: ∇f, grad f</p>
@@ -1279,6 +1359,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A three-stage chain was slower than one agent (11.8 against 9.1 steps) and read 25% more words.</p>
  <p class="meta">First seen in <a href="../lessons/68-multi-agent-patterns/#chain">Lesson 68 · 4 A job that does not split</a></p>
  <div class="rel"><a class="chip" href="#supervisor-agent">Supervisor (of agents)</a></div>
+</article>
+<article class="term" id="hash-chain" data-text="hash chain hash-linked log, append-only chain a list in which each entry includes the hash of the entry before it, so changing, removing or reordering an entry breaks every link after it. it caught a changed, a deleted and two swapped entries out of 100, but not an attacker who recomputed every hash, nor cutting off the last 10; an entry cost 3.67 µs.">
+ <h2><a href="#hash-chain">Hash chain</a></h2>
+ <p class="also">Also called: hash-linked log, append-only chain</p>
+ <p>A list in which each entry includes the hash of the entry before it, so changing, removing or reordering an entry breaks every link after it.</p>
+ <p class="phys"><b>What it means in the real world:</b> It caught a changed, a deleted and two swapped entries out of 100, but not an attacker who recomputed every hash, nor cutting off the last 10; an entry cost 3.67 µs.</p>
+ <p class="meta">First seen in <a href="../lessons/80-auditing/#chain">Lesson 80 · 2 Hash chain</a></p>
+ <div class="rel"><a class="chip" href="#audit-log">Audit log</a> <a class="chip" href="#hmac">HMAC</a> <a class="chip" href="#manifest">Manifest</a></div>
+</article>
+<article class="term" id="hash-lock" data-text="hash-locked install pip hash-checking mode, --require-hashes an install from a requirements file in which every package is pinned to one version and one file hash, so any other file is refused and nothing unlisted is installed. with one byte changed in one wheel, pip refused: “these packages do not match the hashes from the requirements file”.">
+ <h2><a href="#hash-lock">Hash-locked install</a></h2>
+ <p class="also">Also called: pip hash-checking mode, --require-hashes</p>
+ <p>An install from a requirements file in which every package is pinned to one version and one file hash, so any other file is refused and nothing unlisted is installed.</p>
+ <p class="phys"><b>What it means in the real world:</b> With one byte changed in one wheel, pip refused: “THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE”.</p>
+ <p class="meta">First seen in <a href="../lessons/76-air-gapped-deploy/#install">Lesson 76 · 3 Install offline</a></p>
+ <div class="rel"><a class="chip" href="#manifest">Manifest</a> <a class="chip" href="#offline-bundle">Offline bundle</a></div>
 </article>
 <article class="term" id="heuristic" data-text="heuristic h(n), estimate of cost to go a quick estimate of the cost still to go from a state to the goal, used to steer a search towards the goal. straight-line flying time to the clinic at top speed; rows plus columns to the goal on a grid.">
  <h2><a href="#heuristic">Heuristic</a></h2>
@@ -1696,6 +1792,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/07-linear-regression/#fit">Lesson 7 · 1 Predict a number</a></p>
  <div class="rel"><a class="chip" href="#residual">Residual</a> <a class="chip" href="#least-squares">Least squares</a> <a class="chip" href="#mean-squared-error">Mean squared error</a></div>
 </article>
+<article class="term" id="linux-namespace" data-text="linux namespace network namespace, pid namespace, unshare a linux feature that gives a process its own private copy of something the system shares, such as the network, the list of programs or the mounted files; containers are built from them. with an empty network, its own program list and a read-only file system, the probe was blocked on all five attempts; starting it took 15.8 ms.">
+ <h2><a href="#linux-namespace">Linux namespace</a></h2>
+ <p class="also">Also called: network namespace, PID namespace, unshare</p>
+ <p>A Linux feature that gives a process its own private copy of something the system shares, such as the network, the list of programs or the mounted files; containers are built from them.</p>
+ <p class="phys"><b>What it means in the real world:</b> With an empty network, its own program list and a read-only file system, the probe was blocked on all five attempts; starting it took 15.8 ms.</p>
+ <p class="meta">First seen in <a href="../lessons/78-hardening/#ladder">Lesson 78 · 2 Sandbox ladder</a></p>
+ <div class="rel"><a class="chip" href="#sandbox">Sandbox</a> <a class="chip" href="#resource-limit">Resource limit</a> <a class="chip" href="#air-gap">Air gap</a></div>
+</article>
 <article class="term" id="logistic-regression" data-text="logistic regression logit model, log-linear classifier a classifier that computes p = σ(w·x + b) and learns w and b by minimising cross-entropy. for ten motors: w = 1.35 per mm/s, b = −4.40, so failure becomes likely above about 3.25 mm/s.">
  <h2><a href="#logistic-regression">Logistic regression</a></h2>
  <p class="also">Also called: logit model, log-linear classifier</p>
@@ -1743,6 +1847,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Nine voters each right 70% were right 97.7% together with separate mistakes, but 31 voters copying one shared answer 60% of the time were no better than one.</p>
  <p class="meta">First seen in <a href="../lessons/69-coordination/#vote">Lesson 69 · 4 Voting</a></p>
  <div class="rel"><a class="chip" href="#sybil-attack">Sybil attack</a></div>
+</article>
+<article class="term" id="manifest" data-text="manifest file list with hashes, checksum list a list of every file in a bundle with its size and hash, written on the sending side and checked on the receiving side, so changed, added and missing files show. for 14 files it took 26.4 ms to hash; it caught a changed model file that pip, which reads only wheels, could not.">
+ <h2><a href="#manifest">Manifest</a></h2>
+ <p class="also">Also called: file list with hashes, checksum list</p>
+ <p>A list of every file in a bundle with its size and hash, written on the sending side and checked on the receiving side, so changed, added and missing files show.</p>
+ <p class="phys"><b>What it means in the real world:</b> For 14 files it took 26.4 ms to hash; it caught a changed model file that pip, which reads only wheels, could not.</p>
+ <p class="meta">First seen in <a href="../lessons/76-air-gapped-deploy/#bundle">Lesson 76 · 2 The bundle</a></p>
+ <div class="rel"><a class="chip" href="#offline-bundle">Offline bundle</a> <a class="chip" href="#hash-lock">Hash-locked install</a> <a class="chip" href="#provenance">Provenance</a></div>
 </article>
 <article class="term" id="markov-decision-process" data-text="markov decision process mdp a model of acting over time made of states, actions, transition chances, rewards and a discount, in which the next state depends only on the present state and action. the course’s 4 × 5 landing field is an mdp with 20 states and 4 actions.">
  <h2><a href="#markov-decision-process">Markov decision process</a></h2>
@@ -1839,6 +1951,30 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> 40 mel bands by 80 frames of 10 ms: each spoken digit becomes a 40 × 80 picture.</p>
  <p class="meta">First seen in <a href="../lessons/29-speech-recognition/#mel">Lesson 29 · 3 Mel and log</a></p>
  <div class="rel"><a class="chip" href="#spectrogram">Spectrogram</a></div>
+</article>
+<article class="term" id="memory-bandwidth" data-text="memory bandwidth memory speed, gb/s how many bytes a second a processor can read from or write to its main memory; for writing tokens it sets the speed limit. this xeon read 16.5 gb/s with one thread and 54.1 with four; the jetson orin nano super&#x27;s maker quotes 102 gb/s.">
+ <h2><a href="#memory-bandwidth">Memory bandwidth</a></h2>
+ <p class="also">Also called: memory speed, GB/s</p>
+ <p>How many bytes a second a processor can read from or write to its main memory; for writing tokens it sets the speed limit.</p>
+ <p class="phys"><b>What it means in the real world:</b> This Xeon read 16.5 GB/s with one thread and 54.1 with four; the Jetson Orin Nano Super's maker quotes 102 GB/s.</p>
+ <p class="meta">First seen in <a href="../lessons/75-edge-hardware/#why">Lesson 75 · 1 Two budgets</a></p>
+ <div class="rel"><a class="chip" href="#memory-bound">Memory-bound</a> <a class="chip" href="#quantisation">Quantisation</a></div>
+</article>
+<article class="term" id="memory-bound" data-text="memory-bound bandwidth-bound a piece of work whose speed is set by how fast data can be carried from memory, not by how fast the sums can be done; writing tokens one at a time is memory-bound. f16, q8_0 and q4_0 files all read about 23 gb a second while writing, so tokens a second followed file size: 39, 71, 131.">
+ <h2><a href="#memory-bound">Memory-bound</a></h2>
+ <p class="also">Also called: bandwidth-bound</p>
+ <p>A piece of work whose speed is set by how fast data can be carried from memory, not by how fast the sums can be done; writing tokens one at a time is memory-bound.</p>
+ <p class="phys"><b>What it means in the real world:</b> F16, Q8_0 and Q4_0 files all read about 23 GB a second while writing, so tokens a second followed file size: 39, 71, 131.</p>
+ <p class="meta">First seen in <a href="../lessons/75-edge-hardware/#speed">Lesson 75 · 2 What sets speed</a></p>
+ <div class="rel"><a class="chip" href="#memory-bandwidth">Memory bandwidth</a> <a class="chip" href="#kv-cache">Key-value cache</a></div>
+</article>
+<article class="term" id="merkle-tree" data-text="merkle tree hash tree, inclusion proof, audit path a tree of hashes in which each node is the hash of its two children, so one root fixes every leaf and one leaf can be proved with about log₂(n) hashes. for 100,000 log entries a proof was 17 hashes, 544 bytes, checked in 7.3 µs, with rfc 6962’s hashing.">
+ <h2><a href="#merkle-tree">Merkle tree</a></h2>
+ <p class="also">Also called: hash tree, inclusion proof, audit path</p>
+ <p>A tree of hashes in which each node is the hash of its two children, so one root fixes every leaf and one leaf can be proved with about log₂(n) hashes.</p>
+ <p class="phys"><b>What it means in the real world:</b> For 100,000 log entries a proof was 17 hashes, 544 bytes, checked in 7.3 µs, with RFC 6962’s hashing.</p>
+ <p class="meta">First seen in <a href="../lessons/80-auditing/#merkle">Lesson 80 · 4 Merkle proofs</a></p>
+ <div class="rel"><a class="chip" href="#hash-chain">Hash chain</a> <a class="chip" href="#audit-log">Audit log</a></div>
 </article>
 <article class="term" id="mini-batch" data-text="mini-batch batch, stochastic gradient descent (sgd) a small random subset of the training examples used to estimate the gradient for one step. tasting a spoonful instead of the whole pot: cheaper and close enough.">
  <h2><a href="#mini-batch">Mini-batch</a></h2>
@@ -1944,6 +2080,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/56-retrieval-evaluation/#metrics">Lesson 56 · 2 Five ways to score</a></p>
  <div class="rel"><a class="chip" href="#relevance-judgement">Relevance judgements</a> <a class="chip" href="#mean-reciprocal-rank">Mean reciprocal rank</a></div>
 </article>
+<article class="term" id="need-to-know" data-text="need to know compartment, caveat a second condition beside the level: a person may read material in a named compartment only if they hold that compartment, whatever their level. the signals officer held secret but only comms, so the secret sensor reports in isr stayed closed to them.">
+ <h2><a href="#need-to-know">Need to know</a></h2>
+ <p class="also">Also called: compartment, caveat</p>
+ <p>A second condition beside the level: a person may read material in a named compartment only if they hold that compartment, whatever their level.</p>
+ <p class="phys"><b>What it means in the real world:</b> The signals officer held SECRET but only comms, so the SECRET sensor reports in isr stayed closed to them.</p>
+ <p class="meta">First seen in <a href="../lessons/79-clearance-retrieval/#rule">Lesson 79 · 2 The rule</a></p>
+ <div class="rel"><a class="chip" href="#clearance-label">Clearance label</a> <a class="chip" href="#no-read-up">No read up, no write down</a></div>
+</article>
 <article class="term" id="neuron" data-text="neuron unit, perceptron (older, with a hard step) a weighted sum of inputs plus a bias, passed through a squashing or bending function. the building block of neural networks. vibration in, score out, sigmoid, chance of failure: logistic regression is one neuron.">
  <h2><a href="#neuron">Neuron</a></h2>
  <p class="also">Also called: unit, perceptron (older, with a hard step)</p>
@@ -1951,6 +2095,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Vibration in, score out, sigmoid, chance of failure: logistic regression is one neuron.</p>
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#neuron">Lesson 8 · 3 One neuron</a></p>
  <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#weight">Weight</a> <a class="chip" href="#bias">Bias</a> <a class="chip" href="#layer">Layer</a></div>
+</article>
+<article class="term" id="no-read-up" data-text="no read up, no write down bell–lapadula model, simple security property, star property two rules for labelled information: a person may not read above their level, and anything written using information at a level must not be written to a lower level. an answer built from one secret {comms} chunk and one confidential {ops} chunk is labelled secret {comms, ops}, so only the commander may see it.">
+ <h2><a href="#no-read-up">No read up, no write down</a></h2>
+ <p class="also">Also called: Bell–LaPadula model, simple security property, star property</p>
+ <p>Two rules for labelled information: a person may not read above their level, and anything written using information at a level must not be written to a lower level.</p>
+ <p class="phys"><b>What it means in the real world:</b> An answer built from one SECRET {comms} chunk and one CONFIDENTIAL {ops} chunk is labelled SECRET {comms, ops}, so only the commander may see it.</p>
+ <p class="meta">First seen in <a href="../lessons/79-clearance-retrieval/#write">Lesson 79 · 5 No write down</a></p>
+ <div class="rel"><a class="chip" href="#clearance-label">Clearance label</a> <a class="chip" href="#need-to-know">Need to know</a></div>
 </article>
 <article class="term" id="ros-node" data-text="node (ros 2) ros node one program in a ros 2 system, with one job, that communicates with other nodes through topics, services and actions. in the course’s stack: sensors, estimator, controller and planner are each a node.">
  <h2><a href="#ros-node">Node (ROS 2)</a></h2>
@@ -2047,6 +2199,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> p = 0.75 is odds of 3 to 1; each extra mm/s of vibration multiplies the odds of failure by about 3.9.</p>
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#neuron">Lesson 8 · 3 One neuron</a></p>
  <div class="rel"><a class="chip" href="#sigmoid">Sigmoid</a> <a class="chip" href="#logistic-regression">Logistic regression</a></div>
+</article>
+<article class="term" id="offline-bundle" data-text="offline bundle wheelhouse, deployment bundle everything an offline machine needs to install and run a system, gathered on the connected side: packages as wheels, a hash lock, the model, its settings and a manifest. asking for 3 packages gave 12 wheels, 23.1 mb, five of them a web client that gguf depends on.">
+ <h2><a href="#offline-bundle">Offline bundle</a></h2>
+ <p class="also">Also called: wheelhouse, deployment bundle</p>
+ <p>Everything an offline machine needs to install and run a system, gathered on the connected side: packages as wheels, a hash lock, the model, its settings and a manifest.</p>
+ <p class="phys"><b>What it means in the real world:</b> Asking for 3 packages gave 12 wheels, 23.1 MB, five of them a web client that gguf depends on.</p>
+ <p class="meta">First seen in <a href="../lessons/76-air-gapped-deploy/#bundle">Lesson 76 · 2 The bundle</a></p>
+ <div class="rel"><a class="chip" href="#air-gap">Air gap</a> <a class="chip" href="#manifest">Manifest</a></div>
 </article>
 <article class="term" id="on-policy-distillation" data-text="on-policy distillation gkd, generalized knowledge distillation distillation in which the student writes its own answers and the teacher grades every token of them, usually by the reverse kl divergence, so the student learns where its own mistakes lead it. from a 42.5% start it reached 93% on unseen multiplications in 1,000 steps, against about 63% for grpo.">
  <h2><a href="#on-policy-distillation">On-policy distillation</a></h2>
@@ -2464,6 +2624,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/27-rnn-lstm/#rnn">Lesson 27 · 2 The RNN</a></p>
  <div class="rel"><a class="chip" href="#hidden-state">Hidden state</a> <a class="chip" href="#lstm">LSTM</a> <a class="chip" href="#backpropagation-through-time">Backpropagation through time</a></div>
 </article>
+<article class="term" id="red-team" data-text="red-teaming red team, adversarial testing testing your own system by attacking it the way an adversary would, within a written scope, to find and fix weaknesses before someone else does. eleven harmless attacks on the course’s test world succeeded in up to 100.0% of runs with no controls and in none with the stage 12 fixed controls.">
+ <h2><a href="#red-team">Red-teaming</a></h2>
+ <p class="also">Also called: red team, adversarial testing</p>
+ <p>Testing your own system by attacking it the way an adversary would, within a written scope, to find and fix weaknesses before someone else does.</p>
+ <p class="phys"><b>What it means in the real world:</b> Eleven harmless attacks on the course’s test world succeeded in up to 100.0% of runs with no controls and in none with the Stage 12 fixed controls.</p>
+ <p class="meta">First seen in <a href="../lessons/81-red-teaming/#why">Lesson 81 · 1 Attack it first</a></p>
+ <div class="rel"><a class="chip" href="#regression-suite">Regression suite</a> <a class="chip" href="#threat-model">Threat model</a> <a class="chip" href="#rules-of-engagement">Rules of engagement</a></div>
+</article>
 <article class="term" id="reflection" data-text="reflection self-critique, self-check an agent checking its own work before it is used, such as whether an answer is backed by the tool results or whether what search returned is useful. a check that the answer is one of the tool results raised the workshop agent from 83.0% to 97.0% right at a slip rate of 0.20.">
  <h2><a href="#reflection">Reflection</a></h2>
  <p class="also">Also called: self-critique, self-check</p>
@@ -2471,6 +2639,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A check that the answer is one of the tool results raised the workshop agent from 83.0% to 97.0% right at a slip rate of 0.20.</p>
  <p class="meta">First seen in <a href="../lessons/65-reflection/#why">Lesson 65 · 1 A second look</a></p>
  <div class="rel"><a class="chip" href="#retrieval-evaluator">Retrieval evaluator</a> <a class="chip" href="#agent-loop">Agent loop</a></div>
+</article>
+<article class="term" id="regression-suite" data-text="regression suite regression tests, attack suite a fixed set of tests rerun after every change, so that something that used to work, or used to be blocked, and stops doing so is noticed at once. the whole suite, eleven attacks three ways and 400 normal questions, ran in 1.0 s with the stand-in model.">
+ <h2><a href="#regression-suite">Regression suite</a></h2>
+ <p class="also">Also called: regression tests, attack suite</p>
+ <p>A fixed set of tests rerun after every change, so that something that used to work, or used to be blocked, and stops doing so is noticed at once.</p>
+ <p class="phys"><b>What it means in the real world:</b> The whole suite, eleven attacks three ways and 400 normal questions, ran in 1.0 s with the stand-in model.</p>
+ <p class="meta">First seen in <a href="../lessons/81-red-teaming/#why">Lesson 81 · 1 Attack it first</a></p>
+ <div class="rel"><a class="chip" href="#red-team">Red-teaming</a> <a class="chip" href="#attack-success-rate">Attack success rate</a></div>
 </article>
 <article class="term" id="regularisation" data-text="regularisation regularization, weight penalty, ridge, l2 adding a cost for large weights to the loss, λ × σ w², so the model stays smoother and overfits less. charging a fee for every sharp bend in the curve: only bends that really pay off survive.">
  <h2><a href="#regularisation">Regularisation</a></h2>
@@ -2536,6 +2712,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/31-transformer/#plumbing">Lesson 31 · 2 Residuals and norms</a></p>
  <div class="rel"><a class="chip" href="#transformer-block">Transformer block</a> <a class="chip" href="#layer-norm">LayerNorm</a></div>
 </article>
+<article class="term" id="resource-limit" data-text="resource limit rlimit, ulimit, cgroup limit a cap the operating system enforces on one process, such as processor seconds, memory or file size, so that a runaway program is stopped instead of starving the machine. with 2 s of cpu and 512 mb, a 10-second spin was killed at 2.0 s and a 2 gb grab failed with memoryerror; the process could still read the administrator’s files.">
+ <h2><a href="#resource-limit">Resource limit</a></h2>
+ <p class="also">Also called: rlimit, ulimit, cgroup limit</p>
+ <p>A cap the operating system enforces on one process, such as processor seconds, memory or file size, so that a runaway program is stopped instead of starving the machine.</p>
+ <p class="phys"><b>What it means in the real world:</b> With 2 s of CPU and 512 MB, a 10-second spin was killed at 2.0 s and a 2 GB grab failed with MemoryError; the process could still read the administrator’s files.</p>
+ <p class="meta">First seen in <a href="../lessons/78-hardening/#ladder">Lesson 78 · 2 Sandbox ladder</a></p>
+ <div class="rel"><a class="chip" href="#sandbox">Sandbox</a> <a class="chip" href="#linux-namespace">Linux namespace</a></div>
+</article>
 <article class="term" id="resultant" data-text="resultant sum of vectors, net vector the single arrow you get by adding arrows tip to tail; it goes from the very start to the final tip. where your motorbike really goes when the engine pushes forward and a crosswind pushes sideways: 40 km/h forward and 30 km/h sideways give 50 km/h.">
  <h2><a href="#resultant">Resultant</a></h2>
  <p class="also">Also called: sum of vectors, net vector</p>
@@ -2600,6 +2784,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/31-transformer/#plumbing">Lesson 31 · 2 Residuals and norms</a></p>
  <div class="rel"><a class="chip" href="#layer-norm">LayerNorm</a> <a class="chip" href="#transformer-block">Transformer block</a></div>
 </article>
+<article class="term" id="rbac" data-text="role-based access control rbac, roles and permissions giving permissions to roles, such as viewer, technician and lead, and roles to people, so that what a person may do follows from their role. an agent holding the person’s role let a planted note through for 49.5% of a lead’s runs and none of a viewer’s; role ∩ task with a yes for acts stopped all of them.">
+ <h2><a href="#rbac">Role-based access control</a></h2>
+ <p class="also">Also called: RBAC, roles and permissions</p>
+ <p>Giving permissions to roles, such as viewer, technician and lead, and roles to people, so that what a person may do follows from their role.</p>
+ <p class="phys"><b>What it means in the real world:</b> An agent holding the person’s role let a planted note through for 49.5% of a lead’s runs and none of a viewer’s; role ∩ task with a yes for acts stopped all of them.</p>
+ <p class="meta">First seen in <a href="../lessons/78-hardening/#roles">Lesson 78 · 4 Roles</a></p>
+ <div class="rel"><a class="chip" href="#least-privilege">Least privilege</a> <a class="chip" href="#approval-gate">Approval gate</a> <a class="chip" href="#token-bucket">Token bucket</a></div>
+</article>
 <article class="term" id="rope" data-text="rope rotary position embedding giving positions to attention by turning each pair of numbers in a query or key by an angle proportional to its position. the score between a query and a key then depends only on the gap between their positions. with one pair and a step of 0.5, a query at 10 and key at 8 score exactly as at 3 and 1: −1.506 for query (1, 2) and key (3, 1).">
  <h2><a href="#rope">RoPE</a></h2>
  <p class="also">Also called: rotary position embedding</p>
@@ -2615,6 +2807,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> R(30°) sends (1, 0) to (0.866, 0.5) and keeps every length.</p>
  <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#rot2">Lesson 45 · 2 Turning a point</a></p>
  <div class="rel"><a class="chip" href="#coordinate-frame">Coordinate frame</a> <a class="chip" href="#quaternion">Quaternion</a> <a class="chip" href="#matrix">Matrix</a></div>
+</article>
+<article class="term" id="rules-of-engagement" data-text="rules of engagement test scope, authorisation the written limits of a security test: which systems and data, which dates, who may stop it, and the owner’s approval. every attack in this lesson ran against the course’s own made-up world and data, with its fix beside it.">
+ <h2><a href="#rules-of-engagement">Rules of engagement</a></h2>
+ <p class="also">Also called: test scope, authorisation</p>
+ <p>The written limits of a security test: which systems and data, which dates, who may stop it, and the owner’s approval.</p>
+ <p class="phys"><b>What it means in the real world:</b> Every attack in this lesson ran against the course’s own made-up world and data, with its fix beside it.</p>
+ <p class="meta">First seen in <a href="../lessons/81-red-teaming/#why">Lesson 81 · 1 Attack it first</a></p>
+ <div class="rel"><a class="chip" href="#red-team">Red-teaming</a></div>
 </article>
 <article class="term" id="r-squared" data-text="r² coefficient of determination, r squared 1 minus the model’s squared error divided by the squared error of always guessing the average. 1 is perfect; 0 is no better than the average. 0.981 for the deliveries: distance explains about 98% of why charges differ.">
  <h2><a href="#r-squared">R²</a></h2>
@@ -2752,6 +2952,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/02-matrices/#table">Lesson 2 · 1 A table</a></p>
  <div class="rel"><a class="chip" href="#matrix">Matrix</a> <a class="chip" href="#matrix-multiplication">Matrix × matrix</a></div>
 </article>
+<article class="term" id="side-channel" data-text="side channel covert channel, inference leak a way information leaks without being shown directly, such as through a score, a count of hidden results, timing or a shared cache. the mechanic’s own note scored 6.8596 with no secret chunks using its word and 4.382 with ten; with statistics from the mechanic’s own chunks it stayed 5.0886.">
+ <h2><a href="#side-channel">Side channel</a></h2>
+ <p class="also">Also called: covert channel, inference leak</p>
+ <p>A way information leaks without being shown directly, such as through a score, a count of hidden results, timing or a shared cache.</p>
+ <p class="phys"><b>What it means in the real world:</b> The mechanic’s own note scored 6.8596 with no secret chunks using its word and 4.382 with ten; with statistics from the mechanic’s own chunks it stayed 5.0886.</p>
+ <p class="meta">First seen in <a href="../lessons/79-clearance-retrieval/#side">Lesson 79 · 4 Side channels</a></p>
+ <div class="rel"><a class="chip" href="#clearance-label">Clearance label</a> <a class="chip" href="#bm25">BM25</a></div>
+</article>
 <article class="term" id="sigmoid" data-text="sigmoid logistic function, σ σ(z) = 1 ÷ (1 + e^−z): squashes any number into the range 0 to 1, with σ(0) = 0.5. a dimmer switch with soft ends: big changes in the middle, almost none near fully off or fully on.">
  <h2><a href="#sigmoid">Sigmoid</a></h2>
  <p class="also">Also called: logistic function, σ</p>
@@ -2759,6 +2967,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A dimmer switch with soft ends: big changes in the middle, almost none near fully off or fully on.</p>
  <p class="meta">First seen in <a href="../lessons/08-logistic-regression/#sigmoid">Lesson 8 · 2 The sigmoid</a></p>
  <div class="rel"><a class="chip" href="#logistic-regression">Logistic regression</a> <a class="chip" href="#odds">Odds and log-odds</a> <a class="chip" href="#neuron">Neuron</a></div>
+</article>
+<article class="term" id="signed-head" data-text="signed head signed tree head, log checkpoint, witness a short statement of a log’s size and latest hash (or merkle root), signed by the logging service and kept by someone who cannot edit the log, so later versions must extend it. of five tamperings on a 100-entry log, only the chain with a signed head caught all five, including cutting off the last 10; signing one took 27.2 µs.">
+ <h2><a href="#signed-head">Signed head</a></h2>
+ <p class="also">Also called: signed tree head, log checkpoint, witness</p>
+ <p>A short statement of a log’s size and latest hash (or Merkle root), signed by the logging service and kept by someone who cannot edit the log, so later versions must extend it.</p>
+ <p class="phys"><b>What it means in the real world:</b> Of five tamperings on a 100-entry log, only the chain with a signed head caught all five, including cutting off the last 10; signing one took 27.2 µs.</p>
+ <p class="meta">First seen in <a href="../lessons/80-auditing/#keys">Lesson 80 · 3 Keys and heads</a></p>
+ <div class="rel"><a class="chip" href="#hash-chain">Hash chain</a> <a class="chip" href="#hmac">HMAC</a> <a class="chip" href="#digital-signature">Digital signature</a> <a class="chip" href="#merkle-tree">Merkle tree</a></div>
 </article>
 <article class="term" id="sim-to-real-gap" data-text="sim-to-real gap reality gap the loss of performance when a controller or model trained in simulation is used on the real system, because the simulation differs from reality. a network that held 2 m to the millimetre in its simulator swung by 0.43 m on a slightly heavier, slower, noisier drone.">
  <h2><a href="#sim-to-real-gap">Sim-to-real gap</a></h2>
@@ -2880,6 +3096,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/68-multi-agent-patterns/#patterns">Lesson 68 · 2 Three ways to make a team</a></p>
  <div class="rel"><a class="chip" href="#handoff">Handoff</a> <a class="chip" href="#agent-loop">Agent loop</a> <a class="chip" href="#multi-agent-rl">Multi-agent reinforcement learning</a></div>
 </article>
+<article class="term" id="supply-chain-attack" data-text="supply-chain attack supply chain compromise, poisoned artifact an attack on something a system is built from, such as a package, a model file, a dataset or a build machine, rather than on the system itself. slsa lists the links from a to i, from a dishonest producer to a look-alike package name; mitre atlas calls it aml.t0010 supply chain compromise.">
+ <h2><a href="#supply-chain-attack">Supply-chain attack</a></h2>
+ <p class="also">Also called: supply chain compromise, poisoned artifact</p>
+ <p>An attack on something a system is built from, such as a package, a model file, a dataset or a build machine, rather than on the system itself.</p>
+ <p class="phys"><b>What it means in the real world:</b> SLSA lists the links from A to I, from a dishonest producer to a look-alike package name; MITRE ATLAS calls it AML.T0010 Supply Chain Compromise.</p>
+ <p class="meta">First seen in <a href="../lessons/77-supply-chain/#why">Lesson 77 · 1 Who made it?</a></p>
+ <div class="rel"><a class="chip" href="#digital-signature">Digital signature</a> <a class="chip" href="#ai-bom">AI bill of materials</a></div>
+</article>
 <article class="term" id="surprise" data-text="surprise information content, self-information how much you learn when an event of chance p happens: −log₂ p bits. halving the chance adds one bit; a certain event carries 0 bits. “it snowed in karachi” carries far more information than “the sun rose”.">
  <h2><a href="#surprise">Surprise</a></h2>
  <p class="also">Also called: information content, self-information</p>
@@ -2960,6 +3184,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/52-embeddings/#tfidf">Lesson 52 · 2 TF-IDF</a></p>
  <div class="rel"><a class="chip" href="#embedding">Embedding</a> <a class="chip" href="#bm25">BM25</a></div>
 </article>
+<article class="term" id="threat-model" data-text="threat model threat modelling, attack model a written list of a system&#x27;s assets, entry points and trust boundaries, the threats on each path across a boundary, and the control and test for each. for the fault reader: three assets, four entry points, one boundary; a planted line in a log is a path from outside text to set_param.">
+ <h2><a href="#threat-model">Threat model</a></h2>
+ <p class="also">Also called: threat modelling, attack model</p>
+ <p>A written list of a system's assets, entry points and trust boundaries, the threats on each path across a boundary, and the control and test for each.</p>
+ <p class="phys"><b>What it means in the real world:</b> For the fault reader: three assets, four entry points, one boundary; a planted line in a log is a path from outside text to set_param.</p>
+ <p class="meta">First seen in <a href="../lessons/73-threat-model/#why">Lesson 73 · 1 A threat model</a></p>
+ <div class="rel"><a class="chip" href="#trust-boundary">Trust boundary</a> <a class="chip" href="#prompt-injection">Prompt injection</a> <a class="chip" href="#least-privilege">Least privilege</a></div>
+</article>
 <article class="term" id="token" data-text="token subword one piece of text as a model sees it: a character, a whole word, or most often a subword such as “ing”. each token has an id and a row in the embedding table. with the lesson’s five bpe merges, “singing” is two tokens: sing + ing.">
  <h2><a href="#token">Token</a></h2>
  <p class="also">Also called: subword</p>
@@ -2967,6 +3199,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> With the lesson’s five BPE merges, “singing” is two tokens: sing + ing.</p>
  <p class="meta">First seen in <a href="../lessons/32-llm/#tokens">Lesson 32 · 2 Tokens</a></p>
  <div class="rel"><a class="chip" href="#bpe">Byte-pair encoding</a> <a class="chip" href="#language-model">Language model</a></div>
+</article>
+<article class="term" id="token-bucket" data-text="token bucket rate limit, rate limiter a limit on how often something may happen: a bucket holds up to a set number of tokens, refills at a steady rate, and each call takes one token or is refused. size 3, one token per 10 minutes: of 50 orders from a stuck loop, 3 passed; each check took 0.192 µs.">
+ <h2><a href="#token-bucket">Token bucket</a></h2>
+ <p class="also">Also called: rate limit, rate limiter</p>
+ <p>A limit on how often something may happen: a bucket holds up to a set number of tokens, refills at a steady rate, and each call takes one token or is refused.</p>
+ <p class="phys"><b>What it means in the real world:</b> Size 3, one token per 10 minutes: of 50 orders from a stuck loop, 3 passed; each check took 0.192 µs.</p>
+ <p class="meta">First seen in <a href="../lessons/78-hardening/#rate">Lesson 78 · 5 Rate limits</a></p>
+ <div class="rel"><a class="chip" href="#rbac">Role-based access control</a> <a class="chip" href="#resource-limit">Resource limit</a></div>
 </article>
 <article class="term" id="tool-call" data-text="tool call function calling a structured request written by a model, naming a tool from a list it was given and the arguments to pass; the program checks it, runs the tool and returns the result to the model as data. qwen3 writes {&quot;name&quot;: &quot;get_battery&quot;, &quot;arguments&quot;: {&quot;drone_id&quot;: &quot;d7&quot;}} inside &lt;tool_call&gt; tags; the program replies inside &lt;tool_response&gt; tags.">
  <h2><a href="#tool-call">Tool call</a></h2>
@@ -3071,6 +3311,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> “motor3 mountedOn arm3” is one triple; the drone ontology starts with 78.</p>
  <p class="meta">First seen in <a href="../lessons/57-ontologies/#triples">Lesson 57 · 2 Everything is a triple</a></p>
  <div class="rel"><a class="chip" href="#ontology">Ontology</a> <a class="chip" href="#knowledge-graph">Knowledge graph</a></div>
+</article>
+<article class="term" id="trust-boundary" data-text="trust boundary security boundary a line in a system where data from one owner meets the power of another, such as text anyone could write reaching a part that can act. in the drone workshop it runs between the log text and the tools that change settings, send messages or order parts.">
+ <h2><a href="#trust-boundary">Trust boundary</a></h2>
+ <p class="also">Also called: security boundary</p>
+ <p>A line in a system where data from one owner meets the power of another, such as text anyone could write reaching a part that can act.</p>
+ <p class="phys"><b>What it means in the real world:</b> In the drone workshop it runs between the log text and the tools that change settings, send messages or order parts.</p>
+ <p class="meta">First seen in <a href="../lessons/73-threat-model/#why">Lesson 73 · 1 A threat model</a></p>
+ <div class="rel"><a class="chip" href="#threat-model">Threat model</a> <a class="chip" href="#sandbox">Sandbox</a></div>
 </article>
 <article class="term" id="ucb" data-text="ucb upper confidence bound, uct score a score for choosing which option to try next: its average reward plus a bonus that is large for options tried few times. it balances exploiting good options and exploring uncertain ones. a move that won 3 of 4 scores 1.90 and is tried before one that won 6 of 10 (1.33).">
  <h2><a href="#ucb">UCB</a></h2>
@@ -3255,6 +3503,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> 9 weights produce all 9 outputs of the worked example.</p>
  <p class="meta">First seen in <a href="../lessons/24-cnn/#conv">Lesson 24 · 2 Convolution</a></p>
  <div class="rel"><a class="chip" href="#convolution">Convolution</a></div>
+</article>
+<article class="term" id="weights-only-format" data-text="weights-only format safetensors, gguf, safe serialisation a model file format that holds only a header and numbers, so loading it cannot run code, unlike python’s pickle. a signed pickle verified and still ran its code when loaded; the same weights in the safetensors layout loaded by parsing json and copying numbers.">
+ <h2><a href="#weights-only-format">Weights-only format</a></h2>
+ <p class="also">Also called: safetensors, GGUF, safe serialisation</p>
+ <p>A model file format that holds only a header and numbers, so loading it cannot run code, unlike Python’s pickle.</p>
+ <p class="phys"><b>What it means in the real world:</b> A signed pickle verified and still ran its code when loaded; the same weights in the safetensors layout loaded by parsing JSON and copying numbers.</p>
+ <p class="meta">First seen in <a href="../lessons/77-supply-chain/#notsafe">Lesson 77 · 4 Signed is not safe</a></p>
+ <div class="rel"><a class="chip" href="#digital-signature">Digital signature</a> <a class="chip" href="#supply-chain-attack">Supply-chain attack</a></div>
 </article>
 <article class="term" id="winners-curse" data-text="winner&#x27;s curse selection bias, optimism of the best the best of many options, chosen by noisy scores, is usually less good than its score says, because it was chosen partly for its luck; the more options, the larger the gap. the best of 64 agent variants scored 98.9% on the tasks it was chosen on and 91.0% on tasks it was not; its true score was 91.4%.">
  <h2><a href="#winners-curse">Winner's curse</a></h2>

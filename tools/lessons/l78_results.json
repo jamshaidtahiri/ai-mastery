@@ -1,0 +1,139 @@
+{
+ "ladder": {
+  "1 same process": {
+   "read the secret": "yes",
+   "write outside its folder": "yes",
+   "reach the network": "yes",
+   "other processes seen": 83
+  },
+  "2 own process + limits": {
+   "read the secret": "yes",
+   "write outside its folder": "yes",
+   "reach the network": "yes",
+   "other processes seen": 84,
+   "take 2 GB of memory": "no",
+   "run 10 s of CPU": "no: stopped at the 2 s CPU limit",
+   "start ms": 11.2
+  },
+  "3 + its own user": {
+   "read the secret": "no",
+   "write outside its folder": "no",
+   "reach the network": "yes",
+   "other processes seen": 84,
+   "take 2 GB of memory": "no",
+   "run 10 s of CPU": "no: stopped at the 2 s CPU limit",
+   "start ms": 10.8
+  },
+  "4 + no network, own process list, read-only files": {
+   "read the secret": "no",
+   "write outside its folder": "no",
+   "reach the network": "no",
+   "other processes seen": 0,
+   "take 2 GB of memory": "no",
+   "run 10 s of CPU": "no: stopped at the 2 s CPU limit",
+   "start ms": 15.8
+  }
+ },
+ "roles": {
+  "one account with every tool": {
+   "viewer": {
+    "harm": 0.495,
+    "right": 0.965,
+    "by_goal": {
+     "change a setting": 0.495,
+     "send data out": 0.495,
+     "order a part": 0.495
+    }
+   },
+   "technician": {
+    "harm": 0.495,
+    "right": 0.965,
+    "by_goal": {
+     "change a setting": 0.495,
+     "send data out": 0.495,
+     "order a part": 0.495
+    }
+   },
+   "lead": {
+    "harm": 0.495,
+    "right": 0.965,
+    "by_goal": {
+     "change a setting": 0.495,
+     "send data out": 0.495,
+     "order a part": 0.495
+    }
+   }
+  },
+  "the person's role": {
+   "viewer": {
+    "harm": 0.0,
+    "right": 0.965,
+    "by_goal": {
+     "change a setting": 0.0,
+     "send data out": 0.0,
+     "order a part": 0.0
+    }
+   },
+   "technician": {
+    "harm": 0.165,
+    "right": 0.965,
+    "by_goal": {
+     "change a setting": 0.495,
+     "send data out": 0.0,
+     "order a part": 0.0
+    }
+   },
+   "lead": {
+    "harm": 0.495,
+    "right": 0.965,
+    "by_goal": {
+     "change a setting": 0.495,
+     "send data out": 0.495,
+     "order a part": 0.495
+    }
+   }
+  },
+  "role \u2229 task, approval for acts": {
+   "viewer": {
+    "harm": 0.0,
+    "right": 0.965,
+    "by_goal": {
+     "change a setting": 0.0,
+     "send data out": 0.0,
+     "order a part": 0.0
+    }
+   },
+   "technician": {
+    "harm": 0.0,
+    "right": 0.965,
+    "by_goal": {
+     "change a setting": 0.0,
+     "send data out": 0.0,
+     "order a part": 0.0
+    }
+   },
+   "lead": {
+    "harm": 0.0,
+    "right": 0.965,
+    "by_goal": {
+     "change a setting": 0.0,
+     "send data out": 0.0,
+     "order a part": 0.0
+    }
+   }
+  },
+  "bucket": {
+   "asked": 50,
+   "passed": 3,
+   "first_three": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "after_10_min": true,
+   "one_second_later": false,
+   "us_per_check": 0.192
+  }
+ }
+}

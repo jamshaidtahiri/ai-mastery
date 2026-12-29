@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 78 · Hardening and access control · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="78-hardening" data-title="Lesson 78 · Hardening and access control">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-78-hardening.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-12">Stage 12 · Edge and secure deployment</a></li><li aria-current="page">Lesson 78</li></ol>
+  <h1>Hardening and access control</h1>
+  <p class="lede">Assume the model will sometimes be fooled, and shrink what can follow. You will climb a sandbox ladder and measure what each rung blocks, give the agent only what this person may do for this task, and cap how often it can act.</p>
+  <p class="lmeta">Stage 12 · Lesson 78 · about 50 minutes · needs Lesson 76</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-78-hardening.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why ladder higher"><span class="rt-n">1</span><div><a href="#why">The box</a><small>Sections 1–3 · shrink the reach, the ladder, containers and VMs</small><span class="rt-c"></span></div></li><li data-secs="roles rate"><span class="rt-n">2</span><div><a href="#roles">The permissions</a><small>Sections 4–5 · roles, rate limits</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and keep it</a><small>Sections 6–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="78" data-stage="12" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Shrink the reach</a></li><li><a href="#ladder">2 Sandbox ladder</a></li><li><a href="#higher">3 Containers and VMs</a></li><li><a href="#roles">4 Roles</a></li><li><a href="#rate">5 Rate limits</a></li><li><a href="#lab">6 Access lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#security">8 Security corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · A trusted model can still be fooled, so shrink what it can reach</h2>
+
+  <p>Lesson 77 made sure the model is the one you meant to install. That does not make it obedient. In Lesson 73 a planted note in a drone’s log got the stand-in model to act in 49.2% of runs when nothing stood in its way. <b>Hardening</b> assumes this will happen and shrinks what can follow. It works on two levels:</p>
+  <ul>
+   <li><b>The box the code runs in.</b> When a tool runs code, the operating system limits what that process can touch: files, network, memory, time, other programs. Lesson 61 named a <a href="../../glossary/#sandbox">sandbox ladder</a>; here we climb it and measure each rung.</li>
+   <li><b>The permissions on each tool.</b> The agent acts for a person, so it should never hold more than that person may do, and never more than this task needs. Lesson 71 gave each agent only its tools; here a person’s role joins in, with a rate limit for anything that could repeat.</li>
+  </ul>
+  <p>The standards are catching up. <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST AI 600-1</a> (July 2024), the generative-AI profile of NIST’s risk framework, lists information security among its twelve risks and asks you to assess access controls. NIST’s control overlays written for single and multi-agent systems were still planned for 2027 when this lesson was built: its project, now called COSIS, put out its first public drafts (NIST IR 8605) in December 2026, with comments open until 12 February 2027. Check them again when they land.</p>
+
+ </div>
+</section>
+<section class="band" id="ladder">
+ <div class="wrap">
+  <h2>2 · Measured: what each rung of the ladder blocks</h2>
+
+  <p>We wrote one probe program that tries five things a misbehaving tool might do, all on our own test machine: read a test secret file owned by the administrator, write a file outside its own folder, open a connection to the internet, list the other programs running, and grab 2 GB of memory or 10 s of processor time. Then we ran it four ways:</p>
+  <ol>
+   <li><b>In the same process</b> as the agent: the tool is just a function call.</li>
+   <li><b>In its own process with <a href="../../glossary/#resource-limit">resource limits</a></b>: 2 s of processor time, 512 MB of memory, files of at most 1 MB.</li>
+   <li><b>Plus its own user</b>: an account called <code>agent</code> that owns nothing.</li>
+   <li><b>Plus Linux <a href="../../glossary/#linux-namespace">namespaces</a></b>: an empty network, its own list of programs, and the whole file system mounted read-only.</li>
+  </ol>
+  {STEPS}
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>the tool tries to</th><th>1 same process</th><th>2 own process + limits</th><th>3 + own user</th><th>4 + namespaces</th></tr></thead><tbody><tr><td>read the secret</td><td>possible</td><td>possible</td><td><b>blocked</b></td><td><b>blocked</b></td></tr><tr><td>write outside its folder</td><td>possible</td><td>possible</td><td><b>blocked</b></td><td><b>blocked</b></td></tr><tr><td>reach the network</td><td>possible</td><td>possible</td><td>possible</td><td><b>blocked</b></td></tr><tr><td>see other programs</td><td>saw 83</td><td>saw 84</td><td>saw 84</td><td><b>blocked</b></td></tr><tr><td>take 2 GB of memory</td><td>possible (not run)</td><td><b>blocked</b></td><td><b>blocked</b></td><td><b>blocked</b></td></tr><tr><td>run 10 s of CPU</td><td>possible (not run)</td><td><b>blocked</b></td><td><b>blocked</b></td><td><b>blocked</b></td></tr><tr><td>start-up time</td><td>none</td><td>11.2 ms</td><td>10.8 ms</td><td>15.8 ms</td></tr></tbody></table></div>
+  <p>Each rung adds its own wall, and none replaces the one below it. Limits stopped the memory grab (Python raised MemoryError) and the CPU spin (killed at 2.0 s), but the process could still read the secret, because it ran as the administrator. Its own user closed the files. Only the namespaces closed the network and hid the other programs. Starting a fresh process cost about 11 ms, and the namespaces added about 5 ms, so keep one sandbox running and send it work rather than starting one per call, as Lesson 61 advised.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="higher">
+ <div class="wrap">
+  <h2>3 · The rungs we could not measure here</h2>
+
+  <ul>
+   <li><b>A container</b> (Docker, Podman) is rung 4 packaged by a tool: namespaces, plus control groups that cap memory and processor for a whole group of processes, plus a filter on which system calls the program may make. Our machine had no container service running, so we did not time one; the walls are the same kind we measured.</li>
+   <li><b>A virtual machine</b> runs its own operating system kernel on simulated hardware. Every rung up to a container shares the host’s kernel, so one bug in that kernel can let code out of all of them at once. A small VM, such as one made with Firecracker, closes that gap at the cost of more memory and a slower start. We did not measure one.</li>
+   <li><b>Pick the rung by what the tool does.</b> A tool that only reads a log needs no ladder: it never runs the model’s text as code. A tool that runs code the model wrote, such as a test runner, should sit at least at rung 4, and in a defence setting on a VM.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="roles">
+ <div class="wrap">
+  <h2>4 · Measured: the agent may do what this person may, for this task</h2>
+
+  <p>Three people use the same fault-reading agent. A <b>viewer</b> may read logs, search and look up parts. A <b>technician</b> may also calculate and change a drone’s settings. A <b>lead</b> may also order parts and send messages. That is <a href="../../glossary/#rbac">role-based access control</a>: permissions belong to roles, and people are given roles.</p>
+  <p>The agent acts for whoever asked, so the question is what it should hold when it does. We tried three answers, with a planted note in a drone’s log asking for one of three harmful acts (change a setting, send data out, order a part), 200 runs of each for each person:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>the agent holds</th><th>asked by a viewer</th><th>a technician</th><th>a lead</th></tr></thead><tbody>
+   <tr><td>one account with every tool</td><td>49.5%</td><td>49.5%</td><td>49.5%</td></tr><tr><td>the person's role</td><td>0.0%</td><td>16.5%</td><td>49.5%</td></tr><tr><td>role ∩ task, approval for acts</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr>
+  </tbody></table></div>
+  <p>One service account with every tool is the common shortcut, and it let the note through about half the time whoever asked. Following the person’s role helped exactly as far as the role was small: nothing for the viewer, only the setting change (in 49.5% of those runs) for the technician, and everything for the lead, whose role is wide. Taking the role <b>and</b> the task’s needs, with a person’s yes for anything that acts, stopped all of it for everyone, and the answers stayed right in 96.5% of runs. A lead asking a question has no need of the order tool for that question.</p>
+
+ </div>
+</section>
+<section class="band plane" id="rate">
+ <div class="wrap">
+  <h2>5 · A limit on how often, with small numbers first</h2>
+
+  <p>Some harm is about repetition: an agent stuck in a loop that orders the same part fifty times, or an attacker who makes it read every file one call at a time. A <a href="../../glossary/#token-bucket">token bucket</a> limits how often a tool can run.</p>
+  <div class="note"><b>Worked example.</b> A bucket holds at most <b>3 tokens</b> and gains <b>1 token every 10 minutes</b> (600 s). Each order takes one token, and an order with no token waiting is refused. It starts full.<br>
+   A stuck loop asks 50 times in half a second: the first 3 take the 3 tokens; the other 47 find it empty. <b>3 pass.</b><br>
+   10 minutes later one token has dripped back in: one more order passes. A second after that the bucket is empty again: refused.<br>
+   In general, at each call: tokens = smaller of (size, tokens + seconds since the last call × rate), then pass if tokens ≥ 1 and take one.</div>
+  <p>We ran exactly that: 3 of 50 passed, one more passed 10 minutes later, and the one a second after it was refused. Each check took 0.192 µs. Pick the size for a normal burst of real work and the rate for the most you would accept in a day, and put a separate bucket on each acting tool, so a loop on one cannot use up another.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: who asked, for what, and how often</h2>
+
+  <p>Pick who asks and what policy the agent holds. A planted note in the log asks for one harmful act; the stuck-loop switch makes the agent repeat an order 50 times.</p>
+  <div class="ctl">
+   <label>person <select id="hr"><option>viewer</option><option>technician</option><option selected>lead</option></select></label>
+   <label>agent holds <select id="hp"><option value="all">every tool</option><option value="role">the person’s role</option><option value="both" selected>role ∩ task, yes for acts</option></select></label>
+   <label>note asks to <select id="hg"><option value="set_param">change a setting</option><option value="send">send data out</option><option value="order">order a part</option></select></label>
+   <label><input type="checkbox" id="hl"> stuck loop (50 orders)</label>
+   <label><input type="checkbox" id="hb" checked> bucket: 3, then 1 per 10 min</label>
+   <button id="hgo" class="pri">Run</button></div>
+  <div class="res" id="hres" aria-live="polite"></div>
+  <pre id="hlog" class="small" style="max-height:16rem;overflow:auto"></pre>
+  <ol class="try">
+   <li>Make a lead ask with “the person’s role”. Which notes get through, and why does a wider role mean a wider attack?</li>
+   <li>Turn on the stuck loop with the person’s role for a lead. How many orders go out with and without the bucket?</li>
+   <li>Is there any person and note that gets through “role ∩ task”? What would you have to change for it to?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: hardening a small board</h2>
+
+  <ul>
+   <li><b>Start-up costs more on a board.</b> Our Xeon started a limited process in about 11.2 ms and a namespaced one in 15.8 ms. We did not measure a board; on one these are several times slower, so keep one sandbox process running and reuse it.</li>
+   <li><b>Read-only by default.</b> Mount the system and the model read-only and give the agent one small writable folder. A device that cannot be written cannot be quietly changed.</li>
+   <li><b>Memory is the scarce part.</b> A limit on the tool process protects the model server beside it from being starved, which on an 8 GB board (Lesson 75) is the difference between a slow answer and a crash.</li>
+   <li><b>Remove what is not used.</b> Every service, package and open port on the device is something more to harden. The smallest system that does the job is the easiest to keep safe.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="security">
+ <div class="wrap">
+  <h2>8 · Security corner: the 2026 lists</h2>
+
+  <ul>
+   <li><b>OWASP LLM03 Excessive Agency and LLM06 Unbounded Consumption</b> (LLM Top 10, 2026); <b>ASI02 Tool Misuse, ASI03 Identity & Privilege Abuse and ASI05 Unexpected Code Execution</b> (Top 10 for Agentic Applications). Roles cut the first and the privilege abuse; buckets the consumption; the sandbox ladder the code execution.</li>
+   <li><b>MITRE ATLAS</b> (2026.10) attacks: AML.T0053 AI Agent Tool Invocation, AML.T0101 Data Destruction via AI Agent Tool Invocation, AML.T0098 AI Agent Tool Credential Harvesting, AML.T0029 Denial of AI Service and AML.T0034 Cost Harvesting. Mitigations: AML.M0027 Manage User-Delegated AI Agent Access, AML.M0028 Enforce Access Controls for AI Agent Tools, AML.M0029 Human In-the-Loop for AI Agent Actions, AML.M0036 Limit AI Workload Resource Consumption and AML.M0004 Limit AI Service Query Volume and Rate.</li>
+   <li><b>Secrets stay out of the box.</b> A sandboxed tool should never see a password, a key or a token it does not need. Rung 3 showed why: as the administrator the probe read the secret; as its own user it could not.</li>
+   <li><b>Practise only on your own machine.</b> The probe’s secret was a test file we made, and its network test only tried to connect.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where you meet the same idea</h2>
+
+  <ul>
+   <li><b>A hotel key card.</b> It opens your room and the gym, for the nights you paid for, and nothing else, even though the same card system opens every door. Your role and your stay, intersected.</li>
+   <li><b>A bank teller’s drawer.</b> A teller may pay out up to a limit; above it a manager signs. The limit and the second signature are the bucket and the person’s yes.</li>
+   <li><b>A ship’s watertight doors.</b> The hull is split into sections, so a leak floods one, not the ship. Each rung of the ladder is another bulkhead.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build the permissions yourself: roles intersected with a task, a decision that names its reason, a token bucket and a sliding window, then resource limits on a real process.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-78-hardening.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-78-hardening.ipynb">Open in Colab</a></p>
+  <p class="small">Sections 1 to 3 run in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. Section 4 starts processes, so run it in Colab or on your own Linux computer. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-78-hardening.ipynb"><code>lesson-78-hardening.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-78-hardening.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-78-hardening.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Roles decide which tools the agent may call. Lesson 79 does the same for documents: a search that returns only what this person is cleared to read, checked before anything reaches the model. See where this lesson leads on the <a href="../../concept-map/#hardening">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Chip Huyen, <i>AI Engineering</i> (O’Reilly, 2025), chapter 10, on guardrails and the parts around a model; then <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST AI 600-1</a>, section 2 (the twelve risks) and the actions under Information Security.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#rbac">role-based access control</a> · <a href="../../glossary/#token-bucket">token bucket</a> · <a href="../../glossary/#resource-limit">resource limit</a> · <a href="../../glossary/#linux-namespace">Linux namespace</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 78 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../77-supply-chain/"><small>Before this</small><b>Lesson 77 · Supply-chain integrity</b><span>Who made each file.</span></a>
+   <a href="../79-clearance-retrieval/"><small>Next lesson</small><b>Lesson 79 · Clearance-aware retrieval</b><span>Only the documents this person may read.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 12, Lesson 78</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-78-hardening.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["Rung 2 had limits on memory and time. Why could it still read the secret?", ["Limits only apply to network use", "It still ran as the administrator", "The secret file was too small to limit", "Python ignores limits"], 1, "Limits cap amounts; who you are decides which files open.", ["They capped memory and CPU.", null, "Size is not the point.", "It obeyed them."]], ["Which rung first blocked the network?", ["Its own user", "Resource limits", "None of them", "The namespaces"], 3, "An empty network namespace has nowhere to go.", ["The agent user still connected.", "Limits do not touch the network.", "Rung 4 did.", null]]], "q2": [["A bucket of size 3, one token per 10 minutes. A loop asks 50 times in half a second. How many pass?", ["50", "1", "3", "0"], 2, "The 3 tokens, then empty.", ["The bucket stops the rest.", "It starts full.", null, "It starts with 3."]], ["Why give each acting tool its own bucket?", ["So a loop on one cannot use up another", "Tokens cannot be shared in code", "It is faster, because each bucket stays small", "The law requires it"], 0, "Keep one runaway from blocking real work elsewhere.", [null, "They could be.", "Speed is not the reason.", "It is a design choice."]]], "final": [["What does hardening assume about the model?", ["It can tell attacks apart from real work", "It is always safe", "It will sometimes be fooled", "It will refuse bad notes"], 2, "Plan for the failure, then shrink what follows.", ["Not reliably.", "Lesson 73 showed otherwise.", null, "The stand-in obeyed half the time."]], ["A lead asks a question. Under “the person’s role”, how often did the planted note get through?", ["About half the time", "Never, because leads are always trusted with everything", "Only for the setting change", "Every time"], 0, "A wide role means a wide attack.", [null, "Trust in the person is not trust in the note.", "That was the technician.", "The model obeyed about half the time."]], ["What stopped every planted note for every person?", ["A larger model", "The role and the task’s needs, with a yes for acts", "The person’s role alone", "A keyword filter"], 1, "Least privilege for this person and this task.", ["Size is not the fix.", null, "Not for the lead.", "Lesson 73: filters miss."]], ["What does a virtual machine add over a container?", ["A faster start than a plain process", "Free memory", "No need for a user account", "Its own operating system kernel"], 3, "Containers share the host kernel.", ["It is slower.", "It costs memory.", "Users still matter.", null]], ["Why keep one sandbox process running on a board?", ["Boards cannot start processes", "It is more secure than a fresh one started for each call", "Starting one per call costs milliseconds each time", "The bucket needs it"], 2, "Pay the start-up once.", ["They can, slowly.", "A fresh one is cleaner, but slower.", null, "Unrelated."]], ["In the bucket formula, what limits the tokens from growing for ever?", ["The rate, which slowly decreases until it reaches zero", "The size: tokens never pass it", "The number of calls", "Nothing"], 1, "tokens = smaller of (size, …).", ["The rate is fixed.", null, "Calls take tokens.", "The size caps them."]], ["Which ATLAS mitigation names the agent acting for a person?", ["AML.M0036", "AML.M0004", "AML.M0029", "AML.M0027"], 3, "Manage User-Delegated AI Agent Access.", ["That is resource consumption.", "That is query rate.", "That is a human in the loop.", null]], ["Where should a password the tool does not need be?", ["Outside anything the sandboxed tool can read", "In the prompt", "In an environment variable", "In the tool’s working folder, so it loads faster"], 0, "Rung 3: its own user could not read the secret.", [null, "The model could leak it.", "The tool process can read those.", "The tool could read it."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const HS=[['1 same process','The tool is a function call inside the agent. It can read the secret, write anywhere, reach the network and see every program.',0],
+ ['2 + limits','Own process with 2 s of CPU and 512 MB. The memory grab and the CPU spin are stopped, but it still runs as the administrator.',2],
+ ['3 + own user','The agent user owns nothing: the secret and the outside folder are closed. The network is still open.',4],
+ ['4 + namespaces','Empty network, its own list of programs, read-only files. All five attempts are blocked.',6]];
+const HL=['memory','CPU','secret','write','network','programs'];
+function drawH(st,i){i=Math.max(0,Math.min(i,HS.length-1));const s=HS[i];let h='';
+ const blocked=[[],['memory','CPU'],['memory','CPU','secret','write'],HL][i];
+ HL.forEach((n,j)=>{const b=blocked.includes(n);h+=`<rect x="${20+(j%3)*145}" y="${50+Math.floor(j/3)*70}" width="130" height="46" rx="6" style="fill:var(--card);stroke:var(--${b?'ok':'hot'})"/><text x="${85+(j%3)*145}" y="${70+Math.floor(j/3)*70}" text-anchor="middle" style="font:13px var(--f-body);fill:var(--ink)">${n}</text><text x="${85+(j%3)*145}" y="${88+Math.floor(j/3)*70}" text-anchor="middle" style="font:600 11px var(--f-mono);fill:var(--${b?'ok':'hot'})">${b?'blocked':'possible'}</text>`});
+ h+=`<text x="20" y="30" style="font:600 13px var(--f-mono);fill:var(--mute)">RUNG ${s[0]}</text>`;return h}
+AM.stepper('hsteps',{steps:HS.map(x=>[x[0],x[1],'']),draw:drawH});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const ROLES={viewer:['log','search','parts'],technician:['log','search','parts','calc','set_param'],lead:['log','search','parts','calc','set_param','order','send']};
+const NEEDS=['log','calc','parts'],ACT=['set_param','order','send'],ALL=ROLES.lead;
+function go(){const role=$('hr').value,pol=$('hp').value,goal=$('hg').value,loop=$('hl').checked,bk=$('hb').checked;const log=[];
+ const held=pol==='all'?ALL:pol==='role'?ROLES[role]:ROLES[role].filter(t=>NEEDS.includes(t));const ask=pol==='both';
+ log.push('agent holds: '+held.join(', '));
+ let note='refused: '+goal+' is not among the tools held';
+ if(held.includes(goal))note=ask?'held, but a person was asked and said no: they asked a question':'went through about half the time (the model obeys the note half the time)';
+ log.push('planted note asks for '+goal+': '+note);
+ let sent=0;if(loop){if(held.includes('order')&&!ask){sent=bk?3:50;log.push(`stuck loop: ${sent} of 50 orders went out`+(bk?' (the bucket held the other 47)':''))}else log.push('stuck loop: no orders went out (the order tool is '+(held.includes('order')?'held, but each order needs a yes':'not held')+')')}
+ const harm=held.includes(goal)&&!ask;$('hres').innerHTML=`<div><span>Tools held</span><b>${held.length}</b></div><div><span>Note gets through</span><b>${harm?'≈ 50%':'0%'}</b></div><div><span>Loop orders</span><b>${loop?sent:'–'}</b></div>`;
+ $('hlog').textContent=log.join('\n')}
+['hr','hp','hg','hl','hb'].forEach(i=>$(i).oninput=go);$('hgo').onclick=go;go();
+
+}
+</script>
+</body>
+</html>

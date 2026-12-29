@@ -1,0 +1,9 @@
+{
+ "size": 230080,
+ "check_ms": 1.2,
+ "install_ms": 0.7,
+ "bom_bytes": 1397,
+ "files": 6,
+ "text": "The bundle was 6 files, 230,080 bytes; its bill of materials 1,397 bytes, signed with one 64-byte Ed25519 signature over the manifest and the bill together. On the far side the check took 1.2 ms including copying the bundle, and named a flipped bit in the model, an added wheel and a missing config, and refused a stranger's key. The stand-in install took 0.7 ms and refused a changed wheel and a missing one by name. A mechanic's planted order failed at the role, a lead's question at the task, the order task waited for a yes, and a stuck loop of 50 placed 3. The three-entry log verified and caught a changed refusal and a cut-off end. The model and wheels are stand-in files, so nothing here measures a real model or a real pip install; Lesson 76 did the real offline install.",
+ "note": "bundle 6 files, 230080 bytes; far-side check 1.2 ms; stand-in install 0.7 ms; all six checks Right."
+}

@@ -1,0 +1,105 @@
+{
+ "docs": 408,
+ "by_level": {
+  "UNCLASSIFIED": 60,
+  "RESTRICTED": 60,
+  "CONFIDENTIAL": 228,
+  "SECRET": 60
+ },
+ "questions": 60,
+ "users": {
+  "mechanic": [
+   "RESTRICTED",
+   []
+  ],
+  "planner": [
+   "CONFIDENTIAL",
+   [
+    "ops"
+   ]
+  ],
+  "signals officer": [
+   "SECRET",
+   [
+    "comms"
+   ]
+  ],
+  "commander": [
+   "SECRET",
+   [
+    "comms",
+    "isr",
+    "ops"
+   ]
+  ]
+ },
+ "methods": {
+  "no filter": {
+   "leak": 0.6,
+   "recall": 0.8058,
+   "short": 0.0,
+   "ms": 0.3,
+   "by_user": {
+    "mechanic": 0.7,
+    "planner": 0.88,
+    "signals officer": 0.683,
+    "commander": 0.96
+   }
+  },
+  "filter after top 5": {
+   "leak": 0.0,
+   "recall": 0.8058,
+   "short": 0.6,
+   "ms": 0.31,
+   "by_user": {
+    "mechanic": 0.7,
+    "planner": 0.88,
+    "signals officer": 0.683,
+    "commander": 0.96
+   }
+  },
+  "filter after top 20": {
+   "leak": 0.0,
+   "recall": 0.9342,
+   "short": 0.5,
+   "ms": 0.31,
+   "by_user": {
+    "mechanic": 0.908,
+    "planner": 0.96,
+    "signals officer": 0.908,
+    "commander": 0.96
+   }
+  },
+  "filter before ranking": {
+   "leak": 0.0,
+   "recall": 0.9342,
+   "short": 0.0,
+   "ms": 0.23,
+   "by_user": {
+    "mechanic": 0.908,
+    "planner": 0.96,
+    "signals officer": 0.908,
+    "commander": 0.96
+   }
+  }
+ },
+ "runs": 240,
+ "side": {
+  "0": {
+   "shared_index": 6.8596,
+   "own_level_index": 5.0886
+  },
+  "1": {
+   "shared_index": 6.2356,
+   "own_level_index": 5.0886
+  },
+  "3": {
+   "shared_index": 5.519,
+   "own_level_index": 5.0886
+  },
+  "10": {
+   "shared_index": 4.382,
+   "own_level_index": 5.0886
+  }
+ }
+}

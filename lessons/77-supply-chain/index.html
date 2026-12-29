@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 77 · Supply-chain integrity · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="77-supply-chain" data-title="Lesson 77 · Supply-chain integrity">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-77-supply-chain.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-12">Stage 12 · Edge and secure deployment</a></li><li aria-current="page">Lesson 77</li></ol>
+  <h1>Supply-chain integrity</h1>
+  <p class="lede">A hash shows a file arrived unchanged; it cannot show who made it or what from. You will sign a model folder and verify it with no network, see a signed file still run code, and write a bill of materials that a schema checker accepts.</p>
+  <p class="lmeta">Stage 12 · Lesson 77 · about 50 minutes · needs Lesson 76</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-77-supply-chain.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">10 sections</span></div><ol>
+<li data-secs="why sign measured"><span class="rt-n">1</span><div><a href="#why">Sign it</a><small>Sections 1–3 · the supply chain, signatures, measured</small><span class="rt-c"></span></div></li><li data-secs="notsafe newitems"><span class="rt-n">2</span><div><a href="#notsafe">What it does not prove</a><small>Sections 4–5 · signed is not safe, new items</small><span class="rt-c"></span></div></li><li data-secs="bom lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#bom">List and check it</a><small>Sections 6–10, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="77" data-stage="12" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Who made it?</a></li><li><a href="#sign">2 Sign it</a></li><li><a href="#measured">3 Measured</a></li><li><a href="#notsafe">4 Signed is not safe</a></li><li><a href="#newitems">5 New items</a></li><li><a href="#bom">6 Bill of materials</a></li><li><a href="#lab">7 Integrity lab</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#security">9 Security corner</a></li><li><a href="#meaning">10 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Who made this file, and from what?</h2>
+
+  <p>Lesson 76 carried a bundle across a gap and checked that every file arrived unchanged. That leaves the bigger question: was the file right <em>before</em> it left? The model, the packages and the data all came from somewhere: a download, a colleague, a conversion you ran last week. Each place they passed through is a link in the <a href="../../glossary/#supply-chain-attack">supply chain</a>, and an attacker only needs one weak link.</p>
+  <p><a href="https://slsa.dev/spec/v1.2/threats-overview">SLSA</a>, an open framework for supply-chain security, lists where things go wrong, from A to I: a dishonest producer, an unreviewed change, a hacked source host, a build fed the wrong inputs, a hacked build machine, a bad file uploaded, a hacked mirror, a look-alike package name, and unsafe use. AI adds its own items to carry: model files, datasets, and every converted or merged copy of a model. Three tools cover most of it:</p>
+  <ul>
+   <li><b>A <a href="../../glossary/#digital-signature">signature</a></b> proves who published a file and that it has not changed since.</li>
+   <li><b>An <a href="../../glossary/#ai-bom">AI bill of materials</a></b> lists what the system is made of and what each part came from.</li>
+   <li><b>A <a href="../../glossary/#weights-only-format">weights-only format</a></b> makes sure that loading a model reads numbers and runs nothing.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="sign">
+ <div class="wrap">
+  <h2>2 · What a signature is, with small numbers first</h2>
+
+  <p>A hash (Lesson 76) is a fingerprint: change one bit of a file and the fingerprint changes. But anyone can compute a fingerprint, so an attacker who changes the file can also write a new manifest. A signature fixes that. It uses two keys that belong together: a <b>private key</b>, kept secret by the publisher, makes the signature; a <b>public key</b>, given to everyone, checks it. Only the private key can make a signature that the public key accepts.</p>
+  <div class="note"><b>Worked example with clock arithmetic.</b> “mod 33” means “keep the remainder after dividing by 33”, like a clock with 33 hours. Take a public key <b>(n = 33, e = 3)</b> and a private key <b>d = 7</b>. Suppose a file’s fingerprint, made small, is <b>h = 4</b>.<br>
+   Sign: s = h<sup>d</sup> mod 33 = 4<sup>7</sup> mod 33 = 16,384 mod 33. Since 33 × 496 = 16,368, the remainder is <b>s = 16</b>.<br>
+   Verify: s<sup>e</sup> mod 33 = 16<sup>3</sup> mod 33 = 4,096 mod 33. Since 33 × 124 = 4,092, the remainder is <b>4 = h</b>. It matches, so the signature is good.<br>
+   A forger who changes the file gets a new fingerprint, say h = 5, and needs the s with s<sup>3</sup> mod 33 = 5. Finding it means knowing d, and finding d means splitting 33 into 3 × 11. With 33 that is easy; with a number 600 digits long nobody can.</div>
+  <p>That is the RSA method in miniature. The method we use, <b>Ed25519</b>, rests on different maths (points on a curve) but works the same way for you: sign with the private key, verify with the public key, and changing anything makes verification fail. In general, for a message m: <code>signature = sign(private key, m)</code> and <code>verify(public key, m, signature)</code> → yes or no. You never sign a large file directly: you sign its manifest, and the manifest’s hashes vouch for each file.</p>
+  {STEPS}
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="measured">
+ <div class="wrap">
+  <h2>3 · Measured: signing a model folder offline</h2>
+
+  <p>We signed the course’s Q4_0 model and its config with <a href="https://github.com/sigstore/model-transparency">model-signing</a> 1.1.1, the OpenSSF project’s tool (Apache 2.0), using its plain-key method, inside a Linux network namespace with no network. Signing took 0.303 s and verifying 0.296 s, most of it the tool starting up. The signature file holds an in-toto statement listing both files with their SHA-256, wrapped in a signed envelope. It has 0 transparency-log entries: offline there is no public log to record the signature in, so keeping the keys safe is entirely your job.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>what we did to the folder or the key</th><th>verification</th></tr></thead><tbody>
+   <tr><td>nothing</td><td>“Verification succeeded”</td></tr>
+   <tr><td>one bit of the model changed</td><td>refused: “Signature mismatch: ["Hash mismatch for 'charlm-q4_0.gguf': Expected '…”</td></tr><tr><td>config changed</td><td>refused: “Signature mismatch: ["Hash mismatch for 'config.json': Expected 'Diges…”</td></tr><tr><td>file added</td><td>refused: “Signature mismatch: ["Extra files found in model 'model-t': extra.py"]…”</td></tr><tr><td>file removed</td><td>refused: “Signature mismatch: ["Missing files in model 'model-t': config.json"]…”</td></tr>
+   <tr><td>checked with someone else’s public key</td><td>refused: “Key mismatch: The public key hash … does not match …”</td></tr>
+  </tbody></table></div>
+  <p>Two honest notes from the install. In version 1.1.1 an Ed25519 key failed with this tool (“no attribute 'curve'”), so we used an EC P-256 key, which worked. And two packages the tool imports, certifi and pyOpenSSL, were missing after the install and had to be added by hand. Test a signing tool on your own setup before you depend on it.</p>
+  <p>The same job in twenty lines of our own, with Ed25519 from the <code>cryptography</code> library: hashing the two files took 0.89 ms, signing the 171-byte manifest 27.9 µs and verifying it 88.6 µs. The signature is 64 bytes and the public key 32 bytes. Checking a signature costs nothing worth worrying about, even on a small board.</p>
+
+ </div>
+</section>
+<section class="band" id="notsafe">
+ <div class="wrap">
+  <h2>4 · A signature proves who and unchanged, never safe</h2>
+
+  <p>A signature tells you two things: the file is exactly what the key’s owner published, and the key’s owner published it. It says nothing about whether the file is good. A careless or dishonest publisher signs a bad file just as easily.</p>
+  <p>Old PyTorch files show why this matters. They use Python’s <code>pickle</code> format, which stores not only numbers but instructions for rebuilding objects, and those instructions can call any Python function while the file loads. We made a harmless one whose only instruction is to print a line, put it in a folder and signed the folder. The signature verified (“Verification succeeded”). Loading it printed: “This line was printed by loading a file, not by any code you wrote.” An attacker’s file would run something worse.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>how we loaded the same file</th><th>result</th></tr></thead><tbody>
+   <tr><td><code>pickle.loads</code></td><td>ran the instruction</td></tr>
+   <tr><td><code>torch.load(path)</code> in PyTorch 2.16.0 (weights only by default)</td><td>refused: “Unsupported global: GLOBAL print was not an allowed global by …”</td></tr>
+   <tr><td><code>torch.load(path, weights_only=False)</code></td><td>ran the instruction</td></tr>
+  </tbody></table></div>
+  <p>The fix is a format that cannot hold instructions. <a href="https://github.com/huggingface/safetensors">safetensors</a> is 8 bytes giving the header’s length, a JSON header naming each tensor’s type, shape and position, and then raw numbers; GGUF, which llama.cpp uses, is also data only. Reading them parses a header and copies numbers. Convert pickle checkpoints once, on an isolated machine, and carry only the converted files.</p>
+  <p>Quantisation adds a twist: Egashira and colleagues showed a model can be built to behave well in full precision and badly once it is quantised (<a href="https://arxiv.org/abs/2405.18137">arXiv 2405.18137</a>). A signature on the full-precision model says nothing about the 4-bit copy. The only way to know a model behaves is to test it, the copy you will actually run, which is Lesson 81.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="newitems">
+ <div class="wrap">
+  <h2>5 · Converted and merged weights are new items</h2>
+
+  <p>When you quantise a model, merge a LoRA adapter into it or convert it from one format to another, the result is a new file, not a copy. The course’s F16 model hashes to <code>39c66465f6a0c905…</code> and its Q4_0 version to <code>042035fcfaa579ca…</code>; they share no bytes of their fingerprint, and the F16 signature cannot vouch for the Q4_0 file. Every conversion is a build, and each build needs its own record: what went in (the parent’s hash, the tool and its version, the settings), what came out (the child’s hash), and who ran it.</p>
+  <p>SLSA grades how far you can trust such a record. At <b>Build L1</b> the record, called provenance, exists. At <b>L2</b> a hosted build service makes and signs it, so the person running the build cannot quietly edit it. At <b>L3</b> the build service is hardened so that one build cannot tamper with another or with the signing key. A conversion run by hand on your own computer reaches L1 at best: write the record, but know that it rests on trusting you. For a defence system, run conversions on a dedicated build machine that only does that, with the record signed by a key that only that machine holds.</p>
+
+ </div>
+</section>
+<section class="band" id="bom">
+ <div class="wrap">
+  <h2>6 · Build it: an AI bill of materials</h2>
+
+  <p>A bill of materials is the ingredients list of a system. <a href="https://cyclonedx.org/use-cases/ai-models-and-model-cards/">CycloneDX</a>, an OWASP standard (version 1.7, released 21 October 2025; 1.6 is the ECMA-424 standard), has a component type for a machine-learning model. Its entry can hold the model’s hashes, a <code>pedigree</code> naming the parent model it was made from, and a <code>modelCard</code> naming its task and the datasets it was trained on. Packages are listed as libraries with their versions, hashes and licences.</p>
+  <p>We wrote one for the Lesson 76 bundle: the Q4_0 model with its F16 parent, the Tiny Shakespeare data it was trained on, and the twelve wheels. It has 14 components in 5,911 bytes, and it passed the official CycloneDX 1.7 JSON schema. Reading the licences from each wheel’s own metadata was less tidy than you might hope: 5 of the 12 wheels state a modern licence expression; the other 7 give only an older free-text field or a classifier line, so a person has to read them.</p>
+  <p>Keep the bill of materials beside the manifest and sign both. Then the far side can answer, months later and with no network: what is this model, what was it made from, what data trained it, and which version of each package is it running with?</p>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>7 · Try it: what each check catches</h2>
+
+  <p>Choose what went wrong somewhere in the chain, then run the three checks on the far side: the signature, the file format and the bill of materials.</p>
+  <div class="ctl">
+   <label><input type="checkbox" id="sb"> a bit of the model changed after signing</label>
+   <label><input type="checkbox" id="sk"> signed with an unknown key</label>
+   <label><input type="checkbox" id="sp"> the model is a pickle file</label>
+   <label><input type="checkbox" id="sq"> the 4-bit copy was made but not listed</label>
+   <label><input type="checkbox" id="sd"> the publisher signed a poisoned model</label>
+   <button id="sgo" class="pri">Check on the far side</button></div>
+  <div class="res" id="sres" aria-live="polite"></div>
+  <pre id="slog" class="small" style="max-height:16rem;overflow:auto"></pre>
+  <ol class="try">
+   <li>Tick only the poisoned model. Which check catches it? Which lesson would?</li>
+   <li>Tick the pickle file. Does the signature mind? Which check stops it?</li>
+   <li>Tick the unlisted 4-bit copy. Why does the bill of materials care, if the signature on the parent is fine?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: keys on small machines</h2>
+
+  <ul>
+   <li><b>Checking is cheap.</b> On our Xeon, verifying an Ed25519 signature took 88.6 µs and hashing the model and config 0.89 ms. We did not measure on a board; hashing speed there depends mostly on its memory and storage speed, and a few-gigabyte model still hashes in seconds, not minutes.</li>
+   <li><b>Only public keys go on devices.</b> A board in the field can be captured. It should hold the public key that checks updates, never a private key that could sign one.</li>
+   <li><b>Keep the private key off any connected machine.</b> The model-signing project supports signing with keys held in hardware tokens (PKCS #11), so the key never sits in a file at all.</li>
+   <li><b>Plan for a lost key.</b> With no network there is no online list of revoked keys. Decide in advance how a new public key reaches the devices, signed by an older key or carried by hand, and how they learn to stop trusting the old one.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>9 · Security corner: the 2026 lists</h2>
+
+  <ul>
+   <li><b>OWASP LLM04 Supply Chain and LLM05 Data and Model Poisoning</b> (LLM Top 10, 2026), and <b>ASI04 Agentic Supply Chain Vulnerabilities</b> (Top 10 for Agentic Applications): this lesson’s controls are signatures, a bill of materials, data-only formats and testing the copy you run.</li>
+   <li><b>MITRE ATLAS</b> (2026.10) names the attacks: AML.T0010 Supply Chain Compromise, including .003 Model Repository; AML.T0115 Publish Poisoned AI Artifacts; AML.T0011.000 Unsafe AI Artifacts, the pickle case; and AML.T0018.000 Poison AI Model. Its matching mitigations are AML.M0013 Code Signing, AML.M0014 Verify AI Artifacts and AML.M0025 Maintain AI Dataset Provenance.</li>
+   <li><b>Fixed controls first.</b> A data-only format and a refused signature are hard stops. A scanner that looks inside pickle files for dangerous functions is a useful extra layer, but it is a filter: an attacker needs only one function the scanner forgot.</li>
+   <li><b>Practise only on your own files.</b> Every attack here is a harmless print on your own test folder, with its fix beside it.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>10 · Where you meet the same idea</h2>
+
+  <ul>
+   <li><b>Wax seals and signet rings.</b> Anyone could see the seal; only the ring’s owner could make it, and a broken seal showed the letter had been opened. It never proved the letter was true.</li>
+   <li><b>Medicine boxes.</b> A tamper-evident seal says the box is as it left the factory; the printed ingredients and batch number say what is inside and where it was made. You need both, and neither says the medicine suits you.</li>
+   <li><b>A car’s service book.</b> Each stamp records who worked on the car and what they changed. A car with gaps in the book is worth less, because nobody can say what happened in them.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build it yourself: sign and verify a model folder, watch a signed pickle run code, write and read a weights-only file, and check a bill of materials.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-77-supply-chain.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-77-supply-chain.ipynb">Open in Colab</a></p>
+  <p class="small">Everything runs in the browser version; the first start downloads Python and the cryptography library, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-77-supply-chain.ipynb"><code>lesson-77-supply-chain.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-77-supply-chain.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-77-supply-chain.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>A trusted model can still be fooled into a harmful tool call. Lesson 78 limits what the agent’s process can reach at all: its own user, no network, rationed resources, and a role for every tool. See where this lesson leads on the <a href="../../concept-map/#supplychain">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> The <a href="https://slsa.dev/spec/v1.2/threats-overview">SLSA threats overview</a> and its <a href="https://slsa.dev/spec/v1.2/build-track-basics">Build track levels</a>; then the <a href="https://cyclonedx.org/use-cases/ai-models-and-model-cards/">CycloneDX page on AI models and model cards</a> and the <a href="https://github.com/huggingface/safetensors">safetensors README</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#digital-signature">digital signature</a> · <a href="../../glossary/#supply-chain-attack">supply-chain attack</a> · <a href="../../glossary/#ai-bom">AI bill of materials</a> · <a href="../../glossary/#weights-only-format">weights-only format</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 77 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../76-air-gapped-deploy/"><small>Before this</small><b>Lesson 76 · Air-gapped deployment</b><span>Carry it across and check it.</span></a>
+   <a href="../78-hardening/"><small>Next lesson</small><b>Lesson 78 · Hardening and access control</b><span>Limit what the agent can touch.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 12, Lesson 77</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-77-supply-chain.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["In the clock-arithmetic example, why can a forger not sign a changed file?", ["Making the right s needs d, the private key", "The new fingerprint would be far too big to sign", "The public key changes every time", "Clock arithmetic has no remainders"], 0, "Only the private key makes a signature that the public key accepts.", [null, "Fingerprints are made small first.", "It is fixed and shared.", "Remainders are the whole point."]], ["Why sign the manifest rather than each large file?", ["Large files cannot be hashed at all", "Its hashes vouch for every file", "Signing is slow for big data", "The public key is too short"], 1, "Change a file and its hash in the manifest stops matching.", ["Any file can be hashed.", null, "Signing a hash is the same speed.", "Key size is not the reason."]]], "q2": [["A signed folder holds a pickle that prints a line when loaded. What did verification say?", ["Refused, because pickle files cannot be signed", "Refused, because it held code", "It deleted the pickle", "Verified: the files were unchanged"], 3, "A signature checks sameness and origin, not content.", ["Any bytes can be signed.", "It never looks at content.", "Verifiers only read.", null]], ["What did torch.load do with that file in PyTorch 2.16 by default?", ["Ran it and printed the line, as plain pickle does", "Converted it to safetensors first", "Refused: print is not an allowed global", "Asked for a signature"], 2, "Weights-only loading is the default.", ["Only with weights_only=False.", "It converts nothing.", null, "It does not check signatures."]]], "final": [["What does a valid signature on a model folder prove?", ["The files are unchanged and the key’s owner published them", "The model was tested", "The model is safe to run", "Nothing at all"], 0, "Integrity and origin, not safety.", [null, "Testing is separate.", "Owners can sign bad files.", "It proves those two things."]], ["You quantise a signed F16 model to Q4_0. What about the old signature?", ["It covers both files", "It covers the new file if the names match", "It cannot vouch for the new file", "The new file inherits it automatically"], 2, "A converted model is a new item.", ["The hashes differ.", "Names are not hashes.", null, "Nothing is inherited."]], ["Which format can run code while it loads?", ["safetensors files, because the header is JSON", "a plain manifest", "GGUF", "pickle"], 3, "pickle stores rebuild instructions.", ["The header is parsed as data.", "A manifest is a list.", "GGUF is data only.", null]], ["What does SLSA Build L2 add over L1?", ["The provenance exists at all, written by the person who ran the build", "A hosted build service makes and signs the provenance", "The build machine is hardened against other builds", "The model is tested"], 1, "The builder cannot quietly edit the record.", ["That is L1.", null, "That is L3.", "SLSA is about builds, not testing."]], ["What should a drone in the field hold?", ["The private signing key, to sign its own updates", "Both keys, kept in one file", "Only the public key that checks updates", "No keys, since it is offline"], 2, "A captured device must not be able to sign.", ["A captured board could sign.", "Same problem.", null, "Then it cannot check updates."]], ["Why did 7 of 12 wheels need a person to read their licence?", ["They had no licence of any kind", "They gave only an older free-text field or a classifier, not an expression", "The schema check failed", "They were models"], 1, "Older metadata fields are free text.", ["They had one, in another field.", null, "The BOM passed.", "They were packages."]], ["A pickle scanner looks for dangerous functions. Why is it only an extra layer?", ["It is far too slow to run on files of any useful size", "It cannot read pickle files", "It needs a network", "One forgotten function gets through"], 3, "Filters miss; formats that cannot hold code do not.", ["Speed is not the issue.", "It reads them.", "It works offline.", null]], ["A publisher signed a poisoned model. Which check can catch it?", ["Testing the copy you will run", "The signature, checked with the public key", "The manifest", "The file format"], 0, "Only behaviour shows poison.", [null, "It verifies.", "It matches.", "Poisoned weights are still numbers."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const SS=[['hash','Publisher: hash each file. weights.bin → e70e61e6…, config.json → 82d14f7d…',0,0],
+ ['list','Publisher: write the manifest, the two names and hashes in one fixed order.',1,0],
+ ['sign','Publisher: sign the manifest with the private key. Out comes a 64-byte signature.',2,0],
+ ['carry','Carry the folder, the manifest and the signature across. The public key is already on the far side.',3,1],
+ ['verify','Far side: hash the files again, rebuild the manifest, check the signature with the public key: verified.',4,1],
+ ['flip','Now flip one bit of weights.bin on the way: its hash changes, the manifest changes, and the signature is refused.',4,2]];
+function drawS(st,i){i=Math.max(0,Math.min(i,SS.length-1));const s=SS[i];let h='';
+ h+=`<text x="20" y="22" style="font:600 12px var(--f-mono);fill:var(--mute)">PUBLISHER</text><text x="300" y="22" style="font:600 12px var(--f-mono);fill:var(--mute)">FAR SIDE</text>`;
+ const box=(x,y,t,c)=>`<rect x="${x}" y="${y}" width="120" height="26" rx="5" style="fill:var(--card);stroke:var(--${c||'acc'})"/><text x="${x+60}" y="${y+17}" text-anchor="middle" style="font:12px var(--f-body);fill:var(--ink)">${t}</text>`;
+ const L=['files + hashes','manifest','signature (private key)'];for(let j=0;j<=Math.min(s[2],2);j++)h+=box(20,40+j*40,L[j]);
+ if(s[3]>=1){h+=`<line x1="150" y1="120" x2="290" y2="120" style="stroke:var(--mute);stroke-dasharray:5 4"/>`;h+=box(300,40,'public key');}
+ if(s[2]>=4){h+=box(300,80,'rebuild manifest',s[3]===2?'hot':'acc');h+=`<text x="300" y="150" style="font:600 13px var(--f-body);fill:var(--${s[3]===2?'hot':'ok'})">${s[3]===2?'REFUSED: one bit changed':'verified'}</text>`;}
+ return h}
+AM.stepper('ssteps',{steps:SS.map(x=>[x[0],x[1],'']),draw:drawS});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+function go(){const B=$('sb').checked,K=$('sk').checked,P=$('sp').checked,Q=$('sq').checked,D=$('sd').checked;const log=[];
+ const sig=!(B||K),fmt=!P,bom=!Q;
+ log.push('signature: '+(sig?'verified'+(D?' (the publisher really did sign it)':'')+(P?' (pickle bytes sign like any others)':''):(K?'refused: this public key did not make it':'refused: weights.bin does not match the signed manifest')));
+ log.push('file format: '+(P?'model.pkl is pickle: refuse it, or convert it on an isolated machine':'safetensors or GGUF: data only, reading runs nothing'));
+ log.push('bill of materials: '+(Q?'the 4-bit file’s hash is not listed: no parent, no record of who made it':'every model file listed, with its parent'));
+ if(D&&sig&&fmt&&bom)log.push('\nAll three checks pass, and the model is still poisoned. Integrity checks prove who and unchanged. Only testing the copy you run (Lesson 81) can show bad behaviour.');
+ const ok=sig&&fmt&&bom;$('sres').innerHTML=`<div><span>Signature</span><b>${sig?'pass':'stop'}</b></div><div><span>Format</span><b>${fmt?'pass':'stop'}</b></div><div><span>Bill of materials</span><b>${bom?'pass':'stop'}</b></div><div><span>Safe to run</span><b>${ok?(D?'not shown':'test it next'):'no'}</b></div>`;
+ $('slog').textContent=log.join('\n')}
+['sb','sk','sp','sq','sd'].forEach(i=>$(i).oninput=go);$('sgo').onclick=go;go();
+
+}
+</script>
+</body>
+</html>

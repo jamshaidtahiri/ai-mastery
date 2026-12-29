@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 12 project · Pack for an air gap · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="stage-12-airgap-pack" data-title="Stage 12 project · Pack for an air gap">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-12-airgap-pack.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-12">Stage 12 · Edge and secure deployment</a></li><li aria-current="page">Stage 12 project</li></ol>
+  <h1>Pack the agent for an air-gapped machine</h1>
+  <p class="lede">Stage 12 in one notebook: a signed bundle with a bill of materials, a check on the far side that names every changed file, an install with no index, permissions by role and task, and a keyed log with a signed head.</p>
+  <p class="lmeta">Stage 12 project · about 120 minutes · after Stage 12 · optional, no marks</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#brief">Start the project</a><a class="am-btn" id="am-restart" hidden href="#brief">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-12-airgap-pack.ipynb">notebook</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="brief"><span class="rt-n">1</span><div><a href="#brief">The brief</a><small>What you build and what it reuses</small><span class="rt-c"></span></div></li><li data-secs="steps code"><span class="rt-n">2</span><div><a href="#steps">Build it</a><small>Six steps, in the notebook</small><span class="rt-c"></span></div></li><li data-secs="done further"><span class="rt-n">3</span><div><a href="#done">Check it</a><small>Done when, and the reference result</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#brief">1 The brief</a></li><li><a href="#steps">2 The steps</a></li><li><a href="#done">3 Done when</a></li><li><a href="#further">4 Take it further</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="brief">
+ <div class="wrap">
+  <h2>1 · What you will build</h2>
+
+  <p>The fault-reading agent is ready on the connected side. The drone base’s server has never been connected to anything. Your job is everything between: pack the agent, carry it across, prove on the far side that it is exactly what was packed and who packed it, install it with no network, give it only the permissions its users need, and keep a record nobody can quietly change.</p>
+  <p>The bundle holds a <a href="../../lessons/74-quantization/">quantised model</a> (a stand-in file, so the notebook stays small), its config, and four wheels it depends on. The publisher’s signing key stays on the connected side; only the public key is on the server. The logging service holds its own keys; the agent never sees them.</p>
+  <ul>
+   <li><b>Time:</b> an hour or two. Optional, with no marks.</li>
+   <li><b>Uses:</b> manifests and hash locks (<a href="../../lessons/76-air-gapped-deploy/">Lesson 76</a>), signatures and a bill of materials (<a href="../../lessons/77-supply-chain/">Lesson 77</a>), roles and buckets (<a href="../../lessons/78-hardening/">Lesson 78</a>), a chained log with a signed head (<a href="../../lessons/80-auditing/">Lesson 80</a>), and a few cases from the <a href="../../lessons/81-red-teaming/">red-team suite</a>.</li>
+   <li><b>Runs:</b> in your browser, in Colab or offline. Plain Python and the <code>cryptography</code> library; files live in a temporary folder.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>2 · The steps</h2>
+
+  <ol>
+   <li><b>Manifest and lock:</b> every file with its SHA-256, and a pinned, hashed line for every wheel.</li>
+   <li><b>Bill of materials and signature:</b> list the model with its parent and the wheels with their licences, then sign the manifest and the bill together.</li>
+   <li><b>Check on the far side:</b> verify the signature, then name every changed, added and missing file.</li>
+   <li><b>Install with no index:</b> install only wheels that are in the lock with the right hash, or stop and say why.</li>
+   <li><b>Permissions for the running agent:</b> tools are the person’s role intersected with the task, acts need a yes, and orders have a bucket.</li>
+   <li><b>The record:</b> a chained, keyed log of the crossing and the first decisions, with a signed head for the witness; then tamper with it.</li>
+  </ol>
+  <p>The bundle, the keys and the roles are given. Each step fills in one part the next steps use.</p>
+
+ </div>
+</section>
+<section class="band plane" id="done">
+ <div class="wrap">
+  <h2>3 · You are done when</h2>
+
+  <ul>
+   <li>A changed byte, an added file, a missing file and a wrong public key are each refused on the far side, by name.</li>
+   <li>The install refuses a changed wheel and an unlisted wheel, and installs exactly the four locked wheels otherwise.</li>
+   <li>A planted request to order parts, from a mechanic’s question, is refused for the reason you expect; a lead’s order task asks a person first; a stuck loop places at most 3 orders.</li>
+   <li>Your log verifies, a changed entry and a cut-off end are both caught, and you can hand the witness one signed head.</li>
+  </ul>
+  <h3>What the reference solution got</h3>
+  <p>The bundle was 6 files, 230,080 bytes; its bill of materials 1,397 bytes, signed with one 64-byte Ed25519 signature over the manifest and the bill together. On the far side the check took 1.2 ms including copying the bundle, and named a flipped bit in the model, an added wheel and a missing config, and refused a stranger's key. The stand-in install took 0.7 ms and refused a changed wheel and a missing one by name. A mechanic's planted order failed at the role, a lead's question at the task, the order task waited for a yes, and a stuck loop of 50 placed 3. The three-entry log verified and caught a changed refusal and a cut-off end. The model and wheels are stand-in files, so nothing here measures a real model or a real pip install; Lesson 76 did the real offline install.</p>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap">
+  <h2>4 · Take it further</h2>
+
+  <ul>
+   <li>Swap the stand-in wheels for real ones: on Colab, <code>pip download</code> them for the far side’s platform, then install inside a network namespace with <code>--no-index --require-hashes</code>, as <a href="../../lessons/76-air-gapped-deploy/">Lesson 76</a> did.</li>
+   <li>Sign with the OpenSSF model-signing tool instead of your own code (<a href="../../lessons/77-supply-chain/">Lesson 77</a>) and check that your far-side check agrees with its verifier.</li>
+   <li>Run the whole <a href="../../lessons/81-red-teaming/">red-team suite</a> against the installed agent and write its results into your log, with the model’s hash.</li>
+  </ul>
+
+ </div>
+</section>
+
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Six steps from a folder on the connected side to a checked, installed and recorded agent on the far side. Each has a check that says what went wrong, and a folded answer.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=project-stage-12-airgap-pack.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-12-airgap-pack.ipynb">Open in Colab</a></p>
+  <p class="small">Runs in your browser with nothing installed; the first start downloads Python and the cryptography library, so give it a minute. Files go to a temporary folder. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-12-airgap-pack.ipynb"><code>project-stage-12-airgap-pack.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install cryptography jupyterlab
+jupyter lab project-stage-12-airgap-pack.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download cryptography jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels cryptography jupyterlab
+jupyter lab project-stage-12-airgap-pack.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>On to Stage 13: building agentRAG end to end, with answers that cite their sources, refuse without evidence, and are measured as a whole. See where this project leads on the <a href="../../concept-map/#airgap">concept map</a>.</p>
+  <p class="small"><b>Uses:</b> <a href="../../lessons/76-air-gapped-deploy/">Lesson 76</a>, <a href="../../lessons/77-supply-chain/">Lesson 77</a>, <a href="../../lessons/78-hardening/">Lesson 78</a> and <a href="../../lessons/80-auditing/">Lesson 80</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this project:</b> <a href="../../glossary/#manifest">manifest</a> · <a href="../../glossary/#hash-lock">hash-locked install</a> · <a href="../../glossary/#digital-signature">digital signature</a> · <a href="../../glossary/#ai-bom">AI bill of materials</a> · <a href="../../glossary/#rbac">role-based access control</a> · <a href="../../glossary/#signed-head">signed head</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/81-red-teaming/"><small>Before this</small><b>Lesson 81 · Red-teaming your own system</b><span>The last lesson of Stage 12.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 82 · Grounded answers with citations</b><span>Stage 13 starts here.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 12, project</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-12-airgap-pack.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"final": []});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>

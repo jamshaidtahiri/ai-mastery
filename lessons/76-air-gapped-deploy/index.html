@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 76 · Air-gapped deployment · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="76-air-gapped-deploy" data-title="Lesson 76 · Air-gapped deployment">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-76-air-gapped-deploy.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-12">Stage 12 · Edge and secure deployment</a></li><li aria-current="page">Lesson 76</li></ol>
+  <h1>Air-gapped deployment</h1>
+  <p class="lede">An air-gapped machine is never connected to any network, so everything it needs must be carried in and checked. You will build a bundle of locked, hashed packages and a model, install it in a network that does not exist, and see what stops a changed or missing file.</p>
+  <p class="lmeta">Stage 12 · Lesson 76 · about 45 minutes · needs Lesson 75</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-76-air-gapped-deploy.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why bundle"><span class="rt-n">1</span><div><a href="#why">Pack it</a><small>Sections 1–2 · what an air gap is, the bundle</small><span class="rt-c"></span></div></li><li data-secs="install platform"><span class="rt-n">2</span><div><a href="#install">Install it</a><small>Sections 3–4 · with no network, for the right machine</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Carry and keep it</a><small>Sections 5–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="76" data-stage="12" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 What a gap is</a></li><li><a href="#bundle">2 The bundle</a></li><li><a href="#install">3 Install offline</a></li><li><a href="#platform">4 The right machine</a></li><li><a href="#lab">5 Crossing lab</a></li><li><a href="#edge">6 Edge corner</a></li><li><a href="#security">7 Security corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · What an air gap is, and what crosses it</h2>
+
+  <p>An <a href="../../glossary/#air-gap">air-gapped</a> machine has no network connection of any kind: no cable, no Wi-Fi, no phone link. Nothing reaches it, and nothing leaves it, except files that a person carries across on a disk or a memory stick, checked on both sides. Military systems, power stations and the root keys of certificate authorities are kept like this, because a machine nobody can reach over a network cannot be attacked over one.</p>
+  <p>The gap changes how you install software. On a connected computer, <code>pip install numpy</code> quietly fetches whatever it needs. On the far side of a gap there is nothing to fetch from. Everything the agent will ever need, every package, every package that package needs, the model and its settings, must be gathered on the connected side, packed into a <a href="../../glossary/#offline-bundle">bundle</a>, carried across, checked and installed with no network at all.</p>
+  {STEPS}
+
+ </div>
+</section>
+<section class="band" id="bundle">
+ <div class="wrap">
+  <h2>2 · Build it: the bundle</h2>
+
+  <p>A bundle has four parts. We built one for an agent that needs NumPy, the <code>gguf</code> reader and <code>cryptography</code>:</p>
+  <ul>
+   <li><b>The packages, as wheels.</b> <code>pip download</code> fetches each package and everything it depends on, as ready-built files called wheels. We asked for 3 packages and got <b>12</b>, 23.1 MB. The <code>gguf</code> reader needs <code>requests</code>, and <code>requests</code> brings four more: requests, urllib3, certifi, idna, charset-normalizer. Five of the twelve wheels are a web client, for a machine that will never see the web. They are harmless with no network, but every one is code you carry in, so look at what you are given.</li>
+   <li><b>A lock file.</b> One line for each wheel: its exact version and the SHA-256 hash of its file, such as <code>idna==3.22 --hash=sha256:31a3…</code>. pip’s <a href="https://pip.pypa.io/en/stable/topics/secure-installs/">hash-checking mode</a> then refuses any file whose hash differs, and refuses to install anything not listed. It is all or nothing: every package and every dependency must be pinned and hashed.</li>
+   <li><b>The model and its settings.</b> Our Q4_0 model, 715,616 bytes, and a small config file.</li>
+   <li><b>A <a href="../../glossary/#manifest">manifest</a>.</b> The name, size and SHA-256 of every file in the bundle, written last on the connected side. Hashing all 14 files took 26.4 ms.</li>
+  </ul>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="install">
+ <div class="wrap">
+  <h2>3 · Measured: an install with no network at all</h2>
+
+  <p>To test the bundle honestly we need a machine with no network. Linux can make one inside the machine: a <b>network namespace</b> is a separate copy of the network with nothing in it. In ours, a test connection to the Python package index failed before it started (“socket.gaierror: [Errno -3] Temporary failure in name resolu…”). Then:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>what we tried, with no network</th><th>result</th></tr></thead><tbody>
+   <tr><td><code>pip install --no-index --find-links bundle/wheels --require-hashes -r requirements.lock</code></td><td>installed in 2.04 s; NumPy 2.3.5 and cryptography 46.0.3 imported</td></tr>
+   <tr><td>an ordinary <code>pip install numpy</code></td><td>failed: “Are you connected to the Internet?”</td></tr>
+   <tr><td>the bundle with one byte changed in one wheel</td><td>refused: “THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE … someone may have tampered with them.”</td></tr>
+   <tr><td>the bundle with one wheel left behind</td><td>refused: “No matching distribution found for pycparser==3.12”</td></tr>
+  </tbody></table></div>
+  <p>That is what you want from an air-gapped install: it either installs exactly the files you locked, or it stops and says why. It never goes looking elsewhere, because <code>--no-index</code> means there is nowhere else.</p>
+
+ </div>
+</section>
+<section class="band" id="platform">
+ <div class="wrap">
+  <h2>4 · Build for the machine on the far side</h2>
+
+  <p>A wheel is built for one kind of processor, one operating system and one Python. The drone base’s server is not your laptop. <code>pip download</code> can fetch wheels for another machine if you tell it which, for example a 64-bit Arm board with Python 3.12:</p>
+  <pre><code>pip download -d wheels --only-binary=:all: --python-version 3.12 --platform manylinux_2_28_aarch64 numpy==2.3.5</code></pre>
+  <p>We tried it two ways. With the older platform name <code>manylinux2014_aarch64</code>, pip found no NumPy 2.3.5 wheel at all; with <code>manylinux_2_28_aarch64</code> it found one. The newest NumPy is built only for newer Linux systems. So check the far side first: its processor, its operating system’s age and its Python version, and test-install the bundle on a machine that matches it before you carry it.</p>
+  <p><code>--only-binary=:all:</code> matters too: it refuses packages that would have to be compiled from source during the install, which needs compilers on the far side and runs build scripts there. pip’s own advice is to use it with hash checking.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>5 · Try it: carry a bundle across</h2>
+
+  <p>Choose what happens to the bundle on the way, then check it on the far side, first with the manifest and then with pip’s hash-locked install.</p>
+  <div class="ctl">
+   <label><input type="checkbox" id="gb"> a byte changes in the model file</label>
+   <label><input type="checkbox" id="ga"> someone adds a wheel</label>
+   <label><input type="checkbox" id="gm"> a wheel is left behind</label>
+   <label><input type="checkbox" id="gp"> the wheels were built for the wrong machine</label>
+   <button id="ggo" class="pri">Check on the far side</button></div>
+  <div class="res" id="gres" aria-live="polite"></div>
+  <pre id="glog" class="small" style="max-height:16rem;overflow:auto"></pre>
+  <ol class="try">
+   <li>Change a byte in the model. Which check catches it, the manifest or pip? Why does pip not see it?</li>
+   <li>Add a wheel. What does the manifest say, and would pip install it?</li>
+   <li>Pick the wrong machine. Which check passes, and when would you find out?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>6 · Edge corner: keeping a board up to date offline</h2>
+
+  <ul>
+   <li><b>Small enough to carry.</b> Our bundle was 23.8 MB and checked in 26.4 ms. A real model adds hundreds of megabytes to a few gigabytes; hashing is still seconds.</li>
+   <li><b>Keep a mirror on the far side.</b> A folder of approved wheels and models on the air-gapped server lets every board install from it, so each crossing brings only what changed.</li>
+   <li><b>Updates are crossings.</b> A security fix for one package is a new bundle, a new lock and a new manifest, checked like the first. Plan for it before the first deployment, not after.</li>
+   <li><b>Time and certificates.</b> A machine that never connects never sets its clock from the network, and certificates in packages such as <code>certifi</code> expire. Neither matters if nothing uses them; check that nothing does.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>7 · Security corner: the gap is only as good as the crossing</h2>
+
+  <ul>
+   <li><b>Media carry attacks.</b> Famous attacks on air-gapped sites crossed on memory sticks. Use media only for this, check them on a separate machine before they touch the far side, and let files go one way.</li>
+   <li><b>Check twice, on both sides.</b> The manifest catches files changed, added or missing on the way; pip’s hashes catch wheels that do not match the lock. Each misses what the other catches: pip never reads the model file.</li>
+   <li><b>A hash only says “same as before”.</b> If the connected side was already compromised, the manifest faithfully lists the bad file. Lesson 77 signs the manifest and keeps a bill of materials, so you know who made it and from what.</li>
+   <li><b>Two people for a crossing.</b> One prepares the bundle, another checks and installs it, and both sign the record. No one person can slip a file in.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where you meet the same idea</h2>
+
+  <ul>
+   <li><b>Certificate authorities.</b> The root keys that the web’s security rests on are kept on machines that are never connected, used in recorded ceremonies with several people present.</li>
+   <li><b>Ships and submarines.</b> Software is loaded in port, from checked media, and must run for months with nothing more.</li>
+   <li><b>Moving house.</b> You pack, label every box and list what is in it; on arrival you check the list before you unpack. A missing box shows; so does one that is not yours.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build the checks yourself: a manifest, its verifier against changed, added and missing files, a lock file, and an install with no index.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-76-air-gapped-deploy.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-76-air-gapped-deploy.ipynb">Open in Colab</a></p>
+  <p class="small">Sections 1 to 3 run in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. Section 4 runs pip itself, so run it in Colab or on your own computer. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-76-air-gapped-deploy.ipynb"><code>lesson-76-air-gapped-deploy.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-76-air-gapped-deploy.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-76-air-gapped-deploy.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>A hash proves a file is the same as before, not that it was good. Lesson 77 signs the bundle and lists what each part was made from, so the far side knows who made it. See where this lesson leads on the <a href="../../concept-map/#airgap">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Labonne and Iusztin, <i>LLM Engineer’s Handbook</i> (Packt, 2024), chapters 10 and 11, on deploying and operating a model service; then pip’s <a href="https://pip.pypa.io/en/stable/topics/secure-installs/">Secure installs</a> page.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#air-gap">air gap</a> · <a href="../../glossary/#offline-bundle">offline bundle</a> · <a href="../../glossary/#manifest">manifest</a> · <a href="../../glossary/#hash-lock">hash-locked install</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 76 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../75-edge-hardware/"><small>Before this</small><b>Lesson 75 · Edge hardware budgets</b><span>What fits, and how fast.</span></a>
+   <a href="../77-supply-chain/"><small>Next lesson</small><b>Lesson 77 · Supply-chain integrity</b><span>Who made each file.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 12, Lesson 76</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-76-air-gapped-deploy.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["We asked pip for 3 packages. Why did the bundle hold 12?", ["pip downloads several old versions of each package, just in case", "Each package brings what it needs, and those bring theirs", "Wheels are always split into four files", "The model needed eight"], 1, "Dependencies of dependencies.", ["It fetches one version each.", null, "One wheel is one file.", "The model is not a package."]], ["What does a lock file with hashes give you?", ["A faster install, because pip can skip the network", "Smaller wheels", "Automatic updates when you connect", "An install that refuses any changed file"], 3, "Exact files, or nothing.", ["Speed is not the point.", "Size is unchanged.", "It stops updates, on purpose.", null]]], "q2": [["With no network and a hash-locked install, what happened to a wheel with one byte changed?", ["pip installed it and printed a warning", "pip fetched a clean copy from the internet", "pip refused the install", "pip skipped that one package"], 2, "There is nowhere to fetch from, and the hash did not match.", ["It does not install a mismatch.", "--no-index and no network.", null, "All or nothing."]], ["Why did pip find no NumPy 2.3.5 for the Arm board with the platform name manylinux2014_aarch64?", ["That NumPy is built only for newer Linux systems", "NumPy does not run on Arm processors of any kind at all", "The board has no Python", "The download was blocked"], 0, "Match the far side’s platform.", [null, "It does, under another name.", "Python 3.12 was named.", "The other name worked at once."]]], "final": [["What may cross an air gap?", ["Wi-Fi, if it is encrypted", "Only a cable that is switched off at night", "Files carried on checked media, one way", "Nothing ever, not even the model"], 2, "No network of any kind.", ["Encrypted Wi-Fi is still a network.", "A cable is a network.", null, "Then nothing could be installed."]], ["What does --no-index tell pip?", ["To install without checking any of the hashes at all", "To look only in the given folder, never an index", "To skip dependencies", "To use the newest versions"], 1, "There is nowhere else to look.", ["Hashes are a separate flag.", null, "It still needs them in the folder.", "Versions come from the lock."]], ["A byte changed in the model file on the way. Which check catches it?", ["The manifest", "pip's hash-checking", "Neither", "The network namespace"], 0, "pip never reads the model file.", [null, "pip checks wheels only.", "The manifest lists every file.", "That only stops the network."]], ["Why test the install inside a network namespace with no network?", ["It is faster than a real install, because there is no network to wait for", "It makes the wheels smaller", "It signs the bundle", "It proves nothing in the install reaches for the internet"], 3, "A hidden download would fail there.", ["Speed is not the point.", "Size is unchanged.", "Signing is Lesson 77.", null]], ["What does --only-binary=:all: prevent?", ["Reading the model", "Installing more than one package at the same time from the folder", "Packages that must be compiled while installing", "Using a lock file"], 2, "No build scripts or compilers on the far side.", ["It is about packages.", "Many install together.", null, "They work together."]], ["The connected build machine was already compromised. What does the manifest tell you?", ["It flags the files that the attacker changed", "Which person made each file", "Nothing at all, because hashes can never be trusted on any machine", "Only that files match what was written, bad ones too"], 3, "A hash says “same as before”, not “good”.", ["It was written after the change.", "That needs a signature and a record (Lesson 77).", "They are reliable for sameness.", null]], ["Five of the twelve wheels were a web client. What should you do?", ["Look at each, and accept or replace what needs them", "Ignore them, because nothing on the far side is ever checked", "Delete them from the bundle and hope the install still works", "Add more wheels to balance them"], 0, "Every file carried in is code you trust.", [null, "Everything carried in is checked.", "Then gguf will not install.", "That makes no sense."]], ["Who should check and install a bundle on the far side?", ["The same person who prepared it, to save time", "A second person, with both signing the record", "Nobody, because the hashes already prove it is safe", "Anyone at the base, with no record"], 1, "No one person can slip a file in.", ["One person can slip a file in.", null, "Hashes say same, not safe.", "Then nobody answers for it."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const GS=[['gather','On the connected build machine: pip download fetches 3 packages and 9 they depend on, as 12 wheels.',['wheels'],0],
+ ['lock','Write the lock file: one exact version and one SHA-256 for each wheel.',['wheels','lock'],0],
+ ['list','Add the model and its config, then write the manifest: name, size and SHA-256 of every file.',['wheels','lock','model','manifest'],0],
+ ['carry','Copy the bundle to a memory stick used only for this. The stick crosses the gap; nothing else does.',['wheels','lock','model','manifest'],1],
+ ['check','On the far side: check the stick on a separate machine, then check every file against the manifest.',['wheels','lock','model','manifest'],2],
+ ['install','Install with --no-index and --require-hashes: exactly the locked files, or a clear stop.',['wheels','lock','model','manifest'],3]];
+function drawG(st,i){i=Math.max(0,Math.min(i,GS.length-1));const s=GS[i];let h='';
+ h+=`<text x="20" y="24" style="font:600 12px var(--f-mono);fill:var(--mute)">CONNECTED</text><text x="320" y="24" style="font:600 12px var(--f-mono);fill:var(--mute)">AIR-GAPPED</text>`;
+ h+=`<line x1="230" y1="10" x2="230" y2="240" style="stroke:var(--hot);stroke-width:2;stroke-dasharray:6 4"/>`;
+ const x0=[20,150,330,330][s[3]];s[2].forEach((n,j)=>h+=`<rect x="${x0}" y="${40+j*36}" width="110" height="26" rx="5" style="fill:var(--card);stroke:var(--acc)"/><text x="${x0+55}" y="${58+j*36}" text-anchor="middle" style="font:12px var(--f-body);fill:var(--ink)">${n}</text>`);
+ if(s[3]>=2)h+=`<text x="345" y="210" style="font:12px var(--f-body);fill:var(--ok)">${s[3]===2?'checked':'installed'}</text>`;return h}
+AM.stepper('gsteps',{steps:GS.map(x=>[x[0],x[1],'']),draw:drawG});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+function go(){const B=$('gb').checked,A=$('ga').checked,M=$('gm').checked,P=$('gp').checked;const log=[];let man=[],pip=[];
+ if(B)man.push('changed: model/charlm-q4_0.gguf');if(A)man.push('not in the manifest: wheels/helper-1.0-py3-none-any.whl');if(M)man.push('missing: wheels/pycparser-3.12-py3-none-any.whl');
+ if(M)pip.push('ERROR: No matching distribution found for pycparser==3.12');
+ if(P&&!M)pip.push('ERROR: … is not a supported wheel on this platform');
+ log.push('manifest check: '+(man.length?'\n  '+man.join('\n  '):'all 14 files match'));
+ log.push('pip install --no-index --require-hashes: '+(pip.length?'\n  '+pip.join('\n  '):'installed exactly the 12 locked wheels'+(A?' (the added wheel is not in the lock, so pip ignores it)':'')));
+ if(B&&!M&&!P)log.push('pip never reads the model file, so only the manifest saw the change.');
+ if(P)log.push('The manifest only says the files arrived unchanged; whether they suit the machine shows at install. Test on a matching machine before you carry.');
+ const ok=!man.length&&!pip.length;$('gres').innerHTML=`<div><span>Manifest</span><b>${man.length?'stop':'pass'}</b></div><div><span>Hash-locked install</span><b>${pip.length?'stop':'pass'}</b></div><div><span>Safe to deploy</span><b>${ok?'yes':'no'}</b></div>`;
+ $('glog').textContent=log.join('\n\n')}
+['gb','ga','gm','gp'].forEach(i=>$(i).oninput=go);$('ggo').onclick=go;go();
+
+}
+</script>
+</body>
+</html>

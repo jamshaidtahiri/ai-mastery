@@ -1,0 +1,76 @@
+{
+ "sign": {
+  "ok": true,
+  "seconds": 0.303
+ },
+ "verify": {
+  "ok": true,
+  "seconds": 0.296,
+  "says": "Verification succeeded"
+ },
+ "statement": {
+  "type": "https://in-toto.io/Statement/v1",
+  "predicateType": "https://model_signing/signature/v1.0",
+  "subject": "model",
+  "files": [
+   "charlm-q4_0.gguf",
+   "config.json"
+  ],
+  "tlog_entries": 0
+ },
+ "tamper": {
+  "one bit of the model changed": {
+   "verified": false,
+   "says": "Verification failed with error: Signature mismatch: [\"Hash mismatch for 'charlm-q4_0.gguf': Expected 'Digest(algorithm='sha256', digest_valu"
+  },
+  "config changed": {
+   "verified": false,
+   "says": "Verification failed with error: Signature mismatch: [\"Hash mismatch for 'config.json': Expected 'Digest(algorithm='sha256', digest_value=b'?"
+  },
+  "file added": {
+   "verified": false,
+   "says": "Verification failed with error: Signature mismatch: [\"Extra files found in model 'model-t': extra.py\"]"
+  },
+  "file removed": {
+   "verified": false,
+   "says": "Verification failed with error: Signature mismatch: [\"Missing files in model 'model-t': config.json\"]"
+  }
+ },
+ "wrong_key": {
+  "verified": false,
+  "says": "Verification failed with error: Key mismatch: The public key hash in the signature's verification material does not match the provided publi"
+ },
+ "ed25519": {
+  "hash_ms": 0.89,
+  "sign_us": 27.9,
+  "verify_us": 88.6,
+  "sig_bytes": 64,
+  "pub_bytes": 32,
+  "manifest_bytes": 171
+ },
+ "pickle": {
+  "ran": "This line was printed by loading a file, not by any code you wrote.",
+  "bytes": 107
+ },
+ "torch_load_default": "UnpicklingError: WeightsUnpickler error: Unsupported global: GLOBAL print was not an allowed global by default. Please use `torch.serialization.add_safe_globals([print])` or the",
+ "torch": "2.16.0+cu132",
+ "torch_load_weights_only_false": "This line was printed by loading a file, not by any code you wrote.",
+ "signed_unsafe": {
+  "verified": true,
+  "says": "Verification succeeded"
+ },
+ "convert": {
+  "f16": "39c66465f6a0c905",
+  "q4": "042035fcfaa579ca",
+  "f16_bytes": 1606592,
+  "q4_bytes": 715616
+ },
+ "aibom": {
+  "valid": true,
+  "components": 14,
+  "bytes": 5911,
+  "no_licence": []
+ },
+ "ms_version": "1.1.1",
+ "cdx_lib": "11.14.0"
+}
