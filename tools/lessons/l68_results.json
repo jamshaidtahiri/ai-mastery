@@ -1,0 +1,218 @@
+{
+ "fleet": {
+  "0.0": {
+   "one agent": {
+    "ok": 0.8715,
+    "read": 11035,
+    "steps": 24.17,
+    "time": 24.17,
+    "read_p90": 12619
+   },
+   "2 workers": {
+    "ok": 0.8795,
+    "read": 8669,
+    "steps": 26.02,
+    "time": 13.55,
+    "read_p90": 9463
+   },
+   "6 workers": {
+    "ok": 0.8295,
+    "read": 7275,
+    "steps": 30.46,
+    "time": 5.58,
+    "read_p90": 7703
+   }
+  },
+  "0.03": {
+   "one agent": {
+    "ok": 0.8205,
+    "read": 10983,
+    "steps": 23.95,
+    "time": 23.95,
+    "read_p90": 12852
+   },
+   "2 workers": {
+    "ok": 0.847,
+    "read": 8706,
+    "steps": 26.07,
+    "time": 13.7,
+    "read_p90": 9527
+   },
+   "6 workers": {
+    "ok": 0.7965,
+    "read": 7315,
+    "steps": 30.59,
+    "time": 5.69,
+    "read_p90": 7732
+   }
+  },
+  "0.06": {
+   "one agent": {
+    "ok": 0.771,
+    "read": 10870,
+    "steps": 23.61,
+    "time": 23.61,
+    "read_p90": 13321
+   },
+   "2 workers": {
+    "ok": 0.808,
+    "read": 8741,
+    "steps": 26.1,
+    "time": 13.84,
+    "read_p90": 9643
+   },
+   "6 workers": {
+    "ok": 0.7685,
+    "read": 7351,
+    "steps": 30.71,
+    "time": 5.78,
+    "read_p90": 7786
+   }
+  }
+ },
+ "chain": {
+  "0.0": {
+   "one agent": {
+    "ok": 0.9505,
+    "read": 2121,
+    "steps": 9.03,
+    "time": 9.03,
+    "read_p90": 2427
+   },
+   "3 workers": {
+    "ok": 0.9375,
+    "read": 2642,
+    "steps": 11.63,
+    "time": 11.63,
+    "read_p90": 2800
+   }
+  },
+  "0.03": {
+   "one agent": {
+    "ok": 0.9375,
+    "read": 2133,
+    "steps": 9.05,
+    "time": 9.05,
+    "read_p90": 2442
+   },
+   "3 workers": {
+    "ok": 0.928,
+    "read": 2677,
+    "steps": 11.76,
+    "time": 11.76,
+    "read_p90": 2937
+   }
+  },
+  "0.06": {
+   "one agent": {
+    "ok": 0.925,
+    "read": 2140,
+    "steps": 9.07,
+    "time": 9.07,
+    "read_p90": 2463
+   },
+   "3 workers": {
+    "ok": 0.9155,
+    "read": 2710,
+    "steps": 11.87,
+    "time": 11.87,
+    "read_p90": 3000
+   }
+  }
+ },
+ "budget": {
+  "6000": {
+   "one": 0,
+   "t2": 0,
+   "t6": 0,
+   "c1": 0.9375,
+   "c3": 0.928
+  },
+  "8000": {
+   "one": 0,
+   "t2": 0,
+   "t6": 0.7645,
+   "c1": 0.9375,
+   "c3": 0.928
+  },
+  "10000": {
+   "one": 0,
+   "t2": 0.815,
+   "t6": 0.7965,
+   "c1": 0.9375,
+   "c3": 0.928
+  }
+ },
+ "clean": {
+  "fleet_one": {
+   "ok": true,
+   "read": 11310,
+   "steps": 25,
+   "time": 25
+  },
+  "fleet_6": {
+   "ok": true,
+   "read": 7130,
+   "steps": 30,
+   "time": 5
+  },
+  "chain_one": {
+   "ok": true,
+   "read": 2095,
+   "steps": 9,
+   "time": 9
+  },
+  "chain_3": {
+   "ok": true,
+   "read": 2470,
+   "steps": 11,
+   "time": 11
+  }
+ },
+ "calls": {
+  "fleet": 24,
+  "chain": 8
+ },
+ "prompt": {
+  "180": {
+   "one agent": 10907,
+   "2 workers": 8681,
+   "6 workers": 7300
+  },
+  "600": {
+   "one agent": 20581,
+   "2 workers": 20122,
+   "6 workers": 20702
+  },
+  "1500": {
+   "one agent": 40840,
+   "2 workers": 44688,
+   "6 workers": 50122
+  }
+ },
+ "recorder": {
+  "failed_runs": 200,
+  "replayed_identical": 200,
+  "bytes_mean": 3962,
+  "bytes_max": 4832,
+  "workers_wrong": {
+   "1": 183,
+   "2": 17
+  },
+  "events_in_bad_workers": {
+   "wrong answer": 217,
+   "not JSON": 11,
+   "unknown tool": 4,
+   "tool error": 6
+  }
+ },
+ "parallel": {
+  "one_call_s": 0.066,
+  "1": 0.423,
+  "2": 0.211,
+  "3": 0.146,
+  "4": 0.138,
+  "6": 0.119,
+  "cores": 4
+ }
+}

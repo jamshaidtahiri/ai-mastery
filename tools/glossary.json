@@ -16,6 +16,21 @@
   ]
  },
  {
+  "id": "a2a",
+  "name": "A2A (Agent2Agent)",
+  "also": "Agent2Agent protocol",
+  "defn": "An open protocol for handing tasks between agents of different owners: each agent publishes a card at /.well-known/agent-card.json, and tasks move through states such as working, input required and completed; version 1.0 froze in March 2026.",
+  "phys": "Our parts agent's card was 474 bytes; input required is an interrupt across a company boundary.",
+  "first": [
+   "../lessons/70-agent-protocols/#a2a",
+   "Lesson 70 · 4 A2A"
+  ],
+  "rel": [
+   "mcp",
+   "interrupt"
+  ]
+ },
+ {
   "id": "accuracy",
   "name": "Accuracy",
   "also": "",
@@ -124,6 +139,21 @@
   ]
  },
  {
+  "id": "agent-factory",
+  "name": "Agent factory",
+  "also": "agent builder, agent configuration",
+  "defn": "Code that builds agents from specifications, small pieces of plain data naming each agent's instructions, tools, limits and model, so that every agent is made, tested and recorded the same way.",
+  "phys": "A 76-byte spec built an agent in 0.25 µs; the model, not the agent, is the heavy part.",
+  "first": [
+   "../lessons/71-agent-factories/#why",
+   "Lesson 71 · 1 Agents from a specification"
+  ],
+  "rel": [
+   "least-privilege",
+   "supervisor-agent"
+  ]
+ },
+ {
   "id": "agent-harness",
   "name": "Agent harness",
   "also": "scaffold, agent runtime",
@@ -168,6 +198,37 @@
    "episodic-memory",
    "bm25",
    "compaction"
+  ]
+ },
+ {
+  "id": "agent-protocol",
+  "name": "Agent protocol",
+  "also": "agent communication protocol",
+  "defn": "An agreed format and set of messages that let agents and tools in different programs, or owned by different people, work together; MCP and A2A are two open ones.",
+  "phys": "Our MCP call over stdio took 59 µs, nothing next to a model step.",
+  "first": [
+   "../lessons/70-agent-protocols/#why",
+   "Lesson 70 · 1 Agents need a shared language"
+  ],
+  "rel": [
+   "mcp",
+   "a2a"
+  ]
+ },
+ {
+  "id": "agent-runtime",
+  "name": "Agent runtime",
+  "also": "agent framework core, orchestration runtime",
+  "defn": "The program that runs agents: it starts each step, records what happened, calls the tools, waits for people and carries on after a crash.",
+  "phys": "Ours is about a hundred lines; killed with kill -9 at random moments, with a journal and keys, it never did an outside action twice.",
+  "first": [
+   "../lessons/72-agent-runtime/#why",
+   "Lesson 72 · 1 Why build your own runtime?"
+  ],
+  "rel": [
+   "event-journal",
+   "state-graph",
+   "agent-harness"
   ]
  },
  {
@@ -950,6 +1011,21 @@
   ]
  },
  {
+  "id": "contract-net",
+  "name": "Contract net",
+  "also": "contract net protocol, task bidding",
+  "defn": "A way to share out tasks among agents: a manager announces a task, every free agent bids its own cost, and the lowest bid wins the contract; nobody needs to know the others' costs.",
+  "phys": "Over 1,000 fleets of six drones it cost 9.7% more than the best assignment, using 33 messages.",
+  "first": [
+   "../lessons/69-coordination/#contract",
+   "Lesson 69 · 2 Bidding for tasks"
+  ],
+  "rel": [
+   "vickrey-auction",
+   "supervisor-agent"
+  ]
+ },
+ {
   "id": "contrastive-learning",
   "name": "Contrastive learning",
   "also": "contrastive loss",
@@ -1653,6 +1729,22 @@
   ]
  },
  {
+  "id": "event-journal",
+  "name": "Journal (of a run)",
+  "also": "event log, write-ahead log, durable execution log",
+  "defn": "An append-only file with one record for every step of a run, written and forced to the disk before the next step, so that a restarted run reads it back and carries on from the last complete record.",
+  "phys": "One nightly check wrote 27 lines, about 5.7 kB; fsync after each line made the whole night take 8.72 ms instead of 0.6.",
+  "first": [
+   "../lessons/72-agent-runtime/#journal",
+   "Lesson 72 · 2 The journal"
+  ],
+  "rel": [
+   "workflow-checkpoint",
+   "idempotency-key",
+   "agent-trace"
+  ]
+ },
+ {
   "id": "expected-value",
   "name": "Expected value",
   "also": "mean, E[X], average",
@@ -1842,6 +1934,21 @@
   "rel": [
    "companion-computer",
    "pid-controller"
+  ]
+ },
+ {
+  "id": "flight-recorder",
+  "name": "Flight recorder (for agents)",
+  "also": "replay log, session recording",
+  "defn": "A record of every model call in a run, with which agent made it, what it was shown and what it said, enough to replay the run exactly with no model and find which agent went wrong.",
+  "phys": "About 4.0 kB a run for the six-worker fleet report; all 200 failed runs recorded replayed identically.",
+  "first": [
+   "../lessons/68-multi-agent-patterns/#recorder",
+   "Lesson 68 · 6 A flight recorder for agents"
+  ],
+  "rel": [
+   "agent-trace",
+   "supervisor-agent"
   ]
  },
  {
@@ -2149,6 +2256,20 @@
   ]
  },
  {
+  "id": "handoff",
+  "name": "Handoff",
+  "also": "handover, agent transfer",
+  "defn": "Passing a job, or its result so far, from one agent to the next, as in a chain where each agent does one stage; every handoff is a place where a result can be misunderstood.",
+  "phys": "A three-stage chain was slower than one agent (11.8 against 9.1 steps) and read 25% more words.",
+  "first": [
+   "../lessons/68-multi-agent-patterns/#chain",
+   "Lesson 68 · 4 A job that does not split"
+  ],
+  "rel": [
+   "supervisor-agent"
+  ]
+ },
+ {
   "id": "heuristic",
   "name": "Heuristic",
   "also": "h(n), estimate of cost to go",
@@ -2211,6 +2332,21 @@
   ]
  },
  {
+  "id": "hmac",
+  "name": "HMAC",
+  "also": "keyed hash, message authentication code",
+  "defn": "A short code computed from a message and a secret key, such as HMAC-SHA256; anyone without the key cannot make a valid one, and any change to the message gives a different code.",
+  "phys": "Sealing a message took 6.6 µs and checking it 6.5 µs; changed bodies, changed senders and guessed keys were all refused.",
+  "first": [
+   "../lessons/70-agent-protocols/#signed",
+   "Lesson 70 · 5 Signed messages"
+  ],
+  "rel": [
+   "nonce",
+   "replay-attack"
+  ]
+ },
+ {
   "id": "hnsw",
   "name": "Hierarchical navigable small world",
   "also": "HNSW",
@@ -2269,6 +2405,20 @@
    "bm25",
    "reciprocal-rank-fusion",
    "semantic-search"
+  ]
+ },
+ {
+  "id": "idempotency-key",
+  "name": "Idempotency key",
+  "also": "request ID, deduplication key",
+  "defn": "A name attached to an action, made from the job and the step, so that a receiver which has seen the name before does nothing; a retried action then happens exactly once.",
+  "phys": "Checkpoints alone left a duplicate order or message in 16.3% of nightly checks at a crash chance of 0.05; with keys there were none in 8,000 runs.",
+  "first": [
+   "../lessons/67-state-graphs/#crash",
+   "Lesson 67 · 3 When the power goes"
+  ],
+  "rel": [
+   "workflow-checkpoint"
   ]
  },
  {
@@ -2432,6 +2582,21 @@
   ],
   "rel": [
    "pid-controller"
+  ]
+ },
+ {
+  "id": "interrupt",
+  "name": "Interrupt",
+  "also": "human in the loop, pause for approval",
+  "defn": "A stop built into a workflow before a step that needs a person: the runtime saves a checkpoint and returns 'waiting', and the person's answer later resumes the run from that checkpoint.",
+  "phys": "With the checkpoint on disk, an approval given after a restart found its run (2 questions); kept in memory, the run started over and asked about d2 twice.",
+  "first": [
+   "../lessons/67-state-graphs/#approval",
+   "Lesson 67 · 4 A person approves, and the run waits"
+  ],
+  "rel": [
+   "approval-gate",
+   "workflow-checkpoint"
   ]
  },
  {
@@ -2828,6 +2993,21 @@
   ]
  },
  {
+  "id": "least-privilege",
+  "name": "Least privilege",
+  "also": "principle of least authority, minimal permissions",
+  "defn": "Giving each program or agent only the permissions and tools it needs for its job, so that a mistake or an attack can do no more than that job allows.",
+  "phys": "With a planted instruction, an agent with all tools changed a drone's setting in 50.4% of runs; one with only the three tools it needed, in none, and its answers were as good.",
+  "first": [
+   "../lessons/71-agent-factories/#privilege",
+   "Lesson 71 · 2 Give each agent only the tools it needs"
+  ],
+  "rel": [
+   "prompt-injection",
+   "approval-gate"
+  ]
+ },
+ {
   "id": "least-squares",
   "name": "Least squares",
   "also": "ordinary least squares, OLS",
@@ -2938,6 +3118,20 @@
   ]
  },
  {
+  "id": "majority-vote",
+  "name": "Majority vote (of agents)",
+  "also": "plurality vote, ensemble vote, self-consistency",
+  "defn": "Taking as the decision the answer that most agents give; it beats one agent only as far as the agents' mistakes are independent.",
+  "phys": "Nine voters each right 70% were right 97.7% together with separate mistakes, but 31 voters copying one shared answer 60% of the time were no better than one.",
+  "first": [
+   "../lessons/69-coordination/#vote",
+   "Lesson 69 · 4 Voting"
+  ],
+  "rel": [
+   "sybil-attack"
+  ]
+ },
+ {
   "id": "markov-decision-process",
   "name": "Markov decision process",
   "also": "MDP",
@@ -3028,6 +3222,22 @@
    "dot-product",
    "matrix",
    "layer"
+  ]
+ },
+ {
+  "id": "mcp",
+  "name": "MCP (Model Context Protocol)",
+  "also": "Model Context Protocol",
+  "defn": "An open protocol that connects an agent to tools and data: a server lists its tools with JSON Schemas and runs them on request; in version 2026-07-28 every JSON-RPC request carries its protocol version in _meta, with no handshake.",
+  "phys": "A tools/call request was 331 bytes and its answer 130; the server must answer server/discover.",
+  "first": [
+   "../lessons/70-agent-protocols/#mcp",
+   "Lesson 70 · 2 MCP"
+  ],
+  "rel": [
+   "a2a",
+   "tool-call",
+   "agent-protocol"
   ]
  },
  {
@@ -3374,6 +3584,21 @@
   ],
   "rel": [
    "multi-agent-rl"
+  ]
+ },
+ {
+  "id": "nonce",
+  "name": "Nonce",
+  "also": "number used once",
+  "defn": "A random value put in a message once; the receiver remembers the nonces it has seen and refuses a message whose nonce it has seen before.",
+  "phys": "All 1,000 messages sent a second time were refused as replays.",
+  "first": [
+   "../lessons/70-agent-protocols/#signed",
+   "Lesson 70 · 5 Signed messages"
+  ],
+  "rel": [
+   "replay-attack",
+   "hmac"
   ]
  },
  {
@@ -4307,6 +4532,21 @@
   ]
  },
  {
+  "id": "replay-attack",
+  "name": "Replay attack",
+  "also": "message replay",
+  "defn": "Sending again a genuine message that was recorded earlier, such as an old approval, so that it is acted on twice; stopped by nonces and a time window.",
+  "phys": "A signature alone does not stop it: the replayed message is genuine. Nonces stopped 1,000 of 1,000.",
+  "first": [
+   "../lessons/70-agent-protocols/#signed",
+   "Lesson 70 · 5 Signed messages"
+  ],
+  "rel": [
+   "nonce",
+   "idempotency-key"
+  ]
+ },
+ {
   "id": "reranking",
   "name": "Reranking",
   "also": "second-stage ranking",
@@ -4924,6 +5164,22 @@
   ]
  },
  {
+  "id": "state-graph",
+  "name": "State graph",
+  "also": "workflow graph, graph of nodes",
+  "defn": "A program written as nodes (small functions) joined by edges that say which node runs next, possibly by a choice, all reading and adding to one shared record called the state.",
+  "phys": "The nightly check of six drones is five nodes; a clean run executes 27 of them and makes 8 outside actions.",
+  "first": [
+   "../lessons/67-state-graphs/#why",
+   "Lesson 67 · 1 From a loop to a graph"
+  ],
+  "rel": [
+   "workflow-checkpoint",
+   "agent-loop",
+   "state"
+  ]
+ },
+ {
   "id": "state-space",
   "name": "State space",
   "also": "search space, state graph",
@@ -4997,6 +5253,22 @@
   ]
  },
  {
+  "id": "supervisor-agent",
+  "name": "Supervisor (of agents)",
+  "also": "orchestrator, manager agent, orchestrator-worker",
+  "defn": "The part of a team of agents that splits a job into parts, gives each part to a worker agent with only what it needs, and merges the workers' answers; it can be plain code or a model.",
+  "phys": "Splitting the fleet report among six workers cut the steps of waiting from 24.0 to 5.7, but the share of reports right fell from 82.1% to 79.7%.",
+  "first": [
+   "../lessons/68-multi-agent-patterns/#patterns",
+   "Lesson 68 · 2 Three ways to make a team"
+  ],
+  "rel": [
+   "handoff",
+   "agent-loop",
+   "multi-agent-rl"
+  ]
+ },
+ {
   "id": "surprise",
   "name": "Surprise",
   "also": "information content, self-information",
@@ -5024,6 +5296,21 @@
   "rel": [
    "transformer-block",
    "activation-function"
+  ]
+ },
+ {
+  "id": "sybil-attack",
+  "name": "Sybil attack",
+  "also": "fake identities",
+  "defn": "Taking over a vote or a network by creating many fake participants; without someone trusted to vouch for identities it cannot be stopped in general (Douceur, 2002).",
+  "phys": "Eight fakes among nine honest voters cut a 97.7% decision to 9.2% right.",
+  "first": [
+   "../lessons/69-coordination/#sybil",
+   "Lesson 69 · 5 Fake voters"
+  ],
+  "rel": [
+   "majority-vote",
+   "hmac"
   ]
  },
  {
@@ -5530,6 +5817,21 @@
   ]
  },
  {
+  "id": "vickrey-auction",
+  "name": "Vickrey auction",
+  "also": "second-price sealed-bid auction",
+  "defn": "A sealed-bid auction in which the best bid wins but is paid the second-best bid, so a bidder's best move is to bid its true value.",
+  "phys": "Bidding the true cost earned 0.240 a round, and every markup or undercut earned less; in a first-price auction the truth earned nothing.",
+  "first": [
+   "../lessons/69-coordination/#auction",
+   "Lesson 69 · 3 Auctions"
+  ],
+  "rel": [
+   "contract-net",
+   "nash-equilibrium"
+  ]
+ },
+ {
   "id": "vision-language-action-model",
   "name": "Vision-language-action model",
   "also": "VLA",
@@ -5649,6 +5951,21 @@
   ]
  },
  {
+  "id": "winners-curse",
+  "name": "Winner's curse",
+  "also": "selection bias, optimism of the best",
+  "defn": "The best of many options, chosen by noisy scores, is usually less good than its score says, because it was chosen partly for its luck; the more options, the larger the gap.",
+  "phys": "The best of 64 agent variants scored 98.9% on the tasks it was chosen on and 91.0% on tasks it was not; its true score was 91.4%.",
+  "first": [
+   "../lessons/71-agent-factories/#curse",
+   "Lesson 71 · 3 Make many, keep the best"
+  ],
+  "rel": [
+   "test-set",
+   "overfitting"
+  ]
+ },
+ {
   "id": "work",
   "name": "Work (physics)",
   "also": "W = F·d",
@@ -5661,6 +5978,22 @@
   "rel": [
    "dot-product",
    "projection"
+  ]
+ },
+ {
+  "id": "workflow-checkpoint",
+  "name": "Checkpoint (of a run)",
+  "also": "durable state, saved progress",
+  "defn": "A saved copy of a running job's state and the step to run next, written after every step, so that after a crash the job carries on from there instead of from the beginning.",
+  "phys": "With a checkpoint after every node, crashes at 0.05 a node cost 27.7 node runs a night instead of 58.3; one checkpoint was 189 bytes and took 132 microseconds to write to a file.",
+  "first": [
+   "../lessons/67-state-graphs/#graph",
+   "Lesson 67 · 2 Nodes, edges and the state"
+  ],
+  "rel": [
+   "state-graph",
+   "idempotency-key",
+   "checkpoint"
   ]
  }
 ]

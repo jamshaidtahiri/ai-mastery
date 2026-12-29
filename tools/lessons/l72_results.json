@@ -1,0 +1,73 @@
+{
+ "kill": {
+  "journal-keys": {
+   "runs": 150,
+   "kills": 0.8,
+   "dup": 0,
+   "runs_with_dup": 0.0,
+   "actions": 8,
+   "seconds": 0.29,
+   "journal_lines": 27,
+   "journal_bytes": 5683
+  },
+  "journal-nokeys": {
+   "runs": 150,
+   "kills": 0.85,
+   "dup": 0.067,
+   "runs_with_dup": 0.067,
+   "actions": 8.07,
+   "seconds": 0.3,
+   "journal_lines": 27,
+   "journal_bytes": 5683
+  },
+  "restart-keys": {
+   "runs": 150,
+   "kills": 1.33,
+   "dup": 0,
+   "runs_with_dup": 0.0,
+   "actions": 8,
+   "seconds": 0.43,
+   "journal_lines": 27,
+   "journal_bytes": 5683
+  },
+  "restart-nokeys": {
+   "runs": 150,
+   "kills": 1.39,
+   "dup": 6.233,
+   "runs_with_dup": 0.567,
+   "actions": 14.23,
+   "seconds": 0.45,
+   "journal_lines": 27,
+   "journal_bytes": 5683
+  }
+ },
+ "approval": {
+  "processes": 3,
+  "asked_about": [
+   "d2",
+   "d4"
+  ],
+  "answers": [
+   {
+    "node": "order",
+    "value": "yes",
+    "by": "pcb"
+   },
+   {
+    "node": "order",
+    "value": "yes",
+    "by": "pcb"
+   }
+  ],
+  "actions": 8,
+  "dup": 0
+ },
+ "torn_line": {
+  "events_read": 1
+ },
+ "cost": {
+  "fsync_ms": 8.72,
+  "no_fsync_ms": 0.6,
+  "one_process_s": 0.208
+ }
+}

@@ -319,7 +319,7 @@ LESSON = dict(
     nb_intro="Six steps from a bare loop to a measured agent. Each has a check that says what went wrong, and a folded answer.",
     keyterms=[("agent-loop", "agent loop"), ("json-schema", "JSON Schema"), ("step-budget", "step budget"), ("reflection", "reflection"), ("pass-hat-k", "pass^k"), ("agent-trace", "trace")],
     prev=("Lesson 66 · Agent evaluation and traces", "The last lesson of Stage 10.", "../../lessons/66-agent-evaluation/"),
-    next=("Lesson 67 · State graphs, checkpoints and human approval", "Stage 11 starts here.", None),
+    next=("Lesson 67 · State graphs, checkpoints and human approval", "Stage 11 starts here.", "../../lessons/67-state-graphs/"),
     next_text="On to Stage 11: agents written as state graphs with checkpoints and human approval, then several agents working together, and the frameworks that run them.",
     read=f'<a href="{L60}">Lesson 60</a>, <a href="{L62}">Lesson 62</a> and <a href="{L66}">Lesson 66</a>.',
 )

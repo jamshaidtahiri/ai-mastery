@@ -1,0 +1,141 @@
+{
+ "clean": {
+  "actions": 8,
+  "orders": 2,
+  "nodes": 27
+ },
+ "crash": {
+  "0.01": {
+   "no checkpoints": {
+    "dup": 1.088,
+    "any_dup": 0.2,
+    "nodes": 30.88,
+    "crashes": 0.31,
+    "max_nodes": 148
+   },
+   "no checkpoints, keys": {
+    "dup": 0,
+    "any_dup": 0.0,
+    "nodes": 30.88,
+    "crashes": 0.31,
+    "max_nodes": 148
+   },
+   "checkpoints": {
+    "dup": 0.036,
+    "any_dup": 0.036,
+    "nodes": 27.13,
+    "crashes": 0.27,
+    "max_nodes": 30
+   },
+   "checkpoints and keys": {
+    "dup": 0,
+    "any_dup": 0.0,
+    "nodes": 27.13,
+    "crashes": 0.27,
+    "max_nodes": 30
+   }
+  },
+  "0.05": {
+   "no checkpoints": {
+    "dup": 8.508,
+    "any_dup": 0.7,
+    "nodes": 58.29,
+    "crashes": 2.95,
+    "max_nodes": 407
+   },
+   "no checkpoints, keys": {
+    "dup": 0,
+    "any_dup": 0.0,
+    "nodes": 58.29,
+    "crashes": 2.95,
+    "max_nodes": 407
+   },
+   "checkpoints": {
+    "dup": 0.181,
+    "any_dup": 0.163,
+    "nodes": 27.66,
+    "crashes": 1.41,
+    "max_nodes": 32
+   },
+   "checkpoints and keys": {
+    "dup": 0,
+    "any_dup": 0.0,
+    "nodes": 27.66,
+    "crashes": 1.41,
+    "max_nodes": 32
+   }
+  },
+  "0.1": {
+   "no checkpoints": {
+    "dup": 31.029,
+    "any_dup": 0.91,
+    "nodes": 149.19,
+    "crashes": 15.32,
+    "max_nodes": 961
+   },
+   "no checkpoints, keys": {
+    "dup": 0,
+    "any_dup": 0.0,
+    "nodes": 149.19,
+    "crashes": 15.32,
+    "max_nodes": 961
+   },
+   "checkpoints": {
+    "dup": 0.425,
+    "any_dup": 0.333,
+    "nodes": 28.41,
+    "crashes": 2.94,
+    "max_nodes": 34
+   },
+   "checkpoints and keys": {
+    "dup": 0,
+    "any_dup": 0.0,
+    "nodes": 28.41,
+    "crashes": 2.94,
+    "max_nodes": 34
+   }
+  }
+ },
+ "approval": {
+  "checkpoint on disk": {
+   "asks": 2,
+   "asked_about": [
+    "d2",
+    "d4"
+   ],
+   "dup": 0,
+   "orders": 2,
+   "actions": 8
+  },
+  "checkpoint in memory": {
+   "asks": 3,
+   "asked_about": [
+    "d2",
+    "d2",
+    "d4"
+   ],
+   "dup": 1,
+   "orders": 2,
+   "actions": 9
+  },
+  "in memory, with keys": {
+   "asks": 3,
+   "asked_about": [
+    "d2",
+    "d2",
+    "d4"
+   ],
+   "dup": 0,
+   "orders": 2,
+   "actions": 8
+  }
+ },
+ "cost": {
+  "bytes": 189,
+  "memory_us": 6.4,
+  "file_us": 131.9,
+  "file_fsync_us": 305.3,
+  "sqlite_us": 485.4,
+  "node_us": 0.42
+ }
+}

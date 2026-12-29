@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 67 · State graphs · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="67-state-graphs" data-title="Lesson 67 · State graphs">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-67-state-graphs.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-11">Stage 11 · Multi-agent systems and framework design</a></li><li aria-current="page">Lesson 67</li></ol>
+  <h1>State graphs, checkpoints and human approval</h1>
+  <p class="lede">When you know the steps of a job, write them as a graph and let the model fill in only the steps that need judgement. You will build a small graph runtime, crash it thousands of times, and find the two things that let a job survive: a checkpoint after every step, and a name on every action so a repeat does nothing.</p>
+  <p class="lmeta">Stage 11 · Lesson 67 · about 50 minutes · needs Lesson 60</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-67-state-graphs.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">8 sections</span></div><ol>
+<li data-secs="why graph"><span class="rt-n">1</span><div><a href="#why">Build</a><small>Sections 1–2 · from a loop to a graph</small><span class="rt-c"></span></div></li><li data-secs="crash approval"><span class="rt-n">2</span><div><a href="#crash">Survive</a><small>Sections 3–4 · crashes, approvals</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 5–8, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="67" data-stage="11" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Loop to graph</a></li><li><a href="#graph">2 Nodes and edges</a></li><li><a href="#crash">3 Crashes</a></li><li><a href="#approval">4 Approval</a></li><li><a href="#lab">5 Crash lab</a></li><li><a href="#edge">6 Edge corner</a></li><li><a href="#security">7 Security corner</a></li><li><a href="#meaning">8 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · From a loop to a graph</h2>
+
+  <p>Lesson 60’s agent was one loop: the model chose every step. Many jobs are better known than that. The nightly check of the workshop’s six drones always goes the same way. Pick a drone, read its log, decide whether it flies tomorrow, order a part if it needs one, and report. Only some of the steps need a model, and the order of the steps never changes.</p>
+  <p>Write such a job as a <a href="../../glossary/#state-graph">state graph</a>. Each step is a <b>node</b>, a small function. The <b>edges</b> say which node runs next, and an edge can choose, like “order a part only if the decision named one”. One shared record, the <b>state</b>, carries what is known so far from node to node.</p>
+  <p>It is the job card that travels with a drone through a workshop. Each bench does its part, writes the result on the card and passes it on. Anyone who picks up the card knows exactly where the job stands. That last property is what this lesson is about: if the card is saved after every bench, the job survives a power cut.</p>
+
+ </div>
+</section>
+<section class="band" id="graph">
+ <div class="wrap">
+  <h2>2 · Nodes, edges and the state</h2>
+
+  <p>The whole nightly check is five nodes and five edges:</p>
+  <div class="eq">pick → read → decide → (order, if a part is needed) → report → pick … → END when no drone is left</div>
+  <p>The state starts as <code>{"done": [], "drone": null}</code>. <b>pick</b> writes the next drone. <b>read</b> adds its cycles, motor temperature and fault. <b>decide</b> adds two things: whether to ground the drone (a fault, 270 or more battery cycles, or a motor at 75 °C or more) and which part to order. <b>report</b> sends the day’s message and adds the drone to <code>done</code>. A clean run executes 27 nodes and does 8 things in the outside world: 2 part orders and 6 messages.</p>
+  <p>A runtime that runs such a graph is about twenty lines (the notebook has it). After each node it merges the node’s answer into the state, follows the edge, and can save a <a href="../../glossary/#workflow-checkpoint">checkpoint</a>: the state and the name of the node to run next.</p>
+  <div class="stepper" id="gsteps"><h3>Worked example: one drone, an approval and a crash</h3><p>Drone d2 goes through the nightly check. Press Play, or use Back and Next. Watch the saved checkpoint under the graph, and the outside world on the right.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 300" role="img" aria-label="Step-through of the nightly-check graph for drone d2, with an approval and a crash"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="crash">
+ <div class="wrap">
+  <h2>3 · When the power goes</h2>
+
+  <p>A small board in a hangar loses power, a process is killed, a model server times out. We made every node crash with probability 0.05: half the time before its work, half the time after the work is done but before it is saved. After a crash the run starts again, from the beginning or from its checkpoint. The outside world remembers everything, so a part ordered twice stays ordered twice. 2,000 nightly checks for each way of running:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>how it runs</th><th>actions done twice, a run</th><th>runs with one or more</th><th>nodes run, average</th><th>worst run</th></tr></thead><tbody>
+   <tr><td>start again from the beginning</td><td class="num">8.51</td><td class="num">70.0%</td><td class="num">58.3</td><td class="num">407</td></tr><tr><td>checkpoint after every node</td><td class="num">0.18</td><td class="num">16.3%</td><td class="num">27.7</td><td class="num">32</td></tr><tr><td>from the beginning, with keys</td><td class="num">0.00</td><td class="num">0.0%</td><td class="num">58.3</td><td class="num">407</td></tr><tr><td>checkpoints and keys</td><td class="num">0.00</td><td class="num">0.0%</td><td class="num">27.7</td><td class="num">32</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li><b>Without checkpoints</b> every crash throws the work away and does the outside actions again: 8.5 duplicates a run, and one run needed 407 node runs for a job of 27.</li>
+   <li><b>A checkpoint after every node</b> means at most one node is done again after a crash: 27.7 node runs on average. Duplicates fall to 0.18 a run but not to zero. They come from one gap: the order was placed, then the power went before the checkpoint said so. On restart the checkpoint still says “next: order”.</li>
+   <li><b>An <a href="../../glossary/#idempotency-key">idempotency key</a></b> closes the gap. Each outside action carries a name made from the run and the step, such as <code>night:order:d2</code>. The supplier keeps the names it has seen and does nothing for a repeat. With keys there were no duplicates in any of the 8,000 runs with keys. Keys alone do not save the work, though: without checkpoints every crash still starts from the beginning.</li>
+  </ul>
+  <p>So you need both: checkpoints so you do not redo work, keys so that the one step you do redo cannot act twice. At crash rates of 0.01 and 0.10 a node the pattern is the same: checkpoints without keys left duplicates in 3.6% and 33.3% of runs, and with keys in none.</p>
+  <p>It is a registered letter with a reference number. If you are not sure the letter went, you send it again with the same number, and the post office, seeing the number, delivers it once.</p>
+
+ </div>
+</section>
+<section class="band" id="approval">
+ <div class="wrap">
+  <h2>4 · A person approves, and the run waits</h2>
+
+  <p>Ordering a part spends money, so the order node needs a person (Lesson 61’s approval gate). In a graph this is an <a href="../../glossary/#interrupt">interrupt</a>: before the order node the runtime saves a checkpoint and stops, returning “waiting”. Nothing runs while the person thinks. Their answer, perhaps the next morning, is passed in with the thread’s name, and the run continues from the checkpoint as if it had never stopped.</p>
+  <p>The waiting is where most restarts happen, because waiting is long. We stopped the process while d2’s order was waiting, started a new one, and gave the answer to the new process:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>where the checkpoint is kept</th><th>questions asked</th><th>asked about</th><th>actions done twice</th></tr></thead><tbody>
+   <tr><td>on disk</td><td class="num">2</td><td>d2, d4</td><td class="num">0</td></tr><tr><td>in the process’s memory</td><td class="num">3</td><td>d2, d2, d4</td><td class="num">1</td></tr><tr><td>in memory, with keys</td><td class="num">3</td><td>d2, d2, d4</td><td class="num">0</td></tr>
+  </tbody></table></div>
+  <p>On disk, the answer found its run: two questions, one for each part. In memory, the checkpoint died with the process. The new process started from the beginning, sent d1’s report again and asked about d2 a second time. Keys stopped the duplicate message but not the repeated question. A person asked the same thing twice soon stops reading the questions, so a lost approval costs more than time. LangGraph, a common open-source graph library, says the same about its own savers: the in-memory ones are lost on restart, and a persistent one is needed in production.</p>
+  <p>Two habits make approvals safe. Ask before the side effect, never after it. Store the answer in the state with who gave it and when, so the trace (Lesson 66) shows it.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>5 · Try it: crash the nightly check</h2>
+
+  <p>The same nightly check in your browser: 27 node runs and 8 outside actions when nothing goes wrong. Choose how often a node crashes and how the runtime protects itself, then run 1,000 nights.</p>
+  <div class="ctl"><label for="gp">Crash chance a node</label><input type="range" id="gp" min="0" max="0.2" step="0.01" value="0.05"><b id="gpv" class="num">0.05</b>
+   <label><input type="checkbox" id="gcp" checked> checkpoint after each node</label>
+   <label><input type="checkbox" id="gkey"> idempotency keys</label>
+   <button id="ggo" class="pri">Run 1,000 nights</button></div>
+  <div class="res" id="gres" aria-live="polite"></div>
+  <ol class="try">
+   <li>With checkpoints and no keys, raise the crash chance from 0.01 to 0.20. Do duplicates grow faster or slower than the crash chance?</li>
+   <li>Turn checkpoints off and keys on. Why are there no duplicates, and what did it cost?</li>
+   <li>At 0.20 without checkpoints, how many node runs does an average night take?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>6 · Edge corner: what a checkpoint costs</h2>
+
+  <ul>
+   <li><b>Small and quick.</b> One checkpoint of the nightly check is 189 bytes. On this machine (Intel Xeon 2.10 GHz) saving it took 6.4 µs in memory, 132 µs to a file, 305 µs to a file with <code>fsync</code> (which waits until the disk has it) and 485 µs to SQLite with a commit. A model call on a small board takes seconds, so a checkpoint after every node costs well under a thousandth of the run.</li>
+   <li><b>Write, then rename.</b> Write the checkpoint to a temporary file and rename it over the old one. A rename is all or nothing, so a crash leaves the old checkpoint or the new one, never half a file that cannot be read.</li>
+   <li><b>Only <code>fsync</code> survives a power cut.</b> Without it the operating system may still hold the write in memory when the power goes. Use it on boards that lose power. Mind the SD card too: 27 small writes a night is nothing, but thousands a second wear a cheap card out.</li>
+   <li><b>Keep state as plain data.</b> Numbers, text and lists save as JSON in microseconds. A large object, such as a model or an open file, does not belong in the state. Store a name or a path to it instead.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>7 · Security corner: a checkpoint is a key to the run</h2>
+
+  <ul>
+   <li><b>Whoever edits the checkpoint edits the run.</b> Change <code>"answer": null</code> to <code>"answer": "yes"</code> in the saved file and the next resume places the order without a person. Keep checkpoints where only the runtime can write, and sign each one with a secret key (an HMAC, the third “Your turn” in the notebook) so a changed file is refused.</li>
+   <li><b>The model never writes the approval.</b> The answer field is set only by the code that took the person’s answer, never from model output or a tool result. Otherwise a planted sentence can approve its own request.</li>
+   <li><b>The runtime makes the keys.</b> Build each idempotency key from the run’s name and the step. A key chosen by the model can be chosen to match an old one, which silently skips a real order, or to differ every time, which defeats the key.</li>
+   <li><b>Checkpoints hold secrets.</b> The state may contain readings, names and tokens. In an air-gapped system it is as sensitive as the logs: encrypt it at rest, keep it on the same side of the air gap, and delete checkpoints of finished runs on a schedule.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>8 · Where state graphs are used</h2>
+
+  <ul>
+   <li><b>Agent frameworks.</b> LangGraph builds agents as graphs of nodes over a shared state, with checkpoints kept per thread and interrupts for a person’s approval. Lesson 72 builds the same ideas into a small runtime of your own and compares them.</li>
+   <li><b>Payments.</b> Payment services take an idempotency key with each request, so a payment retried after a timeout is charged once.</li>
+   <li><b>Long jobs on small machines.</b> A survey drone that maps a field in many flights saves where it got to after each flight, and a new battery carries on from there.</li>
+  </ul>
+  <p>Use a graph when you know the steps, and let the model fill in the steps that need judgement. Keep the free loop of Lesson 60 for the jobs whose steps you do not know.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build the runtime: a graph of five nodes, checkpoints after each one, crashes at random, idempotency keys, and an approval that waits across a restart.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-67-state-graphs.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-67-state-graphs.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-67-state-graphs.ipynb"><code>lesson-67-state-graphs.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-67-state-graphs.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-67-state-graphs.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>One graph runs one job. Lesson 68 asks when a job should be split between several agents, a supervisor and its workers, and measures when that helps and when it only costs more. See where this lesson leads on the <a href="../../concept-map/#state">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Infante, <i>AI Agents and Applications</i> (Manning, 2026), chapter 5, Agentic workflows with LangGraph; then the LangGraph documentation on persistence, for how one library saves checkpoints per thread.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#state-graph">state graph</a> · <a href="../../glossary/#workflow-checkpoint">checkpoint</a> · <a href="../../glossary/#idempotency-key">idempotency key</a> · <a href="../../glossary/#interrupt">interrupt</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 67 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../66-agent-evaluation/"><small>Before this</small><b>Lesson 66 · Agent evaluation and traces</b><span>Measured over many runs.</span></a>
+   <a href="../68-multi-agent-patterns/"><small>Next lesson</small><b>Lesson 68 · Multi-agent patterns: supervisors and teams</b><span>When one agent should become several.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 11, Lesson 67</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-67-state-graphs.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["What is saved in a checkpoint of a state graph?", ["The model’s weights from its last training run", "Only the output of the last node that ran", "The state and the node to run next", "A copy of the graph’s Python code"], 2, "That is all a restart needs to carry on.", ["That is Lesson 22’s kind of checkpoint.", "Earlier nodes’ results are in the state.", null, "The code is the same on restart."]], ["In the nightly check, when does the order node run?", ["After every report, once for each drone", "For every drone, whether or not it has a fault", "Before read, so the part is ready in time", "Only when decide named a part to order"], 3, "The edge after decide chooses: order, or straight to report.", ["Report leads back to pick.", "Only d2 and d4 needed parts.", "It needs the reading first.", null]]], "q2": [["Checkpoints after every node left duplicates. Where did they come from?", ["The checkpoint file was corrupted", "A crash after an order but before the checkpoint said so", "The person answered twice, so two orders went", "Keys were reused across the different drones that same night"], 1, "On restart the checkpoint still said “next: order”.", ["The write is all or nothing.", null, "One answer each time.", "There were no keys in that row."]], ["The process restarted while d2’s order waited. What happened with the checkpoint in memory?", ["The run started again and asked about d2 twice", "Nothing: the run carried on from where it had stopped", "The order was placed without asking", "The run stopped for good"], 0, "Memory dies with the process; a file does not.", [null, "That was the file.", "It asked first.", "It started over."]]], "final": [["Why write the nightly check as a graph rather than a free agent loop?", ["The steps are known, so code can fix their order", "Because a graph lets the model choose every step for itself, which is always more accurate", "Graphs need no state", "Loops cannot call tools"], 0, "Let the model fill in only the steps that need judgement.", [null, "In a graph the code fixes the order.", "The state is the centre of it.", "Lesson 60’s loop calls tools."]], ["At a crash chance of 0.05 a node, how many actions did a run without checkpoints do twice?", ["None, because the outside world forgets what happened before a crash", "Exactly one", "About 8.5 a run", "About 0.2"], 2, "Every crash redid the outside actions done so far.", ["The world remembers.", "Often many.", null, "That is with checkpoints."]], ["What does an idempotency key do?", ["It encrypts the order so that nobody on the way can read or change it", "It names an action, so a repeat with the same name is ignored", "It makes the checkpoint smaller", "It approves the order"], 1, "A registered letter with its reference number.", ["It is a name, not a cipher.", null, "It is unrelated to size.", "A person approves."]], ["With keys but no checkpoints, what was the cost?", ["More duplicate actions than with no keys at all, because keys are reused", "Nothing at all", "The run never finished", "No duplicates, but every crash started from the beginning"], 3, "58.3 node runs a night against 27.7 with checkpoints.", ["There were none.", "Work was redone.", "Every run finished.", null]], ["Before which node does the interrupt stop the nightly check?", ["Before read", "Before order, the node that spends", "After report", "Before pick"], 1, "Ask before the side effect, never after it.", ["Reading changes nothing outside.", null, "Too late: the order would be placed.", "Nothing to approve there."]], ["Why is waiting for a person where restarts matter most?", ["People answer instantly", "The model keeps running while it waits", "The checkpoint is skipped while the run is waiting for a person", "Waiting is long, so a restart is likely to fall inside it"], 3, "Hours of waiting against microseconds of work.", ["Often the next morning.", "Nothing runs.", "It is saved before stopping.", null]], ["What does writing to a temporary file and renaming it give you?", ["Old or new checkpoint after a crash, never half of one", "Faster writes, because renaming a file is quicker than writing one", "Encryption", "A smaller file"], 0, "A rename is all or nothing.", [null, "It is slower if anything.", "No.", "Same size."]], ["Which field must the model never be able to write?", ["The name of the drone being checked", "The part to order", "The answer to the approval", "The list of drones done"], 2, "Otherwise a planted sentence approves itself.", ["Code checks that against the fleet.", "decide works it out; a person still approves.", null, "The report node writes it."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const GN=[['pick',40,60],['read',130,60],['decide',220,60],['order',310,60],['report',220,150]];
+const GS=[['pick','pick writes the next drone into the state.',{drone:'d2'},'pick',[]],
+ ['read','read adds the log: 271 cycles, motor 74 °C, bearing wear.',{drone:'d2',cycles:271,fault:'bearing'},'read',[]],
+ ['decide','decide: ground it, and order a motor.',{drone:'d2',ground:'yes',part:'motor'},'decide',[]],
+ ['wait','Before order: an interrupt. The checkpoint says “next: order”, and the run stops.',{drone:'d2',part:'motor',answer:'waiting'},'order',[]],
+ ['yes','Next morning a person says yes. order places the order with key night:order:d2.',{drone:'d2',part:'motor',answer:'yes'},'order',['order d2 motor']],
+ ['crash','The power goes before the checkpoint is saved. It still says “next: order”.',{drone:'d2',part:'motor',answer:'yes'},'order',['order d2 motor']],
+ ['resume','Restart: load the checkpoint and run order again. The supplier has seen night:order:d2 and does nothing.',{drone:'d2',part:'motor',answer:'yes'},'order',['order d2 motor','(repeat ignored)']],
+ ['report','report sends “d2 grounded”, the checkpoint moves on, and pick takes d3.',{done:'d1, d2'},'pick',['order d2 motor','message d2 ground']]];
+function drawG(st,i){i=Math.max(0,Math.min(i,GS.length-1));const s=GS[i];let h='';
+ const arr=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--mute);stroke-width:1.5" marker-end="url(#ga)"/>`;
+ h+='<defs><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--mute)"/></marker></defs>';
+ h+=arr(72,60,98,60)+arr(162,60,188,60)+arr(252,60,278,60)+arr(310,78,250,138)+arr(220,78,220,132)+arr(188,150,55,78);
+ for(const[n,x,y]of GN){const on=(s[0]==='crash'&&n==='order')?'hot':(n===s[3]?'acc':'line');
+  h+=`<rect x="${x-32}" y="${y-16}" width="64" height="32" rx="8" style="fill:color-mix(in srgb,var(--${on==='line'?'bg2':on}) ${on==='line'?100:22}%,transparent);stroke:var(--${on==='line'?'line2':on})"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font:13px var(--f-body);fill:var(--ink)">${n}</text>`}
+ h+=`<text x="20" y="200" style="font:600 12px var(--f-mono);fill:var(--mute)">CHECKPOINT ${s[0]==='crash'?'(not yet updated)':''}</text>`;
+ h+=`<text x="20" y="220" style="font:12px var(--f-mono);fill:var(--ink)">next: ${s[3]}</text>`;
+ h+=`<text x="20" y="238" style="font:12px var(--f-mono);fill:var(--ink)">${Object.entries(s[2]).map(([k,v])=>k+': '+v).join(', ').slice(0,52)}</text>`;
+ h+=`<text x="300" y="200" style="font:600 12px var(--f-mono);fill:var(--mute)">OUTSIDE WORLD</text>`;
+ s[4].forEach((t,j)=>{h+=`<text x="300" y="${220+18*j}" style="font:12px var(--f-mono);fill:var(--${t.startsWith('(')?'ok':'ink'})">${t}</text>`});
+ if(s[0]==='crash')h+=`<text x="220" y="115" text-anchor="middle" style="font:700 15px var(--f-body);fill:var(--hot)">CRASH</text>`;
+ return h}
+AM.stepper('gsteps',{steps:GS.map(x=>[x[0],x[1],'']),draw:drawG});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const PART={d2:1,d4:1};const DR=['d1','d2','d3','d4','d5','d6'];
+const SEQ=[];DR.forEach(d=>{SEQ.push(['pick',null],['read',null],['decide',null]);if(PART[d])SEQ.push(['order','order '+d]);SEQ.push(['report','msg '+d])});SEQ.push(['pick',null]);
+function night(p,cp,keys){const done={};let dup=0,nodes=0,crashes=0,pos=0;const R=Math.random;
+ for(;;){let crashed=false;
+  for(let i=pos;i<SEQ.length;i++){
+   if(R()<p/2){crashes++;crashed=true;break}
+   nodes++;const eff=SEQ[i][1];
+   if(eff){if(done[eff]){if(!keys)dup++}else done[eff]=1}
+   if(R()<p/2){crashes++;crashed=true;break}
+   if(cp)pos=i+1}
+  if(!crashed)return{dup,nodes,crashes};if(!cp)pos=0}}
+function go(){const p=+$('gp').value,cp=$('gcp').checked,k=$('gkey').checked;$('gpv').textContent=p.toFixed(2);
+ let d=0,a=0,n=0,c=0,mx=0;const N=1000;for(let i=0;i<N;i++){const r=night(p,cp,k);d+=r.dup;a+=r.dup>0;n+=r.nodes;c+=r.crashes;mx=Math.max(mx,r.nodes)}
+ $('gres').innerHTML=`<div><span>Actions done twice, a night</span><b class="num">${(d/N).toFixed(2)}</b></div><div><span>Nights with one or more</span><b class="num">${(100*a/N).toFixed(1)}%</b></div><div><span>Node runs, average</span><b class="num">${(n/N).toFixed(1)}</b></div><div><span>Worst night</span><b class="num">${mx}</b></div><div><span>Crashes, a night</span><b class="num">${(c/N).toFixed(2)}</b></div>`}
+['gp','gcp','gkey'].forEach(i=>$(i).oninput=go);$('ggo').onclick=go;go();
+
+}
+</script>
+</body>
+</html>

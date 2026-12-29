@@ -1,0 +1,126 @@
+{
+ "discover": {
+  "resultType": "complete",
+  "supportedVersions": [
+   "2026-07-28"
+  ],
+  "capabilities": {
+   "tools": {}
+  },
+  "_meta": {
+   "io.modelcontextprotocol/serverInfo": {
+    "name": "workshop",
+    "version": "1.0.0"
+   }
+  },
+  "instructions": "Read drone logs. Read only.",
+  "ttlMs": 3600000,
+  "cacheScope": "public"
+ },
+ "tools_list_bytes": [
+  267,
+  389
+ ],
+ "call": {
+  "resultType": "complete",
+  "content": [
+   {
+    "type": "text",
+    "text": "271"
+   }
+  ],
+  "isError": false
+ },
+ "call_bytes": [
+  331,
+  130
+ ],
+ "errors": {
+  "unknown tool": {
+   "code": -32602,
+   "message": "Unknown tool: order"
+  },
+  "bad arguments": {
+   "resultType": "complete",
+   "content": [
+    {
+     "type": "text",
+     "text": "no such drone or field; drones are d1 to d6, fields are cycles and model"
+    }
+   ],
+   "isError": true
+  },
+  "no _meta": {
+   "code": -32602,
+   "message": "every request needs _meta with protocolVersion and clientCapabilities"
+  },
+  "old version": {
+   "code": -32022,
+   "message": "Unsupported protocol version",
+   "data": {
+    "supported": [
+     "2026-07-28"
+    ],
+    "requested": "2025-11-25"
+   }
+  }
+ },
+ "stdio_call_us": {
+  "median": 59.3,
+  "p99": 96.1
+ },
+ "inprocess_call_us": 0.102,
+ "kill": {
+  "calls": 200,
+  "right": 200,
+  "restarts": 5
+ },
+ "start_ms": 18.5,
+ "card_bytes": 474,
+ "a2a": {
+  "good_path": true,
+  "refused": 4,
+  "tried": 4
+ },
+ "attacks": {
+  "honest message": {
+   "accepted": 1000,
+   "why": "accepted"
+  },
+  "body changed": {
+   "accepted": 0,
+   "why": "refused: bad signature"
+  },
+  "sender changed": {
+   "accepted": 0,
+   "why": "refused: bad signature"
+  },
+  "sent again": {
+   "accepted": 0,
+   "why": "refused: replay"
+  },
+  "an hour late": {
+   "accepted": 0,
+   "why": "refused: too old"
+  },
+  "signed with a guessed key": {
+   "accepted": 0,
+   "why": "refused: bad signature"
+  },
+  "signature removed": {
+   "accepted": 0,
+   "why": "refused: bad signature"
+  },
+  "meant for another agent": {
+   "accepted": 0,
+   "why": "refused: not for me"
+  }
+ },
+ "unsigned_forgery": "accepted",
+ "sign_cost": {
+  "seal_us": 6.6,
+  "check_us": 6.5,
+  "bytes_plain": 84,
+  "bytes_signed": 210
+ }
+}

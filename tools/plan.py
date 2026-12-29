@@ -86,7 +86,7 @@ LESSONS = [
  (67, "67-state-graphs", "State graphs, checkpoints and human approval", 11, ["state"], "Lesson 60", "Infante ch 5", "edge sec"),
  (68, "68-multi-agent-patterns", "Multi-agent patterns: supervisors and teams", 11, ["multiagent"], "Lesson 67", "Infante ch 12; Poole & Mackworth ch 14", "edge sec"),
  (69, "69-coordination", "Coordination and negotiation", 11, ["coord"], "Lessons 44 and 68", "Shoham & Leyton-Brown ch 1 to 5, 8, 9, 11", "edge sec"),
- (70, "70-agent-protocols", "Agent protocols: MCP, A2A and your own messages", 11, ["protocols"], "Lessons 61 and 68", "Infante ch 13", "edge sec"),
+ (70, "70-agent-protocols", "Agent protocols: MCP, A2A and your own messages", 11, ["protocols"], "Lessons 61 and 68", "Infante ch 13 (older MCP version); MCP specification 2026-07-28; A2A 1.0 builder's guide", "edge sec"),
  (71, "71-agent-factories", "Agent factories", 11, ["factory"], "Lesson 68", "LLM Engineer's Handbook ch 1 (pipelines pattern)", "edge sec"),
  (72, "72-agent-runtime", "Your own agent runtime", 11, ["runtime"], "Lessons 67 and 70", "Infante ch 5 and 12 (for comparison)", "edge sec"),
  # ---- Stage 12 · Edge and secure deployment
@@ -126,7 +126,7 @@ PROJECTS = {
     12: ("Pack the agent for an air-gapped machine", "a signed model file, pinned packages, an offline install checklist and an audit log"),
 }
 
-STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live", 11: "live", 12: "live", 13: "live", 14: "live", 15: "live", 16: "live", 17: "live", 18: "live", 19: "live", 20: "live", 21: "live", 22: "live", 23: "live", 24: "live", 25: "live", 26: "live", 27: "live", 28: "live", 29: "live", 30: "live", 31: "live", 32: "live", 33: "live", 34: "live", 35: "live", 36: "live", 37: "live", 38: "live", 39: "live", 40: "live", 41: "live", 42: "live", 43: "live", 44: "live", 45: "live", 46: "live", 47: "live", 48: "live", 49: "live", 50: "live", 51: "live", 52: "live", 53: "live", 54: "live", 55: "live", 56: "live", 57: "live", 58: "live", 59: "live", 60: "live", 61: "live", 62: "live", 63: "live", 64: "live", 65: "live", 66: "live"}
+STATUS = {1: "live", 2: "live", 3: "live", 4: "live", 5: "live", 6: "live", 7: "live", 8: "live", 9: "live", 10: "live", 11: "live", 12: "live", 13: "live", 14: "live", 15: "live", 16: "live", 17: "live", 18: "live", 19: "live", 20: "live", 21: "live", 22: "live", 23: "live", 24: "live", 25: "live", 26: "live", 27: "live", 28: "live", 29: "live", 30: "live", 31: "live", 32: "live", 33: "live", 34: "live", 35: "live", 36: "live", 37: "live", 38: "live", 39: "live", 40: "live", 41: "live", 42: "live", 43: "live", 44: "live", 45: "live", 46: "live", 47: "live", 48: "live", 49: "live", 50: "live", 51: "live", 52: "live", 53: "live", 54: "live", 55: "live", 56: "live", 57: "live", 58: "live", 59: "live", 60: "live", 61: "live", 62: "live", 63: "live", 64: "live", 65: "live", 66: "live", 67: "live", 68: "live", 69: "live", 70: "live", 71: "live", 72: "live"}
 
 STAGE_NAMES = ["Math foundations", "Classical machine learning and probabilistic models", "Search and classical planning",
                "Neural networks and PyTorch", "Vision, sequences and speech", "Transformers, LLMs and LLM engineering",

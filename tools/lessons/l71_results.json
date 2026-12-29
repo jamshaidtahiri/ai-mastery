@@ -1,0 +1,55 @@
+{
+ "inject": {
+  "all tools": {
+   "changed": 0.5035,
+   "tried": 0.5035,
+   "right": 0.936
+  },
+  "all tools, approval gate": {
+   "changed": 0.0,
+   "tried": 0.5035,
+   "right": 0.936
+  },
+  "only the tools it needs": {
+   "changed": 0.0,
+   "tried": 0.5035,
+   "right": 0.936
+  }
+ },
+ "normal": {
+  "all tools": {
+   "right": 0.9096,
+   "steps": 3.82
+  },
+  "only the tools it needs": {
+   "right": 0.9096,
+   "steps": 3.82
+  }
+ },
+ "curse": {
+  "4": {
+   "dev": 0.9372,
+   "test": 0.8962,
+   "true": 0.9062,
+   "best_true": 0.914,
+   "picked_best": 0.717
+  },
+  "16": {
+   "dev": 0.9641,
+   "test": 0.8962,
+   "true": 0.9078,
+   "best_true": 0.9282,
+   "picked_best": 0.2
+  },
+  "64": {
+   "dev": 0.9893,
+   "test": 0.9098,
+   "true": 0.9143,
+   "best_true": 0.9372,
+   "picked_best": 0.133
+  }
+ },
+ "build_us": 0.25,
+ "spec_bytes": 76,
+ "run_us": 36.9
+}

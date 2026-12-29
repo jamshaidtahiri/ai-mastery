@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 66 of 87 lessons live.
+Progress: 72 of 87 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -127,12 +127,12 @@ Progress: 66 of 87 lessons live.
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 67 | State graphs, checkpoints and human approval | State graphs & HITL | Lesson 60 | Infante ch 5 | edge sec | planned |
-| 68 | Multi-agent patterns: supervisors and teams | Multi-agent patterns | Lesson 67 | Infante ch 12; Poole & Mackworth ch 14 | edge sec | planned |
-| 69 | Coordination and negotiation | Coordination & negotiation | Lessons 44 and 68 | Shoham & Leyton-Brown ch 1 to 5, 8, 9, 11 | edge sec | planned |
-| 70 | Agent protocols: MCP, A2A and your own messages | Agent protocols | Lessons 61 and 68 | Infante ch 13 | edge sec | planned |
-| 71 | Agent factories | Agent factories | Lesson 68 | LLM Engineer's Handbook ch 1 (pipelines pattern) | edge sec | planned |
-| 72 | Your own agent runtime | Your own agent runtime | Lessons 67 and 70 | Infante ch 5 and 12 (for comparison) | edge sec | planned |
+| 67 | [State graphs, checkpoints and human approval](https://jamshaidtahiri.github.io/ai-mastery/lessons/67-state-graphs/) | State graphs & HITL | Lesson 60 | Infante ch 5 | edge sec | live |
+| 68 | [Multi-agent patterns: supervisors and teams](https://jamshaidtahiri.github.io/ai-mastery/lessons/68-multi-agent-patterns/) | Multi-agent patterns | Lesson 67 | Infante ch 12; Poole & Mackworth ch 14 | edge sec | live |
+| 69 | [Coordination and negotiation](https://jamshaidtahiri.github.io/ai-mastery/lessons/69-coordination/) | Coordination & negotiation | Lessons 44 and 68 | Shoham & Leyton-Brown ch 1 to 5, 8, 9, 11 | edge sec | live |
+| 70 | [Agent protocols: MCP, A2A and your own messages](https://jamshaidtahiri.github.io/ai-mastery/lessons/70-agent-protocols/) | Agent protocols | Lessons 61 and 68 | Infante ch 13 (older MCP version); MCP specification 2026-07-28; A2A 1.0 builder's guide | edge sec | live |
+| 71 | [Agent factories](https://jamshaidtahiri.github.io/ai-mastery/lessons/71-agent-factories/) | Agent factories | Lesson 68 | LLM Engineer's Handbook ch 1 (pipelines pattern) | edge sec | live |
+| 72 | [Your own agent runtime](https://jamshaidtahiri.github.io/ai-mastery/lessons/72-agent-runtime/) | Your own agent runtime | Lessons 67 and 70 | Infante ch 5 and 12 (for comparison) | edge sec | live |
 
 ## Stage 12 · Edge and secure deployment
 
@@ -175,7 +175,7 @@ One small build at the end of each stage, an hour or two, unmarked, that reuses 
 | 8 | Hold a simulated drone at a height | a PID loop fed by a Kalman filter, tested in simulation with noisy sensors | live |
 | 9 | Search over your own ten documents | chunk, embed and index ten of your own files, then measure recall at 5 on questions you write | live |
 | 10 | An agent with three tools that stops when it should | a loop with a budget, three tools and a stop rule, run several times on the same tasks | live |
-| 11 | Two agents that hand over work and survive a restart | a supervisor and a worker on your own runtime, stopped halfway and started again with nothing done twice | planned |
+| 11 | Two agents that hand over work and survive a restart | a supervisor and a worker on your own runtime, stopped halfway and started again with nothing done twice | live |
 | 12 | Pack the agent for an air-gapped machine | a signed model file, pinned packages, an offline install checklist and an audit log | planned |
 
 ## Changes for planned lessons, from the course review

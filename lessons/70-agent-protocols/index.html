@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 70 · Agent protocols · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="70-agent-protocols" data-title="Lesson 70 · Agent protocols">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-70-agent-protocols.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-11">Stage 11 · Multi-agent systems and framework design</a></li><li aria-current="page">Lesson 70</li></ol>
+  <h1>Agent protocols: MCP, A2A and your own messages</h1>
+  <p class="lede">Agents and tools that live in different programs need an agreed way to talk. You will build a small MCP server that speaks the current 2026-07-28 version, see how A2A hands a task to another agent, and sign your own messages so that a forged, changed or replayed one is refused.</p>
+  <p class="lmeta">Stage 11 · Lesson 70 · about 55 minutes · needs Lessons 61 and 68</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-70-agent-protocols.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why mcp server"><span class="rt-n">1</span><div><a href="#why">Connect</a><small>Sections 1–3 · why protocols, MCP, our server</small><span class="rt-c"></span></div></li><li data-secs="a2a signed"><span class="rt-n">2</span><div><a href="#a2a">Delegate and sign</a><small>Sections 4–5 · A2A, signed messages</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 6–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="70" data-stage="11" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Why protocols</a></li><li><a href="#mcp">2 MCP</a></li><li><a href="#server">3 Our server</a></li><li><a href="#a2a">4 A2A</a></li><li><a href="#signed">5 Signed messages</a></li><li><a href="#lab">6 Envelope lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#security">8 Security corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Agents need a shared language</h2>
+
+  <p>So far every agent and every tool lived in one Python program, and a tool call was a function call. Real systems are split: the log reader runs on the hangar computer, the parts agent belongs to the supplier, the planner runs on a laptop. They need an agreed way to say “here are my tools”, “call this one with these arguments” and “here is a task for you”. That agreement is a <a href="../../glossary/#agent-protocol">protocol</a>.</p>
+  <p>Two open protocols cover most of it. <b>MCP</b>, the Model Context Protocol, connects an agent to tools and data. <b>A2A</b>, Agent2Agent, connects one agent to another agent. Both send JSON. Neither, by itself, proves who sent a message, which is why the last part of this lesson builds signed messages of your own.</p>
+  <p>Protocols change, so this lesson pins its versions: MCP <b>2026-07-28</b> and A2A <b>1.0</b>. Tutorials written before mid-2026, including the MCP chapter of our reading, show an older MCP that opened every connection with an <code>initialize</code> handshake. The current version has none.</p>
+
+ </div>
+</section>
+<section class="band" id="mcp">
+ <div class="wrap">
+  <h2>2 · MCP: tools across a process boundary</h2>
+
+  <p>An <a href="../../glossary/#mcp">MCP</a> server offers tools; a client, inside the agent’s runtime, calls them. On one machine they usually talk over <b>stdio</b>: the client starts the server as a child process and they exchange JSON-RPC messages, one per line, the server’s answers on its standard output and its logs on standard error. Version 2026-07-28 keeps no session: every request carries its own <code>_meta</code> with the protocol version and the client’s capabilities (<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning">versioning page</a>).</p>
+  <pre><code>{"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+ "params": {"name": "log", "arguments": {"drone": "d2", "field": "cycles"},
+  "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientCapabilities": {}}}}</code></pre>
+  <pre><code>{"jsonrpc": "2.0", "id": 3, "result": {"resultType": "complete",
+ "content": [{"type": "text", "text": "271"}], "isError": false}}</code></pre>
+  <p>Three methods are enough for tools. <code>server/discover</code> returns the versions, capabilities and name of the server; every server must have it (<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/discover">discovery page</a>). <code>tools/list</code> returns each tool with its name, description and a JSON Schema for its arguments. <code>tools/call</code> runs one and returns <code>content</code> and <code>isError</code> (<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">tools page</a>).</p>
+  <div class="stepper" id="psteps"><h3>Worked example: one tool call over MCP</h3><p>The agent asks the hangar's log server for d2's battery cycles. Press Play, or use Back and Next.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 280" role="img" aria-label="Step-through of an MCP exchange over stdio: discover, list, call, answer"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="server">
+ <div class="wrap">
+  <h2>3 · Build it: a small MCP server, and how it fails</h2>
+
+  <p>We wrote a small server and client to those messages, about 60 lines in all, with one tool: read a drone’s log. It is our own code, not the official software kits, and we did not run it through a conformance test. It shows the moving parts:</p>
+  <ul>
+   <li><b>Cost of a call.</b> 59.3 µs over stdio, median of 2,000 calls (99 in 100 under 96 µs), against 0.102 µs for the same lookup inside one program. Starting the server and asking <code>server/discover</code> took 18.5 ms. Next to a model step these are nothing.</li>
+   <li><b>Size.</b> The request above is 331 bytes and its answer 130; the <code>_meta</code> repeated in every request is most of it.</li>
+   <li><b>A server that dies.</b> We killed the server every 40 calls. The client noticed the closed pipe, started a new server and sent the call again: 200 of 200 calls came back right after 5 restarts. Retrying is safe here because reading a log changes nothing; a tool that orders a part needs Lesson 67’s idempotency key first.</li>
+  </ul>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>what the client sent</th><th>error code</th><th>message</th></tr></thead><tbody>
+   <tr><td>a tool the server does not have</td><td class="num">-32602</td><td>Unknown tool: order</td></tr><tr><td>a drone that does not exist</td><td class="num">none (isError true)</td><td>no such drone or field; drones are d1 to d6, fields are cycles and mod</td></tr><tr><td>no _meta</td><td class="num">-32602</td><td>every request needs _meta with protocolVersion and clientCapabilities</td></tr><tr><td>the older version 2025-11-25</td><td class="num">-32022</td><td>Unsupported protocol version</td></tr>
+  </tbody></table></div>
+  <p>Note the two kinds of error. An unknown tool is a protocol error, code −32602. A bad drone name is a <b>tool</b> error: a normal result with <code>isError</code> true and a message the model can read and fix, as Lesson 60’s clear error messages did. An unsupported version gets −32022 with the list of versions the server does speak, so the client can retry with one of them.</p>
+
+ </div>
+</section>
+<section class="band" id="a2a">
+ <div class="wrap">
+  <h2>4 · A2A: one agent hands a task to another</h2>
+
+  <p>MCP gives an agent tools. <a href="../../glossary/#a2a">A2A</a> lets an agent give a <b>task</b> to another agent that it does not control, such as the supplier’s parts agent. Version 1.0 froze on 12 March 2026 (<a href="https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients">builder’s guide</a>). Its pieces:</p>
+  <ul>
+   <li><b>The agent card</b>, a JSON file at <code>/.well-known/agent-card.json</code> on the agent’s address: its name, description, provider, version, capabilities, its skills, and in <code>supportedInterfaces</code> the address and binding to use (JSON-RPC, gRPC or HTTP with JSON). Ours for a parts agent is 474 bytes.</li>
+   <li><b>Messages and tasks.</b> A client sends a message with <code>SendMessage</code>, gets back a task, and can ask how it stands with <code>GetTask</code>. Results come back as artifacts. Every request carries the header <code>A2A-Version: 1.0</code>.</li>
+   <li><b>Task states.</b> Submitted, working, input required, auth required, completed, failed, canceled and rejected (on the wire, with the prefix <code>TASK_STATE_</code>). <b>Input required</b> is Lesson 67’s interrupt, across a company boundary: the parts agent can stop and ask for a person’s approval before it orders.</li>
+  </ul>
+  <p>Our small state machine allowed the path submitted, working, input required, working, completed, and refused all 4 moves out of a finished state that we tried, such as completed back to working. A finished task stays finished, so a late or repeated message cannot reopen it.</p>
+
+ </div>
+</section>
+<section class="band plane" id="signed">
+ <div class="wrap">
+  <h2>5 · Your own messages: signed, fresh and for you</h2>
+
+  <p>Neither protocol, by itself, stops a message that pretends to come from the supervisor. Without a check, our worker accepted a forged “approve: yes” at once. So agents that act on each other’s messages need an envelope of their own, with four checks:</p>
+  <ol>
+   <li><b>Who sent it.</b> The sender’s name must be on a fixed list, each with its own secret key.</li>
+   <li><b>Nothing changed.</b> An <a href="../../glossary/#hmac">HMAC</a> signature of the whole message, made with the sender’s key; any change to any field breaks it.</li>
+   <li><b>Not sent before.</b> A <a href="../../glossary/#nonce">nonce</a>, a random number used once; the receiver remembers the nonces it has seen and refuses a repeat, which defeats a <a href="../../glossary/#replay-attack">replay</a>.</li>
+   <li><b>Recent, and for me.</b> A time within 30 seconds of now, and the receiver’s own name in <code>to</code>.</li>
+  </ol>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>message</th><th>accepted</th><th>why</th></tr></thead><tbody>
+   <tr><td>honest message</td><td class="num">1,000 of 1,000</td><td>accepted</td></tr><tr><td>body changed</td><td class="num">0 of 1,000</td><td>refused: bad signature</td></tr><tr><td>sender changed</td><td class="num">0 of 1,000</td><td>refused: bad signature</td></tr><tr><td>sent again</td><td class="num">0 of 1,000</td><td>refused: replay</td></tr><tr><td>an hour late</td><td class="num">0 of 1,000</td><td>refused: too old</td></tr><tr><td>signed with a guessed key</td><td class="num">0 of 1,000</td><td>refused: bad signature</td></tr><tr><td>signature removed</td><td class="num">0 of 1,000</td><td>refused: bad signature</td></tr><tr><td>meant for another agent</td><td class="num">0 of 1,000</td><td>refused: not for me</td></tr>
+  </tbody></table></div>
+  <p>Every honest message got through and none of the 7,000 attacks did. Sealing a message took 6.6 µs and checking it 6.5 µs; the envelope grew a 84-byte message to 210 bytes. This is the “known voters” fix that Lesson 69 asked for.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: attack a signed message</h2>
+
+  <p>A signed message from the supervisor to worker 1, sealed in your browser with the Web Crypto HMAC. Change something, or send it twice, and see what the inbox says.</p>
+  <div class="ctl"><label for="mbody">Body</label><input id="mbody" value='{"task":"order","drone":"d2","part":"motor"}' size="44">
+   <label for="msend">Sender</label><select id="msend"><option>supervisor</option><option>worker-2</option><option>stranger</option></select>
+   <label for="mage">Seconds old</label><input type="range" id="mage" min="0" max="120" step="5" value="0"><b id="magev" class="num">0</b>
+   <button id="mseal" class="pri">Seal as the supervisor</button><button id="msendb">Send to worker 1</button><button id="mtamper">Change the body after sealing</button></div>
+  <div class="res" id="mres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Seal and send. Then send the same message again. What does the inbox say the second time, and why?</li>
+   <li>Seal, then change the body. Does it matter how small the change is?</li>
+   <li>Set the age to 60 seconds. Would a longer window be safer or less safe?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: what the messages cost</h2>
+
+  <ul>
+   <li><b>stdio is nearly free.</b> 59.3 µs a call on this Intel Xeon 2.10 GHz. Run tool servers on the same board as the agent and the protocol adds nothing you will notice.</li>
+   <li><b>Radio is not.</b> Between drone and ground station, bytes cost time. By our sums (not measured), the 331-byte request takes about 46 ms at 57,600 bits a second, a common telemetry radio rate; the repeated <code>_meta</code> is most of it. Over such a link, send short messages of your own and translate to MCP on the ground.</li>
+   <li><b>Signing is cheap.</b> 6.6 µs to seal and 6.5 µs to check here; HMAC needs only Python’s standard library, so it runs on any board that runs Python.</li>
+   <li><b>No network needed.</b> stdio needs no ports and no network stack at all, which suits an air-gapped machine.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="security">
+ <div class="wrap">
+  <h2>8 · Security corner: trust nothing that arrives</h2>
+
+  <ul>
+   <li><b>Self-description is not proof.</b> The MCP discovery page says a server’s name and version are self-reported and must not be used for security decisions. The same goes for an A2A agent card: anyone can publish one claiming to be your supplier. Pin which servers and agents you use, by path or address and by key.</li>
+   <li><b>Tool descriptions are untrusted text.</b> A description can carry instructions aimed at the model. The specification says clients must treat tool annotations as untrusted unless they come from trusted servers; in an air-gapped system, review every tool description before it ships.</li>
+   <li><b>What the specification asks.</b> Servers must validate inputs, apply access controls, rate-limit calls and clean their outputs. Clients should confirm sensitive operations with a person, show the inputs before a call, check results, use timeouts and log every call (<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">tools page, Security Considerations</a>).</li>
+   <li><b>Keys and nonces.</b> Keep each agent’s key out of its prompt and out of its state. Store seen nonces on disk with the checkpoint (Lesson 67), or a restart forgets them and a replay gets in. Use <code>hmac.compare_digest</code>, which takes the same time whether the first byte or the last is wrong.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where agent protocols are used</h2>
+
+  <ul>
+   <li><b>Desktop and coding assistants.</b> Many connect to local tools through MCP servers over stdio: files, a database, a test runner.</li>
+   <li><b>Companies’ agents working together.</b> A2A is meant for agents of different owners, such as a buyer’s agent and a supplier’s, each publishing a card and keeping its own tools private.</li>
+   <li><b>Signed commands in the field.</b> Drones and ground stations sign commands for the same reason as our envelope: a radio anyone can transmit on must not be able to order a landing.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build both ends: an MCP server and client over stdio, the errors a client must expect, a server that dies mid-run, A2A task states, and a signed envelope with its seven attacks.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-70-agent-protocols.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-70-agent-protocols.ipynb">Open in Colab</a></p>
+  <p class="small">Sections 3 and 4 run in the browser version, which needs nothing installed; sections 1 and 2 start a server process, so run them on Colab or your own computer. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-70-agent-protocols.ipynb"><code>lesson-70-agent-protocols.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-70-agent-protocols.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-70-agent-protocols.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>With protocols, an agent is just a specification: its instructions, its tools and its permissions. Lesson 71 builds a factory that makes agents from such specifications, tests them, and gives each only the permissions it needs. See where this lesson leads on the <a href="../../concept-map/#protocols">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Infante, <i>AI Agents and Applications</i> (Manning, 2026), chapter 13, Building and consuming MCP servers, for the ideas (it shows the older handshake version); then the MCP 2026-07-28 pages on <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning">versioning</a> and <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">tools</a>, and the <a href="https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients">A2A 1.0 builder’s guide, part 1</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#mcp">MCP</a> · <a href="../../glossary/#a2a">A2A</a> · <a href="../../glossary/#hmac">HMAC</a> · <a href="../../glossary/#nonce">nonce</a> · <a href="../../glossary/#replay-attack">replay attack</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 70 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../69-coordination/"><small>Before this</small><b>Lesson 69 · Coordination and negotiation</b><span>Bids, auctions and votes.</span></a>
+   <a href="../71-agent-factories/"><small>Next lesson</small><b>Lesson 71 · Agent factories</b><span>Many agents from one specification.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 11, Lesson 70</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-70-agent-protocols.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["In MCP 2026-07-28, how does a server know which protocol version a request uses?", ["From _meta in every request", "From a handshake made when the connection opened", "From the tool’s name", "It guesses from the message’s size"], 0, "No handshake: each request says it.", [null, "That was the older initialize handshake.", "Names say nothing about versions.", "No guessing."]], ["Which method returns the tools a server offers?", ["server/discover, together with the server’s name", "initialize", "tools/call", "tools/list"], 3, "Each tool with a name, a description and a JSON Schema.", ["Discover gives versions and capabilities.", "Not in this version.", "That runs one tool.", null]]], "q2": [["What does the nonce in a signed message stop?", ["A change to the body after it was sealed", "Someone reading the message on its way", "The same message being accepted twice", "A message from an unknown sender"], 2, "The receiver remembers nonces it has seen.", ["The signature stops that.", "Signing does not hide it.", null, "The list of senders stops that."]], ["A worker restarts and its list of seen nonces was only in memory. What can now get through?", ["A message whose body was changed after it had been sealed", "A replay of an old message, inside the time window", "A message from a stranger’s key", "Nothing new"], 1, "Store nonces with the checkpoint.", ["The signature still catches that.", null, "The key list still catches that.", "Replays inside the window do."]]], "final": [["What is the difference between MCP and A2A?", ["MCP is for images, A2A is for text", "They are two names for one protocol, made by different companies", "MCP connects an agent to tools; A2A hands tasks to other agents", "A2A only runs over stdio"], 2, "Tools versus other agents.", ["Both carry JSON of any kind.", "They are separate.", null, "A2A uses JSON-RPC, gRPC or HTTP."]], ["What does an older MCP tutorial show that 2026-07-28 removed?", ["The tools/call method that runs a tool", "The initialize handshake", "JSON-RPC", "Tool descriptions"], 1, "Each request now carries its own _meta.", ["Still there.", null, "Still the message format.", "Still there."]], ["A tool is called with a drone that does not exist. What should the server return?", ["A normal result with isError true and a message the model can act on", "A protocol error, code −32602, with no message for the model to read at all", "No answer at all", "A made-up value"], 0, "Tool errors are for the model to read and fix.", [null, "That is for an unknown tool.", "Never leave a call hanging.", "Never invent values."]], ["Our stdio call took about 59 µs. What does that mean for a design?", ["Protocols are too slow for agents and should be avoided", "Each call needs a new server", "stdio is slower than a radio link", "The protocol costs nothing next to a model step"], 3, "Run tool servers locally without worry.", ["A model step takes far longer.", "One server serves many calls.", "Radio is far slower.", null]], ["Why was retrying a call after the server died safe in our test?", ["Retries are always safe, whatever the tool does", "Reading a log changes nothing", "The server remembered the call", "The client sent a key"], 1, "A tool with side effects needs an idempotency key first.", ["Not for a tool that orders.", null, "A new server remembers nothing.", "Not in this test."]], ["What is the A2A agent card for?", ["Proving who the agent really is, so it can be trusted at once", "Listing the agent’s past tasks", "Holding the agent’s secret key", "Telling clients the agent’s skills and where to reach it"], 3, "It is self-description, not proof.", ["Anyone can publish a card.", "Tasks are fetched with GetTask.", "Never put keys in it.", null]], ["Which check catches a message whose body was changed after sealing?", ["The nonce check, which spots it", "The time window", "The HMAC signature", "The ‘to’ field"], 2, "Any change breaks the signature.", ["The nonce is unchanged.", "It may still be fresh.", null, "It may still be for you."]], ["Why use hmac.compare_digest instead of == to compare signatures?", ["It takes the same time however much of the signature matches", "It is shorter to type and runs faster than the == operator does", "It makes the signature longer", "It checks the nonce too"], 0, "Timing can leak how much of a guess was right.", [null, "Not the reason.", "It only compares.", "Separate check."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const PS=[['start','The agent’s runtime starts the log server as a child process. They will talk through its standard input and output.',[],null],
+ ['disc','Request 1, server/discover, with _meta: protocol version 2026-07-28 and the client’s capabilities.',['→ server/discover'],'client'],
+ ['disc2','The server answers: versions [2026-07-28], capabilities {tools}, name “workshop”. No session is opened.',['→ server/discover','← versions, tools, name'],'server'],
+ ['list','Request 2, tools/list. The answer lists one tool, log, with a JSON Schema: drone and field, both required.',['→ server/discover','← versions, tools, name','→ tools/list','← log(drone, field)'],'server'],
+ ['call','The model chooses log for d2’s cycles. Request 3, tools/call, again with its own _meta.',['→ server/discover','← versions, tools, name','→ tools/list','← log(drone, field)','→ tools/call log d2 cycles'],'client'],
+ ['ans','The answer: content [text “271”], isError false. About 59 µs for the round trip.',['→ server/discover','← versions, tools, name','→ tools/list','← log(drone, field)','→ tools/call log d2 cycles','← 271'],'server'],
+ ['err','A bad drone, d9, comes back as a normal result with isError true and a message the model can read and fix.',['→ tools/call log d9 cycles','← isError: no such drone'],'server']];
+function drawP(st,i){i=Math.max(0,Math.min(i,PS.length-1));const s=PS[i];let h='';
+ const box=(x,lab,on)=>`<rect x="${x}" y="20" width="120" height="40" rx="8" style="fill:color-mix(in srgb,var(--${on?'acc':'bg2'}) ${on?25:100}%,transparent);stroke:var(--${on?'acc':'line2'})"/><text x="${x+60}" y="45" text-anchor="middle" style="font:13px var(--f-body);fill:var(--ink)">${lab}</text>`;
+ h+=box(20,'agent + client',s[3]==='client')+box(300,'log server',s[3]==='server');
+ h+=`<line x1="140" y1="40" x2="300" y2="40" style="stroke:var(--mute);stroke-dasharray:4 3"/><text x="220" y="34" text-anchor="middle" style="font:11px var(--f-mono);fill:var(--mute)">stdio</text>`;
+ s[2].forEach((t,j)=>{const right=t.startsWith('→');h+=`<text x="${right?150:290}" y="${90+j*28}" text-anchor="${right?'start':'end'}" style="font:12px var(--f-mono);fill:var(--${right?'ink':'ok'})">${t}</text>`});
+ return h}
+AM.stepper('psteps',{steps:PS.map(x=>[x[0],x[1],'']),draw:drawP});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);const enc=new TextEncoder();
+const KEYS={};let env=null,seen=new Set();
+async function key(name){if(!KEYS[name])KEYS[name]=await crypto.subtle.importKey('raw',crypto.getRandomValues(new Uint8Array(32)),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);return KEYS[name]}
+const canon=m=>JSON.stringify(Object.keys(m).sort().reduce((o,k)=>(o[k]=m[k],o),{}));
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function seal(){let body;try{body=JSON.parse($('mbody').value)}catch(e){$('mres').innerHTML='<div><span>Body</span><b>not valid JSON</b></div>';return}
+ const m={sender:'supervisor',to:'worker-1',body,nonce:hex(crypto.getRandomValues(new Uint8Array(12))),time:Math.floor(Date.now()/1000)-(+$('mage').value)};
+ m.sig=hex(await crypto.subtle.sign('HMAC',await key('supervisor'),enc.encode(canon(m))));env=m;show('Sealed. '+JSON.stringify(m).length+' bytes, ready to send.')}
+async function send(){if(!env){show('Seal a message first.');return}const m={...env};m.sender=$('msend').value;const sig=m.sig;delete m.sig;
+ let why='accepted';const known=['supervisor','worker-2'];
+ if(!known.includes(m.sender))why='refused: unknown sender';
+ else{const ok=await crypto.subtle.verify('HMAC',await key(m.sender),Uint8Array.from(sig.match(/../g).map(x=>parseInt(x,16))),enc.encode(canon(m)));
+  if(!ok)why='refused: bad signature';else if(m.to!=='worker-1')why='refused: not for me';else if(Math.abs(Date.now()/1000-m.time)>30)why='refused: too old';else if(seen.has(m.nonce))why='refused: replay';else seen.add(m.nonce)}
+ show('Worker 1’s inbox: '+why)}
+function tamper(){if(!env){show('Seal a message first.');return}env.body={...env.body,part:'propeller'};show('Changed the body after sealing: part is now propeller. Send it.')}
+function show(t){$('mres').innerHTML=`<div><span>Inbox</span><b>${t}</b></div>`}
+$('mage').oninput=()=>$('magev').textContent=$('mage').value;$('mseal').onclick=seal;$('msendb').onclick=send;$('mtamper').onclick=tamper;
+
+}
+</script>
+</body>
+</html>

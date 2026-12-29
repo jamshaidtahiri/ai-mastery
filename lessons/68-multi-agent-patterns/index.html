@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 68 · Agent teams · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="68-multi-agent-patterns" data-title="Lesson 68 · Agent teams">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-68-multi-agent-patterns.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-11">Stage 11 · Multi-agent systems and framework design</a></li><li aria-current="page">Lesson 68</li></ol>
+  <h1>Multi-agent patterns: supervisors and teams</h1>
+  <p class="lede">A supervisor that hands out parts of a job to workers can finish sooner, or only cost more. You will run the same jobs with one agent and with teams, thousands of times, and find which jobs a team helps with, what it costs, and how to find which agent went wrong.</p>
+  <p class="lmeta">Stage 11 · Lesson 68 · about 50 minutes · needs Lesson 67</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-68-multi-agent-patterns.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">10 sections</span></div><ol>
+<li data-secs="why patterns"><span class="rt-n">1</span><div><a href="#why">Compare</a><small>Sections 1–2 · one agent or a team, three team shapes</small><span class="rt-c"></span></div></li><li data-secs="split chain budget"><span class="rt-n">2</span><div><a href="#split">Measure</a><small>Sections 3–5 · a job that splits, one that does not, budgets</small><span class="rt-c"></span></div></li><li data-secs="recorder lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#recorder">Record and try it</a><small>Sections 6–10, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="68" data-stage="11" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 One or several</a></li><li><a href="#patterns">2 Team shapes</a></li><li><a href="#split">3 A job that splits</a></li><li><a href="#chain">4 A job that does not</a></li><li><a href="#budget">5 Words and budgets</a></li><li><a href="#recorder">6 Flight recorder</a></li><li><a href="#lab">7 Team lab</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#security">9 Security corner</a></li><li><a href="#meaning">10 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · One agent, or a team?</h2>
+
+  <p>Lesson 67 ran one job as one graph. Some jobs are big enough that people reach for several agents: a <b>supervisor</b> that splits the job and hands out the parts, and <b>workers</b> that each do one part in a conversation of their own. Frameworks make this a few lines of code, so the question is not whether you can, but when it helps.</p>
+  <p>Think of the six drones again. One mechanic can check them all, one after another, with a long notepad. Six mechanics can check one drone each at the same time and hand their notes to a foreman. That is quicker, but six people must each be told what to do, and the foreman must put six notes together. For a job where each bench needs the last bench’s result, six people only stand in a queue.</p>
+  <p>We measure both kinds of job with the same stand-in model and count three things: how often the whole job comes out right, how many words the models read in all, and how many steps happen one after another, which is how long you wait.</p>
+
+ </div>
+</section>
+<section class="band" id="patterns">
+ <div class="wrap">
+  <h2>2 · Three ways to make a team</h2>
+
+  <ul>
+   <li><b><a href="../../glossary/#supervisor-agent">Supervisor and workers</a>.</b> One agent, or plain code, splits the job, gives each worker one part with only the instructions it needs, and merges the answers. The workers never talk to each other.</li>
+   <li><b>A chain of <a href="../../glossary/#handoff">handoffs</a>.</b> Each agent does one stage and passes its result to the next, like benches in a workshop. Good when stages need different tools or permissions, not for speed.</li>
+   <li><b>Peers.</b> Agents of equal rank talk to each other, vote or argue a case. Lesson 69 measures voting and auctions.</li>
+  </ul>
+  <p>Our supervisor is plain code: it splits the job by drone and merges by position. A supervisor that is itself a model can split jobs it has never seen, but it adds its own slips. Start with code, and use a model only for the split that code cannot make.</p>
+  <div class="stepper" id="tsteps"><h3>Worked example: the fleet report, by one agent and by a team</h3><p>The same job twice. Press Play, or use Back and Next. Watch each conversation grow, and how long the work takes.</p><div class="stp"><svg class="fig2" viewBox="0 0 440 290" role="img" aria-label="Step-through of one agent against a supervisor with six workers on the fleet report"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band plane" id="split">
+ <div class="wrap">
+  <h2>3 · A job that splits: the fleet report</h2>
+
+  <p>The fleet report asks three things about each drone: battery cycles left, motor temperature and fault. That is 18 parts and 24 tool calls, and no part needs another’s answer. The stand-in model is Stage 10’s, with one change that we state as an assumption, not a fact about any model: its chance of a slip grows with its context, 0.03 plus 0.03 for every 1,000 words it carries. 2,000 runs each:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>who does it</th><th>whole job right</th><th>words read in all</th><th>model steps</th><th>steps in sequence</th></tr></thead><tbody>
+   <tr><td>one agent</td><td class="num">82.0%</td><td class="num">10,983</td><td class="num">23.9</td><td class="num">23.9</td></tr><tr><td>2 workers</td><td class="num">84.7%</td><td class="num">8,706</td><td class="num">26.1</td><td class="num">13.7</td></tr><tr><td>6 workers</td><td class="num">79.7%</td><td class="num">7,315</td><td class="num">30.6</td><td class="num">5.7</td></tr>
+  </tbody></table></div>
+  <ul>
+   <li><b>Time falls the most.</b> Six workers side by side finish in 5.7 steps in sequence against 23.9, because no worker waits for another.</li>
+   <li><b>Words fall too.</b> Every step, an agent reads its whole conversation again, so the words read grow like the square of its length. Six short conversations read 7,315 words against one long one’s 10,983.</li>
+   <li><b>Being right is mixed.</b> Two workers did best, 84.7% against 82.0%, because their contexts stayed short. Six workers did worse, 79.7%: every worker adds its own answer step, and each answer step is one more chance to stop too early.</li>
+  </ul>
+  <p>Without the growing slip chance, one agent and two workers came out almost level (87.2% and 87.9%), so the gain in being right comes only from the assumption. The gain in time does not depend on it.</p>
+
+ </div>
+</section>
+<section class="band" id="chain">
+ <div class="wrap">
+  <h2>4 · A job that does not split</h2>
+
+  <p>Now a job whose steps depend on each other: find the drone that has flown the most hours, read its model, and say how many parts that model has. That is 8 calls, and each needs the one before. A team can only pass it along, one worker for each stage:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>who does it</th><th>job right</th><th>words read in all</th><th>steps in sequence</th></tr></thead><tbody>
+   <tr><td>one agent</td><td class="num">93.8%</td><td class="num">2,133</td><td class="num">9.1</td></tr><tr><td>3 workers</td><td class="num">92.8%</td><td class="num">2,677</td><td class="num">11.8</td></tr>
+  </tbody></table></div>
+  <p>The team was slower (11.8 steps against 9.1), read 26% more words and was right slightly less often. Nothing could run side by side, every worker paid for its own instructions and its own answer step, and a wrong drone from the first worker made the other two wrong as well.</p>
+  <p>This is the rule of thumb the numbers support: split work that divides into independent parts, and keep step-by-step work with one agent. Cemri and others studied traces of multi-agent systems built with seven popular frameworks and grouped 14 kinds of failure into three: how the system was designed, agents not understanding each other, and nobody checking the result (<a href="https://arxiv.org/abs/2503.13657">arXiv 2503.13657</a>). A chain adds handovers, and every handover is a place to misunderstand.</p>
+
+ </div>
+</section>
+<section class="band plane" id="budget">
+ <div class="wrap">
+  <h2>5 · Who pays for the instructions?</h2>
+
+  <p>Every worker starts with the instructions and the tool list. Ours were 180 words. Real agents often carry far more: long rules, many tools, examples. The same fleet report with longer instructions, 500 runs each, words read in all:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>instruction words</th><th>one agent</th><th>2 workers</th><th>6 workers</th></tr></thead><tbody>
+   <tr><td class="num">180</td><td class="num">10,907</td><td class="num">8,681</td><td class="num">7,300</td></tr><tr><td class="num">600</td><td class="num">20,581</td><td class="num">20,122</td><td class="num">20,702</td></tr><tr><td class="num">1,500</td><td class="num">40,840</td><td class="num">44,688</td><td class="num">50,122</td></tr>
+  </tbody></table></div>
+  <p>With short instructions the team saves words; with 1,500 words of instructions six workers read 23% more than one agent. So give each worker only the instructions and tools for its part. That is also safer, as Lesson 71 shows.</p>
+  <p>A budget makes the cost concrete. Allow 8,000 words for the whole fleet report and one agent never finishes inside it; six workers finish right in 76.4% of runs. Allow 10,000 and two workers manage 81.5%, still none for one agent. The step-by-step job fits in 6,000 words either way.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="recorder">
+ <div class="wrap">
+  <h2>6 · A flight recorder for agents</h2>
+
+  <p>When a team gets a job wrong, which agent went wrong? With one agent, Lesson 66’s trace answers that. With several, the messages between them matter as much as each one’s steps. So record everything, as an aircraft’s <a href="../../glossary/#flight-recorder">flight recorder</a> does: every call to every model, with who made it, what it was shown and what it said, one JSON line each.</p>
+  <p>We recorded 200 fleet reports that the six-worker team got wrong, about 4.0 kB each. Then we replayed each one with no model at all: the recorder played back what each worker had said, and the tools ran again. All 200 replays came out exactly as the original, step for step. In 183 of them one worker had gone wrong, and in 17 two. Most often a worker had answered before it finished.</p>
+  <p>Replay matters because a real model with sampling will not make the same mistake twice on demand. With the recording you can rerun a failure as often as you like, change one thing, such as a clearer error message, and see whether that run would have been saved.</p>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>7 · Try it: split the fleet report</h2>
+
+  <p>A smaller copy of the notebook’s stand-in in your browser, so its numbers come close to the tables without matching them. Choose the team size, how much a long context hurts, and how long the instructions are, then run 1,000 fleet reports.</p>
+  <div class="ctl"><label for="tw">Workers</label><select id="tw"><option value="1">1 (one agent)</option><option value="2" selected>2</option><option value="3">3</option><option value="6">6</option></select>
+   <label for="tg">Extra slips per 1,000 words</label><input type="range" id="tg" min="0" max="0.1" step="0.01" value="0.03"><b id="tgv" class="num">0.03</b>
+   <label for="tp">Instruction words</label><input type="range" id="tp" min="100" max="2000" step="100" value="200"><b id="tpv" class="num">200</b>
+   <button id="tgo" class="pri">Run 1,000 reports</button></div>
+  <div class="res" id="tres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Set the extra slips to 0. Does a team still help, and with what?</li>
+   <li>With 2,000 instruction words, which team size reads the fewest words?</li>
+   <li>Raise the extra slips to 0.10. Which team size is now right most often?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: side by side on one small machine</h2>
+
+  <ul>
+   <li><b>Side by side needs cores.</b> Six workers only finish faster if their model calls run at the same time. We ran six calls of fixed arithmetic, 0.066 s each, on this 4-core Intel Xeon 2.10 GHz: 0.42 s one after another, 0.21 s two at a time, 0.14 s four at a time and 0.12 s six at a time. Past the number of cores, more workers gained almost nothing.</li>
+   <li><b>One model, many conversations.</b> Six workers do not need six copies of a model. One model server holding several conversations at once saves memory, which a small board has least of. Lesson 35’s cache is kept per conversation, so each worker still costs its own cache.</li>
+   <li><b>We did not measure a real model here.</b> A real model is held back by how fast memory feeds the cores, so side by side may gain less than our arithmetic did. Measure on your own board before you plan a team around it.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>9 · Security corner: every handover is a door</h2>
+
+  <ul>
+   <li><b>Least privilege for each worker.</b> A worker that only reads logs gets only the log tool. Then a planted sentence in one drone’s log can make that worker say something wrong, but not order parts or change settings.</li>
+   <li><b>A worker’s answer is data, not an order.</b> The supervisor merges answers into fixed places. It never runs a worker’s text as an instruction, because that text may carry words from a log or a web page.</li>
+   <li><b>One agent’s mistake spreads.</b> In the chain, a wrong drone from the first worker made the next two wrong. Check each handover against what it should look like: a drone name must be one of d1 to d6, a part count a small whole number.</li>
+   <li><b>The recording is sensitive.</b> It holds every reading and every message. Keep it like the logs, inside the air gap, with only the people who investigate failures able to read it.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>10 · Where teams of agents are used</h2>
+
+  <ul>
+   <li><b>Research over many sources.</b> A supervisor sends workers to read different sources at the same time and merges their notes: independent parts, so a team helps.</li>
+   <li><b>A survey of many fields.</b> Each drone in a group surveys its own field and reports to a ground station: the same shape as the fleet report.</li>
+   <li><b>Writing code.</b> Changing one function, then its tests, then its callers is a chain. Most of it is best done by one agent that keeps the whole change in view.</li>
+  </ul>
+  <p>Before you build a team, ask whether the parts are independent and whether you need the answer sooner. If both answers are no, one agent will do.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build the team: jobs made of parts, a code supervisor with workers, a chain of handoffs, and a flight recorder that replays a failure without the model.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-68-multi-agent-patterns.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-68-multi-agent-patterns.ipynb">Open in Colab</a></p>
+  <p class="small">Sections 1 to 5 run in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. Section 6 needs several processes, so run it on Colab or your own computer. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-68-multi-agent-patterns.ipynb"><code>lesson-68-multi-agent-patterns.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-68-multi-agent-patterns.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-68-multi-agent-patterns.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Here the supervisor decided who does what. Lesson 69 lets agents decide among themselves: by bidding for tasks, by auction and by vote, and measures when that goes wrong. See where this lesson leads on the <a href="../../concept-map/#multiagent">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Infante, <i>AI Agents and Applications</i> (Manning, 2026), chapter 12, Multi-agent systems; Poole and Mackworth, <i>Artificial Intelligence: Foundations of Computational Agents</i>, chapter 14, Multiagent Systems; then Cemri and others, <a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a>, sections 1 and 3.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#supervisor-agent">supervisor</a> · <a href="../../glossary/#handoff">handoff</a> · <a href="../../glossary/#flight-recorder">flight recorder</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 68 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../67-state-graphs/"><small>Before this</small><b>Lesson 67 · State graphs, checkpoints and human approval</b><span>Survive a crash.</span></a>
+   <a href="../69-coordination/"><small>Next lesson</small><b>Lesson 69 · Coordination and negotiation</b><span>Who does which part, and for what.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 11, Lesson 68</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-68-multi-agent-patterns.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["What does a supervisor do in a team of agents?", ["It runs every tool itself, one call at a time, for each worker", "It checks each worker’s spelling", "It splits the job, hands out parts and merges the answers", "It trains the workers on each other’s answers"], 2, "The workers each do one part in their own conversation.", ["Then it would be one agent.", "Merging is about answers, not spelling.", null, "Nothing is trained here."]], ["Our supervisor was plain code. When is a model needed for that job?", ["Never: a model is always worse at splitting work than code is", "When the split cannot be written in code ahead of time", "Whenever there are more than two workers", "Only when the workers use different models"], 1, "Code first; a model only for the split code cannot make.", ["A model can split jobs it has never seen.", null, "The count of workers does not matter.", "Unrelated."]]], "q2": [["Why did six short conversations read fewer words than one long one?", ["Each step re-reads the whole conversation, so words grow like the square of its length", "Workers skip the instructions altogether", "Six workers make fewer mistakes", "The tools send workers shorter results than one agent gets, so far less text comes back each step"], 0, "Short conversations are cheap to re-read.", [null, "Each worker reads them.", "Six workers were right less often.", "The results were the same."]], ["With 1,500 words of instructions, what happened to the team of six?", ["It read the fewest words of the three ways", "Its answers came out right more often", "It could no longer finish the job", "It read the most words of the three"], 3, "Every worker pays for the instructions again.", ["That was with 180 words.", "Instructions did not change the slips.", "It finished as before.", null]]], "final": [["Which job gains most from a team of workers working side by side?", ["One whose steps each need the result of the step before them", "One that splits into independent parts", "Any job, as long as there are at least six workers", "A job of a single tool call"], 1, "No worker waits for another.", ["That is a chain: nothing runs side by side.", null, "Six workers did worse than two here.", "Nothing to split."]], ["For the fleet report, what fell most when six workers did it?", ["The steps in sequence, from 24 to under 6", "The share of jobs done right, which rose by ten points", "The number of tool calls", "The instruction words"], 0, "Time is the dependable gain of a team.", [null, "It fell slightly.", "The calls stayed 24; steps rose.", "Each worker needs them."]], ["Why did six workers get the fleet report right less often than two?", ["Their contexts were the longest of all three ways of doing the job", "Six workers ran out of words", "The supervisor merged their answers in the wrong order", "Every worker adds an answer step, one more chance to stop early"], 3, "More agents, more places to slip.", ["They were the shortest.", "There was no budget in that table.", "The merge is by position.", null]], ["In the step-by-step job, the team of three was…", ["faster, but read more words than the single agent did", "faster and cheaper", "slower and read more words", "unable to finish"], 2, "11.8 steps against 9.1, and about a quarter more words.", ["Nothing could run side by side.", "Neither.", null, "It finished 92.8% right."]], ["The gain in being right for two workers depended on what?", ["Nothing: it holds for every model, with or without the assumption", "The tools being faster for workers", "The workers using a different model", "Our stated assumption that long contexts cause slips"], 3, "Without it the two came out level; the gain in time does not depend on it.", ["It vanished without the assumption.", "The tools are the same.", "Same stand-in.", null]], ["What does a flight recorder for agents keep?", ["Only each agent’s final answer, with the time that it arrived", "The model’s weights", "Every model call: who, what it was shown and what it said", "The supervisor’s code"], 2, "Enough to replay a run with no model.", ["Not enough to find who went wrong.", "Not needed to replay.", null, "That is in the repository."]], ["Why replay a failed run from the recording instead of running it again?", ["A real model may not make the same mistake twice on demand", "Replay is the only way to run the tools", "Replay makes the answers come out right, so the failure goes away", "Recording changes the model"], 0, "The recording makes a failure repeatable.", [null, "Tools run either way.", "It replays the same mistake.", "It only watches."]], ["On a 4-core machine, what did running six calls side by side give?", ["Exactly six times faster than running them one after another", "About 3.5 times faster, little gain past four at a time", "No gain at all, because Python runs only one thing", "Slower than one after another"], 1, "Side by side needs cores.", ["There are only four cores.", null, "Separate processes ran at once.", "It was faster."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const TS=[['one','One agent starts the fleet report: instructions and 18 questions, about 300 words.',1,[300],1],
+ ['one2','It works through d1 to d6, 24 calls. Each step it re-reads its whole conversation, so the words read keep growing.',1,[300,650],12],
+ ['one3','After 25 steps it answers all 18 parts at once: about 11,000 words read in all, 25 steps of waiting.',1,[300,650,1000],25],
+ ['sup','Now a supervisor (plain code) splits the job by drone: six workers, each told only about its own drone.',6,[0],0],
+ ['work','Each worker starts with the instructions and three questions, about 250 words, and they all run at the same time.',6,[250],1],
+ ['work2','Each worker makes 4 calls and answers: 5 steps. Its conversation stays short.',6,[250,330],5],
+ ['merge','The supervisor puts the six answers in order. About 7,000 words read in all, and 5 steps of waiting.',6,[250,330],5],
+ ['catch','The catch: six answer steps instead of one, and six copies of the instructions. Long instructions or a chain of steps undo the gain.',6,[250,330],5]];
+function drawT(st,i){i=Math.max(0,Math.min(i,TS.length-1));const s=TS[i];let h='';
+ h+=`<text x="20" y="22" style="font:600 12px var(--f-mono);fill:var(--mute)">${s[2]===1?'ONE AGENT':'SUPERVISOR AND SIX WORKERS'}</text>`;
+ if(s[2]===1){const w=s[3][s[3].length-1];h+=`<rect x="20" y="40" width="${Math.min(400,w/2.6)}" height="40" rx="6" style="fill:color-mix(in srgb,var(--acc) 25%,transparent);stroke:var(--acc)"/>`;
+  h+=`<text x="26" y="65" style="font:12px var(--f-mono);fill:var(--ink)">context ${w} words</text>`}
+ else{h+=`<rect x="170" y="36" width="100" height="26" rx="6" style="fill:var(--bg2);stroke:var(--line2)"/><text x="220" y="54" text-anchor="middle" style="font:12px var(--f-body);fill:var(--ink)">supervisor</text>`;
+  for(let k=0;k<6;k++){const x=20+k*70,w=s[3][s[3].length-1];h+=`<line x1="220" y1="62" x2="${x+30}" y2="92" style="stroke:var(--mute)"/>`;
+   if(w)h+=`<rect x="${x}" y="92" width="60" height="${Math.max(18,w/6)}" rx="5" style="fill:color-mix(in srgb,var(--hot) 22%,transparent);stroke:var(--hot)"/><text x="${x+30}" y="${108}" text-anchor="middle" style="font:11px var(--f-mono);fill:var(--ink)">d${k+1}</text>`}}
+ h+=`<text x="20" y="200" style="font:600 12px var(--f-mono);fill:var(--mute)">STEPS OF WAITING</text>`;
+ h+=`<rect x="20" y="210" width="${s[4]*15}" height="16" rx="4" style="fill:var(--acc)"/><text x="${28+s[4]*15}" y="223" style="font:12px var(--f-mono);fill:var(--ink)">${s[4]}</text>`;
+ return h}
+AM.stepper('tsteps',{steps:TS.map(x=>[x[0],x[1],'']),draw:drawT});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const CALLS=[2,1,1];
+function agent(parts,pw,g,R){let ctx=pw+12*parts,read=0,steps=0,ok=true,err=false;
+ const need=[];for(let i=0;i<parts;i++)need.push(CALLS[i%3]);const todo=need.reduce((a,b)=>a+b,0)+1;let done=0;
+ while(done<todo&&steps<4*todo+4){steps++;read+=ctx;const p=err?0.1:0.03+g*ctx/1000;
+  if(R()<p){const r=R();if(r<0.15||(done===todo-1&&r<0.3)){ctx+=4;return{ok:false,read,steps}}err=true;ctx+=22;continue}
+  err=false;ctx+=done===todo-1?6*parts:18;done++}
+ return{ok:done===todo,read,steps}}
+function go(){const W=+$('tw').value,g=+$('tg').value,pw=+$('tp').value;$('tgv').textContent=g.toFixed(2);$('tpv').textContent=pw;
+ const N=1000,R=Math.random;let ok=0,read=0,time=0;
+ for(let n=0;n<N;n++){const per=18/W;let all=true,rd=0,tm=0;
+  for(let w=0;w<W;w++){const r=agent(per,pw,g,R);all=all&&r.ok;rd+=r.read;tm=Math.max(tm,r.steps)}
+  if(W>1)rd+=pw+12*18+30;ok+=all;read+=rd;time+=tm}
+ $('tres').innerHTML=`<div><span>Whole report right</span><b class="num">${(100*ok/N).toFixed(1)}%</b></div><div><span>Words read in all</span><b class="num">${Math.round(read/N).toLocaleString()}</b></div><div><span>Steps of waiting</span><b class="num">${(time/N).toFixed(1)}</b></div>`}
+['tw','tg','tp'].forEach(i=>$(i).oninput=go);$('tgo').onclick=go;go();
+
+}
+</script>
+</body>
+</html>

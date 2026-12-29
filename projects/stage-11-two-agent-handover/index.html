@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 11 project · A two-agent handover · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="stage-11-two-agent-handover" data-title="Stage 11 project · A two-agent handover">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-11-two-agent-handover.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-11">Stage 11 · Multi-agent systems and framework design</a></li><li aria-current="page">Stage 11 project</li></ol>
+  <h1>Two agents that hand over work and survive a restart</h1>
+  <p class="lede">Stage 11 in one notebook: a supervisor and a parts worker with separate tools, signed handovers in a queue, journals and idempotency keys, crashed hundreds of times and attacked with a replay and a forgery.</p>
+  <p class="lmeta">Stage 11 project · about 120 minutes · after Stage 11 · optional, no marks</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#brief">Start the project</a><a class="am-btn" id="am-restart" hidden href="#brief">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-11-two-agent-handover.ipynb">notebook</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">4 sections</span></div><ol>
+<li data-secs="brief"><span class="rt-n">1</span><div><a href="#brief">The brief</a><small>What you build and what it reuses</small><span class="rt-c"></span></div></li><li data-secs="steps code"><span class="rt-n">2</span><div><a href="#steps">Build it</a><small>Six steps, in the notebook</small><span class="rt-c"></span></div></li><li data-secs="done further"><span class="rt-n">3</span><div><a href="#done">Check it</a><small>Done when, and the reference result</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#brief">1 The brief</a></li><li><a href="#steps">2 The steps</a></li><li><a href="#done">3 Done when</a></li><li><a href="#further">4 Take it further</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="brief">
+ <div class="wrap">
+  <h2>1 · What you will build</h2>
+
+  <p>Two agents that do the nightly check together, built from Stage 11. A <b>supervisor</b> reads each drone’s log and decides whether it needs a part; it may not order anything. A <b>parts worker</b> places the orders; it may not read logs. The supervisor <a href="../../lessons/68-multi-agent-patterns/">hands over</a> each order as a <a href="../../lessons/70-agent-protocols/">signed message</a> in a queue, and each agent keeps a <a href="../../lessons/67-state-graphs/">journal</a>, so either can be stopped at any moment and started again.</p>
+  <p>Then you break it on purpose: crashes at random moments, hundreds of nights, with and without each part, and an attacker who replays an old order and changes another. The question to answer at the end: <i>does any part get ordered twice, does any forged order get through, and what does each part I added buy?</i></p>
+  <ul>
+   <li><b>Time:</b> an hour or two. Optional, with no marks.</li>
+   <li><b>Uses:</b> journals and idempotency keys (Lessons 67 and 72), a supervisor and a worker (Lesson 68), signed messages with nonces (Lesson 70), specs with least privilege (Lesson 71).</li>
+   <li><b>Runs:</b> in your browser, in Colab or offline. Plain Python; the files live in a temporary folder.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="steps">
+ <div class="wrap">
+  <h2>2 · The steps</h2>
+
+  <ol>
+   <li><b>Two specs:</b> the supervisor may read logs and hand over; the worker may only order.</li>
+   <li><b>Seal and check:</b> sign each handover with an HMAC and a nonce; refuse unknown senders, changed messages and replays.</li>
+   <li><b>Handle an order once:</b> the worker checks the envelope, then orders with an idempotency key.</li>
+   <li><b>Restart until done:</b> when a crash stops the night, start both agents again from their journals.</li>
+   <li><b>Measure four ways:</b> 200 nights each with and without the keys and the journals.</li>
+   <li><b>Attack the handover:</b> replay an old order and change another; both must be refused.</li>
+  </ol>
+  <p>The queue, the two agents’ loops and the crash maker are given. Each step fills in one part they call.</p>
+
+ </div>
+</section>
+<section class="band plane" id="done">
+ <div class="wrap">
+  <h2>3 · You are done when</h2>
+
+  <ul>
+   <li>With every part in place, no part is ordered twice in 200 nights with crashes, and you can say what the keys and the journals each bought.</li>
+   <li>A replayed and a changed handover are both refused, and the supplier’s list of orders is unchanged.</li>
+   <li>Neither agent can use the other’s tool, and you can show the line of code that stops it.</li>
+  </ul>
+  <h3>What the reference solution got</h3>
+  <p>With all four parts, 200 nights at a crash chance of 0.05 a node: no part ordered twice, 1.42 restarts a night. Without the idempotency key, 6.0% of nights ordered a part twice (0.065 duplicates a night). Without the journals, no duplicates but 5.1 restarts a night, because every crash started both agents from the beginning. Without either, 63% of nights had a duplicate, 4.98 a night. The replayed envelope was refused as a replay and the changed one for its signature, so the supplier kept its two orders: d2's motor and d4's propeller.</p>
+
+ </div>
+</section>
+<section class="band" id="further">
+ <div class="wrap">
+  <h2>4 · Take it further</h2>
+
+  <ul>
+   <li>Run the two agents as separate processes on Colab or your own computer and kill them with <code>kill -9</code>, as <a href="../../lessons/72-agent-runtime/">Lesson 72</a> did. Does anything change?</li>
+   <li>Add an approval before the worker orders: the worker stops with the task waiting, and a person’s answer, recorded in its journal with who gave it, lets it continue after a restart.</li>
+   <li>Give each agent its own key and make the worker refuse an order unless the supervisor’s spec, signed too, says the supervisor may hand over orders (<a href="../../lessons/71-agent-factories/">Lesson 71</a>).</li>
+  </ul>
+
+ </div>
+</section>
+
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Six steps from two bare agents to a pair that survives crashes and refuses forged orders. Each has a check that says what went wrong, and a folded answer.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=project-stage-11-two-agent-handover.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-11-two-agent-handover.ipynb">Open in Colab</a></p>
+  <p class="small">Runs in your browser with nothing installed; the first start downloads Python, so give it a minute. Plain Python; files go to a temporary folder. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/project-stage-11-two-agent-handover.ipynb"><code>project-stage-11-two-agent-handover.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install numpy jupyterlab
+jupyter lab project-stage-11-two-agent-handover.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download numpy jupyterlab -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels numpy jupyterlab
+jupyter lab project-stage-11-two-agent-handover.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>On to Stage 12: running all of this on small boards, offline and air-gapped, with hardening, signed models and audits. See where this project leads on the <a href="../../concept-map/#runtime">concept map</a>.</p>
+  <p class="small"><b>Uses:</b> <a href="../../lessons/67-state-graphs/">Lesson 67</a>, <a href="../../lessons/70-agent-protocols/">Lesson 70</a>, <a href="../../lessons/71-agent-factories/">Lesson 71</a> and <a href="../../lessons/72-agent-runtime/">Lesson 72</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this project:</b> <a href="../../glossary/#least-privilege">least privilege</a> · <a href="../../glossary/#hmac">HMAC</a> · <a href="../../glossary/#nonce">nonce</a> · <a href="../../glossary/#idempotency-key">idempotency key</a> · <a href="../../glossary/#event-journal">journal</a> · <a href="../../glossary/#supervisor-agent">supervisor</a></p>
+  <div class="am-pager">
+   <a href="../../lessons/72-agent-runtime/"><small>Before this</small><b>Lesson 72 · Your own agent runtime</b><span>The last lesson of Stage 11.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 73 · Edge and secure deployment</b><span>Stage 12 starts here.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 11, project</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=project-stage-11-two-agent-handover.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"final": []});
+AM.review(document.getElementById("am-review"));
+</script>
+</body>
+</html>

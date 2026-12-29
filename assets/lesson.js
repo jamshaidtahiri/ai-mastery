@@ -75,7 +75,9 @@
     if (lastStage.length) chosen.push(any(lastStage));
     if (back.length) chosen.push(any(back));
     for (const n of earlier.slice().reverse()) { if (chosen.length >= 3) break; if (!chosen.includes(n)) chosen.push(n); }
-    box.closest('section').querySelector('.rv-n').textContent = chosen.length;
+    const rn = box.closest('section').querySelector('.rv-n'); rn.textContent = chosen.length;
+    const rw = rn.nextSibling;   // the text after the count: "questions from earlier lessons", singular for one
+    if (rw && rw.nodeType === 3) rw.textContent = rw.textContent.replace(/^ questions?\b/, chosen.length === 1 ? ' question' : ' questions');
     render(box, chosen.map(pickQ), 'review');
   };
 

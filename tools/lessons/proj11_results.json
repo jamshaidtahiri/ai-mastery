@@ -1,0 +1,4 @@
+{
+ "text": "With all four parts, 200 nights at a crash chance of 0.05 a node: no part ordered twice, 1.42 restarts a night. Without the idempotency key, 6.0% of nights ordered a part twice (0.065 duplicates a night). Without the journals, no duplicates but 5.1 restarts a night, because every crash started both agents from the beginning. Without either, 63% of nights had a duplicate, 4.98 a night. The replayed envelope was refused as a replay and the changed one for its signature, so the supplier kept its two orders: d2's motor and d4's propeller.",
+ "note": "Intel Xeon 2.10 GHz, plain Python. 200 nights each at a crash chance of 0.05 a node: all parts 0 duplicates, 1.42 restarts; no keys 0.065 duplicates a night, 6.0% of nights; no journals 0 duplicates, 5.1 restarts; neither 4.98 duplicates, 63%. Replay and forgery both refused; 2 orders kept."
+}
