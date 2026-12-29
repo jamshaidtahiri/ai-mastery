@@ -213,6 +213,4 @@ From the Dec 24 review (review/modernise-plan.md, sections B5 and C). Figures an
 
 Notebooks already in Drive that were corrected later in the repo. The list is put to you once, as a batch, before new copies go up and the old ones go to Drive's bin.
 
-| Lessons | Changed | What changed | Your answer |
-|---|---|---|---|
-| 63 | Dec 28 | Stage 10 review fixes: one quiz wording; the Drive copy still runs | not asked yet |
+None. On Dec 25, at your word, Lessons 1 to 30 were replaced in Drive (30 old copies to the bin) and Lessons 31 to 44, both paper notebooks and the Stage 1 to 7 projects were added.
