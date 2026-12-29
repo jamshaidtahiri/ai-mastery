@@ -23,7 +23,7 @@ R = json.load(open(os.path.join(HERE, "l70_results.json")))
 AT = R["attacks"]; SC = R["sign_cost"]; ER = R["errors"]
 SPEC = "https://modelcontextprotocol.io/specification/2026-07-28"
 A2A = "https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients"
-REQ = '{"jsonrpc": "2.0", "id": 3, "method": "tools/call",\n "params": {"name": "log", "arguments": {"drone": "d2", "field": "cycles"},\n  "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28",\n            "io.modelcontextprotocol/clientCapabilities": {}}}}'
+REQ = '{"jsonrpc": "2.0", "id": 3, "method": "tools/call",\n "params": {"name": "log", "arguments": {"drone": "d2", "field": "cycles"},\n  "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28",\n            "io.modelcontextprotocol/clientCapabilities": {},\n            "io.modelcontextprotocol/clientInfo": {"name": "course-client", "version": "1.0.0"}}}}'
 ANS = '{"jsonrpc": "2.0", "id": 3, "result": {"resultType": "complete",\n "content": [{"type": "text", "text": "271"}], "isError": false}}'
 
 S = []
@@ -52,7 +52,7 @@ S.append(dict(id="server", toc="Our server", h2="Build it: a small MCP server, a
   <p>We wrote a small server and client to those messages, about 60 lines in all, with one tool: read a drone’s log. It is our own code, not the official software kits, and we did not run it through a conformance test. It shows the moving parts:</p>
   <ul>
    <li><b>Cost of a call.</b> {R["stdio_call_us"]["median"]} µs over stdio, median of 2,000 calls (99 in 100 under {R["stdio_call_us"]["p99"]:.0f} µs), against {R["inprocess_call_us"]} µs for the same lookup inside one program. Starting the server and asking <code>server/discover</code> took {R["start_ms"]} ms. Next to a model step these are nothing.</li>
-   <li><b>Size.</b> The request above is {R["call_bytes"][0]} bytes and its answer {R["call_bytes"][1]}; the <code>_meta</code> repeated in every request is most of it.</li>
+   <li><b>Size.</b> The request above is {R["call_bytes"][0]} bytes and its answer {R["call_bytes"][1]}, counted as sent: one line of JSON with Python’s default spacing (a space after each comma and colon, none of the line breaks shown above) and the newline that ends it. The <code>_meta</code> repeated in every request is more than half of the request.</li>
    <li><b>A server that dies.</b> We killed the server every 40 calls. The client noticed the closed pipe, started a new server and sent the call again: {R["kill"]["right"]} of {R["kill"]["calls"]} calls came back right after {R["kill"]["restarts"]} restarts. Retrying is safe here because reading a log changes nothing; a tool that orders a part needs Lesson 67’s idempotency key first.</li>
   </ul>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>what the client sent</th><th>error code</th><th>message</th></tr></thead><tbody>
@@ -84,7 +84,7 @@ S.append(dict(id="signed", toc="Signed messages", h2="Your own messages: signed,
   <div class="scroll-x"><table class="wtab"><thead><tr><th>message</th><th>accepted</th><th>why</th></tr></thead><tbody>
    {"".join(arow(k) for k in AT)}
   </tbody></table></div>
-  <p>Every honest message got through and none of the 7,000 attacks did. Sealing a message took {SC["seal_us"]} µs and checking it {SC["check_us"]} µs; the envelope grew a {SC["bytes_plain"]}-byte message to {SC["bytes_signed"]} bytes. This is the “known voters” fix that Lesson 69 asked for.</p>
+  <p>Every honest message got through and none of the 7,000 attack messages did, 1,000 of each of the seven kinds above. That covers the kinds we tried; it says nothing about a stolen key, a flaw in the code or an attack we did not think of. Sealing a message took {SC["seal_us"]} µs and checking it {SC["check_us"]} µs; the envelope grew a {SC["bytes_plain"]}-byte message to {SC["bytes_signed"]} bytes. This is the “known voters” fix that Lesson 69 asked for.</p>
   {quizbox("q2")}
 '''))
 
@@ -105,7 +105,7 @@ S.append(dict(id="lab", toc="Envelope lab", h2="Try it: attack a signed message"
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: what the messages cost", body=f'''
   <ul>
    <li><b>stdio is nearly free.</b> {R["stdio_call_us"]["median"]} µs a call on this Intel Xeon 2.10 GHz. Run tool servers on the same board as the agent and the protocol adds nothing you will notice.</li>
-   <li><b>Radio is not.</b> Between drone and ground station, bytes cost time. By our sums (not measured), the {R["call_bytes"][0]}-byte request takes about {R["call_bytes"][0] * 8 / 57600 * 1000:.0f} ms at 57,600 bits a second, a common telemetry radio rate; the repeated <code>_meta</code> is most of it. Over such a link, send short messages of your own and translate to MCP on the ground.</li>
+   <li><b>Radio is not.</b> Between drone and ground station, bytes cost time. By our sums (not measured), the {R["call_bytes"][0]}-byte request takes about {R["call_bytes"][0] * 10 / 57600 * 1000:.0f} ms at 57,600 bits a second, a common telemetry radio rate, counting the start and stop bit that a serial link adds to every byte ({R["call_bytes"][0] * 8 / 57600 * 1000:.0f} ms for the bare 8 bits a byte), and before any radio framing or retries; the repeated <code>_meta</code> is most of it. Over such a link, send short messages of your own and translate to MCP on the ground.</li>
    <li><b>Signing is cheap.</b> {SC["seal_us"]} µs to seal and {SC["check_us"]} µs to check here; HMAC needs only Python’s standard library, so it runs on any board that runs Python.</li>
    <li><b>No network needed.</b> stdio needs no ports and no network stack at all, which suits an air-gapped machine.</li>
   </ul>

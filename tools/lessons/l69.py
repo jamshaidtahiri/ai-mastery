@@ -57,7 +57,8 @@ S.append(dict(id="auction", toc="Auctions", h2="Auctions: does lying about your 
   </tbody></table></div>
   <ul>
    <li><b>First price rewards lying.</b> Bidding the truth earns nothing; a 12% markup earned the most. So every bidder shades, each by its own guess, and then the cheapest drone no longer always wins: with six drones each shading by a private 0 to 15%, the cheapest won only {pc(EF["first"]["cheapest_won"])} of rounds.</li>
-   <li><b>Second price rewards the truth.</b> In a <a href="{G}vickrey-auction">Vickrey auction</a> (Vickrey, 1961) the lowest bid wins but is paid the second-lowest bid. Your bid only decides whether you win, never what you are paid, so the truth is your best bid: profit fell whether our drone bid 5% under or any amount over.</li>
+   <li><b>Second price rewards the truth.</b> In a <a href="{G}vickrey-auction">Vickrey auction</a> (Vickrey, 1961) the lowest bid wins but is paid the second-lowest bid. Your bid only decides whether you win, never what you are paid. What we measured: profit was highest at the true cost and fell at every bid we tried, 5% under and 2, 5, 8, 12 and 20% over. What the theorem adds (Vickrey, 1961): with one item and private costs, no bid above or below the truth can ever earn more. That is a proof, not something a simulation can show.</li>
+   <li><b>Real auctions are often not truthful.</b> Search ads sell several ad slots at once with a <i>generalised</i> second price. It looks like Vickrey’s rule, but the truth is not an equilibrium of it (Edelman, Ostrovsky and Schwarz, 2007), so bidders there still shade.</li>
   </ul>
   <p>The lesson for agent design: choose rules under which an agent’s best move is to report honestly. Then you do not have to trust each agent, a model or a person, to be honest.</p>
 '''))
@@ -69,7 +70,7 @@ S.append(dict(id="vote", toc="Voting", h2="Voting: many answers, one decision", 
   <div class="scroll-x"><table class="wtab"><thead><tr><th>voters</th><th>separate mistakes (rho 0)</th><th>rho 0.3</th><th>rho 0.6</th></tr></thead><tbody>
    {"".join(vrow(k) for k in ("1", "3", "9", "31"))}
   </tbody></table></div>
-  <p>With separate mistakes, 9 voters were right {pc(VO["0.0"]["9"])} of the time. With a little shared mistake the gain slowed to a crawl: 31 voters reached only {pc(VO["0.3"]["31"])}. With rho 0.6, more voters did nothing: 31 voters were no better than one, because they mostly copied the same answer. Voting buys accuracy only from <b>independent</b> voters, so use different models, different prompts or different sources, not the same agent asked again and again.</p>
+  <p>With separate mistakes, 9 voters were right {pc(VO["0.0"]["9"])} of the time. With a little shared mistake the gain slowed to a crawl: 31 voters reached only {pc(VO["0.3"]["31"])}. With rho 0.6, three voters helped a little ({pc(VO["0.6"]["3"])}) and more voters then made it slightly worse: {pc(VO["0.6"]["9"])} with 9 and {pc(VO["0.6"]["31"])} with 31, no better than one, because they mostly copied the same answer. (One voter with separate mistakes shows {pc(VO["0.0"]["1"])} where we set 70%: that is sampling noise. With 20,000 trials the margin is about ±0.6 points, and twenty other random seeds gave 69.1% to 70.9%.) Voting buys accuracy only from <b>independent</b> voters, so use different models, different prompts or different sources, not the same agent asked again and again.</p>
 '''))
 
 def syrow(k):
@@ -101,7 +102,7 @@ S.append(dict(id="lab", toc="Voting lab", h2="Try it: how many voters is enough?
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: arithmetic is cheap, radio is not", body=f'''
   <ul>
    <li><b>The best assignment is quick.</b> SciPy’s <code>linear_sum_assignment</code> found it on this Intel Xeon 2.10 GHz in {TI["50"]["hungarian_ms"]} ms for 50 drones, {TI["200"]["hungarian_ms"]:.1f} ms for 200 and {TI["1000"]["hungarian_ms"]:.0f} ms for 1,000. Trying every way, as we did for six ({TI["brute6_ms"]} ms), stops being possible around ten.</li>
-   <li><b>The messages are the cost.</b> Contract net needs about n²/2 bids: {TI["50"]["messages"]:,} messages for 50 drones and {TI["1000"]["messages"]:,} for 1,000. A central planner needs each drone to send its costs once. Over a slow radio link the planner wins as soon as it can hear everyone.</li>
+   <li><b>The messages are the cost.</b> Contract net needs n(n+1)/2 bids for n drones and n fields, because each field is bid on by the drones still free, plus an announcement and an award for each field: n(n+5)/2 messages in all, about n²/2. That is {TI["50"]["messages"]:,} messages for 50 drones and {TI["1000"]["messages"]:,} for 1,000. A central planner needs each drone to send its costs once. Over a slow radio link the planner wins as soon as it can hear everyone.</li>
    <li><b>When the link fails, bidding still works.</b> A drone out of range simply does not bid; the job goes to someone who answered. That is why swarms keep a bidding fallback even when a planner is the normal way.</li>
   </ul>
 '''))
@@ -135,7 +136,7 @@ QUIZ = {
    ["Every drone bid its true cost.", None, "Messages were not the problem.", "Each drone knows its own cost."]],
  ],
  "q2": [
-  ["Why did 31 voters do no better than one when rho was 0.6?", ["They mostly copied one shared answer", "There were too many options to choose between", "Ties were broken in favour of a wrong answer", "Each voter was right less often than before"], 0, "Copies agreeing is one opinion.",
+  ["Why were 31 voters no better than one when rho was 0.6?", ["They mostly copied one shared answer", "There were too many options to choose between", "Ties were broken in favour of a wrong answer", "Each voter was right less often than before"], 0, "Copies agreeing is one opinion.",
    [None, "Four options throughout.", "Ties were broken at random.", "Each was still right 70% of the time alone."]],
   ["What stops a Sybil attack on a vote?", ["Adding more honest voters until the fakes are outnumbered", "Counting only known agents with their own keys", "Breaking every tie at random", "Asking each voter twice"], 1, "Known voters, signed votes.",
    ["The attacker can add more fakes.", None, "Ties are not the problem.", "Fakes answer the same twice."]],
@@ -155,7 +156,7 @@ QUIZ = {
    ["That is with shared mistakes.", None, "Much better than that.", "Close, but not quite."]],
   ["How do you get independent voters from language models?", ["Ask the same model the same question many times over", "Use different models, prompts or sources", "Use more voters", "Break ties at random"], 1, "Shared mistakes cap what voting buys.",
    ["That gives copies.", None, "More copies do not help.", "Ties are not the issue."]],
-  ["Contract net for 1,000 drones would need about how many messages?", ["About 1,000, one message from each drone in the fleet", "About 500,000", "About 2,000", "About 10"], 1, "About n²/2 bids.",
+  ["Contract net for 1,000 drones would need about how many messages?", ["About 1,000, one message from each drone in the fleet", "About 500,000", "About 2,000", "About 10"], 1, "n(n+1)/2 bids plus an announcement and an award a field: 502,500.",
    ["That is a central planner’s count.", None, "Far more.", "Far more."]],
  ],
 }
@@ -216,7 +217,7 @@ CHEAT = dict(
      dict(wide=True, h="The big idea", body='<p><a href="../../../glossary/#contract-net">Contract net</a> shares out tasks with no one knowing all the costs, for a little extra cost. A <a href="../../../glossary/#vickrey-auction">Vickrey auction</a> makes the truth the best bid. A <a href="../../../glossary/#majority-vote">vote</a> helps only with independent voters, and only real ones.</p>'),
      dict(h="1,000 fleets of six", body='<table><tr><td>contract net</td><td class="eq">+9.7% cost</td></tr><tr><td>hardest field first</td><td class="eq">+6.3%</td></tr><tr><td>best found</td><td class="eq">9.2% of fleets</td></tr></table>'),
      dict(h="Voting, each right 70%", body='<table><tr><td>9 voters, rho 0</td><td class="eq">97.7%</td></tr><tr><td>31 voters, rho 0.3</td><td class="eq">92.8%</td></tr><tr><td>31 voters, rho 0.6</td><td class="eq">70.7%</td></tr><tr><td>9 + 8 fakes</td><td class="eq">9.2%</td></tr></table>'),
-     dict(h="Watch out", body='<ul><li>First price rewards a markup.</li><li>Copies of one model are one voter.</li><li>Fakes beat honest majorities.</li><li>Bidding costs about n²/2 messages.</li></ul>'),
+     dict(h="Watch out", body='<ul><li>First price rewards a markup.</li><li>Copies of one model are one voter.</li><li>Fakes beat honest majorities.</li><li>Bidding costs n(n+1)/2 bids.</li></ul>'),
      dict(wide=True, h="In code", body='<pre><code>bids = {d: cost[d][f] for d in free}; winner = min(bids, key=bids.get)   # contract net\npaid = sorted(bids.values())[1]                                         # Vickrey: second-lowest\nrows, cols = linear_sum_assignment(cost)                                 # the best assignment</code></pre>'),
     ])
 

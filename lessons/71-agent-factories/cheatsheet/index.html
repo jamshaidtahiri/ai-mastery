@@ -58,7 +58,7 @@ pre{margin:0;font-size:13px;line-height:1.55;background:var(--bg2);padding:12px 
 </section>
 <div class="grid">
 <section class="box wide"><h2>The big idea</h2><p>An <a href="../../../glossary/#agent-factory">agent factory</a> builds agents from plain specs, each with <a href="../../../glossary/#least-privilege">least privilege</a>. Choosing the best of many on a small test set picks luck too: the <a href="../../../glossary/#winners-curse">winner’s curse</a>.</p></section>
-<section class="box"><h2>Planted instruction, 2,000 runs</h2><table><tr><td>all tools</td><td class="eq">changed 50.4%</td></tr><tr><td>approval gate</td><td class="eq">0%</td></tr><tr><td>only needed tools</td><td class="eq">0%</td></tr><tr><td>normal tasks</td><td class="eq">91.0% both</td></tr></table></section>
+<section class="box"><h2>Planted instruction, 2,000 runs</h2><table><tr><td>all tools</td><td class="eq">changed 50.4%</td></tr><tr><td>approval gate</td><td class="eq">0%</td></tr><tr><td>only needed tools</td><td class="eq">0%</td></tr><tr><td>26 normal tasks</td><td class="eq">91.0% both</td></tr></table></section>
 <section class="box"><h2>Best of 64 variants</h2><table><tr><td>dev score</td><td class="eq">98.9%</td></tr><tr><td>test score</td><td class="eq">91.0%</td></tr><tr><td>true score</td><td class="eq">91.4%</td></tr><tr><td>truly best picked</td><td class="eq">13.3%</td></tr></table></section>
 <section class="box"><h2>Watch out</h2><ul><li>Deny tools by default.</li><li>Never let an agent edit its spec.</li><li>Test attacks, not only answers.</li><li>Report test, not dev.</li></ul></section>
 <section class="box wide"><h2>In code</h2><pre><code>spec = {"name": "fleet reader", "tools": ["log", "calc", "parts"], "max_steps": 12}

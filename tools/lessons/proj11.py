@@ -12,7 +12,8 @@ L67, L68, L70, L71, L72 = L("67-state-graphs"), L("68-multi-agent-patterns"), L(
 
 S = []
 S.append(dict(id="brief", toc="The brief", h2="What you will build", body=f'''
-  <p>Two agents that do the nightly check together, built from Stage 11. A <b>supervisor</b> reads each drone’s log and decides whether it needs a part; it may not order anything. A <b>parts worker</b> places the orders; it may not read logs. The supervisor <a href="{L68}">hands over</a> each order as a <a href="{L70}">signed message</a> in a queue, and each agent keeps a <a href="{L67}">journal</a>, so either can be stopped at any moment and started again.</p>
+  <p>Two agents that do the nightly check together, built from Stage 11. The fleet is six drones, d1 to d6; in the logs, drone d2 needs a new motor and d4 a new propeller, so a correct night places exactly those two orders. A <b>supervisor</b> reads each drone’s log and decides whether it needs a part; it may not order anything. A <b>parts worker</b> places the orders; it may not read logs. The supervisor <a href="{L68}">hands over</a> each order as a <a href="{L70}">signed message</a> in a queue, and each agent keeps a <a href="{L67}">journal</a>, so either can be stopped at any moment and started again. Each agent is a small graph, as in Lesson 67: a <b>node</b> is one step of it, such as “read d2’s log” or “hand over d2’s order”, and the runtime saves the journal after every node.</p>
+  <p>Where the key comes from: the supervisor and the worker share one secret key for the HMAC, made once and given to both before the night starts. In the notebook it is derived from a fixed phrase in <code>SECRETS</code>, so that everyone gets the same results; a real system makes it with a random generator, keeps it out of the code and hands it to each agent over a safe channel, as Lesson 70 describes.</p>
   <p>Then you break it on purpose: crashes at random moments, hundreds of nights, with and without each part, and an attacker who replays an old order and changes another. The question to answer at the end: <i>does any part get ordered twice, does any forged order get through, and what does each part I added buy?</i></p>
   <ul>
    <li><b>Time:</b> an hour or two. Optional, with no marks.</li>
@@ -29,7 +30,7 @@ S.append(dict(id="steps", toc="The steps", h2="The steps", body='''
    <li><b>Measure four ways:</b> 200 nights each with and without the keys and the journals.</li>
    <li><b>Attack the handover:</b> replay an old order and change another; both must be refused.</li>
   </ol>
-  <p>The queue, the two agents’ loops and the crash maker are given. Each step fills in one part they call.</p>
+  <p>The queue, the two agents’ loops and the crash maker are given. Each step fills in one part they call. The crashes are simulated, not real kills: the crash maker raises a <code>Crash</code> error with a chance of 0.05 a node in all the measurements, half of it before the node’s work and half after the work but before the journal line, and <code>run_until_done</code> starts the agents again. Lesson 72 shows the same with real <code>kill -9</code>; the take-further list below suggests trying it here.</p>
 '''))
 S.append(dict(id="done", toc="Done when", h2="You are done when", body='''
   <ul>

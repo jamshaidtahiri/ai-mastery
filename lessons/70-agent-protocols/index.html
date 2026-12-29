@@ -58,7 +58,8 @@
   <pre><code>{"jsonrpc": "2.0", "id": 3, "method": "tools/call",
  "params": {"name": "log", "arguments": {"drone": "d2", "field": "cycles"},
   "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28",
-            "io.modelcontextprotocol/clientCapabilities": {}}}}</code></pre>
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {"name": "course-client", "version": "1.0.0"}}}}</code></pre>
   <pre><code>{"jsonrpc": "2.0", "id": 3, "result": {"resultType": "complete",
  "content": [{"type": "text", "text": "271"}], "isError": false}}</code></pre>
   <p>Three methods are enough for tools. <code>server/discover</code> returns the versions, capabilities and name of the server; every server must have it (<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/discover">discovery page</a>). <code>tools/list</code> returns each tool with its name, description and a JSON Schema for its arguments. <code>tools/call</code> runs one and returns <code>content</code> and <code>isError</code> (<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">tools page</a>).</p>
@@ -74,7 +75,7 @@
   <p>We wrote a small server and client to those messages, about 60 lines in all, with one tool: read a drone’s log. It is our own code, not the official software kits, and we did not run it through a conformance test. It shows the moving parts:</p>
   <ul>
    <li><b>Cost of a call.</b> 59.3 µs over stdio, median of 2,000 calls (99 in 100 under 96 µs), against 0.102 µs for the same lookup inside one program. Starting the server and asking <code>server/discover</code> took 18.5 ms. Next to a model step these are nothing.</li>
-   <li><b>Size.</b> The request above is 331 bytes and its answer 130; the <code>_meta</code> repeated in every request is most of it.</li>
+   <li><b>Size.</b> The request above is 331 bytes and its answer 130, counted as sent: one line of JSON with Python’s default spacing (a space after each comma and colon, none of the line breaks shown above) and the newline that ends it. The <code>_meta</code> repeated in every request is more than half of the request.</li>
    <li><b>A server that dies.</b> We killed the server every 40 calls. The client noticed the closed pipe, started a new server and sent the call again: 200 of 200 calls came back right after 5 restarts. Retrying is safe here because reading a log changes nothing; a tool that orders a part needs Lesson 67’s idempotency key first.</li>
   </ul>
   <div class="scroll-x"><table class="wtab"><thead><tr><th>what the client sent</th><th>error code</th><th>message</th></tr></thead><tbody>
@@ -112,7 +113,7 @@
   <div class="scroll-x"><table class="wtab"><thead><tr><th>message</th><th>accepted</th><th>why</th></tr></thead><tbody>
    <tr><td>honest message</td><td class="num">1,000 of 1,000</td><td>accepted</td></tr><tr><td>body changed</td><td class="num">0 of 1,000</td><td>refused: bad signature</td></tr><tr><td>sender changed</td><td class="num">0 of 1,000</td><td>refused: bad signature</td></tr><tr><td>sent again</td><td class="num">0 of 1,000</td><td>refused: replay</td></tr><tr><td>an hour late</td><td class="num">0 of 1,000</td><td>refused: too old</td></tr><tr><td>signed with a guessed key</td><td class="num">0 of 1,000</td><td>refused: bad signature</td></tr><tr><td>signature removed</td><td class="num">0 of 1,000</td><td>refused: bad signature</td></tr><tr><td>meant for another agent</td><td class="num">0 of 1,000</td><td>refused: not for me</td></tr>
   </tbody></table></div>
-  <p>Every honest message got through and none of the 7,000 attacks did. Sealing a message took 6.6 µs and checking it 6.5 µs; the envelope grew a 84-byte message to 210 bytes. This is the “known voters” fix that Lesson 69 asked for.</p>
+  <p>Every honest message got through and none of the 7,000 attack messages did, 1,000 of each of the seven kinds above. That covers the kinds we tried; it says nothing about a stolen key, a flaw in the code or an attack we did not think of. Sealing a message took 6.6 µs and checking it 6.5 µs; the envelope grew a 84-byte message to 210 bytes. This is the “known voters” fix that Lesson 69 asked for.</p>
   <div class="quiz" data-quiz="q2"></div>
 
  </div>
@@ -141,7 +142,7 @@
 
   <ul>
    <li><b>stdio is nearly free.</b> 59.3 µs a call on this Intel Xeon 2.10 GHz. Run tool servers on the same board as the agent and the protocol adds nothing you will notice.</li>
-   <li><b>Radio is not.</b> Between drone and ground station, bytes cost time. By our sums (not measured), the 331-byte request takes about 46 ms at 57,600 bits a second, a common telemetry radio rate; the repeated <code>_meta</code> is most of it. Over such a link, send short messages of your own and translate to MCP on the ground.</li>
+   <li><b>Radio is not.</b> Between drone and ground station, bytes cost time. By our sums (not measured), the 331-byte request takes about 57 ms at 57,600 bits a second, a common telemetry radio rate, counting the start and stop bit that a serial link adds to every byte (46 ms for the bare 8 bits a byte), and before any radio framing or retries; the repeated <code>_meta</code> is most of it. Over such a link, send short messages of your own and translate to MCP on the ground.</li>
    <li><b>Signing is cheap.</b> 6.6 µs to seal and 6.5 µs to check here; HMAC needs only Python’s standard library, so it runs on any board that runs Python.</li>
    <li><b>No network needed.</b> stdio needs no ports and no network stack at all, which suits an air-gapped machine.</li>
   </ul>

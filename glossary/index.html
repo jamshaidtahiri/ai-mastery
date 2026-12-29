@@ -1352,11 +1352,11 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/54-hybrid-retrieval/#why">Lesson 54 · 1 Two blind spots</a></p>
  <div class="rel"><a class="chip" href="#bm25">BM25</a> <a class="chip" href="#reciprocal-rank-fusion">Reciprocal rank fusion</a> <a class="chip" href="#semantic-search">Semantic search</a></div>
 </article>
-<article class="term" id="idempotency-key" data-text="idempotency key request id, deduplication key a name attached to an action, made from the job and the step, so that a receiver which has seen the name before does nothing; a retried action then happens exactly once. checkpoints alone left a duplicate order or message in 16.3% of nightly checks at a crash chance of 0.05; with keys there were none in 8,000 runs.">
+<article class="term" id="idempotency-key" data-text="idempotency key request id, deduplication key a name attached to an action, made from the job and the step, so that a receiver which has seen the name before does nothing; a retried action then happens exactly once. checkpoints alone left a duplicate order or message in 16.3% of nightly checks at a crash chance of 0.05; with keys there were none in 12,000 keyed runs at three crash chances.">
  <h2><a href="#idempotency-key">Idempotency key</a></h2>
  <p class="also">Also called: request ID, deduplication key</p>
  <p>A name attached to an action, made from the job and the step, so that a receiver which has seen the name before does nothing; a retried action then happens exactly once.</p>
- <p class="phys"><b>What it means in the real world:</b> Checkpoints alone left a duplicate order or message in 16.3% of nightly checks at a crash chance of 0.05; with keys there were none in 8,000 runs.</p>
+ <p class="phys"><b>What it means in the real world:</b> Checkpoints alone left a duplicate order or message in 16.3% of nightly checks at a crash chance of 0.05; with keys there were none in 12,000 keyed runs at three crash chances.</p>
  <p class="meta">First seen in <a href="../lessons/67-state-graphs/#crash">Lesson 67 · 3 When the power goes</a></p>
  <div class="rel"><a class="chip" href="#workflow-checkpoint">Checkpoint (of a run)</a></div>
 </article>

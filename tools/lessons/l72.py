@@ -36,7 +36,7 @@ STEPS = stepper_html("rsteps", "Worked example: killed halfway, started again",
 S.append(dict(id="journal", toc="The journal", h2="The journal: write down every step before the next", body=f'''
   <p>Lesson 67 saved one checkpoint, overwritten after each node. Our runtime keeps a <a href="{G}event-journal">journal</a> instead: it <b>appends</b> one line of JSON after each node, with the step number, the state and the node to run next, and never changes a line once written. On a restart it reads the journal from the top, takes the last complete line as where it stands, and carries on. Two more kinds of line record a pause and a person’s answer, with who gave it and when.</p>
   <ul>
-   <li><b>Append, flush, fsync.</b> Each line is written, flushed out of Python and forced to the disk with <code>fsync</code> before the next step starts. A process killed with <code>kill -9</code> loses nothing it has written; <code>fsync</code> also covers a power cut.</li>
+   <li><b>Append, flush, fsync.</b> Each line is written, flushed out of Python and forced to the disk with <code>fsync</code> before the next step starts. A process killed with <code>kill -9</code> loses nothing it has written; <code>fsync</code> also asks the disk to keep it through a power cut, as far as the drive and the file system honour that.</li>
    <li><b>A torn last line is skipped.</b> A crash in the middle of a write can leave half a line. Reading stops at the first line that is not valid JSON, so the run goes back one step and does it again. We tested it: a journal with a cut-off last line read back its {R["torn_line"]["events_read"]} complete event.</li>
    <li><b>The journal is also the record.</b> Every step, pause and answer is there in order, which is Lesson 66’s trace for free. One nightly check wrote {KL["journal-keys"]["journal_lines"]:.0f} lines, {KL["journal-keys"]["journal_bytes"] / 1000:.1f} kB.</li>
   </ul>
@@ -55,7 +55,9 @@ S.append(dict(id="kill", toc="kill -9", h2="The test: kill -9 at random moments"
    <li><b>Journal and keys: nothing twice.</b> Every night ended with exactly the 8 actions, however many times it was killed.</li>
    <li><b>Journal without keys: rare repeats.</b> A kill after an order but before its journal line was written means the order runs again on restart. The gap is a few milliseconds, so it is rare, and rare is the worst kind of bug: it gets through testing.</li>
    <li><b>Starting again without keys: many repeats.</b> Every kill threw the work away and every restart sent the messages and orders again.</li>
+   <li><b>Starting again with keys: also nothing twice, but more work.</b> Every restart redid the whole night, so a night took {KL["restart-keys"]["seconds"]:.2f} s against {KL["journal-keys"]["seconds"]:.2f} s, and the longer runs were killed more often: {KL["restart-keys"]["kills"]:.2f} kills a night against {KL["journal-keys"]["kills"]:.2f}.</li>
   </ul>
+  <p>So the jobs are split. <b>The keys prevent the repeats</b>, as long as the supplier honours them. <b>The journal saves redoing work</b> and keeps the approvals and the record (next section). A runtime needs both.</p>
   <p>These are Lesson 67’s numbers again, now with real processes, real files and a real <code>kill -9</code> instead of a simulated crash.</p>
 '''))
 
@@ -72,7 +74,7 @@ S.append(dict(id="compare", toc="Frameworks", h2="What LangGraph and Pydantic AI
    <tr><td>where</td><td>a local file, with fsync</td><td>a checkpointer you choose: in memory, SQLite (for development) or PostgreSQL (for production)</td><td>one of ten engines, among them Temporal, DBOS and Prefect, or your own</td></tr>
    <tr><td>after a crash</td><td>read the journal, redo at most the step in flight</td><td>call again with the same <code>thread_id</code></td><td>replay the completed steps, retry the one in flight</td></tr>
    <tr><td>approvals</td><td>a waiting line, then an answer line</td><td>interrupts</td><td>through the engine</td></tr>
-   <tr><td>outside actions done twice</td><td>prevented by keys</td><td>your tools must still be idempotent</td><td>your tools must still be idempotent</td></tr>
+   <tr><td>outside actions done twice</td><td>prevented by keys, if the supplier honours them</td><td>your tools must still be idempotent</td><td>your tools must still be idempotent</td></tr>
   </tbody></table></div>
   <p>Sources: LangGraph’s <a href="{LG}">persistence page</a>, which also warns that the in-memory savers lose every checkpoint when the process restarts, and Pydantic AI’s <a href="{PY}">durable execution page</a>. The last row is the lesson of this stage: no framework can know whether the supplier already received the order. Only an <a href="{G}idempotency-key">idempotency key</a> that the supplier honours makes a retried action safe.</p>
   <p>Choose a framework when you need its scale, its tools or its team. Keep your own when the system must run offline on a small board, must be read line by line by a reviewer, or must have nothing installed that you did not write.</p>
@@ -140,7 +142,7 @@ QUIZ = {
  "final": [
   ["What is the test of an agent runtime in this lesson?", ["How quickly it can answer a single question from the person using it", "Kill it at any moment, start it again, and nothing happens twice", "How many tools it supports", "Whether it uses a framework"], 1, "Durability, measured with kill -9.",
    ["Speed was not the test.", None, "Tools are the specs’ business.", "Ours uses none."]],
-  ["What does fsync add after a journal line is written?", ["A signature on the line, so that nobody can change it later", "The line is on the disk, so even a power cut keeps it", "The line is shorter", "The line is checked as JSON"], 1, "kill -9 alone loses nothing written; fsync covers power cuts.",
+  ["What does fsync add after a journal line is written?", ["A signature on the line, so that nobody can change it later", "The disk is asked to keep the line through a power cut", "The line is shorter", "The line is checked as JSON"], 1, "kill -9 alone loses nothing written; fsync asks the disk to keep it through a power cut.",
    ["That is an HMAC.", None, "Same length.", "Reading checks that."]],
   ["Which way of running did no action twice in any night?", ["Starting again from the beginning, with no keys at all", "Journal with keys, and starting again with keys", "Journal without keys", "None of them"], 1, "Keys stop repeats; the journal saves the work.",
    ["That was the worst.", None, "Rare repeats remained.", "Two did."]],
@@ -209,7 +211,7 @@ LESSON = dict(
 CHEAT = dict(
     lede="A journal, keys, approvals across processes and the kill -9 test, with what each measured. Prints on one sheet.",
     key_aria="an agent runtime appends a line to a journal after every step with fsync, gives every outside action an idempotency key, and exits while it waits for a person",
-    key=[(None, "journal + keys", "Test", "kill -9, many times"), ("Wait", "exit, resume later", "Frameworks", "tools still need keys")],
+    key=[(None, "journal + keys", "Test", "kill -9, many times"), ("Wait", "exit, resume later", "Frameworks", "tools still need keys the supplier honours")],
     boxes=[
      dict(wide=True, h="The big idea", body='<p>An <a href="../../../glossary/#agent-runtime">agent runtime</a> keeps an append-only <a href="../../../glossary/#event-journal">journal</a>, a line a step, fsynced. After a kill it reads the journal and redoes at most the step in flight; an <a href="../../../glossary/#idempotency-key">idempotency key</a> makes that step safe.</p>'),
      dict(h="kill -9 at random", body='KILLTABLE'),

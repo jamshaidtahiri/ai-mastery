@@ -2412,7 +2412,7 @@
   "name": "Idempotency key",
   "also": "request ID, deduplication key",
   "defn": "A name attached to an action, made from the job and the step, so that a receiver which has seen the name before does nothing; a retried action then happens exactly once.",
-  "phys": "Checkpoints alone left a duplicate order or message in 16.3% of nightly checks at a crash chance of 0.05; with keys there were none in 8,000 runs.",
+  "phys": "Checkpoints alone left a duplicate order or message in 16.3% of nightly checks at a crash chance of 0.05; with keys there were none in 12,000 keyed runs at three crash chances.",
   "first": [
    "../lessons/67-state-graphs/#crash",
    "Lesson 67 · 3 When the power goes"

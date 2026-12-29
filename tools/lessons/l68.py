@@ -53,11 +53,12 @@ S.append(dict(id="split", toc="A job that splits", h2="A job that splits: the fl
    {frow("one agent")}{frow("2 workers")}{frow("6 workers")}
   </tbody></table></div>
   <ul>
-   <li><b>Time falls the most.</b> Six workers side by side finish in {FL["6 workers"]["time"]:.1f} steps in sequence against {FL["one agent"]["time"]:.1f}, because no worker waits for another.</li>
+   <li><b>Time falls the most.</b> Six workers side by side finish in {FL["6 workers"]["time"]:.1f} steps in sequence against {FL["one agent"]["time"]:.1f}, because no worker waits for another. That assumes enough cores, or enough model servers, to run all six at once; the edge corner measures what happens when there are fewer.</li>
    <li><b>Words fall too.</b> Every step, an agent reads its whole conversation again, so the words read grow like the square of its length. Six short conversations read {FL["6 workers"]["read"]:,} words against one long one’s {FL["one agent"]["read"]:,}.</li>
    <li><b>Being right is mixed.</b> Two workers did best, {pc(FL["2 workers"]["ok"])} against {pc(FL["one agent"]["ok"])}, because their contexts stayed short. Six workers did worse, {pc(FL["6 workers"]["ok"])}: every worker adds its own answer step, and each answer step is one more chance to stop too early.</li>
   </ul>
-  <p>Without the growing slip chance, one agent and two workers came out almost level ({pc(R["fleet"]["0.0"]["one agent"]["ok"])} and {pc(R["fleet"]["0.0"]["2 workers"]["ok"])}), so the gain in being right comes only from the assumption. The gain in time does not depend on it.</p>
+  <p>How sure are these? With 2,000 runs, a share near 80% has a margin of about ±1.7 points (95%), and the gap between two such shares about ±2.3 points. So two workers’ lead of {(FL["2 workers"]["ok"] - FL["one agent"]["ok"]) * 100:.1f} points is just past the noise, and differences of a point or less, like the ones in the next paragraph, are within it.</p>
+  <p>Without the growing slip chance, one agent and two workers came out almost level ({pc(R["fleet"]["0.0"]["one agent"]["ok"])} and {pc(R["fleet"]["0.0"]["2 workers"]["ok"])}), a difference within the noise, so almost all of the gain in being right comes from the assumption. The gain in time does not depend on it.</p>
 '''))
 
 def chrow(k):
@@ -78,7 +79,7 @@ S.append(dict(id="budget", toc="Words and budgets", h2="Who pays for the instruc
   <div class="scroll-x"><table class="wtab"><thead><tr><th>instruction words</th><th>one agent</th><th>2 workers</th><th>6 workers</th></tr></thead><tbody>
    {prow("180")}{prow("600")}{prow("1500")}
   </tbody></table></div>
-  <p>With short instructions the team saves words; with 1,500 words of instructions six workers read {(PR["1500"]["6 workers"] / PR["1500"]["one agent"] - 1) * 100:.0f}% more than one agent. So give each worker only the instructions and tools for its part. That is also safer, as Lesson 71 shows.</p>
+  <p>With short instructions the team saves words. At about 600 words the saving is gone: six workers already read a little more than one agent ({PR["600"]["6 workers"]:,} against {PR["600"]["one agent"]:,}). With 1,500 words of instructions six workers read {(PR["1500"]["6 workers"] / PR["1500"]["one agent"] - 1) * 100:.0f}% more than one agent. So give each worker only the instructions and tools for its part. That is also safer, as Lesson 71 shows.</p>
   <p>A budget makes the cost concrete. Allow 8,000 words for the whole fleet report and one agent never finishes inside it; six workers finish right in {pc(BU["8000"]["t6"])} of runs. Allow 10,000 and two workers manage {pc(BU["10000"]["t2"])}, still none for one agent. The step-by-step job fits in 6,000 words either way.</p>
   {quizbox("q2")}
 '''))
@@ -86,7 +87,7 @@ S.append(dict(id="budget", toc="Words and budgets", h2="Who pays for the instruc
 S.append(dict(id="recorder", toc="Flight recorder", h2="A flight recorder for agents", body=f'''
   <p>When a team gets a job wrong, which agent went wrong? With one agent, Lesson 66’s trace answers that. With several, the messages between them matter as much as each one’s steps. So record everything, as an aircraft’s <a href="{G}flight-recorder">flight recorder</a> does: every call to every model, with who made it, what it was shown and what it said, one JSON line each.</p>
   <p>We recorded {RC["failed_runs"]} fleet reports that the six-worker team got wrong, about {RC["bytes_mean"] / 1000:.1f} kB each. Then we replayed each one with no model at all: the recorder played back what each worker had said, and the tools ran again. All {RC["replayed_identical"]} replays came out exactly as the original, step for step. In {RC["workers_wrong"]["1"]} of them one worker had gone wrong, and in {RC["workers_wrong"].get("2", 0)} two. Most often a worker had answered before it finished.</p>
-  <p>Replay matters because a real model with sampling will not make the same mistake twice on demand. With the recording you can rerun a failure as often as you like, change one thing, such as a clearer error message, and see whether that run would have been saved.</p>
+  <p>Replay matters because a real model with sampling will not make the same mistake twice on demand. With the recording you can rerun a failure as often as you like and step through exactly what each worker saw and said. Replay alone cannot tell you whether a change would have saved the run: change a prompt or an error message and the model sees a new input, so you need a new model answer from that point on. Replay up to the change, then let the model run from there.</p>
 '''))
 
 S.append(dict(id="lab", toc="Team lab", h2="Try it: split the fleet report", body='''
@@ -155,7 +156,7 @@ QUIZ = {
    ["They were the shortest.", None, "The merge is by position.", "There was no budget in that table."]],
   ["In the step-by-step job, the team of three was…", ["faster, but read more words than the single agent did", "slower and read more words", "faster and cheaper", "unable to finish"], 1, "11.8 steps against 9.1, and about a quarter more words.",
    ["Nothing could run side by side.", None, "Neither.", "It finished 92.8% right."]],
-  ["The gain in being right for two workers depended on what?", ["Our stated assumption that long contexts cause slips", "The tools being faster for workers", "The workers using a different model", "Nothing: it holds for every model, with or without the assumption"], 0, "Without it the two came out level; the gain in time does not depend on it.",
+  ["The gain in being right for two workers depended on what?", ["Our stated assumption that long contexts cause slips", "The tools being faster for workers", "The workers using a different model", "Nothing: it holds for every model, with or without the assumption"], 0, "Without it the two came out level, within the noise; the gain in time does not depend on it.",
    [None, "The tools are the same.", "Same stand-in.", "It vanished without the assumption."]],
   ["What does a flight recorder for agents keep?", ["Only each agent’s final answer, with the time that it arrived", "Every model call: who, what it was shown and what it said", "The model’s weights", "The supervisor’s code"], 1, "Enough to replay a run with no model.",
    ["Not enough to find who went wrong.", None, "Not needed to replay.", "That is in the repository."]],
@@ -281,7 +282,7 @@ NOTEBOOK = [
  ("code", C5),
  ("md", "## 6. Side by side on this machine\n\nRun this on Colab or your own computer: the browser lab cannot start processes."),
  ("code", C6),
- ("md", "## Try changing this\n\n- Give the supervisor a slip of its own: with probability 0.02 it merges two answers in the wrong place. How does each team size change?\n- Split the fleet report by question instead of by drone (all the cycles to one worker). Which is better, and why?\n- Record a failed chain run and replay it with a clearer error message for the first worker."),
+ ("md", "## Try changing this\n\n- Give the supervisor a slip of its own: with probability 0.02 it merges two answers in the wrong place. How does each team size change?\n- Split the fleet report by question instead of by drone (all the cycles to one worker). Which is better, and why?\n- Record a failed chain run. Replay it up to the first worker's mistake, then give that worker a clearer error message and let the stand-in model run on from there: does the run come out right now?"),
 ]
 from lessonkit import add_your_turns
 NOTEBOOK = add_your_turns(NOTEBOOK, os.path.join(HERE, "l68_yt.py"))

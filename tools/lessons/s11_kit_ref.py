@@ -23,7 +23,7 @@ class Graph:
     def after(s, name, state):
         e = s.edges[name]; return e(state) if callable(e) else e
 class Saver:
-    """Keeps the latest checkpoint of each thread: the state and the node to run next. 'file' writes JSON to disk; fsync makes it survive a power cut."""
+    """Keeps the latest checkpoint of each thread: the state and the node to run next. 'file' writes JSON to disk; fsync asks the disk to keep the temporary file before the rename."""
     def __init__(s, folder=None, fsync=False): s.mem = {}; s.folder = folder; s.fsync = fsync
     def put(s, thread, state, nxt, step):
         cp = dict(state=state, next=nxt, step=step)
