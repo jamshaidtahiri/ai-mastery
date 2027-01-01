@@ -70,7 +70,7 @@ S.append(dict(id="e2e", toc="End to end", h2="Measured end to end", body=f'''
    <tr><td>audit entries</td><td class="num">{E["audit_entries"]}</td></tr>
    <tr><td>traces kept (1 in 10, plus any over 10 ms)</td><td class="num">{E["traces_kept"]}, {E["spans_kept"]} spans, {E["trace_bytes"]:,} bytes</td></tr>
   </tbody></table></div>
-  <p>Singles carried their answer words {E["single"]["right"]} times against Lesson 84’s 34, because this answer step keeps up to three strong sentences without Lesson 82’s 60-word budget: more words, more answers, the trade-off of Lesson 82 again. Every request left one audit entry and none was over 10 ms, so the traces kept are the random tenth.</p>
+  <p>Singles carried their answer words {E["single"]["right"]} times against Lesson 84’s 34, because this answer step keeps up to three strong sentences without Lesson 82’s 60-word budget: more words, more answers, the trade-off of Lesson 82 again. The refusal rule is Lesson 83’s, chosen on these same questions, so the refusal numbers are optimistic; Lesson 83’s held-out half answered 2 of 15 unanswerable questions, not 1. Every request left one audit entry and none was over 10 ms, so the traces kept are the random tenth.</p>
   {quizbox("q2")}
 '''))
 
@@ -98,7 +98,7 @@ S.append(dict(id="project", toc="Build it yourself", h2="The project: build agen
 S.append(dict(id="untested", toc="What is not tested", h2="What this does not test", body='''
   <p>A report that hides its gaps is worse than none. These were not measured here:</p>
   <ul>
-   <li><b>A real model.</b> Answers are copied sentences. A model writing its own words changes faithfulness, citation accuracy, refusal behaviour and, above all, how it reacts to instructions inside passages. Rerun every table with your model (Lesson 35’s llama.cpp, Lesson 75’s quantised file) before trusting it.</li>
+   <li><b>A real model.</b> Answers are copied sentences. A model writing its own words changes faithfulness, citation accuracy, refusal behaviour and, above all, how it reacts to instructions inside passages. Rerun every table with your model (Lesson 35’s llama.cpp, quantised as in Lesson 75) before trusting it.</li>
    <li><b>Answer time with a model.</b> The 2.59 ms here is everything except generation; with a small model on a board, generation is seconds and dominates.</li>
    <li><b>Many users and long runs.</b> Eight clients for a few seconds is not a week of traffic; memory growth, log rotation and key changes were not exercised.</li>
    <li><b>The hardware.</b> One cloud machine with four cores; a board’s speed, heat and power were not measured.</li>
@@ -120,7 +120,7 @@ S.append(dict(id="lab", toc="System lab", h2="Try it: switch parts on and off", 
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the whole system on a board", body=f'''
   <ul>
    <li><b>Measured here (Intel Xeon 2.10 GHz, 4 cores).</b> Everything but generation: p50 {E["p50_ms"]} ms, p95 {E["p95_ms"]} ms a request over HTTP.</li>
-   <li><b>The model decides the rest.</b> Lesson 75 measured Qwen3-0.6B in Q4_0 at 722 prompt tokens and 131 generated tokens a second on four threads here. Lesson 82’s budget and Lesson 83’s early refusal are what keep a board responsive.</li>
+   <li><b>The model decides the rest.</b> Lesson 75 timed a random-weight Llama-type model of 308 million weights in Q4_0 at 722 prompt tokens and 131 generated tokens a second on four threads here; a model the size of Qwen3-0.6B, about twice as many weights, would be roughly half as fast. Lesson 82’s budget and Lesson 83’s early refusal are what keep a board responsive.</li>
    <li><b>One bundle.</b> The system is the standard library, NumPy and the index: Lesson 76’s offline bundle and Lesson 77’s signatures carry it to the air-gapped machine.</li>
   </ul>
 '''))

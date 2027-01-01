@@ -59,7 +59,7 @@ S.append(dict(id="cite", toc="Citations", h2="Citing every sentence", body=f'''
   <p>Over the 60 questions:</p>
   <ul>
    <li>The answer words appear in {CI["with_span"]} of the 60 answers, and every time the sentence that holds them cites a chunk that holds them.</li>
-   <li>Only {CI["cites_supporting"]} of {CI["cites"]} citations point at a chunk holding the answer. The rest cite sentences that share a word with the question, like the robot arm’s “target” above. A citation tells you where a sentence came from, not that the sentence answers the question.</li>
+   <li>The {R["alce"]["statements"]} sentences carry {CI["cites"]} citations, because sentences from the same chunk in one answer share one number. Only {CI["cites_supporting"]} of those {CI["cites"]} point at a chunk holding the answer. The rest cite sentences that share a word with the question, like the robot arm’s “target” above. A citation tells you where a sentence came from, not that the sentence answers the question.</li>
   </ul>
   <p>The ALCE benchmark (<a href="{ALCE}">Gao and others, 2023</a>) measures citations two ways. <a href="{G}citation-recall">Citation recall</a> asks, for each sentence, whether its citations together support it. Citation precision asks, for each citation, whether it is needed: one that supports nothing alone and whose removal changes nothing is irrelevant. ALCE checks support with a T5-11B model trained for entailment. With “supports” taken as “every word of the sentence is in the cited chunk”, our answers score {R["alce"]["recall"]:.1f} and {R["alce"]["precision"]:.1f} over {R["alce"]["statements"]} sentences. That is true by construction: a copied sentence is always in its chunk. The check earns its keep once a model writes the words, and Lesson 83 builds one that does not assume copying.</p>
 '''))
@@ -96,7 +96,7 @@ S.append(dict(id="lab", toc="Answer lab", h2="Try it: answers and their citation
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the budget is the latency", body=f'''
   <ul>
    <li><b>Measured here (Intel Xeon 2.10 GHz, 4 cores).</b> Searching and building an answer took {CI["ms_per_answer"]} ms a question in plain Python. On a board the search part stays small.</li>
-   <li><b>The model’s reading is what grows.</b> Lesson 75 measured Qwen3-0.6B in Q4_0 reading the prompt at 722 tokens a second on 4 threads of this machine. Top 5 whole chunks are about 960 words, against about 59 for the 60-word budget. At an assumed 1.3 tokens a word, that is roughly 1.7 seconds of reading against 0.1 before the first answer word. That is arithmetic from a measured rate, not a measurement of this pipeline.</li>
+   <li><b>The model’s reading is what grows.</b> Lesson 75 timed a Llama-type model of 308 million weights, filled with random numbers (speed does not depend on the values), in Q4_0 reading the prompt at 722 tokens a second on 4 threads of this machine. Top 5 whole chunks are about 960 words, against about 59 for the 60-word budget. At an assumed 1.3 tokens a word, that model would read for roughly 1.7 seconds against 0.1 before the first answer word; a model the size of Qwen3-0.6B, about twice as many weights, would take roughly twice as long. That is arithmetic from a measured rate, not a measurement of this pipeline.</li>
    <li><b>Choose the budget on the board.</b> Run the notebook’s budget table and Lesson 75’s timing on the target, and pick the smallest budget whose answer count you can accept.</li>
   </ul>
 '''))
@@ -150,7 +150,7 @@ QUIZ = {
    ["That would be right.", "Only the trusted rule reports.", "It always answers.", None]],
   ["What should a citation name?", ["A link found inside the passage", "A chunk id in your own index", "The search engine", "The model"], 1, "Passages can carry any link.",
    ["A passage chooses its own links.", None, "Too vague.", "Not a source."]],
-  ["About how many seconds of prompt reading do 960 words cost at Lesson 75’s 722 tokens a second, at 1.3 tokens a word?", ["About 0.1", "About 17", "About 1.7", "About 7"], 2, "960 × 1.3 ÷ 722 ≈ 1.7 seconds, arithmetic from a measured rate.",
+  ["About how many seconds of prompt reading do 960 words cost at the 722 tokens a second Lesson 75 measured, at 1.3 tokens a word?", ["About 0.1", "About 17", "About 1.7", "About 7"], 2, "960 × 1.3 ÷ 722 ≈ 1.7 seconds, arithmetic from a measured rate.",
    ["That is the 60-word budget.", "Ten times too many.", None, "Four times too many."]],
  ],
 }

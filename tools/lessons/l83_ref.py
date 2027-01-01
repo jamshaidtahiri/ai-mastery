@@ -98,3 +98,16 @@ R["support_us"] = round((time.perf_counter() - t0) / len(pairs) * 1e6, 1)
 R["lab"] = dict(a=[[round(e["best"], 3), round(e["bm25"], 3), int(e["ok"]), int(bool(unknown(q["question"], True)))] for e, q in zip(EA, Q)], u=[[round(e["best"], 3), round(e["bm25"], 3), int(bool(unknown(u["question"], True)))] for e, u in zip(EU, U)])
 json.dump(R, open("r.json", "w"), indent=1)
 print(json.dumps({k: v for k, v in R.items() if k != "lab"}, indent=1))
+# ---------- choose the threshold on half the questions, report it on the other half (heldout.py in the experiment folder)
+def ev_score(query):
+    idx, sc = search(query, 1); return float(sc[idx[0]]) / max(1, len(set(tokens(query))))
+HA = [dict(ev=ev_score(q["question"]), unk=bool(unknown(q["question"], True)), ok=has(answer(q["question"])["text"], q)) for q in Q]
+HU = [dict(ev=ev_score(u["question"]), unk=bool(unknown(u["question"], True))) for u in U]
+def half_score(As, Us, t):
+    ans = [a for a in As if not a["unk"] and a["ev"] >= t]
+    return dict(answered=len(ans), right=sum(a["ok"] for a in ans), refused_answerable=len(As) - len(ans),
+                answered_unanswerable=sum(1 for u in Us if not u["unk"] and u["ev"] >= t), n_a=len(As), n_u=len(Us))
+grid = [round(x * 0.25, 2) for x in range(0, 17)]
+cost = lambda s: 2 * s["answered_unanswerable"] + s["refused_answerable"]      # a wrong answer counts twice a wrong refusal
+tau_pick = min(grid, key=lambda t: (cost(half_score(HA[0::2], HU[0::2], t)), t))
+R["heldout"] = dict(tau=tau_pick, pick=half_score(HA[0::2], HU[0::2], tau_pick), test=half_score(HA[1::2], HU[1::2], tau_pick))

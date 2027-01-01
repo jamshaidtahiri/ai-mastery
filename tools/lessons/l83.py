@@ -8,7 +8,7 @@ an unknown word (first 5 letters) or a BM25 score per word below a threshold: 0 
 Dropping sentences scoring under half the best: sentences 176 -> 137, citations 137 -> 109, citations to a chunk holding the answer 46 -> 46,
 answers holding the answer words 35 -> 35. Support check (share of the sentence's words in the cited chunk, and every number in it): copied
 sentences pass 176 of 176 at every setting; a changed number caught 63 of 72 (65 at 1.0); one rare word swapped in from another lesson caught
-35 of 171 at 0.8, 78 at 0.9, 170 at 1.0; the wrong chunk cited caught 176 of 176. Not measured: how often it refuses a model's honest rewording.
+35 of 171 at 0.8, 78 at 0.9, 170 at 1.0; the wrong chunk cited caught 176 of 176. Not measured: how often it refuses a model's honest rewording. Threshold chosen on the even-numbered half (least 2 x unanswerable answered + answerable refused): 1.5; on the odd half 2 of 15 unanswerable answered, 2 of 30 answerable refused (chosen half: 1 of 15, 3 of 30).
 Sources: Self-RAG's IsSup token (arXiv 2310.11511) and CRAG's evaluator (arXiv 2401.15884), met in Lesson 65.
 Reading: Huyen, AI Engineering, chapter 4 (evaluating AI systems)."""
 import sys, os, json
@@ -20,7 +20,7 @@ HERE = os.path.dirname(__file__)
 G = "../../glossary/#"
 R = json.load(open(os.path.join(HERE, "l83_results.json")))
 def pc(v): return f"{v * 100:.1f}%"
-UK = R["unknown"]; SW = {r["tau"]: r for r in R["sweep_combined"]}; NO = R["sweep"][0]; TR = R["trim"]; SP = R["support"]
+HO = R["heldout"]; UK = R["unknown"]; SW = {r["tau"]: r for r in R["sweep_combined"]}; NO = R["sweep"][0]; TR = R["trim"]; SP = R["support"]
 
 S = []
 S.append(dict(id="why", toc="I don’t know", h2="“I don’t know” is an answer", body=f'''
@@ -45,6 +45,7 @@ S.append(dict(id="threshold", toc="Set the threshold", h2="Choosing when to refu
    {srow("never refuse", NO)}{srow("unknown word only", SW[0.0])}{srow("unknown word, or τ = 1.5", SW[1.5])}{srow("unknown word, or τ = 2.0", SW[2.0])}{srow("unknown word, or τ = 2.5", SW[2.5])}{srow("unknown word, or τ = 3.0", SW[3.0])}
   </tbody></table></div>
   <p>The unknown-word rule alone cut answers to unanswerable questions from 30 to {SW[0.0]["answered_unanswerable"]} while refusing {SW[0.0]["refused_answerable"]} answerable ones. Raising τ buys the last few at a steep price: at 3.0 nothing unanswerable gets through, but {SW[3.0]["refused_answerable"]} of 60 answerable questions are refused. The share of answered questions is the <a href="{G}selective-answering">coverage</a>; the share of those that are wrong is the risk. Choose the point from what a wrong answer costs: for a maintenance manual, refuse more; for a study aid, answer more.</p>
+  <p>One honest warning about this table: the threshold and the unknown-word rule were chosen by looking at these same 90 questions, so the numbers are optimistic. To see how much, we chose τ again on the even-numbered half only (fewest mistakes, counting a wrong answer to an unanswerable question twice as bad as refusing an answerable one) and applied it to the odd-numbered half. The choice came out at τ = {HO["tau"]} again. On the half it was chosen on, it answered {HO["pick"]["answered_unanswerable"]} of {HO["pick"]["n_u"]} unanswerable questions and refused {HO["pick"]["refused_answerable"]} of {HO["pick"]["n_a"]} answerable ones; on the held-out half, {HO["test"]["answered_unanswerable"]} of {HO["test"]["n_u"]} and {HO["test"]["refused_answerable"]} of {HO["test"]["n_a"]}. Even that is flattering: the unknown-word rule was designed with all 90 in view, and we wrote the 30 unanswerable questions knowing the collection. On your own system, set the threshold on one set of questions and report it on another.</p>
   <p>Refusal cannot fix the {SW[1.5]["wrong"]} answered questions at τ = 1.5 whose answer misses the words: the evidence was there, and the answerer chose badly. That is Lesson 82’s sentence scorer, not a refusal problem.</p>
   {quizbox("q1")}
 '''))
@@ -68,7 +69,7 @@ S.append(dict(id="support", toc="Check support", h2="A support check that does n
    <tr><td>copied, unchanged (should pass)</td>{"".join(f'<td class="num">{SP[n]["copied"][0]} of {SP[n]["copied"][1]} pass</td>' for n in ("0.8", "0.9", "1.0"))}</tr>
    {prow("one number changed", "number")}{prow("one rare word swapped in from another lesson", "word")}{prow("cites a chunk from another lesson", "cite")}
   </tbody></table></div>
-  <p>A wrong citation is caught every time. A changed number is caught unless the new number happens to appear elsewhere in the chunk, which it did 9 times in 72. Some of the “words” swapped were numbers, which the number rule caught; the share alone caught 19 of 171 at 0.8. One wrong word among ten barely moves a share, so only “every word must be there” catches it. But a model rewords honest sentences too (“points” for “point”, a synonym), and that strict rule would refuse many of them. We could not measure that side without a model; measure it on yours before choosing. It took {R["support_us"]} microseconds a sentence.</p>
+  <p>A wrong citation is caught every time. A changed number is caught unless the new number happens to appear elsewhere in the chunk: at 0.8 and 0.9 that happened 9 times in 72, and at 1.0, where the word check also catches a few, 7 times. Some of the “words” swapped were numbers, which the number rule caught; the share alone caught 19 of 171 at 0.8. One wrong word among ten barely moves a share, so only “every word must be there” catches it. But a model rewords honest sentences too (“points” for “point”, a synonym), and that strict rule would refuse many of them. We could not measure that side without a model; measure it on yours before choosing. It took {R["support_us"]} microseconds a sentence.</p>
   {STEPS}
   {quizbox("q2")}
 '''))
@@ -139,7 +140,7 @@ QUIZ = {
    ["It is offline.", "It is not random.", "Not the reason.", None]],
   ["What did dropping weak sentences change?", ["It lost about a third of the answers that held the words", "Citations fell from 137 to 109, no answer lost", "It found several new answers that search had missed", "It doubled the number of words in each answer"], 1, "Citation share to the answer rose from 33.6% to 42.2%.",
    ["No answer was lost.", None, "Same answers.", "Fewer words."]],
-  ["A changed number passed the check 9 times in 72. Why?", ["The new number appeared elsewhere in the chunk", "The check ignores every number in the sentence entirely", "The chunks of the course hold no numbers at all", "The check was switched off for those sentences"], 0, "Checking that a number is in the chunk is not checking that it is the right one.",
+  ["At 0.8, a changed number passed the check 9 times in 72. Why?", ["The new number appeared elsewhere in the chunk", "The check ignores every number in the sentence entirely", "The chunks of the course hold no numbers at all", "The check was switched off for those sentences"], 0, "Checking that a number is in the chunk is not checking that it is the right one.",
    [None, "It checks them.", "They do.", "It ran."]],
   ["Which refusal message is safe when the user cannot see a document?", ["“That is in a restricted report.”", "“Ask for clearance to read report 7.”", "“That report exists but is hidden.”", "“The sources I can show you do not cover that.”"], 3, "Say nothing about what exists beyond the user’s view.",
    ["It leaks that it exists.", "It leaks a name.", "It leaks existence.", None]],
@@ -215,6 +216,8 @@ NOTEBOOK = [
  ("code", C2),
  ("md", "## 3. The refusal threshold, and a question word the collection never uses"),
  ("code", C3),
+ ("md", "## 3b. Choose the threshold on one half, report it on the other"),
+ ("code", "R = R if 'R' in dir() else {}\n" + REF.split("# ---------- choose the threshold on half the questions, report it on the other half (heldout.py in the experiment folder)\n", 1)[1] + "\nprint(R['heldout'])"),
  ("md", "## 4. Drop the sentences that only share a word"),
  ("code", C4),
  ("md", "## 5. A support check, tested on damaged sentences"),

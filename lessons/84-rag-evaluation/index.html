@@ -61,9 +61,10 @@
    <tr><td>answer</td><td>answered, and with the answer words</td><td class="num">55, 34</td></tr>
    <tr><td>answer</td><td><a href="../../glossary/#faithfulness">faithfulness</a>: sentences supported by their chunk</td><td class="num">1.0</td></tr>
    <tr><td>answer</td><td>citations to a chunk holding the answer</td><td class="num">43.9%</td></tr>
-   <tr><td>refusal</td><td>answerable refused / unanswerable answered</td><td class="num">5 / 3 of 30</td></tr>
+   <tr><td>refusal</td><td>answerable refused / unanswerable answered</td><td class="num">5 of 60 / 3 of 30</td></tr>
    <tr><td>agent</td><td>steps a question; time p50 / p95</td><td class="num">1.64; 1.18 / 1.77 ms</td></tr>
   </tbody></table></div>
+  <p>Mean reciprocal rank and context precision are both 0.867, and that is not a copying slip: every question here has exactly one chunk holding its answer, and none is first found below rank 5, so context precision over the top 5 reduces to 1 ÷ the rank of that chunk, which is the reciprocal rank. With several relevant chunks per question the two would differ. One more caution for this whole lesson: the refusal threshold was chosen on these same questions (Lesson 83 shows what held-out questions do to it).</p>
   <p>Read it from the top. Search is good: 55 of 60 contexts hold the answer words. The answer step is the weak part: only 34 answers carry them. Faithfulness is a perfect 1.0 and tells you nothing here, because every sentence is copied; all six answers marked wrong below were perfectly faithful. Faithful means “came from the sources”, not “answers the question”.</p>
   <p>How sure is 34 of 60? Lesson 81’s margin: 2 × √(0.567 × 0.433 ÷ 60) ≈ 0.128, so somewhere from about 44% to 69%. Sixty questions are enough to see a big change and too few to see a small one.</p>
 
@@ -106,7 +107,7 @@
   <div class="scroll-x"><table class="wtab"><thead><tr><th>judge</th><th>mean score, before → after</th><th>wrong answers that now pass</th></tr></thead><tbody>
    <tr><td>exact answer words</td><td class="num">0.60 → 0.75</td><td class="num">1</td></tr><tr><td>word overlap F1</td><td class="num">0.26 → 0.17</td><td class="num">0</td></tr><tr><td>covers the question’s words</td><td class="num">0.72 → 0.84</td><td class="num">2</td></tr>
   </tbody></table></div>
-  <p>Two judges rewarded length: more text, more chances to hold the words. The F1 judge punished it. None is neutral, so test every judge the same way: pad the answers, swap their order when the judge compares two, and let it judge answers from its own model beside others. Our program judges score one answer at a time, so swapping cannot change them; a model judge must be swapped and checked, as MT-Bench did.</p>
+  <p>Read the exact-words row with care. Its mean rose by three passes, and in all three the two added sentences really did contain the reference words: one answer marked wrong, one partly right and one right that it had failed. Whether that is bias or a better answer depends on whether a reader would find the words buried in the longer text. The coverage judge’s rise is plain bias: it passed two more wrong answers. The F1 judge punished length. None is neutral, so test every judge the same way: pad the answers, swap their order when the judge compares two, and let it judge answers from its own model beside others. Our program judges score one answer at a time, so swapping cannot change them; a model judge must be swapped and checked, as MT-Bench did.</p>
   <p>Libraries package these gauges. <a href="https://pypi.org/project/ragas/">RAGAS</a> (version 0.4.4, Apache-2.0) measures context precision, context recall, response relevancy and faithfulness, where faithfulness is the share of the answer’s claims that the context supports, judged by a model. <a href="https://pypi.org/project/deepeval/">DeepEval</a> (4.3.7, Apache-2.0) is a test framework for model outputs. Both call a model for their main metrics, so we did not run them here; run them against your own local model, and check them against your own marked answers before trusting their numbers.</p>
   <div class="quiz" data-quiz="q2"></div>
 

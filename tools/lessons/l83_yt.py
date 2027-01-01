@@ -18,7 +18,7 @@ except (TypeError, ValueError, IndexError):
     if unknown(query, True): return True
     idx, sc = search(query, 1)
     return float(sc[idx[0]]) / max(1, len(set(tokens(query)))) < tau'''),
-(9, "weight the words by rarity",
+(11, "weight the words by rarity",
  "One wrong word among ten barely moves a plain share. Write `weighted_share(sentence, chunk_text)`: the sum of `bm.idf.get(w, 0)` over the sentence's words (from `tokens`) found in the chunk, divided by the sum over all its words (return 1.0 for a sentence with no words).",
 '''def weighted_share(sentence, chunk_text):
     return ...

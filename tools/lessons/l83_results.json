@@ -1105,5 +1105,33 @@
     1
    ]
   ]
+ },
+ "heldout": {
+  "rule": "least 2 x (unanswerable answered) + (answerable refused), on the even-numbered questions",
+  "tau": 1.5,
+  "pick": {
+   "answered": 27,
+   "right": 17,
+   "refused_answerable": 3,
+   "answered_unanswerable": 1,
+   "n_a": 30,
+   "n_u": 15
+  },
+  "test": {
+   "answered": 28,
+   "right": 17,
+   "refused_answerable": 2,
+   "answered_unanswerable": 2,
+   "n_a": 30,
+   "n_u": 15
+  },
+  "test_at_1_5": {
+   "answered": 28,
+   "right": 17,
+   "refused_answerable": 2,
+   "answered_unanswerable": 2,
+   "n_a": 30,
+   "n_u": 15
+  }
  }
 }
