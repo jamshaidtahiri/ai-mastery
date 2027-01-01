@@ -179,7 +179,7 @@ LESSON = dict(
     keyterms=[("abstention", "abstention"), ("selective-answering", "coverage and risk"), ("support-check", "support check"), ("hallucination", "hallucination")],
     prev=("Lesson 82 · Grounded answers with citations", "Cite every sentence.", "../82-synthesis-citations/"),
     next=("Lesson 84 · Evaluating the whole system", "Retrieval, answers and agent runs, measured together.", "../84-rag-evaluation/"),
-    next_text="Lessons 82 and 83 each measured one part. Lesson 84 measures the whole system at once, compares a judge with answers marked by hand, and shows where judges are biased.",
+    next_text="Lessons 82 and 83 each measured one part. Lesson 84 measures the whole system at once, compares judges with 20 answers marked one by one, and shows where judges are biased.",
     read='Chip Huyen, <i>AI Engineering</i> (O’Reilly, 2025), chapter 4, on evaluating AI systems: defining what a good answer is, and checking factual consistency against the sources; then look again at the Self-RAG and CRAG walk-throughs from Lesson 65.',
 )
 
