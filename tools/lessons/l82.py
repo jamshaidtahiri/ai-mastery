@@ -4,7 +4,7 @@ Experiment (Intel Xeon 2.10 GHz, 4 cores, plain Python and NumPy; l82_ref.py, re
 fused by reciprocal rank 80.0 / 93.3 / 95.0%. Answer in the context, whole chunks: top 1 47 of 60 in 193 words, top 2 51 / 383, top 3 52 / 576,
 top 5 55 / 960, top 10 55 / 1,932. Best sentences of the top 10 chunks, by word budget: 20 words 31 / 23, 40 33 / 39, 60 37 / 59, 100 42 / 99,
 150 44 / 149. Default answer (top 5, 60 words, at most 3 sentences): the answer words appear in 35 of 60, and each time the sentence holding
-them cites a chunk that holds them; 46 of 137 citations point to a chunk holding the answer; 1.17 ms an answer. Citation recall and precision
+them cites a chunk that holds them; 46 of 137 citations point to a chunk holding the answer; 1.31 ms an answer. Citation recall and precision
 in ALCE's sense, with "supports" = every word of the sentence is in the cited chunk: 1.0 and 1.0 over 176 sentences (copied sentences, so by
 construction). Conflicts, 20 questions: "highest score" picked the right version 2 times with a planted newer unsigned sentence that copies the
 question's words, 4 with a signed newer correction; "newest" 0 and 20; "trusted, then newest" 20 and 20, reporting the unsigned rival 20 times.

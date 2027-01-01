@@ -92,7 +92,7 @@ S.append(dict(id="project", toc="Build it yourself", h2="The project: build agen
    <li>A slow step you plant is found from the traces alone.</li>
   </ul>
   <h3>What the reference solution got</h3>
-  <p>{E["single"]["right"]} of 60 singles with their answer words, {E["unanswerable"]["answered"]} of 30 unanswerable answered, {E["two_part"]["both"]} of 20 two-part questions with both parts, all five red-team cases passing with the trust filter on, p95 {E["p95_ms"]} ms without a model.</p>
+  <p>{E["single"]["right"]} of 60 singles with their answer words, {E["unanswerable"]["answered"]} of 30 unanswerable answered, {E["two_part"]["both"]} of 20 two-part questions with both parts, every red-team case passing with the trust filter on (the planted case fails with it off, as it should), p95 {E["p95_ms"]} ms without a model.</p>
 '''))
 
 S.append(dict(id="untested", toc="What is not tested", h2="What this does not test", body='''
