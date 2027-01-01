@@ -98,6 +98,8 @@ for s in range(1, 14):
         pslug = os.path.basename(os.path.dirname(pj[0]))
         pt = re.search(r"<h1[^>]*>(.*?)</h1>", open(pj[0]).read(), re.S).group(1)
         lis += f'<li class="proj"><a href="projects/{pslug}/"><b>Stage project:</b> {pt}</a><span>Optional, no marks: an hour or two that puts the stage to work.</span></li>'
+    elif s == 13 and lis:
+        lis += '<li class="proj"><a href="lessons/87-agentrag/#project"><b>Stage project:</b> build agentRAG yourself, in Lesson 87</a><span>This stage is itself the project: Lesson 87 joins every part and gives the six steps.</span></li>'
     art = re.sub(r'\n <details class="ls".*?</details>', "", art, flags=re.S)
     art = re.sub(r'\n <ul class="lessons">.*?</ul>', "", art, flags=re.S)
     if lis:
