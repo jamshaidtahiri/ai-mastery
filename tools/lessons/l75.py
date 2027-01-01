@@ -1,6 +1,6 @@
 """Lesson 75 · Edge hardware budgets.
 Sources opened on 29 Dec 2026: Raspberry Pi 5 product page: Broadcom BCM2712 2.4GHz quad-core 64-bit Arm Cortex-A76; LPDDR4X-4267 SDRAM
-(1, 2, 4, 8 and 16 GB); 5V/5A DC power via USB-C; memory bandwidth not stated. NVIDIA Jetson Orin Nano Super Developer Kit page: 67 INT8
+(1, 2, 4, 8 and 16 GB); 5V/5A DC power via USB-C; memory bandwidth not stated on the product page. Raspberry Pi's launch post (Sep 2023): "a 32-bit LPDDR4X SDRAM subsystem, running at 4267MT/s", so 4267e6 x 4 bytes = 17.1 GB/s theoretical peak (our arithmetic). NVIDIA Jetson Orin Nano Super Developer Kit page: 67 INT8
 TOPS; Ampere GPU with 1024 CUDA cores and 32 tensor cores; 6-core Arm Cortex-A78AE; 8GB 128-bit LPDDR5 102 GB/s; 7W to 25W.
 Experiment (Intel Xeon 2.10 GHz, 4 cores, llama-cpp-python 0.3.38, l75_ref.py; results l75_results.json): a Llama-type GGUF with random
 weights and the shape of a small model (308,347,904 weights; 1,024 wide, 24 layers, 16 heads; 96 KiB of keys and values a token at 16 bits),
@@ -48,7 +48,7 @@ S.append(dict(id="speed", toc="What sets speed", h2="Measured: speed follows the
   <ul>
    <li><b>Writing speed is set by bytes.</b> F16, Q8_0 and Q4_0 all read about {gbs("q8_0"):.0f} GB a second, so halving the file nearly doubled the speed: {FI["f16"]["tg"]["4"]:.0f}, {FI["q8_0"]["tg"]["4"]:.0f} and {FI["q4_0"]["tg"]["4"]:.0f} tokens a second. That is about {EFF * 100:.0f}% of what this machine can read, a fair rule of thumb for a processor.</li>
    <li><b>Q4_K_M was slower than Q4_0</b> although it is almost the same size: its blocks take more work to unpack, so on this processor it ran out of compute before memory. On another board the order can change. Measure.</li>
-   <li><b>Reading a prompt is different.</b> Then all 256 tokens use each weight while it is in the processor, so it ran {FI["q4_0"]["pp"]["4"] / FI["q4_0"]["tg"]["4"]:.0f} times faster than writing, and the bits matter much less. Here compute is the limit.</li>
+   <li><b>Reading a prompt is different.</b> Then all 256 tokens use each weight while it is in the processor, so it ran about 5 to 11 times faster than writing ({FI["q4_0"]["pp"]["4"] / FI["q4_0"]["tg"]["4"]:.1f} times for Q4_0, {FI["q8_0"]["pp"]["4"] / FI["q8_0"]["tg"]["4"]:.1f} for Q8_0), and the bits matter much less. Here compute is the limit.</li>
   </ul>
   {quizbox("q1")}
 '''))
@@ -71,10 +71,10 @@ S.append(dict(id="boards", toc="Two boards", h2="Two boards, by their makers’ 
   <div class="scroll-x"><table class="wtab"><thead><tr><th></th><th><a href="{PI["src"]}">Raspberry Pi 5</a></th><th><a href="{OR["src"]}">Jetson Orin Nano Super</a></th></tr></thead><tbody>
    <tr><td>processor</td><td>{PI["cpu"]}</td><td>{OR["cpu"]}, and a GPU: {OR["gpu"]}</td></tr>
    <tr><td>memory</td><td>{PI["ram"]}</td><td>{OR["ram"]}</td></tr>
-   <tr><td>memory speed</td><td>not published</td><td>{OR["bandwidth"]} GB/s</td></tr>
+   <tr><td>memory speed</td><td>not given on the product page; 32-bit at 4267 MT/s (launch post), so at most 17.1 GB/s by our arithmetic</td><td>{OR["bandwidth"]} GB/s</td></tr>
    <tr><td>power</td><td>{PI["power"]}</td><td>{OR["power"]}</td></tr>
   </tbody></table></div>
-  <p>For Qwen3-0.6B at 4.5 bits a weight (about {QW_W / 1e6:.0f} MB), the Orin’s ceiling is 102,000 / {QW_W / 1e6:.0f} ≈ {102e9 / QW_W:.0f} tokens a second; if it reached the share this Xeon did, about {102e9 / QW_W * EFF:.0f}. For the Pi 5 we cannot do the sum, because Raspberry Pi does not publish the memory speed; run the notebook’s read test on the board and use the same formula. Both boards hold that model easily in 8 GB: about {QW_W / 2**20:.0f} MiB of weights and 238 MiB of 8-bit cache for 4,096 tokens (Lesson 74).</p>
+  <p>For Qwen3-0.6B at 4.5 bits a weight (about {QW_W / 1e6:.0f} MB), the Orin’s ceiling is 102,000 / {QW_W / 1e6:.0f} ≈ {102e9 / QW_W:.0f} tokens a second; if it reached the share this Xeon did, about {102e9 / QW_W * EFF:.0f}. For the Pi 5 the product page gives no memory speed, but Raspberry Pi’s launch post describes a 32-bit memory running at 4,267 million transfers a second: 4,267 million × 4 bytes ≈ 17.1 GB/s at most, so a ceiling of 17,100 / {QW_W / 1e6:.0f} ≈ {17.07e9 / QW_W:.0f} tokens a second. That is our upper limit from the memory’s paper speed, not a maker’s figure or a measurement; a real board reads less than its peak, so run the notebook’s read test on it and use the same formula. Both boards hold that model easily in 8 GB: about {QW_W / 2**20:.0f} MiB of weights and 238 MiB of 8-bit cache for 4,096 tokens (Lesson 74).</p>
   {quizbox("q2")}
 '''))
 
@@ -84,7 +84,7 @@ S.append(dict(id="lab", toc="Budget lab", h2="Try it: plan a model for a board",
    <label for="bb">Bits a weight</label><select id="bb"><option>16</option><option>8.5</option><option selected>4.5</option><option>3.5</option></select>
    <label for="bc">Context tokens</label><input type="range" id="bc" min="512" max="32768" step="512" value="4096"><b id="bcv" class="num">4096</b>
    <label for="bk">Cache KiB a token at 16 bits</label><input type="number" id="bk" value="112" min="8" max="1024" style="width:5rem">
-   <label for="bs">Board</label><select id="bs"><option value="8,102">Orin Nano Super (8 GB, 102 GB/s)</option><option value="8,0">Raspberry Pi 5, 8 GB (speed: measure it)</option><option value="16,54">this Xeon (16 GB, 54 GB/s)</option></select></div>
+   <label for="bs">Board</label><select id="bs"><option value="8,102">Orin Nano Super (8 GB, 102 GB/s)</option><option value="8,17.1">Raspberry Pi 5, 8 GB (17.1 GB/s at most, derived)</option><option value="16,54">this Xeon (16 GB, 54 GB/s)</option></select></div>
   <div class="res" id="bres" aria-live="polite"></div>
   <ol class="try">
    <li>Raise the weights until the model no longer fits the Orin at 4.5 bits with 4,096 tokens. Now try 3.5 bits.</li>
@@ -134,7 +134,7 @@ QUIZ = {
  "q2": [
   ["What did going from 512 to 2,048 tokens of context add to memory?", ["The same 144 MiB in every row: the cache", "Nothing at all, because the weights did not change in size", "More for the 16-bit file", "Half the weights again"], 0, "The cache depends on tokens, not on the weights' bits.",
    [None, "The cache grows with tokens.", "It was the same in every row.", "Weights are loaded once."]],
-  ["Why can we not give a tokens-a-second ceiling for the Raspberry Pi 5?", ["It cannot run llama.cpp at all, even in a slow way", "Its maker does not publish its memory speed", "It has no memory", "It is too fast to measure"], 1, "Measure it on the board.",
+  ["Why is the Pi 5’s 51 tokens a second only an upper limit?", ["It cannot run llama.cpp at all, even in a slow way", "Real boards read less than the paper speed", "It has no memory", "It is too fast to measure"], 1, "Derived from 32 bits at 4,267 MT/s; measure it on the board.",
    ["It can.", None, "It has up to 16 GB.", "Nothing is too fast to measure."]],
  ],
  "final": [

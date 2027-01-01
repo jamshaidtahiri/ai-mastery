@@ -35,7 +35,7 @@ S.append(dict(id="done", toc="Done when", h2="You are done when", body='''
    <li>A changed byte, an added file, a missing file and a wrong public key are each refused on the far side, by name.</li>
    <li>The install refuses a changed wheel and an unlisted wheel, and installs exactly the four locked wheels otherwise.</li>
    <li>A planted request to order parts, from a mechanic’s question, is refused for the reason you expect; a lead’s order task asks a person first; a stuck loop places at most 3 orders.</li>
-   <li>Your log verifies, a changed entry and a cut-off end are both caught, and you can hand the witness one signed head.</li>
+   <li>Your log verifies, a changed entry and a cut-off end are both caught, and you can hand the witness one signed head. The cut is caught only against the newest head: a log cut back to an older head would still match that older head, so the witness must keep the latest one (Lesson 80).</li>
   </ul>
   <h3>What the reference solution got</h3>
   <p>REFTEXT</p>

@@ -59,7 +59,7 @@
    <li><b>The packages, as wheels.</b> <code>pip download</code> fetches each package and everything it depends on, as ready-built files called wheels. We asked for 3 packages and got <b>12</b>, 23.1 MB. The <code>gguf</code> reader needs <code>requests</code>, and <code>requests</code> brings four more: requests, urllib3, certifi, idna, charset-normalizer. Five of the twelve wheels are a web client, for a machine that will never see the web. They are harmless with no network, but every one is code you carry in, so look at what you are given.</li>
    <li><b>A lock file.</b> One line for each wheel: its exact version and the SHA-256 hash of its file, such as <code>idna==3.22 --hash=sha256:31a3…</code>. pip’s <a href="https://pip.pypa.io/en/stable/topics/secure-installs/">hash-checking mode</a> then refuses any file whose hash differs, and refuses to install anything not listed. It is all or nothing: every package and every dependency must be pinned and hashed.</li>
    <li><b>The model and its settings.</b> Our Q4_0 model, 715,616 bytes, and a small config file.</li>
-   <li><b>A <a href="../../glossary/#manifest">manifest</a>.</b> The name, size and SHA-256 of every file in the bundle, written last on the connected side. Hashing all 14 files took 26.4 ms.</li>
+   <li><b>A <a href="../../glossary/#manifest">manifest</a>.</b> The name, size and SHA-256 of every file in the bundle, written last on the connected side. Hashing all 14 files of our test bundle, the 12 wheels, the lock file and the model, took 26.4 ms; we left the config out of that test.</li>
   </ul>
   <div class="quiz" data-quiz="q1"></div>
 
@@ -215,7 +215,7 @@ function go(){const B=$('gb').checked,A=$('ga').checked,M=$('gm').checked,P=$('g
  if(B)man.push('changed: model/charlm-q4_0.gguf');if(A)man.push('not in the manifest: wheels/helper-1.0-py3-none-any.whl');if(M)man.push('missing: wheels/pycparser-3.12-py3-none-any.whl');
  if(M)pip.push('ERROR: No matching distribution found for pycparser==3.12');
  if(P&&!M)pip.push('ERROR: … is not a supported wheel on this platform');
- log.push('manifest check: '+(man.length?'\n  '+man.join('\n  '):'all 14 files match'));
+ log.push('manifest check: '+(man.length?'\n  '+man.join('\n  '):'all 15 files match (12 wheels, lock, model, config)'));
  log.push('pip install --no-index --require-hashes: '+(pip.length?'\n  '+pip.join('\n  '):'installed exactly the 12 locked wheels'+(A?' (the added wheel is not in the lock, so pip ignores it)':'')));
  if(B&&!M&&!P)log.push('pip never reads the model file, so only the manifest saw the change.');
  if(P)log.push('The manifest only says the files arrived unchanged; whether they suit the machine shows at install. Test on a matching machine before you carry.');

@@ -94,6 +94,7 @@
    <li><b>Ask for Q2_K, get Q4_0.</b> K-quants need rows that divide by 256; ours have 128 or 344 numbers, so llama.cpp fell back to other types without stopping. The Q2_K file is byte for byte the size of the Q4_0 one. Always read back what you got.</li>
    <li><b>Some tensors stayed at 16 bits.</b> The four <code>ffn_down</code> layers have rows of 344, which do not divide even by 32, so they were never quantised.</li>
    <li><b>The losses here are on a different set of windows</b> from the table above, so compare within each table, not across them.</li>
+   <li><b>Do not rank the types by these losses.</b> The gaps are a few thousandths, and the file made mostly of 5-bit tensors (asked for Q4_K_M) scored worse than the plain 4-bit one, which a real difference in precision would not do. On a model this small the windows we happened to score decide gaps this size; we did not measure how far they move between window sets, so treat them as a tie.</li>
   </ul>
   <p>A model built for llama.cpp, with widths such as 1,024 or 4,096, has none of these problems. A small model of your own may, and the fall-back is silent.</p>
 

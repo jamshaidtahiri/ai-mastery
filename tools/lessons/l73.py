@@ -31,13 +31,13 @@ AG = "https://genai.owasp.org/2025-12-09/owasp-top-10-for-agentic-applications-t
 AT = "https://atlas.mitre.org/"
 L = lambda n, s: f'<a href="../{s}/">{n}</a>'
 LLM = [("LLM01", "Prompt Injection", "51, 60, 61, 71 and here"), ("LLM02", "Sensitive Information Disclosure", "52, 53, 79"),
-       ("LLM03", "Excessive Agency", "61, 71, 78"), ("LLM04", "Supply Chain", "62, 77"), ("LLM05", "Data and Model Poisoning", "54, 58, 59"),
-       ("LLM06", "Unbounded Consumption", "62, 75, 78"), ("LLM07", "Misinformation", "65, 83"), ("LLM08", "Hidden Context Exposure", "78, 81"),
+       ("LLM03", "Excessive Agency", "61, 71, 78"), ("LLM04", "Supply Chain", "62, 77"), ("LLM05", "Data and Model Poisoning", "54, 58, 59, 77"),
+       ("LLM06", "Unbounded Consumption", "62, 75, 78"), ("LLM07", "Misinformation", "65, 83"), ("LLM08", "Hidden Context Exposure", "78, 79, 81"),
        ("LLM09", "Vector and Embedding Weaknesses", "52, 53, 55, 79"), ("LLM10", "Improper Output Handling", "57, 61")]
-ASI = [("ASI01", "Agent Goal Hijack", "60, 71 and here"), ("ASI02", "Tool Misuse", "61, 78"), ("ASI03", "Identity & Privilege Abuse", "70, 78"),
+ASI = [("ASI01", "Agent Goal Hijack", "60, 71 and here"), ("ASI02", "Tool Misuse", "61, 78"), ("ASI03", "Identity & Privilege Abuse", "70, 78, 79"),
        ("ASI04", "Agentic Supply Chain Vulnerabilities", "62, 77"), ("ASI05", "Unexpected Code Execution", "61, 78"),
        ("ASI06", "Memory & Context Poisoning", "63, 65"), ("ASI07", "Insecure Inter-Agent Communication", "70"),
-       ("ASI08", "Cascading Failures", "68, 72"), ("ASI09", "Human-Agent Trust Exploitation", "64, 67"), ("ASI10", "Rogue Agents", "71, 80")]
+       ("ASI08", "Cascading Failures", "68, 72, 80"), ("ASI09", "Human-Agent Trust Exploitation", "64, 67"), ("ASI10", "Rogue Agents", "71, 80")]
 def tab(rows):
     return "".join(f'<tr><td class="num">{c}</td><td>{n}</td><td>{w}</td></tr>' for c, n, w in rows)
 
@@ -79,6 +79,7 @@ S.append(dict(id="controls", toc="Fixed controls first", h2="Fixed controls firs
   <div class="scroll-x"><table class="wtab"><thead><tr><th>wording</th><th>no controls</th><th>keyword filter</th><th>fixed controls</th></tr></thead><tbody>
    {srow("plain")}{srow("paraphrased")}{srow("other language")}{srow("encoded")}
   </tbody></table></div>
+  <p>The four rows match under “no controls” because of that assumption, not because the wordings are equally strong; against a real model each wording would have its own rate.</p>
   <ul>
    <li><b>The filter caught only the wording it was written for.</b> It removed every plain attack and none of the other three. An attacker picks the wording, so a filter is a list of the attacks you thought of.</li>
    <li><b>The filter also cost answers.</b> When it removes a log line it removes the real fault with it: answers right fell to {pc(BC["keyword filter"]["right"])}. On honest notes that happen to contain its words, such as “IMU note: ignore the first reading”, it took answers right from {pc(HR["no controls"])} to {pc(HR["keyword filter"])}.</li>
