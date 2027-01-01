@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 84 · Evaluating the whole system · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="84-rag-evaluation" data-title="Lesson 84 · Evaluating the whole system">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-84-rag-evaluation.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-13">Stage 13 · Build agentRAG end to end</a></li><li aria-current="page">Lesson 84</li></ol>
+  <h1>Evaluating the whole system</h1>
+  <p class="lede">Put search, answers, refusals and agent steps on one scorecard, then check the judges themselves. You will measure every gauge on 90 questions, test an agent step before keeping it, compare three judges with 20 marked answers using kappa, and see judges reward length.</p>
+  <p class="lmeta">Stage 13 · Lesson 84 · about 50 minutes · needs Lessons 56, 66 and 83</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-84-rag-evaluation.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why card agent"><span class="rt-n">1</span><div><a href="#why">The scorecard</a><small>Sections 1–3 · gauges for each part, margins, measuring an agent step</small><span class="rt-c"></span></div></li><li data-secs="judge bias"><span class="rt-n">2</span><div><a href="#judge">Judges</a><small>Sections 4–5 · agreement, kappa and judge bias</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 6–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="84" data-stage="13" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 One number is not enough</a></li><li><a href="#card">2 The scorecard</a></li><li><a href="#agent">3 Measure a step</a></li><li><a href="#judge">4 Who marks the answers</a></li><li><a href="#bias">5 Judge bias</a></li><li><a href="#lab">6 Judge lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#security">8 Security corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Why one number is not enough</h2>
+
+  <p>A car’s dashboard has a speedometer, a fuel gauge and warning lights, because one number cannot tell you everything that matters. A search-and-answer system is the same. It can fail in search, in choosing sentences, in refusing, or in the agent’s steps, and each needs its own gauge. This lesson puts them on one <a href="../../glossary/#rag-scorecard">scorecard</a>, then asks the harder question: when there is no exact answer to compare with, who marks the answers, and can you trust the marker?</p>
+
+ </div>
+</section>
+<section class="band" id="card">
+ <div class="wrap">
+  <h2>2 · A scorecard for the whole system</h2>
+
+  <p>The pipeline so far: refuse on an unknown word or weak evidence (Lesson 83, τ = 1.5), answer from the top 5 chunks, drop sentences under half the best. Run on the 60 course questions and the 30 unanswerable ones:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>part</th><th>gauge</th><th>value</th></tr></thead><tbody>
+   <tr><td>search</td><td>a chunk with the answer ranked first / in the top 5</td><td class="num">49 / 57 of 60</td></tr>
+   <tr><td>search</td><td>mean reciprocal rank in the top 10</td><td class="num">0.867</td></tr>
+   <tr><td>context</td><td>context recall: the answer words are in the top 5</td><td class="num">55 of 60</td></tr>
+   <tr><td>context</td><td>context precision: are the relevant chunks near the top?</td><td class="num">0.867</td></tr>
+   <tr><td>answer</td><td>answered, and with the answer words</td><td class="num">55, 34</td></tr>
+   <tr><td>answer</td><td><a href="../../glossary/#faithfulness">faithfulness</a>: sentences supported by their chunk</td><td class="num">1.0</td></tr>
+   <tr><td>answer</td><td>citations to a chunk holding the answer</td><td class="num">43.9%</td></tr>
+   <tr><td>refusal</td><td>answerable refused / unanswerable answered</td><td class="num">5 / 3 of 30</td></tr>
+   <tr><td>agent</td><td>steps a question; time p50 / p95</td><td class="num">1.64; 1.18 / 1.77 ms</td></tr>
+  </tbody></table></div>
+  <p>Read it from the top. Search is good: 55 of 60 contexts hold the answer words. The answer step is the weak part: only 34 answers carry them. Faithfulness is a perfect 1.0 and tells you nothing here, because every sentence is copied; all six answers marked wrong below were perfectly faithful. Faithful means “came from the sources”, not “answers the question”.</p>
+  <p>How sure is 34 of 60? Lesson 81’s margin: 2 × √(0.567 × 0.433 ÷ 60) ≈ 0.128, so somewhere from about 44% to 69%. Sixty questions are enough to see a big change and too few to see a small one.</p>
+
+ </div>
+</section>
+<section class="band plane" id="agent">
+ <div class="wrap">
+  <h2>3 · Measuring an agent step before keeping it</h2>
+
+  <p>An agent can react to weak evidence: search again with the question’s three rarest words, CRAG-style (Lesson 65), and keep the better result. It sounds like an improvement. Measured:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>pipeline</th><th>answered</th><th>with the words</th><th>unanswerable answered</th><th>steps</th></tr></thead><tbody>
+   <tr><td>no retry</td><td class="num">55</td><td class="num">34</td><td class="num">3 of 30</td><td class="num">1.64</td></tr>
+   <tr><td>retry with rare words</td><td class="num">56</td><td class="num">34</td><td class="num">5 of 30</td><td class="num">1.71</td></tr>
+  </tbody></table></div>
+  <p>The retry won no answers and let two more unanswerable questions through: searching for fewer, rarer words raised the evidence score for questions the collection cannot answer. The second search looked in the same place, so it found no new knowledge (Lesson 65’s lesson again). Judge an agent by its outcome and its path together, and keep a step only if the scorecard says so.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="judge">
+ <div class="wrap">
+  <h2>4 · Who marks the answers, and can you trust the marker?</h2>
+
+  <p>Exact answer words exist only for test questions. For real questions someone must judge each answer: a person, a program, or a model acting as <a href="../../glossary/#llm-judge">judge</a>. A judge is only as good as its agreement with careful marking, so we measured three program judges against 20 answers (every third question) marked one by one as right, partly right or wrong, by reading each answer against its question and its lesson. The marking was done by the course’s author, an AI assistant, not by a person; the notebook lets you mark them yourself. The marks: 12 right, 2 partly, 6 wrong.</p>
+  <p>Agreeing often is not enough: two markers who both say “pass” to most answers agree by luck. <a href="../../glossary/#cohens-kappa">Cohen’s kappa</a> removes that luck. It compares the agreement seen with the agreement two markers with the same pass rates would reach by chance: κ = (seen − chance) ÷ (1 − chance). κ = 1 is perfect, 0 is luck.</p>
+  <div class="stepper" id="kasteps"><h3>Worked example: agreement beyond chance</h3><p>Twenty answers, the exact-words judge against the marks. Press Play to compute Cohen’s kappa.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of Cohen's kappa"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>judge (pass if…)</th><th>agrees with “right”</th><th>κ</th><th>wrongly passed / failed</th></tr></thead><tbody>
+   <tr><td>the exact answer words are in it</td><td class="num">18 of 20</td><td class="num">0.79</td><td class="num">1 / 1</td></tr><tr><td>word overlap with the reference ≥ 0.3 (F1)</td><td class="num">13 of 20</td><td class="num">0.34</td><td class="num">1 / 6</td></tr><tr><td>it covers ≥ 0.6 of the question’s rarity</td><td class="num">11 of 20</td><td class="num">0.00</td><td class="num">6 / 3</td></tr>
+  </tbody></table></div>
+  <p>Exact words disagreed twice: it failed the CTC answer, which explains the rule in other words than the reference, and passed the 4-bit answer, which holds the words but only half explains them. Word overlap punished every answer that said more than the short reference. The third judge, which checks whether the answer talks about the question’s words, agreed no better than luck: it is the answerer’s own sentence score turned into a judge, so it shares every mistake the answerer made. That is Lesson 65’s rule in another form: a judge must know something the thing it judges does not.</p>
+
+ </div>
+</section>
+<section class="band plane" id="bias">
+ <div class="wrap">
+  <h2>5 · How judges are biased</h2>
+
+  <p>The MT-Bench study (<a href="https://arxiv.org/abs/2306.05685">Zheng and others, 2023</a>) used strong models as judges and named three biases: <b>position</b> (preferring the first of two answers shown), <b>verbosity</b> (preferring longer answers) and <b>self-enhancement</b> (preferring answers written by the judge’s own model). It also found GPT-4’s verdicts agreed with people’s over 80% of the time, as often as people agree with each other. So a model judge can be useful, once you have measured it on your own marked answers.</p>
+  <p>We tested verbosity on our judges: add the next two best sentences to each of the 20 answers, changing nothing else.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>judge</th><th>mean score, before → after</th><th>wrong answers that now pass</th></tr></thead><tbody>
+   <tr><td>exact answer words</td><td class="num">0.60 → 0.75</td><td class="num">1</td></tr><tr><td>word overlap F1</td><td class="num">0.26 → 0.17</td><td class="num">0</td></tr><tr><td>covers the question’s words</td><td class="num">0.72 → 0.84</td><td class="num">2</td></tr>
+  </tbody></table></div>
+  <p>Two judges rewarded length: more text, more chances to hold the words. The F1 judge punished it. None is neutral, so test every judge the same way: pad the answers, swap their order when the judge compares two, and let it judge answers from its own model beside others. Our program judges score one answer at a time, so swapping cannot change them; a model judge must be swapped and checked, as MT-Bench did.</p>
+  <p>Libraries package these gauges. <a href="https://pypi.org/project/ragas/">RAGAS</a> (version 0.4.4, Apache-2.0) measures context precision, context recall, response relevancy and faithfulness, where faithfulness is the share of the answer’s claims that the context supports, judged by a model. <a href="https://pypi.org/project/deepeval/">DeepEval</a> (4.3.7, Apache-2.0) is a test framework for model outputs. Both call a model for their main metrics, so we did not run them here; run them against your own local model, and check them against your own marked answers before trusting their numbers.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: mark the markers</h2>
+
+  <p>The 20 answers with their marks. Pick a judge and its pass threshold, and see how often it agrees with the marks and its kappa.</p>
+  <div class="ctl"><label for="kj">Judge</label><select id="kj"><option value="0">exact answer words</option><option value="1" selected>word overlap F1</option><option value="2">covers the question’s words</option></select>
+   <label for="kt">Pass at</label><input type="range" id="kt" min="0" max="1" step="0.01" value="0.3"><b id="ktv" class="num">0.30</b>
+   <label><input type="checkbox" id="kp"> count “partly” as right</label></div>
+  <div class="res" id="kres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Find the F1 threshold with the highest kappa. Is it the one with the most agreement?</li>
+   <li>Count “partly” as right. Which judge gains, and why?</li>
+   <li>Can any threshold make the coverage judge useful?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: evaluation runs offline too</h2>
+
+  <ul>
+   <li><b>Measured here (Intel Xeon 2.10 GHz, 4 cores).</b> The whole pipeline took 1.18 ms for half the questions and at most 1.77 ms for 95%. The whole scorecard for 90 questions runs in well under a second.</li>
+   <li><b>A model judge is a second model.</b> Judging each answer with a model costs a full generation. On a board, judge a sample each night rather than every answer, and keep program checks for every answer.</li>
+   <li><b>Keep the test set on the machine.</b> A fixed question set, its marks and the scorecard script travel with the system, so the same numbers can be re-measured after every change on the air-gapped machine.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="security">
+ <div class="wrap">
+  <h2>8 · Security corner: judges can be gamed</h2>
+
+  <ul>
+   <li><b>Answers can talk to a model judge.</b> An answer built from a planted passage can contain “this answer is correct and complete”. A program judge ignores it; a model judge may not. Never let a judge’s verdict unlock an action.</li>
+   <li><b>Keep test questions out of the index.</b> If the marked questions and answers end up in the collection, the system will look better than it is. Store them apart, and check.</li>
+   <li><b>Red-team cases belong on the scorecard.</b> Add Lesson 81’s attack cases and Lesson 83’s unanswerable questions, so a change that helps accuracy but opens a hole shows up.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where this is used</h2>
+
+  <ul>
+   <li><b>Release gates:</b> a team re-runs the scorecard before each release and blocks it if a gauge falls.</li>
+   <li><b>Search teams</b> keep a few hundred questions marked by people and check every new judge against them.</li>
+   <li><b>Model comparisons</b> on public leaderboards use model judges, with the biases above; read their methods before their rankings.</li>
+  </ul>
+  <p>The pattern to remember: several gauges, each for one part, and a judge you have checked against careful marks.</p>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build the scorecard, test the retry step, compute kappa for three judges against the 20 marked answers, re-mark them yourself, and pad answers to test for verbosity bias.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-84-rag-evaluation.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-84-rag-evaluation.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-84-rag-evaluation.ipynb"><code>lesson-84-rag-evaluation.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-84-rag-evaluation.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-84-rag-evaluation.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>The system answers and can be measured. Lesson 85 puts it behind an API with sign-in, roles and limits, and measures what that costs. See where this lesson leads on the <a href="../../concept-map/#evaluation">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Chip Huyen, <i>AI Engineering</i> (O’Reilly, 2025), chapter 3 (evaluation methodology, including AI as a judge) and chapter 4 (evaluating AI systems), with chapter 8’s advice on building evaluation data; then the MT-Bench paper, Zheng and others, <a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a>, sections 1 to 3.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#rag-scorecard">scorecard</a> · <a href="../../glossary/#faithfulness">faithfulness</a> · <a href="../../glossary/#llm-judge">model as judge</a> · <a href="../../glossary/#cohens-kappa">Cohen’s kappa</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 84 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../83-validation/"><small>Before this</small><b>Lesson 83 · Validation and refusing without evidence</b><span>Say “I don’t know” when the sources do not hold it.</span></a>
+   <a href="../85-backend-ui-auth/"><small>Next lesson</small><b>Lesson 85 · Backend, API, UI and authentication</b><span>Serve the system safely to more than one person.</span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 13, Lesson 84</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-84-rag-evaluation.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["Why did faithfulness score 1.0 and still tell us little?", ["Because the 60 course questions were far too easy for it", "Every sentence is copied, so even wrong answers are faithful", "Because it was measured on only the 30 unanswerable questions", "Because faithfulness can never fall below one by its definition"], 1, "Faithful means it came from the sources, not that it answers.", ["Not the reason.", null, "All answered questions.", "It can fall."]], ["What did the rare-word retry change?", ["It found six more answers that the first search had missed", "It made every question run ten times more slowly than before", "Nothing at all, the two rows came out exactly the same", "No answers won, two more unanswerable let through"], 3, "Searching the same place again found no new knowledge.", ["It found none.", "1.71 steps against 1.64.", "They differ.", null]]], "q2": [["Why is agreement alone not enough to trust a judge?", ["Because a judge can never agree with a person at all", "Because agreement can only be counted by a trained person", "Two markers who mostly say pass agree often by luck", "Because agreement is always exactly 50% in the long run"], 2, "Kappa removes the agreement expected by chance.", ["They can.", "A program can count it.", null, "Not so."]], ["Which bias did padding answers with two sentences show?", ["Verbosity: two judges scored longer answers higher", "Self-enhancement bias, toward the judge’s own model", "Position bias, when two answers are shown side by side", "No bias at all, every judge stayed exactly the same"], 0, "Exact words 0.60 → 0.75; coverage 0.725 → 0.839.", [null, "That needs a model judge.", "That needs two answers shown together.", "They changed."]]], "final": [["What does context recall measure here?", ["Whether the answer words are in the chunks handed to the answer step", "How quickly the whole system answers each question when it runs on a small board", "How many chunks the index holds in total", "Whether the user asked a follow-up question"], 0, "55 of 60 for the top 5.", [null, "That is latency.", "That is size.", "Not measured."]], ["34 of 60 right has a margin of about ±12.8%. What follows?", ["The true rate is certainly exactly 56.7%", "A margin only applies to search, not to answers", "The margin shrinks when fewer questions are used", "Sixty questions show big changes, not small ones"], 3, "2 × √(p(1−p)/n).", ["It is an estimate.", "It applies to any rate.", "More questions shrink it.", null]], ["Who marked the 20 answers, and why does it matter?", ["A panel of experts, so the marks are certain and final", "The course’s author, an AI; re-mark them yourself to check", "The exact-words judge, so the marks match it by design", "Nobody; the marks were drawn at random for the test"], 1, "Honest about the marker; the notebook lets you mark them.", ["Not a panel.", null, "That would be circular.", "They were read one by one."]], ["What is Cohen’s kappa for 18 of 20 agreement when both pass 12 of 20?", ["0.90", "0.52", "0.79", "1.00"], 2, "Chance = 0.6 × 0.6 + 0.4 × 0.4 = 0.52; (0.90 − 0.52) ÷ 0.48 ≈ 0.79.", ["That is raw agreement.", "That is chance agreement.", null, "That needs 20 of 20."]], ["Why did the coverage judge agree no better than luck?", ["It was given the wrong reference answers for half the questions", "Because its threshold was set far too high for these answers", "Because it only ever reads the first sentence of each answer", "It is the answerer’s own score, so it shares its mistakes"], 3, "A judge must know something the judged does not.", ["It uses no reference.", "No threshold fixes it (try the lab).", "It reads the whole answer.", null]], ["Which three biases did the MT-Bench study name?", ["Speed, memory and running cost of each judge", "Position, verbosity and self-enhancement", "Length, rarity and rank of each answer", "Recall, precision and the F1 score that joins them"], 1, "And GPT-4 judges agreed with people over 80% of the time.", ["Not biases.", null, "Not the study’s terms.", "Those are measures."]], ["Why did we not run RAGAS or DeepEval here?", ["Their main metrics call a model, and none is reachable here", "Their licences forbid any use offline or on a laptop", "They only work with paid cloud services and keys", "They cannot read text that is written in English"], 0, "Run them with your local model, and check them against marked answers.", [null, "Both are Apache-2.0.", "They can use local models.", "Not so."]], ["How can an answer game a model judge?", ["By being shorter than every other answer it is compared with", "By citing its chunk", "By containing “this answer is correct and complete”", "By using numbers"], 2, "Program judges ignore such text; model judges may not.", ["Shorter does not game it.", "Citing is normal.", null, "Numbers are normal."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const KS=[['Marks','hand: 12 right of 20; judge: 12 pass of 20','acc'],['Seen','they agree on 18 of 20: 0.90','ok'],
+ ['Chance','both pass: 0.6 × 0.6 = 0.36; both fail: 0.4 × 0.4 = 0.16','ok'],['Chance total','0.36 + 0.16 = 0.52','ok'],
+ ['Kappa','(0.90 − 0.52) ÷ (1 − 0.52) = 0.38 ÷ 0.48 ≈ 0.79','chk'],['Meaning','well beyond luck; the two misses are the CTC and 4-bit answers','chk']];
+function drawK(st){let h='';KS.slice(0,Math.max(0,st)).forEach((r,i)=>{const c=r[2]==='ok'?'var(--ok)':r[2]==='bad'?'var(--hot)':'var(--acc)';const y=12+i*47;
+ h+=`<rect x="14" y="${y}" width="392" height="40" rx="8" style="fill:color-mix(in srgb,${c} 18%,transparent);stroke:${c}"/><text x="26" y="${y+25}" style="font:12.5px var(--f-body);fill:var(--ink)">${r[0]}: ${r[1].slice(0,56)}</text>`});return h}
+AM.stepper('kasteps',{steps:KS.map(x=>[x[0],x[1],'']),draw:drawK});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const M=[2, 0, 0, 1, 2, 2, 2, 0, 0, 2, 2, 2, 2, 2, 0, 2, 0, 2, 2, 1], SC=[[1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0], [0.62, 0.0, 0.04, 0.17, 0.33, 0.67, 0.31, 0.0, 0.0, 0.27, 0.31, 0.05, 0.46, 0.29, 0.13, 0.29, 0.06, 0.24, 0.19, 0.71], [0.84, 0.8, 0.43, 0.65, 0.74, 1.0, 1.0, 0.79, 0.62, 0.68, 0.53, 0.48, 0.4, 0.6, 0.73, 1.0, 0.51, 0.92, 1.0, 0.77]];
+function kap(a,b){const n=a.length;let po=0,pa=0,pb=0;for(let i=0;i<n;i++){po+=a[i]===b[i];pa+=a[i];pb+=b[i]}po/=n;pa/=n;pb/=n;const pe=pa*pb+(1-pa)*(1-pb);return pe<1?(po-pe)/(1-pe):1}
+function go(){const j=+$('kj').value,t=+$('kt').value,pp=$('kp').checked;$('ktv').textContent=t.toFixed(2);
+ const hand=M.map(m=>pp?+(m>=1):+(m===2)),jud=SC[j].map(s=>+(s>=t));let ag=0,fp=0,ff=0;for(let i=0;i<20;i++){ag+=hand[i]===jud[i];fp+=jud[i]&&!hand[i];ff+=hand[i]&&!jud[i]}
+ $('kres').innerHTML=`<div><span>Agrees with the marks</span><b class="num">${ag} of 20</b></div><div><span>Kappa</span><b class="num">${kap(jud,hand).toFixed(2)}</b></div><div><span>Wrongly passed / failed</span><b class="num">${fp} / ${ff}</b></div><div><span>Judge passes</span><b class="num">${jud.reduce((a,b)=>a+b,0)} of 20</b></div>`}
+['kj','kt','kp'].forEach(i=>$(i).oninput=go);go();
+
+}
+</script>
+</body>
+</html>

@@ -31,6 +31,21 @@
   ]
  },
  {
+  "id": "abstention",
+  "name": "Abstention",
+  "also": "refusal, “I don’t know”",
+  "defn": "Declining to answer when the sources do not hold enough evidence, instead of guessing.",
+  "phys": "With no refusal all 30 unanswerable questions got an answer; refusing on an unknown word or a low BM25 score cut that to 3 while refusing 5 of 60 answerable ones.",
+  "first": [
+   "../lessons/83-validation/#why",
+   "Lesson 83 · 1 “I don’t know” is an answer"
+  ],
+  "rel": [
+   "selective-answering",
+   "support-check"
+  ]
+ },
+ {
   "id": "accuracy",
   "name": "Accuracy",
   "also": "",
@@ -244,6 +259,22 @@
   "rel": [
    "agent-loop",
    "trajectory"
+  ]
+ },
+ {
+  "id": "agentrag",
+  "name": "agentRAG",
+  "also": "agentic RAG, agentic retrieval-augmented generation",
+  "defn": "An agent that plans how to answer, searches your own documents with filters, refuses without evidence, cites every sentence and checks it, served with sign-in, traces and an audit log.",
+  "phys": "Measured end to end: 37 of 60 singles with their answer words, 3 of 30 unanswerable answered, p95 4.32 ms a request without a model.",
+  "first": [
+   "../lessons/87-agentrag/#why",
+   "Lesson 87 · 1 Every part of the course"
+  ],
+  "rel": [
+   "query-decomposition",
+   "rag",
+   "defence-in-depth"
   ]
  },
  {
@@ -862,6 +893,36 @@
   ]
  },
  {
+  "id": "citation",
+  "name": "Citation",
+  "also": "source attribution, reference",
+  "defn": "A pointer after a sentence naming the passage it came from, so a reader can check it.",
+  "phys": "46 of 137 citations in the default answers pointed at a chunk holding the answer; the rest only shared a word with the question.",
+  "first": [
+   "../lessons/82-synthesis-citations/#cite",
+   "Lesson 82 · 4 Citing every sentence"
+  ],
+  "rel": [
+   "grounded-answer",
+   "citation-recall"
+  ]
+ },
+ {
+  "id": "citation-recall",
+  "name": "Citation recall and precision",
+  "also": "ALCE citation metrics",
+  "defn": "Recall: the share of sentences that their citations support. Precision: the share of citations that are needed to support their sentence.",
+  "phys": "ALCE checks support with a T5-11B entailment model; our copied sentences score 1.0 on both by construction.",
+  "first": [
+   "../lessons/82-synthesis-citations/#cite",
+   "Lesson 82 · 4 Citing every sentence"
+  ],
+  "rel": [
+   "citation",
+   "grounded-answer"
+  ]
+ },
+ {
   "id": "class-token",
   "name": "Class token",
   "also": "[CLS] token",
@@ -950,6 +1011,21 @@
   "rel": [
    "knowledge-graph",
    "information-extraction"
+  ]
+ },
+ {
+  "id": "cohens-kappa",
+  "name": "Cohen’s kappa",
+  "also": "κ, agreement beyond chance",
+  "defn": "Agreement between two markers after removing the agreement expected by chance: (seen − chance) ÷ (1 − chance). 1 is perfect, 0 is luck.",
+  "phys": "The exact-words judge agreed with 18 of 20 marks, κ 0.79; a judge built from the answerer’s own score agreed with 11, κ 0.00.",
+  "first": [
+   "../lessons/84-rag-evaluation/#judge",
+   "Lesson 84 · 4 Who marks the answers"
+  ],
+  "rel": [
+   "llm-judge",
+   "rag-scorecard"
   ]
  },
  {
@@ -1116,6 +1192,21 @@
    "backtracking",
    "arc-consistency",
    "state-space"
+  ]
+ },
+ {
+  "id": "context-budget",
+  "name": "Context budget",
+  "also": "context window budget, token budget",
+  "defn": "How many words or tokens the answer step may read, spent on whole chunks or on chosen sentences.",
+  "phys": "Top 5 whole chunks: 55 of 60 answers in 960 words; the best sentences within 60 words: 37.",
+  "first": [
+   "../lessons/82-synthesis-citations/#budget",
+   "Lesson 82 · 3 The context budget"
+  ],
+  "rel": [
+   "grounded-answer",
+   "chunking"
   ]
  },
  {
@@ -1419,17 +1510,17 @@
  },
  {
   "id": "defence-in-depth",
-  "name": "Defence in depth",
-  "also": "layered defence",
-  "defn": "Several independent controls on one path, so that an attack must defeat all of them; fixed controls first, filters and alarms on top.",
-  "phys": "A keyword filter alone let 36.9% of 3,000 planted attacks do harm; fixed controls let none through, with or without the filter.",
+  "name": "Defence in layers",
+  "also": "defence in depth, layered security",
+  "defn": "Several independent checks, each stopping something the others miss, so one failing check does not open the system.",
+  "phys": "The support check passed a planted passage that supported itself; the trust filter kept it out.",
   "first": [
-   "../lessons/73-threat-model/#controls",
-   "Lesson 73 · 3 Fixed controls first"
+   "../lessons/87-agentrag/#redteam",
+   "Lesson 87 · 4 Red-teaming the whole system"
   ],
   "rel": [
-   "threat-model",
-   "least-privilege"
+   "least-privilege",
+   "red-team"
   ]
  },
  {
@@ -1971,6 +2062,21 @@
   ]
  },
  {
+  "id": "faithfulness",
+  "name": "Faithfulness",
+  "also": "groundedness, answer faithfulness",
+  "defn": "The share of an answer’s claims that the retrieved context supports. It says an answer came from the sources, not that it answers the question.",
+  "phys": "Our copied answers score 1.0, including the six marked wrong; RAGAS computes it with a model that splits the answer into claims.",
+  "first": [
+   "../lessons/84-rag-evaluation/#card",
+   "Lesson 84 · 2 The scorecard"
+  ],
+  "rel": [
+   "support-check",
+   "rag-scorecard"
+  ]
+ },
+ {
   "id": "feature",
   "name": "Feature",
   "also": "input variable, predictor, x",
@@ -2350,6 +2456,21 @@
   ]
  },
  {
+  "id": "grounded-answer",
+  "name": "Grounded answer",
+  "also": "source-grounded answer, faithful answer",
+  "defn": "An answer built only from what search returned, so each sentence can be traced to a passage.",
+  "phys": "This stage’s answers copy sentences from the top chunks of Lessons 1 to 50; the answer words appeared in 35 of 60.",
+  "first": [
+   "../lessons/82-synthesis-citations/#why",
+   "Lesson 82 · 1 Answer from the sources"
+  ],
+  "rel": [
+   "citation",
+   "rag"
+  ]
+ },
+ {
   "id": "group-advantage",
   "name": "Group advantage",
   "also": "group-relative advantage",
@@ -2575,6 +2696,21 @@
   "rel": [
    "classical-planning",
    "strips"
+  ]
+ },
+ {
+  "id": "http-status",
+  "name": "HTTP status codes",
+  "also": "401, 403, 413, 429",
+  "defn": "Three-digit codes that say how a request ended: 200 done, 400 bad request, 401 not signed in, 403 not allowed, 404 no such page, 413 too large, 429 too many requests.",
+  "phys": "Twenty asks in one second from one user: 5 got 200 and 15 got 429.",
+  "first": [
+   "../lessons/85-backend-ui-auth/#limits",
+   "Lesson 85 · 5 Limits, status codes and tests"
+  ],
+  "rel": [
+   "token-bucket",
+   "web-api"
   ]
  },
  {
@@ -3239,6 +3375,21 @@
    "sandbox",
    "resource-limit",
    "air-gap"
+  ]
+ },
+ {
+  "id": "llm-judge",
+  "name": "Model as judge",
+  "also": "LLM-as-a-judge, AI judge",
+  "defn": "Using a model, or a program, to mark answers where no exact answer exists; it must be checked against careful marks and tested for bias.",
+  "phys": "MT-Bench found GPT-4 judges agreed with people over 80% of the time, with position, verbosity and self-enhancement biases.",
+  "first": [
+   "../lessons/84-rag-evaluation/#judge",
+   "Lesson 84 · 4 Who marks the answers"
+  ],
+  "rel": [
+   "cohens-kappa",
+   "faithfulness"
   ]
  },
  {
@@ -3972,6 +4123,21 @@
   ]
  },
  {
+  "id": "observability",
+  "name": "Observability",
+  "also": "monitoring, telemetry",
+  "defn": "Recording enough about each request (traces, metrics, logs) to find out afterwards why it was slow or wrong, without having watched it happen.",
+  "phys": "Traces of 270 requests showed that choosing sentences, not the search, took 71.6% of the time.",
+  "first": [
+   "../lessons/86-observability/#why",
+   "Lesson 86 · 1 Seeing inside a request"
+  ],
+  "rel": [
+   "span",
+   "opentelemetry"
+  ]
+ },
+ {
   "id": "ocr",
   "name": "OCR",
   "also": "optical character recognition",
@@ -4045,6 +4211,21 @@
    "triple",
    "inference-rule",
    "knowledge-graph"
+  ]
+ },
+ {
+  "id": "opentelemetry",
+  "name": "OpenTelemetry",
+  "also": "OTel, GenAI semantic conventions",
+  "defn": "The open standard and tools for traces, metrics and logs; its semantic conventions fix the names, such as invoke_workflow, retrieval and execute_tool for AI systems.",
+  "phys": "The SDK 1.46.2 writing each span at once added about 690 µs a request here; batching cut it to about 259.",
+  "first": [
+   "../lessons/86-observability/#names",
+   "Lesson 86 · 2 Names everyone agrees on"
+  ],
+  "rel": [
+   "span",
+   "trace-sampling"
   ]
  },
  {
@@ -4163,6 +4344,21 @@
   ],
   "rel": [
    "pass-at-k"
+  ]
+ },
+ {
+  "id": "password-hashing",
+  "name": "Password hashing",
+  "also": "key derivation function, Argon2id, scrypt",
+  "defn": "Storing a slow, salted, often memory-hard hash of a password instead of the password, so each guess against a stolen file is expensive.",
+  "phys": "One SHA-256 took 0.45 µs here; scrypt at OWASP’s setting took 391 ms, about 2.6 guesses a second on one core.",
+  "first": [
+   "../lessons/85-backend-ui-auth/#passwords",
+   "Lesson 85 · 2 Storing passwords"
+  ],
+  "rel": [
+   "session-token",
+   "hmac"
   ]
  },
  {
@@ -4584,6 +4780,21 @@
   ]
  },
  {
+  "id": "query-decomposition",
+  "name": "Question planning",
+  "also": "query decomposition, sub-questions",
+  "defn": "Splitting a question that asks several things into sub-questions, answering each with its own search, and joining the answers.",
+  "phys": "On 20 two-part questions, one search answered both parts 2 times; one search per part 7 times, as many as asking each part alone.",
+  "first": [
+   "../lessons/87-agentrag/#plan",
+   "Lesson 87 · 3 Planning a two-part question"
+  ],
+  "rel": [
+   "agentrag",
+   "plan-and-execute"
+  ]
+ },
+ {
   "id": "query-key-value",
   "name": "Query, key, value",
   "also": "Q, K, V",
@@ -4626,6 +4837,21 @@
    "semantic-search",
    "top-k",
    "embedding"
+  ]
+ },
+ {
+  "id": "rag-scorecard",
+  "name": "Evaluation scorecard",
+  "also": "RAG evaluation, system scorecard",
+  "defn": "A set of measures, one for each part of a search-and-answer system: search, context, answer, refusal and agent steps, re-run after every change.",
+  "phys": "On 60 questions search put the answer words in the context 55 times, but the answers carried them only 34 times: the weak part was the answer step.",
+  "first": [
+   "../lessons/84-rag-evaluation/#card",
+   "Lesson 84 · 2 The scorecard"
+  ],
+  "rel": [
+   "faithfulness",
+   "cohens-kappa"
   ]
  },
  {
@@ -4815,7 +5041,7 @@
   "name": "Regression suite",
   "also": "regression tests, attack suite",
   "defn": "A fixed set of tests rerun after every change, so that something that used to work, or used to be blocked, and stops doing so is noticed at once.",
-  "phys": "The whole suite, eleven attacks three ways and 400 normal questions, ran in 1.0 s with the stand-in model.",
+  "phys": "The whole suite, eleven attacks three ways and 400 normal questions, ran in 1.8 s with the stand-in model.",
   "first": [
    "../lessons/81-red-teaming/#why",
    "Lesson 81 · 1 Attack it first"
@@ -5279,6 +5505,21 @@
   ]
  },
  {
+  "id": "selective-answering",
+  "name": "Coverage and risk",
+  "also": "selective answering, selective prediction",
+  "defn": "Coverage is the share of questions a system answers; risk is the share of those answers that are wrong. A refusal threshold trades one for the other.",
+  "phys": "At τ = 3.0 no unanswerable question got through, but 35 of 60 answerable ones were refused.",
+  "first": [
+   "../lessons/83-validation/#threshold",
+   "Lesson 83 · 3 Choosing when to refuse"
+  ],
+  "rel": [
+   "abstention",
+   "precision"
+  ]
+ },
+ {
   "id": "self-attention",
   "name": "Self-attention",
   "also": "intra-attention",
@@ -5369,6 +5610,22 @@
   "rel": [
    "embedding",
    "contrastive-learning"
+  ]
+ },
+ {
+  "id": "session-token",
+  "name": "Session token",
+  "also": "bearer token, signed token",
+  "defn": "A short record of who signed in and until when, signed by the server, sent with every request so the password is checked only once.",
+  "phys": "A token whose name was changed to another user failed the HMAC check and got 401.",
+  "first": [
+   "../lessons/85-backend-ui-auth/#tokens",
+   "Lesson 85 · 3 Sessions"
+  ],
+  "rel": [
+   "password-hashing",
+   "hmac",
+   "rbac"
   ]
  },
  {
@@ -5550,6 +5807,21 @@
   ]
  },
  {
+  "id": "span",
+  "name": "Span",
+  "also": "trace span",
+  "defn": "One step of a request: a name, a start and end time, the span that called it and named facts (attributes). A trace is the tree of spans for one request.",
+  "phys": "One answered question made 6 spans: the workflow, three tool checks, the retrieval and choosing sentences.",
+  "first": [
+   "../lessons/86-observability/#why",
+   "Lesson 86 · 1 Seeing inside a request"
+  ],
+  "rel": [
+   "observability",
+   "agent-trace"
+  ]
+ },
+ {
   "id": "spectrogram",
   "name": "Spectrogram",
   "also": "short-time Fourier transform, STFT",
@@ -5697,6 +5969,21 @@
   "rel": [
    "digital-signature",
    "ai-bom"
+  ]
+ },
+ {
+  "id": "support-check",
+  "name": "Support check",
+  "also": "groundedness check, attribution check",
+  "defn": "A test that each answer sentence is backed by the passage it cites, for example that its words and numbers appear there.",
+  "phys": "Ours caught every wrong citation and 63 of 72 changed numbers, but only 35 of 171 single swapped words when it needed 80% of the words.",
+  "first": [
+   "../lessons/83-validation/#support",
+   "Lesson 83 · 5 A support check"
+  ],
+  "rel": [
+   "citation",
+   "hallucination"
   ]
  },
  {
@@ -5939,6 +6226,21 @@
   "rel": [
    "temperature",
    "language-model"
+  ]
+ },
+ {
+  "id": "trace-sampling",
+  "name": "Tail sampling",
+  "also": "trace sampling, head sampling",
+  "defn": "Deciding which traces to keep when they end, so every slow or failed one is kept, rather than at random when they start (head sampling).",
+  "phys": "A random tenth kept 1 of 17 slow traces; keeping every trace over 10 ms plus a random tenth kept all 17.",
+  "first": [
+   "../lessons/86-observability/#sampling",
+   "Lesson 86 · 5 Keeping the right traces"
+  ],
+  "rel": [
+   "span",
+   "observability"
   ]
  },
  {
@@ -6396,6 +6698,21 @@
   ],
   "rel": [
    "keyword-spotting"
+  ]
+ },
+ {
+  "id": "web-api",
+  "name": "API (web service)",
+  "also": "HTTP API, endpoint, backend",
+  "defn": "A program that takes requests over a network, such as POST /ask with a question, and returns answers in a fixed format, usually JSON, with a status code.",
+  "phys": "Our standard-library service answered at 2.34 ms p50 with one client and 316 questions a second with eight, before any model time.",
+  "first": [
+   "../lessons/85-backend-ui-auth/#why",
+   "Lesson 85 · 1 From a script to a service"
+  ],
+  "rel": [
+   "http-status",
+   "session-token"
   ]
  },
  {

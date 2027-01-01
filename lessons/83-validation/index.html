@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 83 · Validation and refusing · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="83-validation" data-title="Lesson 83 · Validation and refusing">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-83-validation.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-13">Stage 13 · Build agentRAG end to end</a></li><li aria-current="page">Lesson 83</li></ol>
+  <h1>Validation and refusing without evidence</h1>
+  <p class="lede">Decide when to answer and when to say the sources do not cover a question, then check every answer sentence against the chunk it cites. You will measure three signals of missing evidence on 90 questions, set a refusal threshold from coverage and risk, and see what a support check catches and misses.</p>
+  <p class="lmeta">Stage 13 · Lesson 83 · about 45 minutes · needs Lessons 65 and 82</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-83-validation.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">9 sections</span></div><ol>
+<li data-secs="why signals threshold"><span class="rt-n">1</span><div><a href="#why">When to refuse</a><small>Sections 1–3 · refusals, signals of missing evidence, the threshold</small><span class="rt-c"></span></div></li><li data-secs="trim support"><span class="rt-n">2</span><div><a href="#trim">Check the answer</a><small>Sections 4–5 · dropping weak sentences, the support check</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 6–9, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="83" data-stage="13" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 I don’t know</a></li><li><a href="#signals">2 Signals of no evidence</a></li><li><a href="#threshold">3 Set the threshold</a></li><li><a href="#trim">4 Drop weak sentences</a></li><li><a href="#support">5 Check support</a></li><li><a href="#lab">6 Refusal lab</a></li><li><a href="#edge">7 Edge corner</a></li><li><a href="#security">8 Security corner</a></li><li><a href="#meaning">9 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · “I don’t know” is an answer</h2>
+
+  <p>Lesson 82’s answerer always answers. Ask it “what is the capital of Australia” and it cites a sentence about capital letters in Lesson 2. A confident wrong answer with a citation is worse than none, because it looks checked. A good assistant sometimes says “the sources I have do not cover that”. Refusing when the evidence is missing is called <a href="../../glossary/#abstention">abstention</a>.</p>
+  <p>To measure it you need questions the collection cannot answer. We wrote 30 for this stage: 5 of general knowledge and 25 about topics the course only teaches after Lesson 50, such as BM25’s k1 or a Merkle proof, so they sit close to the collection’s own words. Together with the 60 course questions, every choice below has two costs: answering a question it should refuse, and refusing one it could answer.</p>
+
+ </div>
+</section>
+<section class="band" id="signals">
+ <div class="wrap">
+  <h2>2 · What tells you the evidence is missing</h2>
+
+  <p>We tried three signals. The first two are scores, judged by the chance that an answerable question scores higher than an unanswerable one (0.5 is guessing, 1.0 perfect):</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>signal</th><th>how well it separates</th></tr></thead><tbody>
+   <tr><td>best sentence score (share of the question’s rarity the best sentence holds)</td><td class="num">0.618</td></tr>
+   <tr><td>top BM25 score ÷ number of question words</td><td class="num">0.923</td></tr>
+  </tbody></table></div>
+  <p>The share failed because it is relative. “What is the capital of Australia” has two words, and “australia” appears nowhere, so any sentence holding “capital” holds all the rarity the collection knows of: a score of 1.0. BM25’s own score grows with how rare and how frequent the matched words are, so a weak match stays weak.</p>
+  <p>The third signal is a question word the collection never uses. Whole words flag 28 of 30 unanswerable questions, but also 9 of 60 answerable ones, mostly other forms of a known word (“kilogram” where the lessons say “kilograms”). Matching the first five letters flags 25 of 30 and 4 of 60. A caution: we wrote the 30 knowing the collection, and many use words from later lessons. A real user’s unanswerable question often uses known words, like the five this rule missed, such as “what rate does the Raspberry Pi 5 memory run at”.</p>
+
+ </div>
+</section>
+<section class="band plane" id="threshold">
+ <div class="wrap">
+  <h2>3 · Choosing when to refuse</h2>
+
+  <p>Combine them: refuse when the question has an unknown word (first five letters) or its BM25 score per word is below a threshold τ. “With the words” means the answer contains the exact words that answer the question; “without” means it does not, which is mostly wrong and sometimes half right.</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>rule</th><th>answered (of 60)</th><th>with / without the words</th><th>answerable refused</th><th>unanswerable answered</th></tr></thead><tbody>
+   <tr><td>never refuse</td><td class="num">60</td><td class="num">35 / 25</td><td class="num">0</td><td class="num">30 of 30</td></tr><tr><td>unknown word only</td><td class="num">56</td><td class="num">34 / 22</td><td class="num">4</td><td class="num">5 of 30</td></tr><tr><td>unknown word, or τ = 1.5</td><td class="num">55</td><td class="num">34 / 21</td><td class="num">5</td><td class="num">3 of 30</td></tr><tr><td>unknown word, or τ = 2.0</td><td class="num">45</td><td class="num">28 / 17</td><td class="num">15</td><td class="num">2 of 30</td></tr><tr><td>unknown word, or τ = 2.5</td><td class="num">33</td><td class="num">24 / 9</td><td class="num">27</td><td class="num">1 of 30</td></tr><tr><td>unknown word, or τ = 3.0</td><td class="num">25</td><td class="num">19 / 6</td><td class="num">35</td><td class="num">0 of 30</td></tr>
+  </tbody></table></div>
+  <p>The unknown-word rule alone cut answers to unanswerable questions from 30 to 5 while refusing 4 answerable ones. Raising τ buys the last few at a steep price: at 3.0 nothing unanswerable gets through, but 35 of 60 answerable questions are refused. The share of answered questions is the <a href="../../glossary/#selective-answering">coverage</a>; the share of those that are wrong is the risk. Choose the point from what a wrong answer costs: for a maintenance manual, refuse more; for a study aid, answer more.</p>
+  <p>Refusal cannot fix the 21 answered questions at τ = 1.5 whose answer misses the words: the evidence was there, and the answerer chose badly. That is Lesson 82’s sentence scorer, not a refusal problem.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="trim">
+ <div class="wrap">
+  <h2>4 · Drop the sentences that only share a word</h2>
+
+  <p>Lesson 82’s answers padded the best sentence with weaker ones, like the robot arm’s “target”. A simple rule: keep a sentence only if it scores at least half the best one.</p>
+  <ul>
+   <li>Sentences fell from 176 to 137, and citations from 137 to 109.</li>
+   <li>No answer lost its answer words (35 before and after), and all 46 citations to a chunk holding the answer stayed.</li>
+   <li>So the share of citations that point at the answer rose from 33.6% to 42.2%.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="support">
+ <div class="wrap">
+  <h2>5 · A support check that does not assume copying</h2>
+
+  <p>Lesson 82’s citations were right by construction, because every sentence was copied. A model writes its own sentences, so the program must check each one against the chunk it cites. Ours asks two things: what share of the sentence’s words (after removing words like “the” and “of”) appear in the chunk, and whether every number in it appears there. Self-RAG trains its model to ask the same question (“is this supported?”); here the program asks it.</p>
+  <p>With no model here, we damaged the 176 copied answer sentences the way a model can go wrong, and counted how many the check caught at three settings of the share it needs:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>sentence</th><th>needs 0.8</th><th>needs 0.9</th><th>needs 1.0</th></tr></thead><tbody>
+   <tr><td>copied, unchanged (should pass)</td><td class="num">176 of 176 pass</td><td class="num">176 of 176 pass</td><td class="num">176 of 176 pass</td></tr>
+   <tr><td>one number changed</td><td class="num">63 of 72</td><td class="num">63 of 72</td><td class="num">65 of 72</td></tr><tr><td>one rare word swapped in from another lesson</td><td class="num">35 of 171</td><td class="num">78 of 171</td><td class="num">170 of 171</td></tr><tr><td>cites a chunk from another lesson</td><td class="num">176 of 176</td><td class="num">176 of 176</td><td class="num">176 of 176</td></tr>
+  </tbody></table></div>
+  <p>A wrong citation is caught every time. A changed number is caught unless the new number happens to appear elsewhere in the chunk, which it did 9 times in 72. Some of the “words” swapped were numbers, which the number rule caught; the share alone caught 19 of 171 at 0.8. One wrong word among ten barely moves a share, so only “every word must be there” catches it. But a model rewords honest sentences too (“points” for “point”, a synonym), and that strict rule would refuse many of them. We could not measure that side without a model; measure it on yours before choosing. It took 110.9 microseconds a sentence.</p>
+  <div class="stepper" id="vasteps"><h3>Worked example: answer or refuse</h3><p>Two questions through the checks. Press Play.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of the evidence and support checks"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="lab">
+ <div class="wrap">
+  <h2>6 · Try it: where to refuse</h2>
+
+  <p>The 60 answerable and 30 unanswerable questions, each with its top BM25 score per word, its best sentence score and whether it has an unknown word. Choose a signal and a threshold.</p>
+  <div class="ctl"><label for="vsig">Signal</label><select id="vsig"><option value="1">BM25 score per word</option><option value="0">best sentence score</option></select>
+   <label for="vt">Threshold</label><input type="range" id="vt" min="0" max="5" step="0.05" value="1.5"><b id="vtv" class="num">1.50</b>
+   <label><input type="checkbox" id="vu" checked> also refuse on an unknown word</label></div>
+  <div class="res" id="vres" aria-live="polite"></div>
+  <ol class="try">
+   <li>With the best sentence score, find a threshold that lets no unanswerable question through. How many answerable ones survive?</li>
+   <li>Untick the unknown-word rule. What threshold keeps unanswerable answers under 5?</li>
+   <li>Where does the count of answers with the words start to fall?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band plane" id="edge">
+ <div class="wrap">
+  <h2>7 · Edge corner: refuse before the model runs</h2>
+
+  <ul>
+   <li><b>Measured here (Intel Xeon 2.10 GHz, 4 cores).</b> The support check took 110.9 microseconds a sentence in plain Python. The evidence checks reuse the search scores already computed.</li>
+   <li><b>A refusal saves the expensive part.</b> The evidence check runs before the answer step, so a refused question never costs model time. On a small board, where answering takes seconds (Lesson 75), that matters more than on a server.</li>
+   <li><b>Program checks first, model judges only where needed.</b> Numbers and citations can be checked by the program for free; a model judge that reads text costs a second model (Lesson 65).</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="security">
+ <div class="wrap">
+  <h2>8 · Security corner: refusals that leak nothing</h2>
+
+  <ul>
+   <li><b>Supported is not true.</b> A planted passage supports whatever it says. The support check proves the answer came from the sources; trusted collections and signatures (Lessons 77 and 82) decide whether the sources deserve it.</li>
+   <li><b>A refusal must not reveal what is hidden.</b> If a user cannot see a document, “the sources I can show you do not cover that” is right; “that is in a restricted report” leaks that it exists (Lesson 85 applies this to roles).</li>
+   <li><b>Attackers copy your words.</b> A planted passage written with the question’s words passes a word-based evidence check. Evidence checks reduce mistakes; they are not a defence against someone writing into your collection.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="meaning">
+ <div class="wrap">
+  <h2>9 · Where refusing is the right answer</h2>
+
+  <ul>
+   <li><b>Medical and maintenance assistants</b> answer only from approved manuals and say when a question is outside them.</li>
+   <li><b>Customer support bots</b> hand over to a person when their documents do not cover the question.</li>
+   <li><b>Exam-marking and legal tools</b> flag an answer without a source rather than guess.</li>
+  </ul>
+  <p>The pattern to remember: decide what a wrong answer costs, then set the refusal point from measured coverage and risk.</p>
+
+ </div>
+</section>
+<section class="band" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band plane" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build the checks: signals of missing evidence, the refusal threshold, dropping weak sentences, and a support check tested against damaged sentences.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-83-validation.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-83-validation.ipynb">Open in Colab</a></p>
+  <p class="small">The whole notebook runs in the browser version, which needs nothing installed; the first start downloads Python, so give it a minute. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-83-validation.ipynb"><code>lesson-83-validation.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-83-validation.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-83-validation.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>Lessons 82 and 83 each measured one part. Lesson 84 measures the whole system at once, compares a judge with answers marked by hand, and shows where judges are biased. See where this lesson leads on the <a href="../../concept-map/#validation">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Chip Huyen, <i>AI Engineering</i> (O’Reilly, 2025), chapter 4, on evaluating AI systems: defining what a good answer is, and checking factual consistency against the sources; then look again at the Self-RAG and CRAG walk-throughs from Lesson 65.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#abstention">abstention</a> · <a href="../../glossary/#selective-answering">coverage and risk</a> · <a href="../../glossary/#support-check">support check</a> · <a href="../../glossary/#hallucination">hallucination</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 83 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../82-synthesis-citations/"><small>Before this</small><b>Lesson 82 · Grounded answers with citations</b><span>Cite every sentence.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 84 · Evaluating the whole system</b><span>Retrieval, answers and agent runs, measured together.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 13, Lesson 83</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-83-validation.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["Why did the best sentence score fail to spot unanswerable questions?", ["It only works for long questions", "It was computed on a different and much smaller set of chunks for each question", "It takes far too long to compute on a small board like a Raspberry Pi", "It is relative: a common word can hold all the known rarity"], 3, "“capital of Australia”: australia is unknown, so “capital” scores 1.0.", ["Length is not the reason.", "Same chunks.", "It is fast.", null]], ["At τ = 3.0 nothing unanswerable got through. What did it cost?", ["Nothing at all, because every answerable question still got its answer", "35 of 60 answerable questions were refused", "The answers became far longer and slower to read on a phone", "The search itself became much slower for every question"], 1, "Refusing the last few wrong answers refused most right ones.", ["It cost a lot.", null, "Length did not change.", "Search is the same."]]], "q2": [["Which damage did the support check catch every time?", ["One rare word swapped in from another lesson of the course", "One number changed to a nearby number", "A chunk from another lesson cited", "None of them, every kind slipped through sometimes"], 2, "176 of 176 at every setting.", ["Only at 1.0, nearly.", "9 of 72 slipped through.", null, "One was always caught."]], ["Why not always require every word to be in the chunk?", ["Honest rewording would be refused too", "It is much too slow to run on every sentence of every answer", "It would let far too many changed numbers slip through unnoticed", "It misses citations that point to the wrong chunk"], 0, "The strict rule catches swaps and would also refuse paraphrases; we could not measure that side without a model.", [null, "Microseconds.", "Numbers are checked separately.", "It catches them."]]], "final": [["What is abstention?", ["Answering every question as quickly as the model can manage", "Refusing to answer when evidence is missing", "Removing words like “the” and “of” from the question", "Skipping the search step to save time"], 1, "“The sources I have do not cover that.”", ["The opposite.", null, "That is tokenising.", "It needs the search."]], ["Which signal separated answerable from unanswerable best?", ["The number of words in the question, counted before any search", "The best sentence score from the answer step", "The number of chunks in the collection", "Top BM25 score per question word"], 3, "0.923 against 0.618.", ["Not measured.", "0.618, near guessing.", "Not a signal here.", null]], ["Why can the unknown-word rule refuse answerable questions?", ["Another form of a word, like kilogram for kilograms", "Because the collection holds far too many different words to check", "Because BM25 gives rare words no weight at all", "Because it runs only after the answer is written"], 0, "Matching the first five letters cut false refusals from 9 to 4.", [null, "No.", "BM25 rewards them.", "It runs before."]], ["Why might the unknown-word rule do worse on real users?", ["Because it needs an internet connection to look words up", "Because it picks its answers at random", "We wrote the 30 knowing the collection; real ones often use known words", "Because real users only ever ask easy questions"], 2, "The five it missed used known words.", ["It is offline.", "It is not random.", null, "Not the reason."]], ["What did dropping weak sentences change?", ["It lost about a third of the answers that held the words", "Citations fell from 137 to 109, no answer lost", "It found several new answers that search had missed", "It doubled the number of words in each answer"], 1, "Citation share to the answer rose from 33.6% to 42.2%.", ["No answer was lost.", null, "Same answers.", "Fewer words."]], ["A changed number passed the check 9 times in 72. Why?", ["The check was switched off for those sentences", "The check ignores every number in the sentence entirely", "The chunks of the course hold no numbers at all", "The new number appeared elsewhere in the chunk"], 3, "Checking that a number is in the chunk is not checking that it is the right one.", ["It ran.", "It checks them.", "They do.", null]], ["Which refusal message is safe when the user cannot see a document?", ["“The sources I can show you do not cover that.”", "“Ask for clearance to read report 7.”", "“That report exists but is hidden.”", "“That is in a restricted report.”"], 0, "Say nothing about what exists beyond the user’s view.", [null, "It leaks a name.", "It leaks existence.", "It leaks that it exists."]], ["Why run the evidence check before the answer step?", ["Because the answer step cannot read the search scores at all", "So the answer comes out longer and more complete", "So that a refused question costs no model time", "It must run after the answer, never before"], 2, "On a small board that saves seconds a question.", ["It can; that is not why.", "Length is not the aim.", null, "Before is the point."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const VS=[['Q1','how well does a flashlight point at its target','acc'],['Evidence','no unknown word; BM25 per word 3.24 ≥ 1.5: answer','ok'],
+ ['Trim','keep [1] 0.84; drop 0.39 and 0.14 (under half of 0.84)','ok'],['Support','[1]: all words and numbers are in L01#8: accept','ok'],
+ ['Q2','what is the capital of Australia','acc'],['Evidence','“australia” is not in the collection: refuse, before any answer is written','bad'],
+ ['Reply','“The sources I have do not cover that.”','chk']];
+function drawV(st){let h='';VS.slice(0,Math.max(0,st)).forEach((r,i)=>{const c=r[2]==='ok'?'var(--ok)':r[2]==='bad'?'var(--hot)':'var(--acc)';const y=10+i*41;
+ h+=`<rect x="14" y="${y}" width="392" height="35" rx="8" style="fill:color-mix(in srgb,${c} 18%,transparent);stroke:${c}"/><text x="26" y="${y+22}" style="font:12.5px var(--f-body);fill:var(--ink)">${r[0]}: ${r[1].slice(0,54)}</text>`});return h}
+AM.stepper('vasteps',{steps:VS.map(x=>[x[0],x[1],'']),draw:drawV});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const LA=[[0.844, 3.243, 1, 0], [0.49, 2.008, 1, 0], [0.74, 3.317, 1, 0], [0.398, 2.07, 0, 0], [0.519, 2.61, 0, 1], [0.777, 3.455, 1, 0], [0.429, 1.992, 0, 0], [0.656, 4.026, 0, 1], [0.274, 1.857, 1, 0], [0.522, 2.402, 0, 0], [1.0, 5.231, 1, 0], [0.315, 1.244, 0, 0], [0.745, 3.396, 1, 0], [0.683, 1.725, 1, 0], [0.447, 2.479, 0, 1], [1.0, 3.437, 1, 0], [0.915, 4.372, 1, 0], [0.79, 3.822, 1, 0], [1.0, 2.541, 1, 0], [0.394, 2.036, 0, 0], [0.637, 3.293, 1, 0], [0.789, 4.561, 0, 0], [0.289, 2.193, 0, 0], [0.571, 1.98, 1, 0], [0.619, 2.716, 0, 0], [1.0, 3.248, 1, 0], [0.47, 3.684, 1, 0], [0.682, 3.689, 1, 0], [0.531, 2.772, 0, 0], [0.827, 4.998, 0, 0], [0.533, 2.501, 1, 0], [0.65, 2.773, 1, 0], [0.545, 3.869, 0, 0], [0.479, 2.715, 0, 0], [0.299, 2.224, 0, 0], [0.426, 5.468, 0, 0], [0.397, 2.519, 1, 0], [0.638, 1.783, 1, 0], [1.0, 5.382, 1, 1], [0.594, 1.627, 1, 0], [0.378, 1.667, 0, 0], [0.278, 2.132, 0, 0], [0.718, 3.239, 0, 0], [0.631, 1.887, 0, 0], [0.476, 1.787, 1, 0], [1.0, 3.034, 1, 0], [0.628, 3.526, 0, 0], [1.0, 4.59, 1, 0], [0.264, 1.775, 0, 0], [0.339, 2.437, 1, 0], [1.0, 4.528, 1, 0], [0.918, 3.529, 1, 0], [0.678, 3.352, 1, 0], [0.383, 2.06, 0, 0], [0.99, 3.642, 1, 0], [0.385, 2.245, 1, 0], [0.845, 2.879, 1, 0], [0.774, 2.142, 1, 0], [1.0, 3.438, 1, 0], [0.561, 2.412, 0, 0]], LU=[[0.255, 1.386, 0], [0.355, 1.156, 0], [0.382, 1.62, 1], [0.545, 1.523, 1], [0.507, 0.861, 1], [0.443, 1.862, 1], [0.267, 1.218, 1], [1.0, 1.263, 1], [0.502, 1.598, 1], [0.534, 1.163, 1], [0.592, 2.574, 0], [1.0, 2.552, 1], [0.388, 1.728, 1], [0.642, 2.05, 0], [0.427, 1.705, 1], [0.668, 1.94, 1], [0.504, 1.703, 1], [0.342, 1.907, 0], [1.0, 0.72, 1], [0.96, 0.971, 1], [0.358, 1.39, 1], [0.286, 1.228, 1], [0.569, 1.682, 1], [0.478, 1.889, 1], [0.754, 2.177, 1], [1.0, 1.208, 1], [0.561, 1.574, 1], [0.431, 1.185, 1], [0.275, 1.06, 1], [0.418, 1.187, 1]];
+function go(){const s=+$('vsig').value,t=+$('vt').value,uk=$('vu').checked;$('vtv').textContent=t.toFixed(2);
+ let ans=0,ok=0,un=0;for(const q of LA){if((uk&&q[3])||q[s]<t)continue;ans++;ok+=q[2]}for(const u of LU){if((uk&&u[2])||u[s]<t)continue;un++}
+ $('vres').innerHTML=`<div><span>Answerable answered</span><b class="num">${ans} of 60</b></div><div><span>With / without the answer words</span><b class="num">${ok} / ${ans-ok}</b></div><div><span>Answerable refused</span><b class="num">${60-ans}</b></div><div><span>Unanswerable answered</span><b class="num">${un} of 30</b></div>`}
+['vsig','vt','vu'].forEach(i=>$(i).oninput=go);go();
+
+}
+</script>
+</body>
+</html>

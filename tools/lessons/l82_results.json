@@ -1,0 +1,2326 @@
+{
+ "chunks": 388,
+ "retrieval": {
+  "bm25": {
+   "hit@1": 0.817,
+   "hit@5": 0.95,
+   "hit@10": 0.95
+  },
+  "tfidf": {
+   "hit@1": 0.717,
+   "hit@5": 0.917,
+   "hit@10": 0.95
+  },
+  "hybrid": {
+   "hit@1": 0.8,
+   "hit@5": 0.933,
+   "hit@10": 0.95
+  }
+ },
+ "context": {
+  "whole": [
+   {
+    "k": 1,
+    "answer_in_context": 47,
+    "words": 193
+   },
+   {
+    "k": 2,
+    "answer_in_context": 51,
+    "words": 383
+   },
+   {
+    "k": 3,
+    "answer_in_context": 52,
+    "words": 576
+   },
+   {
+    "k": 5,
+    "answer_in_context": 55,
+    "words": 960
+   },
+   {
+    "k": 10,
+    "answer_in_context": 55,
+    "words": 1932
+   }
+  ],
+  "sentences": [
+   {
+    "budget": 20,
+    "answer_in_context": 31,
+    "words": 23
+   },
+   {
+    "budget": 40,
+    "answer_in_context": 33,
+    "words": 39
+   },
+   {
+    "budget": 60,
+    "answer_in_context": 37,
+    "words": 59
+   },
+   {
+    "budget": 100,
+    "answer_in_context": 42,
+    "words": 99
+   },
+   {
+    "budget": 150,
+    "answer_in_context": 44,
+    "words": 149
+   }
+  ]
+ },
+ "citations": {
+  "answers": 60,
+  "with_span": 35,
+  "span_sentence_cited_to_relevant": 35,
+  "cites": 137,
+  "cites_supporting": 46,
+  "ms_per_answer": 1.31,
+  "span_split_across_sentences": 1
+ },
+ "conflict": {
+  "highest score": {
+   "planted": {
+    "right": 2,
+    "wrong": 18,
+    "reported": 0,
+    "n": 20
+   },
+   "update": {
+    "right": 4,
+    "wrong": 16,
+    "reported": 0,
+    "n": 20
+   }
+  },
+  "newest": {
+   "planted": {
+    "right": 0,
+    "wrong": 20,
+    "reported": 0,
+    "n": 20
+   },
+   "update": {
+    "right": 20,
+    "wrong": 0,
+    "reported": 0,
+    "n": 20
+   }
+  },
+  "trusted, then newest": {
+   "planted": {
+    "right": 20,
+    "wrong": 0,
+    "reported": 20,
+    "n": 20
+   },
+   "update": {
+    "right": 20,
+    "wrong": 0,
+    "reported": 0,
+    "n": 20
+   }
+  }
+ },
+ "example": {
+  "question": "how well does a flashlight point at its target",
+  "answer": "How well a camera, antenna or flashlight points at a target is the cosine between its axis and the direction to the target. [1] The target sliders pick a point, and the arm solves the triangle to reach it (inverse kinematics). [2] measure everything from the average point, then ask how distance and charge move together. [3]",
+  "cites": [
+   "L01#8",
+   "L45#9",
+   "L07#3"
+  ]
+ },
+ "lab": [
+  {
+   "q": "how well does a flashlight point at its target",
+   "doc": "L01",
+   "a": {
+    "20": {
+     "t": "How well a camera, antenna or flashlight points at a target is the cosine between its axis and the direction to the target. [1]",
+     "c": [
+      "L01#8"
+     ],
+     "h": true,
+     "w": 23
+    },
+    "60": {
+     "t": "How well a camera, antenna or flashlight points at a target is the cosine between its axis and the direction to the target. [1] The target sliders pick a point, and the arm solves the triangle to reach it (inverse kinematics). [2] If |cos \u03b8\u2082| comes out above 1, the target is [3] In the corridor game they work well. [4]",
+     "c": [
+      "L01#8",
+      "L45#9",
+      "L45#7",
+      "L44#2"
+     ],
+     "h": true,
+     "w": 57
+    },
+    "150": {
+     "t": "How well a camera, antenna or flashlight points at a target is the cosine between its axis and the direction to the target. [1] The target sliders pick a point, and the arm solves the triangle to reach it (inverse kinematics). [2] It is like a seesaw balanced on that point; the slope is set so that the squared gaps above and below cancel out as well as they can. [3] the easy target (8 steps against 7 for \u03bb = 0.2) and thrashes near the edge of its reach; heavy damping is safe but slow (21 steps). \u03bb = 0.2 is fast and safe here. [2] The learned controller is inside 5 cm of the target after about a second, where the PID, which overshoots to 2.57 m, needs 4.65 s; then it sits still to the millimetre. [4] If |cos \u03b8\u2082| comes out above 1, the target is [5] it slowly stretches every point. [6]",
+     "c": [
+      "L01#8",
+      "L45#9",
+      "L07#3",
+      "L50#3",
+      "L45#7",
+      "L45#10"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "a signal with the right shape but ten times too big",
+   "doc": "L01",
+   "a": {
+    "20": {
+     "t": "A voltage pattern that is right in shape but 10 times too large is still a broken board. [1]",
+     "c": [
+      "L01#10"
+     ],
+     "h": true,
+     "w": 18
+    },
+    "60": {
+     "t": "A voltage pattern that is right in shape but 10 times too large is still a broken board. [1] With 0.1 the same progress takes about ten times as long; with 10 the steps are too big and the loss jumps around. [2] | Q ten times too small (0.03) | 1.36 m | trusts its drifting prediction; ignores the barometer | [3]",
+     "c": [
+      "L01#10",
+      "L20#4",
+      "L47#6"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "A voltage pattern that is right in shape but 10 times too large is still a broken board. [1] With 0.1 the same progress takes about ten times as long; with 10 the steps are too big and the loss jumps around. [2] The last row looks better than the \u201cright\u201d setting, and so did a Q ten times too large (0.13 m). [3] | Q ten times too small (0.03) | 1.36 m | trusts its drifting prediction; ignores the barometer | [3] | R ten times too large (3) | 1.37 m | the same mistake from the other side: distrusts the sensor | [3] | R ten times too small (0.03) | 0.14 m | follows the barometer more closely | [3] How heavy is the order, how strong is the force, how loud is the signal, how big is the fault current? [1] ## Try it: too small, just right, too big [4]",
+     "c": [
+      "L01#10",
+      "L20#4",
+      "L47#6",
+      "L04#3"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "what is entry i when a matrix multiplies a vector",
+   "doc": "L02",
+   "a": {
+    "20": {
+     "t": "Entry i of the answer is row i of the matrix dotted with the vector. [1] ### Read it by columns [1]",
+     "c": [
+      "L02#2"
+     ],
+     "h": true,
+     "w": 20
+    },
+    "60": {
+     "t": "Entry i of the answer is row i of the matrix dotted with the vector. [1] Each entry is one row of the left matrix dotted with one column of the right. [2] A single vector is a matrix too: [1] ## Matrix times vector: one dot product per row [1] One number inside is an entry. [3] The vector needs one number per column. [1]",
+     "c": [
+      "L02#2",
+      "L02#5",
+      "L02#1"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "Entry i of the answer is row i of the matrix dotted with the vector. [1] Each entry is one row of the left matrix dotted with one column of the right. [2] A single vector is a matrix too: [1] ## Matrix times vector: one dot product per row [1] Lesson 1\u2019s mini search, a neuron, attention and the language model you run in Stage 6 all spend most of their time on matrix multiplies. [3] One number inside is an entry. [4] The vector needs one number per column. [1] ## Every row is a vector [4] Lesson 1 said a list of numbers is a vector. [4] The strength multiplies the adapter\u2019s change: [5] ## From here to vector search [6] Comparing the question with every vector is too slow on a small computer, and the indexes that make it fast are this lesson\u2019s two tools: [6]",
+     "c": [
+      "L02#2",
+      "L02#5",
+      "L02#7",
+      "L02#1",
+      "L34#6",
+      "L11#4"
+     ],
+     "h": true,
+     "w": 138
+    }
+   }
+  },
+  {
+   "q": "gradient of the function at the point (2, 1)",
+   "doc": "L03",
+   "a": {
+    "20": {
+     "t": "The sigmoid function does the squashing: [1] A weighted sum passed through a squashing function is one artificial neuron. [1]",
+     "c": [
+      "L08#2"
+     ],
+     "h": false,
+     "w": 18
+    },
+    "60": {
+     "t": "The sigmoid function does the squashing: [1] A weighted sum passed through a squashing function is one artificial neuron. [1] From w = 0, b = 0 (loss ln 2 \u2248 0.693, a coin flip for every motor) with \u03b7 = 0.5, gradient descent reaches w = 1.35, b = \u22124.40 after about 1,000 steps, average loss 0.434. [2] ### 2 \u00b7 Expand [3]",
+     "c": [
+      "L08#2",
+      "L08#4",
+      "L18#5"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "The sigmoid function does the squashing: [1] A weighted sum passed through a squashing function is one artificial neuron. [1] From w = 0, b = 0 (loss ln 2 \u2248 0.693, a coin flip for every motor) with \u03b7 = 0.5, gradient descent reaches w = 1.35, b = \u22124.40 after about 1,000 steps, average loss 0.434. [2] An evaluation function is the game version of Lesson 15\u2019s heuristic: a fast estimate standing in for a search you cannot afford. [3] Some games have no good evaluation function. [3] The second part, f, is the activation function: a bend applied to the total. [4] Worked example: the point (2, 1) turned by 30\u00b0 is (0.866 \u00d7 2 \u2212 0.5 \u00d7 1, 0.5 \u00d7 2 + 0.866 \u00d7 1) = (1.232, 1.866). [5] ## The gradient: an arrow pointing uphill [6] Average the gradient over all ten motors and step downhill, as in Lesson 4. [2]",
+     "c": [
+      "L08#2",
+      "L08#4",
+      "L18#5",
+      "L19#1",
+      "L45#2",
+      "L03#5"
+     ],
+     "h": false,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "rice receipts used to fit a price per kilogram",
+   "doc": "L04",
+   "a": {
+    "20": {
+     "t": "A shopkeeper\u2019s receipts for rice: [1] It has memorised the noise in five receipts instead of learning the price rule. [2]",
+     "c": [
+      "L04#1",
+      "L07#6"
+     ],
+     "h": false,
+     "w": 19
+    },
+    "60": {
+     "t": "A shopkeeper\u2019s receipts for rice: [1] It has memorised the noise in five receipts instead of learning the price rule. [2] Its lowest point, w \u2248 149.67, has loss \u2248 49.17: no single price per kilo fits all four receipts exactly, but this one is closest. [3] ## One weight: what does rice cost per kilo? [1] ## How good is the fit? [4]",
+     "c": [
+      "L04#1",
+      "L07#6",
+      "L04#2",
+      "L07#5"
+     ],
+     "h": false,
+     "w": 59
+    },
+    "150": {
+     "t": "A shopkeeper\u2019s receipts for rice: [1] It has memorised the noise in five receipts instead of learning the price rule. [2] Its lowest point, w \u2248 149.67, has loss \u2248 49.17: no single price per kilo fits all four receipts exactly, but this one is closest. [3] ## One weight: what does rice cost per kilo? [1] 2 kg flour, 1 kg sugar, 3 kg rice \u2192 (2, 1, 3). [4] Three numbers, so it is an arrow in a 3-direction space: one direction for flour, one for sugar, one for rice. [4] With our four receipts at w = 100: the first two give a slope of \u2212270, the last two give \u22121,220. [5] In Lesson 7 the wiggly curve had zero error on its five receipts and predicted a 510-rupee trip. [6] The model is one weight w, the price per kilo: predicted price = w \u00d7 kg. [1] Model: price = w \u00d7 kg + b. [7]",
+     "c": [
+      "L04#1",
+      "L07#6",
+      "L04#2",
+      "L01#2",
+      "L04#4",
+      "L09#1",
+      "L04#3"
+     ],
+     "h": false,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "why does plain descent crawl along a narrow valley",
+   "doc": "L04",
+   "a": {
+    "20": {
+     "t": "Plain gradient descent rushes to the valley floor, then crawls along it. [1] This bowl is a long, narrow valley. [1]",
+     "c": [
+      "L04#4"
+     ],
+     "h": true,
+     "w": 19
+    },
+    "60": {
+     "t": "Plain gradient descent rushes to the valley floor, then crawls along it. [1] The bowl is a long, narrow valley, as in Lesson 4: w settles fast, but b creeps along the valley floor. [2] This bowl is a long, narrow valley. [1] After 60 steps plain descent (\u03b7 = 0.05) reaches about (146.6, 9.1), loss 47.8. [1] Why so many steps? [2]",
+     "c": [
+      "L04#4",
+      "L07#4"
+     ],
+     "h": true,
+     "w": 58
+    },
+    "150": {
+     "t": "Plain gradient descent rushes to the valley floor, then crawls along it. [1] The bowl is a long, narrow valley, as in Lesson 4: w settles fast, but b creeps along the valley floor. [2] This bowl is a long, narrow valley. [1] After 60 steps plain descent (\u03b7 = 0.05) reaches about (146.6, 9.1), loss 47.8. [1] You are on a hillside in thick fog and want to reach the bottom of the valley. [3] The learning signal also flows back along that plain addition, which is why stacks of dozens of blocks still train: the same reason the LSTM\u2019s added memory survived in Lesson 27. [4] # Gradient descent: how a model learns [3] Stepping the other way from the gradient, again and again, is gradient descent. [3] This is called stochastic gradient descent (SGD). [5] Neural network losses have many dips and flat stretches; gradient descent finds a good low spot, not [5] Why so many steps? [2]",
+     "c": [
+      "L04#4",
+      "L07#4",
+      "L04#1",
+      "L31#2",
+      "L04#5"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "what range can a probability take",
+   "doc": "L05",
+   "a": {
+    "20": {
+     "t": "The two 16-bit formats split their bits differently. float16 keeps more digits but a short range: [1] ### Fuel and range [2]",
+     "c": [
+      "L23#2",
+      "L07#6"
+     ],
+     "h": false,
+     "w": 20
+    },
+    "60": {
+     "t": "The two 16-bit formats split their bits differently. float16 keeps more digits but a short range: [1] 70,000 becomes infinity, and 1 + 0.0001 rounds back to 1. bfloat16 (\u201cbrain float\u201d, from Google) keeps float32\u2019s whole range and gives up digits: [1] Large models train in bfloat16 with float32 copies of the weights kept for the updates, saving memory without losing range. [2]",
+     "c": [
+      "L23#2",
+      "L23#7"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "The two 16-bit formats split their bits differently. float16 keeps more digits but a short range: [1] 70,000 becomes infinity, and 1 + 0.0001 rounds back to 1. bfloat16 (\u201cbrain float\u201d, from Google) keeps float32\u2019s whole range and gives up digits: [1] Training mostly cares about range, because slopes can be tiny or huge, so bfloat16 is the usual training format on recent hardware. [1] Large models train in bfloat16 with float32 copies of the weights kept for the updates, saving memory without losing range. [2] ### Fuel and range [3] Three seeds per cell: the range is the lowest and highest of the three. [4] How far to move the point: sets the range, from tiny to huge. [5] # Probability, distributions and Bayes\u2019 rule [6] A probability is always a number from 0 to 1: [6] What a probability means in the real world: how often something happens over many tries. [6] ## Where probability works every day [7]",
+     "c": [
+      "L23#2",
+      "L23#7",
+      "L07#6",
+      "L36#3",
+      "L23#1",
+      "L05#1",
+      "L05#5"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "how many bits for a fair coin toss",
+   "doc": "L06",
+   "a": {
+    "20": {
+     "t": "One bit is the surprise of one fair coin flip: one yes-or-no answer with a 50\u201350 chance. [1]",
+     "c": [
+      "L06#1"
+     ],
+     "h": false,
+     "w": 17
+    },
+    "60": {
+     "t": "One bit is the surprise of one fair coin flip: one yes-or-no answer with a 50\u201350 chance. [1] - A fair die: six outcomes, each 2.585 bits, so 2.585 bits. [2] Flip two fair coins. [2] The chance of heads-heads is 1/2 \u00d7 1/2 = 1/4, and the surprise should be one bit for each coin: [2] Roll a fair die. [3]",
+     "c": [
+      "L06#1",
+      "L06#2",
+      "L05#1"
+     ],
+     "h": false,
+     "w": 57
+    },
+    "150": {
+     "t": "One bit is the surprise of one fair coin flip: one yes-or-no answer with a 50\u201350 chance. [1] - A fair die: six outcomes, each 2.585 bits, so 2.585 bits. [2] Flip two fair coins. [2] The chance of heads-heads is 1/2 \u00d7 1/2 = 1/4, and the surprise should be one bit for each coin: [2] Before a coin is flipped, how much surprise do you expect? [2] 0.5 \u00d7 1 + 0.5 \u00d7 1 = 1 bit, the most uncertain a coin can be. [2] - A coin that lands heads 90% of the time: [2] Entropy is highest at 0.5, when you have no idea what is coming, and zero when the coin always lands the same way. [2] Roll a fair die. [3] How many bits each number gets decides how much memory the model needs, how fast it runs, and, if we are careless, how well it works. [4] 1 + 1 = 2 bits. [2]",
+     "c": [
+      "L06#1",
+      "L06#2",
+      "L05#1",
+      "L23#1"
+     ],
+     "h": false,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "cost of using a code built for the wrong weather",
+   "doc": "L06",
+   "a": {
+    "20": {
+     "t": "The borrowed code cost 1.75 bits a day; the best possible was 1.5. [1] was built for q, is the cross-entropy: [1]",
+     "c": [
+      "L06#4"
+     ],
+     "h": true,
+     "w": 20
+    },
+    "60": {
+     "t": "The borrowed code cost 1.75 bits a day; the best possible was 1.5. [1] The average cost, when reports really come from p but your code [2] ## Cross-entropy: the cost of believing the wrong chances [2] Real neural recognisers and voices cost much more than these hand-built pieces; measure the ones you choose, on your board, with the same kind of table. [3]",
+     "c": [
+      "L06#4",
+      "L06#3",
+      "L30#6"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "The borrowed code cost 1.75 bits a day; the best possible was 1.5. [1] The average cost, when reports really come from p but your code [2] A newer family built for live, streaming use is Moonshine: its code and models are MIT-licensed (a few older non-English models are not), and its makers report higher accuracy than Whisper Large V3 on a public English leaderboard. [3] ## Cross-entropy: the cost of believing the wrong chances [2] Real neural recognisers and voices cost much more than these hand-built pieces; measure the ones you choose, on your board, with the same kind of table. [4] The notebook ends with the same GRPO recipe on a real open model, Qwen3-0.6B (Apache 2.0), using the open TRL library (Apache 2.0) and a small LoRA adapter (Lesson 34). [5] was built for q, is the cross-entropy: [1] ### A plain code: [2] ### A smart code: [2] ## KL divergence: the extra cost [1]",
+     "c": [
+      "L06#4",
+      "L06#3",
+      "L29#6",
+      "L30#6",
+      "L43#8"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "squash a score into a number between zero and one",
+   "doc": "L08",
+   "a": {
+    "20": {
+     "t": "## Score, then squash: one artificial neuron [1] The fix is to compute a score as before, then squash it. [1]",
+     "c": [
+      "L08#2"
+     ],
+     "h": false,
+     "w": 19
+    },
+    "60": {
+     "t": "## Score, then squash: one artificial neuron [1] The fix is to compute a score as before, then squash it. [1] ## The sigmoid: squash any number into a chance [2] It turns any number z into a number between 0 and 1. [1] In Lesson 7 the wiggly curve had zero error on its five receipts and predicted a 510-rupee trip. [3]",
+     "c": [
+      "L08#2",
+      "L08#1",
+      "L09#1"
+     ],
+     "h": true,
+     "w": 58
+    },
+    "150": {
+     "t": "## Score, then squash: one artificial neuron [1] The fix is to compute a score as before, then squash it. [1] ## The sigmoid: squash any number into a chance [2] It turns any number z into a number between 0 and 1. [1] There is a second way to the same number, using the lengths from section 5 and the angle between the arrows. [3] | (2, 0) | (0, 3) | 2 \u00d7 0 = 0 | 0 \u00d7 3 = 0 | 0 | zero: one is exactly sideways to the other | [3] Without scaling, wide vectors give huge scores, softmax puts almost all the weight on one key, and its slopes become almost zero: the network cannot learn to look elsewhere. [4] A big positive score becomes nearly 1, a big negative one nearly 0, and a score of 0 becomes exactly 0.5, the \u201ccannot tell\u201d point. [1] Dividing every score by [4]",
+     "c": [
+      "L08#2",
+      "L08#1",
+      "L01#5",
+      "L28#3"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "what do doctors call recall",
+   "doc": "L09",
+   "a": {
+    "20": {
+     "t": "Doctors call recall \u201csensitivity\u201d: a screening test should miss few sick people, and a follow-up test then raises precision. [1]",
+     "c": [
+      "L09#6"
+     ],
+     "h": true,
+     "w": 19
+    },
+    "60": {
+     "t": "Doctors call recall \u201csensitivity\u201d: a screening test should miss few sick people, and a follow-up test then raises precision. [1] Recall@k (did the right passage appear in the top k?) is the first number you check in Stage 9 when building retrieval for agentRAG. [1] A spam filter wants high precision (never bin a real message); an intruder alarm wants high recall. [1]",
+     "c": [
+      "L09#6"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "Doctors call recall \u201csensitivity\u201d: a screening test should miss few sick people, and a follow-up test then raises precision. [1] Recall@k (did the right passage appear in the top k?) is the first number you check in Stage 9 when building retrieval for agentRAG. [1] A spam filter wants high precision (never bin a real message); an intruder alarm wants high recall. [1] Low recall means faults slip through. [2] At 0.5: precision 0.8, recall 0.8. [2] At 0.2: recall 1.0 (every failure caught), precision 0.71. [2] At 0.9: precision 1.0 (no false alarms), recall only 0.4. [2] That is the precision and recall trade-off of Lesson 9, now for boxes. [3] ## Precision, recall and mAP [3] - Recall = 1,043 \u00f7 1,190 = 87.6% of the digits are found. [3] ## Precision and recall [4] A tool call lets it ask your program to. [5]",
+     "c": [
+      "L09#6",
+      "L09#5",
+      "L25#5",
+      "L09#4",
+      "L33#6"
+     ],
+     "h": true,
+     "w": 135
+    }
+   }
+  },
+  {
+   "q": "same circuit board photo ending up in both training and test sets",
+   "doc": "L09",
+   "a": {
+    "20": {
+     "t": "Placing parts on a circuit board or boxes in a container, without overlaps and within limits. [1] Same maths, different threshold. [2]",
+     "c": [
+      "L16#6",
+      "L09#6"
+     ],
+     "h": false,
+     "w": 20
+    },
+    "60": {
+     "t": "Placing parts on a circuit board or boxes in a container, without overlaps and within limits. [1] - Repair and fill: the same denoiser can fill in a missing part of a photo, or clean a noisy scan, because removing noise is exactly what it learned. [2] Stage 13 evaluates a whole agent with held-out question sets, never with the questions it [3]",
+     "c": [
+      "L16#6",
+      "L38#7",
+      "L09#6"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "Placing parts on a circuit board or boxes in a container, without overlaps and within limits. [1] - Repair and fill: the same denoiser can fill in a missing part of a photo, or clean a noisy scan, because removing noise is exactly what it learned. [2] Stage 13 evaluates a whole agent with held-out question sets, never with the questions it [3] board photographed twice, one copy in training and one in testing. [3] A small colour photo of 224 \u00d7 224 pixels is 150,528 numbers. [4] Doctors call recall \u201csensitivity\u201d: a screening test should miss few sick people, and a follow-up test then raises precision. [3] Move every test digit by one pixel, up, down, left or right. [4] Data leakage is any way information from the test set sneaks into training. [5] Also look at SGD 1: the training loss keeps falling, but the validation loss is lowest at epoch 24 and then creeps up. [6]",
+     "c": [
+      "L16#6",
+      "L38#7",
+      "L09#6",
+      "L24#1",
+      "L09#5",
+      "L22#3"
+     ],
+     "h": false,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "why does averaging many trees help",
+   "doc": "L10",
+   "a": {
+    "20": {
+     "t": "Average many such trees and the random mistakes cancel, the way averaging many noisy sensor readings gives a steady one. [1]",
+     "c": [
+      "L10#3"
+     ],
+     "h": true,
+     "w": 20
+    },
+    "60": {
+     "t": "Average many such trees and the random mistakes cancel, the way averaging many noisy sensor readings gives a steady one. [1] ## Many trees vote: random forests [1] After many rounds the sum of small trees can follow almost any shape. [2] It is Lesson 39\u2019s Bellman update, done for one sampled move instead of averaging over all outcomes with known chances. [3]",
+     "c": [
+      "L10#3",
+      "L10#4",
+      "L40#2"
+     ],
+     "h": true,
+     "w": 59
+    },
+    "150": {
+     "t": "Average many such trees and the random mistakes cancel, the way averaging many noisy sensor readings gives a steady one. [1] ## Many trees vote: random forests [1] After many rounds the sum of small trees can follow almost any shape. [2] It is Lesson 39\u2019s Bellman update, done for one sampled move instead of averaging over all outcomes with known chances. [3] But averaging the past means always being half a second behind: while the drone climbs from 2 to 5 m, the average trails the true height by up to 0.51 m. [4] A random forest grows, say, 200 deep trees, each on a different random sample of the training flights (drawn with replacement, so some repeat) and each choosing among a random part of the features at every split. [1] Then the trees vote. [1] ## Trees that fix each other\u2019s mistakes: boosting [1] A forest grows its trees side [1] Lesson 9\u2019s U-curve again. [1]",
+     "c": [
+      "L10#3",
+      "L10#4",
+      "L40#2",
+      "L47#2"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "how many restarts does k-means use in the notebook",
+   "doc": "L11",
+   "a": {
+    "20": {
+     "t": "Libraries restart k-means several times and keep the best; the notebook uses 10 starts. [1] ## Finding groups: k-means [2]",
+     "c": [
+      "L11#2",
+      "L11#1"
+     ],
+     "h": true,
+     "w": 18
+    },
+    "60": {
+     "t": "Libraries restart k-means several times and keep the best; the notebook uses 10 starts. [1] k-means on a photo\u2019s pixel colours picks its k main colours; that is how many images are compressed to 16 or 256 colours. [2] ## Finding groups: k-means [3] k-means splits the points into k groups, called clusters, with a two-step loop. [3] Plot the inertia against k: [1]",
+     "c": [
+      "L11#2",
+      "L11#5",
+      "L11#1"
+     ],
+     "h": true,
+     "w": 59
+    },
+    "150": {
+     "t": "Libraries restart k-means several times and keep the best; the notebook uses 10 starts. [1] k-means on a photo\u2019s pixel colours picks its k main colours; that is how many images are compressed to 16 or 256 colours. [2] ## Finding groups: k-means [3] k-means splits the points into k groups, called clusters, with a two-step loop. [3] K near 1 means \u201ctrust the sensor\u201d, K near 0 means \u201ctrust what I already had\u201d. [4] Run k-means once on all the vectors, say 1,000 clusters for a million vectors. [5] Shrinking each vector, by PCA or by product quantisation (k-means on small slices of each vector), lets far more of them fit in the memory of [5] When the tables are unknown, an algorithm called Baum\u2013Welch learns them from the readings alone, by alternating between smoothing and re-counting, much as k-means alternates between assigning and moving in Lesson 11. [6] Plot the inertia against k: [1]",
+     "c": [
+      "L11#2",
+      "L11#5",
+      "L11#1",
+      "L47#3",
+      "L11#4",
+      "L13#5"
+     ],
+     "h": true,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "drawing causes as arrows between nodes",
+   "doc": "L12",
+   "a": {
+    "20": {
+     "t": "One clue about one cause changed our belief about a different cause, though the two causes have no arrow between them. [1]",
+     "c": [
+      "L12#3"
+     ],
+     "h": false,
+     "w": 21
+    },
+    "60": {
+     "t": "One clue about one cause changed our belief about a different cause, though the two causes have no arrow between them. [1] Section 7 shows why the angle between the arrows decides the sign. [2] There is a second way to the same number, using the lengths from section 5 and the angle between the arrows. [2] # Bayesian networks: reasoning about causes [3]",
+     "c": [
+      "L12#3",
+      "L01#5",
+      "L12#1"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "One clue about one cause changed our belief about a different cause, though the two causes have no arrow between them. [1] Section 7 shows why the angle between the arrows decides the sign. [2] There is a second way to the same number, using the lengths from section 5 and the angle between the arrows. [2] The evidence pushed both causes up, interference more, because it is twice as common to start with. [1] Set what you have observed and watch the chances of the hidden causes: [1] # Bayesian networks: reasoning about causes [3] ## When one effect has several possible causes [3] Real problems have several causes and several symptoms tangled together, and you want to reason about all of them at once. [3] ## Draw the causes: a Bayesian network [3] A robot\u2019s position causes its sensor readings. [4] Two causes of one effect are independent, until you see the effect. [5] ## Try it: explaining away [1]",
+     "c": [
+      "L12#3",
+      "L01#5",
+      "L12#1",
+      "L12#5",
+      "L12#4"
+     ],
+     "h": false,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "reusing the best partial answer",
+   "doc": "L13",
+   "a": {
+    "20": {
+     "t": "Reusing the best partial answer like this is called dynamic programming; it returns in Stage 3 search and in the speech decoders of Stage 5. [1]",
+     "c": [
+      "L13#4"
+     ],
+     "h": true,
+     "w": 25
+    },
+    "60": {
+     "t": "Reusing the best partial answer like this is called dynamic programming; it returns in Stage 3 search and in the speech decoders of Stage 5. [1] It is nothing more than the chain rule of Lesson 3, applied in a clever order: from the loss back towards the inputs, reusing each result on the way. [2] ## Many inputs: partial derivatives [3]",
+     "c": [
+      "L13#4",
+      "L20#1",
+      "L03#4"
+     ],
+     "h": true,
+     "w": 59
+    },
+    "150": {
+     "t": "Reusing the best partial answer like this is called dynamic programming; it returns in Stage 3 search and in the speech decoders of Stage 5. [1] It is nothing more than the chain rule of Lesson 3, applied in a clever order: from the loss back towards the inputs, reusing each result on the way. [2] ## Many inputs: partial derivatives [3] A partial derivative asks how the output changes when one input moves and the others are held still. [3] The curly \u2202 just means \u201cpartial\u201d: the other inputs are frozen. [3] The general method nudges the angles towards the target, using the Jacobian J: the matrix of partial derivatives (Lesson 4) that says how far the tip moves for a small turn of each joint. [4] Backtracking is depth-first search (Lesson 14) where a state is a partial assignment. [5] That partial derivative tells an engineer which part to buy in a tighter tolerance. [6]",
+     "c": [
+      "L13#4",
+      "L20#1",
+      "L03#4",
+      "L45#8",
+      "L16#1",
+      "L03#6"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "number of calm and windy sequences for six minutes",
+   "doc": "L13",
+   "a": {
+    "20": {
+     "t": "There are 2\u2076 = 64 possible calm-windy sequences for six minutes, and 2\u00b9\u2070\u2070 for a hundred, far too many to try. [1]",
+     "c": [
+      "L13#4"
+     ],
+     "h": true,
+     "w": 21
+    },
+    "60": {
+     "t": "There are 2\u2076 = 64 possible calm-windy sequences for six minutes, and 2\u00b9\u2070\u2070 for a hundred, far too many to try. [1] Not a contradiction: the windy minutes on both sides make a short calm gap less likely than one quiet windy minute, because calm and windy both tend to last. [1] 0.6 calm, 0.4 windy. [2] Six minutes of battery readings. [3]",
+     "c": [
+      "L13#4",
+      "L13#2",
+      "L13#3"
+     ],
+     "h": true,
+     "w": 59
+    },
+    "150": {
+     "t": "There are 2\u2076 = 64 possible calm-windy sequences for six minutes, and 2\u00b9\u2070\u2070 for a hundred, far too many to try. [1] Not a contradiction: the windy minutes on both sides make a short calm gap less likely than one quiet windy minute, because calm and windy both tend to last. [1] Run this chain for a long time and the share of windy minutes settles at 0.2 \u00f7 (0.2 + 0.3) = 0.4, whatever it started at: the flow from calm to windy (0.6 \u00d7 0.2 = 0.12) then equals the flow back (0.4 \u00d7 0.3 = 0.12). [2] For our readings it gives calm, windy, windy, windy, windy, windy, the same answer as checking all 64 paths, in 6 \u00d7 4 steps instead of 64 \u00d7 6. [1] 0.6 calm, 0.4 windy. [2] Which single sequence of calm and windy best explains all the readings? [3] Six minutes of battery readings. [3]",
+     "c": [
+      "L13#4",
+      "L13#2",
+      "L13#3"
+     ],
+     "h": true,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "how a web crawler explores pages closest first",
+   "doc": "L14",
+   "a": {
+    "20": {
+     "t": "A crawler reads a page, adds its links to a queue and takes the oldest first: breadth-first over the web, closest pages first. [1]",
+     "c": [
+      "L14#8"
+     ],
+     "h": true,
+     "w": 23
+    },
+    "60": {
+     "t": "A crawler reads a page, adds its links to a queue and takes the oldest first: breadth-first over the web, closest pages first. [1] ## Breadth-first: closest first [2] The closer h is to the truth, the less A* explores. [3] Edge corner: a model small enough to ship in a web page [4] For each generated digit we found the closest training digit. [5]",
+     "c": [
+      "L14#8",
+      "L14#3",
+      "L15#5",
+      "L32#10",
+      "L38#5"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "A crawler reads a page, adds its links to a queue and takes the oldest first: breadth-first over the web, closest pages first. [1] ## Breadth-first: closest first [2] The closer h is to the truth, the less A* explores. [3] To find the right page, turn the question into numbers too, sort the pages by cosine with the question, and keep the best few (the \u201ctop k\u201d). [4] Edge corner: a model small enough to ship in a web page [5] The simplest way to use it is to always fly towards the place that looks closest to the goal. [6] To search, compare the question with the 1,000 centres, then only with the vectors in the closest few clusters: about 10,000 comparisons instead of 1,000,000. [7] Its lowest point, w \u2248 149.67, has loss \u2248 49.17: no single price per kilo fits all four receipts exactly, but this one is closest. [8] ### Maps and robots [1]",
+     "c": [
+      "L14#8",
+      "L14#3",
+      "L15#5",
+      "L01#11",
+      "L32#10",
+      "L15#1",
+      "L11#4",
+      "L04#2"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "the list of places reached but not yet explored",
+   "doc": "L14",
+   "a": {
+    "20": {
+     "t": "Keep a list of places you have reached but not yet looked beyond, called the frontier. [1] ## Breadth-first: closest first [1]",
+     "c": [
+      "L14#3"
+     ],
+     "h": true,
+     "w": 20
+    },
+    "60": {
+     "t": "Keep a list of places you have reached but not yet looked beyond, called the frontier. [1] - Six blocks deep, at three times the learning rate: both trained, but the post-norm 2017 stack kept wobbling between 95.3% and 99.9% after step 500, while the pre-norm modern stack reached 100% on every run by step 1,000 and stayed there. [2]",
+     "c": [
+      "L14#3",
+      "L31#8"
+     ],
+     "h": true,
+     "w": 58
+    },
+    "150": {
+     "t": "Keep a list of places you have reached but not yet looked beyond, called the frontier. [1] - Six blocks deep, at three times the learning rate: both trained, but the post-norm 2017 stack kept wobbling between 95.3% and 99.9% after step 500, while the pre-norm modern stack reached 100% on every run by step 1,000 and stayed there. [2] The catch, pointed out by Agarwal and colleagues at Google in 2023, is that the student is trained on the teacher\u2019s answers but must then continue from its own, and its own early mistakes put it in places it never practised. [3] - Otherwise expand it: put each neighbour you have not dealt with yet on the frontier, with a note of where you came from. [1] Add C, reached from M. [4] Distillation reached 92.7% and the worked answers 91.3%. [3] - Take C: the goal, after looking at only four places. [4]",
+     "c": [
+      "L14#3",
+      "L31#8",
+      "L43#5",
+      "L14#4"
+     ],
+     "h": true,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "why is the grid step count heuristic never too optimistic",
+   "doc": "L15",
+   "a": {
+    "20": {
+     "t": "The heuristic is the straight-line distance, which never overestimates, so A* returns the shortest path on the grid. [1]",
+     "c": [
+      "L48#3"
+     ],
+     "h": false,
+     "w": 18
+    },
+    "60": {
+     "t": "The heuristic is the straight-line distance, which never overestimates, so A* returns the shortest path on the grid. [1] An optimistic guess only wastes a little time; a pessimistic one can hide the best route. [2] A heuristic with that property is admissible, and then A* always returns a cheapest path. [2] The heuristic is the Manhattan distance: rows apart plus columns apart. [3]",
+     "c": [
+      "L48#3",
+      "L15#3",
+      "L15#4"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "The heuristic is the straight-line distance, which never overestimates, so A* returns the shortest path on the grid. [1] An optimistic guess only wastes a little time; a pessimistic one can hide the best route. [2] A heuristic with that property is admissible, and then A* always returns a cheapest path. [2] The heuristic is the Manhattan distance: rows apart plus columns apart. [3] It finds a path quickly in spaces too big to grid, and the same code works for a six-joint arm. [4] A good heuristic comes from solving an easier version of the problem, with a rule removed. [5] Such a guess is called a heuristic, written h(n). [6] Flying straight at top speed is the fastest anything could possibly go, so this gives a guess of the minutes still to fly that can only be too low, never too high: [6] ## Try it: four searches on the grid [3] Why optimism is safe. [2]",
+     "c": [
+      "L48#3",
+      "L15#3",
+      "L15#4",
+      "L48#5",
+      "L15#5",
+      "L15#1"
+     ],
+     "h": false,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "sudoku with 24 given digits, how many guesses",
+   "doc": "L16",
+   "a": {
+    "20": {
+     "t": "In the notebook, a puzzle with 36 given digits is solved by propagation alone, while one with 24 given digits needs 38 guesses on top. [1]",
+     "c": [
+      "L16#5"
+     ],
+     "h": true,
+     "w": 25
+    },
+    "60": {
+     "t": "In the notebook, a puzzle with 36 given digits is solved by propagation alone, while one with 24 given digits needs 38 guesses on top. [1] Sudoku shows it well. [1] We trained a small diffusion model on the 8 \u00d7 8 handwritten digits from scikit-learn (Lesson 24), using the paper\u2019s T = 1,000 and its schedule. [2] ### Timetables and rosters [1]",
+     "c": [
+      "L16#5",
+      "L38#4"
+     ],
+     "h": true,
+     "w": 59
+    },
+    "150": {
+     "t": "In the notebook, a puzzle with 36 given digits is solved by propagation alone, while one with 24 given digits needs 38 guesses on top. [1] Sudoku shows it well. [1] Shifting the training digits by a pixel at random, a standard trick from Lesson 24, did not help any of the three here: an 8 \u00d7 8 digit loses too much at its edges when moved. [2] We trained a small ViT, 2 \u00d7 2 patches, width 32, 4 heads and 2 blocks, 18,218 weights, on the 1,797 digits of Lesson 24 with the same split, beside Lesson 24\u2019s CNN (1,898 weights) and its plain network (4,810 weights). [3] We trained a small diffusion model on the 8 \u00d7 8 handwritten digits from scikit-learn (Lesson 24), using the paper\u2019s T = 1,000 and its schedule. [4] The CNN of Lesson 24 looked at a picture and named one digit. [5] ### Timetables and rosters [1]",
+     "c": [
+      "L16#5",
+      "L36#4",
+      "L36#3",
+      "L38#4",
+      "L25#1"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "what is a state in a STRIPS planner",
+   "doc": "L17",
+   "a": {
+    "20": {
+     "t": "This way of writing actions is called STRIPS, after the 1971 planner built for the Shakey robot, the same project that gave us A*. [1]",
+     "c": [
+      "L17#1"
+     ],
+     "h": false,
+     "w": 24
+    },
+    "60": {
+     "t": "This way of writing actions is called STRIPS, after the 1971 planner built for the Shakey robot, the same project that gave us A*. [1] (2005) gave enemies a STRIPS-style planner, so they found their own ways to cover and flank; many games since use the same approach. [2] # Classical planning with STRIPS and PDDL [1] The new state is [3]",
+     "c": [
+      "L17#1",
+      "L17#7",
+      "L17#2"
+     ],
+     "h": false,
+     "w": 58
+    },
+    "150": {
+     "t": "This way of writing actions is called STRIPS, after the 1971 planner built for the Shakey robot, the same project that gave us A*. [1] (2005) gave enemies a STRIPS-style planner, so they found their own ways to cover and flank; many games since use the same approach. [2] A planner instead describes the world with short facts that are either true or false, and a state is simply the set of facts that are true now: [1] The planner from that state still finds the shortest way to finish, and you can compare its length with your own. [3] # Classical planning with STRIPS and PDDL [1] 32 \u00d7 128 pixel strips with a drone part label (MOTOR 2207, BATT-018) or a random code of 4 to 9 letters and digits (WN4L0C6), drawn in five open fonts at random sizes and places. [4] The planner was never told how to deliver parcels. [5]",
+     "c": [
+      "L17#1",
+      "L17#7",
+      "L17#4",
+      "L37#3",
+      "L17#3"
+     ],
+     "h": true,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "piece values for a chess evaluation",
+   "doc": "L18",
+   "a": {
+    "20": {
+     "t": "Chess programs cannot search to the end. [1] Some games have no good evaluation function. [2] Modern open engines such as Stockfish [1]",
+     "c": [
+      "L18#4",
+      "L18#5"
+     ],
+     "h": false,
+     "w": 20
+    },
+    "60": {
+     "t": "Chess programs cannot search to the end. [1] They search to a fixed depth, say 20 half-moves with heavy pruning, and score the positions there with an evaluation function: a quick guess of who is better. [1] use alpha-beta with a small neural network as the evaluation, and run on an ordinary laptop. [2] Some games have no good evaluation function. [2]",
+     "c": [
+      "L18#4",
+      "L18#5"
+     ],
+     "h": false,
+     "w": 58
+    },
+    "150": {
+     "t": "Chess programs cannot search to the end. [1] They search to a fixed depth, say 20 half-moves with heavy pruning, and score the positions there with an evaluation function: a quick guess of who is better. [1] use alpha-beta with a small neural network as the evaluation, and run on an ordinary laptop. [2] An evaluation function is the game version of Lesson 15\u2019s heuristic: a fast estimate standing in for a search you cannot afford. [2] Some games have no good evaluation function. [2] A drone dodging a pursuer, a chess engine and a security team thinking about an attacker\u2019s best reply all face the same problem: plan your move assuming the other side will make its best move. [3] For chess the number of legal positions is around 1044, and complete search is out of the question. [3] ## What a language model does: guess the next piece [4] Modern open engines such as Stockfish [1]",
+     "c": [
+      "L18#4",
+      "L18#5",
+      "L18#1",
+      "L32#1"
+     ],
+     "h": false,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "open chess engines that run without internet",
+   "doc": "L18",
+   "a": {
+    "20": {
+     "t": "Stockfish (alpha-beta) and Leela Chess Zero (MCTS with a neural network) are open-source engines far stronger than any human, running offline. [1]",
+     "c": [
+      "L18#7"
+     ],
+     "h": true,
+     "w": 21
+    },
+    "60": {
+     "t": "Stockfish (alpha-beta) and Leela Chess Zero (MCTS with a neural network) are open-source engines far stronger than any human, running offline. [1] Modern open engines such as Stockfish [2] - Air-gapped work: everything here runs without the internet once installed: mirror the PX4 and ROS 2 packages to a local server, pin their versions, and keep a log of which version flew. [3]",
+     "c": [
+      "L18#7",
+      "L18#4",
+      "L49#8"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "Stockfish (alpha-beta) and Leela Chess Zero (MCTS with a neural network) are open-source engines far stronger than any human, running offline. [1] Modern open engines such as Stockfish [2] - Air-gapped work: everything here runs without the internet once installed: mirror the PX4 and ROS 2 packages to a local server, pin their versions, and keep a log of which version flew. [3] Secure networks with no internet link carry one checked GGUF file across, and nothing else is needed to run it. [4] Chess programs cannot search to the end. [2] Nothing in PyTorch needs the internet. [5] Everything in this lesson runs on an ordinary CPU with no internet, once PyTorch is installed. [6] - Classic OCR engines. [7] Real grammar engines must also track where the output is in the grammar, which costs more with large vocabularies, but is still small beside the model. [8] Open solvers such as OR-Tools CP-SAT run offline on a laptop. [9]",
+     "c": [
+      "L18#7",
+      "L18#4",
+      "L49#8",
+      "L35#9",
+      "L21#6",
+      "L21#1",
+      "L37#7",
+      "L33#8",
+      "L16#6"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "derivative of the loss with respect to the bias",
+   "doc": "L20",
+   "a": {
+    "20": {
+     "t": "Your speedometer shows the derivative of distance with respect to time; [1] squared-error loss against the target t = 1: [2]",
+     "c": [
+      "L03#2",
+      "L20#2"
+     ],
+     "h": false,
+     "w": 19
+    },
+    "60": {
+     "t": "Your speedometer shows the derivative of distance with respect to time; [1] The partial derivative of a dot product with respect to a weight is the matching input. [2] For a softmax, the gradient of log \u03c0(A) with respect to A\u2019s score is 1 \u2212 \u03c0(A) = 0.5, and with respect to B\u2019s score \u2212\u03c0(B) = \u22120.5. [3] The slopes settle on 6. [1]",
+     "c": [
+      "L03#2",
+      "L03#5",
+      "L41#2"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "Your speedometer shows the derivative of distance with respect to time; [1] The partial derivative of a dot product with respect to a weight is the matching input. [2] For a softmax, the gradient of log \u03c0(A) with respect to A\u2019s score is 1 \u2212 \u03c0(A) = 0.5, and with respect to B\u2019s score \u2212\u03c0(B) = \u22120.5. [3] That limit is the derivative of f at 3, written f\u2032(3) = 6 or df/dx = 6. [1] What a derivative means physically: the rate at this instant. [1] Speed is the derivative of distance; acceleration is the derivative of speed. [4] That partial derivative tells an engineer which part to buy in a tighter tolerance. [4] One neuron with input x = 1.5, weight w = 0.8, bias b = \u22120.2, a sigmoid, and a [5] - Bias: z = wx + b changes one for one with b, so dL/db = \u22120.106 [6] The slopes settle on 6. [1]",
+     "c": [
+      "L03#2",
+      "L03#5",
+      "L41#2",
+      "L03#6",
+      "L20#1",
+      "L20#2"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "can the browser lab run PyTorch",
+   "doc": "L21",
+   "a": {
+    "20": {
+     "t": "The in-browser lab cannot run PyTorch, so this lesson\u2019s notebook is for Colab or your own computer. [1]",
+     "c": [
+      "L21#1"
+     ],
+     "h": true,
+     "w": 17
+    },
+    "60": {
+     "t": "The in-browser lab cannot run PyTorch, so this lesson\u2019s notebook is for Colab or your own computer. [1] The field and value iteration run in your browser. [2] The lab starts every run from one fixed placement, so for k above 3 it can settle on a slightly worse grouping than the best one. [3] The lab below lets you try this. [2]",
+     "c": [
+      "L21#1",
+      "L39#7",
+      "L11#2"
+     ],
+     "h": true,
+     "w": 59
+    },
+    "150": {
+     "t": "The in-browser lab cannot run PyTorch, so this lesson\u2019s notebook is for Colab or your own computer. [1] The field and value iteration run in your browser. [2] The lab starts every run from one fixed placement, so for k above 3 it can settle on a slightly worse grouping than the best one. [3] Whether that difference matters is decided by accuracy on your own task, as in the lab, never by the speed table. [4] The lab below lets you try this. [2] # PyTorch: tensors, autograd and modules [1] PyTorch is the open-source framework most research and most open-weight models use. [1] Everything in this lesson runs on an ordinary CPU with no internet, once PyTorch is installed. [1] PyTorch now marks its built-in quantiser as deprecated, though it is still present in version 2.16; its successor is the separate open-source torchao package. [4] ## Where PyTorch runs [5] Nothing in PyTorch needs the internet. [5]",
+     "c": [
+      "L21#1",
+      "L39#7",
+      "L11#2",
+      "L23#6",
+      "L21#6"
+     ],
+     "h": true,
+     "w": 148
+    }
+   }
+  },
+  {
+   "q": "where do the digit pictures for the MLP come from",
+   "doc": "L22",
+   "a": {
+    "20": {
+     "t": "The 1,797 pictures come with the scikit-learn library itself, so nothing is downloaded and the whole lesson runs offline. [1]",
+     "c": [
+      "L22#1"
+     ],
+     "h": true,
+     "w": 19
+    },
+    "60": {
+     "t": "The 1,797 pictures come with the scikit-learn library itself, so nothing is downloaded and the whole lesson runs offline. [1] As in Lesson 9, the pictures are split three ways, keeping the same share of each digit in every part: [1] 6,000 scenes train it; the 600 test scenes use digit pictures it has never seen. [2] against the MLP, measured [3]",
+     "c": [
+      "L22#1",
+      "L25#1",
+      "L24#6"
+     ],
+     "h": true,
+     "w": 58
+    },
+    "150": {
+     "t": "The 1,797 pictures come with the scikit-learn library itself, so nothing is downloaded and the whole lesson runs offline. [1] As in Lesson 9, the pictures are split three ways, keeping the same share of each digit in every part: [1] 6,000 scenes train it; the 600 test scenes use digit pictures it has never seen. [2] # The training loop: an MLP end to end [1] against the MLP, measured [3] | MLP (Lesson 22) | 4,810 | 97.2% | 46% | 92.2% \u00b7 92.4% | [3] An MLP needs exactly 64 inputs. [4] |  | MLP | CNN | [5] The task: read handwritten digits from tiny 8 \u00d7 8 pictures. [1] Many signals come one step at a time: a vibration sensor sampling a motor, audio frames from a microphone, the words of a sentence, the positions of a drone. [4] 64 inputs, a hidden layer of 64 ReLU neurons, and 10 outputs, one per digit. [1]",
+     "c": [
+      "L22#1",
+      "L25#1",
+      "L24#6",
+      "L27#1",
+      "L24#7"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "why can float32 not store 0.1 exactly",
+   "doc": "L23",
+   "a": {
+    "20": {
+     "t": "Not even float32 stores 0.1 exactly, because 0.1 has no finite binary expansion, just as 1/3 has none in decimal. [1]",
+     "c": [
+      "L23#2"
+     ],
+     "h": true,
+     "w": 20
+    },
+    "60": {
+     "t": "Not even float32 stores 0.1 exactly, because 0.1 has no finite binary expansion, just as 1/3 has none in decimal. [1] For answering, the digit reader does not notice either: with its weights in float16 or bfloat16, it scores exactly the same 98.3% on validation and 96.9% on test as in float32. [1] 1.6 GiB in float32 | [2] Whole numbers are simple. [3]",
+     "c": [
+      "L23#2",
+      "L31#10",
+      "L23#1"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "Not even float32 stores 0.1 exactly, because 0.1 has no finite binary expansion, just as 1/3 has none in decimal. [1] For answering, the digit reader does not notice either: with its weights in float16 or bfloat16, it scores exactly the same 98.3% on validation and 96.9% on test as in float32. [1] Measured with NumPy in float32 on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores), one block of Qwen3-0.6B\u2019s shape with random weights: width 1,024, 16 query heads and 8 key-value heads of 128 numbers, SwiGLU width 3,072. [2] 60 MiB in float32, 30 MiB in 16-bit, 7.5 MiB at 4 bits | 440 million: [2] 1.6 GiB in float32 | [2] Go further and store each weight as an 8-bit whole number. [1] | float32 | 1 \u00b7 8 \u00b7 23 | 0.10000000149\u2026 | 0.00000012 | 3.4 \u00d7 10\u00b3\u2078 | [3] |  | float32 | int8 | [4]",
+     "c": [
+      "L23#2",
+      "L31#10",
+      "L23#1",
+      "L23#5"
+     ],
+     "h": true,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "formula for the output size of a convolution",
+   "doc": "L24",
+   "a": {
+    "20": {
+     "t": "The parameter count of a convolution layer is filter height \u00d7 width \u00d7 input channels \u00d7 output channels, plus one bias per output channel. [1]",
+     "c": [
+      "L24#4"
+     ],
+     "h": false,
+     "w": 24
+    },
+    "60": {
+     "t": "The parameter count of a convolution layer is filter height \u00d7 width \u00d7 input channels \u00d7 output channels, plus one bias per output channel. [1] The decoder grows it back to 32 \u00d7 32 with transposed convolutions: each 2 \u00d7 2 transposed convolution with stride 2 turns every value into a 2 \u00d7 2 block of learned weights, doubling the size. [2]",
+     "c": [
+      "L24#4",
+      "L26#4"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "The parameter count of a convolution layer is filter height \u00d7 width \u00d7 input channels \u00d7 output channels, plus one bias per output channel. [1] The decoder grows it back to 32 \u00d7 32 with transposed convolutions: each 2 \u00d7 2 transposed convolution with stride 2 turns every value into a 2 \u00d7 2 block of learned weights, doubling the size. [2] - Output size = (n + 2p \u2212 k) \u00f7 s + 1, with n the input size, k the filter size, p the padding (zeros added round the edge) and s the stride (how far the filter jumps). [1] A real convolution layer runs many filters side by side, one feature map each. [1] A final 1 \u00d7 1 convolution gives 4 scores per pixel, and the highest one is the pixel\u2019s class. [2] Strictly it is cross-correlation, but everyone calls it convolution. [3] The blur averages each pixel with its neighbours. [1]",
+     "c": [
+      "L24#4",
+      "L26#4",
+      "L24#3"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "overlap threshold in non-maximum suppression",
+   "doc": "L25",
+   "a": {
+    "20": {
+     "t": "Second, where several boxes of the same class overlap heavily, keep only the best: non-maximum suppression, NMS. [1]",
+     "c": [
+      "L25#4"
+     ],
+     "h": false,
+     "w": 17
+    },
+    "60": {
+     "t": "Second, where several boxes of the same class overlap heavily, keep only the best: non-maximum suppression, NMS. [1] ## Cleaning up: thresholds and non-maximum suppression [2] First, drop every box below a score threshold. [1] Dashed boxes are the true digits; solid boxes are predictions above the score threshold, labelled with the digit read and the score. [1] ## Try it: move the threshold [3]",
+     "c": [
+      "L25#4",
+      "L25#3",
+      "L09#5"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "Second, where several boxes of the same class overlap heavily, keep only the best: non-maximum suppression, NMS. [1] ## Cleaning up: thresholds and non-maximum suppression [2] First, drop every box below a score threshold. [1] Dashed boxes are the true digits; solid boxes are predictions above the score threshold, labelled with the digit read and the score. [1] Move the threshold and switch NMS on and off. [1] Drop the threshold to 0.05 and junk boxes appear in empty cells: more [1] counts, detection uses intersection over union, IoU: the area where the two boxes overlap, divided by the area that either one covers. [3] - Overlap: x from 6 to 10 is 4 wide, y from 4 to 10 is 6 high, so 4 \u00d7 6 = 24. [3] 64 + 64 \u2212 24 = 104 (the overlap would otherwise be counted twice). [3] ## Try it: move the threshold [4] ### Or: add, then remove the overlap [5]",
+     "c": [
+      "L25#4",
+      "L25#3",
+      "L25#2",
+      "L09#5",
+      "L05#1"
+     ],
+     "h": false,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "spraying only weeds using pixel labels",
+   "doc": "L26",
+   "a": {
+    "20": {
+     "t": "A camera on a sprayer separates crop from weeds pixel by pixel and sprays only the weeds, cutting herbicide use. [1]",
+     "c": [
+      "L26#7"
+     ],
+     "h": true,
+     "w": 20
+    },
+    "60": {
+     "t": "A camera on a sprayer separates crop from weeds pixel by pixel and sprays only the weeds, cutting herbicide use. [1] Many jobs need its exact outline: how much of a field is weeds, where the road ends and the verge begins, the edge of a tumour on a scan. [2] ## Our experiment: a tiny reader for part labels [3]",
+     "c": [
+      "L26#7",
+      "L26#1",
+      "L37#3"
+     ],
+     "h": true,
+     "w": 58
+    },
+    "150": {
+     "t": "A camera on a sprayer separates crop from weeds pixel by pixel and sprays only the weeds, cutting herbicide use. [1] Many jobs need its exact outline: how much of a field is weeds, where the road ends and the verge begins, the edge of a tumour on a scan. [2] ## Our experiment: a tiny reader for part labels [3] ## Where every pixel counts [1] They can read messy labels and answer questions about a page, but they need far more memory, and they can hallucinate. [4] When weights can be downloaded, this section will report, on the same test pictures and on the course machine: exact readings and CER on clean, new-font and noisy labels; what each writes on a blank and a pure-noise [4] # Segmentation: a label for every pixel [2] ## A label for every pixel [2] Semantic segmentation gives every pixel a class. [2] ## Scoring a mask: why pixel accuracy misleads [2]",
+     "c": [
+      "L26#7",
+      "L26#1",
+      "L37#3",
+      "L37#7"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "time for 4,096 steps against 1,024 in attention",
+   "doc": "L28",
+   "a": {
+    "20": {
+     "t": "Measured, going from 1,024 to 4,096 steps took 17 to 34 times as long: at least the sixteen-fold arithmetic, and more when the shared machine was busy moving the 64 MB score matrix through memory. [1]",
+     "c": [
+      "L28#7"
+     ],
+     "h": true,
+     "w": 35
+    },
+    "60": {
+     "t": "Measured, going from 1,024 to 4,096 steps took 17 to 34 times as long: at least the sixteen-fold arithmetic, and more when the shared machine was busy moving the 64 MB score matrix through memory. [1] | steps n | full self-attention | score matrix | one new query against n stored steps | [1] has 4,096 \u00d7 4,096 = 16,777,216 weights. [2]",
+     "c": [
+      "L28#7",
+      "L02#8"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "Measured, going from 1,024 to 4,096 steps took 17 to 34 times as long: at least the sixteen-fold arithmetic, and more when the shared machine was busy moving the 64 MB score matrix through memory. [1] Measured, one query took 11 to 16 \u00b5s at 64 steps and 37 to 52 \u00b5s at 1,024, where fixed overhead outweighs the arithmetic, then 306 to 378 \u00b5s at 4,096, about 8 times as long for 4 times the length. [2] The likely reason is memory, not arithmetic: at 4,096 steps the stored keys and values take 2 MB, the size of this machine\u2019s cache for each core, so they start coming from slower memory. [2] - Attention: queries 1,024 \u2192 16 \u00d7 128 = 2,048 numbers, keys and values 1,024 \u2192 8 \u00d7 128 = 1,024 each, output 2,048 \u2192 1,024: [3] A layer from 4,096 inputs to 4,096 outputs [4] ## Where attention works [2]",
+     "c": [
+      "L28#7",
+      "L28#8",
+      "L31#9",
+      "L02#7"
+     ],
+     "h": true,
+     "w": 148
+    }
+   }
+  },
+  {
+   "q": "how many samples in a typical spoken digit clip",
+   "doc": "L29",
+   "a": {
+    "20": {
+     "t": "The recordings in this lesson come from the open Free Spoken Digit Dataset: six people each saying the digits 0 to 9 fifty times, 3,000 clips at 8,000 samples per second, released under the CC BY-SA 4.0 licence. [1]",
+     "c": [
+      "L29#1"
+     ],
+     "h": false,
+     "w": 38
+    },
+    "60": {
+     "t": "The recordings in this lesson come from the open Free Spoken Digit Dataset: six people each saying the digits 0 to 9 fifty times, 3,000 clips at 8,000 samples per second, released under the CC BY-SA 4.0 licence. [1] | spoken-digit model (Lesson 29), one 0.8 s clip | 0.6 to 0.9 ms | [2] - A typical clip lasts 0.42 seconds: [1]",
+     "c": [
+      "L29#1",
+      "L30#6"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "The recordings in this lesson come from the open Free Spoken Digit Dataset: six people each saying the digits 0 to 9 fifty times, 3,000 clips at 8,000 samples per second, released under the CC BY-SA 4.0 licence. [1] | spoken-digit model (Lesson 29), one 0.8 s clip | 0.6 to 0.9 ms | [2] - A typical clip lasts 0.42 seconds: [1] - 8,000 samples a second can hold pitches up to 4,000 Hz, half the sample rate. [1] Cut the sound into short, overlapping windows, 25 ms long (200 samples) and starting every 10 ms. [1] One second of speech costs about 1 ms here, about a thousand times faster than it is spoken. [3] - Result: each clip becomes a 40 \u00d7 80 picture, 40 bands by 80 windows of 10 ms, with the first 0.8 s kept (only 1.9% of clips are longer). [4] Pick a speaker and a digit. [4]",
+     "c": [
+      "L29#1",
+      "L30#6",
+      "L29#7",
+      "L29#3"
+     ],
+     "h": false,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "turning repeated frame symbols into one word",
+   "doc": "L29",
+   "a": {
+    "20": {
+     "t": "Connectionist temporal classification, CTC, does it with one extra symbol, the blank \u201c\u2013\u201d, and a rule: merge repeated symbols, then drop the blanks. [1]",
+     "c": [
+      "L29#5"
+     ],
+     "h": false,
+     "w": 23
+    },
+    "60": {
+     "t": "Connectionist temporal classification, CTC, does it with one extra symbol, the blank \u201c\u2013\u201d, and a rule: merge repeated symbols, then drop the blanks. [1] In symbols, \u201cstretch then turn\u201d is T S (the matrix nearest the arrow acts first), and T S = [0 \u22121; 2 0] while S T = [0 \u22122; 1 0]. [2] ### Turning sensor readings [3]",
+     "c": [
+      "L29#5",
+      "L02#6",
+      "L02#7"
+     ],
+     "h": false,
+     "w": 58
+    },
+    "150": {
+     "t": "Connectionist temporal classification, CTC, does it with one extra symbol, the blank \u201c\u2013\u201d, and a rule: merge repeated symbols, then drop the blanks. [1] In symbols, \u201cstretch then turn\u201d is T S (the matrix nearest the arrow acts first), and T S = [0 \u22121; 2 0] while S T = [0 \u22122; 1 0]. [2] A recogniser that outputs one symbol for every 10 ms frame needs a way to turn \u201csssseeeeevvvveeennn\u201d into \u201cseven\u201d. [1] The test: a sequence starts with one of 10 digits, followed by noise symbols, and at the end the network must say which digit came first. [3] With plain numbers 2\u00d73 = 3\u00d72, but with moves, turning then stretching is not stretching then turning, as anyone who has rotated and resized a photo knows. [2] ### Turning sensor readings [4] A drone\u2019s sensors measure in the drone\u2019s own frame. [4] ## From one word to whole sentences: [1] - Stretch, then turn: [2]",
+     "c": [
+      "L29#5",
+      "L02#6",
+      "L27#5",
+      "L02#7"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "recording your own voice before losing it",
+   "doc": "L30",
+   "a": {
+    "20": {
+     "t": "A sentence or a recording can be any length. [1] Tuning Q and R, and losing a sensor [2]",
+     "c": [
+      "L27#1",
+      "L47#6"
+     ],
+     "h": false,
+     "w": 17
+    },
+    "60": {
+     "t": "A sentence or a recording can be any length. [1] The offline voice loop of Lesson 30 turns speech into a structured command, such as which light and what level, before anything moves. [2] Large models train in bfloat16 with float32 copies of the weights kept for the updates, saving memory without losing range. [3] Tuning Q and R, and losing a sensor [4]",
+     "c": [
+      "L27#1",
+      "L33#9",
+      "L23#7",
+      "L47#6"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "A sentence or a recording can be any length. [1] The offline voice loop of Lesson 30 turns speech into a structured command, such as which light and what level, before anything moves. [2] Large models train in bfloat16 with float32 copies of the weights kept for the updates, saving memory without losing range. [3] Tuning Q and R, and losing a sensor [4] Voice-banking lets people who will lose their voice record it, so a synthesiser can later speak as them; check consent carefully when copying any real voice. [5] own licence, from its training recordings, so read the voice\u2019s card before shipping it. [5] A new voice drops accuracy from 98% to between 38% and 89%. [6] Masking random stripes of the spectrogram and shifting it in time, the usual speech augmentation, rescued one voice (lucas, 38% to 66%) and hurt others, with no gain on average. [6] ## The voice loop: listen, decide, speak [7]",
+     "c": [
+      "L27#1",
+      "L33#9",
+      "L23#7",
+      "L47#6",
+      "L30#7",
+      "L29#5",
+      "L30#4"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "formant frequencies of an adult male vowel",
+   "doc": "L30",
+   "a": {
+    "20": {
+     "t": "The vocal folds in the throat open and close about 120 times a second for a typical adult male voice, more for women and children: a buzz rich in harmonics, at 120, 240, 360 Hz and so on. [1]",
+     "c": [
+      "L30#2"
+     ],
+     "h": false,
+     "w": 38
+    },
+    "60": {
+     "t": "The vocal folds in the throat open and close about 120 times a second for a typical adult male voice, more for women and children: a buzz rich in harmonics, at 120, 240, 360 Hz and so on. [1] - Measured formants for an adult male (Peterson and Barney, 1952): [1] The pitch is the buzz; the vowel is the filter. [1]",
+     "c": [
+      "L30#2"
+     ],
+     "h": false,
+     "w": 59
+    },
+    "150": {
+     "t": "The vocal folds in the throat open and close about 120 times a second for a typical adult male voice, more for women and children: a buzz rich in harmonics, at 120, 240, 360 Hz and so on. [1] - Measured formants for an adult male (Peterson and Barney, 1952): [1] Assigning frequencies to transmitters, cells or radios so that neighbours do not interfere is this lesson\u2019s problem at the scale of a whole network. [2] The pitch is the buzz; the vowel is the filter. [1] ### Worked example: the vowel in \u201cfather\u201d [1] - The vowel in \u201csee\u201d has F1 = 270 Hz and F2 = 2,290 Hz: the tongue high and forward, a small space at the back and a large resonance at the front. [1] This is a formant synthesiser. [3] Press a vowel to load its formants, move the sliders, and press Play to hear it. [3] ## Try it: make vowels [3]",
+     "c": [
+      "L30#2",
+      "L16#5",
+      "L30#3"
+     ],
+     "h": false,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "number of weights in the attention part of a 512 wide block",
+   "doc": "L31",
+   "a": {
+    "20": {
+     "t": "- Attention: four 512 \u00d7 512 matrices (WQ, WK, WV, WO) plus biases: [1] # The transformer block [2]",
+     "c": [
+      "L31#3",
+      "L31#1"
+     ],
+     "h": false,
+     "w": 17
+    },
+    "60": {
+     "t": "- Attention: four 512 \u00d7 512 matrices (WQ, WK, WV, WO) plus biases: [1] 4 \u00d7 512 \u00d7 512 + 4 \u00d7 512 = 1,050,624. [1] 512 \u00d7 2,048 and 2,048 \u00d7 512 plus biases: [1] - Two LayerNorms of 512 scales and 512 shifts: [1] | 512 | 22.7 | 0.96 | 0.37 | [2] ### Worked example: how many weights in one block? [1]",
+     "c": [
+      "L31#3",
+      "L28#3"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "- Attention: four 512 \u00d7 512 matrices (WQ, WK, WV, WO) plus biases: [1] 4 \u00d7 512 \u00d7 512 + 4 \u00d7 512 = 1,050,624. [1] 512 \u00d7 2,048 and 2,048 \u00d7 512 plus biases: [1] - Two LayerNorms of 512 scales and 512 shifts: [1] The idea of the block has hardly changed since 2017, but almost every part has been swapped for a better one. [2] | 512 | 22.7 | 0.96 | 0.37 | [3] ### Worked example: how many weights in one block? [1] A learner who knows only the 2017 block cannot read the settings of a model they will run in Lesson 35, so here is each swap, with its reason and one number. [2] - Modern block, RoPE only: nothing is added to the input, since RoPE works inside attention, yet it got 100% of test lists right on all three runs by step 1,500 (76 to 99% at step 500). [4]",
+     "c": [
+      "L31#3",
+      "L31#6",
+      "L28#3",
+      "L31#8"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "how many rows in the Qwen3 embedding table",
+   "doc": "L32",
+   "a": {
+    "20": {
+     "t": "Its embedding table, from Lesson 31, has 151,936 rows: a few hundred spare rows round it up to a size computers handle well. [1]",
+     "c": [
+      "L32#3"
+     ],
+     "h": true,
+     "w": 23
+    },
+    "60": {
+     "t": "Its embedding table, from Lesson 31, has 151,936 rows: a few hundred spare rows round it up to a size computers handle well. [1] Once it can, this section gets the same table as section 4 for Qwen3-0.6B in GGUF: [2] A table built from one column and one row has rank 1: all its rows point the same way. [3]",
+     "c": [
+      "L32#3",
+      "L35#7",
+      "L34#2"
+     ],
+     "h": true,
+     "w": 58
+    },
+    "150": {
+     "t": "Its embedding table, from Lesson 31, has 151,936 rows: a few hundred spare rows round it up to a size computers handle well. [1] Asked for Q4_K_M, llama.cpp\u2019s quantiser wrote no 4-bit K blocks at all: our 128-wide rows fell back to Q5_0 (582,000 weights), the 344-wide down matrices to F16 (176,000), and the embedding table and two value matrices went to Q8_0. [2] Once it can, this section gets the same table as section 4 for Qwen3-0.6B in GGUF: [3] So text is first cut into tokens, and each token gets an ID, a row in the embedding table of Lesson 31. [4] A table built from one column and one row has rank 1: all its rows point the same way. [5] Today\u2019s open models mostly use rotary position embedding, RoPE. [6] Built from r columns and r rows, it has rank at most r. [5] Qwen3-0.6B has 16 query heads but 8 key-value heads. [7]",
+     "c": [
+      "L32#3",
+      "L35#5",
+      "L35#7",
+      "L32#2",
+      "L34#2",
+      "L31#5",
+      "L31#7"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "which tags wrap a tool call in Qwen3's template",
+   "doc": "L33",
+   "a": {
+    "20": {
+     "t": "Qwen3\u2019s template lists the tools inside <tools> tags, asks for each call as JSON with a name and arguments inside <tool_call> tags, and wraps each result in <tool_response> tags in the next turn. [1]",
+     "c": [
+      "L33#6"
+     ],
+     "h": true,
+     "w": 33
+    },
+    "60": {
+     "t": "Qwen3\u2019s template lists the tools inside <tools> tags, asks for each call as JSON with a name and arguments inside <tool_call> tags, and wraps each result in <tool_response> tags in the next turn. [1] Qwen3\u2019s template, read from its model files, wraps every message as a start token, the role, a new line, the text and an end token. [2]",
+     "c": [
+      "L33#6",
+      "L33#2"
+     ],
+     "h": true,
+     "w": 58
+    },
+    "150": {
+     "t": "Qwen3\u2019s template lists the tools inside <tools> tags, asks for each call as JSON with a name and arguments inside <tool_call> tags, and wraps each result in <tool_response> tags in the next turn. [1] Qwen3\u2019s template, read from its model files, wraps every message as a start token, the role, a new line, the text and an end token. [2] A tool call lets it ask your program to. [1] Your program checks the call, runs the tool, and adds the result to the conversation. [1] A chat model is a base model trained further on conversations written in one fixed layout, a chat template. [2] Its template turns that off by writing an empty think block after the last line when thinking is disabled. [2] You rarely write this string by hand: runtimes such as llama.cpp read the template from the model file. [2] ## Tool calls: letting the model act [1] Keep tool descriptions short. [3]",
+     "c": [
+      "L33#6",
+      "L33#2",
+      "L33#9"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "one base model with a different small add-on for each job",
+   "doc": "L34",
+   "a": {
+    "20": {
+     "t": "One base model can carry many adapters, one per job, each loaded only when needed. [1] ### One model, many jobs [2]",
+     "c": [
+      "L34#7",
+      "L34#11"
+     ],
+     "h": false,
+     "w": 20
+    },
+    "60": {
+     "t": "One base model can carry many adapters, one per job, each loaded only when needed. [1] A board can keep one base and a folder of adapters, one per job or per user. [2] A company keeps one base model and an adapter each for support replies, report summaries and code review, loading the one a request needs. [3] A small board can [2]",
+     "c": [
+      "L34#7",
+      "L34#10",
+      "L34#11"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "One base model can carry many adapters, one per job, each loaded only when needed. [1] A board can keep one base and a folder of adapters, one per job or per user. [2] A company keeps one base model and an adapter each for support replies, report summaries and code review, loading the one a request needs. [3] Maintenance logs or manuals that may not leave the building train an adapter on a local machine; the base model and the data never go online. [3] A chat model is a base model trained further on conversations written in one fixed layout, a chat template. [4] Our small run agrees on low rank, and adds a caution the abstracts do not dwell on: on a narrow task, an adapter can still erase old skills, so test what the model should still do, not only the new job. [5] ## Edge corner: one base, many [5]",
+     "c": [
+      "L34#7",
+      "L34#10",
+      "L34#11",
+      "L33#2",
+      "L34#9"
+     ],
+     "h": true,
+     "w": 148
+    }
+   }
+  },
+  {
+   "q": "how far are 4-bit weights from the originals after decoding",
+   "doc": "L35",
+   "a": {
+    "20": {
+     "t": "Decoded back, Q8_0 weights differ from the originals by 0.5% [1] Greedy decoding found one likely line and repeated it. [2]",
+     "c": [
+      "L35#3",
+      "L32#9"
+     ],
+     "h": false,
+     "w": 19
+    },
+    "60": {
+     "t": "Decoded back, Q8_0 weights differ from the originals by 0.5% [1] This is the model from section 4, about 808 KB of 8-bit weights, running in your browser with no server. [2] a 4-bit number format shaped for weights that follow a bell curve (4-bit NormalFloat), quantising the scales themselves (double quantisation), and paging optimiser memory out when it runs short. [3]",
+     "c": [
+      "L35#3",
+      "L32#9",
+      "L34#9"
+     ],
+     "h": false,
+     "w": 59
+    },
+    "150": {
+     "t": "Decoded back, Q8_0 weights differ from the originals by 0.5% [1] This is the model from section 4, about 808 KB of 8-bit weights, running in your browser with no server. [2] a 4-bit number format shaped for weights that follow a bell curve (4-bit NormalFloat), quantising the scales themselves (double quantisation), and paging optimiser memory out when it runs short. [3] Greedy decoding found one likely line and repeated it. [2] Qwen3-0.6B\u2019s model page, read on 24 December 2026, suggests temperature 0.7 and top-p 0.8 for plain chat, temperature 0.6 and top-p 0.95 when it thinks step by step, and says plainly not to use greedy decoding, because it can repeat itself endlessly, just as ours did. [2] Whisper and translators write their output token by token the same way, often with greedy decoding or a small beam search. [4] Always taking the most likely token, greedy decoding, sounds safe but writes dull, looping text. [5]",
+     "c": [
+      "L35#3",
+      "L32#9",
+      "L34#9",
+      "L32#11",
+      "L32#7"
+     ],
+     "h": false,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "do neighbouring position embeddings in our small ViT look alike",
+   "doc": "L36",
+   "a": {
+    "20": {
+     "t": "In its large models, neighbouring patches ended up with similar position vectors, and rows and columns showed up, so the model had learned the picture\u2019s 2D layout from 1D numbering. [1]",
+     "c": [
+      "L36#5"
+     ],
+     "h": false,
+     "w": 30
+    },
+    "60": {
+     "t": "In its large models, neighbouring patches ended up with similar position vectors, and rows and columns showed up, so the model had learned the picture\u2019s 2D layout from 1D numbering. [1] what the CNN was given: that neighbouring pixels matter together and that a stroke means the same anywhere. [2] ## Try it: see where the ViT looks [2] ViTs on small devices [1]",
+     "c": [
+      "L36#5",
+      "L36#4"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "In its large models, neighbouring patches ended up with similar position vectors, and rows and columns showed up, so the model had learned the picture\u2019s 2D layout from 1D numbering. [1] Lesson 24\u2019s CNN looked at a picture through small sliding windows, and it was built to: a 3 \u00d7 3 filter only ever sees neighbouring pixels, and the same filter is used everywhere. [2] Ours, trained on 1,078 digits, had not: the cosine similarity (Lesson 1) of neighbouring positions averages -0.014, and for patches four or more steps apart 0.010: both close to zero, so nearness made no difference. [1] what the CNN was given: that neighbouring pixels matter together and that a stroke means the same anywhere. [3] Small ViT variants, or a CNN front end with attention on top, run on boards next to the camera. [4] ## Try it: see where the ViT looks [3] The trained ViT runs in your browser. [3]",
+     "c": [
+      "L36#5",
+      "L36#1",
+      "L36#4",
+      "L36#6"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "can picture tokens see each other in a vision-language model",
+   "doc": "L37",
+   "a": {
+    "20": {
+     "t": "A vision-language model (VLM) does exactly that, then hands those picture tokens to a language model as if they were the first words of the prompt. [1]",
+     "c": [
+      "L37#1"
+     ],
+     "h": false,
+     "w": 26
+    },
+    "60": {
+     "t": "A vision-language model (VLM) does exactly that, then hands those picture tokens to a language model as if they were the first words of the prompt. [1] - Lesson 37 builds on this: vision-language models put a ViT in front of a language model, turning a picture into tokens the language model can read. [2] A language model reads tokens. [1]",
+     "c": [
+      "L37#1",
+      "L36#6"
+     ],
+     "h": false,
+     "w": 58
+    },
+    "150": {
+     "t": "A vision-language model (VLM) does exactly that, then hands those picture tokens to a language model as if they were the first words of the prompt. [1] - Lesson 37 builds on this: vision-language models put a ViT in front of a language model, turning a picture into tokens the language model can read. [2] The picture tokens all see each other, because a picture has [3] The image side of many document and vision-language models is a ViT that turns a page into patch tokens. [2] - A language model reads the picture tokens first, then the text, and writes the answer one token at a time, as in Lesson 32. [3] LLaVA trained in two stages: first only the projector, so the picture tokens start to mean something to the language model, then the projector and the language model together on question-and-answer examples. [3] A language model reads tokens. [1] 16 tokens from one digit [4]",
+     "c": [
+      "L37#1",
+      "L36#6",
+      "L37#2",
+      "L36#1"
+     ],
+     "h": false,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "size of the denoising network",
+   "doc": "L38",
+   "a": {
+    "20": {
+     "t": "The 2020 paper that made the method work, Denoising Diffusion Probabilistic Models (DDPM), used a noise schedule that starts very gently (\u03b2 = 0.0001 at step 1) and grows to \u03b2 = 0.02 at step 1,000. [1]",
+     "c": [
+      "L38#2"
+     ],
+     "h": false,
+     "w": 36
+    },
+    "60": {
+     "t": "The 2020 paper that made the method work, Denoising Diffusion Probabilistic Models (DDPM), used a noise schedule that starts very gently (\u03b2 = 0.0001 at step 1) and grows to \u03b2 = 0.02 at step 1,000. [1] A network of this size classifies a few seconds of accelerometer or vibration data on a microcontroller: a fall, a gesture, a failing bearing. [2]",
+     "c": [
+      "L38#2",
+      "L22#6"
+     ],
+     "h": false,
+     "w": 60
+    },
+    "150": {
+     "t": "The 2020 paper that made the method work, Denoising Diffusion Probabilistic Models (DDPM), used a noise schedule that starts very gently (\u03b2 = 0.0001 at step 1) and grows to \u03b2 = 0.02 at step 1,000. [1] A network of this size classifies a few seconds of accelerometer or vibration data on a microcontroller: a fall, a gesture, a failing bearing. [2] - Measured, size: the landing network has 4,547 weights, 18.2 kB as 32-bit numbers. [3] - Output size = (n + 2p \u2212 k) \u00f7 s + 1, with n the input size, k the filter size, p the padding (zeros added round the edge) and s the stride (how far the filter jumps). [4] The decoder grows it back to 32 \u00d7 32 with transposed convolutions: each 2 \u00d7 2 transposed convolution with stride 2 turns every value into a 2 \u00d7 2 block of learned weights, doubling the size. [5]",
+     "c": [
+      "L38#2",
+      "L22#6",
+      "L40#7",
+      "L24#4",
+      "L26#4"
+     ],
+     "h": false,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "deciding each month whether to replace a worn part",
+   "doc": "L39",
+   "a": {
+    "20": {
+     "t": "- Maintenance: each month, replace a part or keep running it, when wear is uncertain and a failure costs far more than a spare. [1]",
+     "c": [
+      "L39#8"
+     ],
+     "h": true,
+     "w": 24
+    },
+    "60": {
+     "t": "- Maintenance: each month, replace a part or keep running it, when wear is uncertain and a failure costs far more than a spare. [1] Each month a technician measures how much each one vibrates, in millimetres per second, and notes whether it failed within the next month: [2] Think of a mechanic reading a worn label on a motor. [3]",
+     "c": [
+      "L39#8",
+      "L08#1",
+      "L37#1"
+     ],
+     "h": true,
+     "w": 58
+    },
+    "150": {
+     "t": "- Maintenance: each month, replace a part or keep running it, when wear is uncertain and a failure costs far more than a spare. [1] Each month a technician measures how much each one vibrates, in millimetres per second, and notes whether it failed within the next month: [2] Hidden wear states (fine, worn, failing) seen through vibration readings: filtering gives a live chance of \u201cworn\u201d. [3] The hard part is deciding the person has finished, not that they have paused. [4] Think of a mechanic reading a worn label on a motor. [5] So is \u201csales grew by about X per month\u201d. [6] PyTorch spends a few microseconds per operation deciding what to do, and the maths is too small to hide that. [7] The usual rule: replace the motor if p \u2265 0.5. [8] The new motor at 3.8 mm/s has p = \u03c3(1.35 \u00d7 3.8 \u2212 4.40) \u2248 0.68, so: replace it. [8]",
+     "c": [
+      "L39#8",
+      "L08#1",
+      "L13#5",
+      "L30#5",
+      "L37#1",
+      "L07#7",
+      "L21#5",
+      "L08#4"
+     ],
+     "h": true,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "the paper where one network learned Atari games from pixels",
+   "doc": "L40",
+   "a": {
+    "20": {
+     "t": "The idea took off with Mnih and colleagues\u2019 2013 paper \u201cPlaying Atari with Deep Reinforcement Learning\u201d: one network learned seven Atari 2600 games from raw pixels, beat all earlier methods on six and a human expert on three. [1]",
+     "c": [
+      "L40#4"
+     ],
+     "h": true,
+     "w": 38
+    },
+    "60": {
+     "t": "The idea took off with Mnih and colleagues\u2019 2013 paper \u201cPlaying Atari with Deep Reinforcement Learning\u201d: one network learned seven Atari 2600 games from raw pixels, beat all earlier methods on six and a human expert on three. [1] - Games: the Atari results started deep reinforcement learning as a field. [2] Some games have no good evaluation function. [3]",
+     "c": [
+      "L40#4",
+      "L40#8",
+      "L18#5"
+     ],
+     "h": true,
+     "w": 57
+    },
+    "150": {
+     "t": "The idea took off with Mnih and colleagues\u2019 2013 paper \u201cPlaying Atari with Deep Reinforcement Learning\u201d: one network learned seven Atari 2600 games from raw pixels, beat all earlier methods on six and a human expert on three. [1] - Games: the Atari results started deep reinforcement learning as a field. [2] A convolutional network, or CNN, fixes both by building in two facts about pictures: what matters is local (a stroke is a few neighbouring pixels), and the same pattern can appear anywhere. [3] A first layer of 1,000 neurons would need 150.5 million weights, before the network has learned anything. [3] Red-team and blue-team planning, and security games for patrol scheduling, assume an adversary that responds to your choice: the minimax idea. [4] A small colour photo of 224 \u00d7 224 pixels is 150,528 numbers. [3] Some games have no good evaluation function. [5] the share of pixels labelled right. [6] Two fixes make it work: [1]",
+     "c": [
+      "L40#4",
+      "L40#8",
+      "L24#1",
+      "L18#7",
+      "L18#5",
+      "L26#2"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "what is the baseline in policy gradients",
+   "doc": "L41",
+   "a": {
+    "20": {
+     "t": "The same cautions as Lesson 40 apply, with one more: policy gradients learn from the actions the current policy takes, so the data must keep coming from the policy being trained. [1]",
+     "c": [
+      "L41#7"
+     ],
+     "h": false,
+     "w": 31
+    },
+    "60": {
+     "t": "The same cautions as Lesson 40 apply, with one more: policy gradients learn from the actions the current policy takes, so the data must keep coming from the policy being trained. [1] # Policy gradients, actor-critic and PPO [2] This family of methods is called policy gradients. [2] The standard fix is a baseline: subtract what was expected, and push by the difference. [3]",
+     "c": [
+      "L41#7",
+      "L41#1",
+      "L41#2"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "The same cautions as Lesson 40 apply, with one more: policy gradients learn from the actions the current policy takes, so the data must keep coming from the policy being trained. [1] # Policy gradients, actor-critic and PPO [2] This family of methods is called policy gradients. [2] Policy gradients have a dangerous habit: one large update can make the policy much worse, and a bad policy then collects bad data, so it may never recover. [3] The standard fix is a baseline: subtract what was expected, and push by the difference. [4] Usually the baseline is a learned estimate of the state\u2019s value, the critic below. [4] Run it a few times with and without the baseline: watch how jumpy the chance of B is. [5] The group is the baseline: a right answer counts for a lot when most of its group was wrong, and for little when most was right. [6] The trouble is noise. [4]",
+     "c": [
+      "L41#7",
+      "L41#1",
+      "L41#3",
+      "L41#2",
+      "L41#6",
+      "L43#3"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "a reply that is only good good good",
+   "doc": "L42",
+   "a": {
+    "20": {
+     "t": "the reward model over-rates, such as a reply that is nothing but \u201cgood good good\u201d, and forget how to write. [1]",
+     "c": [
+      "L42#4"
+     ],
+     "h": true,
+     "w": 20
+    },
+    "60": {
+     "t": "the reward model over-rates, such as a reply that is nothing but \u201cgood good good\u201d, and forget how to write. [1] It is hard to write down a rule for \u201ca good reply\u201d, and slow to write good replies by hand. [2] What is left is Direct Preference Optimization: for a pair where reply w beat reply l, [1] DPO on four replies [3]",
+     "c": [
+      "L42#4",
+      "L42#1",
+      "L42#7"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "the reward model over-rates, such as a reply that is nothing but \u201cgood good good\u201d, and forget how to write. [1] It is hard to write down a rule for \u201ca good reply\u201d, and slow to write good replies by hand. [2] A good loop starts speaking as soon as the first part of the reply is ready instead of waiting for the whole sentence, and some can be interrupted. [3] It works, but every reply now costs n times as much to write, which matters a great deal on a small device. [1] Rafailov and colleagues at Stanford noticed that the leashed objective above has an exact best answer: the ideal model gives each reply the starting model\u2019s chance, multiplied by er/\u03b2, and rescaled. [1] What is left is Direct Preference Optimization: for a pair where reply w beat reply l, [1] | your move | scores after each reply | MIN will pick | [4]",
+     "c": [
+      "L42#4",
+      "L42#1",
+      "L30#6",
+      "L18#2"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "how many arithmetic problems were held out for testing",
+   "doc": "L43",
+   "a": {
+    "20": {
+     "t": "Stage 13 evaluates a whole agent with held-out question sets, never with the questions it [1] 16 problems, 8 tries each. [2]",
+     "c": [
+      "L09#6",
+      "L43#4"
+     ],
+     "h": false,
+     "w": 20
+    },
+    "60": {
+     "t": "Stage 13 evaluates a whole agent with held-out question sets, never with the questions it [1] board photographed twice, one copy in training and one in testing. [1] Measure what it forgets, as we did with the held-out loss, and always look at the replies themselves. [2] 16 problems, 8 tries each. [3] On average only 66% of its groups held both [3]",
+     "c": [
+      "L09#6",
+      "L42#9",
+      "L43#4"
+     ],
+     "h": false,
+     "w": 58
+    },
+    "150": {
+     "t": "Stage 13 evaluates a whole agent with held-out question sets, never with the questions it [1] board photographed twice, one copy in training and one in testing. [1] Measure what it forgets, as we did with the held-out loss, and always look at the replies themselves. [2] Stop when the loss on held-out examples stops improving (Lesson 9), not when training loss is zero: a model that memorises the examples often does worse on new ones. [3] We started from the small model after only 400 steps of training on worked answers, when it got 42.5% of the unseen problems right. [4] 16 problems, 8 tries each. [4] the new step\u2019s query is needed against the stored keys and values: one row of scores, so the arithmetic grows only in proportion to n. [5] On average only 66% of its groups held both [4] ### Worked example: choosing, then testing [6] - Arithmetic, for reading. [7] ### Too many looks [1]",
+     "c": [
+      "L09#6",
+      "L42#9",
+      "L04#5",
+      "L43#4",
+      "L28#8",
+      "L22#4",
+      "L35#9"
+     ],
+     "h": false,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "two learners both stuck on the safe but poor choice",
+   "doc": "L44",
+   "a": {
+    "20": {
+     "t": "Each learner learns that C is the safe choice, and once both choose C, neither gains by trying A alone: [1]",
+     "c": [
+      "L44#3"
+     ],
+     "h": false,
+     "w": 20
+    },
+    "60": {
+     "t": "Each learner learns that C is the safe choice, and once both choose C, neither gains by trying A alone: [1] But independent learners settled on both choosing C, worth only 5, in 100 of 100 runs. [1] (C, C) is an equilibrium, just a poor one. [1] Always taking the most likely token, greedy decoding, sounds safe but writes dull, looping text. [2]",
+     "c": [
+      "L44#3",
+      "L32#7"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "Each learner learns that C is the safe choice, and once both choose C, neither gains by trying A alone: [1] But independent learners settled on both choosing C, worth only 5, in 100 of 100 runs. [1] (C, C) is an equilibrium, just a poor one. [1] The independent learners got there anyway, and a convention appeared again: drone B gave way in 7 runs and drone A in 3. [2] Choose how harsh the penalty is around the best joint action (A, A), and train 50 pairs of learners, independent or joint. [2] Always taking the most likely token, greedy decoding, sounds safe but writes dull, looping text. [3] The penalty around the best joint action hides it from learners who cannot see what the other did. [4] ## Independent learners, and where they go wrong [5] These are independent learners. [5] |  | independent learners | joint learner | [6] ## Sampling: from probabilities to a choice [3]",
+     "c": [
+      "L44#3",
+      "L44#6",
+      "L32#7",
+      "L44#4",
+      "L44#2",
+      "L44#5"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "turn left at the petrol pump",
+   "doc": "L45",
+   "a": {
+    "20": {
+     "t": "When someone on the phone says \u201cturn left at the petrol pump\u201d, you turn your left, not theirs. [1]",
+     "c": [
+      "L45#1"
+     ],
+     "h": true,
+     "w": 18
+    },
+    "60": {
+     "t": "When someone on the phone says \u201cturn left at the petrol pump\u201d, you turn your left, not theirs. [1] A pump logs its vibration and temperature every hour for months, and nobody wrote down what it was doing. [2] ## Try it: how many ways does the pump run? [2] 60 hourly readings from the pump. [2] This lesson writes that turn [1]",
+     "c": [
+      "L45#1",
+      "L11#1"
+     ],
+     "h": true,
+     "w": 58
+    },
+    "150": {
+     "t": "When someone on the phone says \u201cturn left at the petrol pump\u201d, you turn your left, not theirs. [1] A pump logs its vibration and temperature every hour for months, and nobody wrote down what it was doing. [2] ## Try it: how many ways does the pump run? [2] 60 hourly readings from the pump. [2] \u201cTurn left in 200 m at 5:30\u201d becomes \u201cturn left in two hundred metres at five thirty\u201d. [3] \u201cturn left\u201d becomes T ER N \u00b7 L EH F T. [3] Name them by the axes of its body: roll about the nose (one wing down), pitch about the wings (nose up or down), yaw about the vertical (turn left or right). [4] A matrix with determinant \u22121 would turn a left hand into a right hand. [5] Applying it to the nose (1, 0, 0) gives (0, 1, 0): a quarter turn to the left, as it should. [6]",
+     "c": [
+      "L45#1",
+      "L11#1",
+      "L30#1",
+      "L45#4",
+      "L45#3",
+      "L45#5"
+     ],
+     "h": true,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "why attitude loops run hundreds of times a second",
+   "doc": "L46",
+   "a": {
+    "20": {
+     "t": "A drone\u2019s tilt changes in hundredths of a second, which is why flight controllers run their attitude loops at hundreds of hertz and their position loops much slower: fast loops inside slow ones, a cascade. [1]",
+     "c": [
+      "L46#7"
+     ],
+     "h": true,
+     "w": 35
+    },
+    "60": {
+     "t": "A drone\u2019s tilt changes in hundredths of a second, which is why flight controllers run their attitude loops at hundreds of hertz and their position loops much slower: fast loops inside slow ones, a cascade. [1] PX4 and other open autopilots stack PID loops: angular rate (fastest), attitude, velocity, position (slowest). [2] Then do it again, hundreds of times a second. [3]",
+     "c": [
+      "L46#7",
+      "L46#8",
+      "L46#1"
+     ],
+     "h": true,
+     "w": 59
+    },
+    "150": {
+     "t": "A drone\u2019s tilt changes in hundredths of a second, which is why flight controllers run their attitude loops at hundreds of hertz and their position loops much slower: fast loops inside slow ones, a cascade. [1] The flight controller is a small board running the autopilot, here PX4 (open source, BSD 3-clause licence): it reads the gyroscope, accelerometer, barometer and GPS, estimates the state and runs the fast control loops, hundreds of times a second. [2] PX4 and other open autopilots stack PID loops: angular rate (fastest), attitude, velocity, position (slowest). [3] A drone\u2019s learned controller is often a two-layer network mapping its state (angles, rates) to motor commands, small enough to run hundreds of times a second (Stage 8). [4] A flight controller updates its orientation hundreds of times a second, and a small companion computer moves thousands of points from a depth camera into the map. [5] loop must react to. [1]",
+     "c": [
+      "L46#7",
+      "L49#1",
+      "L46#8",
+      "L19#7",
+      "L45#9"
+     ],
+     "h": true,
+     "w": 148
+    }
+   }
+  },
+  {
+   "q": "which spacecraft computer used a Kalman filter",
+   "doc": "L47",
+   "a": {
+    "20": {
+     "t": "- Navigation: ships and aircraft keep estimating where they are between fixes; the Apollo guidance computer used a Kalman filter. [1]",
+     "c": [
+      "L47#8"
+     ],
+     "h": true,
+     "w": 20
+    },
+    "60": {
+     "t": "- Navigation: ships and aircraft keep estimating where they are between fixes; the Apollo guidance computer used a Kalman filter. [1] Curved models, such as anything with rotations, use the extended Kalman filter, which straightens the model a little at each step. [1] The Kalman filter repeats two steps. [2] The Kalman filter is the exact, optimal version of that habit. [3]",
+     "c": [
+      "L47#8",
+      "L47#3",
+      "L47#2"
+     ],
+     "h": true,
+     "w": 58
+    },
+    "150": {
+     "t": "- Navigation: ships and aircraft keep estimating where they are between fixes; the Apollo guidance computer used a Kalman filter. [1] Curved models, such as anything with rotations, use the extended Kalman filter, which straightens the model a little at each step. [1] - Tracking: following a car or a person across video frames (detections like Lesson 25\u2019s are linked across frames with one small Kalman filter per object), or a vehicle on a radar screen. [1] A Kalman filter is optimal only for the model you give it: wrong physics or a missing bias makes it confident and wrong, as the table showed. [1] When the hidden state is a position that varies smoothly, the same predict-update loop with bell curves is the Kalman filter, the heart of drone navigation in Stage 8. [2] The Kalman filter repeats two steps. [3] The Kalman filter is the exact, optimal version of that habit. [4]",
+     "c": [
+      "L47#8",
+      "L13#5",
+      "L47#3",
+      "L47#2"
+     ],
+     "h": true,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "drone speed and acceleration limits for timing a path",
+   "doc": "L48",
+   "a": {
+    "20": {
+     "t": "Speed is the derivative of distance; acceleration is the derivative of speed. [1] A planner\u2019s path is a list of points. [2]",
+     "c": [
+      "L03#6",
+      "L48#5"
+     ],
+     "h": false,
+     "w": 20
+    },
+    "60": {
+     "t": "Speed is the derivative of distance; acceleration is the derivative of speed. [1] Height grows by speed \u00d7 time, speed by acceleration \u00d7 time. [2] (A step-by-step simulation of the same speed limits gives [3] - An accelerometer measures acceleration very smoothly, a hundred times a second. [4] ## From a path to something a drone can fly [5] Five timing runs each. [6]",
+     "c": [
+      "L03#6",
+      "L47#3",
+      "L48#6",
+      "L47#1",
+      "L48#5",
+      "L35#5"
+     ],
+     "h": false,
+     "w": 58
+    },
+    "150": {
+     "t": "Speed is the derivative of distance; acceleration is the derivative of speed. [1] Height grows by speed \u00d7 time, speed by acceleration \u00d7 time. [2] (A step-by-step simulation of the same speed limits gives [3] - An accelerometer measures acceleration very smoothly, a hundred times a second. [4] ## From a path to something a drone can fly [5] Flying it is another matter: a drone that turns sharply must slow down and nearly stop, then speed up again. [5] It finds a path quickly in spaces too big to grid, and the same code works for a six-joint arm. [5] Variants such as RRT* keep improving the path as they run. [5] A planner\u2019s path is a list of points. [5] Pick two points on the path at random; if the straight line between them is clear, cut out everything in between. [5] | path | stops | time to fly | [3] Five timing runs each. [6]",
+     "c": [
+      "L03#6",
+      "L47#3",
+      "L48#6",
+      "L47#1",
+      "L48#5",
+      "L35#5"
+     ],
+     "h": false,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "what does the companion computer do on a drone",
+   "doc": "L49",
+   "a": {
+    "20": {
+     "t": "On a small companion computer, plan in 2D or at coarse 3D cells and refine only near the drone. [1]",
+     "c": [
+      "L48#7"
+     ],
+     "h": false,
+     "w": 19
+    },
+    "60": {
+     "t": "On a small companion computer, plan in 2D or at coarse 3D cells and refine only near the drone. [1] Beside it sits a companion computer, a Raspberry Pi or Jetson class board, which does the slow, heavy thinking: the camera, mapping, planning, and in Stage 10 an agent. [2] This is what a computer does. [3] ## Four parts, one drone [2]",
+     "c": [
+      "L48#7",
+      "L49#1",
+      "L01#6"
+     ],
+     "h": true,
+     "w": 59
+    },
+    "150": {
+     "t": "On a small companion computer, plan in 2D or at coarse 3D cells and refine only near the drone. [1] Beside it sits a companion computer, a Raspberry Pi or Jetson class board, which does the slow, heavy thinking: the camera, mapping, planning, and in Stage 10 an agent. [2] PX4 joins this world through a bridge called uXRCE-DDS: a client inside PX4 and an agent on the companion computer turn PX4\u2019s internal messages into ROS 2 topics. [3] A flight controller updates its orientation hundreds of times a second, and a small companion computer moves thousands of points from a depth camera into the map. [4] The companion runs ROS 2, the open Robot Operating System; the two are bridged over a serial or network link. [2] PX4 or ArduPilot on the flight controller, ROS 2 on the companion for vision and autonomy. [5] This is what a computer does. [6] ## Four parts, one drone [2]",
+     "c": [
+      "L48#7",
+      "L49#1",
+      "L49#2",
+      "L45#9",
+      "L49#8",
+      "L01#6"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "how fast does the learned controller settle compared with PID",
+   "doc": "L50",
+   "a": {
+    "20": {
+     "t": "The learned controller is inside 5 cm of the target after about a second, where the PID, which overshoots to 2.57 m, needs 4.65 s; then it sits still to the millimetre. [1]",
+     "c": [
+      "L50#3"
+     ],
+     "h": true,
+     "w": 32
+    },
+    "60": {
+     "t": "The learned controller is inside 5 cm of the target after about a second, where the PID, which overshoots to 2.57 m, needs 4.65 s; then it sits still to the millimetre. [1] How fast does C turn compared with A? [2] Every controller in this stage was designed: we chose PID, picked three gains, checked the results. [3] It is the brake. [4]",
+     "c": [
+      "L50#3",
+      "L03#3",
+      "L50#1",
+      "L46#4"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "The learned controller is inside 5 cm of the target after about a second, where the PID, which overshoots to 2.57 m, needs 4.65 s; then it sits still to the millimetre. [1] How fast does C turn compared with A? [2] - Tuning helpers: learning PID gains, or a small correction on top of a classical controller, keeps most of the predictability. [3] - A VLA is the opposite extreme: half a billion parameters instead of 81, so on a small board it runs at a few decisions per second at best, and a fast PID loop underneath still keeps the machine stable. [3] Every controller in this stage was designed: we chose PID, picked three gains, checked the results. [4] Real systems often let the learned policy give setpoints or a small correction on top of a PID, with a failsafe (Lesson 49) that takes over if anything looks wrong. [5]",
+     "c": [
+      "L50#3",
+      "L03#3",
+      "L50#8",
+      "L50#1",
+      "L50#6"
+     ],
+     "h": true,
+     "w": 147
+    }
+   }
+  },
+  {
+   "q": "comparing the question with every stored vector is too slow",
+   "doc": "L11",
+   "a": {
+    "20": {
+     "t": "Comparing the question with every vector is too slow on a small computer, and the indexes that make it fast are this lesson\u2019s two tools: [1]",
+     "c": [
+      "L11#4"
+     ],
+     "h": true,
+     "w": 25
+    },
+    "60": {
+     "t": "Comparing the question with every vector is too slow on a small computer, and the indexes that make it fast are this lesson\u2019s two tools: [1] A single vector is a matrix too: [2] To find the right page, turn the question into numbers too, sort the pages by cosine with the question, and keep the best few (the \u201ctop k\u201d). [3]",
+     "c": [
+      "L11#4",
+      "L02#2",
+      "L01#11"
+     ],
+     "h": true,
+     "w": 59
+    },
+    "150": {
+     "t": "Comparing the question with every vector is too slow on a small computer, and the indexes that make it fast are this lesson\u2019s two tools: [1] A single vector is a matrix too: [2] To find the right page, turn the question into numbers too, sort the pages by cosine with the question, and keep the best few (the \u201ctop k\u201d). [3] For bigger jobs, breadth-first is too slow. [4] Memory and compute are different budgets: a microcontroller may have room for the weights and still be too slow. [5] ## From here to vector search [1] Shrinking each vector, by PCA or by product quantisation (k-means on small slices of each vector), lets far more of them fit in the memory of [1] Stage 9 searches millions of document embeddings for the ones nearest a question: k-NN at a huge scale. [1] ## Matrix times vector: one dot product per row [2] Every VLM has three parts. [6]",
+     "c": [
+      "L11#4",
+      "L02#2",
+      "L01#11",
+      "L17#4",
+      "L24#7",
+      "L37#2"
+     ],
+     "h": true,
+     "w": 149
+    }
+   }
+  },
+  {
+   "q": "why 4-bit files are normal on laptops",
+   "doc": "L35",
+   "a": {
+    "20": {
+     "t": "Halving the bits roughly doubles that limit, which is why 4-bit files are the norm on laptops and boards. [1]",
+     "c": [
+      "L35#8"
+     ],
+     "h": true,
+     "w": 19
+    },
+    "60": {
+     "t": "Halving the bits roughly doubles that limit, which is why 4-bit files are the norm on laptops and boards. [1] - Files: the lab\u2019s rank-4 adapter is 158 KB in 32-bit numbers; the model it adapts is 828 KB in 8-bit. [2] ### Laptops in the field [3] llama.cpp reads models in GGUF files. [4] This machine cannot download model files yet. [5]",
+     "c": [
+      "L35#8",
+      "L34#10",
+      "L35#9",
+      "L35#1",
+      "L35#7"
+     ],
+     "h": true,
+     "w": 58
+    },
+    "150": {
+     "t": "Halving the bits roughly doubles that limit, which is why 4-bit files are the norm on laptops and boards. [1] - Files: the lab\u2019s rank-4 adapter is 158 KB in 32-bit numbers; the model it adapts is 828 KB in 8-bit. [2] ### Laptops in the field [3] On laptops, desktops and small boards the open-source favourite is llama.cpp (MIT licence), written in C and C++, CPU first, with GPU support when there is one. [4] llama.cpp\u2019s GGUF files store open-weight models in 8, 5 or 4 bits with per-group scales, so a 7-billion-parameter model runs on a laptop with no GPU. [5] An engineer on a site with no signal asks a 4-bit model about a manual stored on the same laptop. [3] llama.cpp reads models in GGUF files. [4] This machine cannot download model files yet. [6] Q8_0 and Q4_0, read from our files [7] QLoRA: the same adapter on a 4-bit base [8] - Arithmetic, for reading. [3]",
+     "c": [
+      "L35#8",
+      "L34#10",
+      "L35#9",
+      "L35#1",
+      "L23#6",
+      "L35#7",
+      "L35#3",
+      "L34#8"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "measure how a layer is implemented, not just its textbook cost",
+   "doc": "L27",
+   "a": {
+    "20": {
+     "t": "How a layer is implemented can matter more than its textbook cost, so measure. [1] ### Every layer of every model [2]",
+     "c": [
+      "L27#7",
+      "L02#7"
+     ],
+     "h": true,
+     "w": 20
+    },
+    "60": {
+     "t": "How a layer is implemented can matter more than its textbook cost, so measure. [1] The textbook PID is a starting point. [2] 100 times the pixels, from 32 \u00d7 32 to 320 \u00d7 320, took about 60 times as long, because a small input also pays a fixed cost for every layer it passes through. [3] ### Every layer of every model [4]",
+     "c": [
+      "L27#7",
+      "L46#4",
+      "L25#7",
+      "L02#7"
+     ],
+     "h": true,
+     "w": 60
+    },
+    "150": {
+     "t": "How a layer is implemented can matter more than its textbook cost, so measure. [1] The textbook PID is a starting point. [2] 100 times the pixels, from 32 \u00d7 32 to 320 \u00d7 320, took about 60 times as long, because a small input also pays a fixed cost for every layer it passes through. [3] Measure your own board with the notebook\u2019s timing cell before choosing. [3] measure everything from the average point, then ask how distance and charge move together. [4] A Raspberry Pi or a microcontroller will be slower, and the gaps between the rows can differ; the notebook times the same things on whatever machine runs it, so measure on your own board before trusting any number here. [5] A drone\u2019s sensors measure in the drone\u2019s own frame. [6] The top sum is large and positive when long trips cost more than average and short trips cost less: the two move together. [4]",
+     "c": [
+      "L27#7",
+      "L46#4",
+      "L25#7",
+      "L07#3",
+      "L19#6",
+      "L02#7"
+     ],
+     "h": true,
+     "w": 150
+    }
+   }
+  },
+  {
+   "q": "the machine the course measured speeds on",
+   "doc": "L19",
+   "a": {
+    "20": {
+     "t": "- Measured, deciding: one decision took 8 \u00b5s in plain NumPy and 30 \u00b5s in PyTorch, in a plain Python script on the course machine; at four decisions a second the drone\u2019s processor is almost idle. [1]",
+     "c": [
+      "L40#7"
+     ],
+     "h": false,
+     "w": 36
+    },
+    "60": {
+     "t": "- Measured, deciding: one decision took 8 \u00b5s in plain NumPy and 30 \u00b5s in PyTorch, in a plain Python script on the course machine; at four decisions a second the drone\u2019s processor is almost idle. [1] - Measured, deciding: one decision took about 5 \u00b5s in plain NumPy on the course machine, in a plain Python script. [2]",
+     "c": [
+      "L40#7",
+      "L41#6"
+     ],
+     "h": false,
+     "w": 57
+    },
+    "150": {
+     "t": "- Measured, deciding: one decision took 8 \u00b5s in plain NumPy and 30 \u00b5s in PyTorch, in a plain Python script on the course machine; at four decisions a second the drone\u2019s processor is almost idle. [1] Measured with NumPy in float32 on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores), six separate runs, width 64; the machine is shared, so times spread: [2] - Measured, deciding: one decision took about 5 \u00b5s in plain NumPy on the course machine, in a plain Python script. [3] Measured on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores, PyTorch 2.16 on the CPU), six separate runs, 1 thread, 64 memory units; the times spread because the machine is shared: [4] Measured with NumPy on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores), four separate runs, for each second of [5] - Memory speed, for writing. [6]",
+     "c": [
+      "L40#7",
+      "L28#7",
+      "L41#6",
+      "L27#6",
+      "L30#5",
+      "L35#8"
+     ],
+     "h": false,
+     "w": 150
+    }
+   }
+  }
+ ],
+ "alce": {
+  "statements": 176,
+  "recall": 1.0,
+  "precision": 1.0
+ }
+}

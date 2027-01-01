@@ -1,0 +1,226 @@
+[
+ {
+  "i": 0,
+  "question": "how well does a flashlight point at its target",
+  "ref": "is the cosine between its axis and the direction to the target",
+  "doc": "L01",
+  "answer": "How well a camera, antenna or flashlight points at a target is the cosine between its axis and the direction to the target.",
+  "cites": [
+   "L01#8"
+  ]
+ },
+ {
+  "i": 3,
+  "question": "gradient of the function at the point (2, 1)",
+  "ref": "so \u2207f = (4, 4)",
+  "doc": "L03",
+  "answer": "The sigmoid function does the squashing: A weighted sum passed through a squashing function is one artificial neuron. From w = 0, b = 0 (loss ln 2 \u2248 0.693, a coin flip for every motor) with \u03b7 = 0.5, gradient descent reaches w = 1.35, b = \u22124.40 after about 1,000 steps, average loss 0.434.",
+  "cites": [
+   "L08#2",
+   "L08#2",
+   "L08#4"
+  ]
+ },
+ {
+  "i": 6,
+  "question": "what range can a probability take",
+  "ref": "A probability is always a number from 0 to 1",
+  "doc": "L05",
+  "answer": "The two 16-bit formats split their bits differently. float16 keeps more digits but a short range: 70,000 becomes infinity, and 1 + 0.0001 rounds back to 1. bfloat16 (\u201cbrain float\u201d, from Google) keeps float32\u2019s whole range and gives up digits: Large models train in bfloat16 with float32 copies of the weights kept for the updates, saving memory without losing range.",
+  "cites": [
+   "L23#2",
+   "L23#2",
+   "L23#7"
+  ]
+ },
+ {
+  "i": 9,
+  "question": "squash a score into a number between zero and one",
+  "ref": "It turns any number z into a number between 0 and 1",
+  "doc": "L08",
+  "answer": "## Score, then squash: one artificial neuron The fix is to compute a score as before, then squash it. ## The sigmoid: squash any number into a chance",
+  "cites": [
+   "L08#2",
+   "L08#2",
+   "L08#1"
+  ]
+ },
+ {
+  "i": 12,
+  "question": "why does averaging many trees help",
+  "ref": "Average many such trees and the random mistakes cancel",
+  "doc": "L10",
+  "answer": "Average many such trees and the random mistakes cancel, the way averaging many noisy sensor readings gives a steady one. ## Many trees vote: random forests After many rounds the sum of small trees can follow almost any shape.",
+  "cites": [
+   "L10#3",
+   "L10#3",
+   "L10#4"
+  ]
+ },
+ {
+  "i": 15,
+  "question": "reusing the best partial answer",
+  "ref": "Reusing the best partial answer like this is called dynamic programming",
+  "doc": "L13",
+  "answer": "Reusing the best partial answer like this is called dynamic programming; it returns in Stage 3 search and in the speech decoders of Stage 5.",
+  "cites": [
+   "L13#4"
+  ]
+ },
+ {
+  "i": 18,
+  "question": "the list of places reached but not yet explored",
+  "ref": "called the frontier",
+  "doc": "L14",
+  "answer": "Keep a list of places you have reached but not yet looked beyond, called the frontier.",
+  "cites": [
+   "L14#3"
+  ]
+ },
+ {
+  "i": 21,
+  "question": "what is a state in a STRIPS planner",
+  "ref": "a state is simply the set of facts that are true now",
+  "doc": "L17",
+  "answer": "This way of writing actions is called STRIPS, after the 1971 planner built for the Shakey robot, the same project that gave us A*. (2005) gave enemies a STRIPS-style planner, so they found their own ways to cover and flank; many games since use the same approach. # Classical planning with STRIPS and PDDL",
+  "cites": [
+   "L17#1",
+   "L17#7",
+   "L17#1"
+  ]
+ },
+ {
+  "i": 24,
+  "question": "derivative of the loss with respect to the bias",
+  "ref": "so dL/db = \u22120.106",
+  "doc": "L20",
+  "answer": "Your speedometer shows the derivative of distance with respect to time; The partial derivative of a dot product with respect to a weight is the matching input.",
+  "cites": [
+   "L03#2",
+   "L03#5"
+  ]
+ },
+ {
+  "i": 27,
+  "question": "why can float32 not store 0.1 exactly",
+  "ref": "0.1 has no finite binary expansion",
+  "doc": "L23",
+  "answer": "Not even float32 stores 0.1 exactly, because 0.1 has no finite binary expansion, just as 1/3 has none in decimal. For answering, the digit reader does not notice either: with its weights in float16 or bfloat16, it scores exactly the same 98.3% on validation and 96.9% on test as in float32.",
+  "cites": [
+   "L23#2",
+   "L23#2"
+  ]
+ },
+ {
+  "i": 30,
+  "question": "spraying only weeds using pixel labels",
+  "ref": "sprays only the weeds, cutting herbicide use",
+  "doc": "L26",
+  "answer": "A camera on a sprayer separates crop from weeds pixel by pixel and sprays only the weeds, cutting herbicide use. Many jobs need its exact outline: how much of a field is weeds, where the road ends and the verge begins, the edge of a tumour on a scan.",
+  "cites": [
+   "L26#7",
+   "L26#1"
+  ]
+ },
+ {
+  "i": 33,
+  "question": "turning repeated frame symbols into one word",
+  "ref": "turn \u201csssseeeeevvvveeennn\u201d into \u201cseven\u201d",
+  "doc": "L29",
+  "answer": "Connectionist temporal classification, CTC, does it with one extra symbol, the blank \u201c\u2013\u201d, and a rule: merge repeated symbols, then drop the blanks. In symbols, \u201cstretch then turn\u201d is T S (the matrix nearest the arrow acts first), and T S = [0 \u22121; 2 0] while S T = [0 \u22122; 1 0].",
+  "cites": [
+   "L29#5",
+   "L02#6"
+  ]
+ },
+ {
+  "i": 36,
+  "question": "number of weights in the attention part of a 512 wide block",
+  "ref": "4 \u00d7 512 \u00d7 512 + 4 \u00d7 512 = 1,050,624",
+  "doc": "L31",
+  "answer": "- Attention: four 512 \u00d7 512 matrices (WQ, WK, WV, WO) plus biases: 4 \u00d7 512 \u00d7 512 + 4 \u00d7 512 = 1,050,624. 512 \u00d7 2,048 and 2,048 \u00d7 512 plus biases:",
+  "cites": [
+   "L31#3",
+   "L31#3",
+   "L31#3"
+  ]
+ },
+ {
+  "i": 39,
+  "question": "one base model with a different small add-on for each job",
+  "ref": "A company keeps one base model and an adapter each",
+  "doc": "L34",
+  "answer": "One base model can carry many adapters, one per job, each loaded only when needed. A board can keep one base and a folder of adapters, one per job or per user. A company keeps one base model and an adapter each for support replies, report summaries and code review, loading the one a request needs.",
+  "cites": [
+   "L34#7",
+   "L34#10",
+   "L34#11"
+  ]
+ },
+ {
+  "i": 42,
+  "question": "can picture tokens see each other in a vision-language model",
+  "ref": "The picture tokens all see each other, because a picture has no reading order",
+  "doc": "L37",
+  "answer": "A vision-language model (VLM) does exactly that, then hands those picture tokens to a language model as if they were the first words of the prompt. - Lesson 37 builds on this: vision-language models put a ViT in front of a language model, turning a picture into tokens the language model can read. A language model reads tokens.",
+  "cites": [
+   "L37#1",
+   "L36#6",
+   "L37#1"
+  ]
+ },
+ {
+  "i": 45,
+  "question": "the paper where one network learned Atari games from pixels",
+  "ref": "Playing Atari with Deep Reinforcement Learning",
+  "doc": "L40",
+  "answer": "The idea took off with Mnih and colleagues\u2019 2013 paper \u201cPlaying Atari with Deep Reinforcement Learning\u201d: one network learned seven Atari 2600 games from raw pixels, beat all earlier methods on six and a human expert on three.",
+  "cites": [
+   "L40#4"
+  ]
+ },
+ {
+  "i": 48,
+  "question": "how many arithmetic problems were held out for testing",
+  "ref": "we hid 1,000 of them and never trained on them",
+  "doc": "L43",
+  "answer": "Stage 13 evaluates a whole agent with held-out question sets, never with the questions it board photographed twice, one copy in training and one in testing. Measure what it forgets, as we did with the held-out loss, and always look at the replies themselves.",
+  "cites": [
+   "L09#6",
+   "L09#6",
+   "L42#9"
+  ]
+ },
+ {
+  "i": 51,
+  "question": "why attitude loops run hundreds of times a second",
+  "ref": "run their attitude loops at hundreds of hertz",
+  "doc": "L46",
+  "answer": "A drone\u2019s tilt changes in hundredths of a second, which is why flight controllers run their attitude loops at hundreds of hertz and their position loops much slower: fast loops inside slow ones, a cascade. PX4 and other open autopilots stack PID loops: angular rate (fastest), attitude, velocity, position (slowest).",
+  "cites": [
+   "L46#7",
+   "L46#8"
+  ]
+ },
+ {
+  "i": 54,
+  "question": "what does the companion computer do on a drone",
+  "ref": "which does the slow, heavy thinking",
+  "doc": "L49",
+  "answer": "On a small companion computer, plan in 2D or at coarse 3D cells and refine only near the drone. Beside it sits a companion computer, a Raspberry Pi or Jetson class board, which does the slow, heavy thinking: the camera, mapping, planning, and in Stage 10 an agent.",
+  "cites": [
+   "L48#7",
+   "L49#1"
+  ]
+ },
+ {
+  "i": 57,
+  "question": "why 4-bit files are normal on laptops",
+  "ref": "which is why 4-bit files are the norm on laptops and boards",
+  "doc": "L35",
+  "answer": "Halving the bits roughly doubles that limit, which is why 4-bit files are the norm on laptops and boards.",
+  "cites": [
+   "L35#8"
+  ]
+ }
+]

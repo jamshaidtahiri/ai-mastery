@@ -5,7 +5,7 @@
 Status: **live** = page deployed and checked · **building** = a session is on it · **planned** = not started.
 Extras: edge = edge corner (CPU speed and memory, what quantisation changes), paper = paper walk-through with a re-implementation notebook, sec = security corner.
 
-Progress: 81 of 87 lessons live.
+Progress: 87 of 87 lessons live.
 
 ## Stage 1 · Math foundations
 
@@ -152,12 +152,12 @@ Progress: 81 of 87 lessons live.
 
 | # | Lesson | Topics | Needs first | Read beside it | Extras | Status |
 |---|---|---|---|---|---|---|
-| 82 | Grounded answers with citations | Synthesis & citations | Lessons 55 and 60 | Huyen, AI Engineering ch 6 | edge sec | planned |
-| 83 | Validation and refusing without evidence | Validation | Lessons 65 and 82 | Huyen, AI Engineering ch 4 | edge sec | planned |
-| 84 | Evaluating the whole system | Evaluation | Lessons 56, 66 and 83 | Huyen, AI Engineering ch 3, 4 and 8 | edge sec | planned |
-| 85 | Backend, API, UI and authentication | Backend, API, UI, auth | Lesson 78 | Huyen, Designing ML Systems ch 7 and 10 | edge sec | planned |
-| 86 | Observability without a cloud | Observability | Lessons 80 and 85 | Huyen, AI Engineering ch 10 | edge sec | planned |
-| 87 | agentRAG: the whole system | agentRAG | all of stage 13 | LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10 | edge sec | planned |
+| 82 | [Grounded answers with citations](https://jamshaidtahiri.github.io/ai-mastery/lessons/82-synthesis-citations/) | Synthesis & citations | Lessons 55 and 60 | Huyen, AI Engineering ch 6; ALCE paper | edge sec | live |
+| 83 | [Validation and refusing without evidence](https://jamshaidtahiri.github.io/ai-mastery/lessons/83-validation/) | Validation | Lessons 65 and 82 | Huyen, AI Engineering ch 4 | edge sec | live |
+| 84 | [Evaluating the whole system](https://jamshaidtahiri.github.io/ai-mastery/lessons/84-rag-evaluation/) | Evaluation | Lessons 56, 66 and 83 | Huyen, AI Engineering ch 3, 4 and 8; MT-Bench paper | edge sec | live |
+| 85 | [Backend, API, UI and authentication](https://jamshaidtahiri.github.io/ai-mastery/lessons/85-backend-ui-auth/) | Backend, API, UI, auth | Lesson 78 | Huyen, Designing ML Systems ch 7 and 10; OWASP Password Storage Cheat Sheet | edge sec | live |
+| 86 | [Observability without a cloud](https://jamshaidtahiri.github.io/ai-mastery/lessons/86-observability/) | Observability | Lessons 80 and 85 | Huyen, AI Engineering ch 10; OpenTelemetry GenAI conventions v0.1.0 | edge sec | live |
+| 87 | [agentRAG: the whole system](https://jamshaidtahiri.github.io/ai-mastery/lessons/87-agentrag/) | agentRAG | all of stage 13 | LLM Engineer's Handbook ch 10 and 11; Huyen, AI Engineering ch 10 | edge sec | live |
 
 ## Optional stage projects
 

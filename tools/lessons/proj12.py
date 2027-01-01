@@ -283,7 +283,7 @@ LESSON = dict(
     nb_intro="Six steps from a folder on the connected side to a checked, installed and recorded agent on the far side. Each has a check that says what went wrong, and a folded answer.",
     keyterms=[("manifest", "manifest"), ("hash-lock", "hash-locked install"), ("digital-signature", "digital signature"), ("ai-bom", "AI bill of materials"), ("rbac", "role-based access control"), ("signed-head", "signed head")],
     prev=("Lesson 81 · Red-teaming your own system", "The last lesson of Stage 12.", "../../lessons/81-red-teaming/"),
-    next=("Lesson 82 · Grounded answers with citations", "Stage 13 starts here.", None),
+    next=("Lesson 82 · Grounded answers with citations", "Stage 13 starts here.", "../../lessons/82-synthesis-citations/"),
     next_text="On to Stage 13: building agentRAG end to end, with answers that cite their sources, refuse without evidence, and are measured as a whole.",
     read=f'<a href="{L76}">Lesson 76</a>, <a href="{L77}">Lesson 77</a>, <a href="{L78}">Lesson 78</a> and <a href="{L80}">Lesson 80</a>.',
 )

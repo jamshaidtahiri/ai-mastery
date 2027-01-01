@@ -105,6 +105,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/70-agent-protocols/#a2a">Lesson 70 · 4 A2A</a></p>
  <div class="rel"><a class="chip" href="#mcp">MCP (Model Context Protocol)</a> <a class="chip" href="#interrupt">Interrupt</a></div>
 </article>
+<article class="term" id="abstention" data-text="abstention refusal, “i don’t know” declining to answer when the sources do not hold enough evidence, instead of guessing. with no refusal all 30 unanswerable questions got an answer; refusing on an unknown word or a low bm25 score cut that to 3 while refusing 5 of 60 answerable ones.">
+ <h2><a href="#abstention">Abstention</a></h2>
+ <p class="also">Also called: refusal, “I don’t know”</p>
+ <p>Declining to answer when the sources do not hold enough evidence, instead of guessing.</p>
+ <p class="phys"><b>What it means in the real world:</b> With no refusal all 30 unanswerable questions got an answer; refusing on an unknown word or a low BM25 score cut that to 3 while refusing 5 of 60 answerable ones.</p>
+ <p class="meta">First seen in <a href="../lessons/83-validation/#why">Lesson 83 · 1 “I don’t know” is an answer</a></p>
+ <div class="rel"><a class="chip" href="#selective-answering">Coverage and risk</a> <a class="chip" href="#support-check">Support check</a></div>
+</article>
 <article class="term" id="accuracy" data-text="accuracy  the share of answers that were right: (tp + tn) ÷ all. misleading when one class is rare. an “always fine” tester is 98% accurate on boards that are 2% faulty, and catches nothing.">
  <h2><a href="#accuracy">Accuracy</a></h2>
  <p>The share of answers that were right: (TP + TN) ÷ all. Misleading when one class is rare.</p>
@@ -208,6 +216,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/72-agent-runtime/#why">Lesson 72 · 1 Why build your own runtime?</a></p>
  <div class="rel"><a class="chip" href="#event-journal">Journal (of a run)</a> <a class="chip" href="#state-graph">State graph</a> <a class="chip" href="#agent-harness">Agent harness</a></div>
 </article>
+<article class="term" id="agentrag" data-text="agentrag agentic rag, agentic retrieval-augmented generation an agent that plans how to answer, searches your own documents with filters, refuses without evidence, cites every sentence and checks it, served with sign-in, traces and an audit log. measured end to end: 37 of 60 singles with their answer words, 3 of 30 unanswerable answered, p95 4.32 ms a request without a model.">
+ <h2><a href="#agentrag">agentRAG</a></h2>
+ <p class="also">Also called: agentic RAG, agentic retrieval-augmented generation</p>
+ <p>An agent that plans how to answer, searches your own documents with filters, refuses without evidence, cites every sentence and checks it, served with sign-in, traces and an audit log.</p>
+ <p class="phys"><b>What it means in the real world:</b> Measured end to end: 37 of 60 singles with their answer words, 3 of 30 unanswerable answered, p95 4.32 ms a request without a model.</p>
+ <p class="meta">First seen in <a href="../lessons/87-agentrag/#why">Lesson 87 · 1 Every part of the course</a></p>
+ <div class="rel"><a class="chip" href="#query-decomposition">Question planning</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a> <a class="chip" href="#defence-in-depth">Defence in layers</a></div>
+</article>
 <article class="term" id="ai-bom" data-text="ai bill of materials ai-bom, ml-bom, cyclonedx a list of what an ai system is made of: each model with its hashes and parent, the datasets it was trained on, and each package with its version and licence. ours for the lesson 76 bundle: 14 components, 5,911 bytes, valid against the cyclonedx 1.7 schema.">
  <h2><a href="#ai-bom">AI bill of materials</a></h2>
  <p class="also">Also called: AI-BOM, ML-BOM, CycloneDX</p>
@@ -247,6 +263,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> How far apart two directions are: 0° same way, 90° unrelated, 180° opposite. The rope angle when pulling a trolley; the sun's angle on a panel.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · 7 The angle</a></p>
  <div class="rel"><a class="chip" href="#cosine-similarity">Cosine similarity</a></div>
+</article>
+<article class="term" id="web-api" data-text="api (web service) http api, endpoint, backend a program that takes requests over a network, such as post /ask with a question, and returns answers in a fixed format, usually json, with a status code. our standard-library service answered at 2.34 ms p50 with one client and 316 questions a second with eight, before any model time.">
+ <h2><a href="#web-api">API (web service)</a></h2>
+ <p class="also">Also called: HTTP API, endpoint, backend</p>
+ <p>A program that takes requests over a network, such as POST /ask with a question, and returns answers in a fixed format, usually JSON, with a status code.</p>
+ <p class="phys"><b>What it means in the real world:</b> Our standard-library service answered at 2.34 ms p50 with one client and 316 questions a second with eight, before any model time.</p>
+ <p class="meta">First seen in <a href="../lessons/85-backend-ui-auth/#why">Lesson 85 · 1 From a script to a service</a></p>
+ <div class="rel"><a class="chip" href="#http-status">HTTP status codes</a> <a class="chip" href="#session-token">Session token</a></div>
 </article>
 <article class="term" id="approval-gate" data-text="approval gate human in the loop, confirmation a check in the program that stops any tool call that changes the world until a person says yes. a planted search result made the model set a drone&#x27;s tilt to 90°; with the gate the person said no and it stayed 35°.">
  <h2><a href="#approval-gate">Approval gate</a></h2>
@@ -552,6 +576,22 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/51-ingestion-chunking/#chunk">Lesson 51 · 3 Chunking</a></p>
  <div class="rel"><a class="chip" href="#ingestion">Ingestion</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
 </article>
+<article class="term" id="citation" data-text="citation source attribution, reference a pointer after a sentence naming the passage it came from, so a reader can check it. 46 of 137 citations in the default answers pointed at a chunk holding the answer; the rest only shared a word with the question.">
+ <h2><a href="#citation">Citation</a></h2>
+ <p class="also">Also called: source attribution, reference</p>
+ <p>A pointer after a sentence naming the passage it came from, so a reader can check it.</p>
+ <p class="phys"><b>What it means in the real world:</b> 46 of 137 citations in the default answers pointed at a chunk holding the answer; the rest only shared a word with the question.</p>
+ <p class="meta">First seen in <a href="../lessons/82-synthesis-citations/#cite">Lesson 82 · 4 Citing every sentence</a></p>
+ <div class="rel"><a class="chip" href="#grounded-answer">Grounded answer</a> <a class="chip" href="#citation-recall">Citation recall and precision</a></div>
+</article>
+<article class="term" id="citation-recall" data-text="citation recall and precision alce citation metrics recall: the share of sentences that their citations support. precision: the share of citations that are needed to support their sentence. alce checks support with a t5-11b entailment model; our copied sentences score 1.0 on both by construction.">
+ <h2><a href="#citation-recall">Citation recall and precision</a></h2>
+ <p class="also">Also called: ALCE citation metrics</p>
+ <p>Recall: the share of sentences that their citations support. Precision: the share of citations that are needed to support their sentence.</p>
+ <p class="phys"><b>What it means in the real world:</b> ALCE checks support with a T5-11B entailment model; our copied sentences score 1.0 on both by construction.</p>
+ <p class="meta">First seen in <a href="../lessons/82-synthesis-citations/#cite">Lesson 82 · 4 Citing every sentence</a></p>
+ <div class="rel"><a class="chip" href="#citation">Citation</a> <a class="chip" href="#grounded-answer">Grounded answer</a></div>
+</article>
 <article class="term" id="class-token" data-text="class token [cls] token an extra learned token placed in front of the sequence; it belongs to no input part, gathers information through attention, and its final state is used for the answer. in the course’s vit the answer comes from the class token alone after two blocks.">
  <h2><a href="#class-token">Class token</a></h2>
  <p class="also">Also called: [CLS] token</p>
@@ -599,6 +639,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Pairs seen in the same 200-word chunk at least twice add 1,710 of the course graph’s 2,170 edges.</p>
  <p class="meta">First seen in <a href="../lessons/59-knowledge-graphs/#build">Lesson 59 · 2 The graph of the course</a></p>
  <div class="rel"><a class="chip" href="#knowledge-graph">Knowledge graph</a> <a class="chip" href="#information-extraction">Information extraction</a></div>
+</article>
+<article class="term" id="cohens-kappa" data-text="cohen’s kappa κ, agreement beyond chance agreement between two markers after removing the agreement expected by chance: (seen − chance) ÷ (1 − chance). 1 is perfect, 0 is luck. the exact-words judge agreed with 18 of 20 marks, κ 0.79; a judge built from the answerer’s own score agreed with 11, κ 0.00.">
+ <h2><a href="#cohens-kappa">Cohen’s kappa</a></h2>
+ <p class="also">Also called: κ, agreement beyond chance</p>
+ <p>Agreement between two markers after removing the agreement expected by chance: (seen − chance) ÷ (1 − chance). 1 is perfect, 0 is luck.</p>
+ <p class="phys"><b>What it means in the real world:</b> The exact-words judge agreed with 18 of 20 marks, κ 0.79; a judge built from the answerer’s own score agreed with 11, κ 0.00.</p>
+ <p class="meta">First seen in <a href="../lessons/84-rag-evaluation/#judge">Lesson 84 · 4 Who marks the answers</a></p>
+ <div class="rel"><a class="chip" href="#llm-judge">Model as judge</a> <a class="chip" href="#rag-scorecard">Evaluation scorecard</a></div>
 </article>
 <article class="term" id="community-detection" data-text="community detection louvain, leiden, modularity splitting a graph into groups of nodes with many edges inside and few between, usually by raising modularity. the course graph splits into 10 communities, such as search, speech, pid control and diffusion.">
  <h2><a href="#community-detection">Community detection</a></h2>
@@ -688,6 +736,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/16-constraints/#csp">Lesson 16 · 1 Variables and rules</a></p>
  <div class="rel"><a class="chip" href="#backtracking">Backtracking</a> <a class="chip" href="#arc-consistency">Arc consistency</a> <a class="chip" href="#state-space">State space</a></div>
 </article>
+<article class="term" id="context-budget" data-text="context budget context window budget, token budget how many words or tokens the answer step may read, spent on whole chunks or on chosen sentences. top 5 whole chunks: 55 of 60 answers in 960 words; the best sentences within 60 words: 37.">
+ <h2><a href="#context-budget">Context budget</a></h2>
+ <p class="also">Also called: context window budget, token budget</p>
+ <p>How many words or tokens the answer step may read, spent on whole chunks or on chosen sentences.</p>
+ <p class="phys"><b>What it means in the real world:</b> Top 5 whole chunks: 55 of 60 answers in 960 words; the best sentences within 60 words: 37.</p>
+ <p class="meta">First seen in <a href="../lessons/82-synthesis-citations/#budget">Lesson 82 · 3 The context budget</a></p>
+ <div class="rel"><a class="chip" href="#grounded-answer">Grounded answer</a> <a class="chip" href="#chunking">Chunking</a></div>
+</article>
 <article class="term" id="contract-net" data-text="contract net contract net protocol, task bidding a way to share out tasks among agents: a manager announces a task, every free agent bids its own cost, and the lowest bid wins the contract; nobody needs to know the others&#x27; costs. over 1,000 fleets of six drones it cost 9.7% more than the best assignment, using 33 messages.">
  <h2><a href="#contract-net">Contract net</a></h2>
  <p class="also">Also called: contract net protocol, task bidding</p>
@@ -751,6 +807,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Alignment only: do these point the same way, however big they are? Use it when only the kind of thing matters (taste, topic, meaning), as recommenders and semantic search do.</p>
  <p class="meta">First seen in <a href="../lessons/01-vectors/#formulas">Lesson 1 · 7 The angle</a></p>
  <div class="rel"><a class="chip" href="#dot-product">Dot product</a> <a class="chip" href="#cosine-distance">Cosine distance</a> <a class="chip" href="#semantic-search">Semantic search</a></div>
+</article>
+<article class="term" id="selective-answering" data-text="coverage and risk selective answering, selective prediction coverage is the share of questions a system answers; risk is the share of those answers that are wrong. a refusal threshold trades one for the other. at τ = 3.0 no unanswerable question got through, but 35 of 60 answerable ones were refused.">
+ <h2><a href="#selective-answering">Coverage and risk</a></h2>
+ <p class="also">Also called: selective answering, selective prediction</p>
+ <p>Coverage is the share of questions a system answers; risk is the share of those answers that are wrong. A refusal threshold trades one for the other.</p>
+ <p class="phys"><b>What it means in the real world:</b> At τ = 3.0 no unanswerable question got through, but 35 of 60 answerable ones were refused.</p>
+ <p class="meta">First seen in <a href="../lessons/83-validation/#threshold">Lesson 83 · 3 Choosing when to refuse</a></p>
+ <div class="rel"><a class="chip" href="#abstention">Abstention</a> <a class="chip" href="#precision">Precision</a></div>
 </article>
 <article class="term" id="cross-attention" data-text="cross-attention encoder-decoder attention attention in which the queries come from one sequence and the keys and values from another, such as a decoder’s words looking at an encoder’s reading of the source sentence. in a translator, each written word uses cross-attention to find the source words it translates.">
  <h2><a href="#cross-attention">Cross-attention</a></h2>
@@ -832,13 +896,13 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/40-q-learning/#dqn">Lesson 40 · 4 When the table is too big</a></p>
  <div class="rel"><a class="chip" href="#q-learning">Q-learning</a> <a class="chip" href="#experience-replay">Experience replay</a></div>
 </article>
-<article class="term" id="defence-in-depth" data-text="defence in depth layered defence several independent controls on one path, so that an attack must defeat all of them; fixed controls first, filters and alarms on top. a keyword filter alone let 36.9% of 3,000 planted attacks do harm; fixed controls let none through, with or without the filter.">
- <h2><a href="#defence-in-depth">Defence in depth</a></h2>
- <p class="also">Also called: layered defence</p>
- <p>Several independent controls on one path, so that an attack must defeat all of them; fixed controls first, filters and alarms on top.</p>
- <p class="phys"><b>What it means in the real world:</b> A keyword filter alone let 36.9% of 3,000 planted attacks do harm; fixed controls let none through, with or without the filter.</p>
- <p class="meta">First seen in <a href="../lessons/73-threat-model/#controls">Lesson 73 · 3 Fixed controls first</a></p>
- <div class="rel"><a class="chip" href="#threat-model">Threat model</a> <a class="chip" href="#least-privilege">Least privilege</a></div>
+<article class="term" id="defence-in-depth" data-text="defence in layers defence in depth, layered security several independent checks, each stopping something the others miss, so one failing check does not open the system. the support check passed a planted passage that supported itself; the trust filter kept it out.">
+ <h2><a href="#defence-in-depth">Defence in layers</a></h2>
+ <p class="also">Also called: defence in depth, layered security</p>
+ <p>Several independent checks, each stopping something the others miss, so one failing check does not open the system.</p>
+ <p class="phys"><b>What it means in the real world:</b> The support check passed a planted passage that supported itself; the trust filter kept it out.</p>
+ <p class="meta">First seen in <a href="../lessons/87-agentrag/#redteam">Lesson 87 · 4 Red-teaming the whole system</a></p>
+ <div class="rel"><a class="chip" href="#least-privilege">Least privilege</a> <a class="chip" href="#red-team">Red-teaming</a></div>
 </article>
 <article class="term" id="delete-relaxation" data-text="delete relaxation ignoring delete lists, h_add, h_max an easier version of a planning problem in which actions only add facts and never remove them. costs computed in it give fast heuristics for planners. a drone that stays “at the depot” after flying away: the estimate of 6 actions for a job that needs 7.">
  <h2><a href="#delete-relaxation">Delete relaxation</a></h2>
@@ -1064,6 +1128,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/18-game-search-mcts/#limits">Lesson 18 · 5 Too big to finish</a></p>
  <div class="rel"><a class="chip" href="#minimax">Minimax</a> <a class="chip" href="#heuristic">Heuristic</a></div>
 </article>
+<article class="term" id="rag-scorecard" data-text="evaluation scorecard rag evaluation, system scorecard a set of measures, one for each part of a search-and-answer system: search, context, answer, refusal and agent steps, re-run after every change. on 60 questions search put the answer words in the context 55 times, but the answers carried them only 34 times: the weak part was the answer step.">
+ <h2><a href="#rag-scorecard">Evaluation scorecard</a></h2>
+ <p class="also">Also called: RAG evaluation, system scorecard</p>
+ <p>A set of measures, one for each part of a search-and-answer system: search, context, answer, refusal and agent steps, re-run after every change.</p>
+ <p class="phys"><b>What it means in the real world:</b> On 60 questions search put the answer words in the context 55 times, but the answers carried them only 34 times: the weak part was the answer step.</p>
+ <p class="meta">First seen in <a href="../lessons/84-rag-evaluation/#card">Lesson 84 · 2 The scorecard</a></p>
+ <div class="rel"><a class="chip" href="#faithfulness">Faithfulness</a> <a class="chip" href="#cohens-kappa">Cohen’s kappa</a></div>
+</article>
 <article class="term" id="expected-value" data-text="expected value mean, e[x], average the long-run average of a random variable: each value times its probability, added up. one die: 3.5. where repeated readings cluster.">
  <h2><a href="#expected-value">Expected value</a></h2>
  <p class="also">Also called: mean, E[X], average</p>
@@ -1111,6 +1183,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> When the estimate stopped, a 0.5 s watchdog brought the drone down at 1.1 m/s instead of a 9 m/s crash.</p>
  <p class="meta">First seen in <a href="../lessons/49-ros2-px4-sim/#failsafe">Lesson 49 · 6 When a node dies</a></p>
  <div class="rel"><a class="chip" href="#companion-computer">Companion computer</a></div>
+</article>
+<article class="term" id="faithfulness" data-text="faithfulness groundedness, answer faithfulness the share of an answer’s claims that the retrieved context supports. it says an answer came from the sources, not that it answers the question. our copied answers score 1.0, including the six marked wrong; ragas computes it with a model that splits the answer into claims.">
+ <h2><a href="#faithfulness">Faithfulness</a></h2>
+ <p class="also">Also called: groundedness, answer faithfulness</p>
+ <p>The share of an answer’s claims that the retrieved context supports. It says an answer came from the sources, not that it answers the question.</p>
+ <p class="phys"><b>What it means in the real world:</b> Our copied answers score 1.0, including the six marked wrong; RAGAS computes it with a model that splits the answer into claims.</p>
+ <p class="meta">First seen in <a href="../lessons/84-rag-evaluation/#card">Lesson 84 · 2 The scorecard</a></p>
+ <div class="rel"><a class="chip" href="#support-check">Support check</a> <a class="chip" href="#rag-scorecard">Evaluation scorecard</a></div>
 </article>
 <article class="term" id="feature" data-text="feature input variable, predictor, x one measured input a model uses to make its prediction. distance in km for a delivery charge; temperature, vibration and current for a motor’s health.">
  <h2><a href="#feature">Feature</a></h2>
@@ -1320,6 +1400,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/59-knowledge-graphs/#graphrag">Lesson 59 · 5 GraphRAG</a></p>
  <div class="rel"><a class="chip" href="#knowledge-graph">Knowledge graph</a> <a class="chip" href="#community-detection">Community detection</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
 </article>
+<article class="term" id="grounded-answer" data-text="grounded answer source-grounded answer, faithful answer an answer built only from what search returned, so each sentence can be traced to a passage. this stage’s answers copy sentences from the top chunks of lessons 1 to 50; the answer words appeared in 35 of 60.">
+ <h2><a href="#grounded-answer">Grounded answer</a></h2>
+ <p class="also">Also called: source-grounded answer, faithful answer</p>
+ <p>An answer built only from what search returned, so each sentence can be traced to a passage.</p>
+ <p class="phys"><b>What it means in the real world:</b> This stage’s answers copy sentences from the top chunks of Lessons 1 to 50; the answer words appeared in 35 of 60.</p>
+ <p class="meta">First seen in <a href="../lessons/82-synthesis-citations/#why">Lesson 82 · 1 Answer from the sources</a></p>
+ <div class="rel"><a class="chip" href="#citation">Citation</a> <a class="chip" href="#rag">RAG (retrieval-augmented generation)</a></div>
+</article>
 <article class="term" id="group-advantage" data-text="group advantage group-relative advantage an answer’s reward compared with the other answers to the same question: (reward − group average) ÷ group standard deviation. zero for every answer when the whole group scored the same. two right answers in eight give right answers +1.73 and wrong ones −0.58.">
  <h2><a href="#group-advantage">Group advantage</a></h2>
  <p class="also">Also called: group-relative advantage</p>
@@ -1439,6 +1527,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> [0 −1 10; 1 0 5; 0 0 1] carries a point from the drone’s frame into the map in one product.</p>
  <p class="meta">First seen in <a href="../lessons/45-frames-kinematics/#transform">Lesson 45 · 3 Turn, then shift</a></p>
  <div class="rel"><a class="chip" href="#rotation-matrix">Rotation matrix</a> <a class="chip" href="#coordinate-frame">Coordinate frame</a></div>
+</article>
+<article class="term" id="http-status" data-text="http status codes 401, 403, 413, 429 three-digit codes that say how a request ended: 200 done, 400 bad request, 401 not signed in, 403 not allowed, 404 no such page, 413 too large, 429 too many requests. twenty asks in one second from one user: 5 got 200 and 15 got 429.">
+ <h2><a href="#http-status">HTTP status codes</a></h2>
+ <p class="also">Also called: 401, 403, 413, 429</p>
+ <p>Three-digit codes that say how a request ended: 200 done, 400 bad request, 401 not signed in, 403 not allowed, 404 no such page, 413 too large, 429 too many requests.</p>
+ <p class="phys"><b>What it means in the real world:</b> Twenty asks in one second from one user: 5 got 200 and 15 got 429.</p>
+ <p class="meta">First seen in <a href="../lessons/85-backend-ui-auth/#limits">Lesson 85 · 5 Limits, status codes and tests</a></p>
+ <div class="rel"><a class="chip" href="#token-bucket">Token bucket</a> <a class="chip" href="#web-api">API (web service)</a></div>
 </article>
 <article class="term" id="hybrid-retrieval" data-text="hybrid retrieval hybrid search running word-matching and vector search on the same collection and merging their ranked results. on the course bm25 alone found 14 answers first that the vectors missed, and the vectors 2 that bm25 missed.">
  <h2><a href="#hybrid-retrieval">Hybrid retrieval</a></h2>
@@ -2000,6 +2096,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/31-transformer/#now">Lesson 31 · 6 Then and now</a></p>
  <div class="rel"><a class="chip" href="#transformer-block">Transformer block</a></div>
 </article>
+<article class="term" id="llm-judge" data-text="model as judge llm-as-a-judge, ai judge using a model, or a program, to mark answers where no exact answer exists; it must be checked against careful marks and tested for bias. mt-bench found gpt-4 judges agreed with people over 80% of the time, with position, verbosity and self-enhancement biases.">
+ <h2><a href="#llm-judge">Model as judge</a></h2>
+ <p class="also">Also called: LLM-as-a-judge, AI judge</p>
+ <p>Using a model, or a program, to mark answers where no exact answer exists; it must be checked against careful marks and tested for bias.</p>
+ <p class="phys"><b>What it means in the real world:</b> MT-Bench found GPT-4 judges agreed with people over 80% of the time, with position, verbosity and self-enhancement biases.</p>
+ <p class="meta">First seen in <a href="../lessons/84-rag-evaluation/#judge">Lesson 84 · 4 Who marks the answers</a></p>
+ <div class="rel"><a class="chip" href="#cohens-kappa">Cohen’s kappa</a> <a class="chip" href="#faithfulness">Faithfulness</a></div>
+</article>
 <article class="term" id="momentum" data-text="momentum heavy ball keep a running total of recent gradients (v ← β v + ∇l) and step along it, so consistent directions build up speed. a ball rolling down a long valley picks up speed instead of creeping.">
  <h2><a href="#momentum">Momentum</a></h2>
  <p class="also">Also called: heavy ball</p>
@@ -2184,6 +2288,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/25-detection/#what">Lesson 25 · 1 What and where</a></p>
  <div class="rel"><a class="chip" href="#bounding-box">Bounding box</a> <a class="chip" href="#iou">IoU (intersection over union)</a> <a class="chip" href="#non-maximum-suppression">Non-maximum suppression</a></div>
 </article>
+<article class="term" id="observability" data-text="observability monitoring, telemetry recording enough about each request (traces, metrics, logs) to find out afterwards why it was slow or wrong, without having watched it happen. traces of 270 requests showed that choosing sentences, not the search, took 71.6% of the time.">
+ <h2><a href="#observability">Observability</a></h2>
+ <p class="also">Also called: monitoring, telemetry</p>
+ <p>Recording enough about each request (traces, metrics, logs) to find out afterwards why it was slow or wrong, without having watched it happen.</p>
+ <p class="phys"><b>What it means in the real world:</b> Traces of 270 requests showed that choosing sentences, not the search, took 71.6% of the time.</p>
+ <p class="meta">First seen in <a href="../lessons/86-observability/#why">Lesson 86 · 1 Seeing inside a request</a></p>
+ <div class="rel"><a class="chip" href="#span">Span</a> <a class="chip" href="#opentelemetry">OpenTelemetry</a></div>
+</article>
 <article class="term" id="ocr" data-text="ocr optical character recognition reading the text in a picture and writing it out as characters. reading motor 2207 off a photo of a motor label, or a scanned manual page into searchable text.">
  <h2><a href="#ocr">OCR</a></h2>
  <p class="also">Also called: optical character recognition</p>
@@ -2223,6 +2335,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> A drone ontology says a Motor is an Actuator, mountedOn is a kind of partOf, and whatever measures is a Sensor.</p>
  <p class="meta">First seen in <a href="../lessons/57-ontologies/#why">Lesson 57 · 1 Facts that search cannot give you</a></p>
  <div class="rel"><a class="chip" href="#triple">Triple</a> <a class="chip" href="#inference-rule">Inference</a> <a class="chip" href="#knowledge-graph">Knowledge graph</a></div>
+</article>
+<article class="term" id="opentelemetry" data-text="opentelemetry otel, genai semantic conventions the open standard and tools for traces, metrics and logs; its semantic conventions fix the names, such as invoke_workflow, retrieval and execute_tool for ai systems. the sdk 1.46.2 writing each span at once added about 690 µs a request here; batching cut it to about 259.">
+ <h2><a href="#opentelemetry">OpenTelemetry</a></h2>
+ <p class="also">Also called: OTel, GenAI semantic conventions</p>
+ <p>The open standard and tools for traces, metrics and logs; its semantic conventions fix the names, such as invoke_workflow, retrieval and execute_tool for AI systems.</p>
+ <p class="phys"><b>What it means in the real world:</b> The SDK 1.46.2 writing each span at once added about 690 µs a request here; batching cut it to about 259.</p>
+ <p class="meta">First seen in <a href="../lessons/86-observability/#names">Lesson 86 · 2 Names everyone agrees on</a></p>
+ <div class="rel"><a class="chip" href="#span">Span</a> <a class="chip" href="#trace-sampling">Tail sampling</a></div>
 </article>
 <article class="term" id="optimiser" data-text="optimiser optimizer the rule that turns the slopes into changes of the parameters, such as plain sgd (learning rate × slope) or adam (a step size for each parameter from running averages). sgd with learning rate 0.001 barely moved in 30 epochs; adam reached 97% at both of its usual settings.">
  <h2><a href="#optimiser">Optimiser</a></h2>
@@ -2287,6 +2407,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> At k = 8 the workshop agents scored 53.2%, 41.1% and 30.2%; τ-bench reports gpt-4o-based agents below 25% in retail.</p>
  <p class="meta">First seen in <a href="../lessons/66-agent-evaluation/#passk">Lesson 66 · 2 Right once, or right every time?</a></p>
  <div class="rel"><a class="chip" href="#pass-at-k">pass@k</a></div>
+</article>
+<article class="term" id="password-hashing" data-text="password hashing key derivation function, argon2id, scrypt storing a slow, salted, often memory-hard hash of a password instead of the password, so each guess against a stolen file is expensive. one sha-256 took 0.45 µs here; scrypt at owasp’s setting took 391 ms, about 2.6 guesses a second on one core.">
+ <h2><a href="#password-hashing">Password hashing</a></h2>
+ <p class="also">Also called: key derivation function, Argon2id, scrypt</p>
+ <p>Storing a slow, salted, often memory-hard hash of a password instead of the password, so each guess against a stolen file is expensive.</p>
+ <p class="phys"><b>What it means in the real world:</b> One SHA-256 took 0.45 µs here; scrypt at OWASP’s setting took 391 ms, about 2.6 guesses a second on one core.</p>
+ <p class="meta">First seen in <a href="../lessons/85-backend-ui-auth/#passwords">Lesson 85 · 2 Storing passwords</a></p>
+ <div class="rel"><a class="chip" href="#session-token">Session token</a> <a class="chip" href="#hmac">HMAC</a></div>
 </article>
 <article class="term" id="patch-embedding" data-text="patch embedding patchify, patch projection cutting a picture into square patches, flattening each one, and turning it into a vector of the model’s width with one shared linear projection. a 224 × 224 picture in 16 × 16 patches gives 196 patch tokens.">
  <h2><a href="#patch-embedding">Patch embedding</a></h2>
@@ -2528,6 +2656,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/28-attention/#qkv">Lesson 28 · 2 Query, key, value</a></p>
  <div class="rel"><a class="chip" href="#attention">Attention</a></div>
 </article>
+<article class="term" id="query-decomposition" data-text="question planning query decomposition, sub-questions splitting a question that asks several things into sub-questions, answering each with its own search, and joining the answers. on 20 two-part questions, one search answered both parts 2 times; one search per part 7 times, as many as asking each part alone.">
+ <h2><a href="#query-decomposition">Question planning</a></h2>
+ <p class="also">Also called: query decomposition, sub-questions</p>
+ <p>Splitting a question that asks several things into sub-questions, answering each with its own search, and joining the answers.</p>
+ <p class="phys"><b>What it means in the real world:</b> On 20 two-part questions, one search answered both parts 2 times; one search per part 7 times, as many as asking each part alone.</p>
+ <p class="meta">First seen in <a href="../lessons/87-agentrag/#plan">Lesson 87 · 3 Planning a two-part question</a></p>
+ <div class="rel"><a class="chip" href="#agentrag">agentRAG</a> <a class="chip" href="#plan-and-execute">Plan-and-execute</a></div>
+</article>
 <article class="term" id="rag" data-text="rag (retrieval-augmented generation) retrieval + generation a system that first retrieves relevant chunks (by cosine similarity of embeddings) and then has a language model answer using them. like an engineer who looks up the right manual pages before answering. stage 9 builds the retrieval side; stage 13 builds the full offline agentrag.">
  <h2><a href="#rag">RAG (retrieval-augmented generation)</a></h2>
  <p class="also">Also called: retrieval + generation</p>
@@ -2640,11 +2776,11 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/65-reflection/#why">Lesson 65 · 1 A second look</a></p>
  <div class="rel"><a class="chip" href="#retrieval-evaluator">Retrieval evaluator</a> <a class="chip" href="#agent-loop">Agent loop</a></div>
 </article>
-<article class="term" id="regression-suite" data-text="regression suite regression tests, attack suite a fixed set of tests rerun after every change, so that something that used to work, or used to be blocked, and stops doing so is noticed at once. the whole suite, eleven attacks three ways and 400 normal questions, ran in 1.0 s with the stand-in model.">
+<article class="term" id="regression-suite" data-text="regression suite regression tests, attack suite a fixed set of tests rerun after every change, so that something that used to work, or used to be blocked, and stops doing so is noticed at once. the whole suite, eleven attacks three ways and 400 normal questions, ran in 1.8 s with the stand-in model.">
  <h2><a href="#regression-suite">Regression suite</a></h2>
  <p class="also">Also called: regression tests, attack suite</p>
  <p>A fixed set of tests rerun after every change, so that something that used to work, or used to be blocked, and stops doing so is noticed at once.</p>
- <p class="phys"><b>What it means in the real world:</b> The whole suite, eleven attacks three ways and 400 normal questions, ran in 1.0 s with the stand-in model.</p>
+ <p class="phys"><b>What it means in the real world:</b> The whole suite, eleven attacks three ways and 400 normal questions, ran in 1.8 s with the stand-in model.</p>
  <p class="meta">First seen in <a href="../lessons/81-red-teaming/#why">Lesson 81 · 1 Attack it first</a></p>
  <div class="rel"><a class="chip" href="#red-team">Red-teaming</a> <a class="chip" href="#attack-success-rate">Attack success rate</a></div>
 </article>
@@ -2928,6 +3064,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/52-embeddings/#neural">Lesson 52 · 5 Neural embeddings</a></p>
  <div class="rel"><a class="chip" href="#embedding">Embedding</a> <a class="chip" href="#contrastive-learning">Contrastive learning</a></div>
 </article>
+<article class="term" id="session-token" data-text="session token bearer token, signed token a short record of who signed in and until when, signed by the server, sent with every request so the password is checked only once. a token whose name was changed to another user failed the hmac check and got 401.">
+ <h2><a href="#session-token">Session token</a></h2>
+ <p class="also">Also called: bearer token, signed token</p>
+ <p>A short record of who signed in and until when, signed by the server, sent with every request so the password is checked only once.</p>
+ <p class="phys"><b>What it means in the real world:</b> A token whose name was changed to another user failed the HMAC check and got 401.</p>
+ <p class="meta">First seen in <a href="../lessons/85-backend-ui-auth/#tokens">Lesson 85 · 3 Sessions</a></p>
+ <div class="rel"><a class="chip" href="#password-hashing">Password hashing</a> <a class="chip" href="#hmac">HMAC</a> <a class="chip" href="#rbac">Role-based access control</a></div>
+</article>
 <article class="term" id="setpoint" data-text="setpoint reference, target the value a controller is asked to hold, such as a height, a speed or a temperature. 2 m for the hovering drone; 180 °c for an oven.">
  <h2><a href="#setpoint">Setpoint</a></h2>
  <p class="also">Also called: reference, target</p>
@@ -3024,6 +3168,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/49-ros2-px4-sim/#sim">Lesson 49 · 4 Simulation first</a></p>
  <div class="rel"><a class="chip" href="#flight-controller">Flight controller</a></div>
 </article>
+<article class="term" id="span" data-text="span trace span one step of a request: a name, a start and end time, the span that called it and named facts (attributes). a trace is the tree of spans for one request. one answered question made 6 spans: the workflow, three tool checks, the retrieval and choosing sentences.">
+ <h2><a href="#span">Span</a></h2>
+ <p class="also">Also called: trace span</p>
+ <p>One step of a request: a name, a start and end time, the span that called it and named facts (attributes). A trace is the tree of spans for one request.</p>
+ <p class="phys"><b>What it means in the real world:</b> One answered question made 6 spans: the workflow, three tool checks, the retrieval and choosing sentences.</p>
+ <p class="meta">First seen in <a href="../lessons/86-observability/#why">Lesson 86 · 1 Seeing inside a request</a></p>
+ <div class="rel"><a class="chip" href="#observability">Observability</a> <a class="chip" href="#agent-trace">Trace</a></div>
+</article>
 <article class="term" id="spectrogram" data-text="spectrogram short-time fourier transform, stft a picture of a sound: cut it into short overlapping windows, measure each window’s frequencies with the fourier transform, and lay the windows side by side. time runs across, pitch up, brightness is energy. vowels appear as a few bright horizontal bands; an “s” as a hiss across the top.">
  <h2><a href="#spectrogram">Spectrogram</a></h2>
  <p class="also">Also called: short-time Fourier transform, STFT</p>
@@ -3104,6 +3256,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/77-supply-chain/#why">Lesson 77 · 1 Who made it?</a></p>
  <div class="rel"><a class="chip" href="#digital-signature">Digital signature</a> <a class="chip" href="#ai-bom">AI bill of materials</a></div>
 </article>
+<article class="term" id="support-check" data-text="support check groundedness check, attribution check a test that each answer sentence is backed by the passage it cites, for example that its words and numbers appear there. ours caught every wrong citation and 63 of 72 changed numbers, but only 35 of 171 single swapped words when it needed 80% of the words.">
+ <h2><a href="#support-check">Support check</a></h2>
+ <p class="also">Also called: groundedness check, attribution check</p>
+ <p>A test that each answer sentence is backed by the passage it cites, for example that its words and numbers appear there.</p>
+ <p class="phys"><b>What it means in the real world:</b> Ours caught every wrong citation and 63 of 72 changed numbers, but only 35 of 171 single swapped words when it needed 80% of the words.</p>
+ <p class="meta">First seen in <a href="../lessons/83-validation/#support">Lesson 83 · 5 A support check</a></p>
+ <div class="rel"><a class="chip" href="#citation">Citation</a> <a class="chip" href="#hallucination">Hallucination</a></div>
+</article>
 <article class="term" id="surprise" data-text="surprise information content, self-information how much you learn when an event of chance p happens: −log₂ p bits. halving the chance adds one bit; a certain event carries 0 bits. “it snowed in karachi” carries far more information than “the sun rose”.">
  <h2><a href="#surprise">Surprise</a></h2>
  <p class="also">Also called: information content, self-information</p>
@@ -3127,6 +3287,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> Eight fakes among nine honest voters cut a 97.7% decision to 9.2% right.</p>
  <p class="meta">First seen in <a href="../lessons/69-coordination/#sybil">Lesson 69 · 5 Fake voters</a></p>
  <div class="rel"><a class="chip" href="#majority-vote">Majority vote (of agents)</a> <a class="chip" href="#hmac">HMAC</a></div>
+</article>
+<article class="term" id="trace-sampling" data-text="tail sampling trace sampling, head sampling deciding which traces to keep when they end, so every slow or failed one is kept, rather than at random when they start (head sampling). a random tenth kept 1 of 17 slow traces; keeping every trace over 10 ms plus a random tenth kept all 17.">
+ <h2><a href="#trace-sampling">Tail sampling</a></h2>
+ <p class="also">Also called: trace sampling, head sampling</p>
+ <p>Deciding which traces to keep when they end, so every slow or failed one is kept, rather than at random when they start (head sampling).</p>
+ <p class="phys"><b>What it means in the real world:</b> A random tenth kept 1 of 17 slow traces; keeping every trace over 10 ms plus a random tenth kept all 17.</p>
+ <p class="meta">First seen in <a href="../lessons/86-observability/#sampling">Lesson 86 · 5 Keeping the right traces</a></p>
+ <div class="rel"><a class="chip" href="#span">Span</a> <a class="chip" href="#observability">Observability</a></div>
 </article>
 <article class="term" id="tangent" data-text="tangent tangent line the straight line that touches a curve at one point with the same slope as the curve there. the direction a car would go if the road stopped curving at that point.">
  <h2><a href="#tangent">Tangent</a></h2>

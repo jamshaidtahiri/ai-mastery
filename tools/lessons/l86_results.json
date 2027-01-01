@@ -1,0 +1,514 @@
+{
+ "machine": "Intel Xeon 2.10 GHz, 4 cores",
+ "overhead_us": {
+  "no tracing": {
+   "p50": 1214.3,
+   "p95": 1632.3
+  },
+  "small tracer, in memory": {
+   "p50": 1216.4,
+   "p95": 1631.1
+  },
+  "small tracer, to a file": {
+   "p50": 1292.2,
+   "p95": 1721.7
+  },
+  "OpenTelemetry SDK, simple processor, to a file": {
+   "p50": 1904.5,
+   "p95": 2346.2
+  },
+  "OpenTelemetry SDK, batch processor, to a file": {
+   "p50": 1473.2,
+   "p95": 1912.2
+  }
+ },
+ "versions": {
+  "opentelemetry-sdk": "1.46.2",
+  "opentelemetry-api": "1.46.2",
+  "opentelemetry-semantic-conventions": "0.67b2"
+ },
+ "bytes_per_trace": {
+  "small tracer": 1649,
+  "OpenTelemetry SDK": 3518
+ },
+ "otel_span_keys": [
+  "attributes",
+  "context",
+  "end_time",
+  "events",
+  "kind",
+  "links",
+  "name",
+  "parent_id",
+  "resource",
+  "start_time",
+  "status"
+ ],
+ "steps_us": {
+  "execute_tool unknown_words": {
+   "n": 270,
+   "p50": 7.4,
+   "p95": 10.0,
+   "share": 0.009
+  },
+  "retrieval": {
+   "n": 183,
+   "p50": 151.0,
+   "p95": 367.4,
+   "share": 0.139
+  },
+  "execute_tool evidence_check": {
+   "n": 183,
+   "p50": 7.9,
+   "p95": 12.2,
+   "share": 0.006
+  },
+  "extract_answer": {
+   "n": 174,
+   "p50": 987.5,
+   "p95": 1128.9,
+   "share": 0.716
+  },
+  "execute_tool support_check": {
+   "n": 174,
+   "p50": 200.9,
+   "p95": 252.1,
+   "share": 0.129
+  },
+  "invoke_workflow agentRAG": {
+   "n": 270,
+   "p50": 1213.0,
+   "p95": 1653.1,
+   "share": 0
+  }
+ },
+ "refusals": {
+  "no": 58,
+  "unknown word": 29,
+  "weak evidence": 3
+ },
+ "slow": {
+  "requests": 270,
+  "slow": 17,
+  "p50_ms": 1.26,
+  "p95_ms": 21.44,
+  "p99_ms": 21.85,
+  "culprit": {
+   "execute_tool support_check": 17
+  }
+ },
+ "sampling": {
+  "keep all": {
+   "traces": 270,
+   "slow_kept": 17,
+   "spans": 1254
+  },
+  "keep 1 in 10 at random": {
+   "traces": 25,
+   "slow_kept": 1,
+   "spans": 116
+  },
+  "1 in 10, plus every trace over 10 ms": {
+   "traces": 41,
+   "slow_kept": 17,
+   "spans": 212
+  }
+ },
+ "slow_total": 17,
+ "example": [
+  {
+   "name": "invoke_workflow agentRAG",
+   "parent": false,
+   "us": 1263.6,
+   "attributes": {
+    "gen_ai.operation.name": "invoke_workflow",
+    "gen_ai.agent.name": "agentRAG",
+    "agentrag.refused": "no"
+   }
+  },
+  {
+   "name": "execute_tool unknown_words",
+   "parent": true,
+   "us": 8.3,
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "unknown_words",
+    "gen_ai.tool.type": "function",
+    "agentrag.unknown": 0
+   }
+  },
+  {
+   "name": "retrieval",
+   "parent": true,
+   "us": 106.1,
+   "attributes": {
+    "gen_ai.operation.name": "retrieval",
+    "gen_ai.retrieval.top_k": 5,
+    "gen_ai.data_source.id": "course-lessons-1-50"
+   }
+  },
+  {
+   "name": "execute_tool evidence_check",
+   "parent": true,
+   "us": 8.1,
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "evidence_check",
+    "gen_ai.tool.type": "function",
+    "agentrag.evidence": 3.243
+   }
+  },
+  {
+   "name": "extract_answer",
+   "parent": true,
+   "us": 1016.1,
+   "attributes": {
+    "agentrag.chunks": 5,
+    "agentrag.sentences_scored": 66
+   }
+  },
+  {
+   "name": "execute_tool support_check",
+   "parent": true,
+   "us": 98.9,
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "support_check",
+    "gen_ai.tool.type": "function",
+    "agentrag.supported": true
+   }
+  }
+ ],
+ "lab": {
+  "spans": [
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 1179,
+     "refused": "no"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 7,
+     "refused": ""
+    },
+    {
+     "name": "retrieval",
+     "us": 90,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool evidence_check",
+     "us": 7,
+     "refused": ""
+    },
+    {
+     "name": "extract_answer",
+     "us": 953,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool support_check",
+     "us": 92,
+     "refused": ""
+    }
+   ],
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 1379,
+     "refused": "no"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 9,
+     "refused": ""
+    },
+    {
+     "name": "retrieval",
+     "us": 115,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool evidence_check",
+     "us": 10,
+     "refused": ""
+    },
+    {
+     "name": "extract_answer",
+     "us": 1016,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool support_check",
+     "us": 201,
+     "refused": ""
+    }
+   ],
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 1232,
+     "refused": "no"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 5,
+     "refused": ""
+    },
+    {
+     "name": "retrieval",
+     "us": 103,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool evidence_check",
+     "us": 6,
+     "refused": ""
+    },
+    {
+     "name": "extract_answer",
+     "us": 889,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool support_check",
+     "us": 203,
+     "refused": ""
+    }
+   ],
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 1269,
+     "refused": "no"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 7,
+     "refused": ""
+    },
+    {
+     "name": "retrieval",
+     "us": 149,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool evidence_check",
+     "us": 8,
+     "refused": ""
+    },
+    {
+     "name": "extract_answer",
+     "us": 979,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool support_check",
+     "us": 100,
+     "refused": ""
+    }
+   ],
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 1240,
+     "refused": "no"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 8,
+     "refused": ""
+    },
+    {
+     "name": "retrieval",
+     "us": 123,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool evidence_check",
+     "us": 9,
+     "refused": ""
+    },
+    {
+     "name": "extract_answer",
+     "us": 906,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool support_check",
+     "us": 153,
+     "refused": ""
+    }
+   ],
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 1106,
+     "refused": "no"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 8,
+     "refused": ""
+    },
+    {
+     "name": "retrieval",
+     "us": 65,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool evidence_check",
+     "us": 6,
+     "refused": ""
+    },
+    {
+     "name": "extract_answer",
+     "us": 866,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool support_check",
+     "us": 133,
+     "refused": ""
+    }
+   ],
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 1380,
+     "refused": "no"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 8,
+     "refused": ""
+    },
+    {
+     "name": "retrieval",
+     "us": 354,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool evidence_check",
+     "us": 10,
+     "refused": ""
+    },
+    {
+     "name": "extract_answer",
+     "us": 895,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool support_check",
+     "us": 84,
+     "refused": ""
+    }
+   ],
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 1250,
+     "refused": "no"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 7,
+     "refused": ""
+    },
+    {
+     "name": "retrieval",
+     "us": 135,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool evidence_check",
+     "us": 9,
+     "refused": ""
+    },
+    {
+     "name": "extract_answer",
+     "us": 837,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool support_check",
+     "us": 233,
+     "refused": ""
+    }
+   ],
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 15,
+     "refused": "unknown word"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 9,
+     "refused": ""
+    }
+   ],
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 10,
+     "refused": "unknown word"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 6,
+     "refused": ""
+    }
+   ],
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 99,
+     "refused": "weak evidence"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 7,
+     "refused": ""
+    },
+    {
+     "name": "retrieval",
+     "us": 72,
+     "refused": ""
+    },
+    {
+     "name": "execute_tool evidence_check",
+     "us": 8,
+     "refused": ""
+    }
+   ],
+   [
+    {
+     "name": "invoke_workflow agentRAG",
+     "us": 11,
+     "refused": "unknown word"
+    },
+    {
+     "name": "execute_tool unknown_words",
+     "us": 7,
+     "refused": ""
+    }
+   ]
+  ],
+  "questions": [
+   "how well does a flashlight point at its target",
+   "why does plain descent crawl along a narrow valley",
+   "why does averaging many trees help",
+   "the list of places reached but not yet explored",
+   "why can float32 not store 0.1 exactly",
+   "spraying only weeds using pixel labels",
+   "the paper where one network learned Atari games from pixels",
+   "what does the companion computer do on a drone",
+   "who won the football world cup in 2026",
+   "what is the capital of Australia",
+   "what is the clearance level of a radio settings report",
+   "which port does the workshop API listen on"
+  ]
+ }
+}

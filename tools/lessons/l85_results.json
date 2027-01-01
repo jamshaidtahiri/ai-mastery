@@ -1,0 +1,151 @@
+{
+ "machine": "Intel Xeon 2.10 GHz, 4 cores",
+ "sha256_us": 0.45,
+ "argon2_cffi": "25.1.0",
+ "hash_ms": {
+  "PBKDF2-HMAC-SHA256, 600,000 rounds": 172.44,
+  "scrypt, N = 2^17, r = 8, p = 1 (128 MiB)": 391.13,
+  "Argon2id, 19 MiB, 2 passes, 1 lane": 23.7
+ },
+ "tokens": {
+  "good": "amna",
+  "expired": null,
+  "tampered body": null,
+  "bad signature": null,
+  "garbage": null
+ },
+ "clearance": {
+  "no filter": {
+   "leaked_citations": 42,
+   "open": [
+    39,
+    23,
+    4
+   ],
+   "restricted": [
+    21,
+    14,
+    1
+   ]
+  },
+  "after search": {
+   "leaked_citations": 0,
+   "open": [
+    39,
+    24,
+    4
+   ],
+   "restricted": [
+    21,
+    0,
+    11
+   ]
+  },
+  "inside search": {
+   "leaked_citations": 0,
+   "open": [
+    39,
+    24,
+    4
+   ],
+   "restricted": [
+    21,
+    0,
+    10
+   ]
+  }
+ },
+ "rate": {
+  "ok": 5,
+  "limited": 15,
+  "one_second_later": 200
+ },
+ "page_uses_textContent": true,
+ "tests": [
+  {
+   "case": "ask without signing in",
+   "want": 401,
+   "got": 401,
+   "ok": true
+  },
+  {
+   "case": "wrong password",
+   "want": 401,
+   "got": 401,
+   "ok": true
+  },
+  {
+   "case": "unknown user",
+   "want": 401,
+   "got": 401,
+   "ok": true
+  },
+  {
+   "case": "forged token",
+   "want": 401,
+   "got": 401,
+   "ok": true
+  },
+  {
+   "case": "expired token",
+   "want": 401,
+   "got": 401,
+   "ok": true
+  },
+  {
+   "case": "reader asks",
+   "want": 200,
+   "got": 200,
+   "ok": true
+  },
+  {
+   "case": "reader opens the audit page",
+   "want": 403,
+   "got": 403,
+   "ok": true
+  },
+  {
+   "case": "admin opens the audit page",
+   "want": 200,
+   "got": 200,
+   "ok": true
+  },
+  {
+   "case": "body of 5,000 bytes",
+   "want": 413,
+   "got": 413,
+   "ok": true
+  },
+  {
+   "case": "broken JSON",
+   "want": 400,
+   "got": 400,
+   "ok": true
+  },
+  {
+   "case": "unknown page",
+   "want": 404,
+   "got": 404,
+   "ok": true
+  },
+  {
+   "case": "20 asks in one second (bucket of 5, 2 a second)",
+   "want": "5 \u00d7 200, 15 \u00d7 429",
+   "got": "5 \u00d7 200, 15 \u00d7 429",
+   "ok": true
+  }
+ ],
+ "latency": {
+  "login_ms_median": 396.1,
+  "ask_1_client": {
+   "p50": 2.34,
+   "p95": 2.93
+  },
+  "ask_8_clients": {
+   "p50": 13.57,
+   "p95": 19.5,
+   "per_second": 316.4
+  },
+  "all_200": true
+ }
+}

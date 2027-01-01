@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 86 · Observability without a cloud · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="86-observability" data-title="Lesson 86 · Observability without a cloud">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-86-observability.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-13">Stage 13 · Build agentRAG end to end</a></li><li aria-current="page">Lesson 86</li></ol>
+  <h1>Observability without a cloud</h1>
+  <p class="lede">Record every request as a trace of named steps, kept on the machine, so you can find out afterwards why an answer was slow or wrong. You will name spans by the OpenTelemetry GenAI conventions, measure what tracing costs, find a planted slow step, and see which sampling rule keeps the traces you need.</p>
+  <p class="lmeta">Stage 13 · Lesson 86 · about 45 minutes · needs Lessons 80 and 85</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-86-observability.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">10 sections</span></div><ol>
+<li data-secs="why names cost"><span class="rt-n">1</span><div><a href="#why">Traces</a><small>Sections 1–3 · spans, standard names, what tracing costs</small><span class="rt-c"></span></div></li><li data-secs="slow sampling audit"><span class="rt-n">2</span><div><a href="#slow">Use them</a><small>Sections 4–6 · finding the slow step, sampling, traces and the audit log</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 7–10, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="86" data-stage="13" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 Seeing inside</a></li><li><a href="#names">2 Standard names</a></li><li><a href="#cost">3 What tracing costs</a></li><li><a href="#slow">4 Find the slow step</a></li><li><a href="#sampling">5 Keep the right traces</a></li><li><a href="#audit">6 Traces and the audit log</a></li><li><a href="#lab">7 Trace lab</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#security">9 Security corner</a></li><li><a href="#meaning">10 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · Seeing inside a request</h2>
+
+  <p>Lesson 85’s service answers in about a millisecond. One day a user says it was slow, or gave a strange answer. Which step was it? <a href="../../glossary/#observability">Observability</a> means the system records enough about each request that you can answer that afterwards, without having been watching. A flight recorder is the picture: it does not fly the plane, but after a bad landing it tells you what each system did and when.</p>
+  <p>The main record is a trace. A trace is one request; inside it, each step is a <a href="../../glossary/#span">span</a>, with a start time, an end time, a parent (the step that called it) and a few named facts, its attributes. Spans nest like the calls in the code, so the trace draws as a set of bars, one under another.</p>
+
+ </div>
+</section>
+<section class="band" id="names">
+ <div class="wrap">
+  <h2>2 · Names everyone agrees on</h2>
+
+  <p>A trace is only useful if tools and people can read it, so the names matter. <a href="../../glossary/#opentelemetry">OpenTelemetry</a> is the open standard for traces, metrics and logs, and its <a href="https://github.com/open-telemetry/semantic-conventions-genai/releases/tag/v0.1.0">semantic conventions for generative AI</a> name the steps of model and agent systems. We pin version 0.1.0, the first release after they moved to their own repository; its status is still “Development”, so names can change. Our workflow’s spans:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>step</th><th>span name</th><th>key attributes</th></tr></thead><tbody>
+   <tr><td>the whole request</td><td><code>invoke_workflow agentRAG</code></td><td><code>gen_ai.operation.name = invoke_workflow</code>, <code>gen_ai.agent.name = agentRAG</code></td></tr>
+   <tr><td>unknown-word check, evidence check, support check</td><td><code>execute_tool unknown_words</code>, …</td><td><code>gen_ai.tool.name</code> (required), <code>gen_ai.tool.type = function</code></td></tr>
+   <tr><td>the search</td><td><code>retrieval</code></td><td><code>gen_ai.retrieval.top_k = 5</code>, <code>gen_ai.data_source.id</code></td></tr>
+   <tr><td>choosing sentences</td><td><code>extract_answer</code></td><td>our own <code>agentrag.*</code> attributes</td></tr>
+  </tbody></table></div>
+  <p>One choice is worth noticing. The conventions say <code>invoke_agent</code> when a model drives the control flow through tool calls, and <code>invoke_workflow</code> when the application decides the steps. Ours is a workflow: the program, not a model, decides what runs next. Choosing sentences is not a model call, so it gets a plain span with our own attribute names rather than borrowing a GenAI operation it is not. The conventions make the query text and the retrieved documents opt-in: not recorded unless you switch them on.</p>
+
+ </div>
+</section>
+<section class="band plane" id="cost">
+ <div class="wrap">
+  <h2>3 · What tracing costs</h2>
+
+  <p>We traced the workflow two ways: a small tracer of about 40 lines that writes one JSON line per span (the notebook builds it), and the <a href="https://pypi.org/project/opentelemetry-sdk/">OpenTelemetry SDK</a> 1.46.2 writing to a local file through a ten-line exporter, with no collector and no network. 90 questions, five times each, in microseconds a request:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>tracing</th><th>p50</th><th>p95</th><th>added at p50</th></tr></thead><tbody>
+   <tr><td>no tracing</td><td class="num">1,214</td><td class="num">1,632</td><td class="num">+0</td></tr><tr><td>small tracer, in memory</td><td class="num">1,216</td><td class="num">1,631</td><td class="num">+2</td></tr><tr><td>small tracer, to a file</td><td class="num">1,292</td><td class="num">1,722</td><td class="num">+78</td></tr><tr><td>OpenTelemetry SDK, writing each span at once</td><td class="num">1,904</td><td class="num">2,346</td><td class="num">+690</td></tr><tr><td>OpenTelemetry SDK, writing spans in batches</td><td class="num">1,473</td><td class="num">1,912</td><td class="num">+259</td></tr>
+  </tbody></table></div>
+  <div class="stepper" id="trsteps"><h3>Worked example: one traced request</h3><p>“How well does a flashlight point at its target?” Press Play to watch its spans open and close.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of a trace with nested spans"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>The SDK writing each span as it ends added 690 µs, over half of this very fast request; batching moved the writing to a background thread and cut it to 259 µs. With a real model, where one answer takes seconds, either is lost in the noise. A trace took 1,649 bytes with the small tracer and 3,518 with the SDK, which also records the service’s resource details and span kinds: at 10,000 requests a day, about 35 MB a day for the SDK.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="slow">
+ <div class="wrap">
+  <h2>4 · Finding the slow step</h2>
+
+  <p>With every request traced, the time of each step is a query over the spans. Three rounds of the 90 questions:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>step</th><th>p50 (µs)</th><th>p95 (µs)</th><th>share of step time</th></tr></thead><tbody>
+   <tr><td>unknown-word check</td><td class="num">7.4</td><td class="num">10.0</td><td class="num">0.9%</td></tr><tr><td>retrieval (BM25, 388 chunks)</td><td class="num">151.0</td><td class="num">367.4</td><td class="num">13.9%</td></tr><tr><td>evidence check</td><td class="num">7.9</td><td class="num">12.2</td><td class="num">0.6%</td></tr><tr><td>choosing sentences</td><td class="num">987.5</td><td class="num">1,128.9</td><td class="num">71.6%</td></tr><tr><td>support check</td><td class="num">200.9</td><td class="num">252.1</td><td class="num">12.9%</td></tr>
+  </tbody></table></div>
+  <p>The surprise is the first finding traces usually give: the search is not the slow part. Choosing sentences took 72% of the time, because it splits five chunks into sentences and scores every one (66 for the flashlight question). Without the trace you would have optimised the search first.</p>
+  <p>Then we planted a fault: every tenth support check waits 20 ms. The median request stayed at 1.26 ms, but the p95 jumped to 21.44 ms. An average would hide this; a percentile shows it, and the trace shows where. In all 17 slow requests, the longest child span was the support check. That is how traces are used: sort by duration, open the slowest, read down the bars.</p>
+
+ </div>
+</section>
+<section class="band plane" id="sampling">
+ <div class="wrap">
+  <h2>5 · Keeping the right traces</h2>
+
+  <p>Busy systems cannot keep every trace, so they keep a sample. Which sample matters. With the fault planted, 270 requests:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>rule</th><th>traces kept</th><th>slow traces kept</th><th>spans stored</th></tr></thead><tbody>
+   <tr><td>keep all</td><td class="num">270</td><td class="num">17 of 17</td><td class="num">1,254</td></tr><tr><td>keep 1 in 10 at random</td><td class="num">25</td><td class="num">1 of 17</td><td class="num">116</td></tr><tr><td>1 in 10, plus every trace over 10 ms</td><td class="num">41</td><td class="num">17 of 17</td><td class="num">212</td></tr>
+  </tbody></table></div>
+  <p>Deciding at random when a request starts (head sampling) kept one slow trace of 17: the ones you need are rare, so a random tenth mostly misses them. Deciding when the trace ends (<a href="../../glossary/#trace-sampling">tail sampling</a>), keeping every slow or failed one plus a random tenth, kept all 17 for 212 spans instead of 1,254. Tail sampling needs the whole trace in memory until it ends, which is easy in one process like ours.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="audit">
+ <div class="wrap">
+  <h2>6 · Traces are not the audit log</h2>
+
+  <p>Lesson 80 built a tamper-evident audit log. It and the traces both record requests, but they answer different questions and follow different rules:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th></th><th>traces</th><th>audit log</th></tr></thead><tbody>
+   <tr><td>question</td><td>why was it slow or wrong?</td><td>who did what, and when?</td></tr>
+   <tr><td>kept</td><td>a sample, for days</td><td>every action, for as long as the rules say</td></tr>
+   <tr><td>content</td><td>timings and counts; text only if switched on</td><td>the user, the action and its result</td></tr>
+   <tr><td>changes</td><td>can be dropped or rewritten</td><td>hash-chained and signed, so changes show</td></tr>
+  </tbody></table></div>
+  <p>Never sample the audit log, and never rely on traces as evidence. Link them instead: put the trace id in the audit entry, so an investigator can go from “who asked” to “what happened inside”.</p>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>7 · Try it: read a trace</h2>
+
+  <p>Real spans from the experiment, drawn as bars. Pick a question, switch the planted fault on or off, and read which step took the time.</p>
+  <div class="ctl"><label for="tq">Request</label><select id="tq"></select><label><input type="checkbox" id="tf"> planted slow support check</label></div>
+  <svg id="tsvg" class="fig2" viewBox="0 0 640 230" role="img" aria-label="Trace bars for one request"></svg>
+  <div class="res" id="tres" aria-live="polite"></div>
+  <ol class="try">
+   <li>Which step is longest in an answered request, and which is missing in a refused one?</li>
+   <li>Switch on the fault. How would you find this request among 270 without looking at all of them?</li>
+   <li>Why does a refused request have fewer spans, and why is that useful?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: traces on a board</h2>
+
+  <ul>
+   <li><b>Measured here (Intel Xeon 2.10 GHz, 4 cores).</b> The small tracer writing to a file added about 78 µs a request; the SDK with batching about 259 µs.</li>
+   <li><b>Watch the disk, not the CPU.</b> At 3,518 bytes a trace, a busy board fills an SD card over months. Rotate trace files daily, keep a week, and tail-sample.</li>
+   <li><b>No collector needed.</b> A file exporter keeps everything on the machine; copy the files off by hand for analysis, the same way as the audit log.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>9 · Security corner: traces leak what they record</h2>
+
+  <ul>
+   <li><b>Content is opt-in for a reason.</b> Query text and retrieved passages can hold restricted information (Lesson 85). Leave them off, or record them only in a trace file with the same clearance as the documents.</li>
+   <li><b>Never record secrets.</b> No passwords, tokens or keys in attributes; a trace file is read by more people than the service.</li>
+   <li><b>Protect the files.</b> Trace files go in a directory only the service and its operators can read, and off-machine copies follow the rules for the data they may contain.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>10 · Where this is used</h2>
+
+  <ul>
+   <li><b>Every large web service</b> traces requests across its parts and keeps slow and failed ones.</li>
+   <li><b>Agent frameworks</b> emit spans for each model call and tool call, so a long agent run can be read step by step.</li>
+   <li><b>Aircraft and vehicles</b> keep flight and data recorders, the physical version of the same idea.</li>
+  </ul>
+  <p>The pattern to remember: a span for each step with standard names, percentiles not averages, keep the slow traces, and keep content out unless you need it.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build a tracer, instrument the workflow with the standard names, find the slow step, compare sampling rules, and write the same spans with the OpenTelemetry SDK.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-86-observability.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-86-observability.ipynb">Open in Colab</a></p>
+  <p class="small">Everything but the last cell runs in the browser version; the OpenTelemetry cell installs the SDK in the browser lab, or needs it installed on Colab. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-86-observability.ipynb"><code>lesson-86-observability.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-86-observability.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-86-observability.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>All the parts exist: search, cited answers, refusals, a scorecard, a service and traces. Lesson 87 puts them together with an agent loop and measures the whole system, as the course’s final project. See where this lesson leads on the <a href="../../concept-map/#observ">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Chip Huyen, <i>AI Engineering</i> (O’Reilly, 2025), chapter 10, the monitoring and observability part; then the <a href="https://github.com/open-telemetry/semantic-conventions-genai/releases/tag/v0.1.0">OpenTelemetry GenAI semantic conventions v0.1.0</a>, the pages for agent spans, execute tool and retrieval.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#observability">observability</a> · <a href="../../glossary/#span">span</a> · <a href="../../glossary/#opentelemetry">OpenTelemetry</a> · <a href="../../glossary/#trace-sampling">tail sampling</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 86 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../85-backend-ui-auth/"><small>Before this</small><b>Lesson 85 · Backend, API, UI and authentication</b><span>Serve it safely to more than one person.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 87 · agentRAG: the whole system</b><span>Every part of the course, in one system, measured end to end.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 13, Lesson 86</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-86-observability.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["Why is our whole request named invoke_workflow and not invoke_agent?", ["Because our search step has no tools that it can call", "Because the conventions do not allow the word agent anywhere", "Because invoke_agent is only for remote services on another machine", "The program decides the steps, not a model"], 3, "invoke_agent is for a model driving the control flow through tool calls.", ["It has three tool spans.", "They use it.", "There is a separate client span for remote agents.", null]], ["What did batching change for the OpenTelemetry SDK?", ["Writing moved to a background thread", "It made the traces about twice as large on disk", "It removed the spans from the trace files entirely", "It made the search itself much faster"], 0, "Added time fell from about 690 to 259 µs a request.", [null, "Size is the same.", "The spans are all there.", "Search is unchanged."]]], "q2": [["Which step took most of the time?", ["The BM25 search over all 388 chunks", "The unknown-word check on the question", "Choosing sentences, scoring every one of them", "The support check at the very end of every request"], 2, "71.6% of step time; the search was 13.9%.", ["13.9%.", "0.9%.", null, "12.9%."]], ["Why did random 1-in-10 sampling keep only one slow trace?", ["Because the sampler was told to throw away all slow traces", "Slow traces are rare, so a random tenth misses them", "Because slow traces are much too big to store on the disk", "Because the fault was switched off during the sampling run"], 1, "Decide at the end of the trace to keep every slow one.", ["It was not.", null, "They are the same size.", "It was on."]]], "final": [["What is a span?", ["The time between two deployments", "A whole day of logs from one machine", "One step in a trace, with start, end, parent and attributes", "A type of search index"], 2, "Spans nest like calls in the code.", ["Not this.", "That is a log file.", null, "Not this."]], ["Which GenAI convention version does the lesson pin, and what is its status?", ["0.1.0, still marked Development", "1.0, stable and final for every kind of system", "2.5, deprecated and about to be removed", "None; the names are made up for the lesson"], 0, "Names can still change; pin the version you built against.", [null, "Not stable yet.", "No such version.", "They come from the published conventions."]], ["Why is choosing sentences a plain span and not a GenAI operation?", ["Because it takes far too long to be a GenAI operation", "Because plain spans are faster to record than GenAI ones", "Because the conventions forbid any other names", "It is not a model call, so no GenAI operation fits"], 3, "Use your own namespace, agentrag.*, for your own facts.", ["Time does not decide names.", "Same cost.", "They allow other spans.", null]], ["What does the planted fault teach about averages?", ["The average always shows every fault very clearly", "A rare slow step hides in the median but shows in the p95", "Faults never change any of the percentiles", "The median doubled"], 1, "p50 1.26 ms, p95 21.4 ms.", ["The median hid it.", null, "p95 jumped.", "It barely moved."]], ["How many bytes did one trace take with the SDK?", ["About 3,518", "About 35 MB", "About 350", "About 1,649"], 0, "About 35 MB a day at 10,000 requests.", [null, "That is a day at 10,000 requests.", "Ten times too few.", "That is the small tracer."]], ["Why keep query text out of traces by default?", ["Because the search step never sees the query text", "Because query text makes each span much slower to write", "Because the conventions forbid text of any kind at all", "It can hold restricted information, and traces are read widely"], 3, "The conventions make it opt-in.", ["It does.", "Speed is not the reason.", "It is opt-in, not forbidden.", null]], ["How should traces and the audit log be linked?", ["Replace the audit log with sampled traces", "Put the trace id in the audit entry", "Sample the audit log like the traces", "Never link them"], 1, "Go from who asked to what happened inside.", ["Never sample the audit log.", null, "Never sample it.", "Linking helps investigation."]], ["Which rule kept all 17 slow traces with 41 traces in all?", ["Keep 1 in 10 at random at the start of each request", "Keep only the fastest traces and drop the rest", "Keep 1 in 10 plus every trace over 10 ms", "Keep nothing"], 2, "Tail sampling decides at the end.", ["It kept 1.", "The opposite.", null, "Kept none."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const TS=[['open','invoke_workflow agentRAG (root span)','acc',0,1264],['execute_tool unknown_words','8 µs · unknown = 0','ok',2,8],['retrieval','106 µs · top_k = 5','ok',12,106],
+ ['execute_tool evidence_check','8 µs · evidence = 3.24','ok',120,8],['extract_answer','1,016 µs · 66 sentences scored','bad',130,1016],['execute_tool support_check','99 µs · supported = true','ok',1150,99],['close','root ends at 1,264 µs; 6 spans written','chk',0,1264]];
+function drawTr(st){let h='';const W=380,x0=20,sc=W/1264;TS.slice(0,Math.max(0,st)).forEach((r,i)=>{const c=r[2]==='ok'?'var(--ok)':r[2]==='bad'?'var(--hot)':'var(--acc)';const y=14+i*40;
+ h+=`<rect x="${x0+r[3]*sc}" y="${y}" width="${Math.max(3,r[4]*sc)}" height="16" rx="4" style="fill:color-mix(in srgb,${c} 45%,transparent);stroke:${c}"/><text x="${x0}" y="${y+31}" style="font:12px var(--f-body);fill:var(--ink)">${r[0]}: ${r[1]}</text>`});return h}
+AM.stepper('trsteps',{steps:TS.map(x=>[x[0],x[1],'']),draw:drawTr});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const EX=[[{"name": "invoke_workflow agentRAG", "us": 1179, "refused": "no"}, {"name": "execute_tool unknown_words", "us": 7, "refused": ""}, {"name": "retrieval", "us": 90, "refused": ""}, {"name": "execute_tool evidence_check", "us": 7, "refused": ""}, {"name": "extract_answer", "us": 953, "refused": ""}, {"name": "execute_tool support_check", "us": 92, "refused": ""}], [{"name": "invoke_workflow agentRAG", "us": 1379, "refused": "no"}, {"name": "execute_tool unknown_words", "us": 9, "refused": ""}, {"name": "retrieval", "us": 115, "refused": ""}, {"name": "execute_tool evidence_check", "us": 10, "refused": ""}, {"name": "extract_answer", "us": 1016, "refused": ""}, {"name": "execute_tool support_check", "us": 201, "refused": ""}], [{"name": "invoke_workflow agentRAG", "us": 1232, "refused": "no"}, {"name": "execute_tool unknown_words", "us": 5, "refused": ""}, {"name": "retrieval", "us": 103, "refused": ""}, {"name": "execute_tool evidence_check", "us": 6, "refused": ""}, {"name": "extract_answer", "us": 889, "refused": ""}, {"name": "execute_tool support_check", "us": 203, "refused": ""}], [{"name": "invoke_workflow agentRAG", "us": 1269, "refused": "no"}, {"name": "execute_tool unknown_words", "us": 7, "refused": ""}, {"name": "retrieval", "us": 149, "refused": ""}, {"name": "execute_tool evidence_check", "us": 8, "refused": ""}, {"name": "extract_answer", "us": 979, "refused": ""}, {"name": "execute_tool support_check", "us": 100, "refused": ""}], [{"name": "invoke_workflow agentRAG", "us": 1240, "refused": "no"}, {"name": "execute_tool unknown_words", "us": 8, "refused": ""}, {"name": "retrieval", "us": 123, "refused": ""}, {"name": "execute_tool evidence_check", "us": 9, "refused": ""}, {"name": "extract_answer", "us": 906, "refused": ""}, {"name": "execute_tool support_check", "us": 153, "refused": ""}], [{"name": "invoke_workflow agentRAG", "us": 1106, "refused": "no"}, {"name": "execute_tool unknown_words", "us": 8, "refused": ""}, {"name": "retrieval", "us": 65, "refused": ""}, {"name": "execute_tool evidence_check", "us": 6, "refused": ""}, {"name": "extract_answer", "us": 866, "refused": ""}, {"name": "execute_tool support_check", "us": 133, "refused": ""}], [{"name": "invoke_workflow agentRAG", "us": 1380, "refused": "no"}, {"name": "execute_tool unknown_words", "us": 8, "refused": ""}, {"name": "retrieval", "us": 354, "refused": ""}, {"name": "execute_tool evidence_check", "us": 10, "refused": ""}, {"name": "extract_answer", "us": 895, "refused": ""}, {"name": "execute_tool support_check", "us": 84, "refused": ""}], [{"name": "invoke_workflow agentRAG", "us": 1250, "refused": "no"}, {"name": "execute_tool unknown_words", "us": 7, "refused": ""}, {"name": "retrieval", "us": 135, "refused": ""}, {"name": "execute_tool evidence_check", "us": 9, "refused": ""}, {"name": "extract_answer", "us": 837, "refused": ""}, {"name": "execute_tool support_check", "us": 233, "refused": ""}], [{"name": "invoke_workflow agentRAG", "us": 15, "refused": "unknown word"}, {"name": "execute_tool unknown_words", "us": 9, "refused": ""}], [{"name": "invoke_workflow agentRAG", "us": 10, "refused": "unknown word"}, {"name": "execute_tool unknown_words", "us": 6, "refused": ""}], [{"name": "invoke_workflow agentRAG", "us": 99, "refused": "weak evidence"}, {"name": "execute_tool unknown_words", "us": 7, "refused": ""}, {"name": "retrieval", "us": 72, "refused": ""}, {"name": "execute_tool evidence_check", "us": 8, "refused": ""}], [{"name": "invoke_workflow agentRAG", "us": 11, "refused": "unknown word"}, {"name": "execute_tool unknown_words", "us": 7, "refused": ""}]];
+const QN=["how well does a flashlight point at its target", "why does plain descent crawl along a narrow valley", "why does averaging many trees help", "the list of places reached but not yet explored", "why can float32 not store 0.1 exactly", "spraying only weeds using pixel labels", "the paper where one network learned Atari games from pixels", "what does the companion computer do on a drone", "who won the football world cup in 2026", "what is the capital of Australia", "what is the clearance level of a radio settings report", "which port does the workshop API listen on"];
+$('tq').innerHTML=QN.map((q,i)=>`<option value="${i}">${q}</option>`).join('');
+function go(){const e=EX[+$('tq').value],f=$('tf').checked;let sp=e.map(s=>Object.assign({},s));
+ if(f){const s=sp.find(s=>s.name==='execute_tool support_check');if(s){s.us+=20000;sp[0].us+=20000}}
+ const tot=sp[0].us;let t=0,h='';sp.forEach((s,i)=>{const x=i===0?0:t,w=s.us;if(i>0)t+=s.us;const sc=600/tot;
+  const c=s.name.startsWith('extract')?'var(--hot)':s.name.startsWith('retrieval')?'var(--acc)':'var(--ok)';
+  h+=`<rect x="${20+(i===0?0:x)*sc}" y="${10+i*34}" width="${Math.max(3,w*sc)}" height="14" rx="4" style="fill:color-mix(in srgb,${c} 45%,transparent);stroke:${c}"/><text x="20" y="${38+i*34}" style="font:12px var(--f-body);fill:var(--ink)">${s.name} · ${s.us.toLocaleString()} µs</text>`});
+ $('tsvg').innerHTML=h;const kids=sp.slice(1);const top=kids.reduce((a,b)=>b.us>a.us?b:a,kids[0]);
+ $('tres').innerHTML=`<div><span>Whole request</span><b class="num">${tot.toLocaleString()} µs</b></div><div><span>Spans</span><b class="num">${sp.length}</b></div><div><span>Longest step</span><b class="num">${top.name}</b></div><div><span>Outcome</span><b class="num">${e[0].refused}</b></div>`}
+['tq','tf'].forEach(i=>$(i).oninput=go);go();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 85 · Backend, API, UI and auth · From the dot product to Agentic AI</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=29">
+<link rel="stylesheet" href="../../assets/lesson.css?v=29">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("am.theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("am.side")==="off")document.documentElement.classList.add("side-off")}catch(e){}</script>
+<script defer src="../../assets/site.js?v=29"></script>
+</head>
+<body data-lesson="85-backend-ui-auth" data-title="Lesson 85 · Backend, API, UI and auth">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="am-top" aria-label="Course"><a class="am-brand" href="../../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--ink)"/><path d="M6.5 20.5h15" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/><path d="M19 17.6l2.9 2.9-2.9 2.9" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 20.5h9" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M6.5 20.5 15.5 7.5" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 8.5v11" stroke="var(--bg)" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".7"/></svg><span class="am-name"><span class="am-long">From the dot product to </span><b>Agentic AI</b></span></a><button class="am-menu" type="button" aria-expanded="false" aria-controls="am-links"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button><div class="am-links" id="am-links"><a href="../../">Home</a><a href="../../#stages" aria-current="page">Lessons</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-85-backend-ui-auth.ipynb">Notebook lab</a></div><i class="am-read" aria-hidden="true"></i></nav>
+
+<main id="main">
+<header class="band lhead">
+ <div class="wrap">
+  <div class="lh-main">
+  <ol class="am-crumbs" aria-label="You are here"><li><a href="../../">Home</a></li><li><a href="../../#stage-13">Stage 13 · Build agentRAG end to end</a></li><li aria-current="page">Lesson 85</li></ol>
+  <h1>Backend, API, UI and authentication</h1>
+  <p class="lede">Serve the system to several people on one machine or a closed network: an API, a page, sign-in, roles, clearance and limits, with the standard library only. You will measure what password hashing costs, test every status code, see where a clearance filter must go, and time a real server.</p>
+  <p class="lmeta">Stage 13 · Lesson 85 · about 50 minutes · needs Lesson 78</p>
+  <div class="acts"><a class="am-btn pri" id="am-resume" href="#why">Start the lesson</a><a class="am-btn" id="am-restart" hidden href="#why">Start from the beginning</a></div>
+  <p class="also">Also here: <a href="cheatsheet/">one-page cheat sheet</a> · <a href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-85-backend-ui-auth.ipynb">notebook</a> · <a href="#quiz">jump to the quiz</a></p>
+  </div>
+  <aside class="am-route" aria-labelledby="rt-h"><div class="rt-top"><h2 id="rt-h">Your route</h2><span class="am-pill" id="am-route-count">10 sections</span></div><ol>
+<li data-secs="why passwords tokens"><span class="rt-n">1</span><div><a href="#why">Who is asking</a><small>Sections 1–3 · the service, passwords, session tokens</small><span class="rt-c"></span></div></li><li data-secs="roles limits serve"><span class="rt-n">2</span><div><a href="#roles">What they may do</a><small>Sections 4–6 · roles and clearance, limits and tests, a real server</small><span class="rt-c"></span></div></li><li data-secs="lab edge security meaning quiz code"><span class="rt-n">3</span><div><a href="#lab">Try and secure it</a><small>Sections 7–10, the quiz, then the notebook</small><span class="rt-c"></span></div></li>
+</ol></aside>
+ </div>
+</header>
+<section class="band rv-band" aria-label="Warm-up">
+ <div class="wrap"><details class="gf rv"><summary><span class="gf-k">Warm-up · optional</span><h2><span class="rv-n">3</span> questions from earlier lessons</h2></summary><p class="small">Old questions come back here, the ones you missed first. Answers stay in this browser.</p><div class="quiz" data-quiz="review-live" id="am-review" data-num="85" data-stage="13" data-src="../../assets/review.json"></div></details></div>
+</section>
+<nav class="am-toc" aria-label="Sections in this lesson"><ol><li><a href="#why">1 From script to service</a></li><li><a href="#passwords">2 Storing passwords</a></li><li><a href="#tokens">3 Session tokens</a></li><li><a href="#roles">4 Roles and clearance</a></li><li><a href="#limits">5 Limits and status codes</a></li><li><a href="#serve">6 A real server</a></li><li><a href="#lab">7 Access lab</a></li><li><a href="#edge">8 Edge corner</a></li><li><a href="#security">9 Security corner</a></li><li><a href="#meaning">10 Real world</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#code">Notebook</a></li></ol></nav>
+
+<section class="band plane" id="why">
+ <div class="wrap">
+  <h2>1 · From a script to a service</h2>
+
+  <p>So far the system ran in a notebook for one person. A service runs on a machine that several people reach over a network, each allowed to see different things. That needs four parts: an <a href="../../glossary/#web-api">API</a> that takes requests and returns answers, a page to type questions into, a way to know who is asking (authentication), and rules for what each person may do (authorisation). A library counter is the picture: the desk answers requests, the card proves who you are, and the card’s colour decides which shelves you may borrow from.</p>
+  <p>We build it with Python’s standard library only, so it runs on an air-gapped machine with nothing to install. Most teams use a framework such as <a href="https://pypi.org/project/fastapi/">FastAPI</a> (MIT licence) for the same job; the ideas below carry over one for one. The whole service is one function, <code>handle(method, path, headers, body)</code>, which returns a status code and a reply, so every rule can be tested without a network.</p>
+
+ </div>
+</section>
+<section class="band" id="passwords">
+ <div class="wrap">
+  <h2>2 · Storing passwords so a stolen file is not enough</h2>
+
+  <p>Never store a password, and never store a plain hash of one. If the user file is stolen, an attacker tries millions of guesses against it, so each guess must be expensive. <a href="../../glossary/#password-hashing">Password hashing</a> functions are slow on purpose, and the memory-hard ones also need a lot of memory per guess, which makes graphics cards far less useful to an attacker. A random salt per user stops one guess being tried against every account at once. The <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP Password Storage Cheat Sheet</a> recommends Argon2id with 19 MiB, two passes and one lane; if that is not available, scrypt with N = 2<sup>17</sup>, r = 8, p = 1; PBKDF2 with 600,000 rounds only where FIPS approval is required. One hash on this machine:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>function</th><th>one hash</th><th>guesses a second, one core</th></tr></thead><tbody>
+   <tr><td>SHA-256 once (never for passwords)</td><td class="num">0.45 µs</td><td class="num">about 2,222,222</td></tr>
+   <tr><td>PBKDF2-HMAC-SHA256, 600,000 rounds</td><td class="num">172 ms</td><td class="num">about 5.8</td></tr>
+   <tr><td>scrypt, N = 2<sup>17</sup>, r = 8, p = 1 (128 MiB)</td><td class="num">391 ms</td><td class="num">about 2.6</td></tr>
+   <tr><td>Argon2id, 19 MiB, 2 passes, 1 lane (argon2-cffi 25.1.0, MIT)</td><td class="num">23.7 ms</td><td class="num">about 42</td></tr>
+  </tbody></table></div>
+  <p>The worked example: a 4-word passphrase from a 2,000-word list has 2,000<sup>4</sup> = 1.6 × 10<sup>13</sup> choices. At about 2.2 million SHA-256 guesses a second that is under three months on one core; at 2.6 scrypt guesses a second it is about 190,000 years. We use scrypt because it is in Python’s standard library; Argon2id needs a package. Either way a sign-in costs the server real time: 396 ms here, which is also a reason to rate-limit sign-in.</p>
+
+ </div>
+</section>
+<section class="band plane" id="tokens">
+ <div class="wrap">
+  <h2>3 · Sessions: prove who you are on every request</h2>
+
+  <p>Checking a password on every question would cost 396 ms each time. Instead, sign-in returns a <a href="../../glossary/#session-token">session token</a>: the user’s name and an expiry time, signed with HMAC-SHA256 (Lesson 80) using a key only the server holds. Each request sends it in the <code>Authorization: Bearer …</code> header. The server recomputes the signature and compares it in constant time, so timing does not reveal how many characters matched.</p>
+  <div class="stepper" id="tksteps"><h3>Worked example: a signed session token</h3><p>Sign in once, then send a token with every request. Press Play to watch a forged one fail.</p><div class="stp"><svg class="fig2" viewBox="0 0 420 300" role="img" aria-label="Step-through of an HMAC session token"></svg><div><div class="stctl" role="group" aria-label="Step controls"><button data-st="back" aria-label="Previous step">Back</button><button data-st="play" class="pri" aria-label="Play">Play</button><button data-st="next" aria-label="Next step">Next</button><button data-st="reset" aria-label="Start again">Start again</button></div><div class="stcount" aria-live="polite"></div><ol class="stlist"></ol><div class="eq steq"></div></div></div></div>
+  <p>Tested: a good token is accepted; an expired one, one whose body was changed to another user, one with a bad signature and plain garbage are all refused. Sending the token in a header rather than a cookie means another site cannot make the browser send it (no cross-site request forgery), but the page must keep it in memory only, never in a link.</p>
+  <div class="quiz" data-quiz="q1"></div>
+
+ </div>
+</section>
+<section class="band" id="roles">
+ <div class="wrap">
+  <h2>4 · Who may see what: roles and clearance</h2>
+
+  <p>Roles decide actions (Lesson 78’s <a href="../../glossary/#rbac">role-based access control</a>): a reader may ask, an admin may also read the audit page. Clearance decides documents: in this exercise Lessons 31 to 50 are marked restricted, and a reader may only see Lessons 1 to 30. Where you apply the clearance rule matters. A reader asked all 60 questions:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>where the filter is</th><th>restricted chunks cited</th><th>restricted questions answered with their words</th><th>restricted questions refused</th><th>open questions answered with their words</th></tr></thead><tbody>
+   <tr><td>nowhere</td><td class="num">42</td><td class="num">14 of 21</td><td class="num">1</td><td class="num">23 of 39</td></tr><tr><td>drop restricted chunks after the top 5</td><td class="num">0</td><td class="num">0 of 21</td><td class="num">11</td><td class="num">24 of 39</td></tr><tr><td>inside the search: only allowed chunks are ranked</td><td class="num">0</td><td class="num">0 of 21</td><td class="num">10</td><td class="num">24 of 39</td></tr>
+  </tbody></table></div>
+  <p>With no filter the reader saw restricted text 42 times. Both filters stopped every leak and refused most restricted questions with “the sources I can show you do not cover that”. Filtering inside the search keeps all five places for allowed chunks, so it refused one question fewer here; on a collection where most matches are restricted, filtering afterwards can leave nothing. Never leave the filter to the model (“do not mention restricted documents”): a prompt is not a lock. One subtle leak remains: the word-rarity table was built from all 50 lessons, so a word’s rarity hints that restricted text uses it. A strict system keeps one index per clearance level.</p>
+
+ </div>
+</section>
+<section class="band plane" id="limits">
+ <div class="wrap">
+  <h2>5 · Limits, status codes and tests</h2>
+
+  <p>Each refusal has its own <a href="../../glossary/#http-status">status code</a>, so a client knows what to do next: 401 sign in, 403 you may not, 413 send less, 429 slow down. A <a href="../../glossary/#token-bucket">token bucket</a> per user allows 2 asks a second with bursts of 5, which protects the model from one busy user. Every rule has a test, run on <code>handle</code> with no network:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>case</th><th>expected</th><th>got</th></tr></thead><tbody><tr><td>ask without signing in</td><td class="num">401</td><td class="num">401</td></tr><tr><td>wrong password</td><td class="num">401</td><td class="num">401</td></tr><tr><td>unknown user</td><td class="num">401</td><td class="num">401</td></tr><tr><td>forged token</td><td class="num">401</td><td class="num">401</td></tr><tr><td>expired token</td><td class="num">401</td><td class="num">401</td></tr><tr><td>reader asks</td><td class="num">200</td><td class="num">200</td></tr><tr><td>reader opens the audit page</td><td class="num">403</td><td class="num">403</td></tr><tr><td>admin opens the audit page</td><td class="num">200</td><td class="num">200</td></tr><tr><td>body of 5,000 bytes</td><td class="num">413</td><td class="num">413</td></tr><tr><td>broken JSON</td><td class="num">400</td><td class="num">400</td></tr><tr><td>unknown page</td><td class="num">404</td><td class="num">404</td></tr><tr><td>20 asks in one second (bucket of 5, 2 a second)</td><td class="num">5 × 200, 15 × 429</td><td class="num">5 × 200, 15 × 429</td></tr></tbody></table></div>
+  <p>All 12 passed. Unknown users cost the same scrypt work as known ones, so sign-in time does not reveal which names exist. The page shows answers with <code>textContent</code>, never <code>innerHTML</code>, so a passage containing <code>&lt;script&gt;</code> is displayed as text and never run: the answer text comes from documents, and documents can be written by anyone.</p>
+  <div class="quiz" data-quiz="q2"></div>
+
+ </div>
+</section>
+<section class="band" id="serve">
+ <div class="wrap">
+  <h2>6 · A real server and its latency</h2>
+
+  <p>The same <code>handle</code> wrapped in Python’s <code>ThreadingHTTPServer</code>, on this machine’s own network address (127.0.0.1), with 300 questions from one client and 400 from eight at once:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>request</th><th>p50</th><th>p95</th></tr></thead><tbody>
+   <tr><td>sign in (scrypt)</td><td class="num">396 ms (median)</td><td class="num">–</td></tr>
+   <tr><td>ask, 1 client</td><td class="num">2.34 ms</td><td class="num">2.93 ms</td></tr>
+   <tr><td>ask, 8 clients at once</td><td class="num">13.57 ms</td><td class="num">19.5 ms</td></tr>
+  </tbody></table></div>
+  <p>Eight clients together got 316 answers a second; each waited longer because Python runs one thread’s code at a time. With a real model the answer step takes seconds, not milliseconds, so the queue and the rate limit matter more than the server code. Serving on 127.0.0.1 keeps it on the machine; to serve a network, put it behind HTTPS (a reverse proxy such as nginx with a certificate from your own authority on an air-gapped site).</p>
+
+ </div>
+</section>
+<section class="band plane" id="lab">
+ <div class="wrap">
+  <h2>7 · Try it: send requests</h2>
+
+  <p>The service’s rules, run in your browser. Choose who sends the request, what token they send and what they ask for, and see the status code the service returns.</p>
+  <div class="ctl"><label for="au">User</label><select id="au"><option value="reader">reader (clearance 0)</option><option value="analyst">analyst (clearance 1)</option><option value="admin">admin</option></select>
+   <label for="at">Token</label><select id="at"><option value="good">valid</option><option value="none">none</option><option value="expired">expired</option><option value="forged">body changed</option></select>
+   <label for="ap">Request</label><select id="ap"><option value="ask">ask</option><option value="audit">audit page</option><option value="big">ask, 5,000 bytes</option></select>
+   <button id="ago" class="pri">Send</button><button id="aburst">Send 20 at once</button></div>
+  <div class="res" id="ares" aria-live="polite"></div>
+  <ol class="try">
+   <li>Which request gets 403, and for whom?</li>
+   <li>Send 20 at once, then one more straight after. When does the bucket let you in again?</li>
+   <li>Which is checked first, the body size or the token? Why does the order matter?</li>
+  </ol>
+
+ </div>
+</section>
+<section class="band" id="edge">
+ <div class="wrap">
+  <h2>8 · Edge corner: a service on a small board</h2>
+
+  <ul>
+   <li><b>Measured here (Intel Xeon 2.10 GHz, 4 cores).</b> The service code added about 2.34 ms an ask; sign-in cost 396 ms and 128 MiB, nearly all of it scrypt.</li>
+   <li><b>Memory-hard hashing competes with the model.</b> On a board with 4 or 8 GB shared with a model, 128 MiB per sign-in matters if many sign in at once. Argon2id at 19 MiB took 23.7 ms here; limit concurrent sign-ins either way.</li>
+   <li><b>No framework needed.</b> The standard library server has nothing to install or patch, which suits an air-gapped board; a framework adds convenience and a dependency list to keep signed (Lesson 76).</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band plane" id="security">
+ <div class="wrap">
+  <h2>9 · Security corner: the usual web mistakes</h2>
+
+  <ul>
+   <li><b>Filter before ranking, never in the prompt.</b> A model told not to reveal something can be talked into it (OWASP LLM02 sensitive information disclosure); a search that never returns the chunk cannot leak it.</li>
+   <li><b>Keep the key out of the code.</b> The token key is created at start or read from a protected file, never written in the source or the logs; changing it signs everyone out, which is the way to revoke all sessions.</li>
+   <li><b>Escape everything from documents.</b> Show answers as text. Log the user, the question and the citations (Lesson 80), not passwords or tokens.</li>
+  </ul>
+
+ </div>
+</section>
+<section class="band" id="meaning">
+ <div class="wrap">
+  <h2>10 · Where this is used</h2>
+
+  <ul>
+   <li><b>Company assistants</b> answer only from documents the asking employee may already open.</li>
+   <li><b>Field terminals</b> on a closed network serve manuals to technicians with a sign-in and a role.</li>
+   <li><b>Any public API</b> returns 401, 403, 413 and 429 for the same reasons as here.</li>
+  </ul>
+  <p>The pattern to remember: prove who is asking on every request, decide what they may see before searching, and limit how much they can ask.</p>
+
+ </div>
+</section>
+<section class="band plane" id="quiz">
+ <div class="wrap">
+  <h2>Lesson quiz</h2>
+  <p>Eight questions across the whole lesson. Pick an answer: a right one says why it is right, a wrong one shows where the thinking slipped. Your score stays in this browser only.</p>
+  <div class="quiz" data-quiz="final"></div>
+ </div>
+</section>
+<section class="band" id="code">
+ <div class="wrap">
+  <h2>Code it in the notebook</h2>
+  <p>Now build the service: hash passwords, sign session tokens, filter by clearance, test every status code, and serve it for real.</p>
+  <p class="nbacts"><a class="am-btn pri" href="../../lab/notebooks/index.html?path=lesson-85-backend-ui-auth.ipynb">Run it in your browser</a><a class="am-btn" href="https://colab.research.google.com/github/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-85-backend-ui-auth.ipynb">Open in Colab</a></p>
+  <p class="small">Everything but the last cell runs in the browser version, with smaller password settings there; the real server cell needs Colab or your own computer. The file is <a href="https://github.com/jamshaidtahiri/ai-mastery/blob/main/notebooks/lesson-85-backend-ui-auth.ipynb"><code>lesson-85-backend-ui-auth.ipynb</code></a>.</p>
+<details class="gf"><summary><span class="gf-k">Optional</span><h3>Run it on your own computer, or fully offline</h3></summary><p>On your own machine, connected:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c1">Copy</button></div><pre><code id="c1">pip install jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-85-backend-ui-auth.ipynb</code></pre><p>On an air-gapped machine, download the packages once where you have internet, carry the folder across, and install with no network:</p><div class="copyrow"><span class="small">Connected machine</span><button data-c="c2">Copy</button></div><pre><code id="c2">pip download jupyterlab numpy matplotlib ipywidgets -d wheels</code></pre><div class="copyrow"><span class="small">Offline machine (same OS and Python version)</span><button data-c="c3">Copy</button></div><pre><code id="c3">pip install --no-index --find-links wheels jupyterlab numpy matplotlib ipywidgets
+jupyter lab lesson-85-backend-ui-auth.ipynb</code></pre></details>
+ </div>
+</section>
+<section class="band lnext" id="next">
+ <div class="wrap">
+  <h2>What next</h2>
+  <p>The service answers, but when an answer is slow or wrong you cannot see why. Lesson 86 adds traces, with the standard OpenTelemetry names for agent steps, kept on the machine. See where this lesson leads on the <a href="../../concept-map/#backend">concept map</a>.</p>
+  <p class="small"><b>Read beside this lesson:</b> Chip Huyen, <i>Designing Machine Learning Systems</i> (O’Reilly, 2022), chapter 7 (model deployment and serving) and chapter 10 (infrastructure); then the <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP Password Storage Cheat Sheet</a>.</p>
+  <p class="small" id="keyterms"><b>Words from this lesson:</b> <a href="../../glossary/#web-api">API</a> · <a href="../../glossary/#password-hashing">password hashing</a> · <a href="../../glossary/#session-token">session token</a> · <a href="../../glossary/#http-status">status codes</a></p>
+  <div class="am-pager">
+   <a href="cheatsheet/"><small>Revise</small><b>Lesson 85 cheat sheet</b><span>Everything on one printable page.</span></a>
+   <a href="../84-rag-evaluation/"><small>Before this</small><b>Lesson 84 · Evaluating the whole system</b><span>A scorecard and checked judges.</span></a>
+   <div aria-disabled="true"><small>Coming next</small><b>Lesson 86 · Observability without a cloud</b><span>See inside every request with traces you keep on the machine.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="am-foot"><div class="am-wrap"><span>From the dot product to Agentic AI · Stage 13, Lesson 85</span><nav aria-label="Footer"><a href="../../">Home</a><a href="../../concept-map/">Concept map</a><a href="../../glossary/">Glossary</a><a href="../../sources/">Sources</a><a href="../../lab/notebooks/index.html?path=lesson-85-backend-ui-auth.ipynb">Notebook lab</a><a href="https://github.com/jamshaidtahiri/ai-mastery">GitHub</a></nav></div></footer>
+<script src="../../assets/lesson.js?v=29"></script>
+<script>
+AM.quiz({"q1": [["Why is a plain SHA-256 of a password not enough?", ["Because SHA-256 can be turned back into the password with a little algebra", "A stolen file can be guessed at millions a second", "Because SHA-256 outputs are far too long to store for every user", "Because SHA-256 only works on numbers and never on text"], 1, "About 2.2 million guesses a second on one core here.", ["It cannot be reversed; it can be guessed fast.", null, "32 bytes.", "It hashes bytes."]], ["What stops a user changing their token to say another name?", ["The signature no longer matches", "The name inside the token is kept in a secret code nobody can read", "The token expires after fifteen minutes anyway, so it cannot matter", "The page hides the token from the user at all times"], 0, "Only the server has the key, and the forged token was refused.", [null, "The body is only base64, readable by anyone.", "Expiry does not stop forging.", "It can be read anyway."]]], "q2": [["Where must the clearance filter go?", ["In the prompt, telling the model not to mention restricted text", "In the page, hiding restricted sentences from the reader", "In the search, before any answer is written", "In the log, marking which answers were restricted ones"], 2, "A search that never returns a chunk cannot leak it.", ["A prompt is not a lock.", "The text already reached the browser.", null, "Too late."]], ["What does status 429 tell a client?", ["It must sign in again before it can ask anything else", "It has no right to open this page at all, whoever it is", "The server has crashed and someone needs to restart it", "Too many requests: slow down"], 3, "Bucket of 5, 2 a second: 5 × 200 then 15 × 429.", ["That is 401.", "That is 403.", "That would be a 500.", null]]], "final": [["Which password function does OWASP recommend first?", ["SHA-256 with a random salt for each user", "Argon2id, 19 MiB, 2 passes, 1 lane", "MD5 run many thousands of times in a row", "PBKDF2 with 1,000 rounds"], 1, "Then scrypt N = 2^17, r = 8, p = 1; PBKDF2 600,000 only where FIPS is required.", ["Far too fast.", null, "Broken and fast.", "Far too few rounds."]], ["About how long would 1.6 × 10^13 passphrases take at 2.6 scrypt guesses a second?", ["About 190,000 years", "About three months of guessing", "A few hours on one ordinary core", "About 190 years of guessing"], 0, "1.6 × 10^13 ÷ 2.6 ≈ 6 × 10^12 s.", [null, "That is SHA-256’s speed.", "Far more.", "A thousand times more."]], ["Why do unknown users get the same scrypt work at sign-in?", ["Because scrypt cannot be skipped once it starts", "Because the database needs a stored hash for every possible name", "So that the server stays warm and fast for the requests that follow", "So sign-in time does not reveal which names exist"], 3, "Timing would otherwise tell an attacker which user names are real.", ["It can be skipped; we choose not to.", "It does not.", "Not the reason.", null]], ["Why send the token in a header rather than a cookie?", ["Headers are encrypted on the way and cookies never are", "Cookies expire far too quickly to hold a whole session", "Another site cannot make the browser add it", "Headers are much shorter than cookies and so faster"], 2, "No cross-site request forgery; keep it in memory, never in a link.", ["Both travel the same way; HTTPS encrypts both.", "Not the reason.", null, "Not the reason."]], ["With no clearance filter, how often did a reader see restricted text?", ["Never, because the model refused to show it", "21 times, once for each question", "Only once, in one answer", "42 citations"], 3, "Both filters brought it to 0.", ["There is no model refusing here.", "21 is the number of restricted questions.", "Far more.", null]], ["What subtle leak remains with one shared index?", ["The page shows restricted text in a faint grey", "The token key is stored inside the index itself", "The word-rarity table was built from every lesson", "Nothing at all remains once the filter is on"], 2, "A strict system keeps one index per clearance level.", ["Nothing is shown.", "The key is separate.", null, "One remains."]], ["Why show answers with textContent?", ["A script inside a passage is shown, never run", "It is faster to draw on the screen", "It keeps the page layout and colours neat and tidy", "It compresses the answer text before showing it"], 0, "Documents can be written by anyone.", [null, "Speed is not the point.", "Layout is not the point.", "No compression."]], ["Eight clients at once got p50 13.57 ms against 2.34 ms for one. Why?", ["The network between the clients and the server was slow", "Python runs one thread’s code at a time", "The model was loaded eight separate times into memory", "The token checks failed and had to be tried again"], 1, "They queued; 316 answers a second in total.", ["It was all on one machine.", null, "There is no model.", "All returned 200."]]]});
+AM.review(document.getElementById("am-review"));
+</script>
+<script>
+{
+
+const TK=[['Sign in','POST /login amna + password → scrypt check, 396 ms','ok'],['Token','body = {u: amna, exp: now + 900}; sig = HMAC(key, body)','ok'],
+ ['Ask','Authorization: Bearer body.sig → recompute HMAC, compare: match, not expired → 200','ok'],
+ ['Forge','change body to {u: sara} and keep the old sig','bad'],['Check','HMAC(key, new body) ≠ old sig → 401 sign in first','chk'],
+ ['Expire','after 15 minutes exp < now → 401; sign in again','chk']];
+function drawT(st){let h='';TK.slice(0,Math.max(0,st)).forEach((r,i)=>{const c=r[2]==='ok'?'var(--ok)':r[2]==='bad'?'var(--hot)':'var(--acc)';const y=12+i*47;
+ h+=`<rect x="14" y="${y}" width="392" height="40" rx="8" style="fill:color-mix(in srgb,${c} 18%,transparent);stroke:${c}"/><text x="26" y="${y+25}" style="font:12.5px var(--f-body);fill:var(--ink)">${r[0]}: ${r[1].slice(0,56)}</text>`});return h}
+AM.stepper('tksteps',{steps:TK.map(x=>[x[0],x[1],'']),draw:drawT});
+
+}
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const ROLE={reader:{cl:0,audit:false},analyst:{cl:1,audit:false},admin:{cl:1,audit:true}};
+const B={};function take(u,now){const b=B[u]||(B[u]={left:5,t:now});b.left=Math.min(5,b.left+(now-b.t)/1000*2);b.t=now;if(b.left>=1){b.left-=1;return true}return false}
+function send(){const u=$('au').value,t=$('at').value,p=$('ap').value,now=performance.now();
+ if(p==='big')return[413,'request too large (checked before anything else, so a huge body costs nothing)'];
+ if(t!=='good')return[401,t==='none'?'sign in first':t==='expired'?'sign in first (token expired)':'sign in first (signature does not match)'];
+ if(!take(u,now))return[429,'too many requests, slow down'];
+ if(p==='audit')return ROLE[u].audit?[200,'audit entries shown']:[403,'not allowed'];
+ return[200,'answer from Lessons 1 to '+(ROLE[u].cl?'50':'30')+' only']}
+function show(rs){$('ares').innerHTML=rs.map(r=>`<div><span>${r[1]}</span><b class="num">${r[0]}</b></div>`).join('')}
+$('ago').onclick=()=>show([send()]);
+$('aburst').onclick=()=>{const rs=[];for(let i=0;i<20;i++)rs.push(send());const c={};rs.forEach(r=>c[r[0]]=(c[r[0]]||0)+1);show(Object.entries(c).map(([k,v])=>[k,v+' of 20 requests']))};
+show([[ '–','choose and press Send']]);
+
+}
+</script>
+</body>
+</html>
