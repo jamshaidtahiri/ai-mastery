@@ -88,4 +88,26 @@ except (TypeError, AttributeError):
     with open(path, "a") as f:
         f.write(nonce + "\\n")
     return False'''),
+(10, "find the open doors",
+ "Write `exposed(entries)`: given a list of `(address, port)` pairs, as a listing of listening sockets shows them, return the sorted list of ports that accept connections from any address. `0.0.0.0`, `::` and `*` mean any address; `127.0.0.1`, `::1` and `localhost` mean this machine only. A port listed twice counts once.",
+'''def exposed(entries):
+    ANYWHERE = {"0.0.0.0", "::", "*"}
+    ...
+
+print(exposed([("127.0.0.1", 8765), ("0.0.0.0", 8080), ("::", 8080), ("::1", 5432), ("*", 22)]))''',
+'''try:
+    got = exposed([("127.0.0.1", 8765), ("0.0.0.0", 8080), ("::", 8080), ("::1", 5432), ("*", 22), ("192.168.1.20", 9000), ("localhost", 11434)])
+    if got == [22, 8080]:
+        print("Right: 22 and 8080 answer from anywhere; the rest answer only on this machine or on one named address. Port 9000 listens on one network address, so that network can still reach it: it is not on this list, but ask why it is open.", "Run the same check on every machine you ship, and after every install.")
+    elif isinstance(got, list) and 8765 in got:
+        print("Not yet: 127.0.0.1 is this machine only. Keep a port only if its address is in ANYWHERE.")
+    elif isinstance(got, list) and got.count(8080) > 1:
+        print("Not yet: 8080 is listed twice. Collect the ports in a set, then sort it.")
+    else:
+        print(f"Not yet: got {got!r}. Keep the ports whose address is in ANYWHERE, in a set, then sort them.")
+except (TypeError, ValueError):
+    print("Not yet: return a sorted list of port numbers.")''',
+'''def exposed(entries):
+    ANYWHERE = {"0.0.0.0", "::", "*"}
+    return sorted({port for addr, port in entries if addr in ANYWHERE})'''),
 ]

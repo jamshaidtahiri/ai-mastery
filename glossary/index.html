@@ -416,6 +416,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/02-matrices/#layer">Lesson 2 · 4 A layer</a></p>
  <div class="rel"><a class="chip" href="#weight">Weight</a> <a class="chip" href="#layer">Layer</a></div>
 </article>
+<article class="term" id="bind-address" data-text="bind address listen address, 0.0.0.0, 127.0.0.1 the network address a server listens on. 127.0.0.1 accepts connections only from the same machine; 0.0.0.0 (or :: for ipv6) accepts them on every address the machine has, including from the rest of the network. our server bound to 127.0.0.1 could not be reached from the machine&#x27;s network address; bound to 0.0.0.0, it could.">
+ <h2><a href="#bind-address">Bind address</a></h2>
+ <p class="also">Also called: listen address, 0.0.0.0, 127.0.0.1</p>
+ <p>The network address a server listens on. 127.0.0.1 accepts connections only from the same machine; 0.0.0.0 (or :: for IPv6) accepts them on every address the machine has, including from the rest of the network.</p>
+ <p class="phys"><b>What it means in the real world:</b> Our server bound to 127.0.0.1 could not be reached from the machine's network address; bound to 0.0.0.0, it could.</p>
+ <p class="meta">First seen in <a href="../lessons/70-agent-protocols/#http">Lesson 70 · 6 MCP over HTTP</a></p>
+ <div class="rel"><a class="chip" href="#dns-rebinding">DNS rebinding</a> <a class="chip" href="#mcp">MCP (Model Context Protocol)</a></div>
+</article>
 <article class="term" id="bit" data-text="bit binary digit, shannon the unit of information with log₂: the surprise of one fair yes/no outcome. one well-chosen yes/no question; one 0 or 1 in a message.">
  <h2><a href="#bit">Bit</a></h2>
  <p class="also">Also called: binary digit, shannon</p>
@@ -976,6 +984,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="meta">First seen in <a href="../lessons/37-vision-language-ocr/#fails">Lesson 37 · 5 Where it fails</a></p>
  <div class="rel"><a class="chip" href="#hallucination">Hallucination</a></div>
 </article>
+<article class="term" id="dns-rebinding" data-text="dns rebinding rebinding attack a trick in which a web page makes the visitor&#x27;s browser send requests to a server on the visitor&#x27;s own machine or network, by changing what the page&#x27;s own name points to. servers defend by checking the host and origin headers and asking for a login. 200 requests carrying another host name were all refused with 403 before any tool ran.">
+ <h2><a href="#dns-rebinding">DNS rebinding</a></h2>
+ <p class="also">Also called: rebinding attack</p>
+ <p>A trick in which a web page makes the visitor's browser send requests to a server on the visitor's own machine or network, by changing what the page's own name points to. Servers defend by checking the Host and Origin headers and asking for a login.</p>
+ <p class="phys"><b>What it means in the real world:</b> 200 requests carrying another Host name were all refused with 403 before any tool ran.</p>
+ <p class="meta">First seen in <a href="../lessons/70-agent-protocols/#http">Lesson 70 · 6 MCP over HTTP</a></p>
+ <div class="rel"><a class="chip" href="#bind-address">Bind address</a> <a class="chip" href="#mcp">MCP (Model Context Protocol)</a></div>
+</article>
 <article class="term" id="domain-randomisation" data-text="domain randomisation dynamics randomisation training in simulation with the uncertain parts of the world (mass, delays, friction, lighting, noise) changed at random every episode, so that the learned policy works across all of them. training on drones of 0.9 to 1.5 kg with varied motors cut the error on a test drone from 0.43 to 0.06 m.">
  <h2><a href="#domain-randomisation">Domain randomisation</a></h2>
  <p class="also">Also called: dynamics randomisation</p>
@@ -1319,6 +1335,14 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p class="phys"><b>What it means in the real world:</b> The places a drone planner has found a route to but has not yet looked beyond.</p>
  <p class="meta">First seen in <a href="../lessons/14-state-space-search/#frontier">Lesson 14 · 2 The frontier</a></p>
  <div class="rel"><a class="chip" href="#state-space">State space</a> <a class="chip" href="#uniform-cost-search">Uniform-cost search</a></div>
+</article>
+<article class="term" id="full-duplex" data-text="full duplex half duplex, barge-in, full-duplex omni model both sides can talk and hear at the same time, as on a phone call; half duplex takes turns, as on a walkie-talkie. a full-duplex voice model listens in every short chunk of time, even while it speaks, so it can be interrupted. with 1.0 s chunks a full-duplex model reacts 0.5 s after you stop on average; our turn-taking loop talked over an interruption for about 1 s on average.">
+ <h2><a href="#full-duplex">Full duplex</a></h2>
+ <p class="also">Also called: half duplex, barge-in, full-duplex omni model</p>
+ <p>Both sides can talk and hear at the same time, as on a phone call; half duplex takes turns, as on a walkie-talkie. A full-duplex voice model listens in every short chunk of time, even while it speaks, so it can be interrupted.</p>
+ <p class="phys"><b>What it means in the real world:</b> With 1.0 s chunks a full-duplex model reacts 0.5 s after you stop on average; our turn-taking loop talked over an interruption for about 1 s on average.</p>
+ <p class="meta">First seen in <a href="../lessons/30-text-to-speech/#duplex">Lesson 30 · 6 Full duplex</a></p>
+ <div class="rel"><a class="chip" href="#voice-activity-detection">Voice activity detection</a> <a class="chip" href="#mixture-of-experts">Mixture of experts</a></div>
 </article>
 <article class="term" id="gate" data-text="gate gating a sigmoid layer whose outputs, between 0 and 1, multiply another signal: 0 blocks it, 1 lets it through. lstms and grus use gates to decide what to keep, write and show. a forget gate of 0.881 keeps 88% of the cell memory for the next step.">
  <h2><a href="#gate">Gate</a></h2>
@@ -3654,7 +3678,7 @@ h1{background:var(--grad-text);-webkit-background-clip:text;background-clip:text
  <p>Deciding, frame by frame, whether someone is speaking, and when they have finished. A hold time keeps short pauses from ending a turn, at the cost of waiting.</p>
  <p class="phys"><b>What it means in the real world:</b> With a 500 ms hold, two words separated by a 300 ms pause became one utterance, decided 490 ms after the end.</p>
  <p class="meta">First seen in <a href="../lessons/30-text-to-speech/#loop">Lesson 30 · 5 The voice loop</a></p>
- <div class="rel"><a class="chip" href="#keyword-spotting">Keyword spotting</a></div>
+ <div class="rel"><a class="chip" href="#keyword-spotting">Keyword spotting</a> <a class="chip" href="#full-duplex">Full duplex</a></div>
 </article>
 <article class="term" id="weight" data-text="weight parameter, coefficient a number in a layer&#x27;s matrix that says how much one input counts toward one output. a network learns its weights from examples. how strongly a reading pushes a warning score up or down; a zero weight means that reading is ignored for that score.">
  <h2><a href="#weight">Weight</a></h2>

@@ -12,6 +12,7 @@ from lessonkit import stepper_html, quizbox
 
 HERE = os.path.dirname(__file__)
 CORE = open(os.path.join(HERE, "l30_core.py")).read()
+DUREF = open(os.path.join(HERE, "l30_duplex_ref.py")).read()
 G = "../../glossary/#"
 S = []
 S.append(dict(id="pipeline", toc="From text to sound", h2="From text to sound, in four steps", body=f'''
@@ -78,6 +79,35 @@ S.append(dict(id="loop", toc="The voice loop", h2="The voice loop: listen, decid
   <p>The lesson of the timeline: the computing takes a few milliseconds, and the waiting takes hundreds. Every voice system trades cutting people off mid-sentence against making them wait.</p>
   {quizbox("q3")}'''))
 
+MC_REPO = "https://github.com/OpenBMB/MiniCPM-o"
+MC_DOC = "https://openbmb.cn/docs/en/models/minicpm-o/minicpm-o-5.5"
+MC_PAPER = "https://arxiv.org/abs/2604.27393"
+DU = __import__("json").load(open(os.path.join(HERE, "l30_duplex.json")))
+def drow(c):
+    v = DU["chunks"][c]; return f'<tr><td>{c} s</td><td class="num">{v["decisions_per_s"]:g}</td><td class="num">{v["react_mean_ms"]:,} ms (at most {v["react_max_ms"]:,})</td><td class="num">{v["talkover_mean_ms"]:,} ms</td></tr>'
+S.append(dict(id="duplex", toc="Full duplex", h2="Another way to build the loop: listen while speaking", body=f'''
+  <p>Our loop takes turns, like a walkie-talkie: it listens, waits out the hold time, then speaks, and while it speaks it does not listen. That is <a href="{G}full-duplex">half duplex</a>. Say “stop” in the middle of its reply and it talks on to the end. A phone call is <b>full duplex</b>: both sides can talk and hear at once, so you can cut in, and the other person can say “mm-hm” while you talk.</p>
+  <p>A newer kind of open model does the whole loop itself. One model takes sound, and often video, in all the time, and gives text and speech out, on one shared timeline cut into short chunks. The MiniCPM-o 4.5 report (<a href="{MC_PAPER}">Cui and others, 2026</a>) explains how its model decides. In each chunk it first predicts one control token, <b>listen</b> or <b>speak</b>, and only then the content; a silent chunk holds just the listen token. The team tried chunks of 1.0, 0.2 and 0.1 s and write that 1.0 s “provides the best balance”. Because the model decides in every chunk, from what it hears and understands, it leans less on a separate voice detector with a fixed hold time.</p>
+  <h3>Worked example: what the chunk length costs</h3>
+  <ul class="work">
+   <li>The model can start, stop or change course only at a chunk boundary. If you stop talking at a random moment inside a 1.0 s chunk, it can react 0 to 1.0 s later: 0.5 s on average, because on average you stop halfway through.</li>
+   <li>With 0.2 s chunks, it reacts 0 to 0.2 s later, 0.1 s on average, but it must make 5 decisions a second instead of 1, each a step of a large model.</li>
+   <li>If you cut in while it is talking, it hears you in the next chunk. With a 2 s reply, our turn-taking loop talks over you for the rest of the reply, about 1 s on average; a model with 1.0 s chunks, for about 0.5 s.</li>
+  </ul>
+  <p>The notebook checks these sums by simulation: {DU["trials"]:,} random stop times and {DU["trials"]:,} random interruptions of a {DU["reply_s"]:g} s reply (worked out, not timed on a device).</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>chunk</th><th>decisions a second</th><th>reacts after you stop</th><th>talks over you, on average</th></tr></thead><tbody>
+   <tr><td>our loop, hold 200 ms</td><td class="num">—</td><td class="num">190 ms</td><td class="num">{DU["half_talkover_mean_ms"]:,} ms</td></tr>
+   {"".join(drow(c) for c in DU["chunks"])}
+  </tbody></table></div>
+  <h3>An example: MiniCPM-o 5.5</h3>
+  <p>OpenBMB, from Tsinghua University’s NLP lab and the company ModelBest, released MiniCPM-o 5.5 as open weights on 29 December 2026; its page says the code and weights are under <b>Apache-2.0</b> (<a href="{MC_REPO}">the model’s code page</a>). It is a <a href="{G}mixture-of-experts">mixture of experts</a> with 35 billion parameters in all, of which about 3 billion work on each token, written “35B-A3B”. It takes text, images, audio and video in, and gives text and speech out. The rest of this paragraph is the maker’s own claim, not checked by us (<a href="{MC_DOC}">its guide</a>): it keeps watching and talking while a tool it called is still running; it runs in real time on an M4 iPad; and their scheduling of experts cuts its memory on a device from 42.4 to 7.58 GiB. They list llama.cpp, vLLM and SGLang among the programs that run it, with GGUF files among its formats. We could not open its Hugging Face model card from the course machine, so read the card and its licence yourself before you use it.</p>
+  <h3>Which loop to build</h3>
+  <ul>
+   <li><b>Taking turns</b>, as in this lesson: a few milliseconds of computing on any small board, easy to test, and it speaks only when its rules say so. It cannot be cut in on unless you add that.</li>
+   <li><b>One full-duplex model:</b> natural to talk to, can be interrupted, and judges the end of a turn from meaning, not from silence. It needs gigabytes of memory and a fast chip, and because it decides for itself when to speak, test it with real people before you trust it.</li>
+   <li><b>In between:</b> keep the turn-taking loop and let the voice detector keep listening while it speaks, so “stop” can cut the reply short. The speaker then needs echo cancelling, or the loop hears its own voice and interrupts itself.</li>
+  </ul>
+  {quizbox("q4")}'''))
 S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the loop’s time budget", body='''
   <div class="note edge">
   <p><b>Measured</b> with NumPy on the course machine (cloud virtual machine, Intel Xeon 2.10 GHz, 4 cores), four separate runs, for each second of audio; the machine is shared, so times spread:</p>
@@ -90,6 +120,7 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: the loop’s time b
   </tbody></table></div>
   <p>Everything here runs far faster than speech, so a small board can keep up, but notice where the time goes: the voice detector’s hold time, 200 to 500 ms, outweighs all the computing.</p>
   <p>A good loop starts speaking as soon as the first part of the reply is ready instead of waiting for the whole sentence, and some can be interrupted. Real neural recognisers and voices cost much more than these hand-built pieces; measure the ones you choose, on your board, with the same kind of table.</p>
+  <p>A full-duplex model of section 6 has another budget: no hold time, but a step of a large model in every chunk. For MiniCPM-o 5.5 the maker’s own figure is 7.58 GiB of memory on a device after their optimisations; we have not measured it.</p>
   </div>'''))
 
 S.append(dict(id="meaning", toc="Real world", h2="Where offline voices speak", body='''
@@ -105,8 +136,8 @@ S.append(dict(id="prosody", toc="Prosody", num=False, fold=True, h2="Prosody: wh
 
 ROUTE = [("The idea", "Sections 1–2 · the four steps of TTS, and how a voice works", ["pipeline", "source"]),
          ("Hear it", "Sections 3–4 · the vowel lab, and rebuilding a wave from its picture", ["lab", "vocoder"]),
-         ("Close the loop", "Sections 5–6 · voice detection, the loop’s timeline, the edge corner", ["loop", "edge"]),
-         ("Use it and prove it", "Section 7, the quiz, then the notebook", ["meaning", "quiz", "code"])]
+         ("Close the loop", "Sections 5–7 · voice detection, the loop’s timeline, listening while speaking, the edge corner", ["loop", "duplex", "edge"]),
+         ("Use it and prove it", "Section 8, the quiz, then the notebook", ["meaning", "quiz", "code"])]
 
 QUIZ = {
  "q1": [
@@ -127,6 +158,12 @@ QUIZ = {
   ["In the measured loop, what took the most time between the end of speech and the reply?", ["Running speech recognition", "The detector’s hold time", "Normalising the reply text", "The voice detector’s maths"], 1, "Waiting out the voice detector’s hold time: hundreds of milliseconds of waiting against a few of computing.",
    ["About 1 ms.", None, "Microseconds.", "0.03 ms per second of audio."]],
  ],
+ "q4": [
+  ["Our loop is speaking a 2 s reply and you say “stop”. What happens?", ["It stops at the next 10 ms frame", "It talks on to the end of its reply", "It stops at the next chunk boundary", "It lowers its voice and keeps going"], 1, "Half duplex: it does not listen while it speaks.",
+   ["It is not listening then.", None, "That is a full-duplex model.", "It has no rule for that."]],
+  ["A full-duplex model uses 1.0 s chunks. You stop talking at a random moment. How long until it can react, on average?", ["About 10 ms", "About 0.5 s", "About 2 s", "About 1.5 s"], 1, "Half a chunk, on average.",
+   ["That is one voice-detector frame.", None, "More than a whole chunk.", "More than a whole chunk."]],
+ ],
  "final": [
   ["What are the four steps of text-to-speech, in order?", ["Vocoder, phonemes, text, spectrogram", "Text, phonemes, spectrogram, vocoder", "Phonemes, text, wave, spectrogram", "Spectrogram, vocoder, text, phonemes"], 1, "Normalise the text, turn it into phonemes, an acoustic model makes a spectrogram, a vocoder makes the wave: text in, wave out.",
    ["That is backwards.", None, "The wave comes last.", "Text comes first."]],
@@ -134,8 +171,8 @@ QUIZ = {
    ["Length is not the issue.", None, "It stays in English.", "A phoneme step cannot read digits."]],
   ["What is a phoneme?", ["A letter of the alphabet", "A sound unit of a language", "A whole word, as it is spoken", "A formant of the speaker’s voice"], 1, "Such as the T and ER in “turn”: spelling and sound differ, “turn” has four letters and three phonemes.",
    ["Letters are spelling.", None, "Words contain several.", "Formants are resonances."]],
-  ["In the source-filter model, what does the source provide?", ["The shape of the vowel", "The vocal folds’ buzz", "The words to be said", "The formants of the mouth"], 1, "A buzz from the vocal folds, rich in harmonics, which sets the pitch; the filter then shapes it.",
-   ["That is the filter.", None, "Words need many sounds.", "Those are the filter’s resonances."]],
+  ["Why can a full-duplex model be interrupted when our loop cannot?", ["It talks more quietly than our loop", "It listens in every chunk, even while it speaks", "It uses a longer hold time", "It has no vocoder"], 1, "Half duplex takes turns; full duplex hears all the time.",
+   ["Loudness is not it.", None, "It needs no fixed hold time.", "It still makes sound."]],
   ["What does Griffin-Lim do?", ["Removes background noise", "Rebuilds the missing phase", "Detects when someone speaks", "Normalises the input text"], 1, "It rebuilds the missing phase by repeatedly converting between wave and spectrogram: a classic vocoder.",
    ["It does not denoise.", None, "That is voice detection.", "That is step 1."]],
   ["What does a hold time of 500 ms cost, compared with 200 ms?", ["Nothing at all, it is free", "About 300 ms more wait", "Lower recognition accuracy", "Twice as much memory"], 1, "Decided 490 ms after the end instead of 190 ms, in return for not splitting a sentence at a short pause.",
@@ -196,16 +233,16 @@ function play(){const {F,f0}=cur();ctx=ctx||new (window.AudioContext||window.web
 LESSON = dict(
     num=30, slug="30-text-to-speech", stage=5, stage_name="Vision, sequences and speech", concept="tts",
     title="Text-to-speech and an offline voice loop", short="Text-to-speech and a voice loop",
-    lede="Make a machine talk back, with no network. You will follow text through normalisation and phonemes, build vowels from a buzz and a filter and hear them, rebuild a wave from its spectrogram, detect when someone has finished speaking, and time a whole listen-decide-speak loop to see where the delay really comes from.",
-    minutes=50, needs="needs Lesson 29",
+    lede="Make a machine talk back, with no network. You will follow text through normalisation and phonemes, build vowels from a buzz and a filter and hear them, rebuild a wave from its spectrogram, detect when someone has finished speaking, time a whole listen-decide-speak loop to see where the delay really comes from, and meet open models that listen while they speak.",
+    minutes=58, needs="needs Lesson 29",
     sections=S, route=ROUTE, quiz=QUIZ, js=[LOOPJS, LAB],
     notebook="lesson-30-text-to-speech.ipynb",
     nb_intro="Now type it yourself, in plain NumPy. The notebook normalises a sentence and looks up its phonemes, synthesises and plays the three vowels, rebuilds a wave with Griffin-Lim and measures its error, runs a voice detector with three hold times, and times every piece of the loop on your machine.",
-    keyterms=[("text-to-speech", "text-to-speech"), ("phoneme", "phoneme"), ("formant", "formant"), ("vocoder", "vocoder"), ("voice-activity-detection", "voice activity detection")],
+    keyterms=[("text-to-speech", "text-to-speech"), ("phoneme", "phoneme"), ("formant", "formant"), ("vocoder", "vocoder"), ("voice-activity-detection", "voice activity detection"), ("full-duplex", "full duplex")],
     prev=("Lesson 29 · Speech recognition offline", "From sound to words.", "../29-speech-recognition/"),
     next=("Lesson 31 · The transformer block", "Stage 6 begins.", "../31-transformer/"),
     next_text="This finishes Stage 5. Next, Stage 6 opens with the transformer block: the attention of Lesson 28 with position, normalisation and a small network, stacked into the design behind every open language model, with the first paper walk-through.",
-    read='<a href="../../sources/#src-slp3">Jurafsky & Martin, Speech and Language Processing</a>, chapter 17, Text-to-Speech (text normalisation, grapheme-to-phoneme conversion, acoustic models and vocoders). Free; read it after the lesson.',
+    read='<a href="../../sources/#src-slp3">Jurafsky & Martin, Speech and Language Processing</a>, chapter 17, Text-to-Speech (text normalisation, grapheme-to-phoneme conversion, acoustic models and vocoders). Free; read it after the lesson. For section 6, the <a href="https://arxiv.org/abs/2604.27393">MiniCPM-o 4.5 report</a>, on how one model listens and speaks in chunks.',
 )
 
 CHEAT = dict(
@@ -217,6 +254,7 @@ CHEAT = dict(
      dict(h="Worked numbers", body='<table><tr><td>“father”</td><td class="eq">F1 730 · F2 1,090 Hz</td></tr><tr><td>“see”</td><td class="eq">F1 270 · F2 2,290 Hz</td></tr><tr><td>Loud harmonics, 120 Hz buzz</td><td class="eq">720 and 1,080 Hz</td></tr><tr><td>Griffin-Lim error</td><td class="eq">0.60 → 0.21 → 0.10</td></tr></table>'),
      dict(h="Voice detection", body='<table><tr><td>Noise · speech</td><td class="eq">−50 · −16 dB</td></tr><tr><td>Threshold</td><td class="eq">−35 dB per 10 ms frame</td></tr><tr><td>Hold 200 ms</td><td class="eq">decided 190 ms after</td></tr><tr><td>Hold 500 ms</td><td class="eq">two words merge; 490 ms</td></tr></table>'),
      dict(h="Edge corner (measured)", body='<ul><li>Course machine, NumPy, per second of audio: detection 0.03 ms, formant synthesis 11 to 12 ms, Griffin-Lim 100 rounds 158 to 275 ms.</li><li>The hold time outweighs all computing.</li><li>Measure real models on your board.</li></ul>'),
+     dict(h="Full duplex", body='<table><tr><td>Our loop</td><td class="eq">takes turns; deaf while speaking</td></tr><tr><td>One omni model</td><td class="eq">listen or speak token per chunk</td></tr><tr><td>1.0 s chunks</td><td class="eq">reacts 0.5 s later on average</td></tr><tr><td>MiniCPM-o 5.5</td><td class="eq">35B-A3B, Apache-2.0 (maker)</td></tr></table>'),
      dict(h="Watch out", body='<ul><li>Numbers and abbreviations need context.</li><li>Each open voice has its own licence.</li><li>Copying a real voice needs consent.</li></ul>'),
      dict(wide=True, h="In code", body='<pre><code>k = np.arange(1, int(8000 // f0) + 1)                 # harmonics of the buzz\namp = envelope(k * f0, (730, 1090, 2440)) / k         # formant filter, buzz falls off\nx = (amp[:, None] * np.sin(2 * np.pi * f0 * k[:, None] * t)).sum(0)\nenergy_db = 10 * np.log10((frames ** 2).mean(1)); speaking = energy_db > -35</code></pre>'),
     ])
@@ -235,6 +273,8 @@ NOTEBOOK = [
  ("code", CORE[CORE.index("def frame_energy_db("):].strip() + "\nrng = np.random.default_rng(0)\nnoise = lambda s: 0.003 * rng.standard_normal(int(s * SR))\nsig = np.concatenate([noise(.5), 0.3 * vowel(VOWELS[\"i (see)\"], secs=.5) + noise(.5), noise(.3), 0.3 * vowel(VOWELS[\"u (boot)\"], secs=.4) + noise(.4), noise(.6)])\ntruth = np.r_[np.zeros(50), np.ones(50), np.zeros(30), np.ones(40), np.zeros(60)].astype(bool)\ne, _ = vad(sig)\nprint(f\"median energy: noise {np.median(e[~truth]):.1f} dB | speech {np.median(e[truth]):.1f} dB\")\nfig, ax = plt.subplots(figsize=(9, 2.4)); ax.plot(np.arange(len(e)) * 10, e, lw=1)\nfor hold in (1, 20, 50):\n    _, on = vad(sig, hang_frames=hold)\n    starts = np.where(np.diff(np.r_[0, on.astype(int)]) == 1)[0]; ends = np.where(np.diff(np.r_[on.astype(int), 0]) == -1)[0] + 1\n    print(f\"hold {hold * 10:>3} ms: speech pieces {[(int(a) * 10, int(b) * 10) for a, b in zip(starts, ends)]} ms\")\nax.axhline(-35, color=\"tab:red\", ls=\"--\"); ax.set_xlabel(\"ms\"); ax.set_ylabel(\"dB\"); plt.show()"),
  ("md", "## 5. Edge corner: the loop’s time budget\n\nThe lesson’s numbers come from the course machine. These are yours; in the browser lab expect them to be slower, and its clock counts in steps of about 0.1 ms, so very short times show as 100 or 200 µs. The spoken-digit model’s time is in Lesson 29."),
  ("code", "import time, platform\ndef median_time(f, n):\n    for _ in range(2): f()\n    t = []\n    for _ in range(n):\n        s = time.perf_counter(); f(); t.append(time.perf_counter() - s)\n    return float(np.median(t))\nprint(\"machine:\", platform.machine(), \"| NumPy\", np.__version__)\none = noise(1.0); x1 = vowel(VOWELS[\"a (father)\"], secs=1.0); mag1 = np.abs(stft(x1))\nprint(f\"per second of audio: voice detection {median_time(lambda: vad(one), 50) * 1e3:.3f} ms | formant synthesis {median_time(lambda: vowel(VOWELS['a (father)'], secs=1.0), 10) * 1e3:.1f} ms\")\nprint(f\"Griffin-Lim: 10 rounds {median_time(lambda: griffin_lim(mag1, 10, length=len(x1)), 3) * 1e3:.0f} ms | 100 rounds {median_time(lambda: griffin_lim(mag1, 100, length=len(x1)), 3) * 1e3:.0f} ms\")"),
+ ("md", "## 6. Taking turns, or listening while speaking\n\nA full-duplex model can start or stop only at a chunk boundary. This works out, by simulation, how long it waits after you stop and how long it talks over you when you cut in, for three chunk lengths, against our turn-taking loop. Nothing here is timed; it is arithmetic on random times."),
+ ("code", "import json\nimport numpy as np\n" + DUREF.split('import numpy as np\n', 1)[1].split('if __name__', 1)[0].strip()),
  ("md", "## Try changing this\n\n- Add a fourth formant at 3,300 Hz to every vowel. Can you hear the difference?\n- Raise the noise in section 4 until −35 dB no longer works. What threshold would you choose, and how would you pick it automatically?\n- Start Griffin-Lim from zero phase instead of random. Does it converge faster?"),
 ]
 
@@ -249,7 +289,9 @@ TERMS = [
  dict(id="vocoder", name="Vocoder", also="neural vocoder, Griffin-Lim, HiFi-GAN", defn="The step that turns a spectrogram back into an audio wave. A spectrogram keeps strengths but not phases, so the vocoder must rebuild them, by repeated estimation (Griffin-Lim) or with a trained network.",
       phys="Griffin-Lim cut the spectral error from 0.60 to 0.10 in 100 rounds, at 0.16 to 0.28 s per second of audio on the course machine.", first=(F + "#vocoder", "Lesson 30 · 4 Picture to wave"), rel=["spectrogram", "text-to-speech"]),
  dict(id="voice-activity-detection", name="Voice activity detection", also="VAD, endpointing", defn="Deciding, frame by frame, whether someone is speaking, and when they have finished. A hold time keeps short pauses from ending a turn, at the cost of waiting.",
-      phys="With a 500 ms hold, two words separated by a 300 ms pause became one utterance, decided 490 ms after the end.", first=(F + "#loop", "Lesson 30 · 5 The voice loop"), rel=["keyword-spotting"]),
+      phys="With a 500 ms hold, two words separated by a 300 ms pause became one utterance, decided 490 ms after the end.", first=(F + "#loop", "Lesson 30 · 5 The voice loop"), rel=["keyword-spotting", "full-duplex"]),
+ dict(id="full-duplex", name="Full duplex", also="half duplex, barge-in, full-duplex omni model", defn="Both sides can talk and hear at the same time, as on a phone call; half duplex takes turns, as on a walkie-talkie. A full-duplex voice model listens in every short chunk of time, even while it speaks, so it can be interrupted.",
+      phys="With 1.0 s chunks a full-duplex model reacts 0.5 s after you stop on average; our turn-taking loop talked over an interruption for about 1 s on average.", first=(F + "#duplex", "Lesson 30 · 6 Full duplex"), rel=["voice-activity-detection", "mixture-of-experts"]),
 ]
 
 from lessonkit import add_your_turns

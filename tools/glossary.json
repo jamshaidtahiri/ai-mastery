@@ -624,6 +624,21 @@
   ]
  },
  {
+  "id": "bind-address",
+  "name": "Bind address",
+  "also": "listen address, 0.0.0.0, 127.0.0.1",
+  "defn": "The network address a server listens on. 127.0.0.1 accepts connections only from the same machine; 0.0.0.0 (or :: for IPv6) accepts them on every address the machine has, including from the rest of the network.",
+  "phys": "Our server bound to 127.0.0.1 could not be reached from the machine's network address; bound to 0.0.0.0, it could.",
+  "first": [
+   "../lessons/70-agent-protocols/#http",
+   "Lesson 70 · 6 MCP over HTTP"
+  ],
+  "rel": [
+   "dns-rebinding",
+   "mcp"
+  ]
+ },
+ {
   "id": "bit",
   "name": "Bit",
   "also": "binary digit, shannon",
@@ -1675,6 +1690,21 @@
   ]
  },
  {
+  "id": "dns-rebinding",
+  "name": "DNS rebinding",
+  "also": "rebinding attack",
+  "defn": "A trick in which a web page makes the visitor's browser send requests to a server on the visitor's own machine or network, by changing what the page's own name points to. Servers defend by checking the Host and Origin headers and asking for a login.",
+  "phys": "200 requests carrying another Host name were all refused with 403 before any tool ran.",
+  "first": [
+   "../lessons/70-agent-protocols/#http",
+   "Lesson 70 · 6 MCP over HTTP"
+  ],
+  "rel": [
+   "bind-address",
+   "mcp"
+  ]
+ },
+ {
   "id": "domain-randomisation",
   "name": "Domain randomisation",
   "also": "dynamics randomisation",
@@ -2299,6 +2329,21 @@
   "rel": [
    "state-space",
    "uniform-cost-search"
+  ]
+ },
+ {
+  "id": "full-duplex",
+  "name": "Full duplex",
+  "also": "half duplex, barge-in, full-duplex omni model",
+  "defn": "Both sides can talk and hear at the same time, as on a phone call; half duplex takes turns, as on a walkie-talkie. A full-duplex voice model listens in every short chunk of time, even while it speaks, so it can be interrupted.",
+  "phys": "With 1.0 s chunks a full-duplex model reacts 0.5 s after you stop on average; our turn-taking loop talked over an interruption for about 1 s on average.",
+  "first": [
+   "../lessons/30-text-to-speech/#duplex",
+   "Lesson 30 · 6 Full duplex"
+  ],
+  "rel": [
+   "voice-activity-detection",
+   "mixture-of-experts"
   ]
  },
  {
@@ -6697,7 +6742,8 @@
    "Lesson 30 · 5 The voice loop"
   ],
   "rel": [
-   "keyword-spotting"
+   "keyword-spotting",
+   "full-duplex"
   ]
  },
  {

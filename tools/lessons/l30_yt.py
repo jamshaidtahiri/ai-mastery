@@ -45,4 +45,29 @@ except (TypeError, ValueError, IndexError):
     accuracy = (on == truth).mean()
     caught = on[truth].mean()
     return accuracy, caught'''),
+(11, "the next chunk boundary",
+ "Write `next_boundary(t, chunk)`: the first chunk boundary at or after time `t` (both in seconds), for one number. A full-duplex model can only start or stop speaking there. Then use it: you stop at 1.7 s; how long until a model with 1.0 s chunks, and one with 0.2 s chunks, may answer?",
+'''import math
+def next_boundary(t, chunk):
+    ...
+
+for c in (1.0, 0.2):
+    print(c, "s chunks: may answer at", next_boundary(1.7, c), "s")''',
+'''import math
+try:
+    tests = [(1.7, 1.0, 2.0), (1.7, 0.2, 1.8), (2.0, 1.0, 2.0), (0.05, 0.1, 0.1), (2.1, 0.3, 2.1)]
+    got = [next_boundary(t, c) for t, c, _ in tests]
+    if all(g is not None and abs(g - w) < 1e-9 for g, (_, _, w) in zip(got, tests)):
+        print("Right: 2.0 s and 1.8 s, so 0.3 s and 0.1 s after you stop. A stop exactly on a boundary waits nothing. Shorter chunks answer sooner, but each chunk is one more step of a large model.")
+    elif got[0] is not None and abs(got[0] - 1.0) < 1e-9:
+        print("Not yet: that rounds down, to a boundary already past. Use math.ceil, not math.floor or int.")
+    elif got[4] is not None and abs(got[4] - 2.4) < 1e-9:
+        print("Not yet: 2.1 is exactly 7 chunks of 0.3 s, but 2.1 / 0.3 comes out as 7.000000000000001 in floating point, and ceil makes it 8. Round t / chunk to 9 places before math.ceil.")
+    else:
+        print(f"Not yet: got {got}. Count the chunks up to t, rounded up with math.ceil, and multiply by chunk.")
+except TypeError:
+    print("Not yet: return a number.")''',
+'''import math
+def next_boundary(t, chunk):
+    return math.ceil(round(t / chunk, 9)) * chunk'''),
 ]

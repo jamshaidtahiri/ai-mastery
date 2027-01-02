@@ -1,0 +1,25 @@
+{
+ "trials": 10000,
+ "reply_s": 2.0,
+ "half_talkover_mean_ms": 988,
+ "chunks": {
+  "1.0": {
+   "decisions_per_s": 1,
+   "react_mean_ms": 497,
+   "react_max_ms": 1000,
+   "talkover_mean_ms": 494
+  },
+  "0.2": {
+   "decisions_per_s": 5,
+   "react_mean_ms": 101,
+   "react_max_ms": 200,
+   "talkover_mean_ms": 99
+  },
+  "0.1": {
+   "decisions_per_s": 10,
+   "react_mean_ms": 50,
+   "react_max_ms": 100,
+   "talkover_mean_ms": 50
+  }
+ }
+}

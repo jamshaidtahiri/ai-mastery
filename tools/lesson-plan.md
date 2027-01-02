@@ -60,7 +60,7 @@ Progress: 87 of 87 lessons live.
 | 27 | [RNNs and LSTMs](https://jamshaidtahiri.github.io/ai-mastery/lessons/27-rnn-lstm/) | RNNs & LSTMs | Lesson 22 | SLP3 ch 14 | edge | live |
 | 28 | [Attention from scratch](https://jamshaidtahiri.github.io/ai-mastery/lessons/28-attention/) | Attention | Lessons 1, 2 and 27 | Raschka ch 3 | edge | live |
 | 29 | [Speech recognition offline](https://jamshaidtahiri.github.io/ai-mastery/lessons/29-speech-recognition/) | Speech (ASR) | Lessons 24 and 27 | SLP3 ch 15 and 16 | edge | live |
-| 30 | [Text-to-speech and an offline voice loop](https://jamshaidtahiri.github.io/ai-mastery/lessons/30-text-to-speech/) | Text-to-speech & voice | Lesson 29 | SLP3 ch 17 | edge | live |
+| 30 | [Text-to-speech and an offline voice loop](https://jamshaidtahiri.github.io/ai-mastery/lessons/30-text-to-speech/) | Text-to-speech & voice | Lesson 29 | SLP3 ch 17; MiniCPM-o 4.5 report (full duplex, added Jan 2) | edge | live |
 
 ## Stage 6 · Transformers, LLMs and LLM engineering
 
@@ -130,7 +130,7 @@ Progress: 87 of 87 lessons live.
 | 67 | [State graphs, checkpoints and human approval](https://jamshaidtahiri.github.io/ai-mastery/lessons/67-state-graphs/) | State graphs & HITL | Lesson 60 | Infante ch 5 | edge sec | live |
 | 68 | [Multi-agent patterns: supervisors and teams](https://jamshaidtahiri.github.io/ai-mastery/lessons/68-multi-agent-patterns/) | Multi-agent patterns | Lesson 67 | Infante ch 12; Poole & Mackworth ch 14 | edge sec | live |
 | 69 | [Coordination and negotiation](https://jamshaidtahiri.github.io/ai-mastery/lessons/69-coordination/) | Coordination & negotiation | Lessons 44 and 68 | Shoham & Leyton-Brown ch 1 to 5, 8, 9, 11 | edge sec | live |
-| 70 | [Agent protocols: MCP, A2A and your own messages](https://jamshaidtahiri.github.io/ai-mastery/lessons/70-agent-protocols/) | Agent protocols | Lessons 61 and 68 | Infante ch 13 (older MCP version); MCP specification 2026-07-28; A2A 1.0 builder's guide | edge sec | live |
+| 70 | [Agent protocols: MCP, A2A and your own messages](https://jamshaidtahiri.github.io/ai-mastery/lessons/70-agent-protocols/) | Agent protocols | Lessons 61 and 68 | Infante ch 13 (older MCP version); MCP specification 2026-07-28, incl. Streamable HTTP; A2A 1.0 builder's guide; Pluto Security on CVE-2026-81735 (added Jan 2) | edge sec | live |
 | 71 | [Agent factories](https://jamshaidtahiri.github.io/ai-mastery/lessons/71-agent-factories/) | Agent factories | Lesson 68 | LLM Engineer's Handbook ch 1 (pipelines pattern) | edge sec | live |
 | 72 | [Your own agent runtime](https://jamshaidtahiri.github.io/ai-mastery/lessons/72-agent-runtime/) | Your own agent runtime | Lessons 67 and 70 | Infante ch 5 and 12 (for comparison) | edge sec | live |
 

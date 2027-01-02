@@ -40,7 +40,7 @@ LESSONS = [
  (27, "27-rnn-lstm", "RNNs and LSTMs", 5, ["rnn"], "Lesson 22", "SLP3 ch 14", "edge"),
  (28, "28-attention", "Attention from scratch", 5, ["attention"], "Lessons 1, 2 and 27", "Raschka ch 3", "edge"),
  (29, "29-speech-recognition", "Speech recognition offline", 5, ["speech"], "Lessons 24 and 27", "SLP3 ch 15 and 16", "edge"),
- (30, "30-text-to-speech", "Text-to-speech and an offline voice loop", 5, ["tts"], "Lesson 29", "SLP3 ch 17", "edge"),
+ (30, "30-text-to-speech", "Text-to-speech and an offline voice loop", 5, ["tts"], "Lesson 29", "SLP3 ch 17; MiniCPM-o 4.5 report (full duplex, added Jan 2)", "edge"),
  # ---- Stage 6 · Transformers, LLMs and LLM engineering (paper walk-throughs from here)
  (31, "31-transformer", "The transformer block", 6, ["transformer"], "Lesson 28", "Raschka ch 4; SLP3 ch 7", "edge paper:Attention Is All You Need"),
  (32, "32-llm", "LLMs: tokens, pretraining and sampling", 6, ["llm"], "Lesson 31", "Raschka ch 1, 2 and 5; SLP3 ch 2", "edge"),
@@ -86,7 +86,7 @@ LESSONS = [
  (67, "67-state-graphs", "State graphs, checkpoints and human approval", 11, ["state"], "Lesson 60", "Infante ch 5", "edge sec"),
  (68, "68-multi-agent-patterns", "Multi-agent patterns: supervisors and teams", 11, ["multiagent"], "Lesson 67", "Infante ch 12; Poole & Mackworth ch 14", "edge sec"),
  (69, "69-coordination", "Coordination and negotiation", 11, ["coord"], "Lessons 44 and 68", "Shoham & Leyton-Brown ch 1 to 5, 8, 9, 11", "edge sec"),
- (70, "70-agent-protocols", "Agent protocols: MCP, A2A and your own messages", 11, ["protocols"], "Lessons 61 and 68", "Infante ch 13 (older MCP version); MCP specification 2026-07-28; A2A 1.0 builder's guide", "edge sec"),
+ (70, "70-agent-protocols", "Agent protocols: MCP, A2A and your own messages", 11, ["protocols"], "Lessons 61 and 68", "Infante ch 13 (older MCP version); MCP specification 2026-07-28, incl. Streamable HTTP; A2A 1.0 builder's guide; Pluto Security on CVE-2026-81735 (added Jan 2)", "edge sec"),
  (71, "71-agent-factories", "Agent factories", 11, ["factory"], "Lesson 68", "LLM Engineer's Handbook ch 1 (pipelines pattern)", "edge sec"),
  (72, "72-agent-runtime", "Your own agent runtime", 11, ["runtime"], "Lessons 67 and 70", "Infante ch 5 and 12 (for comparison)", "edge sec"),
  # ---- Stage 12 · Edge and secure deployment

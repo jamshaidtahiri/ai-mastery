@@ -20,9 +20,12 @@ from lessonkit import stepper_html, quizbox
 HERE = os.path.dirname(__file__)
 G = "../../glossary/#"
 R = json.load(open(os.path.join(HERE, "l70_results.json")))
-AT = R["attacks"]; SC = R["sign_cost"]; ER = R["errors"]
+AT = R["attacks"]; SC = R["sign_cost"]; ER = R["errors"]; H = R["http"]; HG = H["gate"]
 SPEC = "https://modelcontextprotocol.io/specification/2026-07-28"
 A2A = "https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients"
+CVE = "https://cveawg.mitre.org/api/cve/CVE-2026-81735"
+PLUTO = "https://pluto.security/blog/cvss-10-in-bytedance/"
+VC = "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution"
 REQ = '{"jsonrpc": "2.0", "id": 3, "method": "tools/call",\n "params": {"name": "log", "arguments": {"drone": "d2", "field": "cycles"},\n  "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28",\n            "io.modelcontextprotocol/clientCapabilities": {},\n            "io.modelcontextprotocol/clientInfo": {"name": "course-client", "version": "1.0.0"}}}}'
 ANS = '{"jsonrpc": "2.0", "id": 3, "result": {"resultType": "complete",\n "content": [{"type": "text", "text": "271"}], "isError": false}}'
 
@@ -88,6 +91,39 @@ S.append(dict(id="signed", toc="Signed messages", h2="Your own messages: signed,
   {quizbox("q2")}
 '''))
 
+def grow(k):
+    v = HG[k]; return f'<tr><td>{k}</td><td class="num">{v["status"]}</td><td class="num">{v["passed"]} of 200</td><td>{v["answer"]}</td></tr>'
+def yes(b): return "yes" if b else "no"
+S.append(dict(id="http", toc="MCP over HTTP", h2="Over a network: MCP over HTTP, safely", body=f'''
+  <p>stdio only works when the client starts the server on the same machine. When the server must run on its own, for several clients or on another computer, MCP uses its <b>Streamable HTTP</b> transport: every request is a POST to one address, such as <code>http://127.0.0.1:8765/mcp</code>. That opens a door that stdio never had. Anything that can reach the port can knock.</p>
+  <h3>A real case: the UI-TARS MCP servers</h3>
+  <p>UI-TARS-desktop is ByteDance’s open desktop agent. According to its CVE record, <a href="{CVE}">CVE-2026-81735</a>, its small HTTP server package listened on every network address when no host was given. The login check was optional, and the commands and file servers built on it passed none. The commands server’s <code>run_command</code> tool hands its input to the shell. So anyone who could reach the port could run commands as the server’s user. The record scores it 10.0 of 10.</p>
+  <p>The researchers who found it, Pluto Security, write that the fix (listen on 127.0.0.1 by default) was merged in July 2026 but never published to npm, and that the project was archived in November. They also write that VulnCheck added it to its list of exploited flaws on 26 December 2026, after seeing attacks on its own decoy machines (<a href="{PLUTO}">Pluto’s write-up</a>). VulnCheck’s own advisory page says it is on that list, without dates (<a href="{VC}">advisory</a>). We found no other confirmation of the attacks.</p>
+  <p>Nothing here was clever. It was two defaults: listen everywhere, and no login. Both are one line to fix.</p>
+  <h3>Worked example: what “listen on an address” means</h3>
+  <p>A computer has several addresses: <code>127.0.0.1</code>, the loopback, reachable only from the computer itself, and one or more network addresses such as <code>192.168.1.20</code>, reachable from the rest of the network. A server picks which to listen on, its <a href="{G}bind-address">bind address</a>. <code>0.0.0.0</code> (or <code>::</code> for IPv6) means all of them. We started the same server both ways on the course machine and tried to connect:</p>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>bound to</th><th>from the machine itself</th><th>from its network address</th><th>our audit flags it</th></tr></thead><tbody>
+   <tr><td><code>127.0.0.1</code></td><td>{yes(H["reach"]["127.0.0.1"]["from this machine (127.0.0.1)"])}</td><td>{yes(H["reach"]["127.0.0.1"]["from its network address"])}</td><td>{yes(H["audit"]["bound to 127.0.0.1 is flagged"])}</td></tr>
+   <tr><td><code>0.0.0.0</code></td><td>{yes(H["reach"]["0.0.0.0"]["from this machine (127.0.0.1)"])}</td><td>{yes(H["reach"]["0.0.0.0"]["from its network address"])}</td><td>{yes(H["audit"]["bound to every address is flagged"])}</td></tr>
+  </tbody></table></div>
+  <p>The audit is about a dozen lines in the notebook: it reads the list of listening sockets that Linux keeps in <code>/proc/net/tcp</code> and flags every port bound to all addresses. Run it on your own machines; on Windows or a Mac, <code>netstat -an</code> shows the same thing, with <code>0.0.0.0</code> or <code>*</code> in the local address column.</p>
+  <h3>Localhost is not enough: the gate</h3>
+  <p>Binding to <code>127.0.0.1</code> keeps other machines out, but not a web page open in your own browser. A page can send requests to <code>127.0.0.1</code>, and with a trick called <a href="{G}dns-rebinding">DNS rebinding</a> it can make the browser treat its own name as pointing there. Pluto reports a second, unpatched flaw of this kind in the same servers. So the MCP specification also says a server must check the <code>Origin</code> header and refuse a foreign one with 403, and should ask for a login on every connection (<a href="{SPEC}/basic/transports/streamable-http">Streamable HTTP page</a>). Its full login is OAuth 2.1 (<a href="{SPEC}/basic/authorization">authorization page</a>). Ours is one random token made when the server starts, a simpler stand-in that suits a single machine.</p>
+  <p>Our gate runs five checks, in order, before any tool runs:</p>
+  <ol>
+   <li><b>Host.</b> Only <code>127.0.0.1</code> or <code>localhost</code> with our port. A rebinding page arrives with its own name here. This check is our addition; the researchers advise it.</li>
+   <li><b>Origin.</b> If present, it must be our own address, or 403.</li>
+   <li><b>Login.</b> <code>Authorization: Bearer</code> and the token, compared with <code>hmac.compare_digest</code>, or 401.</li>
+   <li><b>The body is JSON,</b> or 400.</li>
+   <li><b>Headers match the body.</b> The <code>MCP-Protocol-Version</code> and <code>Mcp-Method</code> headers must equal what the body says, or 400 with code −32020, so that a proxy reading the headers and the server reading the body cannot be told different things.</li>
+  </ol>
+  <div class="scroll-x"><table class="wtab"><thead><tr><th>request, sent 200 times</th><th>status</th><th>reached the tool</th><th>answer</th></tr></thead><tbody>
+   {"".join(grow(k) for k in HG)}
+  </tbody></table></div>
+  <p>Only the honest call got through. Checking costs {H["gate_us"]} µs a request here. This covers the requests we tried; it says nothing about a stolen token or a flaw in our own code. The cheapest fix of all is the one the researchers recommend first: if the client and server are on one machine, use stdio and open no port.</p>
+  {quizbox("q3")}
+'''))
+
 S.append(dict(id="lab", toc="Envelope lab", h2="Try it: attack a signed message", body='''
   <p>A signed message from the supervisor to worker 1, sealed in your browser with the Web Crypto HMAC. Change something, or send it twice, and see what the inbox says.</p>
   <div class="ctl"><label for="mbody">Body</label><input id="mbody" value='{"task":"order","drone":"d2","part":"motor"}' size="44">
@@ -107,6 +143,7 @@ S.append(dict(id="edge", toc="Edge corner", h2="Edge corner: what the messages c
    <li><b>stdio is nearly free.</b> {R["stdio_call_us"]["median"]} µs a call on this Intel Xeon 2.10 GHz. Run tool servers on the same board as the agent and the protocol adds nothing you will notice.</li>
    <li><b>Radio is not.</b> Between drone and ground station, bytes cost time. By our sums (not measured), the {R["call_bytes"][0]}-byte request takes about {R["call_bytes"][0] * 10 / 57600 * 1000:.0f} ms at 57,600 bits a second, a common telemetry radio rate, counting the start and stop bit that a serial link adds to every byte ({R["call_bytes"][0] * 8 / 57600 * 1000:.0f} ms for the bare 8 bits a byte), and before any radio framing or retries; the repeated <code>_meta</code> is most of it. Over such a link, send short messages of your own and translate to MCP on the ground.</li>
    <li><b>Signing is cheap.</b> {SC["seal_us"]} µs to seal and {SC["check_us"]} µs to check here; HMAC needs only Python’s standard library, so it runs on any board that runs Python.</li>
+   <li><b>HTTP costs more.</b> A call over HTTP to the same tool, through the gate, took {H["http_call_us"]["median"]:,} µs median here (99 in 100 under {H["http_call_us"]["p99"]:,} µs), against {R["stdio_call_us"]["median"]} µs over stdio. Our client opened a new connection for every call; keeping one open would cut that. The checks themselves were {H["gate_us"]} µs.</li>
    <li><b>No network needed.</b> stdio needs no ports and no network stack at all, which suits an air-gapped machine.</li>
   </ul>
 '''))
@@ -116,6 +153,7 @@ S.append(dict(id="security", toc="Security corner", h2="Security corner: trust n
    <li><b>Self-description is not proof.</b> The MCP discovery page says a server’s name and version are self-reported and must not be used for security decisions. The same goes for an A2A agent card: anyone can publish one claiming to be your supplier. Pin which servers and agents you use, by path or address and by key.</li>
    <li><b>Tool descriptions are untrusted text.</b> A description can carry instructions aimed at the model. The specification says clients must treat tool annotations as untrusted unless they come from trusted servers; in an air-gapped system, review every tool description before it ships.</li>
    <li><b>What the specification asks.</b> Servers must validate inputs, apply access controls, rate-limit calls and clean their outputs. Clients should confirm sensitive operations with a person, show the inputs before a call, check results, use timeouts and log every call (<a href="{SPEC}/server/tools">tools page, Security Considerations</a>).</li>
+   <li><b>Every open port is a door.</b> Bind to <code>127.0.0.1</code>, check Host and Origin, ask for a login, and run the audit from section 6 on every machine you ship. If a server was ever reachable from the network with no login, Pluto advises treating that machine as taken over: look for strange processes, and change every key and password its user could read.</li>
    <li><b>Keys and nonces.</b> Keep each agent’s key out of its prompt and out of its state. Store seen nonces on disk with the checkpoint (Lesson 67), or a restart forgets them and a replay gets in. Use <code>hmac.compare_digest</code>, which takes the same time whether the first byte or the last is wrong.</li>
   </ul>
 '''))
@@ -129,8 +167,8 @@ S.append(dict(id="meaning", toc="Real world", h2="Where agent protocols are used
 '''))
 
 ROUTE = [("Connect", "Sections 1–3 · why protocols, MCP, our server", ["why", "mcp", "server"]),
-         ("Delegate and sign", "Sections 4–5 · A2A, signed messages", ["a2a", "signed"]),
-         ("Try and secure it", "Sections 6–9, the quiz, then the notebook", ["lab", "edge", "security", "meaning", "quiz", "code"])]
+         ("Delegate, sign and guard", "Sections 4–6 · A2A, signed messages, MCP over HTTP", ["a2a", "signed", "http"]),
+         ("Try and secure it", "Sections 7–10, the quiz, then the notebook", ["lab", "edge", "security", "meaning", "quiz", "code"])]
 
 QUIZ = {
  "q1": [
@@ -145,11 +183,17 @@ QUIZ = {
   ["A worker restarts and its list of seen nonces was only in memory. What can now get through?", ["A message whose body was changed after it had been sealed", "A replay of an old message, inside the time window", "A message from a stranger’s key", "Nothing new"], 1, "Store nonces with the checkpoint.",
    ["The signature still catches that.", None, "The key list still catches that.", "Replays inside the window do."]],
  ],
+ "q3": [
+  ["A local MCP server is bound to 0.0.0.0. Who can reach its port?", ["Only programs on the same machine", "Anything that can reach any of its addresses", "Only a client that already holds the right login token", "Nobody until a browser opens it"], 1, "0.0.0.0 means every address the machine has.",
+   ["That is 127.0.0.1.", None, "Reaching the port needs no token; the login check comes after.", "Nothing needs a browser to connect."]],
+  ["Our server listens only on 127.0.0.1. Why does it still check Host and Origin?", ["To make each call run faster", "A web page in your own browser can still send it requests", "The specification forbids 127.0.0.1", "To count how many different clients connect to it each day"], 1, "DNS rebinding comes from inside the machine.",
+   ["They cost time, a little.", None, "It asks for 127.0.0.1.", "They say nothing about counts."]],
+ ],
  "final": [
   ["What is the difference between MCP and A2A?", ["MCP is for images, A2A is for text", "MCP connects an agent to tools; A2A hands tasks to other agents", "They are two names for one protocol, made by different companies", "A2A only runs over stdio"], 1, "Tools versus other agents.",
    ["Both carry JSON of any kind.", None, "They are separate.", "A2A uses JSON-RPC, gRPC or HTTP."]],
-  ["What does an older MCP tutorial show that 2026-07-28 removed?", ["The tools/call method that runs a tool", "The initialize handshake", "JSON-RPC", "Tool descriptions"], 1, "Each request now carries its own _meta.",
-   ["Still there.", None, "Still the message format.", "Still there."]],
+  ["What made the UI-TARS MCP servers dangerous, according to their CVE record?", ["A weak hash used for their passwords", "They listened on every address with no login", "Their tool descriptions held hidden prompts for the model", "They ran an outdated MCP version"], 1, "Two defaults, each one line to fix.",
+   ["There were no passwords to hash.", None, "That is another kind of attack.", "Versions were not the problem."]],
   ["A tool is called with a drone that does not exist. What should the server return?", ["A protocol error, code −32602, with no message for the model to read at all", "A normal result with isError true and a message the model can act on", "No answer at all", "A made-up value"], 1, "Tool errors are for the model to read and fix.",
    ["That is for an unknown tool.", None, "Never leave a call hanging.", "Never invent values."]],
   ["Our stdio call took about 59 µs. What does that mean for a design?", ["Protocols are too slow for agents and should be avoided", "The protocol costs nothing next to a model step", "stdio is slower than a radio link", "Each call needs a new server"], 1, "Run tool servers locally without worry.",
@@ -205,28 +249,29 @@ $('mage').oninput=()=>$('magev').textContent=$('mage').value;$('mseal').onclick=
 LESSON = dict(
     num=70, slug="70-agent-protocols", stage=11, stage_name="Multi-agent systems and framework design", concept="protocols",
     title="Agent protocols: MCP, A2A and your own messages", short="Agent protocols",
-    lede="Agents and tools that live in different programs need an agreed way to talk. You will build a small MCP server that speaks the current 2026-07-28 version, see how A2A hands a task to another agent, and sign your own messages so that a forged, changed or replayed one is refused.",
-    minutes=55, needs="needs Lessons 61 and 68",
+    lede="Agents and tools that live in different programs need an agreed way to talk. You will build a small MCP server that speaks the current 2026-07-28 version, see how A2A hands a task to another agent, sign your own messages so that a forged, changed or replayed one is refused, and put a server on HTTP without leaving the door open.",
+    minutes=65, needs="needs Lessons 61 and 68",
     sections=S, route=ROUTE, quiz=QUIZ, js=[STEPSJS, LABJS],
     notebook="lesson-70-agent-protocols.ipynb",
-    nb_note="Sections 3 and 4 run in the browser version, which needs nothing installed; sections 1 and 2 start a server process, so run them on Colab or your own computer.",
-    nb_intro="Now build both ends: an MCP server and client over stdio, the errors a client must expect, a server that dies mid-run, A2A task states, and a signed envelope with its seven attacks.",
-    keyterms=[("mcp", "MCP"), ("a2a", "A2A"), ("hmac", "HMAC"), ("nonce", "nonce"), ("replay-attack", "replay attack")],
+    nb_note="Sections 3 and 4 run in the browser version, which needs nothing installed; sections 1, 2 and 5 start a server, so run them on Colab or your own computer.",
+    nb_intro="Now build both ends: an MCP server and client over stdio, the errors a client must expect, a server that dies mid-run, A2A task states, a signed envelope with its seven attacks, and an HTTP server with a gate and an audit of open ports.",
+    keyterms=[("mcp", "MCP"), ("a2a", "A2A"), ("hmac", "HMAC"), ("nonce", "nonce"), ("replay-attack", "replay attack"), ("bind-address", "bind address"), ("dns-rebinding", "DNS rebinding")],
     prev=("Lesson 69 · Coordination and negotiation", "Bids, auctions and votes.", "../69-coordination/"),
     next=("Lesson 71 · Agent factories", "Many agents from one specification.", "../71-agent-factories/"),
     next_text="With protocols, an agent is just a specification: its instructions, its tools and its permissions. Lesson 71 builds a factory that makes agents from such specifications, tests them, and gives each only the permissions it needs.",
-    read=f'Infante, <i>AI Agents and Applications</i> (Manning, 2026), chapter 13, Building and consuming MCP servers, for the ideas (it shows the older handshake version); then the MCP 2026-07-28 pages on <a href="{SPEC}/basic/versioning">versioning</a> and <a href="{SPEC}/server/tools">tools</a>, and the <a href="{A2A}">A2A 1.0 builder’s guide, part 1</a>.',
+    read=f'Infante, <i>AI Agents and Applications</i> (Manning, 2026), chapter 13, Building and consuming MCP servers, for the ideas (it shows the older handshake version); then the MCP 2026-07-28 pages on <a href="{SPEC}/basic/versioning">versioning</a> and <a href="{SPEC}/server/tools">tools</a>, the <a href="{A2A}">A2A 1.0 builder’s guide, part 1</a>, and for section 6 the <a href="{SPEC}/basic/transports/streamable-http">Streamable HTTP page</a> and <a href="{PLUTO}">Pluto Security’s write-up of the UI-TARS flaw</a>.',
 )
 
 CHEAT = dict(
-    lede="MCP 2026-07-28, A2A 1.0 and signed messages, with what each measured. Prints on one sheet.",
+    lede="MCP 2026-07-28, A2A 1.0, signed messages and MCP over HTTP, with what each measured. Prints on one sheet.",
     key_aria="MCP connects an agent to tools with per-request metadata and no handshake; A2A hands tasks to other agents; sign your own messages with an HMAC, a nonce and a time window",
     key=[(None, "MCP: agent to tools", "A2A", "agent to agent"), ("Envelope", "who, unchanged, once, now", "Trust", "pin servers and keys")],
     boxes=[
      dict(wide=True, h="The big idea", body='<p><a href="../../../glossary/#mcp">MCP</a> 2026-07-28 sends <code>_meta</code> in every request (no handshake) and needs <code>server/discover</code>, <code>tools/list</code>, <code>tools/call</code>. <a href="../../../glossary/#a2a">A2A</a> 1.0 hands tasks to other agents. Neither proves who sent a message, so sign with an <a href="../../../glossary/#hmac">HMAC</a> and a <a href="../../../glossary/#nonce">nonce</a>.</p>'),
-     dict(h="Measured here", body='<table><tr><td>stdio call</td><td class="eq">59 µs</td></tr><tr><td>request / answer</td><td class="eq">331 / 130 bytes</td></tr><tr><td>seal / check</td><td class="eq">6.6 / 6.5 µs</td></tr><tr><td>7,000 attacks</td><td class="eq">0 accepted</td></tr></table>'),
+     dict(h="Measured here", body='<table><tr><td>stdio call</td><td class="eq">59 µs</td></tr><tr><td>request / answer</td><td class="eq">331 / 130 bytes</td></tr><tr><td>seal / check</td><td class="eq">6.6 / 6.5 µs</td></tr><tr><td>7,000 attacks</td><td class="eq">0 accepted</td></tr><tr><td>HTTP call, new connection</td><td class="eq">1.06 ms</td></tr></table>'),
+     dict(h="Over HTTP", body='<ul><li>Bind to <code>127.0.0.1</code>, never <code>0.0.0.0</code>.</li><li>Check Host and Origin (403).</li><li>A login on every request (401).</li><li>Headers must match the body (400, −32020).</li><li>Same machine? Use stdio.</li></ul>'),
      dict(h="Errors", body='<table><tr><td>unknown tool</td><td class="eq">−32602</td></tr><tr><td>bad version</td><td class="eq">−32022 + list</td></tr><tr><td>bad arguments</td><td class="eq">isError true</td></tr></table>'),
-     dict(h="Watch out", body='<ul><li>Cards and server names are self-description.</li><li>Tool descriptions are untrusted text.</li><li>Store seen nonces on disk.</li><li>Retry only idempotent calls.</li></ul>'),
+     dict(h="Watch out", body='<ul><li>Cards and server names are self-description.</li><li>Tool descriptions are untrusted text.</li><li>Store seen nonces on disk.</li><li>Retry only idempotent calls.</li><li>Audit open ports on every machine.</li></ul>'),
      dict(wide=True, h="In code", body='<pre><code>params["_meta"] = {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}}\nsig = hmac.new(key, json.dumps(msg, sort_keys=True).encode(), hashlib.sha256).hexdigest()\nok = hmac.compare_digest(sig, env["sig"]) and env["nonce"] not in seen and abs(now - env["time"]) &lt;= 30</code></pre>'),
     ])
 
@@ -255,6 +300,19 @@ c.close()'''
 C3 = "import json\n" + part("# ---------- A2A-style: an agent card and the task states (the shape of A2A 1.0, from its builder's guide; not a full implementation)\n", 'R["a2a"] =') + '''
 print(len(json.dumps(CARD)), "bytes of agent card;", "path ok:", good)
 for a, b in bad: print(f"{a} -> {b}:", move(a, b) or "refused")'''
+HREF = open(os.path.join(HERE, "l70_http_ref.py"), encoding="utf-8").read()
+def hpart(a, b): return HREF.split(a, 1)[1].split(b, 1)[0].strip("\n")
+C5_TAIL = """
+for bind, r in R["reach"].items(): print(f"bound to {bind:<10}", r)
+print("audit:", R["audit"])"""
+C5 = ("import json, time, socket, threading, hmac, secrets, statistics as stt, http.client\nfrom http.server import ThreadingHTTPServer, BaseHTTPRequestHandler\n"
+      "exec(SERVER.split('for line in sys.stdin:', 1)[0])     # handle(req): the same tool logic as the stdio server in section 1\nR = {}\n"
+      + hpart("R = {}\n", "# ---------- 3. the gate") + C5_TAIL)
+C6_TAIL = """
+for name, v in R["gate"].items(): print(f"{name:<40} status {v['status']}  reached the tool {v['passed']:>3} of 200  ({v['answer']})")
+print(f"HTTP call through the gate: {R['http_call_us']['median']} microseconds median; the gate alone {R['gate_us']} microseconds")
+srv_good.shutdown(); srv_good.server_close()"""
+C6 = hpart("srv_bad.shutdown(); srv_bad.server_close()\n", "srv_good.shutdown()") + C6_TAIL
 C4 = "import json, time, hmac, hashlib, secrets, statistics as stt\nR = {}\n" + part("# ---------- signed messages: HMAC over the canonical JSON, a known sender, a fresh nonce, a time window\n", 'R["attacks"] = attacks()') + '''
 for name, v in attacks(200).items(): print(f"{name:<28} accepted {v['accepted']:>3} of 200  ({v['why']})")'''
 
@@ -267,6 +325,9 @@ NOTEBOOK = [
  ("code", C3),
  ("md", "## 4. Signed messages and seven attacks"),
  ("code", C4),
+ ("md", "## 5. MCP over HTTP, safely\n\nThe same tool behind an HTTP endpoint on this machine only. First, who can reach a server bound to 127.0.0.1 and to 0.0.0.0, and an audit of the listening ports; then the gate's five checks, request by request. Run it on Colab or your own computer: it opens ports on your machine and talks to nothing else."),
+ ("code", C5),
+ ("code", C6),
  ("md", "## Try changing this\n\n- Add a second tool, `parts(model)`, to the server, with its JSON Schema. What does the client need to change?\n- Store the inbox's seen nonces in a file, restart the inbox, and replay a message. Is it refused now?\n- Give each agent a key pair (Ed25519 from the `cryptography` package) instead of a shared secret. What does that change about who can forge a message?"),
 ]
 from lessonkit import add_your_turns
@@ -284,6 +345,10 @@ TERMS = [
       phys="Sealing a message took 6.6 µs and checking it 6.5 µs; changed bodies, changed senders and guessed keys were all refused.", first=(F + "#signed", "Lesson 70 · 5 Signed messages"), rel=["nonce", "replay-attack"]),
  dict(id="nonce", name="Nonce", also="number used once", defn="A random value put in a message once; the receiver remembers the nonces it has seen and refuses a message whose nonce it has seen before.",
       phys="All 1,000 messages sent a second time were refused as replays.", first=(F + "#signed", "Lesson 70 · 5 Signed messages"), rel=["replay-attack", "hmac"]),
+ dict(id="bind-address", name="Bind address", also="listen address, 0.0.0.0, 127.0.0.1", defn="The network address a server listens on. 127.0.0.1 accepts connections only from the same machine; 0.0.0.0 (or :: for IPv6) accepts them on every address the machine has, including from the rest of the network.",
+      phys="Our server bound to 127.0.0.1 could not be reached from the machine's network address; bound to 0.0.0.0, it could.", first=(F + "#http", "Lesson 70 · 6 MCP over HTTP"), rel=["dns-rebinding", "mcp"]),
+ dict(id="dns-rebinding", name="DNS rebinding", also="rebinding attack", defn="A trick in which a web page makes the visitor's browser send requests to a server on the visitor's own machine or network, by changing what the page's own name points to. Servers defend by checking the Host and Origin headers and asking for a login.",
+      phys="200 requests carrying another Host name were all refused with 403 before any tool ran.", first=(F + "#http", "Lesson 70 · 6 MCP over HTTP"), rel=["bind-address", "mcp"]),
  dict(id="replay-attack", name="Replay attack", also="message replay", defn="Sending again a genuine message that was recorded earlier, such as an old approval, so that it is acted on twice; stopped by nonces and a time window.",
       phys="A signature alone does not stop it: the replayed message is genuine. Nonces stopped 1,000 of 1,000.", first=(F + "#signed", "Lesson 70 · 5 Signed messages"), rel=["nonce", "idempotency-key"]),
 ]

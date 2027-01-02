@@ -122,5 +122,63 @@
   "check_us": 6.5,
   "bytes_plain": 84,
   "bytes_signed": 210
+ },
+ "http": {
+  "reach": {
+   "127.0.0.1": {
+    "from this machine (127.0.0.1)": true,
+    "from its network address": false
+   },
+   "0.0.0.0": {
+    "from this machine (127.0.0.1)": true,
+    "from its network address": true
+   }
+  },
+  "audit": {
+   "bound to every address is flagged": true,
+   "bound to 127.0.0.1 is flagged": false
+  },
+  "gate": {
+   "honest call with the login": {
+    "status": 200,
+    "passed": 200,
+    "answer": "271"
+   },
+   "no login": {
+    "status": 401,
+    "passed": 0,
+    "answer": "no valid login"
+   },
+   "a guessed login": {
+    "status": 401,
+    "passed": 0,
+    "answer": "no valid login"
+   },
+   "a web page's Origin": {
+    "status": 403,
+    "passed": 0,
+    "answer": "bad Origin"
+   },
+   "another Host name (DNS rebinding)": {
+    "status": 403,
+    "passed": 0,
+    "answer": "unknown Host"
+   },
+   "version header differs from the body": {
+    "status": 400,
+    "passed": 0,
+    "answer": "headers do not match the body"
+   },
+   "method header differs from the body": {
+    "status": 400,
+    "passed": 0,
+    "answer": "headers do not match the body"
+   }
+  },
+  "http_call_us": {
+   "median": 1056,
+   "p99": 2382
+  },
+  "gate_us": 4.2
  }
 }
